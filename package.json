@@ -12,6 +12,7 @@
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
     "test:e2e": "playwright test",
+    "test:journey": "playwright test --config=playwright.journey.config.js",
     "test:compat": "playwright test --config=playwright.compat.config.js",
     "test:offline": "playwright test --config=playwright.offline.config.js"
   },
