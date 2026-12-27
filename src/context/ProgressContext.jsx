@@ -1,4 +1,4 @@
-import { fillMissing, legacySlot } from '../utils/legacyStorage';
+import { fillMissing, legacySlot, restoreChatAverages } from '../utils/legacyStorage';
 import { useLegacyState } from '../hooks/useLegacyState';
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 import { calculateLevel, getLevelProgress } from '../utils/gamificationUtils';
@@ -122,7 +122,7 @@ export const ProgressProvider = ({ children }) => {
         lastWeeklyRecap: null
     }), []);
 
-    const [progress] = useState(() => legacySlot('frenchApp_progress', defaultStats));
+    const [progress] = useState(() => legacySlot('frenchApp_progress', defaultStats, { migrate: restoreChatAverages }));
     const [stats, setStats] = useState(progress.initial);
     useEffect(() => { progress.save(stats); }, [progress, stats]);
 
@@ -476,7 +476,7 @@ export const ProgressProvider = ({ children }) => {
         });
     }, []);
 
-    const validateProgress = useCallback(incoming => fillMissing(defaultStats, incoming), [defaultStats]);
+    const validateProgress = useCallback(incoming => fillMissing(defaultStats, restoreChatAverages(incoming)), [defaultStats]);
     const hydrateProgress = useCallback((incomingStats) => {
         if (!incomingStats) return;
         setStats(prev => ({
@@ -647,18 +647,12 @@ export const ProgressProvider = ({ children }) => {
             const newHistory = [...history, { ...sessionData, timestamp: Date.now() }];
             if (newHistory.length > 50) newHistory.shift();
             const totalSessions = (prev.conversationStats?.totalSessions || 0) + 1;
-            const currentAvgAcc = prev.conversationStats?.avgAccuracy || 0;
-            const currentAvgFlu = prev.conversationStats?.avgFluency || 0;
-            const newAvgAcc = ((currentAvgAcc * (totalSessions - 1)) + (sessionData.metrics?.accuracy || 0)) / totalSessions;
-            const newAvgFlu = ((currentAvgFlu * (totalSessions - 1)) + (sessionData.metrics?.fluency || 0)) / totalSessions;
+            // Legacy averages are kept as saved. A keyword-based chat
+            // creates no new accuracy or speaking assessment.
             return {
                 ...prev,
                 conversationHistory: newHistory,
-                conversationStats: {
-                    totalSessions,
-                    avgAccuracy: newAvgAcc,
-                    avgFluency: newAvgFlu
-                },
+                conversationStats: { ...prev.conversationStats, totalSessions },
                 conversationsCompleted: (prev.conversationsCompleted || 0) + 1,
                 updatedAt: Date.now()
             };

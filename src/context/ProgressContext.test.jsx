@@ -34,6 +34,29 @@ describe('ProgressContext', () => {
         expect(result.current.stats.coins).toBe(50);
     });
 
+    it('recovers a collection whose older free chat produced null score averages', () => {
+        const progress = { xp:38, conversationStats:{ totalSessions:5, avgAccuracy:null, avgFluency:72 },
+            conversationHistory:[{title:'At the café',timestamp:1}], badge:'old' };
+        localStorage.setItem('frenchApp_progress', JSON.stringify(progress));
+        const { result } = renderHook(() => useProgress(), { wrapper });
+        expect(result.current.stats).toMatchObject({ xp:38, badge:'old',
+            conversationStats:{ totalSessions:5, avgAccuracy:0, avgFluency:72 } });
+        expect(result.current.validateProgress(progress).conversationStats).toEqual(result.current.stats.conversationStats);
+        expect(progress.conversationStats.avgAccuracy).toBeNull();
+        act(()=>result.current.addXP(2));
+        expect(JSON.parse(localStorage.getItem('frenchApp_progress'))).toMatchObject({
+            xp:40, conversationHistory:progress.conversationHistory, badge:'old' });
+    });
+
+    it('keeps an unrelated malformed collection protected even with a known chat problem', () => {
+        const raw = JSON.stringify({ xp:55, conversationStats:{avgAccuracy:null,avgFluency:'unknown'} });
+        localStorage.setItem('frenchApp_progress',raw);
+        const { result } = renderHook(() => useProgress(), { wrapper });
+        expect(result.current.stats.xp).toBe(0);
+        act(()=>result.current.addXP(10));
+        expect(localStorage.getItem('frenchApp_progress')).toBe(raw);
+    });
+
     it('retains new results after immediately leaving and re-entering an old collection', () => {
         localStorage.setItem('frenchApp_progress', JSON.stringify({ xp: 35, weeklyGoal: { sessions: 7 } }));
         const first = renderHook(() => useProgress(), { wrapper });

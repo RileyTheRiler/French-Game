@@ -23,7 +23,20 @@ export function fillMissing(defaults, value) {
     throw new TypeError('Unexpected collection data');
 }
 
-export function legacySlot(key, defaults, { validate, hydrate, raw = false, removeNull = false } = {}) {
+// The former text chat added whole score objects to numeric running
+// averages. JSON stored the resulting non-finite values as null. Restore
+// only those two legacy fields, leaving the normal save guards intact.
+export function restoreChatAverages(value) {
+    if (!isObject(value) || !isObject(value.conversationStats)) return value;
+    const stats = value.conversationStats;
+    if (stats.avgAccuracy !== null && stats.avgFluency !== null) return value;
+    const result = { ...stats };
+    if (result.avgAccuracy === null) delete result.avgAccuracy;
+    if (result.avgFluency === null) delete result.avgFluency;
+    return { ...value, conversationStats: result };
+}
+
+export function legacySlot(key, defaults, { validate, migrate, hydrate, raw = false, removeNull = false } = {}) {
     let previous;
     let blocked = false;
     let initial = defaults;
@@ -32,7 +45,7 @@ export function legacySlot(key, defaults, { validate, hydrate, raw = false, remo
         if (previous !== null) {
             const value = raw ? previous : JSON.parse(previous);
             if (validate && !validate(value)) throw new TypeError('Unreadable collection data');
-            initial = fillMissing(defaults, value);
+            initial = fillMissing(defaults, migrate ? migrate(value) : value);
         }
         if (hydrate) initial = hydrate(initial);
     } catch {
