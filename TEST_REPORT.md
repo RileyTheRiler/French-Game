@@ -46,3 +46,8 @@ All 11 initial course checks passed for A1 and A2. These cover both story branch
 ### Pronunciation coverage
 
 Checked 1,849 unique lowercased French course forms and 1,818 Spanish forms from cards, starting tasks and errands. Added 35 French form corrections and fixed Spanish final y and -mente stress. A round-trip test checks contiguous spelling, a non-empty transcription and a tip for every mapped sound. 48 unit checks and four browser checks passed, including French liaison, Escape focus return and selecting a Spanish answer only after word inspection. These are broad teaching transcriptions, not an acoustic analysis.
+
+### Independent browser checks
+
+- 28/28 Playwright checks passed, one per activity and language, with French desktop and Spanish phone layouts. The due-date check submits an incorrect answer, checks the separate saved and mistakes lists, advances the browser clock, recalls the item and checks the one-day interval.
+- 9/9 automated axe WCAG A/AA checks passed on the world, library, progress, sounds, check-in, mission preview, builder, dialogue and Falling Words entry screens. This does not establish full accessibility conformance.

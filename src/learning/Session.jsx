@@ -99,7 +99,7 @@ function Round({ mode, unit, restart }) {
     if (!queue.length) return <Empty mode={mode} restart={restart}/>;
     if (intro) return <Study unit={unit} start={() => setIntro(false)}/>;
     if (!item) return <Summary results={results} startStage={startStage} retry={retry} restart={restart}/>;
-    return <div className="ll-panel ll-round">
+    return <div className="ll-panel ll-round" data-card={item.id}>
         <div className="ll-round-top">
             <div>
                 <span className="ll-kicker">{language.name} · {item.level} · {step+1} of {queue.length}</span>
