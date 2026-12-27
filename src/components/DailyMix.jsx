@@ -162,10 +162,10 @@ function Question({ turn, advance, position }) {
         const right = choice === answer;
         if (right) SoundManager.playMatch();
         else SoundManager.playMiss();
-        if (word && !guided) updateWordProgress(word.id, right ? 'good' : 'again');
+        if (word && !guided) updateWordProgress(word.id, right ? 'good' : 'again', { format: 'choice' });
     }
     function selfCheck(gotIt) {
-        updateWordProgress(word.id, gotIt ? 'good' : 'again');
+        updateWordProgress(word.id, gotIt ? 'good' : 'again', { format: 'self' });
         if (gotIt) SoundManager.playMatch();
         else SoundManager.playMiss();
         advance({ correct: gotIt });

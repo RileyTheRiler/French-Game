@@ -1,4 +1,4 @@
-import { calculateNextReview, getInitialState } from '../utils/srs.js';
+import { calculateNextReview, getInitialState, holdSuccessfulReview } from '../utils/srs.js';
 
 export const DAY = 24 * 60 * 60 * 1000;
 const MINUTE = 60 * 1000;
@@ -35,13 +35,7 @@ export function reviewSchedule(previous, outcome, now) {
         const reset = calculateNextReview(state, 1, { now });
         return { ...reset, dueDate: now + 10 * MINUTE };
     }
-    if (pending) return state;
-    // A card can become due just after a learner revisits it. Keep the current
-    // step until there is an opportunity to retrieve it after a full day.
-    if (state?.repetition > 0 && timingOf(previous, now) !== 'later') {
-        return { ...state, dueDate: now + DAY };
-    }
-    return calculateNextReview(state, 4, { now });
+    return holdSuccessfulReview(state, previous?.last ?? now, now) ?? calculateNextReview(state, 4, { now });
 }
 
 export function unresolved(entry) {

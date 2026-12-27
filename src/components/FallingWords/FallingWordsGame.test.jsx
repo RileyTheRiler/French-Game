@@ -103,7 +103,7 @@ describe('FallingWordsGame', () => {
         // Wait for update
         expect(screen.getByText(/Score: [1-9]/)).toBeInTheDocument();
         expect(mockVocabulary.updateWordProgress).toHaveBeenCalledTimes(1);
-        expect(mockVocabulary.updateWordProgress).toHaveBeenCalledWith('1', 'good');
+        expect(mockVocabulary.updateWordProgress).toHaveBeenCalledWith('1', 'good', { format: 'game' });
         expect(input.value).toBe(''); // Input should clear
     });
     it('shows timer in default mode', () => {

@@ -8,6 +8,7 @@ import {
     calculateRetentionProbability,
     getOptimalReviewTime,
     getAdaptiveLearningRate,
+    holdSuccessfulReview,
     sortByReviewPriority
 } from './srs';
 
@@ -201,5 +202,22 @@ describe('SRS Logic', () => {
             // Should not throw
             expect(() => sortByReviewPriority(words)).not.toThrow();
         });
+    });
+});
+
+describe('early vocabulary practice', () => {
+    const day = 86400000;
+    const state = { interval: 6, repetition: 2, ef: 2.5, dueDate: 7*day };
+    it('holds a future reminder and does not advance when the last opportunity was less than a day ago',()=>{
+        expect(holdSuccessfulReview(state,day,day+5)).toEqual(state);
+        expect(holdSuccessfulReview(state,7*day-1,7*day)).toEqual({...state,dueDate:8*day});
+        expect(holdSuccessfulReview(state,6*day,7*day)).toBeNull();
+        expect(holdSuccessfulReview(getInitialState(),undefined,day)).toBeNull();
+    });
+    it('does not use a streak or optional early successes to boost the next review',()=>{
+        const history = Array(4).fill({correct:false});
+        const early = Array(7).fill({correct:true,early:true});
+        expect(getAdaptiveLearningRate({reviewHistory:[...early,...history],successStreak:7}))
+            .toBe(getAdaptiveLearningRate({reviewHistory:history,successStreak:0}));
     });
 });

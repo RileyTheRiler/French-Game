@@ -290,3 +290,9 @@ Vercel marked preview 8882368482 and Production 8882384479 successful for `1983d
 ## Review timing and response formats
 
 Local checks passed for the 30 model and course tests and 8 additional timing, scoring and compatibility tests. Six focused Chromium scenarios passed in both languages, including the French desktop and 320 px Spanish review flows with expanded reporting details and automated WCAG checks. The browser clock advanced one day in the test. This verifies the calculation, with no evidence about a learner's memory from a simulated delay.
+
+## French collection history and recommendations
+
+[The hosted recovery run](https://github.com/RileyTheRiler/French-Game/actions/runs/52180574524) on `b1e4416` completed all steps, including the public production revision, offline play and 30 compatibility checks. The browser suite had 286 first-pass successes and one successful retry. The timed Survival test read the saved reward before the React effect that writes it. Polling for the saved result preserves both score bounds. The timed test and two SRS scenarios then passed three times each locally.
+
+Both new collection report paths passed local Chromium and axe tests, including no prior history, a saved date on a Sunday, a prior self-rating, a real zero in the topic breakdown, a filtered practice session, a snoozed word and a 320 px viewport. The first run exposed a missing name on the toast dismiss button. Two grade mocks also needed the new response format. Fixed both issues and reran. All 368 unit and component tests passed. ESLint completed with 74 warnings, zero errors and no undefined references.

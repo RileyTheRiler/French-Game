@@ -105,7 +105,7 @@ test('SRS review reveals structured and string examples, marks a miss only once 
     await click(page, 'Reveal translation');
     await expect(main(page)).toContainText('Bonjour, comment ça va ?');
     await page.getByRole('button', { name: /^Hard/ }).click();
-    await expect(main(page)).toContainText('2 recalled · 20 XP');
+    await expect(main(page)).toContainText('2 marked Hard or better · 20 XP');
     await scan(page);
     await expect.poll(() => score(page)).toBe(20);
     const records = await saved(page);

@@ -652,7 +652,7 @@ const MainMenu = () => {
                 <Button variant="ghost" size="sm" aria-label="Grammar reference" title="Grammar reference" onClick={() => setShowGrammar(true)} className="rounded-full h-12 w-12 p-0">
                     <BookOpen size={20} className="text-emerald-400" />
                 </Button>
-                <Button variant="ghost" size="sm" aria-label="Mastery" title="Mastery" onClick={() => navigate('/mastery')} className="rounded-full h-12 w-12 p-0">
+                <Button variant="ghost" size="sm" aria-label="Vocabulary practice history" title="Vocabulary practice history" onClick={() => navigate('/mastery')} className="rounded-full h-12 w-12 p-0">
                     <BarChart3 size={20} className="text-indigo-400" />
                 </Button>
                 <Button variant="ghost" size="sm" aria-label="Set goals" title="Set goals" onClick={() => setShowGoals(true)} className="rounded-full h-12 w-12 p-0">

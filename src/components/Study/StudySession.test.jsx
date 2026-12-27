@@ -106,7 +106,7 @@ describe('StudySession', () => {
         const goodButton = screen.getByText('Good');
         fireEvent.click(goodButton);
 
-        expect(mockVocabulary.updateWordProgress).toHaveBeenCalledWith('1', 'good');
+        expect(mockVocabulary.updateWordProgress).toHaveBeenCalledWith('1', 'good', { format: 'self' });
 
         // Should show next card
         expect(screen.getByText('Chat')).toBeInTheDocument();

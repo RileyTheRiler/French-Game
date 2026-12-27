@@ -400,7 +400,7 @@ const SettingsModal = ({ onClose }) => {
                                 <Brain />
                             </div>
                             <div className="flex-1">
-                                <h3 className="font-bold">Learning Style</h3>
+                                <h3 className="font-bold">Exercise preferences</h3>
                                 <p className="text-xs text-slate-400">
                                     Customize how exercises present hints and answers.
                                 </p>

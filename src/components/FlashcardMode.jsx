@@ -1,7 +1,9 @@
 import FrenchReviewCard, { ReviewGrades } from './FrenchReviewCard';
 import { isPassingGrade } from '../utils/srs';
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useLearningPath } from '../context/LearningPathContext';
+import { getPersonalizedQueue } from '../services/AdaptiveLearningEngine';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Check, RotateCcw, Pin, Clock3, BellOff } from 'lucide-react';
 import { useVocabulary } from '../context/VocabularyContext';
@@ -16,7 +18,12 @@ import { formatRelativeTime } from '../utils/time';
 const FlashcardMode = ({ mode = 'standard' }) => {
     const { deckId } = useParams();
     const navigate = useNavigate();
-    const onExit = useCallback(() => navigate('/french'), [navigate]);
+    const [params] = useSearchParams();
+    const { skillProfile } = useLearningPath();
+    const topic = !deckId && params.get('topic');
+    const suggested = !deckId && params.get('focus') === 'suggested';
+    const focused = Boolean(topic || suggested);
+    const onExit = useCallback(() => navigate(focused ? '/learn' : '/french'), [navigate,focused]);
 
     const {
         updateWordProgress,
@@ -54,6 +61,11 @@ const FlashcardMode = ({ mode = 'standard' }) => {
             return deckWords.slice(0, 20);
         }
 
+        if (focused) {
+            const candidates = topic ? vocabulary.filter(word => (word.category || 'General') === topic) : vocabulary;
+            return getPersonalizedQueue(skillProfile, candidates, 10);
+        }
+
         let pool = getWeightedPracticeWords ? getWeightedPracticeWords(20) : vocabulary;
         if (mode === 'mix') {
             pool = [...pool].sort(() => Math.random() - 0.5);
@@ -64,7 +76,7 @@ const FlashcardMode = ({ mode = 'standard' }) => {
         // Session size adjusted by difficulty
         const sessionSize = globalDifficulty > 70 ? 15 : 10;
         return pool.slice(0, sessionSize);
-    }, [getWeightedPracticeWords, vocabulary, mode, deckId, getDeckWords, globalDifficulty]);
+    }, [getWeightedPracticeWords, vocabulary, mode, deckId, getDeckWords, globalDifficulty, focused, topic, skillProfile]);
 
     const [queue, setQueue] = useState(getStudyQueue);
     const [currentCardIndex, setCurrentCardIndex] = useState(0);
@@ -136,7 +148,7 @@ const FlashcardMode = ({ mode = 'standard' }) => {
                 performance.now() - cardStartRef.current,
                 currentWord.id
             );
-            updateWordProgress(currentWord.id, grade);
+            updateWordProgress(currentWord.id, grade, { format: 'self' });
             setIsFlipped(false);
 
             if (currentCardIndex < queue.length - 1) {
@@ -214,8 +226,8 @@ const FlashcardMode = ({ mode = 'standard' }) => {
         return (
             <GameLayout title="Flashcards" onBack={onExit}>
                 <p className="mb-5">No cards to review in this selection.</p>
-                <Button onClick={() => navigate(deckId ? '/decks' : '/french')}>
-                    {deckId ? 'Choose a deck' : 'Return to menu'}
+                <Button onClick={() => deckId ? navigate('/decks') : onExit()}>
+                    {deckId ? 'Choose a deck' : focused ? 'Return to practice plan' : 'Return to menu'}
                 </Button>
             </GameLayout>
         );
@@ -232,7 +244,7 @@ const FlashcardMode = ({ mode = 'standard' }) => {
                     </motion.div>
                     <h2 className="text-3xl font-black mb-4 text-white">Review complete</h2>
                     <p className="text-slate-400 mb-8 max-w-md">
-                        You reviewed {queue.length} cards. You marked {wrongCount} for another try.
+                        You reviewed {queue.length} {queue.length === 1 ? 'card' : 'cards'}. You marked {wrongCount} for another try.
                     </p>
                     {sessionReward && (
                         <div className="flex gap-6 mb-8">
@@ -264,7 +276,7 @@ const FlashcardMode = ({ mode = 'standard' }) => {
                             <RotateCcw size={20} /> Review Again
                         </Button>
                         <Button variant="ghost" size="lg" onClick={onExit}>
-                            Return to Menu
+                            {focused ? 'Return to practice plan' : 'Return to Menu'}
                         </Button>
                     </div>
                 </div>
@@ -289,6 +301,8 @@ const FlashcardMode = ({ mode = 'standard' }) => {
             subtitle={
                 deckId
                     ? 'Reviewing your custom word collection.'
+                    : topic ? 'Topic · ' + (Object.hasOwn(CATEGORIES,topic) ? CATEGORIES[topic].name : topic)
+                    : suggested ? 'Suggested words from your practice plan.'
                     : 'Practice your vocabulary with spaced repetition.'
             }
             onBack={onExit}

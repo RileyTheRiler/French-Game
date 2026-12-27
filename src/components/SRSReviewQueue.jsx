@@ -3,7 +3,6 @@ import { SpokenForm } from './FrenchForm';
 import { stopExample } from '../learning/courseAudio';
 import { useState, useEffect, useCallback, useRef, useLayoutEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { Brain, Check, Target } from 'lucide-react';
 import { useVocabulary } from '../context/VocabularyContext';
 import { useProgress } from '../context/ProgressContext';
@@ -15,7 +14,7 @@ import { LoadingState } from './ui/LoadingState';
 import { SuccessState } from './ui/SuccessState';
 import { triggerShake, triggerConfetti } from '../utils/InteractionEffects';
 import SoundManager from '../utils/SoundManager';
-import { calculateRetentionProbability, sortByReviewPriority, getAdaptiveLearningRate } from '../utils/srs';
+import { sortByReviewPriority, getAdaptiveLearningRate } from '../utils/srs';
 import { generateContextCloze } from '../data/contextClozeData';
 
 const GRADES = [
@@ -49,26 +48,6 @@ const GRADES = [
     }
 ];
 
-const RetentionIndicator = ({ probability }) => {
-    const percentage = Math.round(probability * 100);
-    const color = probability > 0.8 ? 'text-emerald-200' : probability > 0.5 ? 'text-amber-200' : 'text-red-200';
-    const bgColor = probability > 0.8 ? 'bg-emerald-500' : probability > 0.5 ? 'bg-amber-500' : 'bg-red-500';
-
-    return (
-        <div className="flex items-center gap-2">
-            <div className="w-20 h-2 bg-white/10 rounded-full overflow-hidden">
-                <motion.div
-                    className={`h-full ${bgColor}`}
-                    initial={false}
-                    animate={{ width: `${percentage}%` }}
-                    transition={{ duration: 0.5 }}
-                />
-            </div>
-            <span className={`text-xs font-bold ${color}`}>{percentage}%</span>
-        </div>
-    );
-};
-
 const SRSReviewQueue = () => {
     const navigate = useNavigate();
     const { getDueWords, updateWordProgress } = useVocabulary();
@@ -80,8 +59,7 @@ const SRSReviewQueue = () => {
             .slice(0, 20)
             .map((word, index) => ({
                 ...word,
-                cloze: index % 3 === 1 ? generateContextCloze(word, 2) : null,
-                retention: calculateRetentionProbability(word.srs)
+                cloze: index % 3 === 1 ? generateContextCloze(word, 2) : null
             }))
     );
     const [currentIndex, setCurrentIndex] = useState(0);
@@ -124,7 +102,7 @@ const SRSReviewQueue = () => {
 
             // Update word progress with enhanced SRS
             updateWordProgress(currentWord.id, gradeInfo.grade, {
-                adaptiveRate
+                adaptiveRate, format: clozeData ? 'context' : 'self'
             });
 
             // Update stats
@@ -214,7 +192,7 @@ const SRSReviewQueue = () => {
                     onAction={() => navigate('/french')}
                 >
                     <p className="text-slate-200">
-                        {stats.correct} recalled · {progress.xp - openingXP} XP
+                        {stats.correct} marked Hard or better · {progress.xp - openingXP} XP
                     </p>
                 </SuccessState>
             </GameLayout>
@@ -240,13 +218,8 @@ const SRSReviewQueue = () => {
                 <div className="flex flex-wrap justify-between items-center gap-2">
                     <span className="text-sm text-slate-300 flex items-center gap-2">
                         <Target size={16} aria-hidden="true" />
-                        {currentWord.lastPracticed ? (
-                            <>
-                                Recall estimate <RetentionIndicator probability={currentWord.retention} />
-                            </>
-                        ) : (
-                            'First review'
-                        )}
+                        {currentWord.lastPracticed > 0 ?
+                            'Last practised ' + new Date(currentWord.lastPracticed).toLocaleDateString() : 'First review'}
                     </span>
                     <span ref={title} tabIndex={-1} className="font-bold text-teal-200 outline-none">
                         Word {currentIndex + 1} of {reviewQueue.length}

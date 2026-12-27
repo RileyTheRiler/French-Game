@@ -70,7 +70,7 @@ export const ToastProvider = ({ children }) => {
 
 const ToastContainer = ({ toasts, removeToast }) => {
     return (
-        <div className="fixed bottom-4 right-4 z-[100] flex flex-col gap-3 pointer-events-none">
+        <div aria-live="polite" aria-relevant="additions" className="fixed bottom-4 right-4 z-[100] flex flex-col gap-3 pointer-events-none max-w-[calc(100vw-2rem)]">
             <AnimatePresence>
                 {toasts.map(toast => (
                     <Toast key={toast.id} toast={toast} onClose={() => removeToast(toast.id)} />
@@ -112,7 +112,7 @@ const Toast = ({ toast, onClose }) => {
             initial={{ opacity: 0, x: 100, scale: 0.9 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
             exit={{ opacity: 0, x: 100, scale: 0.9 }}
-            className={`pointer-events-auto min-w-[280px] max-w-sm p-4 rounded-2xl border backdrop-blur-xl shadow-2xl ${getStyles()}`}
+            className={`pointer-events-auto min-w-[min(280px,100%)] max-w-sm p-4 rounded-2xl border backdrop-blur-xl shadow-2xl ${getStyles()}`}
         >
             <div className="flex items-start gap-3">
                 <div className="shrink-0 mt-0.5">
@@ -130,8 +130,10 @@ const Toast = ({ toast, onClose }) => {
                     )}
                 </div>
                 <button
+                    type="button"
+                    aria-label="Dismiss notification"
                     onClick={onClose}
-                    className="shrink-0 p-1 hover:bg-white/10 rounded-lg transition-colors"
+                    className="shrink-0 p-3 -m-2 hover:bg-white/10 rounded-lg transition-colors"
                 >
                     <X size={16} className="text-white/60" />
                 </button>

@@ -11,15 +11,15 @@ import { useProgress } from '../context/ProgressContext';
 const QUESTIONS = [
     {
         id: 'modality',
-        question: 'How do you learn best?',
-        subtitle: 'Choose the style that feels most natural to you',
+        question: 'What would you like to practise first?',
+        subtitle: 'You can use both kinds of practice.',
         options: [
             {
                 id: 'audio',
                 value: true,
                 label: 'Listening & Speaking',
                 icon: Headphones,
-                description: 'I remember things I hear and say out loud',
+                description: 'I want to hear phrases and try saying them.',
                 color: 'from-violet-500 to-purple-600'
             },
             {
@@ -27,7 +27,7 @@ const QUESTIONS = [
                 value: false,
                 label: 'Reading & Writing',
                 icon: Eye,
-                description: 'I need to see it written to learn it',
+                description: 'I want to read phrases and try writing them.',
                 color: 'from-cyan-500 to-blue-600'
             }
         ],
@@ -35,8 +35,8 @@ const QUESTIONS = [
     },
     {
         id: 'structure',
-        question: 'What learning style suits you?',
-        subtitle: 'Everyone has their own rhythm',
+        question: 'How would you like to choose activities?',
+        subtitle: 'Choose a plan or explore the available topics.',
         options: [
             {
                 id: 'structured',
@@ -183,19 +183,19 @@ const LearningProfileQuiz = () => {
         const traits = [];
 
         if (answers.preferAudio) {
-            traits.push({ label: 'Auditory Learner', icon: Headphones, color: 'text-violet-400' });
+            traits.push({ label: 'Listening and speaking', icon: Headphones, color: 'text-violet-400' });
         } else {
-            traits.push({ label: 'Visual Learner', icon: Eye, color: 'text-cyan-400' });
+            traits.push({ label: 'Reading and writing', icon: Eye, color: 'text-cyan-400' });
         }
 
         if (answers.preferStructured) {
             traits.push({ label: 'Structured Approach', icon: BookOpen, color: 'text-emerald-400' });
         } else {
-            traits.push({ label: 'Explorer Spirit', icon: Compass, color: 'text-amber-400' });
+            traits.push({ label: 'Free exploration', icon: Compass, color: 'text-amber-400' });
         }
 
         if (answers.preferPressure) {
-            traits.push({ label: 'Challenge Seeker', icon: Timer, color: 'text-rose-400' });
+            traits.push({ label: 'Timed challenges', icon: Timer, color: 'text-rose-400' });
         } else {
             traits.push({ label: 'Relaxed Pace', icon: Coffee, color: 'text-sky-400' });
         }
@@ -227,8 +227,8 @@ const LearningProfileQuiz = () => {
                         >
                             <Sparkles className="w-10 h-10 text-white" />
                         </motion.div>
-                        <h1 className="text-3xl font-bold mb-2">Your Learning Profile</h1>
-                        <p className="text-slate-400">We've personalized your experience</p>
+                        <h1 className="text-3xl font-bold mb-2">Your practice preferences</h1>
+                        <p className="text-slate-400">These choices describe what you prefer today.</p>
                     </div>
 
                     <div className="space-y-4 mb-8">

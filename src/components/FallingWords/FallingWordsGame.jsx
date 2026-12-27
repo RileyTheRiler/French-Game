@@ -505,7 +505,7 @@ const FallingWordsGame = () => {
                 responseTime: time - word.spawnedAt,
                 mode: 'fallingWords'
             });
-            updateWordProgress(word.wordId, 'again');
+            updateWordProgress(word.wordId, 'again', { format: 'game' });
             logWordAttempt(word.category || 'General', false, time - word.spawnTime, word.wordId);
         }
         if (drops.missed.length) {
@@ -564,7 +564,7 @@ const FallingWordsGame = () => {
             spawnParticles(word.x + '%', word.y + '%');
             setWordsCaught((prev) => prev + 1);
             updateDailyStat('dailyWordsCaught', 1);
-            updateWordProgress(word.wordId, 'good');
+            updateWordProgress(word.wordId, 'good', { format: 'game' });
             logWordAttempt(word.category || 'General', true, performance.now() - word.spawnTime, word.wordId);
 
             const responseTime = performance.now() - word.spawnedAt;

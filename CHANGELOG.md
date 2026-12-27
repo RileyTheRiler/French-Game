@@ -126,3 +126,6 @@
 
 - Keep early retries from moving a bilingual card straight to a much longer interval. Leave misses in the revisit list until a correct answer after a full day. Hints generate a reminder without lowering the ease factor.
 - Separate the results of choosing, arranging and typing on delayed reviews. Keep both guided attempts and alternative translations visible. Use different cards when suggesting difficulty, so rapid repeats cannot inflate the evidence.
+
+- Replaced the French collection’s fluency dates, retention percentages, speed-based skill scores and learning-style labels with counts of attempts, practice preferences and targeted suggestions. Added a topic-specific flashcard route, kept snoozes and stopped early correct answers from lengthening the interval.
+- Fixed the calendar’s missing current week and UTC date shift. Ignore word imports for practice counts. Added an accessible list of dates, an accessible name for the notification close button and direct navigation between reports.

@@ -63,7 +63,7 @@ export const getOptimalReviewTime = (srsState) => {
  * @returns {number} Multiplier for interval (0.5-1.5)
  */
 export const getAdaptiveLearningRate = (wordData) => {
-    const history = wordData?.reviewHistory || [];
+    const history = (wordData?.reviewHistory || []).filter(entry => entry.early !== true);
     if (history.length < 3) return 1.0;
 
     // Look at recent performance
@@ -75,12 +75,7 @@ export const getAdaptiveLearningRate = (wordData) => {
     const lapses = wordData?.lapses || 0;
     const lapsePenalty = Math.max(0.7, 1 - (lapses * 0.05));
 
-    // Streak bonus
-    const streakBonus = (wordData?.successStreak || 0) > 5 ? 1.1 : 1.0;
-
-    // Combine factors
-    const adaptiveRate = (0.5 + recentRatio * 0.5) * lapsePenalty * streakBonus;
-
+    const adaptiveRate = (0.5 + recentRatio * 0.5) * lapsePenalty;
     return Math.max(0.5, Math.min(1.5, adaptiveRate));
 };
 
@@ -136,6 +131,17 @@ export const calculateNextReview = (previousState, grade, options = {}) => {
         dueDate: (options.now ?? Date.now()) + interval * DAY_MS
     };
 };
+
+// A successful early practice attempt is useful, but cannot lengthen the
+// interval. If an earlier practice fell just before the scheduled review,
+// give the learner a full day to try again at the same step.
+export function holdSuccessfulReview(state, lastPractice, now) {
+    if (state?.dueDate > now) return state;
+    if (state?.repetition > 0 && Number.isFinite(lastPractice) && now - lastPractice < DAY_MS) {
+        return { ...state, dueDate: now + DAY_MS };
+    }
+    return null;
+}
 
 /**
  * Helper to get initial state for a new word

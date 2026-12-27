@@ -153,7 +153,7 @@ const StudySession = () => {
         }
 
         const currentWord = dueWords[currentIndex];
-        updateWordProgress(currentWord.id, grade);
+        updateWordProgress(currentWord.id, grade, { format: 'self' });
 
         const nextCorrect = isCorrect ? correctCount + 1 : correctCount;
         const nextWrong = isCorrect ? wrongCount : wrongCount + 1;

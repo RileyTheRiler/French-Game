@@ -55,4 +55,4 @@
 - [x] Phoneme and spelling inspection by hover, tap or keyboard.
 - [x] Offline PWA shell, bilingual starter audio and optional local voice packs.
 - [x] Browser coverage of each activity, language switching, layouts, accessibility, audio and offline play.
-- [ ] P1 · Replace French collection fluency projections, default skill estimates and unsupported retention percentages with observable practice history.
+- [x] P1 · Replace French collection fluency projections, default skill estimates and unsupported retention percentages with observable practice history.

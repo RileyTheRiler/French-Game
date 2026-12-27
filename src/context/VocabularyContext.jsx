@@ -2,7 +2,7 @@ import { legacySlot, validDecks, validVocabulary } from '../utils/legacyStorage'
 import React, { createContext, useContext, useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import { useProgress } from './ProgressContext';
 import { vocabularyList, CATEGORIES, getVocabularyByCategory, getAllCategories } from '../data/vocabulary';
-import { calculateNextReview, getInitialState, isPassingGrade, normalizeGrade } from '../utils/srs';
+import { calculateNextReview, getInitialState, holdSuccessfulReview, isPassingGrade, normalizeGrade } from '../utils/srs';
 import { cacheVocabularyAudio } from '../utils/audio';
 import { playExample, stopExample } from '../learning/courseAudio';
 import { buildPracticeQueue } from '../utils/practiceQueue';
@@ -92,7 +92,7 @@ export const VocabularyProvider = ({ children }) => {
         return dueWeight + historyScore + struggleScore + streakModifier;
     }, []);
 
-    const updateWordProgress = useCallback((wordId, gradeInput, {adaptiveRate}={}) => {
+    const updateWordProgress = useCallback((wordId, gradeInput, { adaptiveRate, format = 'other' } = {}) => {
         const grade = normalizeGrade(gradeInput);
         const passed = isPassingGrade(grade);
         const reviewedAt = Date.now();
@@ -101,8 +101,9 @@ export const VocabularyProvider = ({ children }) => {
             if (word.id !== wordId) return word;
 
             const currentSrs = ensureSrsState(word.srs);
-            const nextSrs = calculateNextReview(currentSrs, grade, {adaptiveRate, now: reviewedAt});
-            const historyEntry = { timestamp: reviewedAt, grade, correct: passed };
+            const held = passed ? holdSuccessfulReview(currentSrs, word.lastPracticed || undefined, reviewedAt) : null;
+            const nextSrs = held ?? calculateNextReview(currentSrs, grade, {adaptiveRate, now: reviewedAt});
+            const historyEntry = { timestamp: reviewedAt, grade, correct: passed, format, early: Boolean(held) };
 
             return {
                 ...word,

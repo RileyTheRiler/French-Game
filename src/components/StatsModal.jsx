@@ -1,3 +1,4 @@
+import { practised } from '../utils/analytics';
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -30,8 +31,8 @@ const StatsModal = ({ isOpen, onClose }) => {
     if (!isOpen) return null;
 
     const totalWords = vocabulary?.length || 0;
-    const masteredWords = vocabulary?.filter(w => w.level >= 5)?.length || 0;
-    const learningWords = vocabulary?.filter(w => w.level >= 1 && w.level < 5)?.length || 0;
+    const triedWords = vocabulary.filter(w => practised(w)).length;
+    const untriedWords = totalWords - triedWords;
     const allCategories = getAllCategories ? getAllCategories() : [];
     const categoryPerformance = stats?.categoryPerformance || {};
 
@@ -58,7 +59,7 @@ const StatsModal = ({ isOpen, onClose }) => {
              accuracy,
              attempts: perf.attempts || 0
         };
-    }).sort((a, b) => b.attempts - a.attempts).slice(0, 6);
+    }).filter(row => row.attempts > 0).sort((a, b) => b.attempts - a.attempts).slice(0, 6);
 
 
     const formatNumber = (num) => {
@@ -173,7 +174,7 @@ const StatsModal = ({ isOpen, onClose }) => {
                                     {/* Stats Grid */}
                                     <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                                         <StatCard icon={Flame} label={t('stats.streak')} value={`${formatNumber(stats.streak || 0)}`} color="bg-orange-500/30" subValue="days" />
-                                        <StatCard icon={Book} label={t('stats.learned')} value={formatNumber(stats.wordsLearned || 0)} color="bg-emerald-500/30" />
+                                        <StatCard icon={Book} label={t('stats.learned')} value={formatNumber(triedWords)} color="bg-emerald-500/30" />
                                         <StatCard icon={Trophy} label={t('stats.achievements')} value={`${achievements?.length || 0}/12`} color="bg-amber-500/30" />
                                         <StatCard icon={Target} label={t('stats.stories')} value={formatNumber(stats.storiesCompleted || 0)} color="bg-blue-500/30" />
                                         <StatCard icon={TrendingUp} label={t('stats.roleplay')} value={formatNumber(stats.conversationsCompleted || 0)} color="bg-purple-500/30" />
@@ -240,17 +241,17 @@ const StatsModal = ({ isOpen, onClose }) => {
                                         </h3>
                                         <div className="space-y-3">
                                             <div className="flex justify-between items-center text-sm">
-                                                <span className="text-slate-400">{t('stats.mastered')}</span>
-                                                <Badge variant="success">{formatNumber(masteredWords)}</Badge>
+                                                <span className="text-slate-400">{t('stats.tried')}</span>
+                                                <Badge variant="success">{formatNumber(triedWords)}</Badge>
                                             </div>
                                             <div className="flex justify-between items-center text-sm">
-                                                <span className="text-slate-400">{t('stats.learning')}</span>
-                                                <Badge variant="primary">{formatNumber(learningWords)}</Badge>
+                                                <span className="text-slate-400">{t('stats.untried')}</span>
+                                                <Badge variant="primary">{formatNumber(untriedWords)}</Badge>
                                             </div>
                                             <div className="pt-4 border-t border-white/10">
                                                 <div className="h-2 bg-slate-800 rounded-full overflow-hidden flex">
-                                                    <div style={{ width: `${totalWords > 0 ? (masteredWords / totalWords) * 100 : 0}%` }} className="h-full bg-emerald-500" />
-                                                    <div style={{ width: `${totalWords > 0 ? (learningWords / totalWords) * 100 : 0}%` }} className="h-full bg-indigo-500" />
+                                                    <div style={{ width: `${totalWords > 0 ? (triedWords / totalWords) * 100 : 0}%` }} className="h-full bg-emerald-500" />
+                                                    <div style={{ width: `${totalWords > 0 ? (untriedWords / totalWords) * 100 : 0}%` }} className="h-full bg-indigo-500" />
                                                 </div>
                                             </div>
                                         </div>

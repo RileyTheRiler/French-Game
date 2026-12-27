@@ -124,13 +124,13 @@ const FocusSession = () => {
             SoundManager.playMatch();
             setScore(s => s + 10);
             if (currentItem.type === CHALLENGE_TYPES.LISTENING) {
-                updateWordProgress(currentItem.item.id, 'good');
+                updateWordProgress(currentItem.item.id, 'good', { format: 'choice' });
             }
         } else {
             SoundManager.playMiss();
             triggerShake('focus-session-container');
             if (currentItem.type === CHALLENGE_TYPES.LISTENING) {
-                updateWordProgress(currentItem.item.id, 'again');
+                updateWordProgress(currentItem.item.id, 'again', { format: 'choice' });
             }
         }
     }, [isAnswered, queue, currentIndex, updateWordProgress]);

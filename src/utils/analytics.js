@@ -1,137 +1,79 @@
-/**
- * Analytics Utility for Mastery Dashboard
- */
+// Count saved activity in the original French collection. Old cards do not
+// identify how a learner answered, and self-ratings are not test results.
+const DAY = 24 * 60 * 60 * 1000;
 
-// 1. Get Retention Data for Heatmap
-// Returns an array of { date: 'YYYY-MM-DD', count: number, intensity: 0-4 }
-export const getRetentionData = (vocabulary) => {
-    const activityMap = new Map();
-    const now = new Date();
-    const oneYearAgo = new Date();
-    oneYearAgo.setFullYear(now.getFullYear() - 1);
+export function localDateKey(date) {
+    return [date.getFullYear(), date.getMonth() + 1, date.getDate()]
+        .map(n => String(n).padStart(2, '0')).join('-');
+}
 
-    // Initialize map with 0 for all days in the last year (optional, or sparse)
-    // For sparse, we just iterate history.
+export function validAttempt(time, now = Date.now()) {
+    return Number.isFinite(time) && time > 0 && time <= now;
+}
 
-    vocabulary.forEach(word => {
-        if (!word.reviewHistory) return;
+export function reviewHistory(word, now = Date.now()) {
+    if (!Array.isArray(word.reviewHistory)) return [];
+    return word.reviewHistory.filter(entry => validAttempt(entry?.timestamp, now))
+        .sort((a,b) => a.timestamp - b.timestamp);
+}
 
-        word.reviewHistory.forEach(review => {
-            const date = new Date(review.timestamp).toISOString().split('T')[0];
-            if (new Date(review.timestamp) < oneYearAgo) return;
+export function practised(word, now = Date.now()) {
+    return validAttempt(word.lastPracticed,now) || reviewHistory(word,now).length > 0;
+}
 
-            activityMap.set(date, (activityMap.get(date) || 0) + 1);
-        });
-
-        // Also count 'addedAt' as activity
-        if (word.addedAt) {
-            const date = new Date(word.addedAt).toISOString().split('T')[0];
-            if (new Date(word.addedAt) > oneYearAgo) {
-                activityMap.set(date, (activityMap.get(date) || 0) + 1);
-            }
-        }
-    });
-
-    // Convert to array
-    const data = [];
-    activityMap.forEach((count, date) => {
-        // Calculate intensity (0-4) based on count
-        let intensity = 0;
-        if (count > 0) intensity = 1;
-        if (count > 5) intensity = 2;
-        if (count > 15) intensity = 3;
-        if (count > 30) intensity = 4;
-
-        data.push({ date, count, intensity });
-    });
-
-    return data.sort((a, b) => a.date.localeCompare(b.date));
+export const attemptLabels = {
+    self: 'Self-rated cards',
+    choice: 'Answer choices',
+    context: 'Sentence completions',
+    game: 'Falling Words',
+    other: 'Other or older entries'
 };
 
-// 2. Get Category Skills for Radar Chart
-// Returns array of { subject: 'CategoryName', A: proficiencyScore, fullMark: 100 }
-export const getCategorySkills = (vocabulary, categories) => {
-    const skills = {};
-
-    // Initialize categories
-    Object.keys(categories).forEach(key => {
-        skills[categories[key].name] = { total: 0, mastered: 0, totalLevel: 0, count: 0 };
-    });
-
-    // Add "Imported" if not present
-    if (!skills['Imported']) {
-        skills['Imported'] = { total: 0, mastered: 0, totalLevel: 0, count: 0 };
+export function collectionActivity(vocabulary, categories, now = Date.now()) {
+    const dates = new Map();
+    const groups = new Map();
+    const formats = {};
+    let touched = 0;
+    let returned = 0;
+    let attempts = 0;
+    for (const word of vocabulary) {
+        const entries = reviewHistory(word,now);
+        const tried = validAttempt(word.lastPracticed,now) || entries.length > 0;
+        const subject = Object.hasOwn(categories,word.category) ? categories[word.category].name : 'Imported';
+        const group = groups.get(subject) ?? { subject, total:0, tried:0 };
+        group.total++;
+        if (tried) {
+            group.tried++;
+            touched++;
+        }
+        groups.set(subject,group);
+        // Only consecutive dated events for this word can establish a gap.
+        if (entries.some((entry,i) => i>0 && entry.timestamp-entries[i-1].timestamp >= DAY)) returned++;
+        for (const entry of entries) {
+            const date = localDateKey(new Date(entry.timestamp));
+            dates.set(date,(dates.get(date) ?? 0)+1);
+            const format = Object.hasOwn(attemptLabels,entry.format) ? entry.format : 'other';
+            formats[format] = (formats[format] ?? 0) + 1;
+            attempts++;
+        }
     }
+    const topics = [...groups.values()].map(group => ({
+        ...group, percentage: Math.round(group.tried / group.total * 100)
+    }));
+    return { touched, returned, attempts, dates, formats, topics, total:vocabulary.length };
+}
 
-    vocabulary.forEach(word => {
-        const catName = categories[word.category]?.name || 'Imported';
-
-        if (!skills[catName]) {
-            skills[catName] = { total: 0, mastered: 0, totalLevel: 0, count: 0 };
-        }
-
-        skills[catName].count++;
-        skills[catName].totalLevel += (word.level || 1);
-
-        // Assume level 5 is "mastered"
-        if (word.level >= 5) {
-            skills[catName].mastered++;
-        }
-    });
-
-    return Object.keys(skills).map(key => {
-        const data = skills[key];
-        if (data.count === 0) return { subject: key, A: 0, fullMark: 100 };
-
-        // Score calculation: Combination of coverage (mastered/total) and average level?
-        // Let's maximize at 100.
-        // If average level is 5 -> 100 points.
-        const avgLevel = data.totalLevel / data.count;
-        const score = Math.min(100, Math.round((avgLevel / 5) * 100)); // Normalize to 100 based on level 5 target
-
-        return {
-            subject: key,
-            A: score,
-            fullMark: 100,
-            count: data.count
-        };
-    }).filter(s => s.count > 0).slice(0, 6); // Limit to top 6 categories for cleaner chart
-};
-
-// 3. Fluency Projection
-// Returns { currentWordCount, projectedDates: { A2: date, B1: date, B2: date }, velocity: words/week }
-export const predictFluency = (vocabulary) => {
-    const knownWords = vocabulary.filter(w => (w.level || 0) > 1).length; // Filter strictly "new" words
-
-    // Calculate velocity (words learning/mastered per week)
-    // Look at last 30 days history
-    const now = Date.now();
-    const thirtyDaysAgo = now - (30 * 24 * 60 * 60 * 1000);
-
-    const recentActivity = vocabulary.filter(w => w.addedAt > thirtyDaysAgo || w.reviewHistory?.some(r => r.timestamp > thirtyDaysAgo)).length;
-
-    // Crude estimate: words engaged with in last 30 days / 4 weeks
-    const velocityPerWeek = Math.max(1, recentActivity / 4);
-
-    const getDaysToGoal = (goal) => {
-        const remaining = Math.max(0, goal - knownWords);
-        return Math.ceil(remaining / (velocityPerWeek / 7));
-    };
-
-    const addDays = (days) => {
-        const d = new Date();
-        d.setDate(d.getDate() + days);
-        return d.toLocaleDateString(undefined, { month: 'short', year: 'numeric' });
-    };
-
-    return {
-        currentWordCount: knownWords,
-        velocity: Math.round(velocityPerWeek),
-        milestones: [
-            { level: 'A1', words: 500, date: knownWords >= 500 ? 'Achieved' : addDays(getDaysToGoal(500)) },
-            { level: 'A2', words: 1000, date: knownWords >= 1000 ? 'Achieved' : addDays(getDaysToGoal(1000)) },
-            { level: 'B1', words: 2000, date: knownWords >= 2000 ? 'Achieved' : addDays(getDaysToGoal(2000)) },
-            { level: 'B2', words: 4000, date: knownWords >= 4000 ? 'Achieved' : addDays(getDaysToGoal(4000)) }
-        ]
-    };
-};
+// The current week must include today. Local calendar boundaries keep
+// late-night practice on the same day as the learner's device.
+export function practiceCalendar(dates, now = Date.now()) {
+    const today = new Date(now);
+    const date = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 12);
+    date.setDate(date.getDate() - today.getDay() - 51*7);
+    return Array.from({length:52}, (_,week) =>
+        Array.from({length:week===51 ? today.getDay()+1 : 7}, () => {
+            const key = localDateKey(date);
+            const count = dates.get(key) ?? 0;
+            date.setDate(date.getDate()+1);
+            return { date:key, count, intensity: [0,5,15,30].filter(threshold=>count>threshold).length };
+        }));
+}

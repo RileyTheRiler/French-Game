@@ -46,9 +46,9 @@ for (const [i, scenario] of SURVIVAL_SCENARIOS.entries()) {
         await expect(page.locator('main')).toContainText(stage.message);
         await expect(page.locator('main')).toContainText(scenario.vocabulary[0].french);
         await fits(page);
+        await expect.poll(async () => (await saved(page)).xp).toBe(scenario.xpReward);
         const progress = await saved(page);
         expect(progress.survivalBest[scenario.id]).toBeUndefined();
-        expect(progress.xp).toBe(scenario.xpReward);
         expect(await page.evaluate(() => localStorage.getItem('lingolift.v1.fr'))).toBeNull();
         await button(page, 'Try again').click();
         await expect(current(page)).toHaveAttribute('data-scene', scenario.stages[0].id);
@@ -80,8 +80,9 @@ test('a hint that spends the last seconds ends the challenge and allows a timed 
     await choose(page, 'Pardon.');
     await choose(page, 'Merci beaucoup');
     await expect(page.getByRole('heading', { name: 'Mission complete!' })).toBeVisible();
+    // The result renders before ProgressContext writes the reward.
+    await expect.poll(async () => (await saved(page)).survivalBest.metro_strike ?? 0).toBeGreaterThan(0);
     const progress = await saved(page);
-    expect(progress.survivalBest.metro_strike).toBeGreaterThan(0);
     expect(progress.survivalBest.metro_strike).toBeLessThanOrEqual(85);
     await page.clock.fastForward(130000);
     await button(page, 'Choose another').click();
