@@ -97,3 +97,11 @@
 - Reconnected Enter to the active Conjugation Blitz form. Added an untimed option, pause for word inspection, accent entry and a chance to practise missed forms. Added 108 complete examples with audio in three tenses.
 - Restored the missing verb table cells and audio for the models. Removed duplicate distractors and corrected adjective placement and the choices before *homme*. Each mixed round covers all three drills without repeating the same exercise.
 - Updated 315 French audio entries, including words, pronoun and verb combinations, sentence examples and the adjective phrases.
+
+## French sentence practice
+
+- Restored the missing hint and explained all 22 grammar answers using a complete French model, translation and rule. The category accuracy calculation skips guided turns.
+- Made the fill-in and correction games playable by keyboard. Each round samples five different prompts, leaves time for corrections and plays the full sentence before the learner moves on.
+- Restored typing in Sentence Builder. Learners can alternate between tiles and a draft, insert accents, review a short grammar lesson or ask for a model. Fixed lost hint tokens, incorrect article suggestions, repeated scoring and delayed navigation after leaving a game.
+- Kept Speed Run and its five-second bonus. Reading a word's sounds or changing tabs pauses the clock.
+- Added 208 French clips and checks for the spoken examples, spelling, hint use, replay and phone layouts.

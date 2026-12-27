@@ -107,3 +107,11 @@ The French voice models one reading, with regional variation acknowledged. Breto
 The older Blitz input was outside its form, the timer could renew a turn after its deadline, and a zero-answer round reported a perfect game. Keep the timed game, its two-second bonus and the existing six verbs, three tenses and reward rate. Use one clock and pause it on inspection. Accept the requested verb form, the correct subject plus verb or the full model sentence. Review accents separately.
 
 Pattern Drills now uses curated noun and adjective pairs. For example, *le vieil homme* needs a special form before a silent h. Each option must be distinct and the target must remain available at every difficulty. Keep the original three modes, mixed rounds and the difficulty setting for table blanks. Count guided results separately.
+
+## French sentence practice
+
+A learner may offer a good translation that differs from the wording in one exercise. Sentence Builder explains that it asks for the model wording. It accepts straight or curly apostrophes, normalized accents, case and punctuation variants. A missing accent gets a specific correction. When the wording differs, offer a model for comparison. Reserve a grammar explanation for a pattern the checker recognizes. Keep this exercise out of placement.
+
+The previous typing branch read an obsolete difficulty flag. On a correct answer the old code started delayed transitions and could redirect someone who had already left. The revised turn keeps both drafts mounted in the same exercise state and discards them only on advancement. Untimed players choose when to move on. The timed round still starts at 60 seconds and adds five for a solution. Elapsed time is checked at submission. Word inspection or leaving the tab pauses the clock until the player chooses to resume.
+
+The previous grammar tip cleared its own button without displaying the rule. Show the rule where requested and keep that response out of the category accuracy calculation. A worked example remains available after every answer. A first-try count in the cloze or correction games separates guided completion from independent responses. Existing collection rewards are separate from bilingual proficiency evidence.

@@ -231,3 +231,34 @@ test('type a French verb form, hear the correction and inspect a completed table
     await press(button(page,'Close pronunciation'));
     await fits(page);
 });
+
+test('switch between taps and typing, inspect the article correction and reveal a grammar hint',async({page})=>{
+    await page.goto('/game/sentence-builder');
+    const chosen=page.getByRole('group',{name:'Your sentence'});
+    const pool=page.getByRole('group',{name:'Available words'});
+    await press(pool.getByRole('button').first());
+    await expect(chosen.getByRole('button')).toHaveCount(1);
+    await press(button(page,'Type my answer'));
+    const input=page.getByRole('textbox',{name:'Your French translation'});
+    await input.fill('la café');
+    await press(button(page,'Check answer'));
+    const lesson=page.getByRole('complementary',{name:'Grammar help'});
+    await expect(lesson).toContainText('le café');
+    await press(lesson.locator('[data-pronounce="café"]').first());
+    await expect(page.getByRole('dialog').locator('.pair').first()).toBeVisible();
+    await press(button(page,'Close pronunciation'));
+    await fits(page);
+    await press(button(page,'Use word tiles'));
+    await expect(chosen.getByRole('button')).toHaveCount(1);
+    await press(chosen.getByRole('button'));
+    await expect(chosen.getByRole('button')).toHaveCount(0);
+    await page.goto('/game/grammar');
+    await press(button(page,'Show hint'));
+    const card=page.locator('[data-question]');
+    await expect(card.getByRole('status')).toContainText('Guided practice');
+    await press(card.getByRole('group',{name:'Answer choices'}).getByRole('button').first());
+    await expect(button(page,'Next question')).toBeVisible();
+    await press(card.getByRole('button',{name:/Grammar Insight/i}));
+    await expect(card.getByRole('button',{name:/Deep Dive/})).toBeVisible();
+    await fits(page);
+});

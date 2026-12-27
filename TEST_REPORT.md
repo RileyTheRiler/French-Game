@@ -241,3 +241,9 @@ Vercel marked preview 8882368482 and Production 8882384479 successful for `1983d
 - Verified the catalog and pronunciation data against 5,869 French and 3,612 Spanish clips. All 9,481 decoded, about 203 minutes. Listened to *Vous allez bien ?*, *On se tutoie ?*, *Je le lui donne.*, *J’ai mangé une pomme.* and *Où est le musée ?*.
 - All 70 focused tests passed, then the expanded generator suite passed 5/5. The checks include all 22 grammar prompts, two-part negation, 30 sentence patterns, five distinct prompts per round, attached punctuation and one target per correction.
 - Three full Chromium rounds passed at 320 px. Exercised an incorrect answer, hint, corrected sentence, real MP3 playback with system speech unavailable, keyboard input, an explanation, difficulty, restart and axe scans. Nine attempts counted toward grammar category accuracy when one of ten questions used a hint.
+
+### Sentence Builder
+
+- The original free-form preference referenced a missing property. The page also started delayed redirects, used repeated clock intervals as elapsed time and split a question mark into a separate hint. Some article suggestions missed elision.
+- All 19 targeted tests passed. The simulated clock covers the boundary on the last millisecond, a delayed callback, reloading the deck during Speed Run and replay. Checked all 86 sentences against the grammar checker and typing rules, plus *l’homme*, *l’école*, *l’hôtel* and singular *un an*.
+- All four Chromium tests passed at 320 px. Finished a five-sentence round, preserved two drafts, played a model, corrected an article, switched back after three attempts and entered an accent. Checked the hint balance, pause during word inspection, resumption, expiry, reward and replay. Inspected screenshots of the tile and typing layouts. Axe scans on both passed.

@@ -9,12 +9,14 @@
 5. Visit the [French collection](https://french-game-beryl.vercel.app/french) for the restored challenges. Try [Survival Mode](https://french-game-beryl.vercel.app/survival-challenge) with or without a timer, [Memory Match](https://french-game-beryl.vercel.app/game/memory-match), [La Dictée](https://french-game-beryl.vercel.app/game/dictation) or [Explore France](https://french-game-beryl.vercel.app/culture-map). Use **Sounds** to inspect words inside choices.
 6. In [Sounds](https://french-game-beryl.vercel.app/sounds), choose French and compare *dix*, *dix minutes* and *dix heures*. Try [a graded reader](https://french-game-beryl.vercel.app/reading-room), [an interactive story](https://french-game-beryl.vercel.app/game/branching-story) or [a listening playlist](https://french-game-beryl.vercel.app/learn/podcast). In [Study](https://french-game-beryl.vercel.app/study-session), pick a topic to download just its audio.
 
+7. In [Sentence Builder](https://french-game-beryl.vercel.app/game/sentence-builder), choose **Type my answer** to write your own draft. Switch back to tiles for a clue. [Grammar Drill](https://french-game-beryl.vercel.app/game/grammar) explains each answer. Try it without a hint, then play the model. [Conjugation Blitz](https://french-game-beryl.vercel.app/game/conjugation-blitz) has an untimed option.
+
 ## Release status
 
 The live-site check runs against the public address and verifies the revision in `/release.json`. The [latest main run](https://github.com/RileyTheRiler/French-Game/actions/workflows/ci.yml?query=branch%3Amain) also checks the production build with Chromium and WebKit phone settings and desktop Firefox. The [test report](TEST_REPORT.md) records local results, browser issues and previous public releases.
 
 ## Next
 
-Verify the French collection’s grammar, fill-in, error spotting and sentence building exercises. Check that each question has a clear answer and learners can study feedback before continuing. Check speech, installation, recording and interrupted playback on physical iOS and Android devices. Arrange independent review of both languages, including dialect choices and the leap from guided listening to unscripted speech. Streaks and cross-device sessions are deferred. Learners can play without signing up.
+Check speech, installation, recording and interrupted playback on physical iOS and Android devices. Arrange independent review of both languages, including dialect choices and the leap from guided listening to unscripted speech. Streaks and cross-device sessions are deferred. Learners can play without signing up.
 
 [Backlog](ROADMAP.md) · [Narrative research](docs/NARRATIVE.md) · [Change log](CHANGELOG.md) · [Decisions](DECISIONS.md)

@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { appendFile } from 'node:fs/promises';
 import { setTimeout as wait } from 'node:timers/promises';
 import { chromium } from '@playwright/test';
+import { GRAMMAR_DRILLS, grammarExamples } from '../src/data/grammar.js';
+import { sentences } from '../src/systems/ExerciseGenerator.js';
 
 const repository = 'RileyTheRiler/French-Game';
 const team = 'rileys-projects-5252c03b';
@@ -167,6 +169,25 @@ async function checkGame(baseURL) {
         await page.goto('/game/dictation');
         await page.getByRole('button',{name:'Reveal sentence'}).click();
         await page.getByRole('heading',{name:'Guided practice'}).waitFor();
+        await page.goto('/game/grammar');
+        await page.getByRole('button', { name:'Show hint' }).click();
+        const card = page.locator('[data-question]');
+        await card.getByRole('status').filter({hasText:'Guided practice'}).waitFor();
+        const question = await card.getAttribute('data-question');
+        const {answer} = GRAMMAR_DRILLS.find(d => d.id === question);
+        await card.getByRole('group', {name:'Answer choices'}).getByRole('button', {name:answer, exact:true}).click();
+        await card.getByRole('heading', {name:'Correct with a hint'}).waitFor();
+        await card.getByRole('button', {name:'Hear ' + grammarExamples[question][0],exact:true}).waitFor();
+        await page.goto('/game/sentence-builder');
+        await page.getByRole('button', {name:'Type my answer'}).click();
+        const prompt = await page.locator('main h2').innerText();
+        const sentence = sentences.find(item => item.english === prompt);
+        const draft = page.getByRole('textbox', {name:'Your French translation'});
+        await draft.fill(sentence.french);
+        await draft.press('Enter');
+        await page.getByRole('button', {name:'Hear ' + sentence.french, exact:true}).waitFor();
+        await page.getByRole('button', {name:'Next sentence'}).click();
+        await page.getByText('Sentence 2 of 5',{exact:true}).waitFor();
         await page.goto('/reading-room');
         await page.locator('main button').filter({hasText:'Le petit lapin blanc'}).click();
         await page.evaluate(() => {
@@ -193,11 +214,11 @@ async function checkGame(baseURL) {
         await page.getByRole('button', { name:'Open Today’s weather' }).click();
         await playScene(page);
         assert.deepEqual(errors, []);
-        console.log('Verified French object selection, language switch, town map, deep links, IPA, The Paper Bird, a starting check, a bakery conversation, French text chat, a narrated French reader, a branching story, four classic games, French and Spanish scenes and Spanish course audio on', baseURL);
-        if (production) console.log('::notice title=Playable LingoLift::' + baseURL + ' passed French, Spanish, map, story, starting check, town conversation, French chat, regional map, Survival Mode, dictation, Memory Match, a narrated reader, a branching story, sound comparisons and bilingual scene playback');
+        console.log('Verified French object selection, language switch, town map, deep links, IPA, The Paper Bird, a starting check, a bakery conversation, French text chat, a narrated French reader, a branching story, four classic games, grammar hints, Sentence Builder, French and Spanish scenes and Spanish course audio on', baseURL);
+        if (production) console.log('::notice title=Playable LingoLift::' + baseURL + ' passed French, Spanish, map, story, starting check, town conversation, French chat, regional map, Survival Mode, dictation, Memory Match, grammar hints, Sentence Builder, a narrated reader, a branching story, sound comparisons and bilingual scene playback');
         if (process.env.GITHUB_STEP_SUMMARY) {
             await appendFile(process.env.GITHUB_STEP_SUMMARY,
-                'Verified [LingoLift](' + baseURL + ') in mobile Chrome, including the town map, The Paper Bird, starting check review, word navigation, a bakery conversation, French chat, the French challenges, reading, a spoken word with its meaning, a branching choice, two illustrated listening scenes, Spanish sound contrasts and direct routes.\n');
+                'Verified [LingoLift](' + baseURL + ') in mobile Chrome, including the town map, The Paper Bird, starting check review, word navigation, a bakery conversation, French chat, the French challenges, guided grammar, a French sentence submitted by keyboard, reading, a spoken word with its meaning, a branching choice, two illustrated listening scenes, Spanish sound contrasts and direct routes.\n');
         }
     } finally {
         await browser.close();
