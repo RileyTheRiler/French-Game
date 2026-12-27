@@ -89,12 +89,21 @@ async function checkGame(baseURL) {
         await page.getByRole('button', { name: 'Next', exact:true }).click();
         await page.locator('.story-fork button').filter({hasText:'Cruzar el puente'}).click();
         await page.locator('.ll-passage').filter({hasText:'¿Te puedo ayudar?'}).waitFor();
+        await page.locator('.ll-passage [data-pronounce]').first().click();
+        const dialog = page.getByRole('dialog');
+        await dialog.getByRole('button', { name: 'Next word' }).click();
+        await dialog.locator('.pair').first().waitFor();
+        await page.keyboard.press('Escape');
+        await page.goto('/sounds/practice?focus=r_rr');
+        await page.getByRole('button', { name: 'Hear the word' }).click();
+        await page.locator('.contrast-option:enabled').first().click();
+        await page.locator('.contrast-example[data-target=true] mark').waitFor();
         assert.deepEqual(errors, []);
         console.log('Verified French object selection, language switch, deep links, IPA, The Paper Bird and Spanish course audio on', baseURL);
-        if (production) console.log('::notice title=Playable LingoLift::' + baseURL + ' passed French, Spanish, story, pronunciation and audio checks');
+        if (production) console.log('::notice title=Playable LingoLift::' + baseURL + ' passed French, Spanish, story, sound comparisons and audio checks');
         if (process.env.GITHUB_STEP_SUMMARY) {
             await appendFile(process.env.GITHUB_STEP_SUMMARY,
-                'Verified [LingoLift](' + baseURL + ') in mobile Chrome, including The Paper Bird, Spanish audio and direct routes.\n');
+                'Verified [LingoLift](' + baseURL + ') in mobile Chrome, including The Paper Bird, word navigation, Spanish sound contrasts and direct routes.\n');
         }
     } finally {
         await browser.close();

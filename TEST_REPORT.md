@@ -106,3 +106,9 @@ The A1 unlock scenarios passed again alongside two complete C1 to C2 journeys. S
 158/158 unit and component tests passed after adding audible-span checks for quiet margins, internal pauses, silence and single clicks. The focused Chrome run passed 5/5 new coach tests and 5/5 existing speech tests. On the first run a broad canvas locator captured both the site background and the audio meter. The rerun targeted the audio meter and passed.
 
 Exercised complete coach, pair, rhythm and shadowing rounds at 360 px. Tested missing recognition, denied permission, cancellation, microphone permission granted after navigation, a live track on exit, silent MediaRecorder playback, clearing a phrase and browser dictation success and failure. A targeted axe scan passed on the prosody lab. Recordings and recognition callbacks in these checks use synthetic input. No live speech recognition service was contacted.
+
+### Inspecting words in context
+
+The word inspector suite passed 14/14 checks over two consecutive runs. A test initially read the answer list before the asynchronous route had mounted. It now waits for a visible word. Verified next and previous from keyboard and buttons, Escape focus return, no accidental submission while examining an answer, and active street and story signs. The 163 unit/component tests passed, including five additional liaison examples. The French and Spanish pack audits decoded 3,184 and 2,853 non-silent clips. ESLint reported 275 warnings, no errors.
+
+The build and two offline cases passed with added checks for contrasting French words and the original shadowing drill. The updated public verification script passed against the built app using Spanish story word navigation and a /ɾ/ versus /r/ listening round.

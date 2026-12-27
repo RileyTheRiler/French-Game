@@ -21,5 +21,5 @@ export default function Words({ children, lang = 'fr', interactive = true }) {
         </Fragment>);
         end = match.index + word.length;
     }
-    return <span lang={lang}>{tokens}{children.slice(end)}</span>;
+    return <span data-phrase="" lang={lang}>{tokens}{children.slice(end)}</span>;
 }

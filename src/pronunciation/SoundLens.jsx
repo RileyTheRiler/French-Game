@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AudioLines, X } from 'lucide-react';
+import { AudioLines, ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import SoundPanel from './SoundPanel';
 import { wordPattern } from './analyze';
@@ -24,9 +24,17 @@ function textAtPointer(event) {
     }
 }
 
-function Popover({ entry, close, hold, leave }) {
+function neighbours(element) {
+    const line = element.closest?.('[data-phrase]');
+    if (!line) return null;
+    const words = [...line.querySelectorAll('[data-pronounce]')];
+    return words.length>1 ? {words,index:words.indexOf(element)} : null;
+}
+
+function Popover({ entry, close, hold, leave, move }) {
     const box = useRef(null);
     const { target, word, lang, next, pinned } = entry;
+    const line = neighbours(target);
     useEffect(() => {
         const element = box.current;
         function place() {
@@ -58,6 +66,13 @@ function Popover({ entry, close, hold, leave }) {
         }}>
         <button className="sound-close" type="button" aria-label="Close pronunciation" onClick={() => close(true)}><X /></button>
         <SoundPanel key={word + lang + next} word={word} lang={lang} next={next} />
+        {line && <div className="sound-navigate">
+            <button type="button" aria-label="Previous word" aria-keyshortcuts="ArrowLeft"
+                disabled={line.index===0} onClick={()=>move(-1)}><ArrowLeft size={17}/> Previous</button>
+            <span>{line.index+1} / {line.words.length}</span>
+            <button type="button" aria-label="Next word" aria-keyshortcuts="ArrowRight"
+                disabled={line.index===line.words.length-1} onClick={()=>move(1)}>Next <ArrowRight size={17}/></button>
+        </div>}
     </aside>, document.body);
 }
 
@@ -66,11 +81,27 @@ export default function SoundLens({ lang = 'fr', legacy = false, enabled = false
     const [entry, setEntry] = useState(null);
     const [inspect, setInspect] = useState(false);
     const timer = useRef(null);
+    const pending = useRef(null);
     const active = legacy ? inspect : enabled;
-    const hold = () => clearTimeout(timer.current);
+    function hold() {
+        clearTimeout(timer.current);
+        pending.current=null;
+    }
+    function move(direction) {
+        const line = entry && neighbours(entry.target);
+        if (!line) return;
+        const target = line.words[line.index+direction];
+        if (!target) return;
+        hold();
+        target.scrollIntoView({block:'nearest',inline:'nearest'});
+        setEntry({...entry, target, word:target.dataset.pronounce, next:target.dataset.next, pinned:true});
+    }
     function close(restore) {
         hold();
-        if (restore === true) entry?.target.focus({ preventScroll: true });
+        if (restore === true) {
+            const button = entry?.target.closest?.('button,[tabindex]') ?? entry?.target;
+            button?.focus?.({ preventScroll:true });
+        }
         setEntry(null);
     }
     function leave(event) {
@@ -79,10 +110,11 @@ export default function SoundLens({ lang = 'fr', legacy = false, enabled = false
         if (!entry?.pinned) timer.current = setTimeout(() => setEntry(null), 360);
     }
     useEffect(() => {
-        function resolve(event) {
+        function resolve(event, includeButton=false) {
             const target = event.target;
             if (!target.closest || target.closest('.sound-popover, [data-lens-control], input, textarea, select')) return;
-            const marked = target.closest('[data-pronounce]');
+            const marked = target.closest('[data-pronounce]') || (active && includeButton ?
+                target.closest('button')?.querySelector('[data-pronounce]') : null);
             const word = marked?.dataset.pronounce ||
                 (active && (legacy || target.closest('[lang="fr"], [lang="es"]')) && textAtPointer(event));
             if (!word) return;
@@ -92,16 +124,25 @@ export default function SoundLens({ lang = 'fr', legacy = false, enabled = false
         function hover(event) {
             if (event.pointerType !== 'mouse' || entry?.pinned) return;
             const hit = resolve(event);
-            if (!hit) return;
+            if (!hit) {
+                if (event.type==='pointermove' && pending.current) hold();
+                return;
+            }
+            if (pending.current?.target===hit.target && pending.current?.word===hit.word) return;
             hold();
             if (entry?.target !== hit.target || entry.word !== hit.word) {
-                timer.current = setTimeout(() => setEntry({ ...hit, pathname }), 300);
+                pending.current=hit;
+                timer.current = setTimeout(() => {
+                    pending.current=null;
+                    if(hit.target.isConnected) setEntry({ ...hit, pathname });
+                },300);
             }
         }
         function click(event) {
-            if (event.target.closest('.sound-popover, [data-lens-control]')) return;
+            if (event.target.closest('.sound-popover')) return;
             hold();
-            const hit = resolve(event);
+            if (event.target.closest('[data-lens-control]')) return setEntry(null);
+            const hit = resolve(event,true);
             if (!hit || (!active && hit.target.tagName !== 'BUTTON')) {
                 setEntry(null);
                 return;
@@ -111,7 +152,15 @@ export default function SoundLens({ lang = 'fr', legacy = false, enabled = false
             setEntry({ ...hit, pathname, pinned: true });
         }
         function escape(event) {
-            if (event.target.matches?.('button[data-pronounce]') && ['Enter', ' '].includes(event.key)) {
+            if (entry && event.target.closest?.('.sound-popover') && ['ArrowLeft','ArrowRight'].includes(event.key)) {
+                event.preventDefault();
+                event.stopPropagation();
+                move(event.key==='ArrowLeft'?-1:1);
+                return;
+            }
+            const wordButton=event.target.matches?.('button[data-pronounce]') ||
+                (active && event.target.matches?.('button') && event.target.querySelector('[data-pronounce]'));
+            if (wordButton && ['Enter', ' '].includes(event.key)) {
                 event.preventDefault();
                 event.stopPropagation();
                 if (!event.repeat) event.target.click();
@@ -125,11 +174,13 @@ export default function SoundLens({ lang = 'fr', legacy = false, enabled = false
             else onToggle?.();
         }
         document.addEventListener('pointerover', hover);
+        if (active && legacy) document.addEventListener('pointermove', hover);
         document.addEventListener('pointerout', leave);
         document.addEventListener('click', click, true);
         document.addEventListener('keydown', escape, true);
         return () => {
             document.removeEventListener('pointerover', hover);
+            document.removeEventListener('pointermove', hover);
             document.removeEventListener('pointerout', leave);
             document.removeEventListener('click', click, true);
             document.removeEventListener('keydown', escape, true);
@@ -141,6 +192,6 @@ export default function SoundLens({ lang = 'fr', legacy = false, enabled = false
             title="Inspect the pronunciation of French words" onClick={() => { close(); setInspect(!active); }}>
             <AudioLines size={18} /> {active ? 'Done' : 'Sounds'}
         </button>}
-        {entry && entry.pathname === pathname && <Popover entry={entry} close={close} hold={hold} leave={leave} />}
+        {entry && entry.pathname === pathname && <Popover entry={entry} close={close} hold={hold} leave={leave} move={move} />}
     </>;
 }

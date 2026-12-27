@@ -9,8 +9,10 @@
 - [ ] Deferred · Cross-device sessions, world save transfers and streak features. Local progress remains available.
 - [x] P1 · Test full story progression, both advanced story branches and late-game navigation.
 - [x] P1 · Link grapheme and sound patterns to listening and comparison in both languages.
-- [ ] P1 · Cover the word inspector in world signs, answer buttons and keyboard navigation.
+- [x] P1 · Cover the word inspector in world signs, answer buttons and keyboard navigation.
 - [x] P1 · Repair recordings, feedback and mobile controls in the original speech games.
+- [ ] P1 · Fix automatic microphone activation and unavailable speech in the original voice call.
+- [ ] P1 · Add people to meet in the street, with practical choices in both languages and a chance to repair misunderstandings.
 - [ ] P2 · Expand independent bilingual editorial review and learner testing.
 
 ## Playable

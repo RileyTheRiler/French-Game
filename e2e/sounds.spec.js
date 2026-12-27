@@ -65,3 +65,67 @@ test('lookup shows silent spellings, alternate words and malformed input',async 
     await search.press('Enter');
     await expect(page.locator('.ll-lookup .sound-heading')).toContainText('/esˈtoi/');
 });
+
+test('inspect a sentence with the keyboard, walk both ways and return focus',async({page})=>{
+    const errors=[];
+    page.on('pageerror',error=>errors.push(error.message));
+    await page.goto('/story/A1');
+    const first=page.locator('[data-pronounce="À"]').first();
+    await first.focus();
+    await page.keyboard.press('Enter');
+    const dialog=page.getByRole('dialog');
+    await expect(dialog).toHaveAccessibleName('Pronunciation of À');
+    await expect(dialog.getByRole('button',{name:'Previous word'})).toBeDisabled();
+    await page.keyboard.press('ArrowRight');
+    await expect(dialog).toHaveAccessibleName('Pronunciation of la');
+    await dialog.getByRole('button',{name:'Next word'}).click();
+    await expect(dialog).toHaveAccessibleName('Pronunciation of boulangerie');
+    await page.keyboard.press('ArrowLeft');
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.ll-passage [data-pronounce="la"]').first()).toBeFocused();
+    expect(errors).toEqual([]);
+});
+
+test('keyboard inspection of a response never submits it or loses focus',async({page})=>{
+    await page.goto('/practice/talk');
+    const answer=page.locator('.ll-choice').first();
+    const words=answer.locator('[data-pronounce]');
+    await expect(words.first()).toBeVisible();
+    const [first,second]=await words.allTextContents();
+    await page.locator('[data-lens-control]').click();
+    await answer.focus();
+    await page.keyboard.press('Enter');
+    const dialog=page.getByRole('dialog');
+    await expect(dialog).toHaveAccessibleName('Pronunciation of '+first);
+    if(second){
+        await page.keyboard.press('ArrowRight');
+        await expect(dialog).toHaveAccessibleName('Pronunciation of '+second);
+    }
+    await page.keyboard.press('Escape');
+    await expect(answer).toBeFocused();
+    await expect(page.locator('.ll-feedback')).toHaveCount(0);
+    await page.keyboard.press('Escape');
+    await page.keyboard.press('Enter');
+    await expect(page.locator('.ll-feedback')).toBeVisible();
+});
+
+test('the current street sign and the illustrated story support sound lookup',async({page})=>{
+    await page.setViewportSize({width:390,height:810});
+    await page.goto('/');
+    for(const word of ['ball','milk','teddy bear','book','apple']) {
+        await page.getByRole('button',{name:word,exact:true}).click();
+        if (word!=='apple') await page.getByRole('button',{name:'Next',exact:true}).click();
+    }
+    await page.getByRole('button',{name:'Go outside'}).click();
+    const sign=page.locator('.ll-sign');
+    await expect(sign).toHaveCount(1);
+    await sign.click();
+    await expect(page.getByRole('dialog')).toHaveAccessibleName('Pronunciation of Boulangerie');
+    await page.keyboard.press('Escape');
+    await page.locator('.bird-invite').click();
+    await page.getByLabel('Learning language').selectOption('es');
+    await expect(sign).toHaveText('Panadería');
+    await sign.click();
+    await expect(page.getByRole('dialog')).toHaveAccessibleName('Pronunciation of Panadería');
+    await expect(page.getByRole('dialog').locator('[data-stress=true] b')).toHaveText('í');
+});

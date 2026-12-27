@@ -57,7 +57,7 @@ function Layout() {
         <div className="ll-app" data-inspect={inspect}>
             <a href="#main" className="ll-skip">Skip to activity</a>
             <Header />
-            <SoundLens key={lang} lang={lang} enabled={inspect} onToggle={toggle}/>
+            <SoundLens key={lang+pathname} lang={lang} enabled={inspect} onToggle={toggle}/>
             <main id="main" ref={main} tabIndex={-1} className="ll-main ll-wrap">
                 {installation.offline && <p className="ll-warning" role="status">Offline · Your progress stays on this device. Saved audio is available.</p>}
                 {error && <p className="ll-warning" role="alert">{error}</p>}

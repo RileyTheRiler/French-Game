@@ -67,10 +67,10 @@ function Roof({ index, roof }) {
     </g>;
 }
 
-export default function Block({ index, lang }) {
+export default function Block({ index, lang, interactive=true }) {
     const wall = ['#f3bd7d','#ffcf8a','#f8ac8a','#f4dbac','#ef9c74','#e7b477','#bd584e'][index];
     const roof = ['#a84636','#446774','#39736b','#2a5a68','#405b63','#468789','#7f414c'][index];
-    return <svg className="ll-building" viewBox="0 0 460 380" aria-hidden="true">
+    return <svg className="ll-building" viewBox="0 0 460 380" aria-hidden={!interactive}>
         <path d="M0 104H51V125H109V89H355V115H405V97H460V282H0Z" fill="#a4c4ac"/>
         <rect y="263" width="460" height="118" fill="#e9c8a0"/>
         <path d="M0 302H460" stroke="#cb9672" strokeWidth="8"/>
@@ -91,7 +91,10 @@ export default function Block({ index, lang }) {
         <Roof index={index} roof={roof}/>
         <rect x="108" y="117" width="244" height="42" rx="12" fill="#a05636" opacity=".35"/>
         <rect x="108" y="113" width="244" height="42" rx="10" fill="#fff5d7" stroke="#e6b16a" strokeWidth="4"/>
-        <text x="230" y="143" textAnchor="middle" fill="#2e554b" fontFamily="Fraunces,serif" fontSize="27" fontWeight="700">{signs[lang][index]}</text>
+        {interactive ? <foreignObject x="106" y="102" width="248" height="64">
+            <button type="button" lang={lang} data-pronounce={signs[lang][index]}
+                aria-haspopup="dialog" className="ll-sign sound-word">{signs[lang][index]}</button>
+        </foreignObject> : <text x="230" y="143" textAnchor="middle" fill="#2e554b" fontFamily="Fraunces,serif" fontSize="27" fontWeight="700">{signs[lang][index]}</text>}
         {(index===1 || index===2) && <Canopy market={index===2}/>}
         <Tree x={43}/>
         <path d="M416 278V168M409 265H423M402 278H430" stroke="#345057" strokeWidth="8"/>

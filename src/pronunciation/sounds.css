@@ -43,3 +43,6 @@
 .sound-comparisons button { display:inline-flex; align-items:center; gap:5px; min-height:38px; padding:6px 10px; color:#164940; background:#edf4ec; border-radius:12px }
 .sound-comparisons button:hover { background:#d8ece3 }
 .sound-comparisons b { font-weight:800; text-decoration:underline 2px #d8753b; text-underline-offset:3px }
+.sound-navigate { display:flex; align-items:center; justify-content:space-between; padding-top:10px; margin-top:13px; border-top:1px solid #dbe7e1; font-size:.83rem; font-weight:730; color:#405f57 }
+.sound-navigate button { display:flex; align-items:center; gap:5px; min-height:42px; padding:6px 9px; border-radius:12px; color:#185749; cursor:pointer; background:#edf4ec }
+.sound-navigate button:disabled { background:transparent; color:#66716d; cursor:default }

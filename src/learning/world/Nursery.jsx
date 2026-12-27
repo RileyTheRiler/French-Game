@@ -88,7 +88,7 @@ export default function Nursery({ goOut }) {
             {!picked ? <><Hand size={19}/><span>Tap a picture to crawl to it<span className="ll-keys"> or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span>.</span></> : <>
                 <div role="status">
                     {grew ? <><strong>First steps!</strong> You can walk to the bakery.</> :
-                        <><strong>{correct ? (lang === 'fr' ? 'Bravo!' : '¡Muy bien!') : 'Look again.'}</strong>{' '}
+                        <><strong>{correct ? <Line>{lang === 'fr' ? 'Bravo!' : '¡Muy bien!'}</Line> : 'Look again.'}</strong>{' '}
                             {!correct && <>That’s <Line>{picked.answer}</Line>. </>}
                             <Line>{target.answer}</Line> = {target.meaning}.</>}
                 </div>

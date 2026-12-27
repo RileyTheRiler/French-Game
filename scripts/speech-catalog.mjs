@@ -67,6 +67,10 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
             ...prosodyDrills.map(item=>item.text));
     }
     appendBatch();
+    if (lang==='fr') {
+        add('mes yeux','neuf heures','neuf ans','comment allez-vous','quand il','quand est-ce','Bravo');
+        appendBatch();
+    }
     const list = [...unique.values()];
     writeFileSync(join(process.argv[2], lang+'.json'),JSON.stringify(list,null,2));
     console.log(lang,list.length,'clips');

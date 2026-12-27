@@ -127,7 +127,7 @@ export default function Street({ place, visit }) {
                 <div className="ll-clouds" aria-hidden="true" />
                 <div className="ll-blocks" style={{ transform:`translateX(${-100*(stop+.5)/stages.length}%)`,
                     transitionDuration: (journey?.duration || 0)+'ms' }}>
-                    {stages.map((s,i) => <Block key={s.name} index={i} lang={lang}/>)}
+                    {stages.map((s,i) => <Block key={s.name} index={i} lang={lang} interactive={place===i && !journey}/>)}
                 </div>
                 <div className="ll-road" onPointerDown={moveOnStreet} aria-hidden="true">
                     <div className={'ll-walker' + (vehicle ? ' with-' + vehicleType : '')} style={{ left:(50+offset)+'%' }}>

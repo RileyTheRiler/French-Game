@@ -133,14 +133,20 @@ export function liaison(word, next, parts) {
     if (!next) return;
     const neighbour = next.toLowerCase();
     if (!/^[aàâæeéèêëiîïoôœuùûü]/.test(neighbour) &&
-        !/^h(abit|eure|omm|ôt|ôp|iver|orair|istoire|ier|umain|onnêt)/.test(neighbour)) return;
+        !/^(y|yeux)$/.test(neighbour) && !/^h(abit|eure|omm|ôt|ôp|iver|orair|istoire|ier|umain|onnêt)/.test(neighbour)) return;
     if (/^(oui|onze|huit|ouistiti)/.test(neighbour)) return;
     const lower = word.toLowerCase();
-    const sound = /^(les|mes|tes|ses|ces|des|nos|vos|aux|leurs|deux|trois|ils|elles|nous|vous|très)$/.test(lower)
+    const joinsWithT = lower==='quand' || lower==='comment' && /^allez(?:[-‐‑]vous)?$/.test(neighbour);
+    const timeOrAge = lower==='neuf' && /^(heures?|ans?)$/.test(neighbour);
+    const sound = joinsWithT ? 't' : timeOrAge ? 'v' : /^(les|mes|tes|ses|ces|des|nos|vos|aux|leurs|deux|trois|ils|elles|nous|vous|très)$/.test(lower)
         ? 'z' : /^(on|en|un|mon|ton|son)$/.test(lower) ? 'n' : null;
     if (!sound) return;
     const last = parts.at(-1);
-    if (last.letters.toLowerCase() === 'es' && !last.sound) {
+    if (timeOrAge) {
+        last.sound = 'v';
+        last.sounds = ['v'];
+        last.link = true;
+    } else if (last.letters.toLowerCase() === 'es' && !last.sound) {
         last.letters = last.letters[0];
         parts.push({ letters:word.at(-1), sound, sounds:[sound], link:true });
     } else {

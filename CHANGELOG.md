@@ -32,3 +32,4 @@
 - Repaired the original French minimal-pair list and linked its drill to the same engine. Added model clips for the older pronunciation material. A speech-recognition service is optional and labelled separately from device-only recording.
 - Repaired the older French pronunciation coach, shadowing, prosody and rhythm modes. Replaced elapsed button time and transcript-derived accent grades with real audio playback, optional dictation and an approximate audible duration. Preserved collection rewards separately.
 - Fixed missing playback, phone control widths, repeated end rewards and a microphone remaining active after leaving a drill.
+- Made street signs and story signs inspectable. Added sentence navigation with arrow keys and controls inside the pronunciation panel. Included the special /v/ in “neuf heures” and links in “les yeux” and “comment allez-vous”.

@@ -35,6 +35,8 @@ describe('in-course sound coverage', () => {
         expect(analyzeWord(word,lang).ipa).toBe(ipa);
     });
     it.each([
+        ['les','yeux','lez','z'],['neuf','heures','nœv','v'],['neuf','ans','nœv','v'],
+        ['comment','allez-vous','kɔmɑ̃t','t'],['quand','il','kɑ̃t','t'],
         ['les','amis','lez','z'],['elles','ont','ɛlz','z'],['vous','aimez','vuz','z'],
         ['deux','heures','døz','z'],['un','ami','œ̃n','n'],['son','école','sɔ̃n','n']
     ])('marks common obligatory liaison in %s %s',(word,next,ipa,sound)=>{

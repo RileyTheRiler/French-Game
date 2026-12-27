@@ -72,4 +72,11 @@ test('optional course packs can be saved, verified and used offline',async({page
     await page.locator('[data-pronounce=Les]').click();
     await page.getByRole('dialog').getByRole('button',{name:'Slowly',exact:true}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(2);
+    await page.goto('/sounds/practice?focus=s_z');
+    await page.getByRole('button',{name:'Hear the word'}).click();
+    await expect(page.locator('.contrast-option:enabled')).toHaveCount(2);
+    await page.goto('/pronunciation');
+    await page.getByRole('button',{name:'Shadow',exact:true}).click();
+    await page.getByRole('button',{name:'Listen',exact:true}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
 });

@@ -3,8 +3,10 @@
 .ll-clouds { position:absolute; inset:0; background:radial-gradient(ellipse at 30% 10%,#fff9dc 0 6%,transparent 6.5%),radial-gradient(ellipse at 22% 15%,#fff9dc 0 9%,transparent 9.5%),radial-gradient(circle at 84% 16%,#ffdfa2 0 34px,transparent 35px) }
 .ll-blocks { display:flex; position:absolute; left:50%; bottom:0; width:max-content; height:93%; transition-property:transform; transition-timing-function:ease-in-out }
 .ll-building { flex:none; height:100%; width:auto; aspect-ratio:460/380; margin-right:-.5px }
+.ll-sign.sound-word { width:100%; height:100%; text-align:center; color:#2e554b; font:700 27px/1 Fraunces,Georgia,serif; border-radius:12px }
+.ll-sign.sound-word:focus-visible { outline-offset:-6px }
 .ll-route { position:absolute; top:4%; left:3%; padding:6px 15px; border-radius:30px; background:#fffdefed; font-size:.84rem; font-weight:800; box-shadow:var(--ll-shadow) }
-.ll-road { position:absolute; inset:40% 0 0; cursor:crosshair; user-select:none }
+.ll-road { position:absolute; inset:48% 0 0; cursor:crosshair; user-select:none }
 .ll-walker { position:absolute; bottom:5%; transition:left .42s ease-in-out; transform:translateX(-50%); width:107px; pointer-events:none }
 .ll-walker>.character { width:100% }
 .ll-walker>div { position:absolute; width:150%; bottom:-1%; left:-25% }
