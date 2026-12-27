@@ -174,3 +174,9 @@ Vercel marked preview 8882368482 and Production 8882384479 successful for `1983d
 - All three offline scenarios passed. They included a French starting review and the Spanish sound game after a download interruption and resume. The original interruption test expected an alert. The accessible UI uses a status for the recoverable message, so the test now queries that status. The local release check and all four Chromium phone cases passed against the built game.
 - The first Chromium run passed 163 of 165. A separate browser command to exit a bakery chat sometimes arrived after the reply was delivered. The revised test exits in the same browser task and advances the clock through the reply. It passed repeated checks.
 - At 320 px the sound panel could overlap its trigger. An event trace confirmed that removing the panel sent another pointer event to the underlying word without any movement. The panel now stays closed until pointer movement or explicit selection. Both spelling tests verify dismissal past the hover delay. All six targeted correction, cancellation and keyboard cases passed. The hosted run checks the complete set again.
+
+### First-frame contrast and keyboard update
+
+- Vercel completed preview 8883519378 and production 8883533777 for `99cd6a8`. [CI run 52130549385](https://github.com/RileyTheRiler/French-Game/actions/runs/52130549385) caught two contrast failures during the simultaneous fades on the chat log and its first message. It also caught one first-attempt failure when a late focus change landed on a different toy after the player moved focus.
+- Removed the fades on active messages and their containers. The nursery now moves focus synchronously with the new choices. The same automated accessibility rules and keyboard assertions are retained.
+- The two chat scans and the keyboard regression passed five times each in Chromium, 15 of 15.

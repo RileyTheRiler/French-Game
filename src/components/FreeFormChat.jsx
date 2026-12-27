@@ -203,7 +203,7 @@ const ChatMessage = ({ message, isNew }) => {
     if (isSystem) {
         return (
             <motion.div
-                initial={isNew ? { opacity: 0, y: 5 } : false}
+                initial={isNew ? { y: 5 } : false}
                 animate={{ opacity: 1, y: 0 }}
                 className="flex justify-center py-2"
             >
@@ -216,7 +216,7 @@ const ChatMessage = ({ message, isNew }) => {
 
     return (
         <motion.div
-            initial={isNew ? { opacity: 0, y: 10, scale: 0.95 } : false}
+            initial={isNew ? { y: 10 } : false}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}
         >
@@ -474,12 +474,13 @@ const FreeFormChat = () => {
                     {/* Chat Area */}
                     <div className="flex-1 flex flex-col min-w-0">
                         <Card
+                            initial={false}
                             role="log"
                             aria-label="Chat"
                             className="max-h-[45dvh] min-h-44 overflow-y-auto p-3 sm:p-4 space-y-4 bg-slate-950/40 border-white/10"
                         >
                             {messages.map((msg, idx) => (
-                                <ChatMessage key={idx} message={msg} isNew={idx === messages.length - 1} />
+                                <ChatMessage key={idx} message={msg} isNew={idx > 0 && idx === messages.length - 1} />
                             ))}
 
                             {/* Typing indicator */}
