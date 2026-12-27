@@ -126,3 +126,14 @@ All 28 town data tests passed, including reachability from the start, a terminat
 - 29/29 focused browser tests passed. Completed one path in every scene with French desktop and 360 px Spanish views. Tested repair, typing, 320 px width, switching languages, optional dictation, transcript editing, unsupported audio, collection rewards, keyboard word inspection and a return to town. Browser dictation used a test double. A subset of four accessibility scans passed including an advanced entry, the bakery, the call and the library.
 - Local release check passed on the built app including a complete Spanish order at the bakery. Both offline checks passed, covering uncached dialogue text and downloaded audio for a French theatre rehearsal and the original restaurant call. Dialogue data tests reached 165 distinct paths through 172 resident lines across the two languages.
 - All 191 unit and component checks passed. ESLint reported no errors and 269 warnings, concentrated in the legacy collection.
+
+### Public town release
+
+All 132 local browser cases passed for `7b2b3bc`. A separate sweep of 51 original routes with a 390 px viewport and external resources blocked detected no runtime errors or width overflows at entry. Vercel completed preview 8882131238 and production 8882151710. [GitHub Actions 52119078563](https://github.com/RileyTheRiler/French-Game/actions/runs/52119078563) checked the commit on the public alias and played the Spanish bakery order through to the end.
+
+### Original French dialogue and free chat
+
+- 21/21 Chromium cases passed. Completed all eight original scripted scenarios, tried each of nine free chat prompts and checked a correction, accent keys, a rapid double tap, backing out during a pending reply, and retrying without duplicate credit. Two targeted axe scans found no violations in the active chats.
+- 13/13 chat unit cases passed across the nine sets of language cues, including early farewells, reservation follow-ups, preventive checks on spurious grades and targeted French wording suggestions.
+- Nine missing word alignments surfaced on the first pronunciation run. Added readings and reran all 28 checks successfully, including those names and inflections. The three clip inventory checks passed. The audio audit decoded 3,873 French clips (82.12 minutes) and 3,203 Spanish clips (88.31 minutes).
+- Older chat results could store null values for two computed averages. The 18 collection storage and progress tests passed, including recovery of this specific shape, preservation of unrelated and custom fields, and refusal to overwrite malformed data.

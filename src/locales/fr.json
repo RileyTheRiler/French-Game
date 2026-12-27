@@ -43,7 +43,7 @@
             },
             "roleplay": {
                 "title": "Jeu de Rôle",
-                "desc": "Scénarios réels avec IA."
+                "desc": "Entraînez-vous à dialoguer dans des situations du quotidien."
             },
             "story_mode": {
                 "title": "Mode Histoire",
@@ -55,7 +55,7 @@
             },
             "pronunciation": {
                 "title": "Prononciation",
-                "desc": "Maîtrisez votre accent avec l'IA."
+                "desc": "Enregistrez une phrase et comparez-la au modèle."
             },
             "grammar": {
                 "title": "Bibliothèque Grammaire",

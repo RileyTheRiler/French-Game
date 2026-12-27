@@ -43,7 +43,7 @@
             },
             "roleplay": {
                 "title": "Roleplay",
-                "desc": "Real-world scenarios with AI."
+                "desc": "Practise branching everyday conversations."
             },
             "story_mode": {
                 "title": "Story Mode",
@@ -55,7 +55,7 @@
             },
             "pronunciation": {
                 "title": "Prononciation",
-                "desc": "Master your French accent with AI feedback."
+                "desc": "Record a phrase and compare it with a model."
             },
             "grammar": {
                 "title": "Grammar Library",

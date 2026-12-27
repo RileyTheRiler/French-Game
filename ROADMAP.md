@@ -13,7 +13,7 @@
 - [x] P1 · Repair recordings, feedback and mobile controls in the original speech games.
 - [x] P1 · Fix automatic microphone activation and unavailable speech in the original voice call.
 - [x] P1 · Add people to meet in the street, with practical choices in both languages and a chance to repair misunderstandings.
-- [ ] P1 · Stop duplicate submissions, misleading scores and stale callbacks in the older French text chats.
+- [x] P1 · Stop duplicate submissions, misleading scores and stale callbacks in the older French text chats.
 - [ ] P2 · Expand independent bilingual editorial review and learner testing.
 
 ## Playable

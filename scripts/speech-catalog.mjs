@@ -1,5 +1,6 @@
 // Generate a list of public course strings only. User input, private decks,
 // microphone recordings and language records do not enter the speech pack.
+import { freeChatLines } from '../src/data/conversationReplies.js';
 import { french } from '../src/learning/data/fr.js';
 import { spanish } from '../src/learning/data/es.js';
 import { firstWords } from '../src/learning/data/first.js';
@@ -74,6 +75,10 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     }
     add(...townLines(lang));
     appendBatch();
+    if (lang==='fr') {
+        add(...freeChatLines());
+        appendBatch();
+    }
     const list = [...unique.values()];
     writeFileSync(join(process.argv[2], lang+'.json'),JSON.stringify(list,null,2));
     console.log(lang,list.length,'clips');

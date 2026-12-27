@@ -283,7 +283,7 @@ const MainMenu = () => {
         {
             id: 'freeChat',
             title: 'Free Conversation',
-            description: 'Practice real conversations with AI partners',
+            description: 'Write your own replies to local characters',
             icon: MessageCircle,
             color: 'text-fuchsia-400',
             borderColor: 'border-l-fuchsia-500',
@@ -473,7 +473,7 @@ const MainMenu = () => {
         {
             id: 'voiceCall',
             title: 'Phone Call Simulation',
-            description: 'Voice-only practice with AI',
+            description: 'Listen, dictate or choose replies',
             icon: Phone,
             color: 'text-green-400',
             borderColor: 'border-l-green-500',

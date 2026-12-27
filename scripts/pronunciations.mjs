@@ -31,7 +31,8 @@ function collect(dir) {
 }
 collect('src');
 // Retain readings from previous French collections for returning decks.
-for (const word of ['boite','brise','chienne','sache','vise','voile','guides','observe','permissions']) {
+for (const word of ['boite','brise','chienne','sache','vise','voile','guides','observe','permissions',
+    'considéré','différemment','estimation','facile','intéressante','minus','modèles','passera','voyager']) {
     if (dictionary.has(word)) entries[word] = dictionary.get(word).join('|');
 }
 const words = Object.keys(entries).sort();

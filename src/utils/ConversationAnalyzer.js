@@ -1,377 +1,203 @@
-/**
- * ConversationAnalyzer - Analyzes free-form conversation transcripts
- * for fluency, vocabulary range, accuracy, and communication success.
- */
-
-// Common French words to exclude from vocabulary complexity analysis
-const STOP_WORDS = new Set([
-    'je', 'tu', 'il', 'elle', 'on', 'nous', 'vous', 'ils', 'elles',
-    'le', 'la', 'les', 'un', 'une', 'des', 'du', 'de', 'à', 'au', 'aux',
-    'et', 'ou', 'mais', 'donc', 'or', 'ni', 'car', 'que', 'qui', 'quoi',
-    'ce', 'ça', 'cela', 'ceci', 'c\'est', 'est', 'sont', 'suis', 'es', 'êtes',
-    'a', 'ai', 'as', 'ont', 'avons', 'avez', 'avoir', 'être',
-    'ne', 'pas', 'plus', 'jamais', 'rien', 'personne',
-    'oui', 'non', 'très', 'bien', 'mal', 'aussi', 'encore',
-    'dans', 'sur', 'sous', 'avec', 'sans', 'pour', 'par', 'en',
-    'mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'son', 'sa', 'ses',
-    'notre', 'votre', 'leur', 'leurs', 'ce', 'cette', 'ces'
-]);
-
-// Common grammar error patterns to detect
-const GRAMMAR_PATTERNS = [
-    {
-        id: 'article_gender',
-        pattern: /\ble\s+(baguette|table|chaise|maison|voiture|fenêtre|porte|ville|rue|place)\b/gi,
-        correction: 'la',
-        message: 'Use "la" for feminine nouns'
-    },
-    {
-        id: 'article_gender_masc',
-        pattern: /\bla\s+(livre|pain|fromage|café|thé|vin|jardin|magasin|marché|bureau)\b/gi,
-        correction: 'le',
-        message: 'Use "le" for masculine nouns'
-    },
-    {
-        id: 'je_veux_polite',
-        pattern: /\bje\s+veux\b/gi,
-        suggestion: 'je voudrais',
-        message: '"Je voudrais" is more polite than "je veux"'
-    },
-    {
-        id: 'missing_ne',
-        pattern: /\bje\s+(?:sais|comprends|peux|veux|suis)\s+pas\b/gi,
-        suggestion: 'include "ne"',
-        message: 'In formal French, use "ne...pas" together'
-    },
-    {
-        id: 'agreement_adjective',
-        pattern: /\bune?\s+(?:grand|petit|beau|nouveau|vieux)\s+(?:fille|femme|maison|voiture)\b/gi,
-        message: 'Adjectives must agree in gender with the noun'
-    }
-];
-
+// The free chat is a limited, local pattern matcher. Keep feedback tied to
+// observed words and possible next moves. It cannot rate fluency or infer
+// that a learner has achieved a communicative goal from word counts.
 // Topic detection keywords
 const TOPIC_KEYWORDS = {
-    name: ['appelle', 'm\'appelle', 'nom', 'prénom', 'enchanté'],
+    name: ['appelle', "m'appelle", 'nom', 'prénom', 'enchanté', 'enchantée', 'appelez-vous'],
     origin: ['viens', 'suis de', 'habite', 'pays', 'ville'],
-    weather: ['temps', 'pleut', 'soleil', 'chaud', 'froid', 'beau', 'mauvais'],
-    farewell: ['revoir', 'à bientôt', 'salut', 'bonne journée', 'à demain'],
-    order: ['voudrais', 'prends', 'commander', 'café', 'croissant', 'menu'],
+    weather: ['temps', 'pleut', 'soleil', 'chaud', 'froid', 'beau', 'mauvais', 'pluie', 'neige'],
+    farewell: ['au revoir', 'à bientôt', 'bonne journée', 'bonne soirée', 'à demain', 'à la prochaine'],
+    order: ['voudrais', 'prends', 'commander', 'café', 'thé', 'eau', 'croissant', 'menu'],
     price: ['combien', 'coûte', 'euros', 'cher', 'prix', 'addition'],
     payment: ['payer', 'carte', 'espèces', 'monnaie'],
     destination: ['où', 'aller', 'gare', 'station', 'musée', 'hôtel'],
     directions: ['gauche', 'droite', 'tout droit', 'tournez', 'continuez'],
     distance: ['loin', 'près', 'minutes', 'mètres', 'kilomètres'],
-    confirmation: ['compris', 'merci', 'd\'accord', 'parfait', 'entendu'],
+    confirmation: ['compris', 'merci', "d'accord", 'parfait', 'entendu'],
     reservation: ['réserver', 'table', 'réservation'],
-    'party size': ['personnes', 'deux', 'trois', 'quatre', 'combien'],
+    'party size': [
+        'personnes',
+        'deux',
+        'trois',
+        'quatre',
+        'cinq',
+        'six',
+        'sept',
+        'huit',
+        'neuf',
+        'dix',
+        '2',
+        '3',
+        '4',
+        '5',
+        '6'
+    ],
     time: ['heure', 'heures', 'midi', 'soir', 'matin'],
     item: ['chemise', 'pantalon', 'robe', 'veste', 'chaussures'],
-    size: ['taille', 'petit', 'moyen', 'grand', 'medium'],
-    color: ['bleu', 'rouge', 'vert', 'noir', 'blanc', 'couleur'],
+    size: ['taille', 'petit', 'moyen', 'grand', 'médium', 'en s', 'en m', 'en l'],
+    color: ['bleu', 'rouge', 'bleue', 'vert', 'verte', 'noir', 'noire', 'blanc', 'blanche', 'couleur'],
     fitting: ['essayer', 'cabine', 'va bien', 'trop'],
     purchase: ['prends', 'achète', 'payer'],
-    experience: ['travaillé', 'expérience', 'ans', 'entreprise'],
+    experience: ['travaillé', 'expérience', 'ans', 'entreprise', 'parcours'],
     skills: ['compétences', 'sais', 'capable', 'maîtrise'],
-    motivation: ['motivé', 'passionné', 'intéressé', 'pourquoi'],
+    motivation: ['motivé', 'motivée', 'motive', 'passionné', 'passionnée', 'intéressé', 'intéressée', 'passionne'],
     'future goals': ['avenir', 'objectifs', 'espère', 'voudrais'],
     opinion: ['pense', 'crois', 'avis', 'selon moi'],
-    agreement: ['d\'accord', 'raison', 'exactement', 'absolument'],
-    disagreement: ['pas d\'accord', 'mais', 'cependant', 'toutefois'],
-    nuance: ['d\'un côté', 'de l\'autre', 'peut-être', 'dépend'],
-    problem: ['problème', 'marche pas', 'cassé', 'broken'],
+    agreement: ["d'accord", 'raison', 'exactement', 'absolument'],
+    disagreement: ["pas d'accord", 'mais', 'cependant', 'toutefois'],
+    nuance: ["d'un côté", "de l'autre", 'peut-être', 'dépend'],
+    problem: ['problème', 'marche pas', 'fonctionne pas', 'cassé', 'cassée', 'panne', 'chauffage'],
     details: ['depuis', 'quand', 'comment', 'exactement'],
     urgency: ['urgent', 'vite', 'immédiatement', 'maintenant'],
     solution: ['réparer', 'envoyer', 'résoudre', 'fixer'],
-    'current weather': ['fait', 'pluie', 'soleil', 'nuageux', 'beau', 'froid', 'chaud'],
+    'current weather': ['temps', 'pleut', 'pluie', 'soleil', 'nuageux', 'beau', 'froid', 'chaud'],
     preference: ['aime', 'préfère', 'adore', 'déteste'],
     comparison: ['hier', 'demain', 'mieux', 'pire', 'plus', 'moins']
 };
 
-/**
- * Analyze a conversation transcript
- * @param {Array} messages - Array of {text, isUser, timestamp} objects
- * @param {Object} prompt - The conversation prompt with success criteria
- * @returns {Object} Analysis results
- */
-export function analyzeConversation(messages, prompt) {
-    const userMessages = messages.filter(m => m.isUser);
-    const npcMessages = messages.filter(m => !m.isUser && !m.isSystem);
-
-    // Calculate metrics
-    const fluencyMetrics = calculateFluency(userMessages);
-    const vocabularyMetrics = analyzeVocabulary(userMessages);
-    const accuracyMetrics = checkAccuracy(userMessages);
-    const communicationMetrics = assessCommunication(userMessages, prompt);
-
-    // Calculate overall score
-    const overallScore = Math.round(
-        (fluencyMetrics.score * 0.2) +
-        (vocabularyMetrics.score * 0.25) +
-        (accuracyMetrics.score * 0.25) +
-        (communicationMetrics.score * 0.3)
-    );
-
-    // Determine XP earned
-    const baseXP = prompt?.xpReward || 50;
-    const earnedXP = Math.round(baseXP * (overallScore / 100));
-
-    return {
-        overallScore,
-        earnedXP,
-        fluency: fluencyMetrics,
-        vocabulary: vocabularyMetrics,
-        accuracy: accuracyMetrics,
-        communication: communicationMetrics,
-        totalTurns: userMessages.length,
-        highlights: generateHighlights(userMessages, accuracyMetrics),
-        suggestions: generateSuggestions(fluencyMetrics, vocabularyMetrics, accuracyMetrics)
-    };
-}
-
-/**
- * Calculate fluency metrics based on response patterns
- */
-function calculateFluency(userMessages) {
-    if (userMessages.length === 0) {
-        return { score: 0, avgResponseTime: 0, avgLength: 0, hesitations: 0 };
-    }
-
-    // Average message length (characters)
-    const avgLength = userMessages.reduce((sum, m) => sum + m.text.length, 0) / userMessages.length;
-
-    // Count hesitation markers
-    const hesitationPatterns = /\b(euh|um|uh|hmm|\.{3}|\?\?)\b/gi;
-    const hesitations = userMessages.reduce((count, m) => {
-        const matches = m.text.match(hesitationPatterns);
-        return count + (matches ? matches.length : 0);
-    }, 0);
-
-    // Calculate response time if timestamps available
-    let avgResponseTime = 0;
-    if (userMessages.length > 1 && userMessages[0].timestamp) {
-        const responseTimes = [];
-        for (let i = 1; i < userMessages.length; i++) {
-            if (userMessages[i].timestamp && userMessages[i - 1].timestamp) {
-                responseTimes.push(userMessages[i].timestamp - userMessages[i - 1].timestamp);
-            }
-        }
-        if (responseTimes.length > 0) {
-            avgResponseTime = responseTimes.reduce((a, b) => a + b, 0) / responseTimes.length;
-        }
-    }
-
-    // Score: 100 for ideal length (30-80 chars), penalize short/long responses and hesitations
-    let lengthScore = avgLength >= 30 && avgLength <= 100 ? 100 :
-        avgLength < 15 ? 40 :
-            avgLength < 30 ? 70 :
-                80; // longer is okay
-
-    const hesitationPenalty = Math.min(hesitations * 5, 30);
-    const score = Math.max(0, Math.min(100, lengthScore - hesitationPenalty));
-
-    return {
-        score,
-        avgLength: Math.round(avgLength),
-        hesitations,
-        avgResponseTime: Math.round(avgResponseTime / 1000) // in seconds
-    };
-}
-
-/**
- * Analyze vocabulary usage
- */
-function analyzeVocabulary(userMessages) {
-    const allText = userMessages.map(m => m.text.toLowerCase()).join(' ');
-    const words = allText.match(/[\p{L}'-]+/gu) || [];
-
-    // Filter out stop words and very short words
-    const meaningfulWords = words.filter(w =>
-        w.length > 2 && !STOP_WORDS.has(w.toLowerCase())
-    );
-
-    const uniqueWords = new Set(meaningfulWords.map(w => w.toLowerCase()));
-    const totalWords = meaningfulWords.length;
-
-    // Vocabulary diversity ratio
-    const diversityRatio = totalWords > 0 ? uniqueWords.size / totalWords : 0;
-
-    // Count "advanced" vocabulary (longer words, less common)
-    const advancedWords = [...uniqueWords].filter(w => w.length >= 8);
-
-    // Score based on unique words and diversity
-    let score = Math.min(100,
-        (uniqueWords.size * 5) + // 5 points per unique word
-        (diversityRatio * 30) + // up to 30 for diversity
-        (advancedWords.length * 10) // bonus for advanced vocab
-    );
-
-    return {
-        score: Math.round(score),
-        uniqueWords: uniqueWords.size,
-        totalWords,
-        diversityRatio: Math.round(diversityRatio * 100) / 100,
-        advancedWords: advancedWords.slice(0, 5) // sample
-    };
-}
-
-/**
- * Check grammar and spelling accuracy
- */
-function checkAccuracy(userMessages) {
-    const allText = userMessages.map(m => m.text).join(' ');
-    const errors = [];
-
-    // Check against known grammar patterns
-    for (const pattern of GRAMMAR_PATTERNS) {
-        const matches = allText.match(pattern.pattern);
-        if (matches) {
-            errors.push({
-                type: pattern.id,
-                found: matches[0],
-                message: pattern.message,
-                suggestion: pattern.suggestion || pattern.correction
-            });
-        }
-    }
-
-    // Basic spelling checks (common misspellings)
-    const commonMisspellings = {
-        'beaucoup': ['baucoup', 'bocoup', 'beaucop'],
-        'aujourd\'hui': ['aujourdhui', 'ajordhui'],
-        'merci': ['mercy', 'mersi'],
-        'bonjour': ['bongour', 'bonjor'],
-    };
-
-    const lowerText = allText.toLowerCase();
-    for (const [correct, wrongs] of Object.entries(commonMisspellings)) {
-        for (const wrong of wrongs) {
-            if (lowerText.includes(wrong)) {
-                errors.push({
-                    type: 'spelling',
-                    found: wrong,
-                    message: `Did you mean "${correct}"?`,
-                    suggestion: correct
-                });
-            }
-        }
-    }
-
-    // Score: 100 minus penalties for errors
-    const score = Math.max(0, 100 - (errors.length * 15));
-
-    return {
-        score,
-        errors,
-        errorCount: errors.length
-    };
-}
-
-/**
- * Assess communication success based on prompt goals
- */
-function assessCommunication(userMessages, prompt) {
-    if (!prompt || !prompt.expectedTopics) {
-        return { score: 70, topicsCovered: [], goalAchieved: true };
-    }
-
-    const allText = userMessages.map(m => m.text.toLowerCase()).join(' ');
-    const topicsCovered = [];
-
-    // Check which expected topics were covered
-    for (const topic of prompt.expectedTopics) {
-        const keywords = TOPIC_KEYWORDS[topic] || [];
-        const covered = keywords.some(kw => allText.includes(kw.toLowerCase()));
-        if (covered) {
-            topicsCovered.push(topic);
-        }
-    }
-
-    // Check success criteria
-    const criteria = prompt.successCriteria || { minTurns: 3, requiredTopics: [] };
-    const meetsMinTurns = userMessages.length >= criteria.minTurns;
-    const requiredTopicsMet = criteria.requiredTopics.every(t => topicsCovered.includes(t));
-    const goalAchieved = meetsMinTurns && requiredTopicsMet;
-
-    // Score based on coverage
-    const topicCoverage = prompt.expectedTopics.length > 0
-        ? topicsCovered.length / prompt.expectedTopics.length
-        : 0.5;
-
-    let score = Math.round(topicCoverage * 80);
-    if (goalAchieved) score += 20;
-
-    return {
-        score: Math.min(100, score),
-        topicsCovered,
-        expectedTopics: prompt.expectedTopics,
-        goalAchieved,
-        meetsMinTurns
-    };
-}
-
-/**
- * Generate highlights from the conversation
- */
-function generateHighlights(userMessages, accuracyMetrics) {
-    const highlights = [];
-
-    // Find longest coherent sentence
-    const longest = userMessages.reduce((max, m) =>
-        m.text.length > max.length ? m.text : max, ''
-    );
-    if (longest.length > 20) {
-        highlights.push({
-            type: 'positive',
-            label: 'Great sentence',
-            text: longest.slice(0, 60) + (longest.length > 60 ? '...' : '')
-        });
-    }
-
-    // Add errors as highlights to review
-    for (const error of accuracyMetrics.errors.slice(0, 3)) {
-        highlights.push({
-            type: 'review',
-            label: error.message,
-            text: error.found,
-            suggestion: error.suggestion
-        });
-    }
-
-    return highlights;
-}
-
-/**
- * Generate improvement suggestions
- */
-function generateSuggestions(fluency, vocabulary, accuracy) {
-    const suggestions = [];
-
-    if (fluency.avgLength < 25) {
-        suggestions.push('Try to give longer, more detailed responses.');
-    }
-
-    if (fluency.hesitations > 2) {
-        suggestions.push('Reduce filler words like "euh" - take a moment to think before typing.');
-    }
-
-    if (vocabulary.uniqueWords < 10) {
-        suggestions.push('Try to use more varied vocabulary in your responses.');
-    }
-
-    if (accuracy.errorCount > 2) {
-        suggestions.push('Review the grammar corrections shown above.');
-    }
-
-    if (suggestions.length === 0) {
-        suggestions.push('Excellent work! Keep practicing to maintain your skills.');
-    }
-
-    return suggestions;
-}
-
-export default {
-    analyzeConversation,
-    TOPIC_KEYWORDS,
-    GRAMMAR_PATTERNS
+// A short model for each communicative purpose. They are also part of the
+// cue inventory so that a learner can always try the suggested wording.
+export const examples = {
+    name: 'Je m’appelle Camille.',
+    origin: 'Je viens de Montréal.',
+    weather: 'Il fait beau aujourd’hui.',
+    farewell: 'Au revoir et bonne journée !',
+    order: 'Je voudrais un café, s’il vous plaît.',
+    price: 'C’est combien ?',
+    payment: 'Je peux payer par carte ?',
+    'current weather': 'Il fait froid ce matin.',
+    comparison: 'Il faisait moins froid hier.',
+    preference: 'Je préfère le soleil.',
+    destination: 'Où est la gare ?',
+    directions: 'Je tourne à gauche après la banque ?',
+    distance: 'C’est loin à pied ?',
+    confirmation: 'D’accord, j’ai compris.',
+    reservation: 'Je voudrais réserver une table.',
+    'party size': 'Nous serons quatre.',
+    time: 'Ce soir à vingt heures, si possible.',
+    item: 'Je cherche une chemise.',
+    size: 'Vous avez cette taille ?',
+    color: 'Est-ce que vous l’avez en bleu ?',
+    fitting: 'Où est la cabine d’essayage ?',
+    purchase: 'Je la prends.',
+    experience: 'J’ai travaillé dans une petite entreprise.',
+    skills: 'Je maîtrise deux langues.',
+    motivation: 'Ce qui me motive, c’est le travail en équipe.',
+    'future goals': 'À l’avenir, je voudrais diriger une équipe.',
+    opinion: 'À mon avis, il faut en discuter.',
+    agreement: 'Je suis d’accord avec toi.',
+    disagreement: 'Je ne suis pas d’accord sur ce point.',
+    nuance: 'Cela dépend du contexte.',
+    problem: 'Il y a un problème de chauffage.',
+    details: 'Ça dure depuis lundi.',
+    urgency: 'C’est urgent car il fait très froid.',
+    solution: 'Pourriez-vous envoyer quelqu’un ?'
 };
+
+function clean(text) {
+    return (
+        ' ' +
+        text
+            .toLocaleLowerCase('fr')
+            .normalize('NFC')
+            .replace(/[^\p{L}0-9]+/gu, ' ')
+            .trim() +
+        ' '
+    );
+}
+
+const signals = Object.fromEntries(
+    Object.entries(TOPIC_KEYWORDS).map(([topic, words]) => [topic, words.map(clean)])
+);
+
+export function topicCues(text, topics) {
+    const words = clean(text);
+    return topics.filter((topic) => {
+        if (topic === 'agreement' && words.includes(' pas d accord ')) return false;
+        return signals[topic]?.some((term) => words.includes(term));
+    });
+}
+
+// Keep registers separate from grammar. Informal French commonly drops
+// “ne”, and “je veux” can be perfectly grammatical.
+const checks = [
+    [
+        /(?<!\p{L})le\s+(baguette|table|chaise|maison|voiture|fenêtre|ville|rue|place)(?!\p{L})/iu,
+        () => 'Use the feminine article for this noun.',
+        (noun) => 'la ' + noun
+    ],
+    [
+        /(?<!\p{L})la\s+(pain|fromage|café|thé|vin|jardin|magasin|marché|bureau)(?!\p{L})/iu,
+        () => 'Use the masculine article for this noun.',
+        (noun) => 'le ' + noun
+    ],
+    [
+        /(?<!\p{L})un\s+(femme|fille|table|maison)(?!\p{L})/iu,
+        () => 'Use the feminine form of the indefinite article.',
+        (noun) => 'une ' + noun
+    ],
+    [
+        /(?<!\p{L})je\s+suis\s+(\d{1,3})\s+ans(?!\p{L})/iu,
+        () => 'French uses avoir for age.',
+        (number) => 'J’ai ' + number + ' ans'
+    ],
+    [
+        /(?<!\p{L})je\s+(sais|comprends|peux|veux|suis)\s+pas(?!\p{L})/iu,
+        () => 'For a more formal register, include ne.',
+        (verb) => 'je ne ' + verb + ' pas'
+    ],
+    [
+        /(?<!\p{L})je\s+veux(?!\p{L})/iu,
+        () => 'For a polite request, try the conditional.',
+        () => 'je voudrais',
+        ['cafe_order', 'shopping_clothes', 'restaurant_reservation']
+    ],
+    [
+        /(?<!\p{L})une?\s+(grand|petit|beau|nouveau|vieux)\s+(fille|femme|maison|voiture)(?!\p{L})/iu,
+        () => 'Match the article and adjective to this feminine noun.',
+        (adj, noun) =>
+            'une ' +
+            { grand: 'grande', petit: 'petite', beau: 'belle', nouveau: 'nouvelle', vieux: 'vieille' }[adj] +
+            ' ' +
+            noun
+    ]
+];
+
+const spelling = {
+    beaucoup: ['baucoup', 'bocoup', 'beaucop'],
+    'aujourd’hui': ['aujourdhui', 'ajordhui'],
+    merci: ['mercy', 'mersi'],
+    bonjour: ['bongour', 'bonjor']
+};
+
+export function phraseAdvice(input, prompt) {
+    const text = input.normalize('NFC');
+    const tips = [];
+    for (const [pattern, explain, replace, scenarios] of checks) {
+        if (scenarios && !scenarios.includes(prompt?.id)) continue;
+        const match = text.match(pattern);
+        if (!match) continue;
+        const parts = match.slice(1).map((word) => word.toLocaleLowerCase('fr'));
+        tips.push({ found: match[0], message: explain(...parts), suggestion: replace(...parts) });
+    }
+    for (const [suggestion, words] of Object.entries(spelling)) {
+        const found = words.find((word) => clean(text).includes(' ' + word + ' '));
+        if (found) tips.push({ found, message: 'Check the spelling.', suggestion });
+    }
+    return tips;
+}
+
+export function analyzeConversation(messages, prompt) {
+    const replies = messages.filter((m) => m.isUser);
+    const topics = prompt?.expectedTopics ?? [];
+    const covered = [...new Set(replies.flatMap((m) => topicCues(m.text, topics)))];
+    const tips = replies.flatMap((m) => phraseAdvice(m.text, prompt));
+    const uniqueTips = [...new Map(tips.map((tip) => [tip.suggestion, tip])).values()];
+    const words = new Set(replies.flatMap((m) => clean(m.text).split(' ').filter(Boolean)));
+    const missing = topics.filter((topic) => !covered.includes(topic));
+    // Collection rewards remain a game feature, separate from proficiency.
+    const earnedXP = Math.round(((prompt?.xpReward ?? 0) * covered.length) / Math.max(1, topics.length));
+    return { earnedXP, totalTurns: replies.length, wordCount: words.size, covered, missing, tips: uniqueTips };
+}
+
+export default { analyzeConversation };

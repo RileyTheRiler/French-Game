@@ -40,3 +40,10 @@
 - Added audio and an optional English meaning for the person’s line. Listen to possible replies, type a complete response, edit dictation, clarify misunderstandings and replay the exchange. Automatic audio is opt-in.
 - Repaired all eight scenarios in the French call activity. Removed the countdown and automatic microphone requests. The call works with text alone. Legacy rewards are applied once per completed scenario visit.
 - French question marks and other spaced punctuation stay with the preceding word on narrow lines.
+
+## French text chats
+
+- Preserved the eight scripted text chats, including character replies, time-delayed hints and difficulty settings. Prevented repeat submissions and delayed rewards after leaving. Unmatched text stays editable with suggested options.
+- Updated nine free chat scenarios with topic-specific responses, a mobile vocabulary panel, synthesized models and inspectable words. A greeting, a drink order and a farewell now receive different responses from the first turn.
+- Replaced letter grades and inferred fluency in the chat recap with detected topics, specific French suggestions, a transcript and example phrases. Kept the collection bonus separate from proficiency.
+- Repaired old chat averages that could prevent the rest of the French collection from loading. New chat summaries omit typed messages.

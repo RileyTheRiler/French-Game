@@ -1,12 +1,22 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import Words from '../pronunciation/Words';
+import { playExample, stopExample } from '../learning/courseAudio';
+import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-    Send, User, Bot, Lightbulb, BookOpen, ArrowLeft,
-    Sparkles, MessageCircle, ChevronDown, ChevronUp,
-    Volume2, HelpCircle, Target
+    Send,
+    User,
+    Bot,
+    Lightbulb,
+    BookOpen,
+    Sparkles,
+    MessageCircle,
+    ChevronDown,
+    ChevronUp,
+    Volume2,
+    Target
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { CONVERSATION_PROMPTS, getPromptsByDifficulty } from '../data/conversationPrompts';
+import { getPromptsByDifficulty } from '../data/conversationPrompts';
 import { npcSystem } from '../systems/NPCSystem';
 import { useProgress } from '../context/ProgressContext';
 import { useToast } from '../context/ToastContext';
@@ -31,30 +41,35 @@ const FRENCH_CHARS = [
     { char: 'î', key: 'i' },
     { char: 'ï', key: 'I' },
     { char: 'ç', key: 'c' },
-    { char: 'œ', key: 'O' },
+    { char: 'œ', key: 'O' }
 ];
 
 /**
  * Prompt Selection Screen
  */
-const PromptSelector = ({ onSelectPrompt, userLevel }) => {
+const PromptSelector = ({ onSelectPrompt }) => {
     const [selectedDifficulty, setSelectedDifficulty] = useState('Beginner');
     const difficulties = ['Beginner', 'Intermediate', 'Advanced'];
 
     const filteredPrompts = getPromptsByDifficulty(selectedDifficulty);
 
     return (
-        <div className="space-y-6 p-4">
+        <div className="space-y-6 px-1 sm:p-4">
+            <p className="max-w-xl text-center mx-auto text-slate-300 text-sm">
+                Write in French. Characters listen for key phrases. Try Helpful Vocabulary if a character misunderstands you.
+            </p>
             {/* Difficulty Tabs */}
-            <div className="flex gap-2 justify-center">
-                {difficulties.map(diff => (
+            <div className="flex gap-1 sm:gap-2 justify-center">
+                {difficulties.map((diff) => (
                     <button
                         key={diff}
+                        aria-pressed={selectedDifficulty === diff}
                         onClick={() => setSelectedDifficulty(diff)}
-                        className={`px-4 py-2 rounded-lg font-medium transition-all ${selectedDifficulty === diff
-                            ? 'bg-indigo-500 text-white'
-                            : 'bg-slate-800 text-slate-400 hover:bg-slate-700'
-                            }`}
+                        className={`px-2 sm:px-4 py-2 min-h-11 text-[13px] sm:text-base rounded-lg font-medium transition-all ${
+                            selectedDifficulty === diff
+                                ? 'bg-indigo-600 text-white'
+                                : 'bg-slate-800 text-slate-400 hover:bg-slate-700'
+                        }`}
                     >
                         {diff}
                     </button>
@@ -85,15 +100,15 @@ const PromptSelector = ({ onSelectPrompt, userLevel }) => {
 
                             <p className="text-slate-400 text-sm mb-3">{prompt.description}</p>
 
-                            <div className="flex items-center gap-2 text-xs text-slate-500">
+                            <div className="flex items-center gap-2 text-xs text-slate-400">
                                 <MessageCircle size={12} />
                                 <span>Chat with {prompt.npcName}</span>
                             </div>
 
                             <div className="mt-3 pt-3 border-t border-white/5">
-                                <p className="text-xs text-slate-500 flex items-center gap-1">
+                                <p className="text-xs text-slate-400 flex items-center gap-1">
                                     <Target size={12} />
-                                    <span className="truncate">{prompt.goal}</span>
+                                    <span className="break-words">{prompt.goal}</span>
                                 </p>
                             </div>
                         </Card>
@@ -111,6 +126,8 @@ const VocabularyPanel = ({ vocabulary, isOpen, onToggle }) => {
     return (
         <div className="bg-slate-900/80 border border-white/10 rounded-xl overflow-hidden">
             <button
+                aria-expanded={isOpen}
+                data-lens-control
                 onClick={onToggle}
                 className="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-white/5 transition-colors"
             >
@@ -118,7 +135,11 @@ const VocabularyPanel = ({ vocabulary, isOpen, onToggle }) => {
                     <BookOpen size={16} />
                     <span className="font-medium">Helpful Vocabulary</span>
                 </div>
-                {isOpen ? <ChevronUp size={16} className="text-slate-400" /> : <ChevronDown size={16} className="text-slate-400" />}
+                {isOpen ? (
+                    <ChevronUp size={16} className="text-slate-400" />
+                ) : (
+                    <ChevronDown size={16} className="text-slate-400" />
+                )}
             </button>
 
             <AnimatePresence>
@@ -134,9 +155,11 @@ const VocabularyPanel = ({ vocabulary, isOpen, onToggle }) => {
                             {vocabulary.map((item, idx) => (
                                 <div
                                     key={idx}
-                                    className="flex justify-between items-center p-2 bg-slate-800/50 rounded-lg text-sm"
+                                    className="flex flex-wrap gap-2 justify-between items-center p-2 bg-slate-800/50 rounded-lg text-sm"
                                 >
-                                    <span className="font-medium text-white">{item.french}</span>
+                                    <span className="font-medium text-white">
+                                        <Words>{item.french}</Words>
+                                    </span>
                                     <span className="text-slate-400">{item.english}</span>
                                 </div>
                             ))}
@@ -157,8 +180,10 @@ const FrenchKeyboard = ({ onInsert }) => {
             {FRENCH_CHARS.map(({ char }) => (
                 <button
                     key={char}
+                    type="button"
+                    data-lens-control
                     onClick={() => onInsert(char)}
-                    className="w-8 h-8 rounded bg-slate-700 hover:bg-indigo-500 text-white font-medium transition-colors"
+                    className="w-10 h-10 rounded bg-slate-700 hover:bg-indigo-500 text-white font-medium transition-colors"
                 >
                     {char}
                 </button>
@@ -171,6 +196,7 @@ const FrenchKeyboard = ({ onInsert }) => {
  * Chat Message Component
  */
 const ChatMessage = ({ message, isNew }) => {
+    const [unavailable, setUnavailable] = useState(false);
     const isUser = message.isUser;
     const isSystem = message.isSystem;
 
@@ -181,7 +207,7 @@ const ChatMessage = ({ message, isNew }) => {
                 animate={{ opacity: 1, y: 0 }}
                 className="flex justify-center py-2"
             >
-                <div className="px-4 py-2 bg-indigo-500/10 border border-indigo-500/20 rounded-full text-indigo-300 text-sm">
+                <div className="px-4 py-2 bg-indigo-500/10 border border-indigo-500/20 rounded-full text-indigo-200 text-sm">
                     {message.text}
                 </div>
             </motion.div>
@@ -195,26 +221,55 @@ const ChatMessage = ({ message, isNew }) => {
             className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}
         >
             <div className={`flex max-w-[85%] gap-3 ${isUser ? 'flex-row-reverse' : 'flex-row'}`}>
-                <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 mt-1 ${isUser
-                    ? 'bg-gradient-to-br from-indigo-500 to-purple-600 text-white'
-                    : 'bg-gradient-to-br from-slate-600 to-slate-700 text-slate-300'
-                    }`}>
+                <div
+                    className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 mt-1 ${
+                        isUser
+                            ? 'bg-gradient-to-br from-indigo-500 to-purple-600 text-white'
+                            : 'bg-gradient-to-br from-slate-600 to-slate-700 text-slate-300'
+                    }`}
+                >
                     {isUser ? <User size={16} /> : <Bot size={16} />}
                 </div>
 
-                <div className={`p-4 rounded-2xl shadow-lg ${isUser
-                    ? 'bg-gradient-to-br from-indigo-600 to-indigo-700 text-white rounded-tr-sm'
-                    : 'bg-slate-800 text-slate-50 rounded-tl-sm border border-white/5'
-                    }`}>
+                <div
+                    className={`min-w-0 [overflow-wrap:anywhere] p-3 sm:p-4 rounded-2xl shadow-lg ${
+                        isUser
+                            ? 'bg-gradient-to-br from-indigo-700 to-indigo-800 text-white rounded-tr-sm'
+                            : 'bg-slate-800 text-slate-50 rounded-tl-sm border border-white/5'
+                    }`}
+                >
                     {!isUser && message.speaker && (
                         <p className="text-xs text-indigo-300 mb-1 font-bold">{message.speaker}</p>
                     )}
-                    <p className="leading-relaxed">{message.text}</p>
+                    <p className="leading-relaxed">
+                        <Words>{message.text}</Words>
+                    </p>
+                    {!isUser && (
+                        <button
+                            type="button"
+                            data-lens-control
+                            className="flex gap-2 items-center text-teal-200 text-sm min-h-10"
+                            onClick={() => {
+                                setUnavailable(false);
+                                playExample(message.text, 'fr', { onError: () => setUnavailable(true) });
+                            }}
+                        >
+                            <Volume2 size={16} /> Listen
+                        </button>
+                    )}
+                    {unavailable && (
+                        <p className="text-sm" role="status">
+                            Audio unavailable. Continue in writing.
+                        </p>
+                    )}
 
                     {message.correction && (
                         <div className="mt-2 pt-2 border-t border-white/10 text-xs text-amber-300">
                             <Lightbulb size={12} className="inline mr-1" />
-                            {message.correction}
+                            {message.correction}{' '}
+                            <strong>
+                                <Words>{message.suggestion}</Words>
+                            </strong>
                         </div>
                     )}
                 </div>
@@ -228,7 +283,7 @@ const ChatMessage = ({ message, isNew }) => {
  */
 const FreeFormChat = () => {
     const navigate = useNavigate();
-    const { addXP, stats, trackConversationSession } = useProgress();
+    const { addXP, trackConversationSession } = useProgress();
     const { showToast } = useToast();
 
     const [activePrompt, setActivePrompt] = useState(null);
@@ -243,172 +298,124 @@ const FreeFormChat = () => {
     const messagesEndRef = useRef(null);
     const inputRef = useRef(null);
 
-    // Auto-scroll to bottom
+    // A response belongs only to the current conversation. Cancelling or
+    // changing prompts invalidates any callback still in flight.
+    const pending = useRef(null);
+    const [ended, setEnded] = useState(false);
+    const [sendError, setSendError] = useState(false);
+
+    useEffect(
+        () => () => {
+            pending.current = null;
+            stopExample();
+        },
+        []
+    );
     useEffect(() => {
-        messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+        const log = messagesEndRef.current?.parentElement;
+        if (log) log.scrollTop = log.scrollHeight;
     }, [messages]);
 
-    // Start conversation with selected prompt
-    const startConversation = useCallback((prompt) => {
+    function startConversation(prompt) {
+        pending.current = null;
+        stopExample();
         setActivePrompt(prompt);
-        setMessages([]);
         setTurnCount(0);
-        setConversationComplete(false);
-
-        // Add context message
-        setMessages([
-            {
-                text: prompt.context,
-                isSystem: true,
-                timestamp: Date.now()
-            }
-        ]);
-
-        // Add NPC's opening message after a delay
-        setTimeout(() => {
-            const starterMessage = prompt.starterMessages[0];
-            setMessages(prev => [...prev, {
-                text: starterMessage.text,
-                speaker: prompt.npcName,
-                isUser: false,
-                timestamp: Date.now()
-            }]);
-            SoundManager.playPop();
-        }, 800);
-    }, []);
-
-    // Generate NPC response based on user input
-    const generateNPCResponse = useCallback(async (userMessage) => {
-        if (!activePrompt) return null;
-
-        // Use enhanced NPC system for response
-        const response = await npcSystem.interactFreeForm(
-            activePrompt.npcId || 'stranger',
-            userMessage,
-            {
-                prompt: activePrompt,
-                turnCount: turnCount,
-                previousMessages: messages
-            }
-        );
-
-        return response;
-    }, [activePrompt, turnCount, messages]);
-
-    // Handle sending a message
-    const handleSend = async () => {
-        if (!inputValue.trim() || isTyping || conversationComplete) return;
-
-        const userMessage = inputValue.trim();
         setInputValue('');
-
-        // Add user message
-        const newUserMessage = {
-            text: userMessage,
-            isUser: true,
-            timestamp: Date.now()
-        };
-        setMessages(prev => [...prev, newUserMessage]);
-        setTurnCount(prev => prev + 1);
+        setConversationComplete(false);
+        setShowFrenchKeyboard(false);
+        setIsTyping(false);
+        setEnded(false);
+        setSendError(false);
+        setMessages([
+            { text: prompt.context, isSystem: true },
+            { text: prompt.starterMessages[0].text, speaker: prompt.npcName, isUser: false }
+        ]);
         SoundManager.playPop();
+    }
 
-        // Show typing indicator
+    async function handleSend() {
+        const text = inputValue.trim();
+        if (!text || pending.current || conversationComplete || ended) return;
+        const request = {};
+        pending.current = request;
+        setSendError(false);
         setIsTyping(true);
-
-        // Generate NPC response
         try {
-            const response = await generateNPCResponse(userMessage);
-
-            // Simulate typing delay
-            await new Promise(resolve => setTimeout(resolve, 800 + Math.random() * 800));
-
-            setIsTyping(false);
-
-            if (response) {
-                const npcMessage = {
-                    text: response.text,
+            const answer = await npcSystem.interactFreeForm(activePrompt.npcId, text, {
+                prompt: activePrompt,
+                turnCount,
+                previousMessages: messages
+            });
+            if (pending.current !== request) return;
+            if (!answer?.text) throw new Error('No response');
+            setMessages((previous) => [
+                ...previous,
+                { text, isUser: true },
+                {
+                    text: answer.text,
                     speaker: activePrompt.npcName,
                     isUser: false,
-                    correction: response.correction,
-                    timestamp: Date.now()
-                };
-                setMessages(prev => [...prev, npcMessage]);
-                SoundManager.playPop();
-
-                // Check if conversation should end
-                if (response.endConversation || turnCount >= 10) {
-                    setTimeout(() => {
-                        setMessages(prev => [...prev, {
-                            text: '✨ Great conversation! Let\'s see how you did.',
-                            isSystem: true,
-                            timestamp: Date.now()
-                        }]);
-                        setConversationComplete(true);
-                    }, 1500);
+                    correction: answer.correction,
+                    suggestion: answer.suggestion
                 }
+            ]);
+            setTurnCount((prev) => prev + 1);
+            setInputValue('');
+            setEnded(Boolean(answer.endConversation || turnCount + 1 >= 10));
+            SoundManager.playPop();
+        } catch {
+            if (pending.current === request) setSendError(true);
+        } finally {
+            if (pending.current === request) {
+                pending.current = null;
+                setIsTyping(false);
             }
-        } catch (error) {
-            setIsTyping(false);
-            console.error('Error generating response:', error);
         }
-    };
+    }
 
-    // Handle Enter key
-    const handleKeyDown = (e) => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-            e.preventDefault();
-            handleSend();
-        }
-    };
-
-    // Insert French character
-    const insertFrenchChar = (char) => {
+    function insertFrenchChar(char) {
         const input = inputRef.current;
-        if (!input) return;
-
+        if (!input || input.disabled) return;
         const start = input.selectionStart;
         const end = input.selectionEnd;
-        const newValue = inputValue.substring(0, start) + char + inputValue.substring(end);
-        setInputValue(newValue);
-
-        // Reset cursor position
-        setTimeout(() => {
-            input.selectionStart = input.selectionEnd = start + 1;
+        if (inputValue.length - (end - start) >= input.maxLength) return;
+        setInputValue(inputValue.slice(0, start) + char + inputValue.slice(end));
+        requestAnimationFrame(() => {
+            if (inputRef.current !== input) return;
+            input.setSelectionRange(start + 1, start + 1);
             input.focus();
-        }, 0);
-    };
+        });
+    }
 
-    // Reset to prompt selection
-    const handleBack = () => {
-        if (activePrompt && !conversationComplete) {
-            // Confirm leaving mid-conversation
-            if (messages.length > 2) {
-                setConversationComplete(true);
-                return;
-            }
-        }
-        setActivePrompt(null);
-        setMessages([]);
-    };
+    function review() {
+        if (!turnCount || pending.current) return;
+        stopExample();
+        setConversationComplete(true);
+        window.scrollTo(0, 0);
+    }
 
-    // Handle completion from summary
-    const handleComplete = (analysis) => {
-        addXP(analysis.earnedXP);
-        showToast(`+${analysis.earnedXP} XP earned!`, 'success');
-
-        // Track session stats
-        if (activePrompt) {
-            trackConversationSession({
-                promptId: activePrompt.id,
-                title: activePrompt.title,
-                metrics: analysis
-            });
-        }
-
+    function handleBack() {
+        pending.current = null;
+        stopExample();
         setActivePrompt(null);
         setMessages([]);
         setConversationComplete(false);
-    };
+    }
+
+    function handleComplete(analysis) {
+        if (analysis.earnedXP) {
+            addXP(analysis.earnedXP);
+            showToast('+' + analysis.earnedXP + ' XP earned!', 'success');
+        }
+        // Keep raw replies and feedback in memory only.
+        trackConversationSession({
+            promptId: activePrompt.id,
+            title: activePrompt.title,
+            metrics: { turns: analysis.totalTurns, topics: analysis.covered.length }
+        });
+        handleBack();
+    }
 
     // Show summary screen
     if (conversationComplete && activePrompt) {
@@ -427,13 +434,10 @@ const FreeFormChat = () => {
         return (
             <GameLayout
                 title="Free Conversation"
-                subtitle="Practice real conversations with AI partners"
+                subtitle="Try a conversation with a local character."
                 onBack={() => navigate('/french')}
             >
-                <PromptSelector
-                    onSelectPrompt={startConversation}
-                    userLevel={stats.level}
-                />
+                <PromptSelector onSelectPrompt={startConversation} />
             </GameLayout>
         );
     }
@@ -444,30 +448,38 @@ const FreeFormChat = () => {
             title={activePrompt.title}
             subtitle={`Chat with ${activePrompt.npcName}`}
             onBack={handleBack}
+            headerRight={
+                turnCount > 0 &&
+                !ended && (
+                    <Button data-lens-control size="sm" variant="outline" onClick={review}>
+                        Review conversation
+                    </Button>
+                )
+            }
         >
-            <div className="flex flex-col h-[calc(100vh-140px)] max-w-4xl mx-auto">
+            <div className="flex flex-col max-w-4xl mx-auto">
                 {/* Top Bar - Goal & Vocabulary Toggle */}
-                <div className="flex items-center justify-between mb-3 px-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-3 px-2">
                     <div className="flex items-center gap-2 text-sm text-slate-400">
                         <Target size={14} className="text-indigo-400" />
-                        <span className="truncate max-w-[300px]">{activePrompt.goal}</span>
+                        <span className="break-words">{activePrompt.goal}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-sm text-slate-500">
+                    <div className="flex items-center gap-2 text-sm text-slate-400">
                         <span>Turn {turnCount}/10</span>
                     </div>
                 </div>
 
                 {/* Main Content Area */}
-                <div className="flex gap-4 flex-1 min-h-0">
+                <div className="flex gap-4 flex-col lg:flex-row">
                     {/* Chat Area */}
                     <div className="flex-1 flex flex-col min-w-0">
-                        <Card className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-950/40 border-white/10">
+                        <Card
+                            role="log"
+                            aria-label="Chat"
+                            className="max-h-[45dvh] min-h-44 overflow-y-auto p-3 sm:p-4 space-y-4 bg-slate-950/40 border-white/10"
+                        >
                             {messages.map((msg, idx) => (
-                                <ChatMessage
-                                    key={idx}
-                                    message={msg}
-                                    isNew={idx === messages.length - 1}
-                                />
+                                <ChatMessage key={idx} message={msg} isNew={idx === messages.length - 1} />
                             ))}
 
                             {/* Typing indicator */}
@@ -480,9 +492,18 @@ const FreeFormChat = () => {
                                     <Bot size={16} />
                                     <span className="text-sm">{activePrompt.npcName} is typing</span>
                                     <span className="flex gap-1">
-                                        <span className="w-2 h-2 bg-indigo-400 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                                        <span className="w-2 h-2 bg-indigo-400 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                                        <span className="w-2 h-2 bg-indigo-400 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                                        <span
+                                            className="w-2 h-2 bg-indigo-400 rounded-full animate-bounce"
+                                            style={{ animationDelay: '0ms' }}
+                                        />
+                                        <span
+                                            className="w-2 h-2 bg-indigo-400 rounded-full animate-bounce"
+                                            style={{ animationDelay: '150ms' }}
+                                        />
+                                        <span
+                                            className="w-2 h-2 bg-indigo-400 rounded-full animate-bounce"
+                                            style={{ animationDelay: '300ms' }}
+                                        />
                                     </span>
                                 </motion.div>
                             )}
@@ -490,47 +511,72 @@ const FreeFormChat = () => {
                             <div ref={messagesEndRef} />
                         </Card>
 
-                        {/* Input Area */}
-                        <div className="mt-3 space-y-2">
-                            {/* French Keyboard Toggle */}
-                            <div className="flex justify-end">
-                                <button
-                                    onClick={() => setShowFrenchKeyboard(!showFrenchKeyboard)}
-                                    className={`text-xs px-3 py-1 rounded-full transition-colors ${showFrenchKeyboard
-                                        ? 'bg-indigo-500 text-white'
-                                        : 'bg-slate-800 text-slate-400 hover:bg-slate-700'
+                        {ended ? (
+                            <Button data-lens-control variant="success" className="mt-4" onClick={review}>
+                                Review conversation
+                            </Button>
+                        ) : (
+                            <div className="mt-3 space-y-2">
+                                {sendError && (
+                                    <p role="alert" className="text-amber-200">
+                                        The reply couldn’t be loaded. Your draft is here. Try again.
+                                    </p>
+                                )}
+                                {/* French Keyboard Toggle */}
+                                <div className="flex justify-end">
+                                    <button
+                                        type="button"
+                                        data-lens-control
+                                        aria-expanded={showFrenchKeyboard}
+                                        onClick={() => setShowFrenchKeyboard(!showFrenchKeyboard)}
+                                        className={`text-sm min-h-10 px-3 py-1 rounded-full transition-colors ${
+                                            showFrenchKeyboard
+                                                ? 'bg-indigo-600 text-white'
+                                                : 'bg-slate-800 text-slate-400 hover:bg-slate-700'
                                         }`}
-                                >
-                                    àéç French Accents
-                                </button>
-                            </div>
+                                    >
+                                        àéç French Accents
+                                    </button>
+                                </div>
 
-                            {showFrenchKeyboard && <FrenchKeyboard onInsert={insertFrenchChar} />}
+                                {showFrenchKeyboard && <FrenchKeyboard onInsert={insertFrenchChar} />}
 
-                            <div className="flex gap-2">
-                                <input
-                                    ref={inputRef}
-                                    type="text"
-                                    value={inputValue}
-                                    onChange={(e) => setInputValue(e.target.value)}
-                                    onKeyDown={handleKeyDown}
-                                    placeholder="Type your response in French..."
-                                    className="flex-1 bg-slate-800/80 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
-                                    disabled={isTyping || conversationComplete}
-                                />
-                                <Button
-                                    onClick={handleSend}
-                                    disabled={!inputValue.trim() || isTyping || conversationComplete}
-                                    className="px-6"
+                                <form
+                                    className="flex gap-2"
+                                    onSubmit={(e) => {
+                                        e.preventDefault();
+                                        handleSend();
+                                    }}
                                 >
-                                    <Send size={18} />
-                                </Button>
+                                    <input
+                                        ref={inputRef}
+                                        type="text"
+                                        value={inputValue}
+                                        onChange={(e) => setInputValue(e.target.value)}
+                                        maxLength={320}
+                                        lang="fr"
+                                        aria-label="Write a reply in French"
+                                        placeholder="Type your response in French..."
+                                        className="flex-1 min-w-0 bg-slate-800/80 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+                                        disabled={isTyping || conversationComplete}
+                                    />
+                                    <Button
+                                        type="submit"
+                                        data-lens-control
+                                        aria-label="Send message"
+                                        disabled={!inputValue.trim() || isTyping || conversationComplete}
+                                        className="px-5 bg-none bg-emerald-700"
+                                        variant="success"
+                                    >
+                                        <Send size={18} />
+                                    </Button>
+                                </form>
                             </div>
-                        </div>
+                        )}
                     </div>
 
                     {/* Side Panel - Vocabulary */}
-                    <div className="hidden lg:block w-72 shrink-0">
+                    <div className="w-full lg:w-72 shrink-0">
                         <VocabularyPanel
                             vocabulary={activePrompt.suggestedVocabulary}
                             isOpen={showVocab}

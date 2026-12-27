@@ -135,7 +135,7 @@ const Neighborhood = ({ onNavigate }) => {
                             Pronunciation Studio
                         </h3>
                         <p className="text-[var(--text-secondary)] text-sm mb-4 flex-grow">
-                            Perfect your accent with AI feedback.
+                            Record a phrase and compare it with a model.
                         </p>
                         <div className="flex items-center text-xs font-bold uppercase tracking-wider opacity-60 group-hover:opacity-100 transition-opacity">
                             <span className="mr-2 w-2 h-2 rounded-full bg-gradient-to-r from-rose-500 to-pink-500"></span>

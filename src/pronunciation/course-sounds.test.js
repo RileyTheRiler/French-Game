@@ -1,3 +1,4 @@
+import { freeChatLines } from '../data/conversationReplies';
 import { describe, expect, it } from 'vitest';
 import { courses, placementCards } from '../learning/course';
 import { birdLines } from '../learning/data/bird';
@@ -15,6 +16,7 @@ describe('in-course sound coverage', () => {
                 ...(!card.options || card.targetOptions ? [card.answer,...(card.also??[])] : []),
                 ...(card.paths?.flatMap(path=>path.slice(0,2)) ?? [])
             ]);
+            if(lang==='fr') text.push(...freeChatLines());
             text.push(...birdLines(lang),...signs[lang],...townLines(lang), ...errands.flatMap(task=>task[lang]));
             const words = new Set(text.filter(Boolean).flatMap(line=>line.normalize('NFC').match(wordPattern) ?? []));
             const issues = [];

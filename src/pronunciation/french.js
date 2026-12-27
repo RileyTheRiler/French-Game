@@ -13,7 +13,7 @@ const matches = {
     ain: 'ɛ̃', aim: 'ɛ̃', ein: 'ɛ̃', an: 'ɑ̃', am: 'ɑ̃', en: 'ɑ̃|ɛ̃',
     em: 'ɑ̃', in: 'ɛ̃', im: 'ɛ̃', on: 'ɔ̃', om: 'ɔ̃', un: 'œ̃|ɛ̃', um: 'œ̃|ɛ̃|ɔm', yn: 'ɛ̃', ym: 'ɛ̃',
     ch: 'ʃ|k|tʃ', sch: 'ʃ', gn: 'ɲ|gn', ph: 'f', th: 't', qu: 'k|kw', gu: 'g', ge: 'ʒ',
-    cc: 'k|ks', zz: 'z|dz', oo: 'u', j: 'ʒ|dʒ', ll: 'l|j', il: 'j', ss: 's', sc: 's|sk', ck: 'k', sh: 'ʃ', ng: 'ŋ',
+    cc: 'k|ks', cqu: 'k', zz: 'z|dz', oo: 'u', j: 'ʒ|dʒ', ll: 'l|j', il: 'j', ss: 's', sc: 's|sk', ck: 'k', sh: 'ʃ', ng: 'ŋ',
     er: 'e', ez: 'e', et: 'ɛ|e', ed: 'e', ent: '', es: '', aient: 'ɛ', ti: 'sj',
     ueil: 'œj', oê: 'wa', oë: 'ɔɛ',
     oeu: 'œ|ø',
@@ -32,6 +32,8 @@ const preferred = {
     suis: 'sɥi', où: 'u', que: 'kə', qui: 'ki', leur: 'lœʁ', heures: 'œʁ', eau: 'o',
     // Frequent inflected forms, names, and contextual defaults missing
     // or ambiguous in the compiled lexicon.
+    sophie:'sɔfi', jacques:'ʒak', camille:'kamij', dupont:'dypɔ̃', antoine:'ɑ̃twan', moreau:'mɔʁo',
+    incluent:'ɛ̃kly', recontacterons:'ʁəkɔ̃taktəʁɔ̃', montréal:'mɔ̃ʁeal',
     adam:'adɑ̃', aline:'alin', bienvenue:'bjɛ̃vəny', buttes:'byt', chaumont:'ʃomɔ̃',
     frites:'fʁit', hugo:'ygo', inès:'inɛs', luc:'lyk', nora:'nɔʁa', paul:'pɔl', recadrer:'ʁəkadʁe',
     naît:'nɛ', nait:'nɛ', ces:'se', chemin:'ʃəmɛ̃', quelques:'kɛlk', convient:'kɔ̃vjɛ̃',

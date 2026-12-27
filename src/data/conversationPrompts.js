@@ -20,7 +20,7 @@ export const CONVERSATION_PROMPTS = [
         goal: 'Exchange names, talk about where you are from, and say goodbye politely.',
         suggestedVocabulary: [
             { french: 'Je m\'appelle...', english: 'My name is...' },
-            { french: 'Enchanté(e)', english: 'Nice to meet you' },
+            { french: 'Enchanté / Enchantée', english: 'Nice to meet you' },
             { french: 'Je suis de...', english: 'I am from...' },
             { french: 'Et vous ?', english: 'And you?' },
             { french: 'Au revoir', english: 'Goodbye' },
@@ -206,7 +206,7 @@ export const CONVERSATION_PROMPTS = [
         suggestedVocabulary: [
             { french: 'J\'ai travaillé...', english: 'I worked...' },
             { french: 'Mes compétences incluent...', english: 'My skills include...' },
-            { french: 'Je suis motivé(e) par...', english: 'I am motivated by...' },
+            { french: 'Ce qui me motive, c’est...', english: 'What motivates me is...' },
             { french: 'Mon point fort est...', english: 'My strength is...' },
             { french: 'À l\'avenir, je voudrais...', english: 'In the future, I would like...' },
         ],

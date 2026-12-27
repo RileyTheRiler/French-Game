@@ -1,7 +1,7 @@
 import Words from '../pronunciation/Words';
-import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle, Send, User, Bot, Lightbulb, Award } from 'lucide-react';
+import { useState, useEffect, useRef, useMemo } from 'react';
+import { motion } from 'framer-motion';
+import { MessageCircle, Send, User, Bot, Lightbulb, Award, Volume2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useProgress } from '../context/ProgressContext';
 import { GameLayout } from './layout/GameLayout';
@@ -12,16 +12,22 @@ import SoundManager from '../utils/SoundManager';
 import { npcSystem } from '../systems/NPCSystem';
 import { getDifficultyConfig } from './ui/DifficultyDial';
 import { SCENARIOS } from '../data/conversationScenarios';
-import { findBestMatch } from '../utils/textMatching';
+import { matchReply } from '../learning/dialogue';
+import { playExample, stopExample } from '../learning/courseAudio';
 import { calculateRewards } from '../utils/rewardSystem';
 
 const ConversationSimulator = () => {
     const navigate = useNavigate();
     const onExit = () => navigate('/french');
-    const { addXP, addCoins, updateDailyStat, incrementStat, globalDifficulty, difficultySettings } = useProgress();
+    const { addXP, addCoins, updateDailyStat, incrementStat, globalDifficulty, difficultySettings } =
+        useProgress();
 
     const difficultyConfig = useMemo(() => getDifficultyConfig(globalDifficulty), [globalDifficulty]);
     const messagesEndRef = useRef(null);
+    const transition = useRef(null);
+    const [waiting, setWaiting] = useState(false);
+    const [audioProblem, setAudioProblem] = useState(false);
+    const feedback = useRef(null);
 
     // Scenario State
     const [activeScenario, setActiveScenario] = useState(null);
@@ -34,7 +40,7 @@ const ConversationSimulator = () => {
     const [outcome, setOutcome] = useState(null);
 
     // Hybrid Input State
-    const [userInputValue, setUserInputValue] = useState("");
+    const [userInputValue, setUserInputValue] = useState('');
     const [showLegacyOptions, setShowLegacyOptions] = useState(false);
 
     // Feedback State for Scholar Mode
@@ -45,12 +51,24 @@ const ConversationSimulator = () => {
 
     // Config
     const hintDelay = difficultyConfig.hintDelay;
-    const challengeMode = difficultySettings?.learnerType === 'scholar' || (globalDifficulty > 80);
     const learnerType = difficultySettings?.learnerType || 'casual';
 
     useEffect(() => {
-        messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+        const log = messagesEndRef.current?.parentElement;
+        if (log) log.scrollTop = log.scrollHeight;
     }, [history]);
+
+    useEffect(
+        () => () => {
+            clearTimeout(transition.current);
+            stopExample();
+        },
+        []
+    );
+
+    useEffect(() => {
+        if (feedbackModal) feedback.current?.showModal();
+    }, [feedbackModal]);
 
     const prepareTurn = () => {
         setUserInputValue('');
@@ -77,15 +95,17 @@ const ConversationSimulator = () => {
         setHistory([{ text: scenario.initialMessage, speaker: scenario.initialSpeaker, isUser: false }]);
     };
 
-    const grantRewards = (success) => {
+    const grantRewards = (success, lastOption) => {
         if (!activeScenario) return;
-        const reward = calculateRewards('conversation', {
-            baseXp: activeScenario.xpReward,
-            difficulty: activeScenario.difficulty,
-            mistakes,
-            steps: stepsTaken,
-            success
-        });
+        const reward = success
+            ? calculateRewards('conversation', {
+                  baseXp: activeScenario.xpReward,
+                  difficulty: activeScenario.difficulty,
+                  mistakes: mistakes + Number(!lastOption.isCorrect),
+                  steps: stepsTaken + 1,
+                  success
+              })
+            : { xp: 0, coins: 0 };
         setSessionReward(reward);
         if (success) {
             addXP(reward.xp);
@@ -95,137 +115,88 @@ const ConversationSimulator = () => {
         }
     };
 
-    const proceedToNode = (nextNodeId, scenario) => {
-        const nextNode = scenario.nodes[nextNodeId];
-        if (nextNode) {
-            setTimeout(() => {
-                if (nextNode.message) {
-                    setHistory(prev => [...prev, { text: nextNode.message, speaker: nextNode.speaker, isUser: false }]);
-                }
+    const enterTurn = (option, text) => {
+        if (transition.current !== null || gameOver) return;
+        const next = activeScenario.nodes[option.nextNode];
+        setHistory((prev) => [...prev, { text, isUser: true }]);
+        setStepsTaken((prev) => prev + 1);
+        if (!option.isCorrect) setMistakes((prev) => prev + 1);
+        setWaiting(true);
+        setUserInputValue('');
+        stopExample();
+        if (activeScenario.npcId) void npcSystem.interact(activeScenario.npcId, text);
+        transition.current = setTimeout(() => {
+            transition.current = null;
+            setWaiting(false);
+            setHistory((prev) => [...prev, { text: next.message, speaker: next.speaker, isUser: false }]);
+            if (next.end) {
+                setOutcome(next.success ? 'success' : 'fail');
+                setGameOver(true);
+                if (next.success) SoundManager.playLevelUp();
+                else SoundManager.playMiss();
+                grantRewards(next.success, option);
+            } else {
+                prepareTurn();
+                setCurrentNodeId(option.nextNode);
+            }
+        }, 400);
+    };
 
-                if (nextNode.end) {
-                    const success = !!nextNode.success;
-                    setOutcome(success ? 'success' : 'fail');
-                    setGameOver(true);
-                    if (success) {
-                        SoundManager.playLevelUp();
-                        setHistory(prev => [...prev, { text: `🎉 Scenario Complete!`, isSystem: true }]);
-                    } else {
-                        SoundManager.playMiss();
-                        setHistory(prev => [...prev, { text: "Scenario failed. Try again!", isSystem: true }]);
-                    }
-                    grantRewards(success);
-                } else {
-                    prepareTurn();
-                    setCurrentNodeId(nextNodeId);
+    const handleOptionClick = (option, text = option.text) => {
+        if (transition.current !== null || feedbackModal || gameOver) return;
+        SoundManager.playPop();
+        if (option.feedback && (learnerType === 'scholar' || !option.isCorrect)) {
+            setFeedbackModal({
+                text: option.feedback,
+                isCorrect: option.isCorrect,
+                onDismiss: () => {
+                    setFeedbackModal(null);
+                    enterTurn(option, text);
                 }
-            }, 600);
-        }
+            });
+        } else enterTurn(option, text);
     };
 
     const handleTypedSubmit = () => {
-        if (!userInputValue.trim()) return;
-
-        const currentNode = activeScenario.nodes[currentNodeId];
-        const matchResult = findBestMatch(userInputValue, currentNode.options);
-
-        const handleProgression = (option, wasFuzzyMatch = false) => {
-            setHistory(prev => [...prev, { text: wasFuzzyMatch ? userInputValue : option.text, isUser: true }]);
-            setStepsTaken(prev => prev + 1);
-            if (!option.isCorrect) setMistakes(prev => prev + 1);
-
-            if (activeScenario.npcId) {
-                npcSystem.interact(activeScenario.npcId, wasFuzzyMatch ? userInputValue : option.text).then(response => {
-                    console.log("NPC Thought:", response.text);
-                });
-            }
-            proceedToNode(option.nextNode, activeScenario);
-        };
-
-        if (matchResult && matchResult.score > 0.4) {
-            SoundManager.playPop();
-            const { option } = matchResult;
-
-            if (option.feedback && (learnerType === 'scholar' || !option.isCorrect)) {
-                setFeedbackModal({
-                    text: option.feedback,
-                    isCorrect: option.isCorrect,
-                    onDismiss: () => {
-                        setFeedbackModal(null);
-                        handleProgression(option, true);
-                    }
-                });
-            } else {
-                handleProgression(option, true);
-            }
-        } else {
-            const offScriptResponse = npcSystem.handleOffScript(
-                userInputValue,
-                activeScenario,
-                currentNode.options
-            );
-
-            setHistory(prev => [...prev, { text: userInputValue, isUser: true }]);
-            setStepsTaken(prev => prev + 1);
-
-            setTimeout(() => {
-                setHistory(prev => [...prev, {
-                    text: offScriptResponse.text,
-                    speaker: activeScenario.initialSpeaker,
-                    isUser: false,
-                    isRepair: true
-                }]);
-
-                if (offScriptResponse.correction) {
-                    SoundManager.playPop();
-                    setFeedbackModal({
-                        text: offScriptResponse.correction,
-                        isCorrect: false,
-                        miniLesson: offScriptResponse.miniLesson,
-                        onDismiss: () => setFeedbackModal(null)
-                    });
-                } else if (!offScriptResponse.understood) {
-                    SoundManager.playMiss();
-                }
-
-                setShowLegacyOptions(true);
-            }, 600);
+        if (!userInputValue.trim() || transition.current !== null || feedbackModal || gameOver) return;
+        const options = activeScenario.nodes[currentNodeId].options;
+        const match = matchReply(
+            'fr',
+            activeScenario.id,
+            { key: currentNodeId, choices: options },
+            userInputValue
+        );
+        if (match) {
+            handleOptionClick(match, userInputValue.trim());
+            return;
         }
-    };
-
-    const handleOptionClick = (option) => {
-        SoundManager.playPop();
-        setHistory(prev => [...prev, { text: option.text, isUser: true }]);
-        setStepsTaken(prev => prev + 1);
-        if (!option.isCorrect) setMistakes(prev => prev + 1);
-
-        const handleProgression = () => {
-            if (activeScenario.npcId) {
-                npcSystem.interact(activeScenario.npcId, option.text).then(response => {
-                    console.log("NPC Thought:", response.text);
-                });
+        // Keep unrecognised wording editable instead of guessing a branch
+        // from overlapping words such as “une” and “deux baguettes”.
+        const repair = npcSystem.handleOffScript(userInputValue, activeScenario, options);
+        setShowLegacyOptions(true);
+        setShowOptions(true);
+        setHistory((prev) => [
+            ...prev.filter((m) => !m.isRepair),
+            {
+                text: repair.text,
+                speaker: activeScenario.initialSpeaker,
+                isRepair: true
             }
-            proceedToNode(option.nextNode, activeScenario);
-        };
-
-        if (option.feedback) {
-            if (learnerType === 'scholar' || !option.isCorrect) {
-                setFeedbackModal({
-                    text: option.feedback,
-                    isCorrect: option.isCorrect,
-                    onDismiss: () => {
-                        setFeedbackModal(null);
-                        handleProgression();
-                    }
-                });
-                return;
-            }
-        }
-
-        handleProgression();
+        ]);
+        if (repair.correction)
+            setFeedbackModal({
+                text: repair.correction,
+                isCorrect: false,
+                onDismiss: () => setFeedbackModal(null)
+            });
     };
 
     const reset = () => {
+        clearTimeout(transition.current);
+        transition.current = null;
+        setWaiting(false);
+        stopExample();
+        setAudioProblem(false);
         setActiveScenario(null);
         setHistory([]);
         prepareTurn();
@@ -264,11 +235,14 @@ const ConversationSimulator = () => {
                                 <h3 className="text-xl font-bold text-white mb-2">{scenario.title}</h3>
                                 <p className="text-slate-400 text-sm mb-4">{scenario.description}</p>
                                 <div className="mt-auto flex items-center justify-between">
-                                    <span className="text-xs uppercase tracking-wider font-bold text-slate-500 bg-slate-900/50 px-2 py-1 rounded">
+                                    <span className="text-xs uppercase tracking-wider font-bold text-slate-400 bg-slate-900/50 px-2 py-1 rounded">
                                         {scenario.difficulty}
                                     </span>
-                                    <Badge variant="outline" className="text-[10px] text-indigo-200 border-indigo-400/40">
-                                        {scenario.nodes ? Object.keys(scenario.nodes).length - 1 : 0} steps
+                                    <Badge
+                                        variant="outline"
+                                        className="text-[10px] text-indigo-200 border-indigo-400/40"
+                                    >
+                                        {Object.keys(scenario.nodes).length} possible turns
                                     </Badge>
                                 </div>
                             </Card>
@@ -284,43 +258,77 @@ const ConversationSimulator = () => {
     return (
         <GameLayout
             title={activeScenario.title}
-            subtitle="Choose the best response."
+            subtitle="Reply in French or choose a line."
             onBack={reset}
-            headerRight={sessionReward && (
-                <Badge variant="primary" className="bg-indigo-500/20 border-indigo-400/40 text-indigo-200">
-                    Session: +{sessionReward.xp} XP / +{sessionReward.coins}⛃
-                </Badge>
-            )}
+            headerRight={
+                sessionReward && (
+                    <Badge variant="primary" className="bg-indigo-500/20 border-indigo-400/40 text-indigo-200">
+                        +{sessionReward.xp} XP / +{sessionReward.coins}⛃
+                    </Badge>
+                )
+            }
         >
-            <div className="flex flex-col h-[calc(100vh-180px)] max-w-3xl mx-auto">
-                <Card className="flex-1 overflow-y-auto mb-4 p-6 space-y-6 bg-slate-950/40 border-white/10">
+            <div className="flex flex-col max-w-3xl mx-auto">
+                <Card
+                    role="log"
+                    aria-label="Conversation"
+                    className="max-h-[43dvh] overflow-y-auto mb-4 p-3 sm:p-6 space-y-4 bg-slate-950/40 border-white/10"
+                >
                     {history.map((msg, idx) => (
                         <motion.div
                             key={idx}
                             initial={{ opacity: 0, y: 10, scale: 0.95 }}
                             animate={{ opacity: 1, y: 0, scale: 1 }}
-                            className={`flex ${msg.isSystem ? 'justify-center' : (msg.isUser ? 'justify-end' : 'justify-start')}`}
+                            className={`flex ${msg.isSystem ? 'justify-center' : msg.isUser ? 'justify-end' : 'justify-start'}`}
                         >
-                            <div className={`flex max-w-[85%] gap-3 ${msg.isUser ? 'flex-row-reverse' : 'flex-row'}`}>
+                            <div
+                                className={`flex max-w-[85%] gap-3 ${msg.isUser ? 'flex-row-reverse' : 'flex-row'}`}
+                            >
                                 {!msg.isSystem && (
-                                    <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-1 ${msg.isUser ? 'bg-indigo-500 text-white' : 'bg-slate-700 text-slate-300'
-                                        }`}>
+                                    <div
+                                        className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-1 ${
+                                            msg.isUser ? 'bg-indigo-500 text-white' : 'bg-slate-700 text-slate-300'
+                                        }`}
+                                    >
                                         {msg.isUser ? <User size={14} /> : <Bot size={14} />}
                                     </div>
                                 )}
 
                                 <div
-                                    className={`p-4 rounded-2xl shadow-sm ${msg.isSystem
-                                        ? 'bg-transparent text-slate-400 text-sm italic py-2'
-                                        : (msg.isUser
-                                            ? 'bg-indigo-600 text-white rounded-tr-none'
-                                            : 'bg-slate-800 text-slate-50 rounded-tl-none border border-white/5')
-                                        }`}
+                                    className={`min-w-0 [overflow-wrap:anywhere] p-3 sm:p-4 rounded-2xl shadow-sm ${
+                                        msg.isSystem
+                                            ? 'bg-transparent text-slate-400 text-sm italic py-2'
+                                            : msg.isUser
+                                              ? 'bg-indigo-600 text-white rounded-tr-none'
+                                              : 'bg-slate-800 text-slate-50 rounded-tl-none border border-white/5'
+                                    }`}
                                 >
                                     {!msg.isUser && !msg.isSystem && (
                                         <p className="text-xs text-indigo-300 mb-1 font-bold">{msg.speaker}</p>
                                     )}
-                                    <p className="leading-relaxed"><Words>{msg.text}</Words></p>
+                                    <p className="leading-relaxed">
+                                        <Words>{msg.text}</Words>
+                                    </p>
+                                    {!msg.isUser && (
+                                        <button
+                                            type="button"
+                                            data-lens-control
+                                            className="flex min-h-10 items-center gap-2 text-teal-200 text-sm"
+                                            onClick={() => {
+                                                setAudioProblem(false);
+                                                playExample(msg.text, 'fr', {
+                                                    onError: () => setAudioProblem(true)
+                                                });
+                                            }}
+                                        >
+                                            <Volume2 size={16} /> Listen
+                                        </button>
+                                    )}
+                                    {msg.isRepair && (
+                                        <p className="mt-2 text-amber-200 text-sm">
+                                            Edit your reply or choose one of the suggested lines.
+                                        </p>
+                                    )}
                                 </div>
                             </div>
                         </motion.div>
@@ -328,86 +336,94 @@ const ConversationSimulator = () => {
                     <div ref={messagesEndRef} />
                 </Card>
 
+                {audioProblem && (
+                    <p role="status" className="text-amber-200">
+                        Audio unavailable. Continue with the text.
+                    </p>
+                )}
                 <div className="min-h-[160px] space-y-3">
                     {sessionReward && (
-                        <div className={`p-3 rounded-xl border ${outcome === 'success' ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200' : 'bg-red-500/10 border-red-500/30 text-red-200'}`}>
+                        <div
+                            className={`p-3 rounded-xl border ${outcome === 'success' ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200' : 'bg-red-500/10 border-red-500/30 text-red-200'}`}
+                        >
                             <div className="flex items-center gap-2">
                                 <Award size={18} />
-                                <span>{outcome === 'success' ? 'Scenario complete!' : 'Scenario failed.'} +{sessionReward.xp} XP / +{sessionReward.coins}⛃</span>
+                                <span>
+                                    {outcome === 'success' ? 'Scenario complete!' : 'Scenario failed.'} +
+                                    {sessionReward.xp} XP / +{sessionReward.coins}⛃
+                                </span>
                             </div>
                         </div>
                     )}
                     {gameOver ? (
                         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                            <Button
-                                onClick={reset}
-                                className="w-full py-4 text-lg"
-                                size="lg"
-                            >
+                            <Button onClick={reset} className="w-full py-4 text-lg" size="lg">
                                 Choose Another Scenario
                             </Button>
                         </motion.div>
                     ) : (
                         <div className="grid gap-3">
-                            <AnimatePresence mode="wait">
-                                {!showOptions && !challengeMode ? (
-                                    <motion.div
-                                        key="thinking"
-                                        initial={{ opacity: 0, y: 10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0, y: -10 }}
-                                        className="flex items-center justify-center gap-3 p-6 bg-slate-800/50 rounded-xl border border-white/5"
-                                    >
-                                        <Lightbulb size={20} className="text-amber-400 animate-pulse" />
-                                        <span className="text-slate-300 font-medium">
-                                            Think about how you would respond in French...
-                                        </span>
-                                    </motion.div>
-                                ) : showOptions ? (
-                                    <div className="space-y-4">
-                                        <motion.div
-                                            initial={{ opacity: 0, y: 10 }}
-                                            animate={{ opacity: 1, y: 0 }}
-                                            className="flex gap-2"
+                            {waiting ? (
+                                <p role="status" className="p-3 text-indigo-200">
+                                    Replying…
+                                </p>
+                            ) : (
+                                <div className="space-y-3">
+                                    <div className="flex gap-2">
+                                        <input
+                                            type="text"
+                                            aria-label="Reply in French"
+                                            lang="fr"
+                                            maxLength={320}
+                                            value={userInputValue}
+                                            onChange={(e) => setUserInputValue(e.target.value)}
+                                            onKeyDown={(e) => {
+                                                if (
+                                                    e.key === 'Enter' &&
+                                                    !e.nativeEvent.isComposing &&
+                                                    userInputValue.trim()
+                                                ) {
+                                                    handleTypedSubmit();
+                                                }
+                                            }}
+                                            placeholder="Type your response..."
+                                            className="flex-1 min-w-0 bg-slate-800 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+                                        />
+                                        <Button
+                                            aria-label="Send reply"
+                                            data-lens-control
+                                            onClick={handleTypedSubmit}
+                                            disabled={!userInputValue.trim()}
+                                            className="px-6"
                                         >
-                                            <input
-                                                type="text"
-                                                value={userInputValue}
-                                                onChange={(e) => setUserInputValue(e.target.value)}
-                                                onKeyDown={(e) => {
-                                                    if (e.key === 'Enter' && userInputValue.trim()) {
-                                                        handleTypedSubmit();
-                                                    }
-                                                }}
-                                                placeholder="Type your response..."
-                                                className="flex-1 bg-slate-800 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
-                                                autoFocus
-                                            />
-                                            <Button
-                                                onClick={handleTypedSubmit}
-                                                disabled={!userInputValue.trim()}
-                                                className="px-6"
-                                            >
-                                                <Send size={18} />
-                                            </Button>
-                                        </motion.div>
-
+                                            <Send size={18} />
+                                        </Button>
+                                    </div>
+                                    {!showOptions && (
+                                        <p className="text-sm text-center text-slate-300">
+                                            Try a reply first. Suggestions will appear shortly.
+                                        </p>
+                                    )}
+                                    {showOptions && (
                                         <div className="flex justify-center">
                                             <button
+                                                data-lens-control
+                                                aria-expanded={showLegacyOptions}
                                                 onClick={() => setShowLegacyOptions(!showLegacyOptions)}
-                                                className="text-xs text-slate-500 hover:text-slate-300 transition-colors flex items-center gap-1"
+                                                className="min-h-11 text-sm text-indigo-200 hover:text-white transition-colors flex items-center gap-1"
                                             >
-                                                {showLegacyOptions ? "Hide Options" : "Show Options (I'm stuck)"}
+                                                {showLegacyOptions ? 'Hide Options' : "Show Options (I'm stuck)"}
                                             </button>
                                         </div>
-
-                                        {showLegacyOptions && (
-                                            <motion.div
-                                                initial={{ opacity: 0, height: 0 }}
-                                                animate={{ opacity: 1, height: 'auto' }}
-                                                className="grid gap-3"
-                                            >
-                                                {currentNode && currentNode.options.map((opt, idx) => (
+                                    )}
+                                    {showLegacyOptions && (
+                                        <motion.div
+                                            initial={{ opacity: 0, height: 0 }}
+                                            animate={{ opacity: 1, height: 'auto' }}
+                                            className="grid gap-3"
+                                        >
+                                            {currentNode &&
+                                                currentNode.options.map((opt, idx) => (
                                                     <motion.button
                                                         key={idx}
                                                         initial={{ opacity: 0, x: -20 }}
@@ -416,61 +432,57 @@ const ConversationSimulator = () => {
                                                         onClick={() => handleOptionClick(opt)}
                                                         className="w-full text-left p-4 bg-slate-800/80 hover:bg-slate-700 hover:translate-x-1 border border-white/10 hover:border-indigo-500/50 rounded-xl transition-all flex items-center justify-between group"
                                                     >
-                                                        <span className="text-slate-200 group-hover:text-white font-medium"><Words interactive={false}>{opt.text}</Words></span>
+                                                        <span className="text-slate-200 group-hover:text-white font-medium">
+                                                            <Words interactive={false}>{opt.text}</Words>
+                                                        </span>
                                                     </motion.button>
                                                 ))}
-                                            </motion.div>
-                                        )}
-                                    </div>
-                                ) : null}
-                            </AnimatePresence>
+                                        </motion.div>
+                                    )}
+                                </div>
+                            )}
                         </div>
                     )}
                 </div>
             </div>
-            <AnimatePresence>
-                {feedbackModal && (
+            {feedbackModal && (
+                <dialog
+                    ref={feedback}
+                    onCancel={feedbackModal.onDismiss}
+                    data-lens-control
+                    aria-labelledby="reply-help"
+                    className="m-auto bg-transparent max-w-md w-[92%] backdrop:bg-black/60"
+                >
                     <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-                        onClick={feedbackModal.onDismiss}
+                        initial={{ scale: 0.9, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 1 }}
+                        exit={{ scale: 0.9, opacity: 0 }}
+                        className="bg-slate-900 border border-indigo-500/30 p-6 rounded-2xl max-w-md w-full shadow-2xl relative overflow-hidden"
+                        onClick={(e) => e.stopPropagation()}
                     >
-                        <motion.div
-                            initial={{ scale: 0.9, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            exit={{ scale: 0.9, opacity: 0 }}
-                            className="bg-slate-900 border border-indigo-500/30 p-6 rounded-2xl max-w-md w-full shadow-2xl relative overflow-hidden"
-                            onClick={e => e.stopPropagation()}
-                        >
-                            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500" />
+                        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500" />
 
-                            <div className="flex flex-col items-center text-center space-y-4">
-                                <div className={`p-4 rounded-full ${feedbackModal.isCorrect ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'}`}>
-                                    <Lightbulb size={32} />
-                                </div>
-
-                                <div>
-                                    <h3 className="text-xl font-bold text-white mb-2">
-                                        {feedbackModal.isCorrect ? 'Correct, but...' : 'Learning Moment'}
-                                    </h3>
-                                    <p className="text-slate-300 leading-relaxed">
-                                        {feedbackModal.text}
-                                    </p>
-                                </div>
-
-                                <Button
-                                    onClick={feedbackModal.onDismiss}
-                                    className="w-full mt-2"
-                                >
-                                    Got it
-                                </Button>
+                        <div className="flex flex-col items-center text-center space-y-4">
+                            <div
+                                className={`p-4 rounded-full ${feedbackModal.isCorrect ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'}`}
+                            >
+                                <Lightbulb size={32} />
                             </div>
-                        </motion.div>
+
+                            <div>
+                                <h3 id="reply-help" className="text-xl font-bold text-white mb-2">
+                                    {feedbackModal.isCorrect ? 'Correct, but...' : 'Learning Moment'}
+                                </h3>
+                                <p className="text-slate-300 leading-relaxed">{feedbackModal.text}</p>
+                            </div>
+
+                            <Button onClick={feedbackModal.onDismiss} className="w-full mt-2">
+                                Got it
+                            </Button>
+                        </div>
                     </motion.div>
-                )}
-            </AnimatePresence>
+                </dialog>
+            )}
         </GameLayout>
     );
 };

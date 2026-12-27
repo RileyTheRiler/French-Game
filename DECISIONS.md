@@ -51,3 +51,9 @@ The original rhythm game counted the time between clicks. The updated version re
 - Retain the original eight French scenarios as a shared source with one transition per response. Add an English gloss for each resident line. Localise places, transport and prices for Mexican Spanish. The most advanced scenarios return to the public event in *The Paper Bird*.
 - A learner can confirm a prepared line or submit a complete equivalent phrase. Restrict automatic matching to the current turn and preserve negatives, quantities and destinations. Allow editing or clarification when the phrase falls outside the script.
 - Practising a scripted conversation alone does not change the character's age or proficiency estimate. Keep the original collection rewards confined to the original collection.
+
+## French text chat and historical data
+
+The old chat calculated a letter grade and a fluency rating partly from text length. It added complete result objects to historical numeric averages. The updated game offers line-specific suggestions, detected topic cues, a transcript and a sample for a missing topic. The original bonus is tied to a collection activity. The bilingual placement model never uses it.
+
+The free chat uses local, finite patterns. A phrase can be valid even when no pattern matches. Reuse the same cues for the reply and review views. Keep typed messages out of new history entries. Preserve the legacy counts, earned bonuses and correctly typed historical fields. For the two affected averages specifically, load null values as missing. Any other malformed save stays protected by the existing read and write safeguards.
