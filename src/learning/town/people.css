@@ -1,0 +1,27 @@
+.town-person { width:100%; height:auto; display:block; overflow:visible }
+.town-portrait { width:54px; height:54px; border-radius:50%; background:#f9dd9f; overflow:hidden; flex:none; padding-top:4px }
+.town-people { display:grid; gap:15px; margin-top:5px }
+.ll-library .town-people { margin-top:30px }
+.town-people h2 { font-size:1.65rem }
+.town-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr)); gap:12px }
+.town-list a { display:flex; align-items:center; gap:12px; padding:14px 16px 14px 12px; border:1px solid var(--ll-border); border-radius:18px; background:var(--ll-paper); box-shadow:var(--ll-shadow) }
+.town-list a:nth-child(2) .town-portrait { background:#cae8db }
+.town-list a:nth-child(3) .town-portrait { background:#d8e8f0 }
+.town-list a:hover { border-color:var(--ll-teal); transform:translateY(-2px) }
+.town-list a>svg { margin-left:auto; color:var(--ll-teal) }
+.town-list span { display:block; color:var(--ll-muted); font-size:.86rem }
+.town-neighbour { position:absolute; bottom:12%; right:9%; width:clamp(79px,8.3vw,109px); border-radius:20px }
+.town-neighbour>span { display:flex; gap:5px; align-items:center; justify-content:center; width:max-content; margin:0 auto 7px; padding:6px 11px; border-radius:24px; font-size:.85rem; font-weight:800; color:white; background:#145f50; border:2px solid white; box-shadow:0 2px 5px #2c4d4360; position:relative }
+.town-neighbour>span:after { content:''; position:absolute; bottom:-6px; width:10px; height:10px; border:solid white; border-width:0 2px 2px 0; background:#145f50; transform:rotate(45deg) }
+.town-neighbour:hover,.town-neighbour:focus-visible { transform:translateY(-4px) }
+@media(max-width:580px) {
+  .town-neighbour { width:75px; right:5%; bottom:14% }
+  .town-neighbour>span { font-size:.78rem; padding:5px 9px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .waving .town-wave { transform-origin:100px 98px; animation:townWave .55s 2 alternate ease-in-out }
+  .town-neighbour:hover .town-wave { animation:townWave .45s 4 alternate ease-in-out }
+  .speaking .town-smile { transform-origin:75px 71px; animation:townSpeech .18s infinite alternate ease-in-out }
+}
+@keyframes townWave { 0% { transform:rotate(0deg) } 100% { transform:rotate(-30deg) } }
+@keyframes townSpeech { 0% { transform:scaleY(.65) } 100% { transform:scaleY(1.75) } }

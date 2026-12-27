@@ -54,6 +54,9 @@ test('manifest, install assets, both voices, routes and progress work offline',a
     await page.locator('.ll-choice').filter({hasText:'In the park'}).click();
     await page.getByRole('button',{name:'Next', exact:true}).click();
     await expect(page.locator('.story-fork')).toHaveCount(2);
+    await page.goto('/meet/bakery');
+    await page.locator('.town-choice').filter({hasText:'Un bolillo, por favor.'}).click();
+    await expect(page.locator('.town-line')).toContainText('¿Algo más?');
     await page.goto('/mission/reviewer');
     await expect(page.getByRole('heading',{name:'Read between the lines'})).toBeVisible();
     expect(errors).toEqual([]);
@@ -75,6 +78,12 @@ test('optional course packs can be saved, verified and used offline',async({page
     await page.goto('/sounds/practice?focus=s_z');
     await page.getByRole('button',{name:'Hear the word'}).click();
     await expect(page.locator('.contrast-option:enabled')).toHaveCount(2);
+    await page.goto('/meet/curtain');
+    await page.getByRole('button',{name:'Listen',exact:true}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await page.goto('/game/voice-call');
+    await page.getByRole('button',{name:'Listen slowly'}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
     await page.goto('/pronunciation');
     await page.getByRole('button',{name:'Shadow',exact:true}).click();
     await page.getByRole('button',{name:'Listen',exact:true}).click();

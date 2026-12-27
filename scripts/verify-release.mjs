@@ -98,12 +98,21 @@ async function checkGame(baseURL) {
         await page.getByRole('button', { name: 'Hear the word' }).click();
         await page.locator('.contrast-option:enabled').first().click();
         await page.locator('.contrast-example[data-target=true] mark').waitFor();
+        await page.goto('/meet/bakery');
+        await page.getByRole('button',{name:'Listen',exact:true}).click();
+        await page.locator('.town-person.speaking').first().waitFor({state:'attached'});
+        await page.locator('.town-choice').filter({hasText:'Un bolillo, por favor.'}).click();
+        await page.locator('.town-line').filter({hasText:'¿Algo más?'}).waitFor();
+        await page.locator('.town-choice').filter({hasText:'No, gracias.'}).click();
+        await page.locator('.town-line').filter({hasText:'Son seis pesos.'}).waitFor();
+        await page.locator('.town-choice').first().click();
+        await page.getByRole('heading',{name:'Conversation complete'}).waitFor();
         assert.deepEqual(errors, []);
-        console.log('Verified French object selection, language switch, deep links, IPA, The Paper Bird and Spanish course audio on', baseURL);
-        if (production) console.log('::notice title=Playable LingoLift::' + baseURL + ' passed French, Spanish, story, sound comparisons and audio checks');
+        console.log('Verified French object selection, language switch, deep links, IPA, The Paper Bird, a bakery conversation and Spanish course audio on', baseURL);
+        if (production) console.log('::notice title=Playable LingoLift::' + baseURL + ' passed French, Spanish, story, town conversation, sound comparisons and audio checks');
         if (process.env.GITHUB_STEP_SUMMARY) {
             await appendFile(process.env.GITHUB_STEP_SUMMARY,
-                'Verified [LingoLift](' + baseURL + ') in mobile Chrome, including The Paper Bird, word navigation, Spanish sound contrasts and direct routes.\n');
+                'Verified [LingoLift](' + baseURL + ') in mobile Chrome, including The Paper Bird, word navigation, a bakery conversation, Spanish sound contrasts and direct routes.\n');
         }
     } finally {
         await browser.close();

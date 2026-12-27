@@ -1,3 +1,4 @@
+import { Neighbour, People } from '../town/People';
 import { StoryInvite } from '../story/PaperBird';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -102,7 +103,9 @@ export default function Street({ place, visit }) {
         const x = (event.clientX - bounds.left) / bounds.width * 100 - 50;
         setFacing(x < offset ? -1 : 1);
         setSteps(true);
-        setOffset(Math.min(34, Math.max(-34, x)));
+        // Leave room for the resident at the edge of the pavement.
+        const space = (vehicle ? 150 : 108) / bounds.width * 100;
+        setOffset(Math.min(Math.max(0, 43-space), Math.max(-34, x)));
         clearTimeout(footTimer.current);
         footTimer.current = setTimeout(() => setSteps(false), 420);
     }
@@ -136,6 +139,7 @@ export default function Street({ place, visit }) {
                         {profile.carrying && <span><Package size={19}/></span>}
                     </div>
                 </div>
+                {!journey && <Neighbour place={place} lang={lang}/>}
                 <div className="ll-route" role="status">
                     {journey ? `Heading to ${stages[journey.to].place.toLowerCase()}…` : stages[place].place}
                 </div>
@@ -161,6 +165,7 @@ export default function Street({ place, visit }) {
         </section>
         <StoryInvite level={stages[place].level}/>
         <Errand place={place} key={place}/>
+        <People place={place} lang={lang}/>
         <LocalMissions place={place}/>
     </div>;
 }

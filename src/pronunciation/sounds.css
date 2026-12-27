@@ -1,3 +1,4 @@
+.sound-ending { white-space:nowrap }
 .sound-word {
   font: inherit; color: inherit; cursor: help; border-radius: .14em; padding: 0;
   background: transparent; vertical-align: baseline; text-align: inherit;

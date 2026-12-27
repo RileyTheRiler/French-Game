@@ -120,3 +120,9 @@ Commit `363651a` passed 163/163 unit and component tests, 100/100 browser cases 
 ### Conversation content
 
 All 28 town data tests passed, including reachability from the start, a terminating path for each reply and exact and alternate wording checks. All 28 course sound tests and 3 audio inventory tests passed. The speech audit decoded 3,548 French and 3,203 Spanish clips with audible content. The new French vocabulary includes pronounced abbreviations, borrowed words and names. The script checks coverage and signal levels. Independent native-speaker review is still needed for naturalness.
+
+### Town, practice library and French calls
+
+- 29/29 focused browser tests passed. Completed one path in every scene with French desktop and 360 px Spanish views. Tested repair, typing, 320 px width, switching languages, optional dictation, transcript editing, unsupported audio, collection rewards, keyboard word inspection and a return to town. Browser dictation used a test double. A subset of four accessibility scans passed including an advanced entry, the bakery, the call and the library.
+- Local release check passed on the built app including a complete Spanish order at the bakery. Both offline checks passed, covering uncached dialogue text and downloaded audio for a French theatre rehearsal and the original restaurant call. Dialogue data tests reached 165 distinct paths through 172 resident lines across the two languages.
+- All 191 unit and component checks passed. ESLint reported no errors and 269 warnings, concentrated in the legacy collection.

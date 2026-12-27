@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-for (const path of ['/', '/practice', '/progress', '/sounds', '/check-in', '/practice/build', '/practice/talk', '/practice/falling', '/mission/bakery', '/story/A1']) {
+for (const path of ['/', '/practice', '/progress', '/sounds', '/check-in', '/practice/build', '/practice/talk', '/practice/falling', '/mission/bakery', '/story/A1', '/meet/bakery', '/meet/last_bus', '/game/voice-call']) {
     test('WCAG scan of '+path, async ({page}) => {
         await page.goto(path);
         await expect(page.locator('h1')).toBeVisible();

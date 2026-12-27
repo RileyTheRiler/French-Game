@@ -33,3 +33,10 @@
 - Repaired the older French pronunciation coach, shadowing, prosody and rhythm modes. Replaced elapsed button time and transcript-derived accent grades with real audio playback, optional dictation and an approximate audible duration. Preserved collection rewards separately.
 - Fixed missing playback, phone control widths, repeated end rewards and a microphone remaining active after leaving a drill.
 - Made street signs and story signs inspectable. Added sentence navigation with arrow keys and controls inside the pronunciation panel. Included the special /v/ in “neuf heures” and links in “les yeux” and “comment allez-vous”.
+
+## Town conversations
+
+- Added 12 residents per language, with 87 routes through French conversations and 78 through Spanish ones. Meet the baker as a toddler or the ticket agent as a teenager. Continue the play’s story at a design review, town meeting or rehearsal. All conversations are open in Practice.
+- Added audio and an optional English meaning for the person’s line. Listen to possible replies, type a complete response, edit dictation, clarify misunderstandings and replay the exchange. Automatic audio is opt-in.
+- Repaired all eight scenarios in the French call activity. Removed the countdown and automatic microphone requests. The call works with text alone. Legacy rewards are applied once per completed scenario visit.
+- French question marks and other spaced punctuation stay with the preceding word on narrow lines.

@@ -52,6 +52,7 @@ export async function storeSpeech(lang, progress, signal) {
 export function stopExample() {
     const prior = active;
     active = undefined;
+    prior?.onStop?.();
     if (prior?.audio) {
         prior.audio.pause();
         prior.audio.removeAttribute('src');
@@ -61,9 +62,9 @@ export function stopExample() {
     window.speechSynthesis?.cancel();
 }
 
-export async function playExample(text, lang, { rate=0.92, onStart, onError, onEnd } = {}) {
+export async function playExample(text, lang, { rate=0.92, onStart, onError, onEnd, onStop } = {}) {
     stopExample();
-    const take = {};
+    const take = {onStop};
     active = take;
     const fail = event => {
         if (active !== take) return;
