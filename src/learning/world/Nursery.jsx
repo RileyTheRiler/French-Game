@@ -39,7 +39,8 @@ export default function Nursery({ goOut }) {
         setMoving(true);
         clearTimeout(timer.current);
         timer.current = setTimeout(() => setMoving(false), 540);
-        const updated = update(p => record(p, target, { correct: item === target }));
+        // The first growth unlocks travel. Stay home until the learner goes outside.
+        const updated = update(p => ({ ...record(p, target, { correct: item === target }), position: 0 }));
         setGrew(profile.highest === 0 && updated.highest > 0);
     }
 
@@ -80,12 +81,12 @@ export default function Nursery({ goOut }) {
                     <span>{picked && item === target ? <Check size={16}/> : i+1}</span>
                 </button>)}
             </div>
-            <div className="ll-crawler" style={{ left: position + '%' }}>
-                <Character stage={0} facing={facing} moving={moving}/>
+            <div className="ll-crawler" data-stage={profile.highest} style={{ left: position + '%' }}>
+                <Character stage={profile.highest} facing={facing} moving={moving}/>
             </div>
         </div>
         <div className={'ll-room-feedback' + (picked ? ' picked' : '')}>
-            {!picked ? <><Hand size={19}/><span>Tap a picture to crawl to it<span className="ll-keys"> or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span>.</span></> : <>
+            {!picked ? <><Hand size={19}/><span>{profile.highest?'Tap the matching picture':'Tap a picture to crawl to it'}<span className="ll-keys"> or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span>.</span></> : <>
                 <div role="status">
                     {grew ? <><strong>First steps!</strong> You can walk to the bakery.</> :
                         <><strong>{correct ? <Line>{lang === 'fr' ? 'Bravo!' : '¡Muy bien!'}</Line> : 'Look again.'}</strong>{' '}

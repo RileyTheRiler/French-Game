@@ -3,7 +3,7 @@
 .ll-world-title .ll-kicker span { margin:0 3px; opacity:.55 }
 .ll-world { display:grid; grid-template-columns:minmax(0,1fr) minmax(296px,30%); gap:24px; align-items:start }
 .ll-room { border-radius:26px; box-shadow:var(--ll-shadow); overflow:hidden; background:var(--ll-paper); border:1px solid var(--ll-border) }
-.ll-playroom { position:relative; aspect-ratio:900 / 510; min-height:376px; isolation:isolate; background:#b0dac8; overflow:hidden }
+.ll-playroom { position:relative; width:100%; min-width:0; max-width:100%; aspect-ratio:900 / 510; min-height:376px; isolation:isolate; background:#b0dac8; overflow:hidden }
 .ll-scenery { position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none }
 .ll-bubble {
   position:absolute; top:7%; left:50%; transform:translateX(-50%); display:flex; align-items:center;
@@ -28,6 +28,11 @@
 .ll-toy[data-result=correct] .prop { transform:scale(1.12) translateY(-4%); filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 13px #fff698) }
 .ll-crawler { position:absolute; width:min(24%,143px); transform:translateX(-50%); bottom:1%; transition:left .52s ease-in-out; pointer-events:none }
 .ll-crawler .character { width:100% }
+.ll-crawler:not([data-stage="0"]) { width:min(17%,87px); pointer-events:none }
+.ll-crawler:is([data-stage="3"],[data-stage="4"],[data-stage="5"],[data-stage="6"]) { width:min(15%,78px) }
+.ll-map-link { display:inline-flex; gap:6px; align-items:center; margin:-7px 0 -3px -7px; padding:6px 7px; border-radius:10px; min-height:34px }
+.ll-map-link svg:last-child { margin-left:-4px }
+.ll-map-link:hover,.ll-map-link:focus-visible { background:var(--ll-mint) }
 .ll-room-feedback { display:flex; gap:10px; align-items:center; justify-content:center; padding:13px 20px; min-height:70px; text-align:center; color:var(--ll-muted); font-weight:650; font-size:.925rem }
 .ll-room-feedback.picked { justify-content:space-between; text-align:left; color:var(--ll-ink); padding-block:11px }
 .ll-room-feedback .ll-btn { flex:none; min-height:44px; padding:10px 16px }
@@ -122,9 +127,9 @@
 }
 @media(max-width:500px) {
   .ll-playroom { min-height:290px; aspect-ratio:1.24 }
-  .ll-toys { inset:38% 2% 21% }
+  .ll-toys { inset:35% 2% 24% }
   .ll-toy { width:88% }
-  .ll-crawler { width:28%; bottom:1% }
+  .ll-crawler { width:min(26%,99px); bottom:1% }
   .ll-who { gap:13px; grid-column:1/-1 }
   .ll-who h2 { font-size:1.53rem; display:inline; margin-right:8px }
   .ll-who .ll-label { display:block; margin-bottom:2px }
@@ -146,18 +151,16 @@
   .ll-room-feedback .ll-btn { padding:9px 11px; font-size:.85rem; gap:5px }
   .ll-room-feedback:not(.picked) { flex-wrap:wrap; gap:5px }
   .ll-stage-figure { width:54px }
-}
-@media (max-width:500px) {
-  .ll-world-title { flex-wrap:nowrap; gap:6px }
-  .ll-world-title h1 { font-size:clamp(1.39rem,7.1vw,1.9rem) }
+  .ll-heading.ll-world-title { flex-wrap:nowrap; gap:6px }
+  .ll-app .ll-world-title h1 { font-size:clamp(1.39rem,7.1vw,1.9rem) }
   .ll-world-title .ll-lens { font-size:.76rem; gap:4px; padding:7px 9px }
-  .ll-toys { top:35%; bottom:24% }
-  .ll-crawler { width:min(26%,99px); bottom:1% }
 }
 @media (min-width:501px) and (max-width:1040px) {
   .ll-toys { top:36%; bottom:24% }
 }
 @media (max-width:365px) {
   .ll-world-title h1 svg { display:none }
+  .ll-world-title .ll-kicker { gap:4px; font-size:.63rem; letter-spacing:.085em }
+  .ll-map-link { gap:4px }
   .ll-world-title .ll-lens { padding-inline:6px }
 }

@@ -22,6 +22,8 @@ test('A baby grows by finding distinct objects, can go outside and return home',
         if (word!=='apple') await button(page,'Next').click();
     }
     await expect(page.getByRole('heading',{name:'Toddler',exact:true})).toBeVisible();
+    expect((await saved(page)).position).toBe(0);
+    await expect(page.locator('.ll-crawler')).toHaveAttribute('data-stage','1');
     await button(page,'Go outside').click();
     await expect(page.getByRole('heading',{name:'The bakery'})).toBeVisible();
     expect((await saved(page)).highest).toBe(1);

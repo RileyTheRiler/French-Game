@@ -10,6 +10,7 @@ import World from './world/World';
 import './lingolift.css';
 
 const FrenchCollection = lazy(() => import('../App'));
+const TownMap = lazy(() => import('./world/TownMap'));
 const Meet = lazy(() => import('./town/Meet'));
 const Practice = lazy(() => import('./Practice'));
 const Storybook = lazy(() => import('./story/Storybook'));
@@ -75,6 +76,7 @@ export default function LingoLift() {
         <Routes>
             <Route element={<Layout/>}>
                 <Route index element={<World/>}/>
+                <Route path="map" element={<TownMap/>}/>
                 <Route path="meet/:id?" element={<Meet/>}/>
                 <Route path="story/:level?" element={<Storybook/>}/>
                 <Route path="practice" element={<Practice/>}/>

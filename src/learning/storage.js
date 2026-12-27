@@ -8,7 +8,8 @@ export function validProfile(value) {
     const finite = n => Number.isFinite(n) && n >= 0;
     return object(value) && value.version === 1 && levels.includes(value.level) &&
         Number.isInteger(value.highest) && value.highest >= 0 && value.highest <= 6 &&
-        finite(value.position) && object(value.records) && Object.values(value.records).every(entry =>
+        Number.isInteger(value.position) && value.position>=0 && value.position<=value.highest &&
+        object(value.records) && Object.values(value.records).every(entry =>
             object(entry) && finite(entry.srs?.dueDate) && finite(entry.attempts) && finite(entry.misses) &&
             finite(entry.correct) && finite(entry.streak)) &&
         Array.isArray(value.recent) && value.recent.every(entry => object(entry) && levels.includes(entry.level) ||

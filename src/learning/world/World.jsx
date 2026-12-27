@@ -1,7 +1,8 @@
+import { visitPlace } from './travel';
 import { StoryInvite } from '../story/PaperBird';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, ChevronRight, Footprints, LockKeyhole, MapPin, Milestone, Sparkles } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, Footprints, LockKeyhole, Map, Milestone, Sparkles } from 'lucide-react';
 import { growth, stages } from '../model';
 import { useLearner } from '../useLearner';
 import { LensSwitch } from '../Elements';
@@ -81,18 +82,19 @@ function Trail({ stage, visit }) {
 export default function World() {
     const { language, profile, update } = useLearner();
     const stage = profile.highest;
-    const [atHome, setAtHome] = useState(!stage);
-    const [place, setPlace] = useState(Math.min(stage, profile.position || stage));
+    const place = profile.position;
+    const atHome = place === 0;
     function visit(index) {
-        setAtHome(index===0);
-        setPlace(index);
-        update(p => ({ ...p, position:index, visits:{ ...p.visits, [index]:(p.visits[index]||0)+1 } }));
+        update(p => visitPlace(p,index));
         window.scrollTo(0, 0);
     }
     return <>
         <div className="ll-heading ll-world-title">
             <div>
-                <span className="ll-kicker"><MapPin size={15}/> {language.city} <span>/</span> {atHome ? 'Home' : stages[place].level}</span>
+                <div className="ll-kicker">
+                    <Link to="/map" className="ll-map-link"><Map size={16}/> {language.city} map <ChevronRight size={14}/></Link>
+                    <span>/</span> {atHome ? 'Home' : stages[place].level}
+                </div>
                 <h1>{atHome ? 'The playroom' : stages[place].place}
                     <svg aria-hidden="true" viewBox="0 0 34 34"><path d="M6 14L9 4M14 18L25 8M18 26L30 24" stroke="#ed9136" strokeWidth="4.5" strokeLinecap="round"/></svg>
                 </h1>
