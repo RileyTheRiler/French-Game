@@ -107,12 +107,20 @@ async function checkGame(baseURL) {
         await page.locator('.town-line').filter({hasText:'Son seis pesos.'}).waitFor();
         await page.locator('.town-choice').first().click();
         await page.getByRole('heading',{name:'Conversation complete'}).waitFor();
+        await page.goto('/game/free-chat');
+        await page.getByText('Ordering at a Café',{exact:true}).click();
+        const reply=page.getByLabel('Write a reply in French');
+        await reply.fill('Je voudrais un café, merci.');
+        await reply.press('Enter');
+        await page.getByRole('log').filter({hasText:'Autre chose'}).waitFor();
+        await page.getByRole('button',{name:'Review conversation'}).click();
+        await page.getByRole('heading',{name:'Topics spotted'}).waitFor();
         assert.deepEqual(errors, []);
-        console.log('Verified French object selection, language switch, deep links, IPA, The Paper Bird, a bakery conversation and Spanish course audio on', baseURL);
-        if (production) console.log('::notice title=Playable LingoLift::' + baseURL + ' passed French, Spanish, story, town conversation, sound comparisons and audio checks');
+        console.log('Verified French object selection, language switch, deep links, IPA, The Paper Bird, a bakery conversation, French text chat and Spanish course audio on', baseURL);
+        if (production) console.log('::notice title=Playable LingoLift::' + baseURL + ' passed French, Spanish, story, town conversation, French chat, sound comparisons and audio checks');
         if (process.env.GITHUB_STEP_SUMMARY) {
             await appendFile(process.env.GITHUB_STEP_SUMMARY,
-                'Verified [LingoLift](' + baseURL + ') in mobile Chrome, including The Paper Bird, word navigation, a bakery conversation, Spanish sound contrasts and direct routes.\n');
+                'Verified [LingoLift](' + baseURL + ') in mobile Chrome, including The Paper Bird, word navigation, a bakery conversation, French chat, Spanish sound contrasts and direct routes.\n');
         }
     } finally {
         await browser.close();

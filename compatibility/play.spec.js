@@ -1,0 +1,100 @@
+import { test, expect } from '@playwright/test';
+
+function press(locator) {
+    return test.info().project.use.hasTouch ? locator.tap() : locator.click();
+}
+const button=(page,name)=>page.getByRole('button',{name,exact:true});
+async function fits(page) {
+    await page.evaluate(()=>document.fonts.ready);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+}
+
+test.beforeEach(async({page})=>{
+    // Exercise the supplied model audio independently of a speech engine.
+    await page.addInitScript(()=>Object.defineProperty(window,'speechSynthesis',{value:undefined}));
+});
+test.afterEach(async({page})=>{
+    expect((await page.pageErrors()).map(e=>e.message)).toEqual([]);
+});
+
+test('grow, meet a neighbour, switch languages and keep the worlds separate',async({page})=>{
+    await page.goto('/');
+    await expect(page.getByRole('heading',{name:'The playroom'})).toBeVisible();
+    await fits(page);
+    for (const [i,name] of ['ball','milk','teddy bear','book','apple'].entries()){
+        await press(button(page,name));
+        await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow',String((i+1)%5));
+        await press(button(page,i===4?'Go outside':'Next'));
+    }
+    await expect(page.getByRole('heading',{name:'Toddler',exact:true})).toBeVisible();
+    await press(page.getByRole('link',{name:'Talk to Luc'}));
+    await expect(page.locator('.town-byline')).toContainText('Luc');
+    await fits(page);
+    await press(page.locator('.town-choice').first());
+    await expect(page.locator('.town-line')).toContainText('Autre chose');
+    await page.getByLabel('Learning language').selectOption('es');
+    await expect(page.locator('.town-byline')).toContainText('Mateo');
+    await press(button(page,'Try your own words'));
+    await page.getByLabel('Reply in Spanish').fill('Un bolillo, por favor.');
+    await press(button(page,'Send'));
+    await expect(page.locator('.town-line')).toContainText('¿Algo más?');
+    await page.goto('/');
+    await expect(page.getByRole('heading',{name:'Baby',exact:true})).toBeVisible();
+    await page.getByLabel('Learning language').selectOption('fr');
+    await page.reload();
+    await expect(page.getByRole('heading',{name:'Toddler',exact:true})).toBeVisible();
+});
+
+test('read a clue, inspect a word inside an answer and choose it deliberately',async({page})=>{
+    await page.goto('/story/A1');
+    await page.getByLabel('Learning language').selectOption('es');
+    await expect(page.locator('.ll-passage')).toContainText('En la panadería');
+    await press(page.locator('.ll-choice').filter({hasText:'In the park'}));
+    await press(button(page,'Next'));
+    await expect(page.locator('.story-fork')).toHaveCount(2);
+    await fits(page);
+    await press(page.locator('.story-fork button').filter({hasText:'Cruzar el puente'}));
+    await expect(page.locator('.ll-passage')).toContainText('¿Te puedo ayudar?');
+    await page.goto('/practice/talk');
+    const answer=page.locator('.ll-choice').filter({hasText:'Dos bolillos, por favor.'});
+    await press(page.locator('.ll-lens'));
+    await press(answer.locator('[data-pronounce=bolillos]'));
+    const panel=page.getByRole('dialog');
+    await expect(panel).toContainText('/ʝ/');
+    await expect(panel.locator('.pair[data-stress=true]')).toContainText('i');
+    await expect(page.locator('.ll-feedback')).toHaveCount(0);
+    await press(panel.getByRole('button',{name:'Next word'}));
+    await expect(panel.locator('.sound-heading strong')).toHaveText('por');
+    await press(button(panel,'Close pronunciation'));
+    await press(page.locator('.ll-lens'));
+    await press(answer);
+    await expect(page.locator('.ll-feedback')).toHaveAttribute('data-result','correct');
+    await fits(page);
+});
+
+test('hear a listening prompt in each language and access the guiding text',async({page})=>{
+    await page.goto('/practice/listen');
+    for(const lang of ['fr','es']){
+        if(lang==='es') await page.getByLabel('Learning language').selectOption(lang);
+        await expect(page.locator('.ll-round')).toContainText(lang==='fr'?'French':'Spanish');
+        await press(button(page,'Listen'));
+        await expect(page.locator('.ll-choice')).toHaveCount(3,{timeout:12000});
+        await press(button(page,'Read transcript · guided'));
+        await expect(page.locator('.ll-passage [data-pronounce]').first()).toHaveAttribute('lang',lang);
+        await press(page.locator('.ll-choice').first());
+        await expect(page.locator('.ll-feedback')).toHaveAttribute('data-result','guided');
+        await fits(page);
+    }
+});
+
+test('French text chat, keyboard entry and review',async({page})=>{
+    await page.goto('/game/free-chat');
+    await press(page.getByText('Ordering at a Café',{exact:true}));
+    const input=page.getByLabel('Write a reply in French');
+    await input.fill('Je voudrais un café.');
+    await press(button(page,'Send message'));
+    await expect(page.getByRole('log')).toContainText('Autre chose');
+    await press(button(page,'Review conversation'));
+    await expect(page.getByRole('heading',{name:'Topics spotted'})).toBeVisible();
+    await fits(page);
+});

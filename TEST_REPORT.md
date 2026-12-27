@@ -137,3 +137,7 @@ All 132 local browser cases passed for `7b2b3bc`. A separate sweep of 51 origina
 - 13/13 chat unit cases passed across the nine sets of language cues, including early farewells, reservation follow-ups, preventive checks on spurious grades and targeted French wording suggestions.
 - Nine missing word alignments surfaced on the first pronunciation run. Added readings and reran all 28 checks successfully, including those names and inflections. The three clip inventory checks passed. The audio audit decoded 3,873 French clips (82.12 minutes) and 3,203 Spanish clips (88.31 minutes).
 - Older chat results could store null values for two computed averages. The 18 collection storage and progress tests passed, including recovery of this specific shape, preservation of unrelated and custom fields, and refusal to overwrite malformed data.
+
+### Release check for French text chats
+
+All 206 local unit and component tests and all 153 Chromium cases passed. ESLint reported zero errors and 253 warnings in the older collection. The production build, both offline PWA checks and built-site verification passed with the added French café order and review. The four additional tests on a Chromium phone profile passed using touch input. Firefox and WebKit browser downloads from the Playwright CDN returned HTTP 403 in this workspace. The existing CI workflow installs those engines on the hosted runner and exercises the same four built-app flows. Browser profiles emulate a screen size and input method. They do not substitute for a physical phone or real microphone.

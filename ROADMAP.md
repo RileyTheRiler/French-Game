@@ -14,6 +14,8 @@
 - [x] P1 · Fix automatic microphone activation and unavailable speech in the original voice call.
 - [x] P1 · Add people to meet in the street, with practical choices in both languages and a chance to repair misunderstandings.
 - [x] P1 · Stop duplicate submissions, misleading scores and stale callbacks in the older French text chats.
+- [ ] P1 · Verify touch input and audio against a built release on WebKit and run the same flows in Firefox.
+- [ ] P1 · Show how to reach people and places, preview locked areas and keep the character’s age consistent on returning home.
 - [ ] P2 · Expand independent bilingual editorial review and learner testing.
 
 ## Playable

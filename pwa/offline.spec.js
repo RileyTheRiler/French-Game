@@ -84,6 +84,15 @@ test('optional course packs can be saved, verified and used offline',async({page
     await page.goto('/game/voice-call');
     await page.getByRole('button',{name:'Listen slowly'}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await page.goto('/game/free-chat');
+    await page.getByText('Ordering at a Café',{exact:true}).click();
+    const input=page.getByLabel('Write a reply in French');
+    await input.fill('Je voudrais un café, merci.');
+    await input.press('Enter');
+    const chat=page.getByRole('log');
+    await expect(chat).toContainText('Autre chose');
+    await chat.getByRole('button',{name:'Listen'}).last().click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
     await page.goto('/pronunciation');
     await page.getByRole('button',{name:'Shadow',exact:true}).click();
     await page.getByRole('button',{name:'Listen',exact:true}).click();

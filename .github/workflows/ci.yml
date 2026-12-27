@@ -53,3 +53,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/verify-release.mjs --production
+
+      - name: Install Playwright Firefox and WebKit
+        run: ./node_modules/.bin/playwright install --with-deps firefox webkit
+
+      - name: Test built game on touch screens and desktop Firefox
+        run: npm run test:compat

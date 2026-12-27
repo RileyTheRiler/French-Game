@@ -36,13 +36,14 @@ The development server normally opens at [localhost:5173](http://localhost:5173)
 ```sh
 npm run lint
 npm test
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 npm run test:e2e
 npm run build
 npm run test:offline
+npm run test:compat
 ```
 
-Set `CHROMIUM_PATH` to a local Chrome or Chromium executable to use an existing installation. With `npm run preview` running on port 4173, run `node scripts/verify-release.mjs` to exercise a production build. The main branch workflow verifies the Vercel deployment for the pushed revision, checks the public release marker, and plays through mobile Chrome at the permanent address.
+Set `CHROMIUM_PATH` to a local Chrome or Chromium executable to use an existing installation. With `npm run preview` running on port 4173, run `node scripts/verify-release.mjs` to exercise a production build. The compatibility suite uses Chromium and WebKit phone profiles and desktop Firefox. On Linux, Playwright may also need its recommended OS dependencies. The main branch workflow verifies the Vercel deployment for the pushed revision, checks the public release marker, and plays through mobile Chrome at the permanent address.
 
 ## Where to work
 
