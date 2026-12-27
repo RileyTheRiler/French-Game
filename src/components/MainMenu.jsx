@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -609,22 +609,36 @@ const MainMenu = () => {
     return (
         <div id="main-content" tabIndex={-1} className="min-h-screen relative p-4 md:p-8 flex flex-col items-center max-w-7xl mx-auto">
 
+            {/* Header */}
+            <motion.header
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mt-2 mb-5 text-center"
+            >
+                <h1 className="text-5xl md:text-7xl font-black mb-4 title-gradient drop-shadow-2xl tracking-tight">
+                    {t('menu.title')}
+                </h1>
+                <p className="text-lg text-slate-300 font-medium tracking-wide">
+                    {t('menu.subtitle')}
+                </p>
+            </motion.header>
+
             {/* Top Bar Actions */}
-            <div className="absolute top-4 right-4 flex gap-2 z-10">
+            <div className="grid grid-cols-5 sm:grid-cols-10 gap-2 w-full max-w-xl justify-items-center mb-6">
                 <LanguageSwitcher />
-                <Button variant="ghost" size="sm" onClick={() => setShowLeaderboard(true)} className="rounded-full h-12 w-12 p-0">
+                <Button variant="ghost" size="sm" aria-label="Leaderboard" title="Leaderboard" onClick={() => setShowLeaderboard(true)} className="rounded-full h-12 w-12 p-0">
                     <Trophy size={20} className="text-yellow-400" />
                 </Button>
-                <Button variant="ghost" size="sm" onClick={() => setShowSocial(true)} className="rounded-full h-12 w-12 p-0">
+                <Button variant="ghost" size="sm" aria-label="Friends" title="Friends" onClick={() => setShowSocial(true)} className="rounded-full h-12 w-12 p-0">
                     <Users size={20} className="text-violet-400" />
                 </Button>
-                <Button variant="ghost" size="sm" onClick={() => setShowDictionary(true)} className="rounded-full h-12 w-12 p-0">
+                <Button variant="ghost" size="sm" aria-label="Dictionary" title="Dictionary" onClick={() => setShowDictionary(true)} className="rounded-full h-12 w-12 p-0">
                     <Book size={20} className="text-blue-400" />
                 </Button>
-                <Button variant="ghost" size="sm" onClick={() => setShowSettings(true)} className="rounded-full h-12 w-12 p-0">
+                <Button variant="ghost" size="sm" aria-label="Settings" title="Settings" onClick={() => setShowSettings(true)} className="rounded-full h-12 w-12 p-0">
                     <Settings size={20} className="text-slate-400" />
                 </Button>
-                <Button variant="ghost" size="sm" onClick={() => setShowShop(true)} className="rounded-full h-12 w-12 p-0 relative">
+                <Button variant="ghost" size="sm" aria-label="Shop" title="Shop" onClick={() => setShowShop(true)} className="rounded-full h-12 w-12 p-0 relative">
                     <ShoppingBag size={20} className="text-amber-400" />
                     {stats.coins > 0 && (
                         <span className="absolute -top-1 -right-1 bg-amber-500 text-white text-[10px] px-1.5 py-0.5 rounded-full font-bold">
@@ -632,36 +646,33 @@ const MainMenu = () => {
                         </span>
                     )}
                 </Button>
-                <Button variant="ghost" size="sm" onClick={() => setShowAchievements(true)} className="rounded-full h-12 w-12 p-0">
+                <Button variant="ghost" size="sm" aria-label="Achievements" title="Achievements" onClick={() => setShowAchievements(true)} className="rounded-full h-12 w-12 p-0">
                     <Award size={20} className="text-orange-400" />
                 </Button>
-                <Button variant="ghost" size="sm" onClick={() => setShowGrammar(true)} className="rounded-full h-12 w-12 p-0">
+                <Button variant="ghost" size="sm" aria-label="Grammar reference" title="Grammar reference" onClick={() => setShowGrammar(true)} className="rounded-full h-12 w-12 p-0">
                     <BookOpen size={20} className="text-emerald-400" />
                 </Button>
-                <Button variant="ghost" size="sm" onClick={() => navigate('/mastery')} className="rounded-full h-12 w-12 p-0">
+                <Button variant="ghost" size="sm" aria-label="Mastery" title="Mastery" onClick={() => navigate('/mastery')} className="rounded-full h-12 w-12 p-0">
                     <BarChart3 size={20} className="text-indigo-400" />
                 </Button>
-                <Button variant="ghost" size="sm" onClick={() => setShowGoals(true)} className="rounded-full h-12 w-12 p-0">
+                <Button variant="ghost" size="sm" aria-label="Set goals" title="Set goals" onClick={() => setShowGoals(true)} className="rounded-full h-12 w-12 p-0">
                     <Target size={20} className="text-red-400" />
                 </Button>
             </div>
 
+            <nav aria-label="Quick start" className="w-full max-w-xl grid grid-cols-2 sm:grid-cols-4 gap-2 mb-6">
+                {[
+                    ['/game/flashcards', 'Flashcards'], ['/game/falling-words', 'Falling Words'],
+                    ['/decks', 'Study decks'], ['/game/daily-mix', 'Daily Mix']
+                ].map(([to, label]) => (
+                    <Link key={to} to={to} className="rounded-xl py-3 px-1 text-sm font-bold text-center bg-violet-800 hover:bg-violet-700">
+                        {label}
+                    </Link>
+                ))}
+            </nav>
+
             {/* Streak Card (Enhanced) */}
             <StreakCard />
-
-            {/* Header */}
-            <motion.header
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="mt-12 mb-12 text-center"
-            >
-                <h1 className="text-5xl md:text-7xl font-black mb-4 title-gradient drop-shadow-2xl tracking-tight">
-                    {t('menu.title')}
-                </h1>
-                <p className="text-xl text-slate-400 font-light tracking-wide">
-                    {t('menu.subtitle')}
-                </p>
-            </motion.header>
 
             {/* Daily Tip Card */}
             <motion.div
@@ -932,7 +943,7 @@ const MainMenu = () => {
                             </div>
                             <h3 className="font-bold text-slate-100">Memory Palace</h3>
                         </div>
-                        <p className="text-xs text-slate-400">Map words to 3D spaces.</p>
+                        <p className="text-xs text-slate-400">Place words around a room.</p>
                     </button>
 
                     <button
@@ -945,7 +956,7 @@ const MainMenu = () => {
                             </div>
                             <h3 className="font-bold text-slate-100">Visionary Goals</h3>
                         </div>
-                        <p className="text-xs text-slate-400">Track subconscious milestones.</p>
+                        <p className="text-xs text-slate-400">Record personal milestones.</p>
                     </button>
                 </div>
             </motion.div>

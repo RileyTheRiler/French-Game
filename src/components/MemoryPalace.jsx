@@ -1,7 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useProgress } from '../context/ProgressContext';
-import { useVocabulary } from '../context/VocabularyContext';
 import { ArrowLeft, Plus, Save, Box, Home } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
@@ -13,7 +12,7 @@ const ROOMS = {
 
 const ITEMS = [
     { id: 'chair', name: 'La chaise', icon: '🪑' },
-    { id: 'table', name: 'La table', icon: '🪑' }, // reused icon for simplicity in POC
+    { id: 'table', name: 'La table', icon: '🍽️' },
     { id: 'apple', name: 'La pomme', icon: '🍎' },
     { id: 'book', name: 'Le livre', icon: '📕' },
     { id: 'cat', name: 'Le chat', icon: '🐱' },
@@ -22,7 +21,6 @@ const ITEMS = [
 const MemoryPalace = () => {
     const navigate = useNavigate();
     const { memoryPalace, updateMemoryPalaceRoom } = useProgress();
-    const { userVocabulary } = useVocabulary();
     const [currentRoom, setCurrentRoom] = useState('kitchen');
     const [selectedItem, setSelectedItem] = useState(null);
     const [isEditMode, setIsEditMode] = useState(false);
@@ -34,8 +32,8 @@ const MemoryPalace = () => {
 
         // Calculate relative coordinates (percentage)
         const rect = e.currentTarget.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * 100;
-        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        const x = e.detail === 0 ? 50 : Math.max(14, Math.min(86, ((e.clientX - rect.left) / rect.width) * 100));
+        const y = e.detail === 0 ? 50 : Math.max(20, Math.min(80, ((e.clientY - rect.top) / rect.height) * 100));
 
         const newItem = {
             id: Date.now(),
@@ -58,11 +56,11 @@ const MemoryPalace = () => {
     };
 
     return (
-        <div className="min-h-screen bg-slate-900 text-slate-100 p-4 font-sans">
+        <div id="main-content" tabIndex={-1} className="min-h-screen bg-slate-900 text-slate-100 p-4 font-sans">
             {/* Header */}
-            <div className="max-w-4xl mx-auto flex items-center justify-between mb-8">
+            <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3 mb-6">
                 <button
-                    onClick={() => navigate('/')}
+                    onClick={() => navigate('/french')}
                     className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors"
                 >
                     <ArrowLeft className="w-5 h-5" /> Back
@@ -107,14 +105,13 @@ const MemoryPalace = () => {
                 {/* Main Stage (Isometric View) */}
                 <div className="lg:col-span-3">
                     <div
-                        className="relative w-full aspect-video bg-slate-800/50 rounded-2xl overflow-hidden border border-slate-700 shadow-2xl"
+                        className="relative w-full min-h-64 aspect-video bg-slate-800/50 rounded-2xl overflow-hidden border border-slate-700 shadow-2xl"
                         style={{
                             perspective: '1000px'
                         }}
                     >
                         {/* Floor */}
                         <div
-                            onClick={handleStageClick}
                             className={`absolute inset-4 rounded-xl border-4 transition-colors duration-500 ${isEditMode ? 'cursor-crosshair ring-2 ring-white/20' : ''}`}
                             style={{
                                 transform: 'rotateX(20deg)',
@@ -123,13 +120,16 @@ const MemoryPalace = () => {
                             }}
                         >
                             {/* Grid Pattern */}
-                            <div className="absolute inset-0 opacity-20"
+                            <button type="button" disabled={!isEditMode || !selectedItem}
+                                aria-label="Place selected word" onClick={handleStageClick}
+                                className="absolute inset-0 opacity-40 enabled:cursor-crosshair"
                                 style={{ backgroundImage: `radial-gradient(${ROOMS[currentRoom].wallColor} 2px, transparent 2px)`, backgroundSize: '30px 30px' }}
                             />
 
                             {/* Placed Items */}
                             {placedItems.map((item) => (
-                                <motion.div
+                                <motion.button type="button" disabled={!isEditMode}
+                                    aria-label={'Remove ' + item.word}
                                     key={item.id}
                                     initial={{ scale: 0, opacity: 0 }}
                                     animate={{ scale: 1, opacity: 1 }}
@@ -151,22 +151,27 @@ const MemoryPalace = () => {
                                             <div className="w-2 h-2 bg-white rounded-full" />
                                         </div>
                                     )}
-                                </motion.div>
+                                </motion.button>
                             ))}
                         </div>
 
-                        {/* Inventory Bar (Visible when editing) */}
+                    </div>
+                    <p className="text-sm mt-2 text-slate-300">
+                        {isEditMode ? 'Choose a word below and tap the floor to place it. Tap a placed word to remove it.' :
+                            'Select Add Words to arrange the room.'}
+                    </p>
+                    <div>
                         <AnimatePresence>
                             {isEditMode && (
                                 <motion.div
                                     initial={{ y: 100 }}
                                     animate={{ y: 0 }}
                                     exit={{ y: 100 }}
-                                    className="absolute bottom-6 left-6 right-6 bg-slate-900/90 backdrop-blur-md rounded-xl p-4 border border-slate-700 flex gap-4 overflow-x-auto"
+                                    className="mt-3 bg-slate-900/90 backdrop-blur-md rounded-xl p-4 border border-slate-700 flex gap-4 overflow-x-auto"
                                 >
                                     {ITEMS.map(item => (
                                         <button
-                                            key={item.id}
+                                            key={item.id} aria-pressed={selectedItem?.id === item.id}
                                             onClick={(e) => {
                                                 e.stopPropagation();
                                                 setSelectedItem(item);
@@ -188,7 +193,7 @@ const MemoryPalace = () => {
                     <div className="mt-4 flex gap-4 text-sm text-slate-400">
                         <div className="flex items-center gap-2">
                             <Box className="w-4 h-4 text-purple-400" />
-                            <span>{placedItems.length} items placed</span>
+                            <span>{placedItems.length} {placedItems.length === 1 ? 'item' : 'items'} placed</span>
                         </div>
                         <div className="flex items-center gap-2">
                             <div className={`w-2 h-2 rounded-full ${isEditMode ? 'bg-green-400 animate-pulse' : 'bg-slate-600'}`} />

@@ -16,7 +16,7 @@ import { formatRelativeTime } from '../../utils/time';
 
 const StudySession = () => {
     const navigate = useNavigate();
-    const onExit = () => navigate('/');
+    const onExit = () => navigate('/french');
     const {
         getDueWords, updateWordProgress, vocabulary, playWordAudio,
         preloadAudioForWords, CATEGORIES, markWordSeen

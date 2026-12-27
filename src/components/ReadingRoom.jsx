@@ -323,7 +323,7 @@ const ReadingRoom = () => {
         <GameLayout
             title="Reading Room"
             subtitle="Graded readers for all levels"
-            onBack={() => navigate('/')}
+            onBack={() => navigate('/french')}
         >
             <LibraryBrowser
                 onSelectReader={(reader) => setCurrentReader(reader)}

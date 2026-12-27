@@ -17,7 +17,7 @@ import { calculateRewards } from '../utils/rewardSystem';
 
 const ConversationSimulator = () => {
     const navigate = useNavigate();
-    const onExit = () => navigate('/');
+    const onExit = () => navigate('/french');
     const { addXP, addCoins, updateDailyStat, incrementStat, globalDifficulty, difficultySettings } = useProgress();
 
     const difficultyConfig = useMemo(() => getDifficultyConfig(globalDifficulty), [globalDifficulty]);

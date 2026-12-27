@@ -9,6 +9,7 @@ const variants = {
     secondary: "bg-pink-600 text-white shadow-lg shadow-pink-500/20 border-transparent hover:shadow-pink-500/40",
     outline: "bg-transparent border-white/20 text-white hover:bg-white/5",
     ghost: "bg-transparent text-slate-300 hover:text-white hover:bg-white/5",
+    success: "bg-emerald-700 text-white border-emerald-500 hover:bg-emerald-600",
     danger: "bg-red-500/10 text-red-400 border-red-500/20 hover:bg-red-500/20",
 };
 

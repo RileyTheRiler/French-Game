@@ -115,7 +115,7 @@ const SpeedRound = ({ vocabulary, onComplete }) => {
 
 const DailyMix = () => {
     const navigate = useNavigate();
-    const onExit = () => navigate('/');
+    const onExit = () => navigate('/french');
     const { vocabulary, getWeightedPracticeWords, updateWordProgress, playWordAudio, preloadAudioForWords } = useVocabulary();
     const { addXP, addCoins, incrementDailyMixStreak, dailyMixStreak, stats, globalDifficulty } = useProgress();
 

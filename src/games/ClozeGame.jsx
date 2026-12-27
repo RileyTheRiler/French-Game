@@ -66,12 +66,12 @@ const ClozeGame = () => {
 
     if (status === 'finished') {
         return (
-            <GameLayout title="Fill in the Blank" onBack={() => navigate('/')}>
+            <GameLayout title="Fill in the Blank" onBack={() => navigate('/french')}>
                 <Card className="max-w-md mx-auto text-center p-8">
                     <h2 className="text-3xl font-bold text-white mb-4">Practice Complete!</h2>
                     <p className="text-slate-400 mb-8">You got {score} out of {MAX_QUESTIONS} correct.</p>
                     <div className="flex justify-center gap-4">
-                        <Button onClick={() => navigate('/')} variant="ghost">BACK</Button>
+                        <Button onClick={() => navigate('/french')} variant="ghost">BACK</Button>
                         <Button onClick={() => window.location.reload()}>PLAY AGAIN</Button>
                     </div>
                 </Card>
@@ -88,7 +88,7 @@ const ClozeGame = () => {
         <GameLayout
             title="Fill in the Blank"
             subtitle="Choose the correct word to complete the sentence."
-            onBack={() => navigate('/')}
+            onBack={() => navigate('/french')}
         >
             <div className="max-w-2xl mx-auto flex flex-col items-center justify-center min-h-[60vh]">
 

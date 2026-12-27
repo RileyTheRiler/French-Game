@@ -8,8 +8,8 @@ import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
 
-const Building = ({ type, onClick, label, icon: Icon, color, locked, levelRequred }) => (
-    <motion.div
+const Building = ({ onClick, label, icon: Icon, color, locked, levelRequired }) => (
+    <motion.button type="button" disabled={locked}
         whileHover={!locked ? { y: -12, scale: 1.02 } : {}}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -49,7 +49,7 @@ const Building = ({ type, onClick, label, icon: Icon, color, locked, levelRequre
                         <Lock size={24} className="text-slate-400" />
                     </motion.div>
                     <Badge variant="default" className="flex items-center gap-2 py-1.5 px-3 bg-slate-900 border-white/20 text-slate-300">
-                        Lvl {levelRequred}
+                        Lvl {levelRequired}
                     </Badge>
                 </div>
             )}
@@ -59,14 +59,14 @@ const Building = ({ type, onClick, label, icon: Icon, color, locked, levelRequre
         <div className="mt-6">
             <h3 className="text-xl font-bold text-white tracking-wide drop-shadow-lg">{label}</h3>
         </div>
-    </motion.div>
+    </motion.button>
 );
 
 const NPC = ({ persona, onClick }) => (
     <motion.button
         animate={{ y: [0, -8, 0] }}
         transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-        onClick={() => onClick(persona)}
+        aria-label={'Talk to ' + persona.name} onClick={() => onClick(persona)}
         className="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center group cursor-pointer z-30"
     >
         <div className="relative">
@@ -93,7 +93,7 @@ const Neighborhood = () => {
     const navigate = useNavigate();
     const onNavigate = (targetId) => {
         const routes = {
-            menu: '/',
+            menu: '/french',
             sentenceBuilder: '/game/sentence-builder',
             conversation: '/game/conversation',
             storyMode: '/game/story',
@@ -136,7 +136,7 @@ const Neighborhood = () => {
     ];
 
     return (
-        <div id="main-content" tabIndex={-1} className="h-screen w-full bg-slate-950 overflow-hidden relative flex flex-col">
+        <div id="main-content" tabIndex={-1} className="h-[calc(100dvh-60px)] min-h-[590px] w-full bg-slate-950 overflow-hidden relative flex flex-col">
             {/* Environmental Layer */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,_#1e1b4b,_#020617)] overflow-hidden">
                 <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-indigo-600/10 rounded-full blur-[120px]" />
@@ -144,9 +144,9 @@ const Neighborhood = () => {
             </div>
 
             {/* Header */}
-            <header className="relative z-20 p-8 flex justify-between items-center bg-gradient-to-b from-slate-950 to-transparent">
+            <header className="relative z-20 p-4 sm:p-8 flex justify-between items-center bg-gradient-to-b from-slate-950 to-transparent">
                 <div className="flex items-center gap-6">
-                    <Button variant="ghost" onClick={() => onNavigate('menu')} className="rounded-full h-12 w-12 p-0">
+                    <Button variant="ghost" aria-label="Back to French collection" onClick={() => onNavigate('menu')} className="rounded-full h-12 w-12 p-0">
                         <ArrowLeft />
                     </Button>
                     <div>
@@ -159,7 +159,7 @@ const Neighborhood = () => {
             {/* Town Layer */}
             <div
                 ref={scrollContainerRef}
-                className="flex-1 overflow-x-auto overflow-y-hidden flex items-end pb-24 px-24 gap-4 relative z-10 custom-scrollbar"
+                className="flex-1 overflow-x-auto overflow-y-hidden flex items-end pb-16 px-1 sm:px-20 gap-4 relative z-10 custom-scrollbar"
             >
                 {/* Sidewalk */}
                 <div className="absolute bottom-20 left-0 right-0 h-40 bg-gradient-to-t from-slate-900 to-transparent pointer-events-none" />
@@ -170,8 +170,8 @@ const Neighborhood = () => {
                         <Building
                             {...loc}
                             locked={level < loc.level}
-                            levelRequred={loc.level}
-                            onClick={() => loc.target && onNavigate(loc.target)}
+                            levelRequired={loc.level}
+                            onClick={() => loc.target ? onNavigate(loc.target) : handleNPCClick(loc.npc)}
                         />
                         {loc.npc && <NPC persona={loc.npc} onClick={handleNPCClick} />}
                     </div>
@@ -191,7 +191,7 @@ const Neighborhood = () => {
                         <motion.div
                             initial={{ scale: 0.9, y: 20 }}
                             animate={{ scale: 1, y: 0 }}
-                            className="w-full max-w-2xl"
+                            role="dialog" aria-modal="true" aria-label={activeNPC.name} className="w-full max-w-2xl"
                         >
                             <Card className="flex flex-col max-h-[85vh] p-0 border-white/10 shadow-3xl overflow-hidden">
                                 <div className="p-6 bg-indigo-600/20 border-b border-white/10 flex justify-between items-center">
@@ -204,7 +204,7 @@ const Neighborhood = () => {
                                             <Badge variant="primary">{activeNPC.role}</Badge>
                                         </div>
                                     </div>
-                                    <Button variant="ghost" onClick={() => setActiveNPC(null)} className="rounded-full">
+                                    <Button variant="ghost" aria-label="Close conversation" onClick={() => setActiveNPC(null)} className="rounded-full">
                                         <X size={24} />
                                     </Button>
                                 </div>
@@ -234,10 +234,10 @@ const Neighborhood = () => {
                                             value={userInput}
                                             onChange={(e) => setUserInput(e.target.value)}
                                             onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
-                                            placeholder="Translate or chat in French..."
-                                            className="flex-1 bg-slate-800 border-2 border-white/5 rounded-2xl px-6 py-4 text-white focus:outline-none focus:border-indigo-500 transition-all placeholder:text-slate-500 shadow-inner"
+                                            aria-label="Message in French" placeholder="En français…"
+                                            className="min-w-0 flex-1 bg-slate-800 border-2 border-white/5 rounded-2xl px-6 py-4 text-white focus:outline-none focus:border-indigo-500 transition-all placeholder:text-slate-500 shadow-inner"
                                         />
-                                        <Button size="lg" onClick={handleSendMessage} className="gap-2 px-8">
+                                        <Button size="lg" aria-label="Send message" onClick={handleSendMessage} className="gap-2 px-4 sm:px-8">
                                             <Send size={20} /> <span className="hidden sm:inline">Send</span>
                                         </Button>
                                     </div>

@@ -22,7 +22,7 @@ import { calculateRewards } from '../utils/rewardSystem';
 
 const PronunciationCoach = () => {
     const navigate = useNavigate();
-    const onExit = () => navigate('/');
+    const onExit = () => navigate('/french');
     const { vocabulary } = useVocabulary();
     const { addXP, addCoins, updateDailyStat, incrementStat, stats, offlineAudio, markWordStrength } = useProgress();
 

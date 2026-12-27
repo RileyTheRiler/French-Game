@@ -17,30 +17,30 @@ export const GameLayout = ({
             <motion.header
                 initial={{ y: -50, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                className="flex items-center justify-between mb-8"
+                className="flex flex-wrap items-center justify-between gap-y-3 mb-5 sm:mb-8"
                 role="banner"
             >
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2 sm:gap-4 min-w-0">
                     {onBack && (
                         <Button
                             variant="ghost"
                             size="sm"
                             onClick={onBack}
-                            className="rounded-full p-2 h-10 w-10"
+                            className="rounded-full p-2 h-10 w-10 shrink-0"
                             aria-label="Go back to previous page"
                         >
                             <ArrowLeft size={20} aria-hidden="true" />
                         </Button>
                     )}
                     <div>
-                        <h1 className="text-2xl md:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-violet-400 to-pink-400">
+                        <h1 className="text-xl md:text-3xl font-bold break-words bg-clip-text text-transparent bg-gradient-to-r from-violet-400 to-pink-400">
                             {title}
                         </h1>
                         {subtitle && <p className="text-slate-400 text-sm hidden md:block">{subtitle}</p>}
                     </div>
                 </div>
 
-                <nav className="flex items-center gap-4" aria-label="Page actions">
+                <nav className="contents sm:flex flex-wrap items-center gap-2 sm:gap-4 ml-auto" aria-label="Page actions">
                     {/* Always show Language Switcher */}
                     <LanguageSwitcher />
                     {headerRight}

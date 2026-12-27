@@ -22,7 +22,7 @@ const GrammarLessonView = () => {
             <GameLayout
                 title="Grammar Library"
                 subtitle="Master the rules of French."
-                onBack={() => navigate('/')}
+                onBack={() => navigate('/french')}
             >
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
                     {lessons.map(lesson => (

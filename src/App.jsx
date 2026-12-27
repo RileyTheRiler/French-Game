@@ -1,7 +1,7 @@
 import CollectionWarning from './components/CollectionWarning';
 import SoundLens from './pronunciation/SoundLens';
 import React, { createContext, useContext, useState, useEffect, useRef, Suspense, lazy } from 'react';
-import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import { Routes, Route, useLocation, Navigate, Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { VocabularyProvider } from './context/VocabularyContext';
 import { ProgressProvider, useProgress } from './context/ProgressContext';
@@ -24,6 +24,8 @@ import InstallPrompt from './components/InstallPrompt';
 import SkipLink from './components/a11y/SkipLink';
 
 // Lazy-loaded game components
+const MemoryPalace = lazy(() => import('./components/MemoryPalace'));
+const DreamGoals = lazy(() => import('./components/DreamGoals'));
 const FlashcardMode = lazy(() => import('./components/FlashcardMode'));
 const StoryMode = lazy(() => import('./components/StoryMode'));
 const BranchingStoryMode = lazy(() => import('./components/BranchingStoryMode'));
@@ -99,6 +101,10 @@ const AppRoutes = () => {
   const location = useLocation();
   const { stats } = useProgress();
   const confettiRef = useRef(null);
+  useEffect(() => {
+    document.title = 'LingoLift · French collection';
+    window.scrollTo(0, 0);
+  }, [location.pathname]);
 
   useEffect(() => {
     const handleConfetti = (e) => {
@@ -109,10 +115,16 @@ const AppRoutes = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-50 overflow-hidden">
+    <div className="min-h-screen bg-slate-950 text-slate-50 overflow-x-clip">
       <SkipLink />
       <CollectionWarning />
-      <SoundLens legacy />
+      <nav data-lens-control aria-label="French collection" className="sticky top-0 z-40 bg-slate-950 border-b border-white/10">
+        <div className="max-w-7xl mx-auto flex items-center gap-4 px-3 sm:px-6 py-2 text-sm">
+          <Link className="font-bold text-teal-200 py-2" to="/">World</Link>
+          <Link className="mr-auto text-slate-200 py-2" to="/french">French collection</Link>
+          <SoundLens legacy key={location.pathname}/>
+        </div>
+      </nav>
       <OfflineBanner />
       <InstallPrompt />
       <Confetti ref={confettiRef} />
@@ -126,6 +138,8 @@ const AppRoutes = () => {
                   <LazyRoute><LearningProfileQuiz /></LazyRoute>
           } />
           <Route path="/decks" element={<LazyRoute><CustomDeckManager /></LazyRoute>} />
+          <Route path="/memory-palace" element={<LazyRoute><MemoryPalace /></LazyRoute>} />
+          <Route path="/dream-goals" element={<LazyRoute><DreamGoals /></LazyRoute>} />
           <Route path="/focus" element={<LazyRoute><FocusModeSelector /></LazyRoute>} />
           <Route path="/focus/:mode" element={<LazyRoute><FocusSession /></LazyRoute>} />
           <Route path="/onboarding" element={
@@ -249,7 +263,6 @@ const AppRoutes = () => {
           <Route path="/lab/prosody" element={<LazyRoute><ProsodyLab /></LazyRoute>} />
           <Route path="/lab/sentence-blueprint" element={<LazyRoute><GrammarTreeVisualizer /></LazyRoute>} />
 
-          <Route path="*" element={<Navigate to="/french" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AnimatePresence>

@@ -14,7 +14,7 @@ import { GameLayout } from '../layout/GameLayout';
 import { getDifficultyConfig } from '../ui/DifficultyDial';
 import { calculateRewards } from '../../utils/rewardSystem';
 import DifficultySlider from '../ui/DifficultySlider';
-import { playWordAudio } from '../../utils/audio';
+import { playExample, stopExample } from '../../learning/courseAudio';
 import { scorePronunciation } from '../../utils/phonetics';
 
 const GAME_WIDTH_PERCENT = 90;
@@ -49,7 +49,7 @@ const FallingWordsGame = () => {
     const opponentName = queryParams.get('opponent') || 'Opponent';
     const isRivalsMode = mode === 'rivals';
 
-    const onExit = () => navigate('/');
+    const onExit = () => navigate('/french');
 
     const { getPracticeQueue, updateWordProgress, markWordSeen, CATEGORIES } = useVocabulary();
     const {
@@ -62,8 +62,7 @@ const FallingWordsGame = () => {
         setModeDifficulty,
         logWordAttempt,
         globalDifficulty,
-        difficultySettings,
-        offlineAudio
+        difficultySettings
     } = useProgress();
 
     const difficultySetting = stats?.difficultySettings?.fallingWords || 3;
@@ -80,6 +79,9 @@ const FallingWordsGame = () => {
     const [listenMode, setListenMode] = useState(false);
     const [shadowFeedback, setShadowFeedback] = useState(null);
     const [isShadowing, setIsShadowing] = useState(false);
+    const [notice, setNotice] = useState('');
+    const spokenTarget = useRef(null);
+    useEffect(() => () => stopExample(), []);
 
     // Ghost State
     const [isGhostMode, setIsGhostMode] = useState(false);
@@ -213,14 +215,17 @@ const FallingWordsGame = () => {
 
         recognitionRef.current.onresult = (event) => {
             const heard = event.results[0][0].transcript;
-            const target = lastHeardWordRef.current;
+            const target = spokenTarget.current;
             if (target) {
                 const { accuracy } = scorePronunciation(target.french, heard);
                 setShadowFeedback({ heard, accuracy, target });
             }
             setIsShadowing(false);
         };
-        recognitionRef.current.onerror = () => setIsShadowing(false);
+        recognitionRef.current.onerror = () => {
+            setIsShadowing(false);
+            setNotice('Could not hear a response. Check microphone access or use typing.');
+        };
         recognitionRef.current.onend = () => setIsShadowing(false);
         return () => recognitionRef.current?.abort();
     }, []);
@@ -274,7 +279,7 @@ const FallingWordsGame = () => {
             translation: randomWord.english,
             category: randomWord.category,
             x: randomX,
-            y: -10,
+            y: 0,
             isMatched: false,
             spawnTime: now,
             spawnedAt: now,
@@ -290,8 +295,11 @@ const FallingWordsGame = () => {
         activeWordsRef.current.push(newWord);
         lastHeardWordRef.current = randomWord;
 
-        if (listenModeRef.current) {
-            playWordAudio(randomWord, { preferCache: true, offlineOnly: offlineAudio });
+        if (listenModeRef.current && !isShadowing) {
+            playExample(randomWord.french, 'fr', { onError: () => {
+                setNotice('Audio unavailable. Translations are visible again.');
+                setListenMode(false);
+            } });
         }
     };
 
@@ -526,15 +534,19 @@ const FallingWordsGame = () => {
     };
 
     const startShadowing = () => {
-        if (!recognitionRef.current || isShadowing) return;
+        if (!recognitionRef.current) return setNotice('Voice input is unavailable. Use typing to play.');
+        if (isShadowing) return;
         const targetWord = activeWordsRef.current[0]?.target || lastHeardWordRef.current;
-        if (!targetWord) return;
-
-        lastHeardWordRef.current = targetWord;
+        if (!targetWord) return setNotice('Wait for a word to appear.');
+        stopExample();
+        setNotice('');
+        spokenTarget.current = targetWord;
         setShadowFeedback(null);
         setIsShadowing(true);
-        recognitionRef.current.start();
-        playWordAudio(targetWord, { preferCache: true, offlineOnly: offlineAudio });
+        try { recognitionRef.current.start(); } catch {
+            setIsShadowing(false);
+            setNotice('Voice input could not start. Please use typing.');
+        }
     };
 
     const restartGame = () => {
@@ -571,7 +583,7 @@ const FallingWordsGame = () => {
 
     const inputRef = useRef(null);
     useEffect(() => {
-        if (inputRef.current) inputRef.current.focus();
+        if (!gameOver && !window.matchMedia?.('(pointer: coarse)').matches) inputRef.current?.focus({ preventScroll: true });
     }, [gameOver]);
 
     const hintData = useMemo(() => {
@@ -614,9 +626,9 @@ const FallingWordsGame = () => {
             subtitle={isRivalsMode ? "Beat your opponent's score!" : "Type the French translation before the words hit the ground!"}
             onBack={onExit}
             headerRight={
-                <div className="flex items-center gap-4">
+                <div className="flex flex-wrap items-center justify-center gap-2 lg:gap-3">
                     {!isRivalsMode && (
-                        <div className="hidden md:block w-52">
+                        <div className="hidden xl:block w-40">
                             <DifficultySlider
                                 value={difficulty}
                                 onChange={setDifficulty}
@@ -625,28 +637,28 @@ const FallingWordsGame = () => {
                         </div>
                     )}
                     {isRivalsMode && (
-                        <Badge variant="destructive" className="text-lg py-1 px-4 animate-pulse gap-2 border-red-500/50 text-red-100">
+                        <Badge variant="destructive" className="inline-flex items-center whitespace-nowrap text-sm lg:text-base py-2 px-3 animate-pulse gap-2 border-red-500/50 text-red-100">
                             <Swords size={16} /> {opponentScore}
                         </Badge>
                     )}
                     {isGhostMode && (
-                        <Badge variant="outline" className="text-lg py-1 px-4 border-cyan-500/50 text-cyan-400 gap-2">
+                        <Badge variant="outline" className="inline-flex items-center whitespace-nowrap text-sm lg:text-base py-2 px-3 border-cyan-500/50 text-cyan-400 gap-2">
                             <Ghost size={16} /> {ghostScore}
                         </Badge>
                     )}
                     {!isRivalsMode && (
-                        <Badge variant="outline" className="text-xs py-1 px-3">
+                        <Badge variant="outline" className="hidden lg:inline-flex text-xs py-1 px-3">
                             Avg Acc: {Math.round((performanceSummary.averageAccuracy || 1) * 100)}%
                         </Badge>
                     )}
-                    <Badge variant="primary" className="text-lg py-1 px-4">
+                    <Badge variant="primary" className="inline-flex items-center whitespace-nowrap text-sm lg:text-base py-2 px-3">
                         <TrendingUp size={16} className="mr-2 text-indigo-300" />
                         <span>Score: {score}</span>
                     </Badge>
 
                     {!isZenMode && (
                         <div className="relative">
-                            <Badge variant={timeLeft <= 10 ? "destructive" : "secondary"} className={`text-lg py-1 px-4 w-24 justify-center font-mono ${timeLeft <= 10 ? 'animate-pulse' : ''}`}>
+                            <Badge variant={timeLeft <= 10 ? "destructive" : "secondary"} className={`inline-flex items-center whitespace-nowrap text-sm lg:text-base py-2 px-3 w-24 justify-center font-mono ${timeLeft <= 10 ? 'animate-pulse' : ''}`}>
                                 <Clock size={16} className="mr-2 opacity-50" />
                                 {Math.floor(timeLeft / 60)}:{(timeLeft % 60).toString().padStart(2, '0')}
                             </Badge>
@@ -670,7 +682,7 @@ const FallingWordsGame = () => {
                             variant={isGhostMode ? "default" : "outline"}
                             size="sm"
                             onClick={() => hasGhostData && setIsGhostMode(!isGhostMode)}
-                            disabled={!hasGhostData}
+                            disabled={!hasGhostData} aria-pressed={isGhostMode} aria-label="Compete against your previous run"
                             className={`rounded-full ${isGhostMode ? 'bg-cyan-600 hover:bg-cyan-500' : ''}`}
                             title={hasGhostData ? "Compete against your last best run" : "No ghost data available"}
                         >
@@ -681,7 +693,15 @@ const FallingWordsGame = () => {
                     <Button
                         variant={listenMode ? "success" : "outline"}
                         size="sm"
-                        onClick={() => setListenMode(!listenMode)}
+                        aria-pressed={listenMode} onClick={() => {
+                            setNotice('');
+                            if (listenMode) stopExample();
+                            else if (lastHeardWordRef.current) playExample(lastHeardWordRef.current.french, 'fr', { onError: () => {
+                                setListenMode(false);
+                                setNotice('Audio unavailable. Translations are visible again.');
+                            } });
+                            setListenMode(!listenMode);
+                        }}
                         className="rounded-full flex items-center gap-2"
                     >
                         <Volume2 size={14} />
@@ -700,7 +720,7 @@ const FallingWordsGame = () => {
                 </div>
             }
         >
-            <div className={`relative w-full h-[calc(100vh-160px)] overflow-hidden rounded-3xl glass-panel ${isShaking ? 'shake' : ''}`}>
+            <div className={`relative w-full flex flex-col h-[calc(100dvh-320px)] lg:h-[calc(100dvh-230px)] min-h-[300px] overflow-hidden rounded-3xl glass-panel ${isShaking ? 'shake' : ''}`}>
                 <AnimatePresence>
                     {showLevelUp && (
                         <motion.div
@@ -728,7 +748,7 @@ const FallingWordsGame = () => {
                     </motion.div>
                 )}
 
-                <div className="w-full h-full relative">
+                <div className="w-full flex-1 relative overflow-hidden">
                     {renderedWords.map(word => (
                         <WordItem
                             key={word.id}
@@ -765,15 +785,15 @@ const FallingWordsGame = () => {
                     ))}
                 </div>
 
-                <div className="absolute bottom-12 left-1/2 transform -translate-x-1/2 w-full max-w-lg px-4">
-                    <Card className="p-4 bg-slate-950/80 border-white/20 space-y-3">
+                <div className="mx-auto w-full max-w-lg px-2 pb-2">
+                    <Card className="p-2 sm:p-4 bg-slate-950/80 border-white/20 space-y-2">
                         <input
                             ref={inputRef}
                             type="text"
                             value={inputValue}
                             onChange={handleInputChange}
                             placeholder={listenMode ? "Type what you hear..." : "Type the French translation..."}
-                            className="w-full p-4 bg-transparent text-white text-center text-2xl font-bold focus:outline-none placeholder:text-slate-600"
+                            className="w-full px-2 py-3 bg-transparent text-white text-center text-base sm:text-xl font-bold focus:outline-none placeholder:text-slate-400"
                             disabled={gameOver}
                             aria-label="Type the matching French word"
                         />
@@ -795,7 +815,7 @@ const FallingWordsGame = () => {
                                 disabled={gameOver}
                             >
                                 <Mic size={16} />
-                                {isShadowing ? 'Listening...' : 'Shadow audio'}
+                                {isShadowing ? 'Listening…' : 'Speak the word'}
                             </Button>
                             {listenMode && (
                                 <Badge variant="outline" className="text-xs bg-indigo-500/10 border-indigo-500/30 text-indigo-200">
@@ -803,10 +823,11 @@ const FallingWordsGame = () => {
                                 </Badge>
                             )}
                         </div>
+                        {notice && <p role="status" className="text-center text-xs text-amber-100">{notice}</p>}
                         {shadowFeedback && (
                             <div className="text-center text-sm text-slate-300">
                                 <p className={shadowFeedback.accuracy >= 70 ? 'text-emerald-300 font-semibold' : 'text-amber-300 font-semibold'}>
-                                    Shadow accuracy: {shadowFeedback.accuracy}%
+                                    Transcript match: {shadowFeedback.accuracy}%
                                 </p>
                                 <p className="text-xs text-slate-500">Heard: "{shadowFeedback.heard}"</p>
                             </div>
@@ -817,7 +838,7 @@ const FallingWordsGame = () => {
 
             <AnimatePresence>
                 {gameOver && (
-                    <div className="fixed inset-0 bg-slate-950/90 backdrop-blur-md flex items-center justify-center z-50" role="dialog" aria-modal="true" aria-label="Game over">
+                    <div className="fixed inset-0 bg-slate-950/90 backdrop-blur-md flex items-center justify-center z-50 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Game over">
                         <motion.div
                             initial={{ opacity: 0, scale: 0.9 }}
                             animate={{ opacity: 1, scale: 1 }}

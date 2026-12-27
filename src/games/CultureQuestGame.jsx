@@ -70,13 +70,13 @@ const CultureQuestGame = () => {
 
     if (gameComplete) {
         return (
-            <GameLayout title="Culture Quest Complete" onBack={() => navigate('/')}>
+            <GameLayout title="Culture Quest Complete" onBack={() => navigate('/french')}>
                 <div className="flex flex-col items-center justify-center h-[60vh] gap-6">
                     <Globe size={80} className="text-cyan-400" />
                     <h2 className="text-4xl font-black text-white">Quest Complete!</h2>
                     <p className="text-2xl text-slate-300">You scored {score} / {questions.length}</p>
                     <div className="flex gap-4">
-                        <Button onClick={() => navigate('/')} variant="secondary">Return Home</Button>
+                        <Button onClick={() => navigate('/french')} variant="secondary">Return Home</Button>
                         <Button onClick={() => window.location.reload()}>Play Again</Button>
                     </div>
                 </div>
@@ -88,7 +88,7 @@ const CultureQuestGame = () => {
         <GameLayout
             title="Culture Quest"
             subtitle="Explore French Culture & History"
-            onBack={() => navigate('/')}
+            onBack={() => navigate('/french')}
             headerRight={
                 <Badge variant="outline" className="border-cyan-500/30 text-cyan-300">
                     {currentIndex + 1} / {questions.length}

@@ -43,7 +43,7 @@ const WordTile = ({ word, onClick, variant = "default" }) => (
 
 const SentenceBuilder = () => {
     const navigate = useNavigate();
-    const onExit = () => navigate('/');
+    const onExit = () => navigate('/french');
 
     // Merged useProgress from both branches
     const { addXP, globalDifficulty, logConceptAttempt, stats, consumeItem } = useProgress();
@@ -120,7 +120,7 @@ const SentenceBuilder = () => {
             // setGrammarWarnings([]); // REMOVED - Derived
         } else {
             // Fallback if generator fails
-            navigate('/');
+            navigate('/french');
         }
     };
 

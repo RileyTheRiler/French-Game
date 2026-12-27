@@ -139,7 +139,7 @@ export default function SoundLens({ lang = 'fr', legacy = false, enabled = false
     return <>
         {legacy && <button type="button" className="legacy-lens" data-lens-control aria-pressed={active}
             title="Inspect the pronunciation of French words" onClick={() => { close(); setInspect(!active); }}>
-            <AudioLines size={18} /> {active ? 'Tap French words · Done' : 'Sounds'}
+            <AudioLines size={18} /> {active ? 'Done' : 'Sounds'}
         </button>}
         {entry && entry.pathname === pathname && <Popover entry={entry} close={close} hold={hold} leave={leave} />}
     </>;

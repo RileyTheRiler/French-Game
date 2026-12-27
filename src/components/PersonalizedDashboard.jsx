@@ -72,7 +72,7 @@ const PersonalizedDashboard = () => {
             description: 'Personalized word practice',
             icon: BookOpen,
             color: 'emerald',
-            path: '/study'
+            path: '/study-session'
         },
         {
             id: 'daily',
@@ -80,7 +80,7 @@ const PersonalizedDashboard = () => {
             description: 'Your daily learning blend',
             icon: Zap,
             color: 'amber',
-            path: '/daily-mix'
+            path: '/game/daily-mix'
         }
     ];
 
@@ -98,7 +98,7 @@ const PersonalizedDashboard = () => {
                             Personalized insights powered by AI
                         </p>
                     </div>
-                    <Button variant="ghost" onClick={() => navigate('/')}>
+                    <Button variant="ghost" onClick={() => navigate('/french')}>
                         Back to Menu
                     </Button>
                 </div>
@@ -255,7 +255,7 @@ const PersonalizedDashboard = () => {
                                         <Button
                                             variant="ghost"
                                             size="sm"
-                                            onClick={() => navigate('/study')}
+                                            onClick={() => navigate('/study-session')}
                                         >
                                             Practice <ArrowRight size={14} className="ml-1" />
                                         </Button>

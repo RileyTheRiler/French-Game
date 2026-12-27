@@ -36,7 +36,7 @@ const OnboardingChecklist = () => {
 
     useEffect(() => {
         if (stats.onboardingComplete) {
-            navigate(stats.placementComplete ? '/' : '/placement', { replace: true });
+            navigate(stats.placementComplete ? '/french' : '/placement', { replace: true });
         }
     }, [stats.onboardingComplete, stats.placementComplete, navigate]);
 

@@ -75,7 +75,7 @@ const PlacementQuiz = () => {
 
     useEffect(() => {
         if (stats.placementComplete && !showResults) {
-            navigate('/', { replace: true });
+            navigate('/french', { replace: true });
         }
     }, [stats.placementComplete, showResults, navigate]);
 
@@ -239,7 +239,7 @@ const PlacementQuiz = () => {
                                         <Button variant="ghost" onClick={() => navigate('/onboarding')} className="border-white/10 text-slate-200">
                                             Review onboarding
                                         </Button>
-                                        <Button onClick={() => navigate('/')}>
+                                        <Button onClick={() => navigate('/french')}>
                                             Jump into the main menu <ArrowRight size={16} />
                                         </Button>
                                     </div>

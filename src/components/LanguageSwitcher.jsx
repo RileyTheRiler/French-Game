@@ -7,7 +7,7 @@ const LanguageSwitcher = () => {
     const { i18n } = useTranslation();
 
     const toggleLanguage = () => {
-        const newLang = i18n.language === 'en' ? 'fr' : 'en';
+        const newLang = i18n.resolvedLanguage === 'en' ? 'fr' : 'en';
         i18n.changeLanguage(newLang);
     };
 
@@ -16,12 +16,13 @@ const LanguageSwitcher = () => {
             variant="ghost"
             size="sm"
             onClick={toggleLanguage}
-            className="flex items-center gap-2 text-slate-400 hover:text-white transition-colors"
-            aria-label="Toggle Language"
+            className="flex items-center gap-1 px-2 min-h-11 text-slate-300 hover:text-white transition-colors"
+            aria-label={i18n.resolvedLanguage === 'en' ? 'Show French menu labels' : 'Show English menu labels'}
+            title="Menu language"
         >
             <Globe size={18} />
             <span className="uppercase font-medium text-xs tracking-wider">
-                {i18n.language === 'en' ? 'EN' : 'FR'}
+                {i18n.resolvedLanguage === 'en' ? 'EN' : 'FR'}
             </span>
         </Button>
     );

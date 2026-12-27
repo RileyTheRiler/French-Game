@@ -79,12 +79,12 @@ const ErrorSpottingGame = () => {
 
     if (status === 'finished') {
         return (
-            <GameLayout title="Error Spotting" onBack={() => navigate('/')}>
+            <GameLayout title="Error Spotting" onBack={() => navigate('/french')}>
                 <Card className="max-w-md mx-auto text-center p-8">
                     <h2 className="text-3xl font-bold text-white mb-4">Debugging Complete!</h2>
                     <p className="text-slate-400 mb-8">You found {score} out of {MAX_QUESTIONS} errors.</p>
                     <div className="flex justify-center gap-4">
-                        <Button onClick={() => navigate('/')} variant="ghost">BACK</Button>
+                        <Button onClick={() => navigate('/french')} variant="ghost">BACK</Button>
                         <Button onClick={() => window.location.reload()}>PLAY AGAIN</Button>
                     </div>
                 </Card>
@@ -100,7 +100,7 @@ const ErrorSpottingGame = () => {
         <GameLayout
             title="Spot the Error"
             subtitle="Tap the word that is incorrect."
-            onBack={() => navigate('/')}
+            onBack={() => navigate('/french')}
         >
             <div className="max-w-2xl mx-auto flex flex-col items-center justify-center min-h-[60vh]">
 

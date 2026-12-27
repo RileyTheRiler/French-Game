@@ -143,14 +143,14 @@ const SRSReviewQueue = () => {
 
     if (reviewQueue.length === 0) {
         return (
-            <GameLayout title="SRS Review" onBack={() => navigate('/')}>
+            <GameLayout title="SRS Review" onBack={() => navigate('/french')}>
                 <div className="flex flex-col items-center justify-center h-[60vh]">
                     <div className="p-6 bg-emerald-500/20 rounded-full mb-6">
                         <Check size={48} className="text-emerald-400" />
                     </div>
                     <h2 className="text-2xl font-bold text-white mb-2">All Caught Up!</h2>
                     <p className="text-slate-400 mb-8">No words due for review right now.</p>
-                    <Button onClick={() => navigate('/')}>Return Home</Button>
+                    <Button onClick={() => navigate('/french')}>Return Home</Button>
                 </div>
             </GameLayout>
         );
@@ -160,13 +160,13 @@ const SRSReviewQueue = () => {
         const accuracy = stats.total > 0 ? Math.round((stats.correct / stats.total) * 100) : 0;
 
         return (
-            <GameLayout title="Review Complete" onBack={() => navigate('/')}>
+            <GameLayout title="Review Complete" onBack={() => navigate('/french')}>
                 <div className="flex flex-col items-center justify-center h-[60vh]">
                     <SuccessState
                         title="Review Session Complete!"
                         description={`You reviewed ${stats.total} words with ${accuracy}% accuracy.`}
                         actionLabel="Return Home"
-                        onAction={() => navigate('/')}
+                        onAction={() => navigate('/french')}
                     >
                         <div className="grid grid-cols-3 gap-4 w-full max-w-md mx-auto mt-4">
                             <div className="bg-white/5 p-4 rounded-2xl text-center">
@@ -194,7 +194,7 @@ const SRSReviewQueue = () => {
         <GameLayout
             title="SRS Review"
             subtitle={`${currentIndex + 1} / ${reviewQueue.length}`}
-            onBack={() => navigate('/')}
+            onBack={() => navigate('/french')}
             headerRight={
                 <div className="flex items-center gap-3">
                     <Badge variant="outline" className="border-indigo-500/30 text-indigo-300">

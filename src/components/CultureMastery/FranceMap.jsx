@@ -55,7 +55,7 @@ const FranceMap = () => {
         <GameLayout
             title="Explore France"
             subtitle="Discover regions, dialects, and culture"
-            onBack={() => navigate('/')}
+            onBack={() => navigate('/french')}
             headerRight={
                 <Badge variant="outline" className="border-indigo-500/30 text-indigo-300">
                     {unlockedRegions.length} / {REGIONS.length} Regions

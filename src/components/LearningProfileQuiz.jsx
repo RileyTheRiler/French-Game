@@ -176,7 +176,7 @@ const LearningProfileQuiz = () => {
         }
 
         // Navigate to main menu
-        navigate('/');
+        navigate('/french');
     }, [answers, setLearningProfile, updateWeeklyGoal, navigate]);
 
     const getLearningStyleSummary = () => {
@@ -361,7 +361,7 @@ const LearningProfileQuiz = () => {
             {/* Skip Option */}
             <div className="p-4 text-center">
                 <button
-                    onClick={() => navigate('/')}
+                    onClick={() => navigate('/french')}
                     className="text-sm text-slate-500 hover:text-slate-300 transition-colors"
                 >
                     Skip for now

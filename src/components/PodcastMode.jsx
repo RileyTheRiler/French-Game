@@ -122,7 +122,7 @@ const PodcastMode = () => {
                 title="Podcast Mode"
                 subtitle="Listen & Learn"
                 icon={<Headphones className="w-6 h-6" />}
-                onExit={() => navigate('/')}
+                onExit={() => navigate('/french')}
             >
                 <div className="max-w-2xl mx-auto space-y-6">
                     <Card className="p-6 bg-gradient-to-br from-purple-900/40 to-indigo-900/40 border-purple-500/30">
@@ -212,7 +212,7 @@ const PodcastMode = () => {
                 title="Session Complete"
                 subtitle="Great listening!"
                 icon={<Headphones className="w-6 h-6" />}
-                onExit={() => navigate('/')}
+                onExit={() => navigate('/french')}
             >
                 <div className="max-w-md mx-auto">
                     <motion.div
@@ -248,7 +248,7 @@ const PodcastMode = () => {
                                     New Session
                                 </Button>
                                 <Button
-                                    onClick={() => navigate('/')}
+                                    onClick={() => navigate('/french')}
                                     className="flex-1 bg-gradient-to-r from-green-600 to-emerald-600"
                                 >
                                     Done
@@ -271,7 +271,7 @@ const PodcastMode = () => {
             <div className={`p-4 flex items-center justify-between transition-opacity ${dimMode ? 'opacity-30' : 'opacity-100'
                 }`}>
                 <button
-                    onClick={() => navigate('/')}
+                    onClick={() => navigate('/french')}
                     className="p-2 rounded-lg bg-slate-800/50 hover:bg-slate-700/50 transition-colors"
                 >
                     <ArrowLeft className="w-5 h-5 text-slate-300" />

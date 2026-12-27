@@ -46,10 +46,10 @@ const DreamGoals = () => {
     };
 
     return (
-        <div className="min-h-screen bg-slate-950 text-slate-50 p-6 flex flex-col items-center">
+        <div id="main-content" tabIndex={-1} className="min-h-screen bg-slate-950 text-slate-50 p-4 sm:p-6 flex flex-col items-center">
             <div className="w-full max-w-2xl">
                 <button
-                    onClick={() => navigate('/')}
+                    onClick={() => navigate('/french')}
                     className="flex items-center gap-2 text-slate-400 hover:text-white mb-8 transition-colors"
                 >
                     <ArrowLeft className="w-5 h-5" /> Back
@@ -60,8 +60,7 @@ const DreamGoals = () => {
                         Visionary Milestones
                     </h1>
                     <p className="text-slate-400 text-lg">
-                        Language learning isn't just about vocabulary—it's about rewiring your brain.
-                        Track these subconscious breakthroughs.
+                        Keep a record of the times French comes to you naturally.
                     </p>
                 </div>
 
@@ -92,7 +91,7 @@ const DreamGoals = () => {
 
                                         {isUnlocked ? (
                                             <p className="text-xs font-mono text-green-400 mt-3">
-                                                Achieved on {date} (+500 XP)
+                                                Achieved on {date}
                                             </p>
                                         ) : (
                                             <button
@@ -134,9 +133,9 @@ const DreamGoals = () => {
                             <div className={`w-16 h-16 rounded-full mx-auto flex items-center justify-center mb-6 ${selectedGoal.color}`}>
                                 <selectedGoal.icon className="w-8 h-8" />
                             </div>
-                            <h2 className="text-2xl font-bold mb-2">Achieved: {selectedGoal.label}?</h2>
+                            <h2 className="text-2xl font-bold mb-2">{selectedGoal.label}</h2>
                             <p className="text-slate-400 mb-8">
-                                This is a huge milestone! Are you sure you experienced this?
+                                Save this milestone with today’s date?
                             </p>
                             <div className="flex gap-4">
                                 <button

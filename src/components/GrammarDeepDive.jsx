@@ -57,7 +57,7 @@ const GrammarDeepDive = () => {
             <div className="min-h-screen bg-slate-950 p-4 md:p-8 pb-24">
                 <div className="max-w-4xl mx-auto">
                     <header className="mb-8 flex items-center gap-4">
-                        <Button variant="ghost" onClick={() => navigate('/')} className="rounded-full">
+                        <Button variant="ghost" onClick={() => navigate('/french')} className="rounded-full">
                             <ArrowLeft />
                         </Button>
                         <div>

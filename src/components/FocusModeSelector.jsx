@@ -55,7 +55,7 @@ const FocusModeSelector = () => {
                 {/* Header */}
                 <div className="flex items-center gap-3 mb-8">
                     <button
-                        onClick={() => navigate('/')}
+                        onClick={() => navigate('/french')}
                         className="p-2 hover:bg-white/10 rounded-full transition-colors"
                     >
                         <ArrowLeft className="w-5 h-5" />

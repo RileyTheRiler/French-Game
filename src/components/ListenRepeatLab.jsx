@@ -103,7 +103,7 @@ const ListenRepeatLab = () => {
         <GameLayout
             title="Listen & Repeat Lab"
             subtitle="Shadowing exercises to perfect your accent"
-            onBack={() => navigate('/')}
+            onBack={() => navigate('/french')}
         >
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 max-w-5xl mx-auto">
                 {SHADOWING_PHRASES.map((phrase, idx) => {

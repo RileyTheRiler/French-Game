@@ -283,7 +283,7 @@ const CustomDeckManager = () => {
     return (
         <GameLayout
             title="My Study Decks"
-            onBack={() => navigate('/')}
+            onBack={() => navigate('/french')}
         >
             <div className="p-4 max-w-4xl mx-auto">
                 {/* Header Actions */}

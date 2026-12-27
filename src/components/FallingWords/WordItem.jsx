@@ -16,13 +16,13 @@ const WordItem = memo(({ text, x, y, isMatched, hint, hintDelay = 8, mastery, la
         <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className={`absolute px-6 py-3 rounded-2xl font-black shadow-2xl whitespace-nowrap backdrop-blur-md border border-white/20
+            className={`absolute w-max max-w-[90%] text-center break-words px-3 sm:px-6 py-2 sm:py-3 rounded-2xl font-black shadow-2xl backdrop-blur-md border border-white/20
                 ${isMatched ? 'scale-150 opacity-0 bg-emerald-500 text-white' : 'bg-white/10 text-white'}
             `}
             style={{
                 left: `${x}%`,
                 top: `${y}%`,
-                transform: `translate(-50%, 0)`,
+                translate: `-${x}% -${Math.max(0, y)}%`,
                 boxShadow: isMatched ? '0 0 30px rgba(16, 185, 129, 0.5)' : '0 10px 25px -5px rgba(0, 0, 0, 0.3)'
             }}
             title={tooltip}
@@ -34,7 +34,7 @@ const WordItem = memo(({ text, x, y, isMatched, hint, hintDelay = 8, mastery, la
                         {hint.replace(/[\[\]]/g, '')}
                     </span>
                 )}
-                <span className="text-xl">{text}</span>
+                <span className="text-base sm:text-xl">{text}</span>
             </span>
 
             {showHint && hint && !hint.startsWith('[') && (

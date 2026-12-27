@@ -112,7 +112,7 @@ const DictationGame = () => {
         <GameLayout
             title="La Dictée"
             subtitle="Listen carefully and write exactly what you hear."
-            onBack={() => navigate('/')}
+            onBack={() => navigate('/french')}
         >
             <div className="max-w-2xl mx-auto flex flex-col items-center gap-8 min-h-[60vh]">
 

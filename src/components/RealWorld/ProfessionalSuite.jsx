@@ -326,7 +326,7 @@ const ProfessionalSuite = () => {
     return (
         <GameLayout
             title="Professional Suite"
-            onBack={mode === 'dashboard' ? () => navigate('/') : () => setMode('dashboard')}
+            onBack={mode === 'dashboard' ? () => navigate('/french') : () => setMode('dashboard')}
         >
             <AnimatePresence mode="wait">
                 <motion.div

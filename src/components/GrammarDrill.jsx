@@ -140,7 +140,7 @@ const GrammarDrill = () => {
         return (
             <GameLayout
                 title="Grammar Drill"
-                onBack={() => navigate('/')}
+                onBack={() => navigate('/french')}
                 headerRight={
                     <Badge variant="outline">
                         Session Points: {sessionPoints}
@@ -159,7 +159,7 @@ const GrammarDrill = () => {
         return (
             <GameLayout
                 title="Grammar Drill"
-                onBack={() => navigate('/')}
+                onBack={() => navigate('/french')}
                 headerRight={
                     <div className="flex items-center gap-3">
                         <div className="hidden md:block w-48">
@@ -203,7 +203,7 @@ const GrammarDrill = () => {
                         )}
 
                         <div className="flex gap-4 justify-center">
-                            <Button variant="ghost" onClick={() => navigate('/')}>
+                            <Button variant="ghost" onClick={() => navigate('/french')}>
                                 <ArrowLeft size={18} /> Menu
                             </Button>
                             <Button onClick={() => restartSession()}>
@@ -217,7 +217,7 @@ const GrammarDrill = () => {
     }
 
     return (
-        <GameLayout title="Grammar Drill" onBack={() => navigate('/')}>
+        <GameLayout title="Grammar Drill" onBack={() => navigate('/french')}>
             {/* Progress Bar */}
             <div className="max-w-2xl mx-auto mb-6">
                 <div className="flex justify-between text-sm text-slate-400 mb-2">

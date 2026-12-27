@@ -43,3 +43,54 @@ test('an existing account retains saved decks, words and progress and stops writ
     })).toEqual([1, 240, 'la pomme']);
     await expect(page.getByRole('alert').filter({ hasText: 'French collection' })).toHaveCount(0);
 });
+
+test('phone controls lead to the original menu and bilingual world', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto('/french');
+    for (const name of ['Settings', 'Set goals', 'Dictionary', 'Shop']) {
+        const box = await page.getByRole('button', { name, exact: true }).boundingBox();
+        expect(box.x).toBeGreaterThanOrEqual(0);
+        expect(box.x + box.width).toBeLessThanOrEqual(360);
+    }
+    await page.getByRole('link', { name: 'Falling Words' }).click();
+    await expect(page.getByRole('textbox')).toBeInViewport();
+    for (const name of ['Listen then Type', 'Toggle Challenge mode']) {
+        await expect(page.getByRole('button', { name })).toBeInViewport({ ratio: 1 });
+    }
+    await page.getByRole('button', { name: /Go back/ }).click();
+    await expect(page).toHaveURL(/\/french$/);
+    await page.getByRole('link', { name: 'World' }).click();
+    await expect(page.getByRole('heading', { name: 'The playroom' })).toBeVisible();
+});
+
+test('room placement and personal milestones persist through a return to the collection', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 780 });
+    await page.goto('/french');
+    await page.getByRole('button', { name: /Memory Palace/ }).click();
+    await page.getByRole('button', { name: 'Add Words' }).click();
+    await page.getByRole('button', { name: /La pomme/ }).click();
+    await page.getByRole('button', { name: 'Place selected word' }).press('Enter');
+    await expect(page.getByText('1 item placed')).toBeVisible();
+    await page.reload();
+    await expect(page.getByText('La pomme')).toBeVisible();
+    await page.getByRole('button', { name: 'Back' }).click();
+    await page.getByRole('button', { name: /Visionary Goals/ }).click();
+    await page.getByRole('button', { name: 'Mark as Achieved' }).first().click();
+    await page.getByRole('button', { name: 'Yes, I did it!' }).click();
+    await page.getByRole('link', { name: 'World' }).click();
+    await page.goto('/dream-goals');
+    await expect(page.getByText(/Achieved on/)).toBeVisible();
+});
+
+test('the French bakery opens a working conversation', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 760 });
+    await page.goto('/neighborhood');
+    await page.getByRole('button', { name: 'Boulangerie' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Marie' });
+    await expect(dialog).toContainText('Une baguette bien chaude');
+    await dialog.getByRole('textbox').fill('Bonjour !');
+    await dialog.getByRole('button', { name: 'Send message' }).click();
+    await expect(dialog.getByText('Bonjour !', { exact: true }).first()).toBeVisible();
+    await dialog.getByRole('button', { name: 'Close conversation' }).click();
+    await expect(dialog).toHaveCount(0);
+});

@@ -67,7 +67,7 @@ const StreakCard = () => {
         <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="absolute top-4 left-4 z-10"
+            className="w-full max-w-md mb-6"
         >
             <div className="glass-panel bg-gradient-to-br from-orange-900/30 to-amber-900/20 border border-orange-500/20 rounded-2xl p-4 min-w-[200px]">
                 {/* Main streak display */}

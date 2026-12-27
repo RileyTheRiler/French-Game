@@ -19,7 +19,7 @@ import { formatRelativeTime } from '../utils/time';
 const FlashcardMode = ({ mode = 'standard' }) => {
     const { deckId } = useParams();
     const navigate = useNavigate();
-    const onExit = () => navigate('/');
+    const onExit = () => navigate('/french');
 
     const {
         updateWordProgress, vocabulary, getWeightedPracticeWords, getDeckWords, customDecks,

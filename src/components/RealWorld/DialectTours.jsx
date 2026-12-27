@@ -242,7 +242,7 @@ const DialectTours = () => {
         <GameLayout
             title="Regional Dialect Tours"
             subtitle="Explore the diversity of the Francophonie"
-            onBack={() => navigate('/')}
+            onBack={() => navigate('/french')}
         >
             <AnimatePresence mode="wait">
                 <motion.div

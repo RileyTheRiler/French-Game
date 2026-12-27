@@ -428,7 +428,7 @@ const FreeFormChat = () => {
             <GameLayout
                 title="Free Conversation"
                 subtitle="Practice real conversations with AI partners"
-                onBack={() => navigate('/')}
+                onBack={() => navigate('/french')}
             >
                 <PromptSelector
                     onSelectPrompt={startConversation}

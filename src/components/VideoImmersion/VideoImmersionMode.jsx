@@ -17,7 +17,7 @@ const VideoImmersionMode = () => {
             ) : (
                 <VideoLibrary
                     onSelectVideo={setSelectedVideo}
-                    onBack={() => navigate('/')}
+                    onBack={() => navigate('/french')}
                 />
             )}
         </div>

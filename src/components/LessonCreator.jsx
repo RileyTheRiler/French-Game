@@ -134,7 +134,7 @@ const LessonCreator = () => {
         <GameLayout
             title="Lesson Creator"
             subtitle="Build and share your own learning materials"
-            onBack={() => navigate('/')}
+            onBack={() => navigate('/french')}
         >
             <div className="max-w-4xl mx-auto px-4 mt-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">

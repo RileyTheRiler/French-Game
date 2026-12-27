@@ -269,7 +269,7 @@ const WritingPad = () => {
                 title="Writing Practice"
                 subtitle="Session Complete"
                 icon={<PenTool className="w-6 h-6" />}
-                onExit={() => navigate('/')}
+                onExit={() => navigate('/french')}
             >
                 <div className="max-w-md mx-auto">
                     <motion.div
@@ -307,7 +307,7 @@ const WritingPad = () => {
                                     Practice Again
                                 </Button>
                                 <Button
-                                    onClick={() => navigate('/')}
+                                    onClick={() => navigate('/french')}
                                     className="flex-1 bg-gradient-to-r from-green-600 to-emerald-600"
                                 >
                                     Done
@@ -325,7 +325,7 @@ const WritingPad = () => {
             {/* Header */}
             <div className="p-4 flex items-center justify-between">
                 <button
-                    onClick={() => navigate('/')}
+                    onClick={() => navigate('/french')}
                     className="p-2 rounded-lg bg-slate-800/50 hover:bg-slate-700/50 transition-colors"
                 >
                     <ArrowLeft className="w-5 h-5 text-slate-300" />

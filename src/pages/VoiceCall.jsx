@@ -92,7 +92,7 @@ const VoiceCall = () => {
                     setCallState('ended');
                     setStatus('Call Ended');
                     setTimeout(() => {
-                        navigate('/'); // Go back to menu after delay
+                        navigate('/french'); // Go back to menu after delay
                         if (currentNode.success) addXP(scenario.xpReward);
                     }, 3000);
                 });
@@ -146,7 +146,7 @@ const VoiceCall = () => {
 
     const handleEndCall = () => {
         stopListening();
-        navigate('/');
+        navigate('/french');
     };
 
     // Initial Connection Simulation

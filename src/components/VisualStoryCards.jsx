@@ -156,7 +156,7 @@ const VisualStoryCards = () => {
                 title="Visual Story Cards"
                 subtitle="Loading..."
                 icon={<Sparkles className="w-6 h-6" />}
-                onExit={() => navigate('/')}
+                onExit={() => navigate('/french')}
             >
                 <div className="flex items-center justify-center min-h-[50vh]">
                     <div className="text-slate-400">Loading cards...</div>
@@ -170,7 +170,7 @@ const VisualStoryCards = () => {
             {/* Header */}
             <div className="p-4 flex items-center justify-between">
                 <button
-                    onClick={() => navigate('/')}
+                    onClick={() => navigate('/french')}
                     className="p-2 rounded-lg bg-slate-800/50 hover:bg-slate-700/50 transition-colors"
                 >
                     <ArrowLeft className="w-5 h-5 text-slate-300" />

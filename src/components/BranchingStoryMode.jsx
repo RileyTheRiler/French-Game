@@ -499,7 +499,7 @@ const BranchingStoryMode = () => {
         <GameLayout
             title="Story Mode 2.0"
             subtitle="Choose your own adventure in French"
-            onBack={() => navigate('/')}
+            onBack={() => navigate('/french')}
         >
             <StoryLibrary
                 onSelectStory={handleSelectStory}

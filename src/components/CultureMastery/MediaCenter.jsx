@@ -188,7 +188,7 @@ const MediaCenter = () => {
             subtitle="Authentic immersion at native speeds"
             onBack={() => {
                 if (viewMode !== 'browse') setViewMode('browse');
-                else navigate('/');
+                else navigate('/french');
             }}
         >
             <AnimatePresence mode="wait">

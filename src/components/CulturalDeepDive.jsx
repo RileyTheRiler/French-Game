@@ -216,7 +216,7 @@ const CulturalDeepDive = () => {
         <GameLayout
             title="Cultural Deep Dives"
             subtitle="Master the nuances of French civilization"
-            onBack={() => navigate('/')}
+            onBack={() => navigate('/french')}
         >
             <div className="max-w-4xl mx-auto px-4 mt-4">
                 {/* Category Filters */}

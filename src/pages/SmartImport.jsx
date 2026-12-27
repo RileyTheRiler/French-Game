@@ -47,7 +47,7 @@ const SmartImport = () => {
             {/* Header */}
             <header className="max-w-4xl mx-auto flex items-center justify-between mb-8">
                 <button
-                    onClick={() => navigate('/')}
+                    onClick={() => navigate('/french')}
                     className="p-2 rounded-full hover:bg-slate-800 transition-colors"
                 >
                     <ArrowLeft className="text-slate-400" />

@@ -245,7 +245,7 @@ const StoryReader = ({ story, onBack, onComplete, reward }) => {
 
 const StoryMode = () => {
     const navigate = useNavigate();
-    const onExit = () => navigate('/');
+    const onExit = () => navigate('/french');
     const { level, addXP, addCoins, updateDailyStat, incrementStat } = useProgress();
     const [currentStory, setCurrentStory] = useState(null);
     const [completionReward, setCompletionReward] = useState(null);

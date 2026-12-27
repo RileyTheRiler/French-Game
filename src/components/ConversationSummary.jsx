@@ -156,7 +156,7 @@ const ConversationSummary = ({ messages, prompt, onComplete, onRetry }) => {
         <GameLayout
             title="Conversation Complete"
             subtitle={prompt.title}
-            onBack={() => navigate('/')}
+            onBack={() => navigate('/french')}
         >
             <div className="max-w-3xl mx-auto p-4 space-y-6">
                 {/* Main Score Card */}

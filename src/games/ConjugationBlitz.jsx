@@ -127,7 +127,7 @@ const ConjugationBlitz = () => {
     return (
         <GameLayout
             title="Conjugation Blitz"
-            onBack={() => navigate('/')}
+            onBack={() => navigate('/french')}
         >
             <div className="max-w-2xl mx-auto min-h-[60vh] flex flex-col">
 
@@ -250,7 +250,7 @@ const ConjugationBlitz = () => {
                         </div>
 
                         <div className="flex gap-4 w-full pt-4 shrink-0">
-                            <Button variant="ghost" className="flex-1" onClick={() => navigate('/')}>Exit</Button>
+                            <Button variant="ghost" className="flex-1" onClick={() => navigate('/french')}>Exit</Button>
                             <Button className="flex-1" onClick={startGame}>Play Again</Button>
                         </div>
                     </Card>

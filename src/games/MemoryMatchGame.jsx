@@ -131,7 +131,7 @@ const MemoryMatchGame = () => {
         <GameLayout
             title="Memory Match"
             subtitle="Match French words with their meanings"
-            onBack={() => navigate('/')}
+            onBack={() => navigate('/french')}
         >
             <div className="max-w-4xl mx-auto flex flex-col items-center gap-6 min-h-[60vh]">
 
@@ -208,7 +208,7 @@ const MemoryMatchGame = () => {
                                 </div>
                                 <div className="flex flex-col gap-3">
                                     <Button onClick={startNewGame} className="w-full py-4 text-lg">Play Again</Button>
-                                    <Button variant="ghost" onClick={() => navigate('/')}>Back to Menu</Button>
+                                    <Button variant="ghost" onClick={() => navigate('/french')}>Back to Menu</Button>
                                 </div>
                             </Card>
                         </motion.div>
