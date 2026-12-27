@@ -101,3 +101,9 @@ The French voice models one reading, with regional variation acknowledged. Breto
 - French and Spanish share a player, question structure and activity routes. The French collection keeps its own review history. Adapt speakers, places, food, prices and idioms to the Spanish situations. One synthesized voice per language reads all roles. Name and highlight the current speaker.
 - Captions, translations and spoken clues can support the entire quiz. Record that a scene was reviewed in that language and show the first-attempt count. Keep this evidence separate from placement, independent recall and the growth trail. Offer an ungraded response before the model, followed by a conversation or another related task.
 - Capture only the learner’s explicit request to record. Release the microphone and the temporary replay when leaving. A reader can reach the quiz, view the model and enter the town without recording anything.
+
+## French conjugation practice
+
+The older Blitz input was outside its form, the timer could renew a turn after its deadline, and a zero-answer round reported a perfect game. Keep the timed game, its two-second bonus and the existing six verbs, three tenses and reward rate. Use one clock and pause it on inspection. Accept the requested verb form, the correct subject plus verb or the full model sentence. Review accents separately.
+
+Pattern Drills now uses curated noun and adjective pairs. For example, *le vieil homme* needs a special form before a silent h. Each option must be distinct and the target must remain available at every difficulty. Keep the original three modes, mixed rounds and the difficulty setting for table blanks. Count guided results separately.

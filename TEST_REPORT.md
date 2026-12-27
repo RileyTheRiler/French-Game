@@ -226,3 +226,9 @@ Vercel marked preview 8882368482 and Production 8882384479 successful for `1983d
 - The first 22 course scene checks passed, including every quiz at 320 px, ungraded practice, spoken examples, a language change during playback, recovery from a miss and automated accessibility scans. Six targeted checks then passed after adding the follow-on links and keeping manual position when audio arrives late. The Spanish café flow continued from listening into a live choice in Nora’s dialogue. For local browser work on this host the assertion allowance was 20 seconds. CI uses the repository’s normal settings.
 - All 304 unit and component tests passed across 26 suites. Lint reported 131 warnings and zero errors. The production build and service worker completed with 172 precache entries.
 - All four offline browser tests passed against the production build. With the network and system voice turned off, the French café and Spanish museum scenes loaded and played from the saved packs. The Spanish pack test also simulated an interrupted download and a successful resume.
+
+### Conjugation Blitz and Pattern Drills
+
+- Before repair the Enter key did not submit, verb table models were empty, the same form could occur twice in a list and every adjective was placed after its noun. Some difficulty settings could remove the answer from a list.
+- All 76 targeted unit tests for the two games, speech packs and spelling passed. All 5,661 French clips and 3,612 Spanish clips decoded, about 199 minutes in total. Spot-checked *j’aime cette chanson*, *vous aimez cette chanson*, *nous faisions du pain le dimanche*, *le vieil homme* and several isolated forms.
+- Eight Chromium tests passed at 320 px. They cover Enter, resubmitting a missed form, accent replacement, the timer during inspection and on expiry, ten mixed turns, all three drill modes, turning to hints and examples, using audio without device speech, and automated accessibility scans.

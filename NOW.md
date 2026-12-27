@@ -15,6 +15,6 @@ The live-site check runs against the public address and verifies the revision in
 
 ## Next
 
-Repair Conjugation Blitz and Pattern Drills in the original French collection. Verify Enter submission, subject and verb forms, distinct choices and adjective placement. Check speech, installation, recording and interrupted playback on physical iOS and Android devices. Arrange independent review of both languages, including dialect choices and the leap from guided listening to unscripted speech. Streaks and cross-device sessions are deferred. Learners can play without signing up.
+Verify the French collection’s grammar, fill-in, error spotting and sentence building exercises. Check that each question has a clear answer and learners can study feedback before continuing. Check speech, installation, recording and interrupted playback on physical iOS and Android devices. Arrange independent review of both languages, including dialect choices and the leap from guided listening to unscripted speech. Streaks and cross-device sessions are deferred. Learners can play without signing up.
 
 [Backlog](ROADMAP.md) · [Narrative research](docs/NARRATIVE.md) · [Change log](CHANGELOG.md) · [Decisions](DECISIONS.md)

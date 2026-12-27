@@ -196,3 +196,38 @@ test('play an illustrated scene, seek, inspect a word and follow the clue',async
     await page.getByLabel('Learning language').selectOption('fr');
     await expect(caption).toContainText('Bonjour ! Je peux vous aider ?');
 });
+
+test('type a French verb form, hear the correction and inspect a completed table',async({page})=>{
+    await page.goto('/game/conjugation-blitz');
+    await press(button(page,'Untimed practice'));
+    const input=page.getByRole('textbox',{name:'Verb form'});
+    await input.fill('xxx');
+    await press(button(page,'ê'));
+    await expect(input).toHaveValue('xxxê');
+    await input.press('Enter');
+    const content=page.locator('main');
+    await expect(content).toContainText('Check the form');
+    await fits(page);
+    await press(button(page,'Next verb'));
+    await expect(input).toHaveValue('');
+    await page.goto('/learn/pattern-drills');
+    await press(button(page,'Conjugation Tables'));
+    await press(button(page,'Start 10 exercises'));
+    await expect(content.getByRole('textbox')).toHaveCount(2);
+    await press(button(page,'Show table · guided'));
+    const forms=page.locator('[data-pronoun]');
+    await expect(forms).toHaveCount(6);
+    await page.evaluate(()=>{
+        const play = HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play = async function(){
+            await play.call(this);
+            if(this.src.startsWith('blob:')) window.spoken = true;
+        };
+    });
+    await press(forms.last().getByRole('button',{name:/^Hear /}));
+    await expect.poll(()=>page.evaluate(()=>!!window.spoken)).toBe(true);
+    await press(forms.last().locator('[data-pronounce]').last());
+    await expect(page.getByRole('dialog').locator('.pair').first()).toBeVisible();
+    await press(button(page,'Close pronunciation'));
+    await fits(page);
+});

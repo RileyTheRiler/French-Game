@@ -148,6 +148,12 @@ test('optional course packs can be saved, verified and used offline',async({page
     await page.getByRole('button',{name:'Listen',exact:true}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
     await playSavedScene(page,'cafe_order','Je peux vous aider');
+    await page.goto('/learn/pattern-drills');
+    await page.getByRole('button',{name:'Conjugation Tables'}).click();
+    await page.getByRole('button',{name:'Start 10 exercises'}).click();
+    await page.getByRole('button',{name:'Show table · guided'}).click();
+    await page.locator('[data-pronoun="vous"]').getByRole('button',{name:/^Hear /}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
 });
 
 test('Spanish audio resumes after a network interruption, including consonant comparisons offline',async({page,context})=>{

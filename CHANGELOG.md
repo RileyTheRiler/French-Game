@@ -91,3 +91,9 @@
 - Switch among bilingual, single-language and hidden captions. Slow the speaker down, replay a line or inspect a word to pause the scene. The arrows also work without audio.
 - Listen for a clue after a miss and try again. Compare your own optional recording with a model reply and use the language in a related town exchange, mission or story.
 - Restored the French collection’s Media Center and Video Immersion activities. Kept their identifiers and best results. Replaced missing film files and silent placeholders with local narration and original illustrations.
+
+## French conjugation practice
+
+- Reconnected Enter to the active Conjugation Blitz form. Added an untimed option, pause for word inspection, accent entry and a chance to practise missed forms. Added 108 complete examples with audio in three tenses.
+- Restored the missing verb table cells and audio for the models. Removed duplicate distractors and corrected adjective placement and the choices before *homme*. Each mixed round covers all three drills without repeating the same exercise.
+- Updated 315 French audio entries, including words, pronoun and verb combinations, sentence examples and the adjective phrases.
