@@ -13,7 +13,6 @@ import { useProgress } from '../context/ProgressContext';
 import { getDifficultyConfig } from './ui/DifficultyDial';
 import {
     DRILL_TYPES,
-    PRONOUNS,
     generateConjugationExercise,
     generateAgreementExercise,
     generatePatternCompletionExercise,

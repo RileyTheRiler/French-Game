@@ -1,0 +1,8 @@
+# Validation record
+
+## 2026-12-27 · Input at 728e0a4
+
+- Inventory of GitHub deployment history found 1,249 records. All 12 production attempts failed. 41 previews succeeded and 1,196 failed. GitHub exposed statuses. Vercel's private build logs were unavailable.
+- Reproduced a production build failure with Node 20.20.2 and npm 10.9.11. Vite rejected a stray dependency array in ProgressContext.jsx at line 359. Nine files had committed conflict markers and SettingsModal.jsx contained a nested import.
+- ESLint had 51 errors. Vitest ran 29 passing tests and failed to load five suites including a Playwright specification. One of three browser tests passed by checking the HTML title while React failed to mount.
+- The first selective recovery build succeeded. Chromium rendered the onboarding checklist. Unit and browser harnesses still needed repairs.
