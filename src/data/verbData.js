@@ -214,7 +214,49 @@ export const VERB_DATA = [
 export const PRONOUNS = ['je', 'tu', 'il', 'nous', 'vous', 'ils'];
 export const TENSES = [
     { id: 'present', label: 'Présent' },
-    { id: 'future', label: 'Futur Simple' },
+    { id: 'future', label: 'Futur simple' },
     { id: 'imparfait', label: 'Imparfait' }
-    // Passé composé handling is different (aux + pp), skipping for blitz mode v1 unless special logic added
 ];
+
+// Each frame works with every subject. The complement gives the learner
+// a reason to distinguish time as well as an example they can say aloud.
+const frames = {
+    aimer: ['cette chanson.', 'toujours cette ville.', 'ces histoires.'],
+    finir: ['le repas.', 'le projet demain.', 'toujours à midi.'],
+    être: ['à la maison.', 'à la gare demain.', 'souvent en retard.'],
+    avoir: ['un billet.', 'le temps demain.', 'un petit vélo.'],
+    aller: ['au marché.', 'au cinéma ce soir.', 'à la piscine le jeudi.'],
+    faire: ['du vélo.', 'les courses demain.', 'du pain le dimanche.']
+};
+export const timeHints = {
+    present: 'Something that is true now',
+    future: 'An action or situation in the future',
+    imparfait: 'A past habit or situation'
+};
+
+export function verbForm(pronoun, answer) {
+    // Only the six verbs above occur here. None begins with h aspiré.
+    const subject = pronoun === 'je' && /^[aeéiou]/.test(answer) ? 'j’' : pronoun;
+    const lead = subject === 'j’' ? subject : subject + ' ';
+    return { subject, phrase: lead + answer };
+}
+
+export const verbChallenges = VERB_DATA.flatMap((verb) =>
+    TENSES.flatMap((tense, t) =>
+        PRONOUNS.map((pronoun) => {
+            const answer = verb.conjugations[tense.id][pronoun];
+            const { subject, phrase } = verbForm(pronoun, answer);
+            const ending = frames[verb.infinitive][t];
+            const sentence = phrase[0].toUpperCase() + phrase.slice(1) + ' ' + ending;
+            return { verb, tense, pronoun, answer, subject, phrase, sentence, ending };
+        })
+    )
+);
+
+export function verbLines() {
+    return [
+        ...VERB_DATA.map((v) => v.infinitive),
+        ...TENSES.map((t) => t.label),
+        ...verbChallenges.flatMap(({ answer, phrase, sentence }) => [answer, phrase, sentence])
+    ];
+}

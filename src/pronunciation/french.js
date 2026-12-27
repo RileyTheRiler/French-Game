@@ -80,6 +80,8 @@ const preferred = {
     sûre:'syʁ', sœurs:'sœʁ', tait:'tɛ', vaut:'vo', zoé:'zoe', divergent:'divɛʁʒ', souviennent:'suvjɛn',
     viennent:'vjɛn', tiennent:'tjɛn', reviennent:'ʁəvjɛn', vis:'vi', faisons:'fəzɔ̃', faisait:'fəzɛ',
     faisais:'fəzɛ', faisiez:'fəzje', faisions:'fəzjɔ̃', faisaient:'fəzɛ', faisant:'fəzɑ̃',
+    jolie:'ʒɔli', bel:'bɛl', vieil:'vjɛj', heureuse:'øʁøz', feras:'fəʁa', ferez:'fəʁe',
+    aimerai:'ɛməʁe', finirai:'finiʁe', serai:'səʁe', aurai:'oʁe', aurons:'oʁɔ̃', auront:'oʁɔ̃', aurez:'oʁe',
     j: 'ʒ', l: 'l', m: 'm', n: 'n', t: 't', s: 's', d: 'd', c: 's', qu: 'k',
     jusqu: 'ʒysk', lorsqu: 'lɔʁsk', puisqu: 'pɥisk', presqu: 'pʁɛsk',
 };
@@ -156,7 +158,7 @@ function compoundForm(word, before, after, base) {
     if (word === 'dix' && after === 'sept') return 'di';
 }
 
-const invalidVariants = new Set(['euro','euros','texte','fera','ferai','feront','enverra','rappellerai','marc','fassent','fassiez','fassions','souviennent','rejoignent','faisons','faisait','faisais','faisiez','faisions','faisaient','faisant']);
+const invalidVariants = new Set(['euro','euros','texte','fera','ferai','feras','ferez','feront','enverra','rappellerai','marc','fassent','fassiez','fassions','souviennent','rejoignent','faisons','faisait','faisais','faisiez','faisions','faisaient','faisant']);
 
 // In loanwords and initialisms a spelling may have a unique correspondence.
 // Keep these localized to the word, without changing the general aligner.

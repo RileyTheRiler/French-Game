@@ -1,37 +1,38 @@
 // Pattern Drills data and utilities
 // Structured grammar exercises for analytical learners
 
-import { VERB_DATA, PRONOUNS, TENSES } from './verbData';
+import { VERB_DATA, PRONOUNS, TENSES, verbForm } from './verbData.js';
+import { shuffle } from '../learning/model.js';
 
 // Noun-adjective agreement data
 export const AGREEMENT_RULES = [
     {
         id: 'adj-gender',
         rule: 'Adjectives agree in gender with the noun they modify',
-        description: 'Add -e for feminine forms (unless already ending in -e)',
+        description: 'Many feminine forms add e. Others change their ending, as in beau and belle.',
         examples: [
             { noun: 'le garçon', adjective: 'petit', result: 'le petit garçon' },
-            { noun: 'la fille', adjective: 'petite', result: 'la petite fille' },
-        ],
+            { noun: 'la fille', adjective: 'petite', result: 'la petite fille' }
+        ]
     },
     {
         id: 'adj-number',
         rule: 'Adjectives agree in number with the noun they modify',
-        description: 'Add -s for plural forms',
+        description: 'Many plurals add s. A masculine form that already ends in s or x keeps that spelling.',
         examples: [
             { noun: 'le chat', adjective: 'noir', result: 'le chat noir' },
-            { noun: 'les chats', adjective: 'noirs', result: 'les chats noirs' },
-        ],
+            { noun: 'les chats', adjective: 'noirs', result: 'les chats noirs' }
+        ]
     },
     {
         id: 'adj-position',
         rule: 'Most adjectives come after the noun',
-        description: 'BANGS adjectives (Beauty, Age, Number, Goodness, Size) come before',
+        description: 'Some common short adjectives come before the noun. Placement can change their meaning.',
         examples: [
             { noun: 'une maison', adjective: 'grande', result: 'une grande maison' },
-            { noun: 'un livre', adjective: 'intéressant', result: 'un livre intéressant' },
-        ],
-    },
+            { noun: 'un livre', adjective: 'intéressant', result: 'un livre intéressant' }
+        ]
+    }
 ];
 
 // Common adjectives for agreement practice
@@ -50,7 +51,7 @@ export const ADJECTIVES = [
     { masculine: 'jeune', feminine: 'jeune', meaning: 'young' },
     { masculine: 'français', feminine: 'française', meaning: 'French' },
     { masculine: 'américain', feminine: 'américaine', meaning: 'American' },
-    { masculine: 'intelligent', feminine: 'intelligente', meaning: 'intelligent' },
+    { masculine: 'intelligent', feminine: 'intelligente', meaning: 'intelligent' }
 ];
 
 // Nouns for agreement practice
@@ -64,172 +65,165 @@ export const NOUNS_FOR_AGREEMENT = [
     { french: 'maison', english: 'house', gender: 'f', article: 'la' },
     { french: 'voiture', english: 'car', gender: 'f', article: 'la' },
     { french: 'livre', english: 'book', gender: 'm', article: 'le' },
-    { french: 'table', english: 'table', gender: 'f', article: 'la' },
+    { french: 'table', english: 'table', gender: 'f', article: 'la' }
 ];
 
 // Exercise types
 export const DRILL_TYPES = {
     CONJUGATION_TABLE: 'conjugation_table',
     AGREEMENT_MATCHING: 'agreement_matching',
-    PATTERN_COMPLETION: 'pattern_completion',
+    PATTERN_COMPLETION: 'pattern_completion'
 };
 
-/**
- * Generate a conjugation table exercise
- * @param {string} verbInfinitive - The verb to conjugate
- * @param {string} tense - The tense to use
- * @param {number} blanksCount - Number of blanks to create (1-6)
- * @param {number} difficulty - Global difficulty value (0-100)
- * @returns {Object} Exercise data
- */
-export function generateConjugationExercise(verbInfinitive = null, tense = null, blanksCount = null, difficulty = 25) {
-    const finalBlanks = blanksCount ?? Math.min(6, Math.max(1, Math.floor(difficulty / 15) + 1));
-    // Pick random verb if not specified
-    const verb = verbInfinitive
-        ? VERB_DATA.find(v => v.infinitive === verbInfinitive)
-        : VERB_DATA[Math.floor(Math.random() * VERB_DATA.length)];
+// Pair the adjectives with natural examples. Keep position, elision and
+// masculine forms before vowels explicit so the answer teaches a whole phrase.
+const pairings = [
+    ['petit', 'garçon', 'fille'],
+    ['grand', 'chien', 'maison'],
+    ['nouveau', 'livre', 'voiture'],
+    ['vieux', 'chien', 'table'],
+    ['beau', 'livre', 'maison'],
+    ['bon', 'livre', 'voiture'],
+    ['mauvais', 'livre', 'voiture'],
+    ['joli', 'chat', 'maison'],
+    ['heureux', 'garçon', 'femme', true],
+    ['premier', 'livre', 'maison'],
+    ['dernier', 'livre', 'table'],
+    ['jeune', 'homme', 'femme'],
+    ['français', 'livre', 'voiture', true],
+    ['américain', 'homme', 'femme', true],
+    ['intelligent', 'chien', 'fille', true]
+];
 
-    if (!verb) return null;
+function agreement(adjectiveId, nounId, after = false, beforeVowel) {
+    const noun = NOUNS_FOR_AGREEMENT.find((item) => item.french === nounId);
+    const adjective = ADJECTIVES.find((item) => item.masculine === adjectiveId);
+    const feminine = noun.gender === 'f';
+    const form = feminine ? adjective.feminine : adjective.masculine;
+    const correctAnswer = beforeVowel || form;
+    const other = feminine ? adjective.masculine : adjective.feminine;
+    const fullNoun = noun.article + (noun.article === "l'" ? '' : ' ') + noun.french;
+    const article = feminine ? 'la' : 'le';
+    const phrase = after ? fullNoun + ' ' + form : [article, correctAnswer, noun.french].join(' ');
+    const reason = beforeVowel
+        ? 'Homme begins with a silent h. Use ' + beforeVowel + ' before this masculine singular noun.'
+        : other === form
+          ? 'Jeune has the same singular spelling for either gender. The plural adds s.'
+          : 'Use the ' + (feminine ? 'feminine' : 'masculine') + ' singular form ' + form + '.';
+    return {
+        type: DRILL_TYPES.AGREEMENT_MATCHING,
+        noun: { ...noun, fullNoun: fullNoun.replace("'", '’') },
+        adjective,
+        correctAnswer,
+        phrase: phrase.replace("'", '’'),
+        options: beforeVowel ? [beforeVowel, form, other] : [form, other === form ? form + 's' : other],
+        explanation:
+            reason +
+            (after ? ' Here the adjective follows the noun.' : ' Here the adjective comes before the noun.')
+    };
+}
 
-    // Pick random tense if not specified
-    const selectedTense = tense || TENSES[Math.floor(Math.random() * TENSES.length)].id;
-    const conjugations = verb.conjugations[selectedTense];
+export const agreementExamples = [
+    ...pairings.flatMap(([adjective, masculine, feminine, after]) => [
+        agreement(adjective, masculine, after),
+        agreement(adjective, feminine, after)
+    ]),
+    agreement('beau', 'homme', false, 'bel'),
+    agreement('vieux', 'homme', false, 'vieil'),
+    agreement('nouveau', 'homme', false, 'nouvel')
+];
 
-    if (!conjugations) return null;
+export function agreementLines() {
+    return agreementExamples.flatMap(({ noun, phrase, options }) => [noun.fullNoun, phrase, ...options]);
+}
 
-    // Create exercise with some blanks
-    const pronounList = [...PRONOUNS];
-    const shuffled = pronounList.sort(() => Math.random() - 0.5);
-    const blankedPronouns = shuffled.slice(0, Math.min(finalBlanks, 6));
+const tables = VERB_DATA.flatMap((verb) => TENSES.map((tense) => [verb, tense]));
+const patterns = VERB_DATA.filter((verb) => verb.group === 1 || verb.group === 2).flatMap((verb) =>
+    PRONOUNS.map((subject) => [verb, subject])
+);
+const choose = (values) => values[Math.floor(Math.random() * values.length)];
 
-    const cells = PRONOUNS.map(pronoun => ({
-        pronoun,
-        correctAnswer: conjugations[pronoun],
-        isBlank: blankedPronouns.includes(pronoun),
-        userAnswer: null,
-    }));
-
+function table(verb, tense, count) {
+    const blanks = new Set(shuffle(PRONOUNS).slice(0, Math.min(6, Math.max(1, count))));
+    const cells = PRONOUNS.map((pronoun) => {
+        const correctAnswer = verb.conjugations[tense.id][pronoun];
+        return { pronoun, ...verbForm(pronoun, correctAnswer), correctAnswer, isBlank: blanks.has(pronoun) };
+    });
     return {
         type: DRILL_TYPES.CONJUGATION_TABLE,
         verb: verb.infinitive,
         translation: verb.translation,
-        tense: selectedTense,
-        tenseName: TENSES.find(t => t.id === selectedTense)?.label || selectedTense,
+        tense: tense.id,
+        tenseName: tense.label,
         cells,
-        totalBlanks: blankedPronouns.length,
+        totalBlanks: blanks.size
     };
 }
 
-/**
- * Generate an adjective agreement exercise
- * @param {number} difficulty - Global difficulty value (0-100)
- * @returns {Object} Exercise data
- */
-export function generateAgreementExercise(difficulty = 25) {
-    const noun = NOUNS_FOR_AGREEMENT[Math.floor(Math.random() * NOUNS_FOR_AGREEMENT.length)];
-    const adjective = ADJECTIVES[Math.floor(Math.random() * ADJECTIVES.length)];
-
-    const correctForm = noun.gender === 'f' ? adjective.feminine : adjective.masculine;
-
-    // Generate wrong options
-    const wrongForm = noun.gender === 'f' ? adjective.masculine : adjective.feminine;
-    const options = [correctForm, wrongForm].sort(() => Math.random() - 0.5);
-
-    return {
-        type: DRILL_TYPES.AGREEMENT_MATCHING,
-        noun: {
-            french: noun.french,
-            english: noun.english,
-            gender: noun.gender,
-            article: noun.article,
-            fullNoun: `${noun.article}${noun.article.endsWith("'") ? '' : ' '}${noun.french}`,
-        },
-        adjective: {
-            masculine: adjective.masculine,
-            feminine: adjective.feminine,
-            meaning: adjective.meaning,
-        },
-        correctAnswer: correctForm,
-        options,
-        explanation: `"${noun.french}" is ${noun.gender === 'f' ? 'feminine' : 'masculine'}, so the adjective takes the ${noun.gender === 'f' ? 'feminine' : 'masculine'} form.`,
-    };
-}
-
-/**
- * Generate a pattern completion exercise for verb patterns
- * @param {number} difficulty - Global difficulty value (0-100)
- * @returns {Object} Exercise data
- */
-export function generatePatternCompletionExercise(difficulty = 25) {
-    // Pick a regular -er or -ir verb
-    const regularVerbs = VERB_DATA.filter(v => v.group === 1 || v.group === 2);
-    const verb = regularVerbs[Math.floor(Math.random() * regularVerbs.length)];
-
-    const tense = 'present';
-    const conjugations = verb.conjugations[tense];
-
-    // Show a pattern with one missing
-    const pronounIndex = Math.floor(Math.random() * PRONOUNS.length);
-    const targetPronoun = PRONOUNS[pronounIndex];
-
-    const pattern = PRONOUNS.map(p => ({
-        pronoun: p,
-        conjugation: conjugations[p],
-        isHidden: p === targetPronoun,
-    }));
-
-    // Generate distractors
+function pattern(verb, targetPronoun) {
+    const conjugations = verb.conjugations.present;
     const correctAnswer = conjugations[targetPronoun];
-    const distractors = PRONOUNS
-        .filter(p => p !== targetPronoun)
-        .map(p => conjugations[p])
-        .filter(c => c !== correctAnswer)
-        .slice(0, 2);
-
-    const options = [correctAnswer, ...distractors].sort(() => Math.random() - 0.5);
-
+    const alternatives = [...new Set(Object.values(conjugations))].filter((form) => form !== correctAnswer);
     return {
         type: DRILL_TYPES.PATTERN_COMPLETION,
         verb: verb.infinitive,
         translation: verb.translation,
         group: verb.group,
-        tense,
-        pattern,
+        tense: 'present',
+        pattern: PRONOUNS.map((pronoun) => ({
+            pronoun,
+            ...verbForm(pronoun, conjugations[pronoun]),
+            conjugation: conjugations[pronoun],
+            isHidden: pronoun === targetPronoun
+        })),
         targetPronoun,
         correctAnswer,
-        options,
-        hint: verb.group === 1
-            ? 'First group (-er) verbs follow a regular pattern'
-            : 'Second group (-ir) verbs add -iss- in plural forms',
+        options: shuffle([correctAnswer, ...shuffle(alternatives).slice(0, 2)]),
+        hint:
+            verb.group === 1
+                ? 'For aimer, singular endings are e, es, e. The plural endings are ons, ez, ent.'
+                : 'For finir, singular endings are is, is, it. Look for iss in the plural forms.'
     };
 }
 
-/**
- * Generate a mixed drill session
- * @param {number} count - Number of exercises
- * @param {number} difficulty - Global difficulty value (0-100)
- * @returns {Array} Array of exercises
- */
-export function generateDrillSession(count = 10, difficulty = 25) {
-    const exercises = [];
+function matching(exercise) {
+    return { ...exercise, options: shuffle(exercise.options) };
+}
+const blankCount = (difficulty) => Math.floor(difficulty / 15) + 1;
 
-    for (let i = 0; i < count; i++) {
-        const type = Math.floor(Math.random() * 3);
+export function generateConjugationExercise(
+    verbInfinitive = null,
+    tense = null,
+    blanksCount = null,
+    difficulty = 25
+) {
+    const verb = verbInfinitive ? VERB_DATA.find((item) => item.infinitive === verbInfinitive) : choose(VERB_DATA);
+    const time = tense ? TENSES.find((item) => item.id === tense) : choose(TENSES);
+    return verb && time ? table(verb, time, blanksCount ?? blankCount(difficulty)) : null;
+}
+export function generateAgreementExercise() {
+    return matching(choose(agreementExamples));
+}
+export function generatePatternCompletionExercise() {
+    return pattern(...choose(patterns));
+}
 
-        switch (type) {
-            case 0:
-                exercises.push(generateConjugationExercise(null, null, null, difficulty));
-                break;
-            case 1:
-                exercises.push(generateAgreementExercise(difficulty));
-                break;
-            case 2:
-                exercises.push(generatePatternCompletionExercise(difficulty));
-                break;
-        }
-    }
-
-    return exercises.filter(e => e !== null);
+// Draw without replacement. Every three mixed tasks include one of each kind.
+export function generateDrillSession(count = 10, difficulty = 25, kind = 'all') {
+    const decks = {
+        [DRILL_TYPES.CONJUGATION_TABLE]: {
+            source: tables,
+            create: ([verb, tense]) => table(verb, tense, blankCount(difficulty))
+        },
+        [DRILL_TYPES.AGREEMENT_MATCHING]: { source: agreementExamples, create: matching },
+        [DRILL_TYPES.PATTERN_COMPLETION]: { source: patterns, create: ([verb, pronoun]) => pattern(verb, pronoun) }
+    };
+    const kinds = kind === 'all' ? shuffle(Object.keys(decks)) : [kind];
+    return Array.from({ length: count }, (_, i) => {
+        const deck = decks[kinds[i % kinds.length]];
+        if (!deck.remaining?.length) deck.remaining = shuffle(deck.source);
+        return deck.create(deck.remaining.pop());
+    });
 }
 
 export default {
@@ -240,5 +234,5 @@ export default {
     generateConjugationExercise,
     generateAgreementExercise,
     generatePatternCompletionExercise,
-    generateDrillSession,
+    generateDrillSession
 };

@@ -1,4 +1,6 @@
-import { replyLines } from "../learning/data/sceneReplies";
+import { agreementLines } from '../data/patternDrillsData';
+import { verbLines } from '../data/verbData';
+import { replyLines } from '../learning/data/sceneReplies';
 import { sceneLines } from "../data/scene";
 import { escenas } from "../data/scenesEs";
 import { collectionLines, tracingLines, immersionLines } from '../data/collectionLines';
@@ -24,7 +26,7 @@ describe('in-course sound coverage', () => {
                 ...(!card.options || card.targetOptions ? [card.answer,...(card.also??[])] : []),
                 ...(card.paths?.flatMap(path=>path.slice(0,2)) ?? [])
             ]);
-            if(lang==='fr') text.push(...collectionLines(),...tracingLines(),...immersionLines(),...DICTATION_SENTENCES.map(item=>item.text),...regionalLines(),...survivalLines(),...freeChatLines());
+            if(lang==='fr') text.push(...verbLines(), ...agreementLines(), ...collectionLines(),...tracingLines(),...immersionLines(),...DICTATION_SENTENCES.map(item=>item.text),...regionalLines(),...survivalLines(),...freeChatLines());
             text.push(...replyLines(lang));
             if (lang==="es") text.push(...sceneLines(escenas));
             text.push(...birdLines(lang),...signs[lang],...townLines(lang), ...errands.flatMap(task=>task[lang]));
@@ -46,6 +48,8 @@ describe('in-course sound coverage', () => {
         ['fr','quatre-vingt-un','katʁvɛ̃œ̃'], ['fr','quatre-vingt-dix','katʁvɛ̃dis'],
         ['fr','chef-d’œuvre','ʃɛdœvʁ'], ['fr','euros','øʁo'], ['fr','Marc','maʁk'],
         ['fr','Champs-Élysées','ʃɑ̃zelize'], ['fr','Saint-Émilion','sɛ̃temiljɔ̃'],
+        ['fr','j’aimerai','ʒɛməʁe'], ['fr','j’avais','ʒavɛ'], ['fr','finirai','finiʁe'],
+        ['fr','jolie','ʒɔli'], ['fr','bel','bɛl'], ['fr','vieil','vjɛj'], ['fr','ferez','fəʁe'],
         ['fr','fassent','fas'], ['fr','souviennent','suvjɛn'], ['fr','Lyon','ljɔ̃'],
         ['es','ascensor','asenˈsoɾ'], ['es','escena','eˈsena'], ['es','escuela','esˈkwela'],
         ['es','conexión','konekˈsjon'], ['es','excepcional','eksepsjoˈnal'],

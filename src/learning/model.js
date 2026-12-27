@@ -1,4 +1,4 @@
-import { calculateNextReview } from '../utils/srs';
+import { calculateNextReview } from '../utils/srs.js';
 
 export const languages = {
     fr: { name: 'French', local: 'Français', voice: 'fr-FR', city: 'Bellevue' },
