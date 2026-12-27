@@ -65,6 +65,12 @@ for (const [lang,course] of Object.entries(courses)) {
         if (lang==="es") required.push(...sceneLines(escenas));
         if (lang==='fr') required.push(...verbLines(), ...agreementLines(), ...sentenceLines(), ...reviewLines(), ...collectionLines(),...tracingLines(),...immersionLines(),...DICTATION_SENTENCES.map(item=>item.text),...regionalLines(),...survivalLines(),...freeChatLines(),...[...vocabularyList,...SHADOWING_PHRASES,...rhythmWords].map(w=>w.french),
             ...prosodyDrills.map(drill=>drill.text));
+        // Feedback presents the complete sentence, including the answer
+        // next to any fixed article, pronoun or apostrophe in the prompt.
+        for (const item of [...course.bank, ...course.episodes]) {
+            if (item.text?.includes('___')) required.push(item.text.replace('___', item.answer));
+            if (item.kind === 'fix') required.push(item.answer);
+        }
         for (const item of levels.flatMap((_,i)=>placementCards(lang,i))) {
             required.push(item.text.replace('___', item.answer));
             if (item.term) required.push(item.term);

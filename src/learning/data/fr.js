@@ -191,7 +191,7 @@ export const french = [
     id: 'restaurant', level: 'B1', title: 'Explain a dietary need', goal: 'Clarify ingredients and request a suitable alternative.',
     words: [['les fruits à coque', 'tree nuts'], ['la sauce', 'sauce'], ['les ingrédients', 'ingredients'], ['une allergie', 'an allergy'], ['remplacer', 'to replace'], ['à part', 'on the side']],
     lines: [['J’ai une allergie aux noix.', 'I’m allergic to walnuts.', 'Je suis allergique aux noix.'], ['Pourriez-vous vérifier les ingrédients ?', 'Could you check the ingredients?', 'Pouvez-vous vérifier les ingrédients ?']],
-    verb: ['Je ___ savoir si ce plat contient du lait.', 'aimer (conditional)', 'aimerais', 'The conditional softens a request.'],
+    verb: ['J’___ savoir si ce plat contient du lait.', 'aimer (conditional)', 'aimerais', 'Je becomes j’ before the vowel in aimerais. The conditional softens the request.'],
     grammar: ['Ce dessert est préparé ___ lait.', 'Say the dessert is made without milk.', 'sans', 'chez', 'vers', 'Sans expresses absence.'],
     fix: ['Je suis allergique à les noix.', 'Je suis allergique aux noix.', 'À and les contract to aux.'],
     listen: ['La soupe ne contient pas de lait. Par contre, le pain qui l’accompagne en contient.', 'What contains milk according to the speaker?', 'The bread', 'The soup', 'Both items', 'En refers to milk. Par contre introduces the contrast.'],

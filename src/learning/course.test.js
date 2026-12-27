@@ -25,6 +25,16 @@ it('keeps the same situation IDs but different cards across languages',()=>{
     expect(courses.fr.units.every((u,i)=>u.lines[0][0]!==courses.es.units[i].lines[0][0])).toBe(true);
 });
 
+it('elides French je before a verb starting with a vowel in completed exercises', () => {
+    const models = [
+        ...courses.fr.bank,
+        ...courses.fr.episodes,
+        ...levels.flatMap((_, band) => placementCards('fr', band))
+    ].filter(card => card.text?.includes('___')).map(card => card.text.replace('___', card.answer));
+    expect(models).toContain('J’aimerais savoir si ce plat contient du lait.');
+    expect(models.filter(line => /(?:^|\s)je\s+[aeiouàâéèêëîïôœùû]/iu.test(line))).toEqual([]);
+});
+
 for (const [lang,course] of Object.entries(courses)) {
     describe(lang+' course',()=>{
         it('has unique IDs, valid model answers and two distinct paths through every story',()=>{

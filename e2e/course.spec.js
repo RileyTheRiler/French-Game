@@ -114,3 +114,30 @@ for (const [lang, id, attempt, change, word, ipa] of [
         expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     });
 }
+
+test('the B1 restaurant model joins the pronoun, plays the full correction and maps the elision',async({page})=>{
+    const id = 'restaurant-verbs-0';
+    const profile = {...initialProfile(), saved:[id]};
+    await page.addInitScript(value=>{
+        localStorage.setItem('lingolift.v1.fr',JSON.stringify(value));
+        Object.defineProperty(window,'speechSynthesis',{ value:undefined });
+        const play = HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play = async function() {
+            await play.call(this);
+            if (this.src.startsWith('blob:')) window.playedModel=this.duration;
+        };
+    }, profile);
+    await page.goto('/practice/saved');
+    await expect(page.locator('.ll-passage')).toContainText('J’___ savoir');
+    await complete(page,courses.fr.index[id]);
+    const solution = page.locator('.ll-solution');
+    await expect(solution).toContainText('J’aimerais savoir si ce plat contient du lait.');
+    await solution.getByRole('button',{name:'Listen',exact:true}).click();
+    await expect.poll(()=>page.evaluate(()=>window.playedModel ?? 0)).toBeGreaterThan(1.5);
+    await solution.locator('[data-pronounce="J’aimerais"]').click();
+    await expect(page.getByRole('dialog').locator('.sound-heading')).toContainText('ʒ');
+    await page.keyboard.press('Escape');
+    await button(page,'See results').click();
+    expect((await getProfile(page,'fr')).records[id]).toMatchObject({attempts:1,correct:1,assisted:0});
+    expect(await page.pageErrors()).toEqual([]);
+});
