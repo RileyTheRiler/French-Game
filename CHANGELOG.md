@@ -113,3 +113,7 @@
 - Repaired overdue ordering, the shorter interval for repeated errors, the last turn of Daily Mix and missing results on the completion screen. Revealing the listening prompt marks it as guided.
 - Separated the falling cards on phones. Added pause, a missed-word list with audio, a single spoken prompt with replay, and keyboard access to the end of a round. Fixes cover switching the timer, comparing a previous score mid-round and typing accents.
 - Optional voice input can catch a French word if the browser transcribes it while that card is visible. The user can keep typing after a mismatch.
+
+## B1 restaurant exchange
+
+- Changed *Je aimerais* to *J’aimerais* in the completed sentence about milk in a dish. Replaced the spoken model and added a check for French elision. Tests now require audio for the completed grammar, verb and correction prompts in both courses.

@@ -4,6 +4,7 @@ import { setTimeout as wait } from 'node:timers/promises';
 import { chromium } from '@playwright/test';
 import { GRAMMAR_DRILLS, grammarExamples } from '../src/data/grammar.js';
 import { sentences } from '../src/systems/ExerciseGenerator.js';
+import { french } from '../src/learning/data/fr.js';
 
 const repository = 'RileyTheRiler/French-Game';
 const team = 'rileys-projects-5252c03b';
@@ -69,6 +70,46 @@ async function playScene(page) {
         const track = document.querySelector('.scene-window audio');
         return track?.duration > 10 && track.currentTime > 0.05;
     });
+}
+
+async function playRestaurantModel(page) {
+    await page.goto('/practice');
+    await page.getByLabel('Learning language').selectOption('fr');
+    await page.getByRole('group',{name:'French practice level'}).getByRole('button',{name:'B1'}).click();
+    await page.locator('.ll-mode[href="/practice/verbs"]').click();
+    // Shuffling is part of ordinary play. Finish all four forms to exercise
+    // the elision in the restaurant request without seeding a profile.
+    const remaining = new Map(french.filter(unit=>unit.level==='B1').map(unit=>[unit.id+'-verbs-0',unit]));
+    assert(remaining.has('restaurant-verbs-0'));
+    while (remaining.size) {
+        const input = page.locator('#response');
+        await input.waitFor();
+        const id = await page.locator('.ll-round').getAttribute('data-card');
+        const unit = remaining.get(id);
+        assert(unit, 'Expected a different B1 French verb card');
+        remaining.delete(id);
+        await input.fill(unit.verb[2]);
+        await page.getByRole('button',{name:'Check',exact:true}).click();
+        const solution = page.locator('.ll-feedback[data-result=correct] .ll-solution');
+        await solution.waitFor();
+        if (unit.id==='restaurant') {
+            await solution.filter({hasText:'J’aimerais savoir si ce plat contient du lait.'}).waitFor();
+            await page.evaluate(() => {
+                const play = HTMLMediaElement.prototype.play;
+                HTMLMediaElement.prototype.play = async function () {
+                    await play.call(this);
+                    if (this.src.startsWith('blob:') && this.duration > 1.5) window.requestPlayed = true;
+                };
+            });
+            await solution.getByRole('button',{name:'Listen',exact:true}).click();
+            await page.waitForFunction(()=>window.requestPlayed);
+            await solution.locator('[data-pronounce="J’aimerais"]').click();
+            await page.getByRole('dialog').locator('.sound-heading').filter({hasText:'ʒ'}).waitFor();
+            await page.keyboard.press('Escape');
+        }
+        await page.getByRole('button',{name:remaining.size ? 'Next' : 'See results',exact:true}).click();
+    }
+    await page.getByRole('heading',{name:'Practice complete'}).waitFor();
 }
 
 async function checkGame(baseURL) {
@@ -225,12 +266,13 @@ async function checkGame(baseURL) {
         await page.goto('/media-center');
         await page.getByRole('button', { name:'Open Today’s weather' }).click();
         await playScene(page);
+        await playRestaurantModel(page);
         assert.deepEqual(errors, []);
-        console.log('Verified French object selection, language switch, town map, deep links, IPA, The Paper Bird, a starting check, a bakery conversation, French text chat, a narrated French reader, a branching story, the regional map, Survival Mode, Memory Match, dictation, grammar hints, Sentence Builder, spaced review, pausing Falling Words, French and Spanish scenes and Spanish course audio on', baseURL);
-        if (production) console.log('::notice title=Playable LingoLift::' + baseURL + ' passed French, Spanish, map, story, starting check, town conversation, French chat, regional map, Survival Mode, dictation, Memory Match, grammar hints, Sentence Builder, spaced review, Falling Words, a narrated reader, a branching story, sound comparisons and bilingual scene playback');
+        console.log('Verified French object selection, language switch, town map, deep links, IPA, The Paper Bird, a starting check, a bakery conversation, French text chat, a narrated French reader, a branching story, the regional map, Survival Mode, Memory Match, dictation, grammar hints, Sentence Builder, spaced review, pausing Falling Words, a B1 restaurant request, French and Spanish scenes and Spanish course audio on', baseURL);
+        if (production) console.log('::notice title=Playable LingoLift::' + baseURL + ' passed French, Spanish, map, story, starting check, town conversation, French chat, regional map, Survival Mode, dictation, Memory Match, grammar hints, Sentence Builder, spaced review, Falling Words, B1 restaurant audio, a narrated reader, a branching story, sound comparisons and bilingual scene playback');
         if (process.env.GITHUB_STEP_SUMMARY) {
             await appendFile(process.env.GITHUB_STEP_SUMMARY,
-                'Verified [LingoLift](' + baseURL + ') in mobile Chrome, including the town map, The Paper Bird, starting check review, word navigation, a bakery conversation, French chat, the French challenges, guided grammar, a French sentence submitted by keyboard, a word reviewed in context, pausing and resuming Falling Words, reading, a spoken word with its meaning, a branching choice, two illustrated listening scenes, Spanish sound contrasts and direct routes.\n');
+                'Verified [LingoLift](' + baseURL + ') in mobile Chrome, including the town map, The Paper Bird, starting check review, word navigation, a bakery conversation, French chat, the French challenges, guided grammar, a French sentence submitted by keyboard, a word reviewed in context, pausing and resuming Falling Words, a B1 restaurant request with sound and pronunciation help, reading, a spoken word with its meaning, a branching choice, two illustrated listening scenes, Spanish sound contrasts and direct routes.\n');
         }
     } finally {
         await browser.close();
