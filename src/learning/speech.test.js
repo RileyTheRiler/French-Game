@@ -1,3 +1,6 @@
+import { replyLines } from "./data/sceneReplies";
+import { sceneLines } from "../data/scene";
+import { escenas } from "../data/scenesEs";
 import { collectionLines, tracingLines, immersionLines } from '../data/collectionLines';
 import { DICTATION_SENTENCES } from '../data/dictationSentences';
 import { regionalLines } from '../data/regionData';
@@ -55,6 +58,8 @@ for (const [lang,course] of Object.entries(courses)) {
             expect(clips[text]?.[0], text).toBeLessThan(core);
         }
         const required = [...soundExamples[lang], ...birdLines(lang),...contrastWords(lang),...contrastPhrases(lang),...signs[lang],...townLines(lang)];
+        required.push(...replyLines(lang));
+        if (lang==="es") required.push(...sceneLines(escenas));
         if (lang==='fr') required.push(...collectionLines(),...tracingLines(),...immersionLines(),...DICTATION_SENTENCES.map(item=>item.text),...regionalLines(),...survivalLines(),...freeChatLines(),...[...vocabularyList,...SHADOWING_PHRASES,...rhythmWords].map(w=>w.french),
             ...prosodyDrills.map(drill=>drill.text));
         for (const item of levels.flatMap((_,i)=>placementCards(lang,i))) {

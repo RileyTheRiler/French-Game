@@ -1,3 +1,6 @@
+import { replyLines } from "../learning/data/sceneReplies";
+import { sceneLines } from "../data/scene";
+import { escenas } from "../data/scenesEs";
 import { collectionLines, tracingLines, immersionLines } from '../data/collectionLines';
 import { DICTATION_SENTENCES } from '../data/dictationSentences';
 import { regionalLines } from '../data/regionData';
@@ -22,6 +25,8 @@ describe('in-course sound coverage', () => {
                 ...(card.paths?.flatMap(path=>path.slice(0,2)) ?? [])
             ]);
             if(lang==='fr') text.push(...collectionLines(),...tracingLines(),...immersionLines(),...DICTATION_SENTENCES.map(item=>item.text),...regionalLines(),...survivalLines(),...freeChatLines());
+            text.push(...replyLines(lang));
+            if (lang==="es") text.push(...sceneLines(escenas));
             text.push(...birdLines(lang),...signs[lang],...townLines(lang), ...errands.flatMap(task=>task[lang]));
             const words = new Set(text.filter(Boolean).flatMap(line=>line.normalize('NFC').match(wordPattern) ?? []));
             const issues = [];

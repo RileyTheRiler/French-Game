@@ -36,6 +36,7 @@ const preferred = {
     sophie:'sɔfi', jacques:'ʒak', camille:'kamij', dupont:'dypɔ̃', antoine:'ɑ̃twan', moreau:'mɔʁo',
     incluent:'ɛ̃kly', recontacterons:'ʁəkɔ̃taktəʁɔ̃', montréal:'mɔ̃ʁeal',
     // Three illustrated conversations and six listening scripts.
+    cuire:'kɥiʁ', oiseaux:'wazo', forment:'fɔʁm', découvrent:'dekuvʁ',
     tourner:'tuʁne', travaillent:'tʁavaj', lille:'lil', repart:'ʁəpaʁ', brillera:'bʁijəʁa',
     pleuvra:'pløvʁa', neigera:'nɛʒəʁa', privilégie:'pʁivileʒi', moderniser:'mɔdɛʁnize', bœuf:'bœf',
     buts:'byt', mène:'mɛn', bord:'bɔʁ', fleuve:'flœv', restaure:'ʁɛstɔʁ', anciennes:'ɑ̃sjɛn',

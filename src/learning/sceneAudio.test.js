@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import { VIDEO_CONTENT } from '../data/videoContent';
 import { MEDIA_CLIPS } from '../data/mediaClips';
 import catalog from './data/fr-speech.json';
+import spanish from './data/es-speech.json';
+import { escenas } from '../data/scenesEs';
 import { clockTime, cueSheet, lineAt } from './sceneAudio';
 
 const library = [...MEDIA_CLIPS, ...VIDEO_CONTENT];
@@ -27,7 +29,7 @@ function duration({ file, from, size }) {
     return (frames * 576) / 22050;
 }
 
-describe('Captioned French scenes', () => {
+describe('Bilingual captioned scenes', () => {
     it('preserves every script ID and every quiz has a spoken clue', () => {
         expect(library.map((clip) => clip.id).sort()).toEqual([
             'cafe_order',
@@ -40,22 +42,25 @@ describe('Captioned French scenes', () => {
             'street_interview',
             'weather_report'
         ]);
-        const questions = library.flatMap((clip) => clip.comprehensionQuestions);
-        expect(questions).toHaveLength(25);
+        expect(escenas.map((clip) => clip.id).sort()).toEqual(library.map((clip) => clip.id).sort());
+        expect(escenas.every((clip) => clip.lang === 'es')).toBe(true);
+        expect(library.every((clip) => clip.lang === 'fr')).toBe(true);
+        const questions = [...library, ...escenas].flatMap((clip) => clip.comprehensionQuestions);
+        expect(questions).toHaveLength(50);
         for (const q of questions) {
             expect(q.correctAnswer).toBeTruthy();
             expect(new Set(q.options).size).toBe(q.options.length);
             expect(q.clue).toBeTruthy();
         }
     });
-    it.each(library)('aligns each line to actual MP3 frame boundaries in $id', (clip) => {
-        const cues = cueSheet(clip.transcript, catalog);
+    it.each([...library, ...escenas])('aligns each line to actual MP3 frame boundaries in $lang · $id', (clip) => {
+        const cues = cueSheet(clip.transcript, clip.lang === 'es' ? spanish : catalog);
         const text = clip.transcript
-            .map((t) => t.french)
+            .map((t) => t.text)
             .join(' ')
             .toLowerCase();
         for (const term of clip.vocabulary) {
-            expect(text).toContain(term.french.toLowerCase());
+            expect(text).toContain(term.text.toLowerCase());
             expect(term.english).toBeTruthy();
         }
         let running = 0;
@@ -76,7 +81,7 @@ describe('Captioned French scenes', () => {
         }
     });
     it('does not generate a misleading timeline from a missing take', () => {
-        expect(() => cueSheet([{ french: 'invented' }], catalog)).toThrow('Missing scene recording');
+        expect(() => cueSheet([{ text: 'invented' }], catalog)).toThrow('Missing scene recording');
         expect(clockTime(122.78)).toBe('2:02');
     });
 });

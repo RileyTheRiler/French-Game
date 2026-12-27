@@ -4,7 +4,7 @@ export const VIDEO_CONTENT = [
     scene({
         id: 'cafe_order',
         title: 'Ordering at a Café',
-        titleFr: 'Au comptoir',
+        titleLocal: 'Au comptoir',
         difficulty: 'Beginner',
         xpReward: 50,
         setting: 'cafe',
@@ -71,7 +71,7 @@ export const VIDEO_CONTENT = [
     scene({
         id: 'directions',
         title: 'Asking for Directions',
-        titleFr: 'Le chemin du Louvre',
+        titleLocal: 'Le chemin du Louvre',
         difficulty: 'Intermediate',
         xpReward: 75,
         setting: 'route',
@@ -142,7 +142,7 @@ export const VIDEO_CONTENT = [
     scene({
         id: 'intro',
         title: 'Meeting New People',
-        titleFr: 'Une rencontre à Paris',
+        titleLocal: 'Une rencontre à Paris',
         difficulty: 'Beginner',
         xpReward: 50,
         setting: 'party',

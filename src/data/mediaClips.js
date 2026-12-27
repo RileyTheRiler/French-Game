@@ -5,7 +5,7 @@ export const MEDIA_CLIPS = [
     scene({
         id: 'weather_report',
         title: 'Météo du jour',
-        titleFr: 'Météo du jour',
+        titleLocal: 'Météo du jour',
         titleEn: 'Today’s weather',
         category: 'news',
         difficulty: 'Beginner',
@@ -67,7 +67,7 @@ export const MEDIA_CLIPS = [
     scene({
         id: 'cafe_scene',
         title: 'À la terrasse',
-        titleFr: 'À la terrasse',
+        titleLocal: 'À la terrasse',
         titleEn: 'At the café',
         category: 'movie',
         difficulty: 'Intermediate',
@@ -125,7 +125,7 @@ export const MEDIA_CLIPS = [
     scene({
         id: 'interview_chef',
         title: 'En cuisine',
-        titleFr: 'En cuisine',
+        titleLocal: 'En cuisine',
         titleEn: 'Interview with a Parisian chef',
         category: 'interview',
         difficulty: 'Advanced',
@@ -202,7 +202,7 @@ export const MEDIA_CLIPS = [
     scene({
         id: 'news_headline',
         title: 'Flash info',
-        titleFr: 'Flash info',
+        titleLocal: 'Flash info',
         titleEn: 'News in brief',
         category: 'news',
         difficulty: 'Intermediate',
@@ -246,7 +246,7 @@ export const MEDIA_CLIPS = [
     scene({
         id: 'movie_trailer',
         title: 'La boîte à musique',
-        titleFr: 'La boîte à musique',
+        titleLocal: 'La boîte à musique',
         titleEn: 'The music box',
         category: 'movie',
         difficulty: 'Advanced',
@@ -316,7 +316,7 @@ export const MEDIA_CLIPS = [
     scene({
         id: 'street_interview',
         title: 'Dans les rues de Paris',
-        titleFr: 'Dans les rues de Paris',
+        titleLocal: 'Dans les rues de Paris',
         titleEn: 'A street interview in Paris',
         category: 'interview',
         difficulty: 'Beginner',

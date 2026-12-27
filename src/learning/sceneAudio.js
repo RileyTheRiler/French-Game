@@ -5,8 +5,8 @@ import { extract, manifest, obtain } from './speechPacks';
 // user gesture, and pausing or changing speed never drifts from the captions.
 export function cueSheet(transcript, { files, clips }) {
     let bytes = 0;
-    return transcript.map(({ french }) => {
-        const key = french.trim().normalize('NFC').toLowerCase();
+    return transcript.map(({ text }) => {
+        const key = text.trim().normalize('NFC').toLowerCase();
         if (!Object.hasOwn(clips, key)) throw new Error('Missing scene recording');
         const [pack, from, size] = clips[key];
         const start = bytes / 5000;
@@ -16,7 +16,7 @@ export function cueSheet(transcript, { files, clips }) {
 }
 
 export async function loadScene(clip) {
-    const cues = cueSheet(clip.transcript, await manifest('fr'));
+    const cues = cueSheet(clip.transcript, await manifest(clip.lang));
     const files = new Map();
     for (const { file } of cues) {
         if (!files.has(file))
