@@ -71,3 +71,19 @@ Roads drawn as SVG paths also provide travel distances. Interpolate across the a
 - For a near miss, compare against the accepted wording whose letters match when accents are removed. Show the differing letters. Keep the original attempt in the review queue and count any successful retry separately. The distinction matters for pairs like Spanish *sí* and *si* or French *où* and *ou*.
 - Keep synthetic speech generation out of the web application. Use the phonetic input, timings and credits described in [speech production](docs/SPEECH.md). Check for gaps at both the word and phrase level. During refresh, complete the selected language before retiring its older downloads. Never clear a second course or a progress key when refreshing audio.
 - The optional full playthrough is a release test. It exercises every core card without a login, a starting check or preloaded progress. Keep the normal browser suite shorter so changes to individual activities receive timely feedback.
+
+## French collection challenges
+
+Use one pure transition for elapsed time, a hint and a wrong answer. A penalty that reaches zero ends play immediately. Pause while a learner listens, inspects a spelling or hides the page. Offer the same scenes without a clock. Keep the original French collection rewards and timed bests separate from the bilingual model.
+
+Reveal only the visible side of each memory card. Rotate equally due words and avoid duplicate translations on a board. The old game called an undefined sound function before it could turn a missed pair over. The replacement uses existing effects and cancels its pending turn on exit.
+
+The dictation check shares the course rules for accents and punctuation. A retry after seeing the model is guided practice. The regional collection preserves old best percentages. It does not guess which items were read when the only surviving data is a number.
+
+## Regional map
+
+The six destinations use public-domain [Natural Earth administrative boundaries](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/) v4.1.0 distributed with QGIS. The view covers metropolitan France. Alsace represents the historic area covered by Bas-Rhin and Haut-Rhin. City markers link to separate controls so that two nearby places are both reachable by touch. The earlier freehand shape placed locks away from the destinations.
+
+Run `python3 scripts/france-map.py /path/to/world_map.gpkg` with the GDAL Python bindings to regenerate `src/data/france-map.json` from the QGIS states_provinces layer. The normal build needs only the checked-in vector paths. No external tile service is used.
+
+The French voice models one reading, with regional variation acknowledged. Breton greetings are explicitly labelled and paired with spoken French equivalents. Each destination illustrates four communicative goals such as asking about a lunch closure, requesting permission and asking about food.

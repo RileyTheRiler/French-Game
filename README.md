@@ -14,7 +14,7 @@ LingoLift is an illustrated French and Spanish learning game. Choose a language 
 - **Practice** has 14 activities and 24 missions per language. Pick a band from A1 to C2 at any time. Review due cards, retry mistakes or play a mixed round based on recent answers. Hints and models support practice without raising independent scores.
 - **Sounds** shows which letters go with each sound. Hover, tap or focus a word and press Enter. Turn on **Word sounds** to inspect words inside choices without submitting them. Use Previous and Next or the arrow keys to move through the sentence. Escape returns to the word. The pronunciation guides use broad French and Latin American Spanish transcriptions. Estimates are labelled. [Hear the difference](https://french-game-beryl.vercel.app/sounds/practice) lets you match model words, compare the changing letters and hear them again.
 - **Progress** distinguishes independent answers from guided practice. Stages represent a fictional character’s growing freedom. The short check and CEFR labels guide practice and do not certify a learner’s level.
-- **[Original French collection](https://french-game-beryl.vercel.app/french)** preserves the earlier games and their existing local data.
+- **[Original French collection](https://french-game-beryl.vercel.app/french)** preserves the earlier games and their existing local data. [Explore France](https://french-game-beryl.vercel.app/culture-map) includes six destinations with local words, food and practical exchanges. Try [Survival Mode](https://french-game-beryl.vercel.app/survival-challenge) untimed to study each response. [La Dictée](https://french-game-beryl.vercel.app/game/dictation) offers 15 spoken sentences. [Memory Match](https://french-game-beryl.vercel.app/game/memory-match) lets you compare six or eight pairs.
 
 ## Offline and privacy
 
@@ -59,4 +59,4 @@ The main branch workflow verifies the Vercel deployment for the pushed revision,
 
 ## License
 
-MIT. See the third-party notices for bundled pronunciation data, voices and fonts.
+MIT. See the third-party notices for bundled pronunciation data, voices and fonts. The regional outlines use [Natural Earth](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/) public-domain geography. See [the map decision](DECISIONS.md#regional-map) for details.

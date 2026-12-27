@@ -148,7 +148,7 @@ async function checkGame(baseURL) {
         await page.getByRole('button',{name:'Cuisine'}).click();
         await page.getByRole('button',{name:'Listen to le jambon'}).waitFor();
         await page.goto('/game/memory-match');
-        await page.getByRole('button',{name:'Face-down card 1'}).click();
+        await page.getByRole('button',{name:'Face-down card 1',exact:true}).click();
         await page.getByText(/card 1. Find the translation/).waitFor();
         await page.goto('/game/dictation');
         await page.getByRole('button',{name:'Reveal sentence'}).click();

@@ -68,3 +68,10 @@
 
 - Keep the two French chat logs at full contrast while opening the scene.
 - Move keyboard focus as a new toy round is displayed so a delayed callback cannot change a learner’s choice.
+
+## French collection repairs
+
+- Repaired two ambiguous puzzles and the zero-second freeze in seven survival scenes. Added contextual hints, untimed practice, spoken choices and explanations on retry.
+- Restored Memory Match after a wrong pair, protected hidden answers, enabled the existing eight-pair option and added an end-of-round review with audio.
+- Restored all 15 dictations on browsers without a system voice. Learners can choose a set, replay slowly, see accent differences and retry.
+- Replaced the old regional silhouettes with locally bundled geography, city buttons and previews. All six destinations now have spoken examples, usable food controls, English glosses and a practical exchange for each cultural topic.

@@ -19,9 +19,12 @@
 - [x] P1 · Complete both courses using the player controls without granting a starting stage.
 - [x] P1 · Give feedback on each starting task, replay the completed sentence and let learners compare spelling mistakes.
 - [x] P0 · Keep chat prompts legible from the first frame and prevent focus changes after a toy is selected by keyboard.
-- [ ] P1 · Verify refreshed audio, download recovery and the public review screen on the next production release.
-- [ ] P1 · Fix the clock and ambiguous train and police puzzles in the original Survival Mode.
-- [ ] P1 · Keep face-down Memory Match cards hidden from assistive technology and cancel delayed actions when leaving.
+- [x] P1 · Verify refreshed audio, download recovery and the public review screen on the next production release.
+- [x] P1 · Fix the clock and ambiguous train and police puzzles in the original Survival Mode.
+- [x] P1 · Keep face-down Memory Match cards hidden from assistive technology and cancel delayed actions when leaving.
+- [x] P1 · Support all 15 French dictations without a device voice, with accent feedback and a chance to retry.
+- [x] P1 · Correct the regional map and local examples and make food words, phrases and map labels accessible.
+- [ ] P1 · Check spoken flashcards, Listen & Repeat, podcasts, reading and the earlier stories without a system voice.
 - [ ] P2 · Check install, audio permissions and real microphone playback on physical iOS and Android phones.
 - [ ] P2 · Expand independent bilingual editorial review and learner testing.
 
