@@ -1,4 +1,5 @@
 import { initialProfile, levels, languages } from './model';
+import { firstLabels } from './messages/drafts';
 import { responseFormats } from './practiceEvidence';
 
 export const profileKey = lang => 'lingolift.v1.' + lang;
@@ -15,6 +16,9 @@ export function validProfile(value) {
             finite(entry.correct) && finite(entry.streak)) &&
         Array.isArray(value.recent) && value.recent.every(entry => object(entry) && levels.includes(entry.level) ||
             object(entry) && entry.level === 'First words') &&
+        (value.messages === undefined || (object(value.messages) &&
+            Object.values(value.messages).every(entry => object(entry) &&
+                Object.hasOwn(firstLabels, entry.first) && typeof entry.finished === 'boolean'))) &&
         (value.reviewChecks === undefined || (Array.isArray(value.reviewChecks) &&
             value.reviewChecks.every(entry => object(entry) && levels.includes(entry.level) &&
                 Object.hasOwn(responseFormats, entry.format) && ['correct','missed','guided','compare'].includes(entry.outcome)))) &&

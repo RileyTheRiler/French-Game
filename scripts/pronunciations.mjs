@@ -14,7 +14,9 @@ for (const line of source.split('\n')) {
     }
 }
 if (dictionary.size < 100000) throw Error('Unexpected dictionary format');
-const entries = {};
+// A UI edit can remove the last occurrence of a French word in source.
+// Existing decks and older speech packs may still use its verified entry.
+const entries = JSON.parse(readFileSync('src/pronunciation/fr.json','utf8'));
 function collect(dir) {
     for (const file of readdirSync(dir, { withFileTypes: true })) {
         const path = join(dir, file.name);

@@ -129,3 +129,9 @@
 
 - Replaced the French collection’s fluency dates, retention percentages, speed-based skill scores and learning-style labels with counts of attempts, practice preferences and targeted suggestions. Added a topic-specific flashcard route, kept snoozes and stopped early correct answers from lengthening the interval.
 - Fixed the calendar’s missing current week and UTC date shift. Ignore word imports for practice counts. Added an accessible list of dates, an accessible name for the notification close button and direct navigation between reports.
+
+## 27 December 2026 · Festival messages
+
+- Added 24 original writing exchanges per language in six connected chapters. Each asks for a new use of a phrase from a mission, with a cue, a chance to revise and spoken examples.
+- Added first-draft categories to Progress and kept unrecognised wording available for comparison. No text is saved.
+- Added 437 audio clips and corresponding pronunciation support. Extended the mobile, offline and release checks to cover the new writing activity.

@@ -22,6 +22,7 @@ const matches = {
 for (const letter of 'bdfgmnprtz') matches[letter + letter] = matches[letter];
 const groups = Object.fromEntries(Object.entries(matches).map(([key, value]) => [key, value.split('|')]));
 const preferred = {
+    alex: 'alɛks', sandwiches: 'sɑ̃dwitʃ',
     est: 'ɛ', bateau: 'bato', beau: 'bo', bonjour: 'bɔ̃ʒuʁ', fais: 'fɛ', fait: 'fɛ', fasse: 'fas', fasses: 'fas',
     peut: 'pø', veux: 'vø', peux: 'pø', ai: 'e', tu: 'ty', dans: 'dɑ̃', prix: 'pʁi', chez: 'ʃe',
     pays: 'pei', heureux: 'øʁø', assez: 'ase', salle: 'sal', déjà: 'deʒa',

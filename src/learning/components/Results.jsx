@@ -49,7 +49,7 @@ export function Feedback({ result, advance, last }) {
     </div>;
 }
 
-export function Summary({ results, startStage, retry, restart }) {
+export function Summary({ unit, results, startStage, retry, restart }) {
     const { profile, language } = useLearner();
     const independent = results.filter(r => !r.assisted);
     const correct = independent.filter(r => r.correct);
@@ -70,6 +70,7 @@ export function Summary({ results, startStage, retry, restart }) {
             <Link className={'ll-btn'+(grew ? '' : ' secondary')} to="/"><Compass size={18}/> {grew ? 'Explore '+stage.place.toLowerCase() : 'My world'}</Link>
             <button className="ll-btn secondary" type="button" onClick={restart}>Another round</button>
         </div>
+        {unit && <Link className="ll-link" to={'/messages/'+unit.id}>Use it in a festival message <ArrowRight size={17}/></Link>}
         <Link className="ll-link" to="/progress">Review progress <ArrowRight size={17}/></Link>
     </div>;
 }

@@ -107,6 +107,10 @@ def short_vowel_word(lang, text):
 # (dos, rythme) or choose a different sense of a word. Correct the phoneme
 # sequence, leaving the model's phrase breaks and surrounding words intact.
 FR_SOUNDS = {
+    # Festival conversations use everyday pronunciation. Avoid an inserted
+    # /z/ at the end of the noun phrase or in the friend's short message.
+    "klˈez o kafˈe": "klˈe o kafˈe", "tatˈɑ̃z isˈi": "tatˈɑ̃ isˈi",
+    "sˈiz ˈœʁz oʒuʁ": "sˈiz ˈœʁ oʒuʁ", "dwˈavt ɑ̃k": "dwˈav ɑ̃k",
     "vˈɛ̃ ˈœʁ": "vˈɛ̃t ˈœʁ", "vuz e maʁˈi": "vu e maʁˈi",
     # French readings of regional names. Some otherwise switch to English.
     "wˈɪnstʌb": "vinʃtˈub", "kˈuːaɪnamˈan": "kwˈiɲ amˈan", "kuʒɛlˈɔpf": "kuɡəlˈɔpf",

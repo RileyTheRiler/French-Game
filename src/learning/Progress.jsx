@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ChartNoAxesColumn, ChevronRight, MapPin, Milestone, TimerReset } from 'lucide-react';
 import { growth, needsWork, dueItems, skills, skillEvidence, stages, modes } from './model';
+import { messageStats } from './messages/drafts';
 import { laterReviews, responseFormats } from './practiceEvidence';
 import { useLearner } from './useLearner';
 import { LevelSelector, Line, Suggestion } from './Elements';
@@ -33,6 +34,7 @@ export default function Progress() {
     const guided = Object.values(profile.records).filter(r => r.level===profile.level).reduce((n,r) => n+(r.assisted||0),0);
     const weak = needsWork(profile, course.reviewBank);
     const due = dueItems(profile, course.reviewBank).length;
+    const drafts = messageStats(profile,course.units.filter(unit=>unit.level===profile.level));
     const stage = stages[profile.highest];
     const progress = growth(profile);
     const next = course.reviewBank.map(item => profile.records[item.id]?.srs.dueDate).filter(Boolean).sort((a,b)=>a-b)[0];
@@ -76,6 +78,19 @@ export default function Progress() {
             </div>
             <div className="ll-stack">
                 <Suggestion/>
+                <section className="ll-panel ll-drafts" aria-labelledby="drafts-title">
+                    <h2 id="drafts-title">Festival messages</h2>
+                    <p className="ll-subtle">Your first try on each {profile.level} writing task. Revising a draft leaves the first result in place.</p>
+                    {drafts.matched+drafts.compare+drafts.guided+drafts.spelling>0 && <>
+                        <dl>
+                            {[['Matched an example',drafts.matched],['Spelling to check',drafts.spelling],
+                                ['Other wording',drafts.compare],['Opened help first',drafts.guided]].map(([label,n])=>
+                                <div className="ll-row ll-spread" key={label}><dt>{label}</dt><dd>{n}</dd></div>)}
+                        </dl>
+                        <p className="ll-subtle">Other wording may also work. Compare the meaning and tone yourself.</p>
+                    </>}
+                    <Link to="/messages" className="ll-link">Write a reply <ChevronRight size={17}/></Link>
+                </section>
                 <section className="ll-panel ll-current">
                     <div className="ll-row">
                         <div className="ll-portrait"><Character stage={profile.highest} portrait/></div>

@@ -288,3 +288,47 @@ test('review a French word in context and control a timed round on a phone',asyn
     await press(button(page,'Return to Menu'));
     await expect(page).toHaveURL(/\/french$/);
 });
+
+test('revise a festival reply and distinguish the first attempt from the correction',async({page})=>{
+    await page.goto('/messages/pharmacy');
+    await page.getByLabel('Learning language').selectOption('es');
+    const field=page.getByRole('textbox');
+    await field.fill('Si, me duelen los pies.');
+    await press(button(page,'Check draft'));
+    await expect(page.locator('#fm-feedback')).toContainText('Check the accents');
+    await field.evaluate(input=>input.setSelectionRange(1,2));
+    await press(button(page,'í'));
+    await expect(field).toHaveValue('Sí, me duelen los pies.');
+    await press(button(page,'Check draft'));
+    const comparison=page.locator('.fm-comparison');
+    await expect(comparison).toContainText('You matched an example');
+    await expect(comparison).toContainText('First draft differed in spelling');
+    await press(comparison.locator('.fm-model [data-pronounce=duelen]'));
+    const dialog=page.getByRole('dialog');
+    await expect(dialog).toContainText('ˈdwelen');
+    await press(button(dialog,'Close pronunciation'));
+    await fits(page);
+    await page.goto('/progress');
+    await press(button(page,'A2'));
+    const reports=page.getByRole('region',{name:'Festival messages'});
+    await expect(reports).toContainText('Spelling to check');
+    await press(reports.getByRole('link',{name:/Write a reply/}));
+    await expect(page.locator('.fm-banner')).toContainText('1 of 4');
+    await fits(page);
+});
+
+test('open a topic from the French practice plan and inspect vocabulary activity',async({page})=>{
+    await page.goto('/mastery');
+    await expect(page.locator('main')).toContainText('You’ve tried 0 of');
+    await fits(page);
+    await press(page.getByRole('link',{name:'Your practice plan'}));
+    await press(page.getByRole('link',{name:'Review suggested cards'}));
+    await press(button(page,'Reveal translation'));
+    await press(button(page,'Again'));
+    await press(button(page,'Go back to previous page'));
+    await expect(page.locator('main')).toContainText('1 recorded miss');
+    await press(page.getByRole('link',{name:'See vocabulary history'}));
+    await expect(page.locator('main')).toContainText('You’ve tried 1 of');
+    await expect(page.locator('main')).toContainText('Self-rated cards');
+    await fits(page);
+});

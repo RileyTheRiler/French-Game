@@ -103,3 +103,8 @@
 .ll-counts p+p { margin-top:10px }
 .ll-later-row { padding:15px 0; border-top:1px solid var(--ll-border) }
 .ll-later-row p { margin-top:4px; color:#365a4f; font-size:.93rem }
+
+.ll-drafts dl { margin:18px 0; font-size:.94rem }
+.ll-drafts dl>div { padding:7px 0; border-top:1px solid var(--ll-border) }
+.ll-drafts dd { font-weight:800; color:var(--ll-teal) }
+.ll-drafts .ll-link { margin-top:8px }

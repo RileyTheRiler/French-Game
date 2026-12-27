@@ -10,6 +10,14 @@ const accents = {
     es: 'áéíóúñü¿¡'
 };
 
+export function AccentButtons({ insert }) {
+    const { lang } = useLearner();
+    return <div className="ll-accents" role="group" aria-label="Accented characters">
+        {[...accents[lang]].map(letter => <button type="button" key={letter}
+            onPointerDown={e => e.preventDefault()} onClick={() => insert(letter)}>{letter}</button>)}
+    </div>;
+}
+
 export function ResponseField({ item, submit }) {
     const { lang, language } = useLearner();
     const [input, setInput] = useState('');
@@ -31,10 +39,7 @@ export function ResponseField({ item, submit }) {
                 spellCheck={false} lang={lang} enterKeyHint="done" value={input} onChange={e => setInput(e.target.value)} />
             <button type="submit" className="ll-btn" disabled={!input.trim()}>Check <ArrowRight size={18}/></button>
         </div>
-        <div className="ll-accents" role="group" aria-label="Accented characters">
-            {[...accents[lang]].map(letter => <button type="button" key={letter}
-                onPointerDown={e => e.preventDefault()} onClick={() => insert(letter)}>{letter}</button>)}
-        </div>
+        <AccentButtons insert={insert}/>
     </form>;
 }
 

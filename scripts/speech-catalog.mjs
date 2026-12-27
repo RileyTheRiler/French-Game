@@ -4,6 +4,7 @@ import { phraseTokens, contextualEnding, liaisonSound, wordPattern } from '../sr
 import { reviewLines } from '../src/data/reviewExamples.js';
 import { agreementLines } from '../src/data/patternDrillsData.js';
 import { verbLines } from '../src/data/verbData.js';
+import { messageLines } from '../src/learning/messages/content.js';
 import { replyLines } from '../src/learning/data/sceneReplies.js';
 import { sceneLines } from "../src/data/scene.js";
 import { escenas } from "../src/data/scenesEs.js";
@@ -142,6 +143,12 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
         appendBatch();
         add(...reviewLines());
         appendBatch();
+        add(...endings);
+        appendBatch();
+    }
+    add(...messageLines(lang));
+    appendBatch();
+    if (lang==='fr') {
         add(...endings);
         appendBatch();
     }

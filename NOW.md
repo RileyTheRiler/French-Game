@@ -12,6 +12,8 @@
 8. In the French collection, review a word and its sentence in [Spaced Review](https://french-game-beryl.vercel.app/game/srs-review), or combine listening and recall in [Daily Mix](https://french-game-beryl.vercel.app/game/daily-mix). In [Falling Words](https://french-game-beryl.vercel.app/game/falling-words), select **Pause** to hear the words you missed. Choose **Time Attack** to switch to untimed play.
 9. Choose French and B1 in [Practice](https://french-game-beryl.vercel.app/practice), then try **Verb workshop**. In the restaurant request, type *aimerais*. Select *J’aimerais* in the completed sentence to see how the two words join. Use [Explain a dietary need](https://french-game-beryl.vercel.app/mission/restaurant) to practise the exchange.
 
+10. Try [Festival messages](https://french-game-beryl.vercel.app/messages). In Spanish, open [the pharmacy follow-up](https://french-game-beryl.vercel.app/messages/pharmacy). Try a reply about sore feet before opening the earlier phrase about a headache. Compare *me duele* with *me duelen* and listen to both forms.
+
 ## Release status
 
 The live-site check runs against the public address and verifies the revision in `/release.json`. The [latest main run](https://github.com/RileyTheRiler/French-Game/actions/workflows/ci.yml?query=branch%3Amain) also checks the production build with Chromium and WebKit phone settings and desktop Firefox. The [test report](TEST_REPORT.md) records local results, browser issues and previous public releases.

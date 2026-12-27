@@ -108,6 +108,12 @@ test('optional course packs can be saved, verified and used offline',async({page
     await page.goto('/sounds/practice?focus=s_z');
     await page.getByRole('button',{name:'Hear the word'}).click();
     await expect(page.locator('.contrast-option:enabled')).toHaveCount(2);
+    await page.goto('/messages/bakery');
+    await page.getByRole('textbox').fill('Je voudrais deux sandwichs.');
+    await page.getByRole('button',{name:'Check draft'}).click();
+    await expect(page.locator('.fm-answer')).toContainText('Je vous les emballe.');
+    await page.getByRole('button',{name:'Listen slowly'}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
     await page.goto('/meet/curtain');
     await page.getByRole('button',{name:'Listen',exact:true}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
@@ -181,6 +187,11 @@ test('Spanish audio resumes after a network interruption, including consonant co
     await page.locator('.contrast-option').first().click();
     await expect(page.locator('.contrast-example[data-target=true] mark')).toBeVisible();
     await playSavedScene(page,'directions','Disculpe, señora');
+    await page.goto('/messages/reviewer');
+    await page.getByRole('button',{name:'Show example'}).click();
+    await expect(page.locator('.fm-answer')).toContainText('Me lo tomaré como un cumplido.');
+    await page.getByRole('button',{name:'Listen slowly'}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
 });
 
 test('save just one French review topic, play words, examples and tapped sounds offline, then remove it',async({page,context})=>{

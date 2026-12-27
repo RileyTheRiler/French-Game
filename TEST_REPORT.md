@@ -296,3 +296,10 @@ Local checks passed for the 30 model and course tests and 8 additional timing, s
 [The hosted recovery run](https://github.com/RileyTheRiler/French-Game/actions/runs/52180574524) on `b1e4416` completed all steps, including the public production revision, offline play and 30 compatibility checks. The browser suite had 286 first-pass successes and one successful retry. The timed Survival test read the saved reward before the React effect that writes it. Polling for the saved result preserves both score bounds. The timed test and two SRS scenarios then passed three times each locally.
 
 Both new collection report paths passed local Chromium and axe tests, including no prior history, a saved date on a Sunday, a prior self-rating, a real zero in the topic breakdown, a filtered practice session, a snoozed word and a 320 px viewport. The first run exposed a missing name on the toast dismiss button. Two grade mocks also needed the new response format. Fixed both issues and reran. All 368 unit and component tests passed. ESLint completed with 74 warnings, zero errors and no undefined references.
+
+## 2026-12-27 · Festival replies
+
+- 375 tests passed in 35 unit suites. ESLint reported 0 errors and 74 warnings. Vite built 180 precache entries and the local release check passed.
+- 18 focused Chromium tests passed, including all 48 replies in sequence by chapter, narrow layouts, accessibility scans, revision, help and local separation of results. All 12 Chromium phone cases and four production offline cases passed.
+- The 48 primary examples differ from the previously catalogued speech after normalisation. The answer lists cover 201 forms in total. This checks example novelty and matching, without scoring the meaning of arbitrary prose.
+- Decoded all 9,943 clips (6,106 French and 3,837 Spanish) with the speech audit. Tested festival playback offline with device synthesis disabled. Decoding and coverage cannot evaluate the naturalness of the voices.

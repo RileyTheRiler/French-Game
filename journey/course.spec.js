@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { button, cardId, complete, getProfile } from '../e2e/helpers';
 import { courses } from '../src/learning/course';
+import { messagesFor } from '../src/learning/messages/content';
 import { growth, stages } from '../src/learning/model';
 import { errands } from '../src/learning/data/errands';
 
@@ -59,6 +60,7 @@ for (const [lang, course] of Object.entries(courses)) {
                 await button(page, item.meaning).click();
                 await button(page, i === 4 ? 'Go outside' : 'Next').click();
             }
+            const messages = messagesFor(course);
             for (let stage = 1; stage < stages.length; stage++) {
                 const { level, name } = stages[stage];
                 const units = course.units.filter((u) => u.level === level);
@@ -74,7 +76,14 @@ for (const [lang, course] of Object.entries(courses)) {
                         const profile = await getProfile(page, lang);
                         expect(growth(profile, stage).count).toBe(n + 1);
                         expect(profile.highest).toBe(Math.min(6, stage + Number(n >= 1)));
-                        await page.locator('.ll-summary a[href="/"]').click();
+                        const message = messages.find(task => task.id === unit.id);
+                        await page.locator('.ll-summary a[href="/messages/' + unit.id + '"]').click();
+                        await expect(page.locator('.fm-card')).toContainText(message.line);
+                        await page.getByRole('textbox').fill(message.answer);
+                        await button(page, 'Check draft').click();
+                        await expect(page.locator('.fm-answer')).toContainText(message.reply);
+                        await fits(page, unit.id + ' festival reply');
+                        await page.locator('.ll-nav a[href="/"]').click();
                         await expect(page.locator('.ll-map-link')).toBeVisible();
                     }
                     // The second half of a band's missions can be explored
@@ -123,6 +132,8 @@ for (const [lang, course] of Object.entries(courses)) {
             expect(profile.placement).toBeNull();
             expect(Object.keys(profile.completed).length).toBe(course.units.length);
             expect(Object.keys(profile.journeys).length).toBe(errands.length);
+            expect(Object.keys(profile.messages)).toHaveLength(messages.length);
+            expect(Object.values(profile.messages).every(entry=>entry.first==='matched' && entry.finished)).toBe(true);
             for (const item of course.bank) {
                 const record = profile.records[item.id];
                 expect(record.misses, item.id).toBe(0);
