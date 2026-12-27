@@ -76,6 +76,7 @@ for (const [lang, id, attempt, change, word, ipa] of [
     ['es','time-recall-1','manana','change n to ñ','mañana','/maˈɲana/']
 ]) {
     test('compare '+lang+' spelling and pronunciation before retrying a miss', async ({page})=>{
+        await page.clock.install();
         await page.setViewportSize({width:320,height:704});
         const profile = {...initialProfile(), saved:[id]};
         await page.addInitScript(({lang,profile})=>{
@@ -87,10 +88,21 @@ for (const [lang, id, attempt, change, word, ipa] of [
         await button(page,'Check').click();
         await expect(page.locator('.ll-feedback')).toHaveAttribute('data-result','missed');
         await expect(page.locator('.ll-spelling')).toContainText(change);
-        await page.locator('.ll-reply .sound-word').last().click();
-        await expect(page.getByRole('dialog')).toBeVisible();
+        const submitted=page.locator('.ll-reply .sound-word').last();
+        await submitted.click();
+        const dialog=page.getByRole('dialog');
+        await expect(dialog).toBeFocused();
         await page.keyboard.press('Escape');
-        await page.locator('.ll-spelling').getByRole('button',{name:word}).click();
+        await expect(submitted).toBeFocused();
+        // The panel can cover the word that triggered it at 320 px.
+        // Let a full hover delay pass with the mouse still over that word.
+        await page.clock.runFor(550);
+        await expect(dialog).toHaveCount(0);
+        const model=page.locator('.ll-spelling').getByRole('button',{name:word});
+        await model.hover();
+        await expect(dialog).toBeVisible();
+        await page.keyboard.press('Escape');
+        await model.press('Enter');
         await expect(page.getByRole('dialog').locator('.sound-heading')).toContainText(ipa);
         await page.keyboard.press('Escape');
         await button(page,'See results').click();

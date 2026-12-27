@@ -82,6 +82,8 @@ export default function SoundLens({ lang = 'fr', legacy = false, enabled = false
     const [inspect, setInspect] = useState(false);
     const timer = useRef(null);
     const pending = useRef(null);
+    const pointer = useRef(null);
+    const dismissedAt = useRef(null);
     const active = legacy ? inspect : enabled;
     function hold() {
         clearTimeout(timer.current);
@@ -99,6 +101,9 @@ export default function SoundLens({ lang = 'fr', legacy = false, enabled = false
     function close(restore) {
         hold();
         if (restore === true) {
+            // When a panel overlapped its trigger, removing it can send a
+            // new pointerover to the very same word without a mouse move.
+            dismissedAt.current = pointer.current;
             const button = entry?.target.closest?.('button,[tabindex]') ?? entry?.target;
             button?.focus?.({ preventScroll:true });
         }
@@ -109,6 +114,21 @@ export default function SoundLens({ lang = 'fr', legacy = false, enabled = false
         hold();
         if (!entry?.pinned) timer.current = setTimeout(() => setEntry(null), 360);
     }
+    useEffect(() => {
+        function track(event) {
+            if (event.pointerType !== 'mouse') return;
+            const { clientX:x, clientY:y } = event;
+            if (pointer.current?.x === x && pointer.current.y === y) return;
+            pointer.current = {x, y};
+            dismissedAt.current = null;
+        }
+        document.addEventListener('pointermove', track, true);
+        document.addEventListener('pointerover', track, true);
+        return () => {
+            document.removeEventListener('pointermove', track, true);
+            document.removeEventListener('pointerover', track, true);
+        };
+    }, []);
     useEffect(() => {
         function resolve(event, includeButton=false) {
             const target = event.target;
@@ -122,7 +142,7 @@ export default function SoundLens({ lang = 'fr', legacy = false, enabled = false
             return { target: marked || target, word, next:marked?.dataset.next, lang: ['es', 'fr'].includes(language) ? language : lang };
         }
         function hover(event) {
-            if (event.pointerType !== 'mouse' || entry?.pinned) return;
+            if (event.pointerType !== 'mouse' || entry?.pinned || dismissedAt.current) return;
             const hit = resolve(event);
             if (!hit) {
                 if (event.type==='pointermove' && pending.current) hold();
@@ -186,7 +206,11 @@ export default function SoundLens({ lang = 'fr', legacy = false, enabled = false
             document.removeEventListener('keydown', escape, true);
         };
     });
-    useEffect(() => () => clearTimeout(timer.current), [pathname, active]);
+    useEffect(() => () => {
+        clearTimeout(timer.current);
+        pending.current = null;
+        dismissedAt.current = null;
+    }, [pathname, active]);
     return <>
         {legacy && <button type="button" className="legacy-lens" data-lens-control aria-pressed={active}
             title="Inspect the pronunciation of French words" onClick={() => { close(); setInspect(!active); }}>
