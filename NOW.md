@@ -7,12 +7,14 @@
 3. Hover over a word or tap it to compare its spelling and sounds. Use **Word sounds** when inspecting words inside an answer or a map pin.
 4. Visit the [French collection](https://french-game-beryl.vercel.app/french) for the restored challenges. Try [Survival Mode](https://french-game-beryl.vercel.app/survival-challenge) with or without a timer, [Memory Match](https://french-game-beryl.vercel.app/game/memory-match), [La Dictée](https://french-game-beryl.vercel.app/game/dictation) or [Explore France](https://french-game-beryl.vercel.app/culture-map). Use **Sounds** to inspect words inside choices.
 
+5. In [Sounds](https://french-game-beryl.vercel.app/sounds), choose French and compare *dix*, *dix minutes* and *dix heures*. Try [a graded reader](https://french-game-beryl.vercel.app/reading-room), [an interactive story](https://french-game-beryl.vercel.app/game/branching-story) or [a listening playlist](https://french-game-beryl.vercel.app/learn/podcast). In [Study](https://french-game-beryl.vercel.app/study-session), pick a topic to download just its audio.
+
 ## Release status
 
 The live-site check runs against the public address and verifies the revision in `/release.json`. The [latest main run](https://github.com/RileyTheRiler/French-Game/actions/workflows/ci.yml?query=branch%3Amain) also checks the production build with Chromium and WebKit phone settings and desktop Firefox. The [test report](TEST_REPORT.md) records local results, browser issues and previous public releases.
 
 ## Next
 
-Check the remaining French listening and reading activities without a system voice. Prioritize real-device checks and feedback from French and Spanish speakers. Streaks and cross-device sessions are deferred. Learners can play without signing up.
+Replace silent media timelines and missing source videos with voiced, captioned scenes drawn from the existing lesson scripts. Check playback on phones, with sound inspection and with browser voices unavailable. Independent language review and physical device checks remain open. Streaks and cross-device sessions are deferred. Learners can play without signing up.
 
 [Backlog](ROADMAP.md) · [Narrative research](docs/NARRATIVE.md) · [Change log](CHANGELOG.md) · [Decisions](DECISIONS.md)

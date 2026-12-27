@@ -68,6 +68,9 @@ test('manifest, install assets, both voices, routes and progress work offline',a
 });
 
 test('optional course packs can be saved, verified and used offline',async({page,context})=>{
+    // This flow downloads the whole language and verifies playback across
+    // the world and collection with the network and system voice disabled.
+    test.setTimeout(120_000);
     await install(page);
     await page.goto('/sounds');
     await page.evaluate(async()=>{

@@ -75,3 +75,12 @@
 - Restored Memory Match after a wrong pair, protected hidden answers, enabled the existing eight-pair option and added an end-of-round review with audio.
 - Restored all 15 dictations on browsers without a system voice. Learners can choose a set, replay slowly, see accent differences and retry.
 - Replaced the old regional silhouettes with locally bundled geography, city buttons and previews. All six destinations now have spoken examples, usable food controls, English glosses and a practical exchange for each cultural topic.
+
+## Reading, listening and pronunciation in the French collection
+
+- Compared three readings of *dix* on Sounds, including the silent ending in *dix minutes* and /z/ in *dix heures*. The inspector can replay the isolated form alongside contextual speech.
+- Restored all five readers and 22 possible paths through the earlier stories. Added read-aloud, tappable glossary entries, comprehension feedback, retry and optional translations.
+- Added 527 clips across French passages, examples, linked words and writing prompts. Removed the external translation service from vocabulary audio. Study can cache one topic at a time.
+- Separated listening, spelling and flipping on review cards. Corrected number and colour cues, let learners review phrases saved from cultural articles and repaired custom deck and quiz creation.
+- Made sentence playlists play real examples. Listen & Repeat now stops cleanly and supports practice without microphone access. Tracing retains ink when toggling a guide and accepts keyboard input.
+- Caught additional missing component imports before release. Removed first-frame fades on headers and chat vocabulary that occasionally obscured text during accessibility checks.

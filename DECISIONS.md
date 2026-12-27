@@ -87,3 +87,10 @@ The six destinations use public-domain [Natural Earth administrative boundaries]
 Run `python3 scripts/france-map.py /path/to/world_map.gpkg` with the GDAL Python bindings to regenerate `src/data/france-map.json` from the QGIS states_provinces layer. The normal build needs only the checked-in vector paths. No external tile service is used.
 
 The French voice models one reading, with regional variation acknowledged. Breton greetings are explicitly labelled and paired with spoken French equivalents. Each destination illustrates four communicative goals such as asking about a lunch closure, requesting permission and asking about food.
+
+## Spoken materials and independent controls
+
+- The five French readers and the earlier branching stories keep their identifiers and unlock history. Comprehension feedback follows a submitted answer and waits for the learner to continue. A retry earns practice credit separately from first-attempt evidence.
+- An audio control, a pronunciation lookup and a card flip must be usable independently. Both review queues now share one card face. Handwriting is self-checked against a guide. Typed equivalents check the spelling including accents.
+- French study downloads contain complete MP3 clips for a single topic. A cache key includes the source pack digest, offset and length. Removing one download preserves the other topics and learner progress. A custom sentence may rely on a device voice. We show unavailability when neither a clip nor a device voice exists.
+- The default JavaScript undefined-name check ignores JSX tags. The local lint rule checks tag references, including member expressions, without a new dependency. It caught a missing icon that only renders after a media quiz has been completed.

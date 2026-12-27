@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import StudySession from './StudySession';
 import { VocabularyContext } from '../../context/VocabularyContext';
@@ -49,7 +49,10 @@ const renderWithContext = (ui) => {
 describe('StudySession', () => {
     beforeEach(() => {
         vi.clearAllMocks();
+        vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
     });
+
+    afterEach(() => vi.restoreAllMocks());
 
     it('renders empty state when no due words', () => {
         mockVocabulary.getDueWords.mockReturnValue([]);
@@ -58,18 +61,20 @@ describe('StudySession', () => {
         expect(screen.getByText(/All Caught Up!/i)).toBeInTheDocument();
     });
 
-    it('renders flashcard when there are due words', () => {
+    it('hides the translation and grading controls until the learner flips the card', () => {
         mockVocabulary.getDueWords.mockReturnValue([
             { id: '1', french: 'Bonjour', english: 'Hello', cefr: 'A1' }
         ]);
         renderWithContext(<StudySession />);
 
         expect(screen.getByText('Bonjour')).toBeInTheDocument();
-        // English should be "hidden" (technically rendered but on the back face)
-        // Testing visibility in jsdom with 3d transforms is tricky, 
-        // passing check that it exists in the document is a start.
-        expect(screen.getByText('Hello')).toBeInTheDocument();
-        expect(screen.getByText('French')).toBeInTheDocument();
+        expect(screen.getByText('A1 · French')).toBeInTheDocument();
+        expect(screen.queryByText('Hello')).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Good' })).not.toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Reveal translation' }));
+        expect(screen.getByText('Hello')).toBeVisible();
+        fireEvent.click(screen.getByRole('button', { name: 'Hide translation' }));
+        expect(screen.queryByText('Hello')).not.toBeInTheDocument();
     });
 
     it('flips card on click and shows controls', () => {
