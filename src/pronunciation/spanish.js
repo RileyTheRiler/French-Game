@@ -5,7 +5,7 @@ const sounds = {
     a: 'a', á: 'a', e: 'e', é: 'e', i: 'i', í: 'i', o: 'o', ó: 'o', u: 'u', ú: 'u', ü: 'u',
     b: 'b', v: 'b', c: 'k', k: 'k', q: 'k', d: 'd', f: 'f', g: 'g', h: '',
     j: 'x', l: 'l', m: 'm', n: 'n', ñ: 'ɲ', p: 'p', r: 'ɾ', s: 's', t: 't',
-    w: 'w', x: 'ks', y: 'ʝ', z: 's', ch: 't͡ʃ', ll: 'ʝ', rr: 'r', qu: 'k', gu: 'g',
+    w: 'w', x: 'ks', y: 'ʝ', z: 's', ch: 't͡ʃ', ll: 'ʝ', rr: 'r', qu: 'k', gu: 'g', sc: 's', xc: 'ks',
 };
 const weak = letter => /^[iuüy]$/.test(letter);
 const accent = letter => /^[áéíóú]$/.test(letter);
@@ -51,11 +51,20 @@ function markStress(parts, word) {
 }
 
 export function spanish(word) {
+    // A loanword used in the print-shop mission. Its first syllable is
+    // stressed even though there is no written accent in the English spelling.
+    if (word === 'marketing') {
+        return { source:'Spanish loanword', parts:[
+            { letters:'m', sound:'m', accent:true }, { letters:'a', sound:'a', stress:true },
+            { letters:'r', sound:'ɾ' }, { letters:'k', sound:'k' }, { letters:'e', sound:'e' },
+            { letters:'t', sound:'t' }, { letters:'i', sound:'i' }, { letters:'ng', sound:'ŋ' }
+        ] };
+    }
     const parts = [];
     for (let i = 0; i < word.length;) {
         const pair = word.slice(i, i + 2);
         let letters = word[i];
-        if (['ch', 'll', 'rr'].includes(pair) || (['qu', 'gu'].includes(pair) && /[eiéí]/.test(word[i + 2] ?? ''))) {
+        if (['ch', 'll', 'rr'].includes(pair) || (['qu', 'gu', 'sc', 'xc'].includes(pair) && /[eiéí]/.test(word[i + 2] ?? ''))) {
             letters = pair;
         }
         const soft = /[eiéí]/.test(word[i + 1] ?? '');

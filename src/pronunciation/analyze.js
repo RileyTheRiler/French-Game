@@ -66,8 +66,15 @@ export function analyzeWord(input, lang, next) {
         if (parts.some(p=>p.secondary)) notes.push('An adverb in -mente can carry two stresses. The mark ˌ indicates secondary stress.');
         if (parts.some(p => ['qu', 'gu'].includes(p.letters.toLowerCase()))) notes.push('In qu and gu before e or i, the u is silent. A diaeresis in gü makes it audible.');
         if (parts.some(p => p.sound === 's' && /[cz]/i.test(p.letters))) notes.push('Most of Spain uses /θ/ for this spelling. Here it sounds like /s/.');
+        if (parts.some(p => ['sc', 'xc'].includes(p.letters.toLowerCase()))) notes.push('In this accent the two s sounds merge before e and i. Listen for a single /s/.');
+        if (/^oaxaca$/i.test(word)) notes.push('The x sounds like Spanish j. The first two vowels can blend to /wa/ in speech.');
         if (/ll/i.test(word)) notes.push('This model uses the same sound for ll and consonant y. Regional accents vary.');
     } else if (parts.at(-1)?.sound === '') notes.push('The grey ending is silent in this reading.');
-    const ipa = parts.map(part => (part.secondary ? 'ˌ' : part.accent ? 'ˈ' : '') + part.sound).join('');
+    const ipa = parts.map(part => {
+        const stress = part.secondary ? 'ˌ' : part.accent ? 'ˈ' : '';
+        // The x stays on one spelling tile even when its /k/ and /s/
+        // belong to different syllables, as in conexión.
+        return stress && part.sound === 'ks' ? 'k' + stress + 's' : stress + part.sound;
+    }).join('');
     return { word, parts, ipa, link, notes, source: approximate ? 'Spelling estimate' : source, approximate };
 }

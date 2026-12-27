@@ -36,6 +36,9 @@ describe('in-course sound coverage', () => {
         ['fr','quatre-vingt-un','katʁvɛ̃œ̃'], ['fr','quatre-vingt-dix','katʁvɛ̃dis'],
         ['fr','chef-d’œuvre','ʃɛdœvʁ'], ['fr','euros','øʁo'], ['fr','Marc','maʁk'],
         ['fr','fassent','fas'], ['fr','souviennent','suvjɛn'], ['fr','Lyon','ljɔ̃'],
+        ['es','ascensor','asenˈsoɾ'], ['es','escena','eˈsena'], ['es','escuela','esˈkwela'],
+        ['es','conexión','konekˈsjon'], ['es','excepcional','eksepsjoˈnal'],
+        ['es','Oaxaca','oaˈxaka'], ['es','México','ˈmexiko'], ['es','marketing','ˈmaɾketiŋ'],
         ['es','estoy','esˈtoi'], ['es','voy','boi'], ['es','hoy','oi'], ['es','hay','ai'],
         ['es','prácticamente','ˌpɾaktikaˈmente']
     ])('%s · %s → /%s/',(lang,word,ipa)=>{
