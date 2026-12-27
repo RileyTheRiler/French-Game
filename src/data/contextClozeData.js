@@ -1,268 +1,107 @@
-/**
- * Context-Based Cloze Data & Generator
- * 
- * Provides authentic fill-in-the-blank exercises using real sentences
- * from stories and conversations for improved vocabulary retention.
- */
+import { STORIES } from './stories.js';
+import { SCENARIOS } from './conversationScenarios.js';
+import { vocabularyList } from './vocabulary.js';
+import { reviewExamples } from './reviewExamples.js';
+import { shuffle } from '../learning/model.js';
 
-import { STORIES } from './stories';
-import { SCENARIOS } from './conversationScenarios';
-import { vocabularyList } from './vocabulary';
+// The sentence may use a different determiner, agreement or verb ending.
+// Only remove a known surface form. Do not infer a cloze from a shared stem.
+const variants = { c3: 'verte', c6: 'blanche', e5: 'excités', v3: 'allons', v5: 'Écoutez', v6: 'regardons' };
+const normal = (text) => text.normalize('NFC').toLowerCase().replaceAll('’', "'");
+const stripArticle = (text) => text.replace(/^(?:le |la |les |l[’'])/iu, '');
+const index = new Map();
+const byId = new Map(vocabularyList.map((word) => [word.id, word]));
 
-/**
- * Extract complete sentences from story content
- */
-const extractStorySentences = () => {
-    const sentences = [];
+function addSentence(word, french, english, source, sourceId, level, form) {
+    const line = normal(french);
+    const needle = normal(form || word.french);
+    const at = line.indexOf(needle);
+    if (at < 0 || at !== line.lastIndexOf(needle)) return;
+    const end = at + needle.length;
+    if (/[\p{L}\p{M}‐‑-]/u.test((line[at - 1] || '') + (line[end] || ''))) return;
+    const answer = french.slice(at, end);
+    const question = french.slice(0, at) + '_____' + french.slice(end);
+    const entries = index.get(word.id) ?? [];
+    if (entries.some((s) => s.french === french)) return;
+    entries.push({ french, english, source, sourceId, level, question, answer });
+    index.set(word.id, entries);
+}
 
-    STORIES.forEach(story => {
-        let currentSentence = { french: '', english: '', words: [], storyId: story.id, level: story.level };
+for (const word of vocabularyList) {
+    const { french, english } = word.example;
+    addSentence(word, french, english, 'example', word.id, 1, variants[word.id]);
+    if (!index.has(word.id)) addSentence(word, french, english, 'example', word.id, 1, stripArticle(word.french));
+}
 
-        story.content.forEach(wordObj => {
-            currentSentence.french += wordObj.word + (wordObj.word.match(/[.,!?;:]/) ? '' : ' ');
-            currentSentence.english += wordObj.translation + (wordObj.translation ? ' ' : '');
-            if (wordObj.word && !wordObj.word.match(/^[.,!?;:]$/)) {
-                currentSentence.words.push({
-                    french: wordObj.word.toLowerCase().replace(/[.,!?;:]/g, ''),
-                    english: wordObj.translation?.toLowerCase() || ''
-                });
-            }
+for (const [id, sourceId, text, english, form] of reviewExamples) {
+    const story = STORIES.find((item) => item.id === sourceId);
+    const scene = SCENARIOS.find((item) => item.id === sourceId);
+    const level = story?.level ?? { Beginner: 1, Intermediate: 2, Advanced: 3 }[scene?.difficulty];
+    addSentence(byId.get(id), text, english, story ? 'story' : 'conversation', sourceId, level, form);
+}
 
-            // End of sentence
-            if (wordObj.word.match(/[.!?]$/)) {
-                currentSentence.french = currentSentence.french.trim();
-                currentSentence.english = currentSentence.english.trim();
-                if (currentSentence.words.length >= 3) {
-                    sentences.push({ ...currentSentence, source: 'story' });
-                }
-                currentSentence = { french: '', english: '', words: [], storyId: story.id, level: story.level };
-            }
-        });
-    });
+export const getSentencesForWord = (wordId, maxLevel = 3) =>
+    (index.get(wordId) ?? []).filter((sentence) => sentence.level <= maxLevel);
 
-    return sentences;
-};
-
-/**
- * Extract sentences from conversation dialog options
- */
-const extractConversationSentences = () => {
-    const sentences = [];
-
-    SCENARIOS.forEach(scenario => {
-        const difficulty = scenario.difficulty === 'Beginner' ? 1 : scenario.difficulty === 'Intermediate' ? 2 : 3;
-
-        // Initial message
-        if (scenario.initialMessage) {
-            sentences.push({
-                french: scenario.initialMessage,
-                english: '', // No direct translation available
-                words: tokenizeFrench(scenario.initialMessage),
-                scenarioId: scenario.id,
-                level: difficulty,
-                source: 'conversation',
-                speaker: scenario.initialSpeaker
-            });
-        }
-
-        // Node messages and options
-        Object.values(scenario.nodes).forEach(node => {
-            if (node.message) {
-                sentences.push({
-                    french: node.message,
-                    english: '',
-                    words: tokenizeFrench(node.message),
-                    scenarioId: scenario.id,
-                    level: difficulty,
-                    source: 'conversation',
-                    speaker: node.speaker
-                });
-            }
-
-            (node.options || []).forEach(option => {
-                if (option.text && option.text.length > 10) {
-                    sentences.push({
-                        french: option.text,
-                        english: '',
-                        words: tokenizeFrench(option.text),
-                        scenarioId: scenario.id,
-                        level: difficulty,
-                        source: 'conversation',
-                        isUserOption: true
-                    });
-                }
-            });
-        });
-    });
-
-    return sentences;
-};
-
-/**
- * Tokenize French text into word objects
- */
-const tokenizeFrench = (text) => {
-    if (!text) return [];
-
-    // Handle contractions like J'ai, l'eau, c'est
-    const tokens = text
-        .toLowerCase()
-        .replace(/[.,!?;:\"]/g, '')
-        .split(/\s+/)
-        .filter(t => t.length > 1);
-
-    return tokens.map(t => ({ french: t, english: '' }));
-};
-
-/**
- * Build index mapping vocabulary words to sentences containing them
- */
-const buildWordSentenceIndex = (sentences) => {
-    const index = {};
-
-    sentences.forEach((sentence, sentenceIdx) => {
-        sentence.words.forEach(wordObj => {
-            const normalizedWord = wordObj.french.toLowerCase().replace(/['']/g, "'");
-
-            // Try to match against vocabulary
-            vocabularyList.forEach(vocabWord => {
-                const vocabFrench = vocabWord.french.toLowerCase();
-
-                if (normalizedWord === vocabFrench ||
-                    normalizedWord.includes(vocabFrench) ||
-                    vocabFrench.includes(normalizedWord)) {
-                    if (!index[vocabWord.id]) {
-                        index[vocabWord.id] = [];
-                    }
-                    // Avoid duplicates
-                    if (!index[vocabWord.id].some(s => s.french === sentence.french)) {
-                        index[vocabWord.id].push(sentence);
-                    }
-                }
-            });
-        });
-    });
-
-    return index;
-};
-
-// Build the data on module load
-const allSentences = [...extractStorySentences(), ...extractConversationSentences()];
-const wordSentenceIndex = buildWordSentenceIndex(allSentences);
-
-/**
- * Get sentences containing a specific vocabulary word
- * @param {string} wordId - Vocabulary word ID
- * @param {number} maxLevel - Maximum difficulty level (1-3)
- * @returns {Array} Array of sentence objects
- */
-export const getSentencesForWord = (wordId, maxLevel = 3) => {
-    const sentences = wordSentenceIndex[wordId] || [];
-    return sentences.filter(s => s.level <= maxLevel);
-};
-
-/**
- * Generate a context-based cloze exercise for a specific word
- * @param {object} word - Vocabulary word object with id, french, english, category
- * @param {number} difficulty - 1=easy, 2=medium, 3=hard
- * @returns {object|null} Cloze exercise or null if no context available
- */
-export const generateContextCloze = (word, difficulty = 1) => {
-    if (!word || !word.id) return null;
-
-    // Get sentences containing this word
-    const sentences = getSentencesForWord(word.id, difficulty + 1);
-    if (sentences.length === 0) return null;
-
-    // Pick a random sentence
-    const sentence = sentences[Math.floor(Math.random() * sentences.length)];
-
-    // Find the target word position in the sentence
-    const wordPattern = new RegExp(`\\b${word.french}\\b`, 'gi');
-    const match = sentence.french.match(wordPattern);
-
-    if (!match) {
-        // Word might be in a different form (conjugation, plural, etc.)
-        // Try a fuzzy match
-        const tokens = sentence.french.split(/\s+/);
-        const matchedToken = tokens.find(t =>
-            t.toLowerCase().includes(word.french.toLowerCase().slice(0, 3))
-        );
-        if (!matchedToken) return null;
+export function generateContextCloze(word, difficulty = 1, random = Math.random) {
+    const original = byId.get(word?.id);
+    if (!original || typeof word?.french !== 'string' || normal(original.french) !== normal(word.french))
+        return null;
+    const entries = getSentencesForWord(word.id, difficulty + 1);
+    if (!entries.length) return null;
+    const sentence = entries[Math.floor(random() * entries.length)];
+    const { answer } = sentence;
+    const bare = stripArticle(original.french) !== original.french && stripArticle(answer) === answer;
+    const capital = answer[0] === answer[0].toUpperCase();
+    const choices = new Map([[normal(answer), answer]]);
+    const alternatives = shuffle(
+        vocabularyList.filter((w) => w.category === original.category && w.id !== word.id),
+        random
+    );
+    for (const other of alternatives) {
+        const term = bare ? stripArticle(other.french) : other.french;
+        const key = normal(term);
+        if (choices.has(key) || normal(other.english) === normal(original.english)) continue;
+        choices.set(key, capital ? term[0].toUpperCase() + term.slice(1) : term);
+        if (choices.size === 4) break;
     }
-
-    // Create the cloze question (replace word with blank)
-    const clozeQuestion = sentence.french.replace(wordPattern, '_____');
-
-    // If no replacement happened, skip
-    if (clozeQuestion === sentence.french) return null;
-
-    // Generate distractors from same category
-    const distractors = vocabularyList
-        .filter(w =>
-            w.category === word.category &&
-            w.id !== word.id &&
-            w.french !== word.french
-        )
-        .sort(() => Math.random() - 0.5)
-        .slice(0, 3)
-        .map(w => w.french);
-
-    // Fallback distractors if not enough from same category
-    if (distractors.length < 3) {
-        const additionalDistractors = vocabularyList
-            .filter(w => w.id !== word.id && !distractors.includes(w.french))
-            .sort(() => Math.random() - 0.5)
-            .slice(0, 3 - distractors.length)
-            .map(w => w.french);
-        distractors.push(...additionalDistractors);
-    }
-
     return {
         type: 'context_cloze',
-        question: clozeQuestion,
-        answer: word.french,
-        translation: sentence.english || `(from ${sentence.source})`,
-        options: [word.french, ...distractors].sort(() => Math.random() - 0.5),
+        question: sentence.question,
+        answer,
+        translation: sentence.english,
+        sentence: sentence.french,
+        options: shuffle([...choices.values()], random),
         wordId: word.id,
         source: sentence.source,
-        sourceId: sentence.storyId || sentence.scenarioId,
+        sourceId: sentence.sourceId,
         difficulty,
         focus: 'vocabulary'
     };
-};
+}
 
-/**
- * Generate multiple context cloze exercises from due words
- * @param {Array} dueWords - Array of vocabulary words due for review
- * @param {number} count - Number of exercises to generate
- * @returns {Array} Array of cloze exercises
- */
-export const generateContextClozeSession = (dueWords, count = 5) => {
+export function generateContextClozeSession(dueWords, count = 5) {
     const exercises = [];
-    const usedWordIds = new Set();
-
-    // Shuffle due words
-    const shuffled = [...dueWords].sort(() => Math.random() - 0.5);
-
-    for (const word of shuffled) {
+    const seen = new Set();
+    for (const word of shuffle(dueWords)) {
         if (exercises.length >= count) break;
-        if (usedWordIds.has(word.id)) continue;
-
+        if (seen.has(word.id)) continue;
         const exercise = generateContextCloze(word, 2);
-        if (exercise) {
-            exercises.push(exercise);
-            usedWordIds.add(word.id);
-        }
+        if (!exercise) continue;
+        exercises.push(exercise);
+        seen.add(word.id);
     }
-
     return exercises;
-};
+}
 
-// Export sentence count for debugging/stats
-export const getContextClozeStats = () => ({
-    totalSentences: allSentences.length,
-    indexedWords: Object.keys(wordSentenceIndex).length,
-    storySentences: allSentences.filter(s => s.source === 'story').length,
-    conversationSentences: allSentences.filter(s => s.source === 'conversation').length
-});
+export function getContextClozeStats() {
+    const entries = [...index.values()].flat();
+    const count = (source) =>
+        new Set(entries.filter((s) => !source || s.source === source).map((s) => s.french)).size;
+    return {
+        totalSentences: count(),
+        indexedWords: index.size,
+        storySentences: count('story'),
+        conversationSentences: count('conversation')
+    };
+}

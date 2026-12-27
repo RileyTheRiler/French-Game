@@ -1,3 +1,4 @@
+import { reviewLines } from '../data/reviewExamples';
 import { agreementLines } from '../data/patternDrillsData';
 import { verbLines } from '../data/verbData';
 import { replyLines } from '../learning/data/sceneReplies';
@@ -26,7 +27,7 @@ describe('in-course sound coverage', () => {
                 ...(!card.options || card.targetOptions ? [card.answer,...(card.also??[])] : []),
                 ...(card.paths?.flatMap(path=>path.slice(0,2)) ?? [])
             ]);
-            if(lang==='fr') text.push(...verbLines(), ...agreementLines(), ...sentenceLines(), ...collectionLines(),...tracingLines(),...immersionLines(),...DICTATION_SENTENCES.map(item=>item.text),...regionalLines(),...survivalLines(),...freeChatLines());
+            if(lang==='fr') text.push(...verbLines(), ...agreementLines(), ...sentenceLines(), ...reviewLines(), ...collectionLines(),...tracingLines(),...immersionLines(),...DICTATION_SENTENCES.map(item=>item.text),...regionalLines(),...survivalLines(),...freeChatLines());
             text.push(...replyLines(lang));
             if (lang==="es") text.push(...sceneLines(escenas));
             text.push(...birdLines(lang),...signs[lang],...townLines(lang), ...errands.flatMap(task=>task[lang]));
