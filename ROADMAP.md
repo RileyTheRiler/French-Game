@@ -13,3 +13,4 @@
 - [x] P1 · Build a stage-based world with physical interactions and growth from a baby to a mentor. Keep free practice unrestricted.
 - [x] P1 · First eight situations per language and reusable coverage checks.
 - [ ] P1 · Extend the station, studio, city hall and theatre into complete B1–C2 sets.
+- [x] P1 · B1 station, B2 studio and reusable bilingual activity coverage through B2.
