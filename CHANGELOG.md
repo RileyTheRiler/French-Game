@@ -15,3 +15,5 @@
 - Expanded the original bilingual curriculum to 24 situations and 480 cards per language. Each of six CEFR bands has four missions, with a starting check and an illustrative stage. Added coverage tests for card content, distractors, alternate responses, paths and goals.
 - Added 5,116 offline-generated speech clips, normal and slow replay, comparison words for matching letter groups, a native install path, bilingual PWA assets, optional per-language downloads and network-disabled browser tests.
 - Protected older French collection data against malformed values and stale tabs. Save results immediately, stop unnecessary local account writes, include study decks in exports and label the account demo clearly.
+- Reconnected Memory Palace, personal milestones, the neighbourhood bakery and practice shortcuts. Fixed overlapping phone controls on the French menu and Falling Words. Return to the original collection or the bilingual world from the same navigation bar.
+- Lead to newly unlocked locations after growth. Make all saved activities reachable.

@@ -56,7 +56,7 @@ export function Summary({ results, startStage, retry, restart }) {
     return <div className="ll-panel ll-summary">
         <div className="ll-portrait"><Character portrait stage={profile.highest}/></div>
         <span className="ll-kicker">{language.name} · Session complete</span>
-        <h1>{grew ? 'You’ve grown into a '+stage.name.toLowerCase()+'!' : 'Practice complete'}</h1>
+        <h1>{grew ? 'New stage · '+stage.name : 'Practice complete'}</h1>
         {grew && <p>{stage.freedom}</p>}
         {independent.length>0 &&
             <p><strong>{correct.length} of {independent.length}</strong> independent answers correct.</p>}

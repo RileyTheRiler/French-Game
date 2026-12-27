@@ -62,3 +62,7 @@ Checked 1,849 unique lowercased French course forms and 1,818 Spanish forms from
 ### Original collection saves
 
 136 unit and component checks passed. A production build and two additional browser cases passed. The browser cases exercise damaged progress, deck, vocabulary and audio keys, and a returning local account with a numeric word ID, an existing study deck and a previous score. The local account writes a stable copy once. The first run included an unrelated screen-reader alert region in the warning assertion. Scoping it to the actual collection warning fixed the test.
+
+### Collection navigation
+
+All eight smoke and collection checks passed. Scenarios included keyboard placement of an apple in Memory Palace, re-entry after recording a personal milestone, the neighbourhood baker’s chat and navigation to and from Falling Words at 360 px. An additional visual inspection caught a cut-off game header. The new layout wraps controls, keeps the input below the play area and fits the timer on one line. The first unit run after the phone adjustment exposed a missing media-query API in jsdom. The focus check now handles browsers without that API.

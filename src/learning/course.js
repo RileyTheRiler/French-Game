@@ -62,7 +62,7 @@ export function practicePlan(course, profile, mode, unitId) {
     const atLevel = bank.filter(item => item.level === profile.level);
     if (mode === 'review') return dueItems(profile, bank).slice(0, 12);
     if (mode === 'errors') return needsWork(profile, bank).slice(0, 10);
-    if (mode === 'saved') return profile.saved.map(id => course.index[id]).filter(Boolean).slice(0, 15);
+    if (mode === 'saved') return profile.saved.map(id => course.index[id]).filter(item => item?.kind);
     if (mode === 'mixed') return mixedQueue(profile, bank);
     if (mode === 'mission') {
         const items = bank.filter(item => item.unit === unitId);

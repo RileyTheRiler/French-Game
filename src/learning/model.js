@@ -66,7 +66,7 @@ function advance(profile) {
     let highest = profile.highest;
     while (highest < stages.length - 1 && growth(profile, highest).ready) highest++;
     if (highest === profile.highest) return profile;
-    return { ...profile, highest, level: stages[highest].level };
+    return { ...profile, highest, position: highest, level: stages[highest].level };
 }
 
 export function place(profile, level, details, now = Date.now()) {
