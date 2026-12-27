@@ -1,3 +1,4 @@
+import { speak } from '../utils/audio';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -23,7 +24,7 @@ const PodcastMode = () => {
     const navigate = useNavigate();
     const { addXP, incrementStat, stats, globalDifficulty } = useProgress();
     const difficultyConfig = React.useMemo(() => getDifficultyConfig(globalDifficulty), [globalDifficulty]);
-    const audioRef = useRef(null);
+    const [audioError, setAudioError] = useState(false);
 
     // Session state
     const [sessionStarted, setSessionStarted] = useState(false);
@@ -45,26 +46,6 @@ const PodcastMode = () => {
 
     const currentItem = playlist[currentIndex];
 
-    // Initialize audio element
-    useEffect(() => {
-        audioRef.current = new Audio();
-        audioRef.current.playbackRate = playbackSpeed;
-
-        return () => {
-            if (audioRef.current) {
-                audioRef.current.pause();
-                audioRef.current = null;
-            }
-        };
-    }, []);
-
-    // Handle playback speed changes
-    useEffect(() => {
-        if (audioRef.current) {
-            audioRef.current.playbackRate = playbackSpeed;
-        }
-    }, [playbackSpeed]);
-
     // Start session
     const startSession = useCallback(() => {
         const newPlaylist = generatePodcastPlaylist({
@@ -78,51 +59,46 @@ const PodcastMode = () => {
         setXpEarned(0);
     }, [sessionType, selectedCategory]);
 
-    // Play current item
-    const playCurrentItem = useCallback(() => {
-        if (!currentItem || !audioRef.current) return;
+    const finishSession = useCallback(() => {
+        setIsPlaying(false);
+        const earned = playlist.length * 2;
+        setXpEarned(earned);
+        addXP(earned);
+        incrementStat('podcastSessionsCompleted');
+        setSessionComplete(true);
+    }, [playlist.length, addXP, incrementStat]);
 
-        audioRef.current.src = currentItem.audioUrl;
-        audioRef.current.play()
-            .then(() => setIsPlaying(true))
-            .catch(err => console.error('Audio playback error:', err));
-
-        // Auto-advance when audio ends
-        audioRef.current.onended = () => {
-            // Brief pause between items
-            setTimeout(() => {
-                if (currentIndex < playlist.length - 1) {
-                    setCurrentIndex(prev => prev + 1);
-                } else {
-                    // Session complete
-                    finishSession();
-                }
-            }, 1500); // 1.5 second pause between items
-        };
-    }, [currentItem, currentIndex, playlist.length]);
-
-    // Auto-play when current item changes
     useEffect(() => {
-        if (isPlaying && currentItem) {
-            playCurrentItem();
-        }
-    }, [currentIndex, isPlaying, currentItem, playCurrentItem]);
-
-    // Play/Pause toggle
-    const togglePlayPause = () => {
-        if (!audioRef.current) return;
-
-        if (isPlaying) {
-            audioRef.current.pause();
+        if (!isPlaying || !currentItem) return;
+        let stopped = false;
+        let timer;
+        const onError = () => {
+            if (stopped) return;
+            setAudioError(true);
             setIsPlaying(false);
-        } else {
-            if (audioRef.current.src) {
-                audioRef.current.play();
-            } else {
-                playCurrentItem();
+        };
+        const utterance = speak(currentItem.french, 'fr-FR', {
+            rate: playbackSpeed,
+            onError,
+            onEnd() {
+                if (stopped) return;
+                timer = setTimeout(() => {
+                    if (currentIndex < playlist.length - 1) setCurrentIndex(i => i + 1);
+                    else finishSession();
+                }, 1500);
             }
-            setIsPlaying(true);
-        }
+        });
+        if (!utterance) queueMicrotask(onError);
+        return () => {
+            stopped = true;
+            clearTimeout(timer);
+            window.speechSynthesis?.cancel();
+        };
+    }, [currentItem, currentIndex, isPlaying, playbackSpeed, playlist.length, finishSession]);
+
+    const togglePlayPause = () => {
+        setAudioError(false);
+        setIsPlaying(playing => !playing);
     };
 
     // Skip forward
@@ -137,22 +113,6 @@ const PodcastMode = () => {
         if (currentIndex > 0) {
             setCurrentIndex(prev => prev - 1);
         }
-    };
-
-    // Finish session
-    const finishSession = () => {
-        setIsPlaying(false);
-        if (audioRef.current) {
-            audioRef.current.pause();
-        }
-
-        // Calculate XP (2 XP per item listened)
-        const earned = playlist.length * 2;
-        setXpEarned(earned);
-        addXP(earned);
-        incrementStat('podcastSessionsCompleted');
-
-        setSessionComplete(true);
     };
 
     // Session selection screen
@@ -411,6 +371,7 @@ const PodcastMode = () => {
                 </div>
             </div>
 
+            {audioError && <p role="alert">Audio unavailable. Check your device’s French voice and audio settings.</p>}
             {/* Controls */}
             <div className={`fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-slate-900 to-transparent transition-opacity ${dimMode ? 'opacity-50' : 'opacity-100'
                 }`}>
@@ -441,6 +402,7 @@ const PodcastMode = () => {
                     </button>
 
                     <button
+                        aria-label={isPlaying ? 'Pause audio' : 'Play audio'}
                         onClick={togglePlayPause}
                         className="p-6 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 transition-all shadow-lg shadow-purple-500/30"
                     >

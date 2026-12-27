@@ -10,7 +10,7 @@ import AudioVisualizer from './AudioVisualizer';
 import SoundManager from '../../utils/SoundManager';
 
 const ShadowingDrill = ({ onExit, onComplete }) => {
-    const [session, setSession] = useState([]);
+    const [session] = useState(getShadowingSession);
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isListening, setIsListening] = useState(false);
     const [isRecording, setIsRecording] = useState(false);
@@ -23,9 +23,7 @@ const ShadowingDrill = ({ onExit, onComplete }) => {
     const mediaRecorderRef = useRef(null);
     const audioChunksRef = useRef([]);
 
-    useEffect(() => {
-        setSession(getShadowingSession());
-    }, []);
+
 
     const currentPhrase = session[currentIndex];
 

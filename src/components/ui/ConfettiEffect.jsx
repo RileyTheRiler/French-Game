@@ -1,38 +1,16 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 
-// Confetti particle component
-const Particle = ({ style, color }) => (
-    <div
-        className="absolute pointer-events-none"
-        style={{
-            ...style,
-            backgroundColor: color,
-            width: '10px',
-            height: '10px',
-            borderRadius: Math.random() > 0.5 ? '50%' : '2px',
-        }}
-    />
-);
-
 // Main confetti effect component
-const ConfettiEffect = ({
-    active = false,
+const ConfettiEffect = props => props.active ? <Burst {...props} /> : null;
+
+const Burst = ({
     duration = 3000,
     particleCount = 50,
     colors = ['#8B5CF6', '#EC4899', '#F59E0B', '#10B981', '#3B82F6', '#EF4444'],
     onComplete
 }) => {
-    const [particles, setParticles] = useState([]);
-
-    useEffect(() => {
-        if (!active) {
-            setParticles([]);
-            return;
-        }
-
-        // Generate particles
-        const newParticles = Array.from({ length: particleCount }, (_, i) => ({
+    const [particles] = useState(() => Array.from({ length: particleCount }, (_, i) => ({
             id: i,
             color: colors[Math.floor(Math.random() * colors.length)],
             startX: Math.random() * window.innerWidth,
@@ -43,20 +21,12 @@ const ConfettiEffect = ({
             scale: 0.5 + Math.random() * 1,
             delay: Math.random() * 500,
             duration: 2000 + Math.random() * 1000,
-        }));
+    })));
 
-        setParticles(newParticles);
-
-        // Clean up after animation
-        const timer = setTimeout(() => {
-            setParticles([]);
-            onComplete?.();
-        }, duration);
-
+    useEffect(() => {
+        const timer = setTimeout(() => onComplete?.(), duration);
         return () => clearTimeout(timer);
-    }, [active, particleCount, colors, duration, onComplete]);
-
-    if (particles.length === 0) return null;
+    }, [duration, onComplete]);
 
     return createPortal(
         <div className="fixed inset-0 pointer-events-none z-[9999] overflow-hidden">
@@ -78,7 +48,7 @@ const ConfettiEffect = ({
                         className="w-3 h-3"
                         style={{
                             backgroundColor: particle.color,
-                            borderRadius: Math.random() > 0.5 ? '50%' : '2px',
+                            borderRadius: particle.id % 2 ? '50%' : '2px',
                             transform: `scale(${particle.scale})`,
                         }}
                     />

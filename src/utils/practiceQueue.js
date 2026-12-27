@@ -72,3 +72,9 @@ export const buildPracticeQueue = (vocabulary, mode = 'default', limit = DEFAULT
 
     return queue.slice(0, limit);
 };
+
+export const makeSpeedQuestion = vocabulary => {
+    const [currentWord, ...rest] = shuffle(vocabulary);
+    const alternatives = [...new Set(rest.map(w => w.english))].filter(t => t !== currentWord.english);
+    return { currentWord, options: shuffle([currentWord.english, ...alternatives.slice(0, 3)]) };
+};

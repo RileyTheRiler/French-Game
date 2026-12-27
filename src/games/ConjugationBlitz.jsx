@@ -62,31 +62,21 @@ const ConjugationBlitz = () => {
         if (inputRef.current) inputRef.current.focus();
     };
 
-    // Timer Logic
+    const finish = React.useEffectEvent(() => {
+        setStatus('finished');
+        SoundManager.playLevelUp();
+        addXP(score * 2);
+    });
+
     useEffect(() => {
-        if (status === 'playing') {
-            timerRef.current = setInterval(() => {
-                setTimeLeft(prev => {
-                    if (prev <= 1) {
-                        endGame();
-                        return 0;
-                    }
-                    return prev - 1;
-                });
-            }, 1000);
-        }
-        return () => clearInterval(timerRef.current);
+        if (status !== 'playing') return;
+        const timer = setInterval(() => setTimeLeft(prev => Math.max(prev - 1, 0)), 1000);
+        return () => clearInterval(timer);
     }, [status]);
 
-    const endGame = () => {
-        clearInterval(timerRef.current);
-        setStatus('finished');
-        SoundManager.playLevelUp(); // or some generic finish sound
-
-        // Calculate total XP
-        const baseXP = score * 2;
-        addXP(baseXP);
-    };
+    useEffect(() => {
+        if (status === 'playing' && timeLeft === 0) finish();
+    }, [timeLeft, status]);
 
     const handleSubmit = (e) => {
         e.preventDefault();

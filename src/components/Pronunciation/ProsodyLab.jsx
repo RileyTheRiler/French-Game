@@ -28,7 +28,8 @@ const PROSODY_DRILLS = [
 
 const ProsodyLab = () => {
     const [selectedDrill, setSelectedDrill] = useState(PROSODY_DRILLS[0]);
-    const [isRecording, setIsRecording] = useState(false);
+    const [recording, setRecording] = useState(null);
+    const isRecording = Boolean(recording);
     const mediaStreamRef = useRef(null);
     const audioContextRef = useRef(null);
 
@@ -37,7 +38,7 @@ const ProsodyLab = () => {
             const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
             mediaStreamRef.current = stream;
             audioContextRef.current = new (window.AudioContext || window.webkitAudioContext)();
-            setIsRecording(true);
+            setRecording({ stream, context: audioContextRef.current });
         } catch (err) {
             console.error("Error accessing microphone:", err);
             alert("Could not access microphone. Please check permissions.");
@@ -45,7 +46,7 @@ const ProsodyLab = () => {
     };
 
     const stopRecording = () => {
-        setIsRecording(false);
+        setRecording(null);
         if (mediaStreamRef.current) {
             mediaStreamRef.current.getTracks().forEach(track => track.stop());
             mediaStreamRef.current = null;
@@ -66,7 +67,7 @@ const ProsodyLab = () => {
 
     useEffect(() => {
         return () => {
-            if (isRecording) stopRecording();
+            stopRecording();
         };
     }, []);
 
@@ -112,8 +113,8 @@ const ProsodyLab = () => {
                             {isRecording ? (
                                 <AudioVisualizer
                                     isListening={isRecording}
-                                    audioContext={audioContextRef.current}
-                                    mediaStream={mediaStreamRef.current}
+                                    audioContext={recording?.context}
+                                    mediaStream={recording?.stream}
                                 />
                             ) : (
                                 <div className="text-slate-500 text-sm">Tap mic to see your voice rhythm</div>

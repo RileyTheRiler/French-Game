@@ -13,15 +13,31 @@ import { GameLayout } from './layout/GameLayout';
 import GrammarInsightCard from './ui/GrammarInsightCard';
 import DifficultySlider from './ui/DifficultySlider';
 
+function selectDrills(difficulty) {
+    const bands = {
+        1: ['beginner'],
+        2: ['beginner', 'intermediate'],
+        3: ['beginner', 'intermediate'],
+        4: ['intermediate'],
+        5: ['intermediate', 'advanced']
+    };
+    const allowedDifficulties = bands[difficulty] || bands[3];
+    let pool = GRAMMAR_DRILLS.filter(d => allowedDifficulties.includes(d.difficulty || 'beginner'));
+    if (pool.length < 6) {
+        pool = GRAMMAR_DRILLS;
+    }
+    return [...pool].sort(() => Math.random() - 0.5).slice(0, 10);
+}
+
 const GrammarDrill = () => {
     const navigate = useNavigate();
     const { addXP, addCoins, incrementStreak, updateDailyStat, stats, recordCategoryPerformance, setModeDifficulty } = useProgress();
     const difficultySetting = stats?.difficultySettings?.grammar || 2;
     const [difficulty, setDifficulty] = useState(difficultySetting);
     const [sessionPoints, setSessionPoints] = useState(0);
-    const questionStartRef = useRef(performance.now());
+    const questionStartRef = useRef(0);
 
-    const [drills, setDrills] = useState([]);
+    const [drills, setDrills] = useState(() => selectDrills(difficulty));
     const [currentIndex, setCurrentIndex] = useState(0);
     const [selectedAnswer, setSelectedAnswer] = useState(null);
     const [showResult, setShowResult] = useState(false);
@@ -32,33 +48,7 @@ const GrammarDrill = () => {
     const [bestStreak, setBestStreak] = useState(0);
     const [sessionReward, setSessionReward] = useState(null);
 
-    const selectDrills = useCallback(() => {
-        const bands = {
-            1: ['beginner'],
-            2: ['beginner', 'intermediate'],
-            3: ['beginner', 'intermediate'],
-            4: ['intermediate'],
-            5: ['intermediate', 'advanced']
-        };
-        const allowedDifficulties = bands[difficulty] || bands[3];
-        let pool = GRAMMAR_DRILLS.filter(d => allowedDifficulties.includes(d.difficulty || 'beginner'));
-        if (pool.length < 6) {
-            pool = GRAMMAR_DRILLS;
-        }
-        return [...pool].sort(() => Math.random() - 0.5).slice(0, 10);
-    }, [difficulty]);
-
-    useEffect(() => {
-        const shuffled = selectDrills();
-        setDrills(shuffled);
-        setCurrentIndex(0);
-        setSelectedAnswer(null);
-        setShowResult(false);
-        setScore({ correct: 0, total: 0 });
-        setSessionComplete(false);
-        setSessionPoints(0);
-        questionStartRef.current = performance.now();
-    }, [selectDrills]);
+    useEffect(() => { questionStartRef.current = performance.now(); }, []);
 
     useEffect(() => {
         setModeDifficulty('grammar', difficulty);
@@ -71,14 +61,14 @@ const GrammarDrill = () => {
     const categoryAccuracy = categoryPerf?.accuracy ?? (categoryPerf ? categoryPerf.correct / (categoryPerf.attempts || 1) : 1);
     const allowInstantTip = difficulty <= 2 || categoryAccuracy < 0.7;
 
-    const handleAnswer = (answer) => {
+    const handleAnswer = (answer, timestamp) => {
         if (showResult) return;
 
         setSelectedAnswer(answer);
         setShowResult(true);
 
         const isCorrect = answer === currentDrill.answer;
-        const responseTime = performance.now() - questionStartRef.current;
+        const responseTime = Math.max(0, timestamp - questionStartRef.current);
         recordCategoryPerformance(currentDrill.category, {
             success: isCorrect,
             responseTime,
@@ -131,8 +121,8 @@ const GrammarDrill = () => {
         }
     };
 
-    const restartSession = () => {
-        const shuffled = selectDrills();
+    const restartSession = (value = difficulty) => {
+        const shuffled = selectDrills(value);
         setDrills(shuffled);
         setCurrentIndex(0);
         setSelectedAnswer(null);
@@ -173,7 +163,7 @@ const GrammarDrill = () => {
                 headerRight={
                     <div className="flex items-center gap-3">
                         <div className="hidden md:block w-48">
-                            <DifficultySlider value={difficulty} onChange={setDifficulty} />
+                            <DifficultySlider value={difficulty} onChange={value => { setDifficulty(value); restartSession(value); }} />
                         </div>
                         <Badge variant="outline">Session Points: {sessionPoints}</Badge>
                     </div>
@@ -216,7 +206,7 @@ const GrammarDrill = () => {
                             <Button variant="ghost" onClick={() => navigate('/')}>
                                 <ArrowLeft size={18} /> Menu
                             </Button>
-                            <Button onClick={restartSession}>
+                            <Button onClick={() => restartSession()}>
                                 <RotateCcw size={18} /> Try Again
                             </Button>
                         </div>
@@ -293,7 +283,7 @@ const GrammarDrill = () => {
                                     key={idx}
                                     whileHover={!showResult ? { scale: 1.02 } : {}}
                                     whileTap={!showResult ? { scale: 0.98 } : {}}
-                                    onClick={() => handleAnswer(option)}
+                                    onClick={event => handleAnswer(option, event.timeStamp)}
                                     disabled={showResult}
                                     className={buttonClass}
                                 >

@@ -82,6 +82,31 @@ const WritingPad = () => {
         : TRACE_WORDS[currentIndex];
 
     // Initialize canvas
+    // Draw the guide character/word
+    const drawGuide = useCallback(() => {
+        const canvas = canvasRef.current;
+        const ctx = contextRef.current;
+        if (!canvas || !ctx) return;
+
+        // Clear canvas
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Draw guide text
+        ctx.save();
+        ctx.fillStyle = 'rgba(139, 92, 246, 0.15)'; // Light purple
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        const text = mode === 'characters' ? currentItem.char : currentItem.word;
+        const fontSize = mode === 'characters' ? 180 : Math.max(40, 200 / text.length);
+        ctx.font = `${fontSize}px 'Georgia', serif`;
+
+        const centerX = canvas.width / 4;
+        const centerY = canvas.height / 4;
+        ctx.fillText(text, centerX, centerY);
+        ctx.restore();
+    }, [currentItem, mode]);
+
     useEffect(() => {
         const canvas = canvasRef.current;
         if (!canvas) return;
@@ -114,31 +139,6 @@ const WritingPad = () => {
             contextRef.current.lineWidth = strokeWidth;
         }
     }, [strokeColor, strokeWidth]);
-
-    // Draw the guide character/word
-    const drawGuide = useCallback(() => {
-        const canvas = canvasRef.current;
-        const ctx = contextRef.current;
-        if (!canvas || !ctx) return;
-
-        // Clear canvas
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        // Draw guide text
-        ctx.save();
-        ctx.fillStyle = 'rgba(139, 92, 246, 0.15)'; // Light purple
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-
-        const text = mode === 'characters' ? currentItem.char : currentItem.word;
-        const fontSize = mode === 'characters' ? 180 : Math.max(40, 200 / text.length);
-        ctx.font = `${fontSize}px 'Georgia', serif`;
-
-        const centerX = canvas.width / 4;
-        const centerY = canvas.height / 4;
-        ctx.fillText(text, centerX, centerY);
-        ctx.restore();
-    }, [currentItem, mode]);
 
     // Drawing handlers
     const startDrawing = ({ nativeEvent }) => {

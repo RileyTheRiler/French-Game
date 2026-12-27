@@ -10,3 +10,7 @@
 ## Recovery iteration 2
 
 Node 20 and system Chromium via Playwright. All 47 existing unit and component tests and three repaired smoke tests passed. The first route sweep found an empty lazy import at /video-immersion. Redirected it to the existing VideoImmersionMode. Production compilation passed again. Lint and deeper route interactions remain under review.
+
+## Recovery iteration 3
+
+All 47 tests and 3 Playwright checks passed after the lifecycle repairs. ESLint reached zero errors with 299 warnings, largely unused variables and declaration order. An exploratory run exposed semantically invalid prompts from the legacy random generator. Add constraints and test the resulting exercise bank before release.

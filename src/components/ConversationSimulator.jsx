@@ -41,7 +41,6 @@ const ConversationSimulator = () => {
 
     // Hint Delay State
     const [showOptions, setShowOptions] = useState(false);
-    const optionsTimerRef = useRef(null);
 
     // Config
     const hintDelay = difficultyConfig.hintDelay;
@@ -52,32 +51,16 @@ const ConversationSimulator = () => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }, [history]);
 
-    // Reset options visibility and input when node changes
-    useEffect(() => {
-        if (!activeScenario || gameOver || feedbackModal) return;
-
-        setUserInputValue("");
+    const prepareTurn = () => {
+        setUserInputValue('');
         setShowLegacyOptions(false);
+        setShowOptions(hintDelay === 0);
+    };
 
-        if (optionsTimerRef.current) {
-            clearTimeout(optionsTimerRef.current);
-        }
-
-        setShowOptions(false);
-
-        if (hintDelay === 0) {
-            setShowOptions(true);
-        } else {
-            optionsTimerRef.current = setTimeout(() => {
-                setShowOptions(true);
-            }, hintDelay * 1000);
-        }
-
-        return () => {
-            if (optionsTimerRef.current) {
-                clearTimeout(optionsTimerRef.current);
-            }
-        };
+    useEffect(() => {
+        if (!activeScenario || gameOver || feedbackModal || !hintDelay) return;
+        const id = setTimeout(() => setShowOptions(true), hintDelay * 1000);
+        return () => clearTimeout(id);
     }, [currentNodeId, activeScenario, gameOver, hintDelay, feedbackModal]);
 
     const startScenario = (scenario) => {
@@ -88,7 +71,7 @@ const ConversationSimulator = () => {
         setMistakes(0);
         setSessionReward(null);
         setOutcome(null);
-        setShowOptions(false);
+        prepareTurn();
         setFeedbackModal(null);
         setHistory([{ text: scenario.initialMessage, speaker: scenario.initialSpeaker, isUser: false }]);
     };
@@ -132,6 +115,7 @@ const ConversationSimulator = () => {
                     }
                     grantRewards(success);
                 } else {
+                    prepareTurn();
                     setCurrentNodeId(nextNodeId);
                 }
             }, 600);
@@ -243,7 +227,7 @@ const ConversationSimulator = () => {
     const reset = () => {
         setActiveScenario(null);
         setHistory([]);
-        setShowOptions(false);
+        prepareTurn();
         setFeedbackModal(null);
         setGameOver(false);
         setCurrentNodeId('start');

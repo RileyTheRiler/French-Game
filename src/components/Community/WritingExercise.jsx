@@ -8,22 +8,13 @@ import { Badge } from '../ui/Badge';
 
 const WritingExercise = ({ onBack, initialPromptId = null }) => {
     const { getPrompts, submitWriting, myWritings, WRITING_PROMPTS } = useCommunity();
-    const [selectedPrompt, setSelectedPrompt] = useState(null);
+    const [selectedPrompt, setSelectedPrompt] = useState(() =>
+        WRITING_PROMPTS.find(p => p.id === initialPromptId) || null);
     const [text, setText] = useState('');
     const [showHints, setShowHints] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitted, setSubmitted] = useState(false);
-    const [view, setView] = useState('prompts'); // 'prompts', 'write', 'history'
-
-    useEffect(() => {
-        if (initialPromptId) {
-            const prompt = WRITING_PROMPTS.find(p => p.id === initialPromptId);
-            if (prompt) {
-                setSelectedPrompt(prompt);
-                setView('write');
-            }
-        }
-    }, [initialPromptId, WRITING_PROMPTS]);
+    const [view, setView] = useState(selectedPrompt ? 'write' : 'prompts'); // 'prompts', 'write', 'history'
 
     const wordCount = text.trim().split(/\s+/).filter(w => w).length;
 
@@ -70,7 +61,7 @@ const WritingExercise = ({ onBack, initialPromptId = null }) => {
                 </div>
 
                 <p className="text-slate-400">
-                    Choose a prompt and practice your French writing. Native speakers will correct your work!
+                    Choose a prompt and practice your French writing. Try a simulated peer review. Your writing stays on this device.
                 </p>
 
                 <div className="grid gap-4">

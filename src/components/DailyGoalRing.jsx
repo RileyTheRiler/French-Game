@@ -7,7 +7,6 @@ import { useConfetti, CONFETTI_PRESETS } from './ui/ConfettiEffect';
 const DailyGoalRing = () => {
     const { stats } = useProgress();
     const { triggerConfetti, ConfettiComponent } = useConfetti();
-    const [hasAnimated, setHasAnimated] = useState(false);
     const [justCompleted, setJustCompleted] = useState(false);
 
     // Get today's XP from dailyStats
@@ -23,33 +22,23 @@ const DailyGoalRing = () => {
     const circumference = 2 * Math.PI * radius;
     const strokeDashoffset = circumference - (progress / 100) * circumference;
 
-    // Celebrate when goal is reached
+    // Celebrate crossing the goal, without replaying on every visit.
+    const completed = React.useRef(isComplete);
     useEffect(() => {
-        if (isComplete && !hasAnimated) {
+        const reached = isComplete && !completed.current;
+        completed.current = isComplete;
+        if (!reached) return;
+        const frame = requestAnimationFrame(() => {
             setJustCompleted(true);
             triggerConfetti(CONFETTI_PRESETS.goal);
-            setHasAnimated(true);
-
-            // Reset justCompleted after animation
-            const timer = setTimeout(() => setJustCompleted(false), 2000);
-            return () => clearTimeout(timer);
-        }
-    }, [isComplete, hasAnimated, triggerConfetti]);
-
-    // Reset animation flag at midnight
-    useEffect(() => {
-        const checkMidnight = () => {
-            const now = new Date();
-            if (now.getHours() === 0 && now.getMinutes() === 0) {
-                setHasAnimated(false);
-            }
+        });
+        const timer = setTimeout(() => setJustCompleted(false), 2000);
+        return () => {
+            cancelAnimationFrame(frame);
+            clearTimeout(timer);
         };
+    }, [isComplete, triggerConfetti]);
 
-        const interval = setInterval(checkMidnight, 60000);
-        return () => clearInterval(interval);
-    }, []);
-
-    // Color based on progress
     const getColor = () => {
         if (isComplete) return { stroke: '#10B981', bg: 'from-emerald-500/20 to-green-500/20', text: 'text-emerald-400' };
         if (progress >= 75) return { stroke: '#F59E0B', bg: 'from-amber-500/20 to-yellow-500/20', text: 'text-amber-400' };

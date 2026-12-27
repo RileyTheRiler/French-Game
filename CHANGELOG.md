@@ -6,3 +6,5 @@
 - Kept the npm workflow and excluded generated development service workers from version control.
 - Separated browser tests from Vitest discovery.
 - Restored the video library, flashcard review controls and real-context tests. Fixed repeated review credits and a resetting clock in Falling Words.
+- Fixed timer and review state in focus sessions, Daily Mix, conjugation and SRS. Moved computed values out of state synchronization effects.
+- Replaced simulated audio scoring in Listen & Repeat with a local recorder, playback and self-check. Speech now respects the requested language.

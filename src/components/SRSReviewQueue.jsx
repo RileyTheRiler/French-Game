@@ -47,59 +47,32 @@ const SRSReviewQueue = () => {
     const { vocabulary, getDueWords, updateWordProgress, playWordAudio } = useVocabulary();
     const { addXP, addCoins } = useProgress();
 
-    const [reviewQueue, setReviewQueue] = useState([]);
+    const [reviewQueue] = useState(() =>
+        sortByReviewPriority(getDueWords()).slice(0, 20).map(word => ({
+            ...word,
+            cloze: Math.random() < 0.3 ? generateContextCloze(word, 2) : null,
+            retention: calculateRetentionProbability(word.srs)
+        }))
+    );
     const [currentIndex, setCurrentIndex] = useState(0);
-    const [mode, setMode] = useState('flashcard'); // 'flashcard' | 'cloze'
+    const clozeData = reviewQueue[currentIndex]?.cloze;
+    const mode = clozeData ? 'cloze' : 'flashcard';
     const [isRevealed, setIsRevealed] = useState(false);
     const [sessionComplete, setSessionComplete] = useState(false);
-    const [startTime, setStartTime] = useState(null);
+    const [startTime, setStartTime] = useState(Date.now);
 
     // Session stats
     const [stats, setStats] = useState({ correct: 0, total: 0, xpEarned: 0 });
 
     // Cloze state
-    const [clozeData, setClozeData] = useState(null);
     const [selectedOption, setSelectedOption] = useState(null);
     const [clozeAnswered, setClozeAnswered] = useState(false);
 
-    // Build review queue on mount
-    useEffect(() => {
-        const dueWords = getDueWords();
-        const prioritized = sortByReviewPriority(dueWords).slice(0, 20);
-
-        // Mix modes: 70% flashcard, 30% cloze
-        const queue = prioritized.map(word => ({
-            ...word,
-            mode: Math.random() < 0.7 ? 'flashcard' : 'cloze',
-            retention: calculateRetentionProbability(word.srs)
-        }));
-
-        setReviewQueue(queue);
-        if (queue.length > 0) {
-            initializeCard(queue[0]);
-        }
-    }, []);
-
-    const initializeCard = useCallback((word) => {
+    const initializeCard = useCallback(() => {
         setIsRevealed(false);
         setStartTime(Date.now());
         setSelectedOption(null);
         setClozeAnswered(false);
-
-        if (word.mode === 'cloze') {
-            const cloze = generateContextCloze(word, 2);
-            if (cloze) {
-                setMode('cloze');
-                setClozeData(cloze);
-            } else {
-                // Fallback to flashcard if no cloze available
-                setMode('flashcard');
-                setClozeData(null);
-            }
-        } else {
-            setMode('flashcard');
-            setClozeData(null);
-        }
     }, []);
 
     const currentWord = reviewQueue[currentIndex];
@@ -119,7 +92,7 @@ const SRSReviewQueue = () => {
 
         // Update stats
         const isCorrect = gradeInfo.grade >= 3;
-        const xpForCard = isCorrect ? (gradeInfo.grade >= 4 ? 15 : 10) : 0;
+        const xpForCard = isCorrect ? 10 : 0;
 
         setStats(prev => ({
             correct: prev.correct + (isCorrect ? 1 : 0),
@@ -139,9 +112,13 @@ const SRSReviewQueue = () => {
             setCurrentIndex(prev => prev + 1);
             initializeCard(reviewQueue[currentIndex + 1]);
         } else {
-            finishSession();
+            triggerConfetti();
+            SoundManager.playLevelUp();
+            // VocabularyContext awards 10 XP for passing a review.
+            addCoins((stats.correct + Number(isCorrect)) * 2);
+            setSessionComplete(true);
         }
-    }, [currentWord, currentIndex, reviewQueue, startTime, updateWordProgress, initializeCard]);
+    }, [currentWord, currentIndex, reviewQueue, startTime, updateWordProgress, initializeCard, stats.correct, addCoins]);
 
     const handleClozeAnswer = useCallback((option) => {
         if (clozeAnswered || !clozeData) return;
@@ -162,14 +139,6 @@ const SRSReviewQueue = () => {
     const handleClozeGrade = useCallback((gradeKey) => {
         handleGrade(gradeKey);
     }, [handleGrade]);
-
-    const finishSession = useCallback(() => {
-        triggerConfetti();
-        SoundManager.playLevelUp();
-        addXP(stats.xpEarned);
-        addCoins(Math.floor(stats.correct * 2));
-        setSessionComplete(true);
-    }, [stats, addXP, addCoins]);
 
     if (reviewQueue.length === 0) {
         return (

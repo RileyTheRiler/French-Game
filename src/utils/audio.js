@@ -34,6 +34,11 @@ const saveAudioCache = () => {
 };
 
 export const speak = (text, lang = 'fr-FR', options = {}) => {
+    if (typeof lang === 'number') {
+        options = { rate: lang };
+        lang = 'fr-FR';
+    }
+    if (typeof options === 'number') options = { rate: options };
     if (typeof lang === 'object') {
         options = lang;
         lang = options.lang || 'fr-FR';
@@ -64,7 +69,10 @@ export const speak = (text, lang = 'fr-FR', options = {}) => {
     utterance.rate = options.rate || 0.9; // Slightly slower for learning
     utterance.pitch = options.pitch || 1.0;
 
+    utterance.onend = options.onEnd || null;
+    utterance.onerror = options.onError || null;
     window.speechSynthesis.speak(utterance);
+    return utterance;
 };
 
 const playAudioUrl = (src) => new Promise((resolve, reject) => {

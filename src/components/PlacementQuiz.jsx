@@ -65,7 +65,7 @@ const PlacementQuiz = () => {
     const [currentIndex, setCurrentIndex] = useState(0);
     const [answers, setAnswers] = useState({});
     const [showResults, setShowResults] = useState(false);
-    const [placementSaved, setPlacementSaved] = useState(false);
+    const placementSaved = React.useRef(false);
 
     useEffect(() => {
         if (!stats.onboardingComplete) {
@@ -103,16 +103,16 @@ const PlacementQuiz = () => {
     }, [answers, questions]);
 
     useEffect(() => {
-        if (showResults && !placementSaved) {
+        if (showResults && !placementSaved.current) {
             applyPlacementResult({
                 xpAward,
                 accuracy,
                 totalQuestions
             });
             showSuccess(`Placement saved! Starting XP: ${xpAward}`);
-            setPlacementSaved(true);
+            placementSaved.current = true;
         }
-    }, [applyPlacementResult, showResults, placementSaved, xpAward, accuracy, totalQuestions, showSuccess]);
+    }, [applyPlacementResult, showResults, xpAward, accuracy, totalQuestions, showSuccess]);
 
     const handleSelect = (option) => {
         if (answers[currentQuestion.id]) return;

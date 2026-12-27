@@ -63,11 +63,11 @@ const getCategoryGradient = (category) => {
 const VisualStoryCards = () => {
     const navigate = useNavigate();
     const { addXP, stats, globalDifficulty } = useProgress();
-    const { recordReview } = useVocabulary();
+    const { markWordSeen } = useVocabulary();
     const difficultyConfig = React.useMemo(() => getDifficultyConfig(globalDifficulty), [globalDifficulty]);
 
     // State
-    const [cards, setCards] = useState([]);
+    const [cards, setCards] = useState(() => [...vocabularyList].sort(() => Math.random() - 0.5));
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isFlipped, setIsFlipped] = useState(false);
     const [selectedCategory, setSelectedCategory] = useState(null);
@@ -82,21 +82,13 @@ const VisualStoryCards = () => {
 
     const currentCard = cards[currentIndex];
 
-    // Load cards on mount or filter change
-    useEffect(() => {
-        let filtered = [...vocabularyList];
-
-        if (selectedCategory) {
-            filtered = filtered.filter(w => w.category === selectedCategory);
-        }
-
-        // Shuffle cards
-        filtered = filtered.sort(() => Math.random() - 0.5);
-
-        setCards(filtered);
+    const selectCategory = (category) => {
+        setSelectedCategory(category);
+        const filtered = vocabularyList.filter(word => !category || word.category === category);
+        setCards(filtered.sort(() => Math.random() - 0.5));
         setCurrentIndex(0);
         setIsFlipped(false);
-    }, [selectedCategory]);
+    };
 
     // Play audio
     const playAudio = useCallback(() => {
@@ -115,14 +107,14 @@ const VisualStoryCards = () => {
         if (currentIndex < cards.length - 1) {
             // Track review
             if (currentCard) {
-                recordReview(currentCard.id, true);
+                markWordSeen(currentCard.id);
                 setCardsReviewed(prev => prev + 1);
             }
 
             setCurrentIndex(prev => prev + 1);
             setIsFlipped(false);
         }
-    }, [currentIndex, cards.length, currentCard, recordReview]);
+    }, [currentIndex, cards.length, currentCard, markWordSeen]);
 
     // Navigate to previous card
     const prevCard = useCallback(() => {
@@ -213,7 +205,7 @@ const VisualStoryCards = () => {
                         <div className="pb-4">
                             <div className="flex flex-wrap gap-2">
                                 <button
-                                    onClick={() => setSelectedCategory(null)}
+                                    onClick={() => selectCategory(null)}
                                     className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all ${selectedCategory === null
                                         ? 'bg-purple-500 text-white'
                                         : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
@@ -224,7 +216,7 @@ const VisualStoryCards = () => {
                                 {Object.entries(CATEGORIES).map(([key, cat]) => (
                                     <button
                                         key={key}
-                                        onClick={() => setSelectedCategory(key)}
+                                        onClick={() => selectCategory(key)}
                                         className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all ${selectedCategory === key
                                             ? 'bg-purple-500 text-white'
                                             : 'bg-slate-800 text-slate-300 hover:bg-slate-700'

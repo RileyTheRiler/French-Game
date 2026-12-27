@@ -123,7 +123,7 @@ const OnboardingChecklist = () => {
                                     </div>
                                 </div>
                                 <div className="flex gap-2">
-                                    <Button variant="ghost" onClick={() => navigate('/placement')} className="border-white/10 text-slate-200">
+                                    <Button variant="ghost" onClick={() => { completeOnboarding({ xp: 0, coins: 0 }); navigate('/placement'); }} className="border-white/10 text-slate-200">
                                         Skip to quiz
                                     </Button>
                                     <Button onClick={handleComplete} disabled={!allChecked}>

@@ -1,3 +1,4 @@
+import { makeSpeedQuestion } from '../utils/practiceQueue';
 import React, { useEffect, useState, useMemo, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -32,22 +33,21 @@ const FocusSession = () => {
 
     const difficultyConfig = useMemo(() => getDifficultyConfig(globalDifficulty), [globalDifficulty]);
 
-    const [queue, setQueue] = useState([]);
+    const [elapsed, setElapsed] = useState(0);
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isAnswered, setIsAnswered] = useState(false);
     const [isCorrect, setIsCorrect] = useState(false);
     const [selectedOption, setSelectedOption] = useState(null);
     const [score, setScore] = useState(0);
-    const [sessionStartTime] = useState(Date.now());
+    const [sessionStartTime] = useState(Date.now);
     const [isComplete, setIsComplete] = useState(false);
 
     // Speed Round local state
-    const [timeLeft, setTimeLeft] = useState(60); // 60s for Focus Mode
+    const [timeLeft, setTimeLeft] = useState(120);
     const [isActive, setIsActive] = useState(false);
 
     // Initialize session
-    useEffect(() => {
-        if (!vocabulary.length || queue.length) return;
+    const [queue] = useState(() => {
 
         let sessionQueue = [];
         const words = getWeightedPracticeWords(20);
@@ -77,28 +77,32 @@ const FocusSession = () => {
         } else if (mode === 'vocabSprint') {
             // Extended speed round
             sessionQueue = [{ type: CHALLENGE_TYPES.SPEED_ROUND }];
-            setTimeLeft(120); // 2 minutes for intense focus sprint
+
         }
 
-        setQueue(sessionQueue);
-    }, [mode, vocabulary, difficultyConfig]);
+        return sessionQueue;
+    });
 
-    // Speed Round Timer
+    function finishSession() {
+        const timeSpent = Date.now() - sessionStartTime;
+        setElapsed(timeSpent);
+        recordFocusModeCompletion(mode, timeSpent);
+        addXP(score);
+        setIsComplete(true);
+        triggerConfetti();
+        SoundManager.playLevelUp();
+    };
+
+    // Use the current score at expiry without rescheduling the clock on every answer.
+    const expire = React.useEffectEvent(() => finishSession());
     useEffect(() => {
         if (mode !== 'vocabSprint' || !isActive || isComplete) return;
-
-        const timer = setInterval(() => {
-            setTimeLeft(prev => {
-                if (prev <= 1) {
-                    finishSession();
-                    return 0;
-                }
-                return prev - 1;
-            });
+        const timer = setTimeout(() => {
+            if (timeLeft <= 1) expire();
+            else setTimeLeft(timeLeft - 1);
         }, 1000);
-
-        return () => clearInterval(timer);
-    }, [mode, isActive, isComplete]);
+        return () => clearTimeout(timer);
+    }, [mode, isActive, isComplete, timeLeft]);
 
     const handleAnswer = useCallback((answer) => {
         if (isAnswered) return;
@@ -152,15 +156,6 @@ const FocusSession = () => {
         }
     };
 
-    const finishSession = () => {
-        const timeSpent = Date.now() - sessionStartTime;
-        recordFocusModeCompletion(mode, timeSpent);
-        addXP(score);
-        setIsComplete(true);
-        triggerConfetti();
-        SoundManager.playLevelUp();
-    };
-
     const onExit = () => navigate('/focus');
 
     if (!queue.length) return <LoadingState message="Preparing Focus Mode..." />;
@@ -183,7 +178,7 @@ const FocusSession = () => {
                             </div>
                             <div className="glass-panel p-4 text-center">
                                 <div className="text-3xl font-black text-amber-400">
-                                    {Math.floor((Date.now() - sessionStartTime) / 60000)}m
+                                    {Math.floor(elapsed / 60000)}m
                                 </div>
                                 <div className="text-xs text-slate-400 uppercase font-bold">Time Spent</div>
                             </div>
@@ -350,24 +345,8 @@ const FocusSession = () => {
 
 // Internal controller for the Speed Round logic
 const SpeedRoundController = ({ vocabulary, onAnswer }) => {
-    const [currentWord, setCurrentWord] = useState(null);
-    const [options, setOptions] = useState([]);
-
-    const nextQuestion = useCallback(() => {
-        const target = vocabulary[Math.floor(Math.random() * vocabulary.length)];
-        const distractors = vocabulary
-            .filter(w => w.id !== target.id)
-            .sort(() => Math.random() - 0.5)
-            .slice(0, 3)
-            .map(w => w.english);
-
-        setCurrentWord(target);
-        setOptions([target.english, ...distractors].sort(() => Math.random() - 0.5));
-    }, [vocabulary]);
-
-    useEffect(() => {
-        nextQuestion();
-    }, [nextQuestion]);
+    const [{ currentWord, options }, setQuestion] = useState(() => makeSpeedQuestion(vocabulary));
+    const nextQuestion = () => setQuestion(makeSpeedQuestion(vocabulary));
 
     const handleVote = (answer) => {
         const isRight = answer === currentWord.english;

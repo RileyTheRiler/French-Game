@@ -62,10 +62,9 @@ const STATIC_ITEMS = [
 const ShopModal = ({ onClose }) => {
     const { t, i18n } = useTranslation();
     const { stats, buyItem, activateDoubleXP } = useProgress();
-    const [shopData, setShopData] = useState({ consumables: [], cosmetics: [] });
     const [activeTab, setActiveTab] = useState('featured'); // 'featured', 'supplies'
 
-    useEffect(() => {
+    const [shopData] = useState(() => {
         const today = new Date().toDateString();
         const selection = getDailyShopSelection(today);
 
@@ -76,8 +75,8 @@ const ShopModal = ({ onClose }) => {
 
         const cosmetics = selection.cosmetics || STATIC_ITEMS.filter(i => i.type === 'cosmetic');
 
-        setShopData({ consumables, cosmetics });
-    }, []);
+        return { consumables, cosmetics };
+    });
 
     const formatNumber = (num) => {
         return new Intl.NumberFormat(i18n.language).format(num);

@@ -11,6 +11,11 @@ import { useProgress } from '../../context/ProgressContext';
 import SoundManager from '../../utils/SoundManager';
 import confetti from 'canvas-confetti';
 
+function pickSlang(category) {
+    const pool = SLANG_DATA.filter(i => !category || i.category === category);
+    return pool[Math.floor(Math.random() * pool.length)];
+}
+
 const SlangExplorer = () => {
     const navigate = useNavigate();
     const { addXP } = useProgress();
@@ -37,18 +42,9 @@ const SlangExplorer = () => {
         return matchesSearch && matchesCategory;
     });
 
-    const startQuiz = (category = null) => {
-        setMode('quiz');
-        setStreak(0);
-        nextQuestion(category);
-    };
-
-    const nextQuestion = (category) => {
-        const pool = category
-            ? SLANG_DATA.filter(i => i.category === category)
-            : SLANG_DATA;
-
-        const randomItem = pool[Math.floor(Math.random() * pool.length)];
+    function nextQuestion(category) {
+        const randomItem = pickSlang(category);
+        if (!randomItem) return;
         setCurrentQuizItem(randomItem);
         setQuizFeedback(null);
 
@@ -61,6 +57,12 @@ const SlangExplorer = () => {
 
         const options = [...wrongOptions, randomItem.standard].sort(() => 0.5 - Math.random());
         setQuizOptions(options);
+    };
+
+    const startQuiz = (category = null) => {
+        setMode('quiz');
+        setStreak(0);
+        nextQuestion(category);
     };
 
     const handleAnswer = (selectedOption) => {

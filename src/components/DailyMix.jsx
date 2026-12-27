@@ -1,3 +1,4 @@
+import { makeSpeedQuestion } from '../utils/practiceQueue';
 import React, { useEffect, useMemo, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -29,41 +30,19 @@ const CHALLENGE_TYPES = {
 const SpeedRound = ({ vocabulary, onComplete }) => {
     const [timeLeft, setTimeLeft] = useState(30);
     const [score, setScore] = useState(0);
-    const [currentWord, setCurrentWord] = useState(null);
-    const [options, setOptions] = useState([]);
     const [isActive, setIsActive] = useState(false);
     const [gameOver, setGameOver] = useState(false);
-
     useEffect(() => {
         if (!isActive || gameOver) return;
-        const timer = setInterval(() => {
-            setTimeLeft(prev => {
-                if (prev <= 1) {
-                    setGameOver(true);
-                    return 0;
-                }
-                return prev - 1;
-            });
+        const timer = setTimeout(() => {
+            if (timeLeft <= 1) setGameOver(true);
+            else setTimeLeft(timeLeft - 1);
         }, 1000);
-        return () => clearInterval(timer);
-    }, [isActive, gameOver]);
+        return () => clearTimeout(timer);
+    }, [isActive, gameOver, timeLeft]);
 
-    useEffect(() => {
-        nextQuestion();
-    }, []);
-
-    const nextQuestion = () => {
-        if (vocabulary.length < 4) return;
-        const target = vocabulary[Math.floor(Math.random() * vocabulary.length)];
-        const distractors = vocabulary
-            .filter(w => w.id !== target.id)
-            .sort(() => Math.random() - 0.5)
-            .slice(0, 3)
-            .map(w => w.english);
-
-        setCurrentWord(target);
-        setOptions([target.english, ...distractors].sort(() => Math.random() - 0.5));
-    };
+    const [{ currentWord, options }, setQuestion] = useState(() => makeSpeedQuestion(vocabulary));
+    const nextQuestion = () => setQuestion(makeSpeedQuestion(vocabulary));
 
     const handleAnswer = (answer) => {
         if (gameOver) return;
@@ -142,7 +121,7 @@ const DailyMix = () => {
 
     const difficultyConfig = useMemo(() => getDifficultyConfig(globalDifficulty), [globalDifficulty]);
 
-    const [sessionQueue, setSessionQueue] = useState([]);
+
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isAnswered, setIsAnswered] = useState(false);
     const [isCorrect, setIsCorrect] = useState(false);
@@ -153,7 +132,7 @@ const DailyMix = () => {
     const [bonusXP, setBonusXP] = useState(0);
     const [combo, setCombo] = useState(0);
 
-    const generateSession = () => {
+    const [sessionQueue] = useState(() => {
         const weightedWords = getWeightedPracticeWords(10);
         let queue = [];
 
@@ -191,21 +170,12 @@ const DailyMix = () => {
             queue.push({ type: CHALLENGE_TYPES.SPEED_ROUND });
         }
 
-        setSessionQueue(queue);
-        setCurrentIndex(0);
-        setSessionComplete(false);
-        setTotalXP(0);
-        setBonusXP(0);
-        setCombo(0);
-        setIsAnswered(false);
-        preloadAudioForWords(weightedWords);
-    };
+        return queue;
+    });
 
     useEffect(() => {
-        if (vocabulary.length > 0 && sessionQueue.length === 0) {
-            generateSession();
-        }
-    }, [vocabulary]);
+        preloadAudioForWords(sessionQueue.map(item => item.word).filter(Boolean));
+    }, [sessionQueue, preloadAudioForWords]);
 
     const currentChallenge = sessionQueue[currentIndex];
 

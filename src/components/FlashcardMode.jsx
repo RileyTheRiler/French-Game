@@ -33,6 +33,7 @@ const FlashcardMode = ({ mode = 'standard' }) => {
     const difficultyConfig = useMemo(() => getDifficultyConfig(globalDifficulty), [globalDifficulty]);
 
     const [difficulty, setDifficulty] = useState(stats?.difficultySettings?.flashcards || 2);
+    const [now] = useState(Date.now);
     const [sessionScore, setSessionScore] = useState(0);
     const cardStartRef = useRef(0);
     const containerRef = useRef(null);
@@ -55,7 +56,7 @@ const FlashcardMode = ({ mode = 'standard' }) => {
         return pool.slice(0, sessionSize);
     }, [getWeightedPracticeWords, vocabulary, mode, deckId, getDeckWords, globalDifficulty]);
 
-    const [queue, setQueue] = useState([]);
+    const [queue, setQueue] = useState(getStudyQueue);
     const [currentCardIndex, setCurrentCardIndex] = useState(0);
     const [isFlipped, setIsFlipped] = useState(false);
     const [sessionComplete, setSessionComplete] = useState(false);
@@ -92,19 +93,6 @@ const FlashcardMode = ({ mode = 'standard' }) => {
     };
 
     useEffect(() => {
-        setQueue(getStudyQueue());
-        setCurrentCardIndex(0);
-        setSessionComplete(false);
-        setCorrectCount(0);
-        setWrongCount(0);
-        setCurrentStreak(0);
-        setBestStreak(0);
-        setSessionReward(null);
-        setSessionScore(0);
-        cardStartRef.current = performance.now();
-    }, [mode, getStudyQueue]);
-
-    useEffect(() => {
         setModeDifficulty('flashcards', difficulty);
     }, [difficulty, setModeDifficulty]);
 
@@ -124,13 +112,13 @@ const FlashcardMode = ({ mode = 'standard' }) => {
         return difficulty <= 2;
     }, [currentWord, difficulty]);
 
-    const finishSession = (metrics) => {
+    const finishSession = useCallback((metrics) => {
         const reward = calculateRewards('flashcards', metrics);
         setSessionReward(reward);
         addXP(reward.xp);
         addCoins(reward.coins);
         setSessionComplete(true);
-    };
+    }, [addXP, addCoins]);
 
     const handleFlip = useCallback(() => {
         setIsFlipped(prev => !prev);
@@ -160,7 +148,7 @@ const FlashcardMode = ({ mode = 'standard' }) => {
         }
         updateDailyStat('dailyReviews', 1);
 
-        logWordAttempt(currentWord.category || 'General', isCorrect, 0, currentWord.id);
+        logWordAttempt(currentWord.category || 'General', isCorrect, performance.now() - cardStartRef.current, currentWord.id);
         updateWordProgress(currentWord.id, grade);
         setIsFlipped(false);
 
@@ -173,7 +161,7 @@ const FlashcardMode = ({ mode = 'standard' }) => {
                 bestStreak: nextBestStreak
             });
         }
-    }, [currentCardIndex, currentWord, queue.length, updateWordProgress, logWordAttempt, correctCount, wrongCount, currentStreak, bestStreak, updateDailyStat]);
+    }, [currentCardIndex, currentWord, queue.length, updateWordProgress, logWordAttempt, correctCount, wrongCount, currentStreak, bestStreak, updateDailyStat, finishSession]);
 
     useEffect(() => {
         if (containerRef.current) {
@@ -266,7 +254,6 @@ const FlashcardMode = ({ mode = 'standard' }) => {
         );
     }
 
-    const now = Date.now();
     const isSnoozed = currentWord?.snoozeUntil && currentWord.snoozeUntil > now;
     const metaTooltip = currentWord ? `Lvl ${currentWord.level} • Last seen ${formatRelativeTime(currentWord.lastSeen)}${currentWord.pinned ? ' • Pinned' : ''}` : '';
 

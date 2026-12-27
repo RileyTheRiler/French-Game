@@ -1,4 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState } from 'react';
+import { useVoiceRecorder } from '../hooks/useVoiceRecorder';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     Mic, Play, Pause, Square, RefreshCcw, CheckCircle2,
@@ -23,13 +24,13 @@ const Waveform = ({ active, bars = 20, color = 'bg-indigo-500' }) => {
                 <motion.div
                     key={i}
                     animate={active ? {
-                        height: [10, Math.random() * 40 + 10, 10],
+                        height: [10, 10 + (i * 17) % 40, 10],
                     } : {
                         height: 4
                     }
                     }
                     transition={active ? {
-                        duration: 0.5 + Math.random(),
+                        duration: 0.5 + (i % 5) / 5,
                         repeat: Infinity,
                         ease: "easeInOut"
                     } : {}}
@@ -47,58 +48,35 @@ const ListenRepeatLab = () => {
 
     const [currentStep, setCurrentStep] = useState('library'); // library, practice, results
     const [selectedPhrase, setSelectedPhrase] = useState(null);
-    const [isRecording, setIsRecording] = useState(false);
-    const [hasRecorded, setHasRecorded] = useState(false);
+    const recorder = useVoiceRecorder();
     const [isPlayingOriginal, setIsPlayingOriginal] = useState(false);
-    const [isPlayingNew, setIsPlayingNew] = useState(false);
-    const [score, setScore] = useState(0);
-    const [showComparison, setShowComparison] = useState(false);
+    const [audioWarning, setAudioWarning] = useState('');
+    const { recording: isRecording, clip } = recorder;
 
-    const recordingTimeout = useRef(null);
-
-    const handleSelectPhrase = (phrase) => {
+    const handleSelectPhrase = phrase => {
         setSelectedPhrase(phrase);
         setCurrentStep('practice');
-        setHasRecorded(false);
-        setScore(0);
-        setShowComparison(false);
+        setAudioWarning('');
         SoundManager.playFlip();
+    };
+
+    const leave = () => {
+        window.speechSynthesis?.cancel();
+        recorder.reset();
+        setIsPlayingOriginal(false);
+        setCurrentStep('library');
     };
 
     const playOriginal = () => {
         setIsPlayingOriginal(true);
-        speak(selectedPhrase.french, 'fr-FR', difficultyConfig.audioSpeed, () => setIsPlayingOriginal(false));
-    };
-
-    const startRecording = () => {
-        setIsRecording(true);
-        setHasRecorded(false);
-        SoundManager.playPop();
-
-        // Simulate recording end after 3-5 seconds based on phrase length
-        const duration = Math.max(3000, selectedPhrase.french.length * 150);
-        recordingTimeout.current = setTimeout(() => {
-            stopRecording();
-        }, duration);
-    };
-
-    const stopRecording = () => {
-        if (recordingTimeout.current) clearTimeout(recordingTimeout.current);
-        setIsRecording(false);
-        setHasRecorded(true);
-
-        // Simulate analysis
-        setTimeout(() => {
-            evaluatePronunciation();
-        }, 1000);
-    };
-
-    const evaluatePronunciation = () => {
-        // Mock evaluation logic
-        const randomScore = Math.floor(Math.random() * 31) + 70; // 70-100
-        setScore(randomScore);
-        setShowComparison(true);
-        SoundManager.playSuccess();
+        setAudioWarning('');
+        const onError = () => {
+            setIsPlayingOriginal(false);
+            setAudioWarning('French audio unavailable. Check your device voices and sound settings.');
+        };
+        if (!speak(selectedPhrase.french, 'fr-FR', {
+            rate: difficultyConfig.audioSpeed, onEnd: () => setIsPlayingOriginal(false), onError
+        })) onError();
     };
 
     const handleComplete = () => {
@@ -111,13 +89,12 @@ const ListenRepeatLab = () => {
                 ...progress,
                 [phraseId]: {
                     attempts: (progress[phraseId]?.attempts || 0) + 1,
-                    bestScore: Math.max(progress[phraseId]?.bestScore || 0, score),
                     lastPracticed: Date.now()
                 }
             }
         });
 
-        setCurrentStep('library');
+        leave();
         setSelectedPhrase(null);
     };
 
@@ -130,7 +107,7 @@ const ListenRepeatLab = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 max-w-5xl mx-auto">
                 {SHADOWING_PHRASES.map((phrase, idx) => {
                     const phraseProgress = stats.shadowingProgress?.[phrase.id];
-                    const isPerfect = phraseProgress?.bestScore >= 95;
+
 
                     return (
                         <motion.div
@@ -161,23 +138,11 @@ const ListenRepeatLab = () => {
 
                                 <div className="p-4 bg-white/5 flex justify-between items-center">
                                     <div className="flex gap-1">
-                                        {phraseProgress ? (
-                                            <div className="flex items-center gap-2">
-                                                <div className="h-1.5 w-24 bg-slate-800 rounded-full overflow-hidden">
-                                                    <div
-                                                        className={`h-full ${isPerfect ? 'bg-emerald-500' : 'bg-indigo-500'}`}
-                                                        style={{ width: `${phraseProgress.bestScore}%` }}
-                                                    />
-                                                </div>
-                                                <span className="text-[10px] font-bold text-slate-500">{phraseProgress.bestScore}%</span>
-                                            </div>
-                                        ) : (
-                                            <span className="text-[10px] uppercase tracking-widest text-slate-500 font-bold">New Phrase</span>
-                                        )}
+                                        <span className="text-xs text-slate-300">
+                                            {phraseProgress ? `Practised ${phraseProgress.attempts} times` : 'New phrase'}
+                                        </span>
                                     </div>
-                                    <Button variant="ghost" size="sm" className="rounded-full h-8 w-8 p-0 group-hover:bg-indigo-500 group-hover:text-white transition-all">
-                                        <Play size={14} fill="currentColor" />
-                                    </Button>
+                                    <Play size={14} aria-hidden="true" />
                                 </div>
                             </Card>
                         </motion.div>
@@ -191,7 +156,7 @@ const ListenRepeatLab = () => {
         <GameLayout
             title="Shadowing Session"
             subtitle={selectedPhrase.category}
-            onBack={() => setCurrentStep('library')}
+            onBack={leave}
         >
             <div className="max-w-2xl mx-auto px-4 mt-8 flex flex-col items-center">
                 <Card className="w-full p-8 md:p-12 mb-8 bg-slate-950/60 backdrop-blur-xl border-white/5 text-center">
@@ -207,11 +172,11 @@ const ListenRepeatLab = () => {
                             size="lg"
                             className={`rounded-full h-20 w-20 p-0 shadow-lg ${isPlayingOriginal ? 'shadow-indigo-500/50' : ''}`}
                             onClick={playOriginal}
-                            disabled={isRecording}
+                            disabled={isRecording} aria-label="Listen to example"
                         >
                             {isPlayingOriginal ? <Volume2 size={32} className="animate-pulse" /> : <Play size={32} fill="currentColor" />}
                         </Button>
-                        <p className="text-xs uppercase tracking-widest text-slate-500 font-bold">Listen to Native</p>
+                        <p className="text-xs uppercase tracking-widest text-slate-500 font-bold">Listen to example</p>
                         <Waveform active={isPlayingOriginal} bars={30} color="bg-indigo-400" />
                     </div>
 
@@ -221,67 +186,30 @@ const ListenRepeatLab = () => {
                     <div className="flex flex-col items-center gap-4">
                         <motion.div whileTap={{ scale: 0.9 }}>
                             <Button
-                                variant={isRecording ? 'destructive' : hasRecorded ? 'secondary' : 'primary'}
+                                variant={isRecording ? 'destructive' : clip ? 'secondary' : 'primary'}
                                 size="lg"
                                 className={`rounded-full h-24 w-24 p-0 shadow-2xl transition-all duration-300 ${isRecording ? 'animate-pulse ring-4 ring-red-500/20 shadow-red-500/50' : ''
                                     }`}
-                                onClick={isRecording ? stopRecording : startRecording}
+                                aria-label={isRecording ? 'Stop recording' : 'Record your voice'}
+                                disabled={recorder.status === 'requesting' || recorder.status === 'saving'}
+                                onClick={isRecording ? recorder.stop : recorder.start}
                             >
                                 {isRecording ? <Square size={36} fill="currentColor" /> : <Mic size={36} fill="currentColor" />}
                             </Button>
                         </motion.div>
                         <p className={`text-sm font-bold uppercase tracking-widest ${isRecording ? 'text-red-500 animate-pulse' : 'text-slate-400'}`}>
-                            {isRecording ? 'Recording...' : hasRecorded ? 'Rerecord' : 'Tap to Repeat'}
+                            {isRecording ? 'Recording...' : clip ? 'Rerecord' : 'Tap to Repeat'}
                         </p>
                         <Waveform active={isRecording} bars={40} color="bg-red-500" />
                     </div>
                 </Card>
 
-                {/* Analysis Area */}
-                <AnimatePresence>
-                    {showComparison && (
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="w-full"
-                        >
-                            <Card className="p-6 bg-emerald-500/10 border-emerald-500/20 backdrop-blur-md">
-                                <div className="flex items-center justify-between mb-6">
-                                    <div className="flex items-center gap-3">
-                                        <div className="p-2 bg-emerald-500 rounded-lg text-white">
-                                            <Award size={20} />
-                                        </div>
-                                        <div>
-                                            <h4 className="font-bold text-white">Analysis Result</h4>
-                                            <p className="text-xs text-slate-400">Pronunciation Accuracy</p>
-                                        </div>
-                                    </div>
-                                    <div className="text-3xl font-black text-emerald-400">{score}%</div>
-                                </div>
-
-                                <div className="grid grid-cols-3 gap-2 mb-6">
-                                    {['Rhythm', 'Phonemes', 'Inflection'].map(stat => (
-                                        <div key={stat} className="bg-white/5 p-3 rounded-xl text-center">
-                                            <p className="text-[10px] text-slate-500 uppercase font-black mb-1">{stat}</p>
-                                            <div className="text-sm font-bold text-white">
-                                                {Math.floor(Math.random() * 20) + 80}%
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-
-                                <div className="flex gap-3">
-                                    <Button variant="outline" className="flex-1" onClick={() => { setHasRecorded(false); setShowComparison(false); }}>
-                                        <RefreshCcw size={16} className="mr-2" /> Try Again
-                                    </Button>
-                                    <Button className="flex-1 bg-emerald-600 hover:bg-emerald-500" onClick={handleComplete}>
-                                        Save & Continue <ChevronRight size={16} className="ml-2" />
-                                    </Button>
-                                </div>
-                            </Card>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
+                <p role="status" className="my-4 text-slate-300">{audioWarning || recorder.error ||
+                    'Recording is optional and stays on this device. Repeat aloud, then compare the rhythm and last syllable.'}</p>
+                {clip && <audio controls src={clip} aria-label="Your recording" className="mb-4 max-w-full" />}
+                <Button onClick={handleComplete} disabled={isRecording} className="mb-6">
+                    I practised aloud <ChevronRight size={16} />
+                </Button>
             </div>
         </GameLayout>
     );

@@ -2,7 +2,7 @@
 
 - [x] P0 · Inventory branches and deployments. Recover source and compile.
 - [ ] P0 · Exercise all legacy routes. Repair runtime errors, score duplication and state resets.
-- [ ] P0 · Restore independent unit, browser and build checks.
+- [x] P0 · Restore independent unit, browser and build checks.
 - [ ] P1 · Design language-specific learning profiles with safe persistence and separate placement.
 - [ ] P1 · Write practical French and Spanish units with original comprehension, production and dialogue tasks. Review every answer.
 - [ ] P1 · Add shared mechanics, due review, error tracking and adaptive recommendations.

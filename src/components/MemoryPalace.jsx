@@ -25,18 +25,9 @@ const MemoryPalace = () => {
     const { userVocabulary } = useVocabulary();
     const [currentRoom, setCurrentRoom] = useState('kitchen');
     const [selectedItem, setSelectedItem] = useState(null);
-    const [placedItems, setPlacedItems] = useState([]);
     const [isEditMode, setIsEditMode] = useState(false);
-
-    // Initialize items from context
-    useEffect(() => {
-        const roomData = memoryPalace.rooms?.[currentRoom] || {};
-        if (roomData.items) {
-            setPlacedItems(roomData.items);
-        } else {
-            setPlacedItems([]);
-        }
-    }, [currentRoom, memoryPalace]);
+    const room = memoryPalace.rooms?.[currentRoom];
+    const placedItems = Array.isArray(room) ? room : room?.items ?? [];
 
     const handleStageClick = (e) => {
         if (!isEditMode || !selectedItem) return;
@@ -56,7 +47,6 @@ const MemoryPalace = () => {
         };
 
         const newItems = [...placedItems, newItem];
-        setPlacedItems(newItems);
         updateMemoryPalaceRoom(currentRoom, newItems);
         setSelectedItem(null);
     };
@@ -64,7 +54,6 @@ const MemoryPalace = () => {
     const handleRemoveItem = (timestampId) => {
         if (!isEditMode) return;
         const newItems = placedItems.filter(item => item.id !== timestampId);
-        setPlacedItems(newItems);
         updateMemoryPalaceRoom(currentRoom, newItems);
     };
 

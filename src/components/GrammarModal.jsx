@@ -10,10 +10,10 @@ const GrammarModal = ({ isOpen, onClose }) => {
     const [currentIndex, setCurrentIndex] = useState(0);
 
     // Tip of the Day based on date
-    const tipOfTheDay = useMemo(() => {
+    const [tipOfTheDay] = useState(() => {
         const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / (1000 * 60 * 60 * 24));
         return GRAMMAR_TIPS[dayOfYear % GRAMMAR_TIPS.length];
-    }, []);
+    });
 
     const currentTip = GRAMMAR_TIPS[currentIndex];
 

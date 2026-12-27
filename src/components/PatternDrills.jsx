@@ -65,7 +65,7 @@ const PatternDrills = () => {
         setCorrectCount(0);
         setSessionStarted(true);
         setSessionComplete(false);
-    }, [drillType]);
+    }, [drillType, globalDifficulty]);
 
     // Handle conjugation table answer
     const handleConjugationInput = (pronoun, value) => {

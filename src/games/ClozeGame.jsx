@@ -13,16 +13,14 @@ import confetti from 'canvas-confetti';
 const ClozeGame = () => {
     const navigate = useNavigate();
     const { addXP } = useProgress();
-    const [puzzle, setPuzzle] = useState(null);
+    const [puzzle, setPuzzle] = useState(() => generateCloze(1));
     const [selectedOption, setSelectedOption] = useState(null);
     const [status, setStatus] = useState('playing'); // 'playing', 'correct', 'wrong', 'finished'
     const [score, setScore] = useState(0);
     const [questionCount, setQuestionCount] = useState(0);
     const MAX_QUESTIONS = 5;
 
-    useEffect(() => {
-        loadNextPuzzle();
-    }, []);
+
 
     const loadNextPuzzle = () => {
         const newPuzzle = generateCloze(1); // Default to level 1 for now

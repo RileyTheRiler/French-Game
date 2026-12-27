@@ -51,7 +51,7 @@ const PronunciationCoach = () => {
     const recognitionRef = useRef(null);
 
     // Practice items: Prioritize weak words
-    const wordsToPractice = useMemo(() => {
+    const [wordsToPractice] = useState(() => {
         const weakWordIds = Object.keys(stats.weakWords || {}).filter(id => stats.weakWords[id].strength < 80);
 
         // Get full word objects for weak words
@@ -69,7 +69,7 @@ const PronunciationCoach = () => {
         const randomFill = otherWords.sort(() => Math.random() - 0.5).slice(0, remainingCount);
 
         return [...selectedWeak, ...randomFill];
-    }, [vocabulary, stats.weakWords]);
+    });
 
     const currentWord = wordsToPractice[currentWordIndex];
 
@@ -90,66 +90,7 @@ const PronunciationCoach = () => {
         return true;
     };
 
-    useEffect(() => {
-        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (SpeechRecognition) {
-            recognitionRef.current = new SpeechRecognition();
-            recognitionRef.current.lang = 'fr-FR';
-            recognitionRef.current.interimResults = false;
-            recognitionRef.current.maxAlternatives = 1;
-
-            recognitionRef.current.onstart = () => {
-                setIsListening(true);
-                setStatus('listening');
-            };
-
-            recognitionRef.current.onresult = (event) => {
-                const result = event.results[0][0].transcript;
-                setTranscript(result);
-                checkPronunciation(result);
-            };
-
-            recognitionRef.current.onerror = (event) => {
-                console.error('Speech recognition error', event.error);
-                setIsListening(false);
-                setStatus('idle');
-            };
-
-            recognitionRef.current.onend = () => {
-                setIsListening(false);
-            };
-        }
-
-        return () => {
-            if (mediaStream) {
-                mediaStream.getTracks().forEach(track => track.stop());
-            }
-            if (audioContext) {
-                audioContext.close();
-            }
-        }
-    }, []);
-
-    const startListening = async () => {
-        await initAudio();
-        if (recognitionRef.current && !isListening) {
-            setTranscript('');
-            setStatus('listening');
-            try {
-                recognitionRef.current.start();
-            } catch (e) {
-                console.warn("Already started", e);
-            }
-        }
-    };
-
-    const stopListening = () => {
-        if (recognitionRef.current && isListening) {
-            recognitionRef.current.stop();
-        }
-    };
-
-    const checkPronunciation = (heard) => {
+    function checkPronunciation(heard) {
         setStatus('checking');
         setAttempts(prev => prev + 1);
 
@@ -185,6 +126,65 @@ const PronunciationCoach = () => {
                 SoundManager.playMiss();
             }
         }, 600);
+    };
+
+    useEffect(() => {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (SpeechRecognition) {
+            recognitionRef.current = new SpeechRecognition();
+            recognitionRef.current.lang = 'fr-FR';
+            recognitionRef.current.interimResults = false;
+            recognitionRef.current.maxAlternatives = 1;
+
+            recognitionRef.current.onstart = () => {
+                setIsListening(true);
+                setStatus('listening');
+            };
+
+            recognitionRef.current.onresult = (event) => {
+                const result = event.results[0][0].transcript;
+                setTranscript(result);
+                checkPronunciation(result);
+            };
+
+            recognitionRef.current.onerror = (event) => {
+                console.error('Speech recognition error', event.error);
+                setIsListening(false);
+                setStatus('idle');
+            };
+
+            recognitionRef.current.onend = () => {
+                setIsListening(false);
+            };
+        }
+
+        return () => {
+            recognitionRef.current?.abort();
+        }
+    }, [currentWord]);
+
+    useEffect(() => () => {
+        mediaStream?.getTracks().forEach(track => track.stop());
+        audioContext?.close();
+    }, [mediaStream, audioContext]);
+
+    const startListening = async () => {
+        await initAudio();
+        if (recognitionRef.current && !isListening) {
+            setTranscript('');
+            setStatus('listening');
+            try {
+                recognitionRef.current.start();
+            } catch (e) {
+                console.warn("Already started", e);
+            }
+        }
+    };
+
+    const stopListening = () => {
+        if (recognitionRef.current && isListening) {
+            recognitionRef.current.stop();
+        }
     };
 
     const handleNext = () => {

@@ -2,7 +2,7 @@
 
 ## Recovery · 2026-12-27
 
-The checkout at `728e0a4` could not compile. On `recovery/lingolift`, Vite builds and the onboarding page renders after targeted recovery. QA is in progress. No new release has been verified yet.
+The checkout at `728e0a4` could not compile. On `recovery/lingolift`, Vite builds and the onboarding page renders after targeted recovery. Automated unit and smoke checks pass. Content QA is in progress. No new release has been verified yet.
 
 1. Restore reliable reviews, Falling Words and French routes. Fix lint and test failures.
 2. Add language-specific practice, evidence and review schedules.

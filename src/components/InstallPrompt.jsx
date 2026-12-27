@@ -6,12 +6,11 @@ import { Button } from './ui/Button';
 const InstallPrompt = () => {
     const [deferredPrompt, setDeferredPrompt] = useState(null);
     const [showPrompt, setShowPrompt] = useState(false);
-    const [isInstalled, setIsInstalled] = useState(false);
+    const [isInstalled, setIsInstalled] = useState(() => window.matchMedia('(display-mode: standalone)').matches);
 
     useEffect(() => {
         // Check if already installed
-        if (window.matchMedia('(display-mode: standalone)').matches) {
-            setIsInstalled(true);
+        if (isInstalled) {
             return;
         }
 
@@ -25,11 +24,12 @@ const InstallPrompt = () => {
             }
         }
 
+        let timer;
         const handleBeforeInstall = (e) => {
             e.preventDefault();
             setDeferredPrompt(e);
             // Show prompt after a short delay for better UX
-            setTimeout(() => setShowPrompt(true), 2000);
+            timer = setTimeout(() => setShowPrompt(true), 2000);
         };
 
         const handleAppInstalled = () => {
@@ -42,10 +42,11 @@ const InstallPrompt = () => {
         window.addEventListener('appinstalled', handleAppInstalled);
 
         return () => {
+            clearTimeout(timer);
             window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
             window.removeEventListener('appinstalled', handleAppInstalled);
         };
-    }, []);
+    }, [isInstalled]);
 
     const handleInstall = async () => {
         if (!deferredPrompt) return;
@@ -53,9 +54,8 @@ const InstallPrompt = () => {
         deferredPrompt.prompt();
         const { outcome } = await deferredPrompt.userChoice;
 
-        if (outcome === 'accepted') {
-            setShowPrompt(false);
-        }
+        if (outcome !== 'accepted') handleDismiss();
+        setShowPrompt(false);
         setDeferredPrompt(null);
     };
 

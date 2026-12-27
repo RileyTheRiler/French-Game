@@ -339,21 +339,22 @@ export const ProgressProvider = ({ children }) => {
                 }
             }
         });
-        if (newUnlocks.length > 0) {
-            setStats(prev => ({
-                ...prev,
-                unlockedAchievements: [...(prev.unlockedAchievements || []), ...newUnlocks],
-                xp: prev.xp + newUnlocks.reduce((sum, id) => {
-                    const ach = ACHIEVEMENTS.find(a => a.id === id);
-                    if (ach) showAchievement(ach);
-                    return sum + (ach?.xpReward || 0);
-                }, 0),
-                updatedAt: Date.now()
-            }));
-            return newUnlocks;
+        if (newUnlocks.length) {
+            const rewards = ACHIEVEMENTS.filter(a => newUnlocks.includes(a.id));
+            rewards.forEach(showAchievement);
+            setStats(prev => {
+                const fresh = rewards.filter(a => !prev.unlockedAchievements.includes(a.id));
+                if (!fresh.length) return prev;
+                return {
+                    ...prev,
+                    unlockedAchievements: [...prev.unlockedAchievements, ...fresh.map(a => a.id)],
+                    xp: prev.xp + fresh.reduce((sum, a) => sum + a.xpReward, 0),
+                    updatedAt: Date.now()
+                };
+            });
         }
-        return [];
-    }, [stats.xp, stats.streak, stats.wordsLearned, stats.unlockedAchievements, showAchievement]);
+        return newUnlocks;
+    }, [stats, showAchievement]);
 
     // Check achievements when relevant stats change
     useEffect(() => {

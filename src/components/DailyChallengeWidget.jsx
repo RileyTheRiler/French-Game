@@ -9,15 +9,15 @@ import { Badge } from './ui/Badge';
 const DailyChallengeWidget = () => {
     const { stats, addXP, addCoins, incrementStat } = useProgress();
     const [expanded, setExpanded] = useState(false);
-    const [challenges, setChallenges] = useState([]);
-    const [timedChallenge, setTimedChallenge] = useState(null);
+    const [challenges] = useState(getTodaysChallenges);
+    const [timedChallenge] = useState(getActiveTimedChallenge);
     const [timedClaimed, setTimedClaimed] = useState(() => {
         const saved = localStorage.getItem('frenchApp_timedClaimed');
         if (!saved) return false;
         const parsed = JSON.parse(saved);
         return parsed.date === new Date().toDateString();
     });
-    const [timeRemaining, setTimeRemaining] = useState(0);
+    const [timeRemaining, setTimeRemaining] = useState(() => Math.max(0, timedChallenge.expiresAt - Date.now()));
     const [claimedToday, setClaimedToday] = useState(() => {
         const saved = localStorage.getItem('frenchApp_claimedChallenges');
         if (saved) {
@@ -28,13 +28,6 @@ const DailyChallengeWidget = () => {
         }
         return [];
     });
-
-    useEffect(() => {
-        setChallenges(getTodaysChallenges());
-        const activeTimed = getActiveTimedChallenge();
-        setTimedChallenge(activeTimed);
-        setTimeRemaining(activeTimed.expiresAt - Date.now());
-    }, []);
 
     useEffect(() => {
         if (!timedChallenge) return;
