@@ -5,6 +5,7 @@ import es from './data/es-speech.json';
 import { courses } from './course';
 import { birdLines } from './data/bird';
 import { soundExamples } from './data/patterns';
+import { townLines } from './data/town';
 import { contrastWords } from './data/contrasts';
 import { signs } from './data/signs';
 import { vocabularyList } from '../data/vocabulary';
@@ -30,7 +31,7 @@ for (const [lang,course] of Object.entries(courses)) {
             const text=(card.text || card.answer).toLowerCase();
             expect(clips[text]?.[0], text).toBeLessThan(core);
         }
-        const required = [...soundExamples[lang], ...birdLines(lang),...contrastWords(lang),...signs[lang]];
+        const required = [...soundExamples[lang], ...birdLines(lang),...contrastWords(lang),...signs[lang],...townLines(lang)];
         if (lang==='fr') required.push(...[...vocabularyList,...SHADOWING_PHRASES,...rhythmWords].map(w=>w.french),
             ...prosodyDrills.map(drill=>drill.text));
         for (const word of required) expect(clips[word.toLowerCase()],word).toBeDefined();

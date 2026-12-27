@@ -112,3 +112,11 @@ Exercised complete coach, pair, rhythm and shadowing rounds at 360 px. Tested mi
 The word inspector suite passed 14/14 checks over two consecutive runs. A test initially read the answer list before the asynchronous route had mounted. It now waits for a visible word. Verified next and previous from keyboard and buttons, Escape focus return, no accidental submission while examining an answer, and active street and story signs. The 163 unit/component tests passed, including five additional liaison examples. The French and Spanish pack audits decoded 3,184 and 2,853 non-silent clips. ESLint reported 275 warnings, no errors.
 
 The build and two offline cases passed with added checks for contrasting French words and the original shadowing drill. The updated public verification script passed against the built app using Spanish story word navigation and a /ɾ/ versus /r/ listening round.
+
+### Public sound practice release
+
+Commit `363651a` passed 163/163 unit and component tests, 100/100 browser cases and 2/2 offline cases locally. Vercel completed preview 8881864668 and production 8881880321. [GitHub Actions 52116762580](https://github.com/RileyTheRiler/French-Game/actions/runs/52116762580) checked the commit on the public alias and verified French and Spanish gameplay, story word navigation and sound comparison in Chrome.
+
+### Conversation content
+
+All 28 town data tests passed, including reachability from the start, a terminating path for each reply and exact and alternate wording checks. All 28 course sound tests and 3 audio inventory tests passed. The speech audit decoded 3,548 French and 3,203 Spanish clips with audible content. The new French vocabulary includes pronounced abbreviations, borrowed words and names. The script checks coverage and signal levels. Independent native-speaker review is still needed for naturalness.

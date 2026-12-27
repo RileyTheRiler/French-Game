@@ -6,6 +6,7 @@ import { firstWords } from '../src/learning/data/first.js';
 import { placement } from '../src/learning/data/placement.js';
 import { examples, soundExamples } from '../src/learning/data/patterns.js';
 import { birdLines } from '../src/learning/data/bird.js';
+import { townLines } from '../src/learning/data/town.js';
 import { contrastWords } from '../src/learning/data/contrasts.js';
 import { signs } from '../src/learning/data/signs.js';
 import { SHADOWING_PHRASES } from '../src/data/shadowingData.js';
@@ -71,6 +72,8 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
         add('mes yeux','neuf heures','neuf ans','comment allez-vous','quand il','quand est-ce','Bravo');
         appendBatch();
     }
+    add(...townLines(lang));
+    appendBatch();
     const list = [...unique.values()];
     writeFileSync(join(process.argv[2], lang+'.json'),JSON.stringify(list,null,2));
     console.log(lang,list.length,'clips');

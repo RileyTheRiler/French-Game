@@ -32,6 +32,8 @@ const preferred = {
     suis: 'sɥi', où: 'u', que: 'kə', qui: 'ki', leur: 'lœʁ', heures: 'œʁ', eau: 'o',
     // Frequent inflected forms, names, and contextual defaults missing
     // or ambiguous in the compiled lexicon.
+    adam:'adɑ̃', aline:'alin', bienvenue:'bjɛ̃vəny', buttes:'byt', chaumont:'ʃomɔ̃',
+    frites:'fʁit', hugo:'ygo', inès:'inɛs', luc:'lyk', nora:'nɔʁa', paul:'pɔl', recadrer:'ʁəkadʁe',
     naît:'nɛ', nait:'nɛ', ces:'se', chemin:'ʃəmɛ̃', quelques:'kɛlk', convient:'kɔ̃vjɛ̃',
     antérieures:'ɑ̃teʁjœʁ', clara:'klaʁa', contredisent:'kɔ̃tʁədiz', dépourvue:'depuʁvy', emma:'ɛma',
     fassent:'fas', fassiez:'fasje', fassions:'fasjɔ̃', financeur:'finɑ̃sœʁ', inclut:'ɛ̃kly', incomplète:'ɛ̃kɔ̃plɛt',
@@ -116,7 +118,20 @@ function compoundForm(word, before, after, base) {
 
 const invalidVariants = new Set(['fassent','fassiez','fassions','souviennent','rejoignent','faisons','faisait','faisais','faisiez','faisions','faisaient','faisant']);
 
+// In loanwords and initialisms a spelling may have a unique correspondence.
+// Keep these localized to the word, without changing the general aligner.
+const specialSpellings = {
+    tgv: [['t','te'],['g','ʒe'],['v','ve']],
+    email: [['e','i'],['m','m'],['ai','ɛ'],['l','l']],
+    steak: [['s','s'],['t','t'],['ea','ɛ'],['k','k']],
+    week: [['w','w'],['ee','i'],['k','k']],
+    end: [['e','ɛ'],['n','n'],['d','d']]
+};
+
 export function french(word, before, after) {
+    if (Object.hasOwn(specialSpellings,word)) {
+        return { parts:specialSpellings[word].map(([letters,sound])=>({letters,sound})), source:'French word form' };
+    }
     const variants = Object.hasOwn(readings, word) ? readings[word].split('|').map(s => s.replaceAll('ʼ', '')) : [];
     const preferredForm = Object.hasOwn(preferred, word) ? preferred[word] : '';
     const compound = compoundForm(word, before, after, preferredForm || variants[0]);

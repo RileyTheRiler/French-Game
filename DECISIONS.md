@@ -45,3 +45,9 @@ The previous route travels with the “Next chapter” link. Choosing a chapter 
 Choose only pairs whose teaching transcriptions differ in the stated phoneme or the location of stress. Play the word before offering a choice. Repeat with the spelling change marked after the response. Allow comparison with audio unavailable. The round gives immediate practice feedback and makes no placement decision. Device playback and local recording work independently of optional browser speech recognition. The latter may process audio online and a transcript can only be evidence about recognized words.
 
 The original rhythm game counted the time between clicks. The updated version records audio, estimates a span from the first to the last audible frame and keeps internal pauses. The beat guide is evenly spaced for rehearsal. Loudness and duration cannot establish stress, rhythm quality or accent. The older coach keeps its collection rewards. It does not infer proficiency or grade individual speech sounds from the transcription.
+
+## Town conversations
+
+- Retain the original eight French scenarios as a shared source with one transition per response. Add an English gloss for each resident line. Localise places, transport and prices for Mexican Spanish. The most advanced scenarios return to the public event in *The Paper Bird*.
+- A learner can confirm a prepared line or submit a complete equivalent phrase. Restrict automatic matching to the current turn and preserve negatives, quantities and destinations. Allow editing or clarification when the phrase falls outside the script.
+- Practising a scripted conversation alone does not change the character's age or proficiency estimate. Keep the original collection rewards confined to the original collection.

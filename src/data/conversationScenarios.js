@@ -20,7 +20,7 @@ export const SCENARIOS = [
                         text: "Je veux café.",
                         nextNode: 'correction_polite',
                         isCorrect: false,
-                        feedback: "Too direct! Try using 'Je voudrais' or 's'il vous plaît'."
+                        feedback: "Use the article un and soften the request with je voudrais."
                     },
                     {
                         text: "Au revoir.",
@@ -47,7 +47,7 @@ export const SCENARIOS = [
                 ]
             },
             correction_polite: {
-                message: "Pardon ? On dit 'Bonjour, je voudrais un café'.",
+                message: "Un café ? Vous pouvez préciser votre commande ?",
                 speaker: 'Serveur',
                 options: [
                     {
@@ -58,18 +58,18 @@ export const SCENARIOS = [
                 ]
             },
             price: {
-                message: "Ça fera 2 euros, s'il vous plaît.",
+                message: "Ça fera deux euros, s'il vous plaît.",
                 speaker: 'Serveur',
                 options: [
                     {
-                        text: "Voilà 2 euros.",
+                        text: "Voilà deux euros.",
                         nextNode: 'end_success',
                         isCorrect: true
                     },
                     {
                         text: "C'est cher !",
                         nextNode: 'end_rude',
-                        isCorrect: true // Technically correct French, but maybe not the goal? Let's say it leads to end.
+                        isCorrect: true
                     }
                 ]
             },
@@ -86,10 +86,12 @@ export const SCENARIOS = [
                 success: true
             },
             end_rude: {
-                message: "C'est Paris, monsieur...",
+                message: "Le café coûte deux euros. Vous le prenez quand même ?",
                 speaker: 'Serveur',
-                end: true,
-                success: true
+                options: [
+                    { text: "Oui, voilà les deux euros. Merci !", nextNode:'end_success', isCorrect:true },
+                    { text: "Non, merci. Au revoir.", nextNode:'leave_early', isCorrect:true }
+                ]
             }
         }
     },
@@ -113,12 +115,12 @@ export const SCENARIOS = [
                         text: "Lyon, maintenant.",
                         nextNode: 'correction_polite',
                         isCorrect: false,
-                        feedback: "A bit rude. Try 'Je voudrais...'"
+                        feedback: "Add a greeting and je voudrais for a more polite request."
                     }
                 ]
             },
             time: {
-                message: "Pour quel départ ? Il y a un TGV à 14h.",
+                message: "Pour quel départ ? Il y a un TGV à quatorze heures.",
                 speaker: 'Agent',
                 options: [
                     {
@@ -152,15 +154,20 @@ export const SCENARIOS = [
                         text: "Seconde, s'il vous plaît.",
                         nextNode: 'end_success',
                         isCorrect: true
-                    }
+                    },
+                    { text: "Première, s'il vous plaît.", nextNode:'first_class', isCorrect:true }
                 ]
             },
+            first_class: {
+                message:"Voici votre billet de première classe. Bon voyage !",
+                speaker:'Agent', end:true, success:true
+            },
             later_time: {
-                message: "Il y a un autre train à 16h.",
+                message: "Il y a un autre train à seize heures.",
                 speaker: 'Agent',
                 options: [
                     {
-                        text: "D'accord pour 16h.",
+                        text: "D'accord pour seize heures.",
                         nextNode: 'class',
                         isCorrect: true
                     }
@@ -195,12 +202,12 @@ export const SCENARIOS = [
                         text: "Donne-moi du pain.",
                         nextNode: 'correction_polite',
                         isCorrect: false,
-                        feedback: "The imperative is too direct! Try 'Je voudrais...' instead."
+                        feedback: "You are addressing a stranger. Use je voudrais and name the loaf."
                     }
                 ]
             },
             correction_polite: {
-                message: "Pardon ? On dit 'Je voudrais' en France.",
+                message: "Vous voulez une baguette ou un pain de campagne ?",
                 speaker: 'Boulanger',
                 options: [
                     {
@@ -221,13 +228,20 @@ export const SCENARIOS = [
                     },
                     {
                         text: "Non, merci. C'est tout.",
-                        nextNode: 'price',
+                        nextNode: 'bread_only',
                         isCorrect: true
                     }
                 ]
             },
+            bread_only: {
+                message: "Un euro vingt, s'il vous plaît.",
+                speaker:'Boulanger',
+                options:[
+                    { text:"Voilà. Merci beaucoup !", nextNode:'end_success', isCorrect:true }
+                ]
+            },
             price: {
-                message: "Ça fait 3 euros 50.",
+                message: "Ça fait trois euros cinquante.",
                 speaker: 'Boulanger',
                 options: [
                     {
@@ -266,7 +280,7 @@ export const SCENARIOS = [
                         text: "Le musée, maintenant !",
                         nextNode: 'confused',
                         isCorrect: false,
-                        feedback: "That's very rude! Start with 'Excusez-moi' or 'Pardon'."
+                        feedback: "Begin with excusez-moi to get a stranger’s attention."
                     }
                 ]
             },
@@ -335,15 +349,15 @@ export const SCENARIOS = [
                         isCorrect: true
                     },
                     {
-                        text: "Deux personnes.",
+                        text: "Il me faut une table.",
                         nextNode: 'correction_greeting',
                         isCorrect: false,
-                        feedback: "In French restaurants, always greet first! Say 'Bonsoir' before your request."
+                        feedback: "The server is asking for a number. Greet them and say how many people are coming."
                     }
                 ]
             },
             correction_greeting: {
-                message: "Pardon ? On dit 'Bonsoir' d'abord en France.",
+                message: "Bien sûr. Vous êtes combien ?",
                 speaker: 'Serveur',
                 options: [
                     {
@@ -439,15 +453,15 @@ export const SCENARIOS = [
                         isCorrect: true
                     },
                     {
-                        text: "Bonjour, je n'ai pas de projets.",
+                        text: "Bonjour, que souhaitez-vous me proposer ?",
                         nextNode: 'too_formal',
                         isCorrect: false,
-                        feedback: "Too formal for a friend! Use 'Salut' and 'tu' with close friends."
+                        feedback: "Marie uses tu with you. Here vous sounds unusually formal."
                     }
                 ]
             },
             too_formal: {
-                message: "Ha ha, pourquoi tu es si formel ? On est amis !",
+                message: "Tu me vouvoies maintenant ? On se connaît depuis toujours !",
                 speaker: 'Marie',
                 options: [
                     {
@@ -496,7 +510,7 @@ export const SCENARIOS = [
                 ]
             },
             time: {
-                message: "Samedi à 14h, ça te va ?",
+                message: "Samedi à quatorze heures, ça te va ?",
                 speaker: 'Marie',
                 options: [
                     {
@@ -505,7 +519,7 @@ export const SCENARIOS = [
                         isCorrect: true
                     },
                     {
-                        text: "Plutôt dimanche ? Samedi je suis occupé(e).",
+                        text: "Plutôt dimanche ? Samedi, je ne suis pas libre.",
                         nextNode: 'reschedule',
                         isCorrect: true
                     }
@@ -536,7 +550,7 @@ export const SCENARIOS = [
         npcId: 'pharmacist',
         difficulty: 'Intermediate',
         xpReward: 75,
-        description: 'Describe symptoms and get medicine.',
+        description: 'Describe symptoms and ask for help.',
         culturalNote: 'French pharmacists are trained to give medical advice. The green cross indicates a pharmacy.',
         initialMessage: "Bonjour ! Comment puis-je vous aider ?",
         initialSpeaker: 'Pharmacien',
@@ -552,7 +566,7 @@ export const SCENARIOS = [
                         text: "Donnez-moi des médicaments.",
                         nextNode: 'correction_polite',
                         isCorrect: false,
-                        feedback: "Be specific about your symptoms! Pharmacists need to know what's wrong."
+                        feedback: "Describe your symptoms so the pharmacist can respond."
                     }
                 ]
             },
@@ -584,29 +598,33 @@ export const SCENARIOS = [
                 ]
             },
             fever_advice: {
-                message: "Dans ce cas, je vous recommande du paracétamol. Prenez-en trois fois par jour.",
+                message: "Je vous conseille de consulter un médecin. Vous voulez son numéro ?",
                 speaker: 'Pharmacien',
                 options: [
                     {
-                        text: "D'accord, merci. Combien ça coûte ?",
-                        nextNode: 'price',
+                        text: "Oui, merci, je vais l’appeler.",
+                        nextNode: 'phone',
                         isCorrect: true
                     }
                 ]
             },
             recommendation: {
-                message: "Je vous conseille de l'ibuprofène. Prenez-en avec de la nourriture.",
+                message: "Je peux vous montrer le rayon des thermomètres, si vous voulez.",
                 speaker: 'Pharmacien',
                 options: [
                     {
-                        text: "Merci beaucoup. Je prends ça.",
+                        text: "Merci, je vais prendre un thermomètre.",
                         nextNode: 'price',
                         isCorrect: true
                     }
                 ]
             },
+            phone: {
+                message:"Je vous note le numéro du cabinet. Bon rétablissement !",
+                speaker:'Pharmacien', end:true, success:true
+            },
             price: {
-                message: "Ça fait 5 euros 20. Reposez-vous bien !",
+                message: "Ça fait cinq euros vingt. Reposez-vous bien !",
                 speaker: 'Pharmacien',
                 options: [
                     {
@@ -646,7 +664,7 @@ export const SCENARIOS = [
                         text: "Je veux voir l'appartement.",
                         nextNode: 'correction_polite',
                         isCorrect: false,
-                        feedback: "Start with a greeting and be more polite when house hunting!"
+                        feedback: "Try a greeting and say what kind of flat you are looking for."
                     }
                 ]
             },
@@ -678,7 +696,7 @@ export const SCENARIOS = [
                 ]
             },
             rent: {
-                message: "Le loyer est de 950 euros par mois.",
+                message: "Le loyer est de neuf cent cinquante euros par mois.",
                 speaker: 'Propriétaire',
                 options: [
                     {
@@ -694,7 +712,7 @@ export const SCENARIOS = [
                 ]
             },
             charges: {
-                message: "Non, les charges sont de 80 euros en plus. Eau et chauffage inclus.",
+                message: "Non, les charges sont de quatre-vingts euros en plus. Eau et chauffage inclus.",
                 speaker: 'Propriétaire',
                 options: [
                     {
@@ -705,7 +723,7 @@ export const SCENARIOS = [
                 ]
             },
             neighborhood: {
-                message: "Oui, très calme. Il y a un métro à 5 minutes et des commerces partout.",
+                message: "Oui, très calme. Il y a un métro à cinq minutes et des commerces partout.",
                 speaker: 'Propriétaire',
                 options: [
                     {
@@ -716,11 +734,11 @@ export const SCENARIOS = [
                 ]
             },
             move_in: {
-                message: "L'appartement est disponible le 1er du mois prochain.",
+                message: "L'appartement est disponible le premier du mois prochain.",
                 speaker: 'Propriétaire',
                 options: [
                     {
-                        text: "Très bien. Je suis intéressé(e). Comment on procède ?",
+                        text: "Très bien. Ça m’intéresse. Comment on procède ?",
                         nextNode: 'end_success',
                         isCorrect: true
                     },
