@@ -11,3 +11,5 @@
 - [ ] P2 · Broaden coverage with independent educator review and learner testing.
 - [x] P1 · Add a hover, tap and keyboard pronunciation inspector.
 - [x] P1 · Build a stage-based world with physical interactions and growth from a baby to a mentor. Keep free practice unrestricted.
+- [x] P1 · First eight situations per language and reusable coverage checks.
+- [ ] P1 · Extend the station, studio, city hall and theatre into complete B1–C2 sets.

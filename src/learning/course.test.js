@@ -1,0 +1,88 @@
+import { describe, expect, it } from 'vitest';
+import { courses, followStory, placementCards, practicePlan, recommendation } from './course';
+import { initialProfile, checkAnswer, normalize, levels, record, growth, modes, place, DAY } from './model';
+
+function playable(item) {
+    expect(item.prompt?.trim(),item.id).toBeTruthy();
+    expect(item.answer?.trim(),item.id).toBeTruthy();
+    expect(checkAnswer(item,item.answer)).toBe('correct');
+    for (const variant of item.also || []) {
+        expect(variant.trim()).toBeTruthy();
+        expect(checkAnswer(item,variant)).toBe('correct');
+    }
+    if (item.options) {
+        expect(item.options).toContain(item.answer);
+        expect(item.options.every(o=>o.trim())).toBe(true);
+        expect(new Set(item.options.map(normalize)).size, item.id).toBe(item.options.length);
+    }
+    if (['grammar','verbs'].includes(item.kind)) expect(item.text.match(/___/g)).toHaveLength(1);
+    if (item.kind==='fix') expect(checkAnswer(item,item.text)).toBe('different');
+}
+
+it('keeps the same situation IDs but different cards across languages',()=>{
+    expect(courses.fr.units.map(u=>u.id)).toEqual(courses.es.units.map(u=>u.id));
+    expect(courses.fr.bank.map(c=>c.id)).toEqual(courses.es.bank.map(c=>c.id));
+    expect(courses.fr.units.every((u,i)=>u.lines[0][0]!==courses.es.units[i].lines[0][0])).toBe(true);
+});
+
+for (const [lang,course] of Object.entries(courses)) {
+    describe(lang+' course',()=>{
+        it('has unique IDs, valid model answers and two distinct paths through every story',()=>{
+            expect(Object.keys(course.index).length).toBe(course.bank.length+course.first.length);
+            expect(course.bank).toHaveLength(course.units.length*20);
+            for (const card of course.bank) {
+                expect(levels).toContain(card.level);
+                if (card.kind==='story') {
+                    const [a,b] = [0,1].map(i=>followStory(card,i));
+                    expect(a.scene).not.toBe(b.scene);
+                    expect(a.action).not.toBe(b.action);
+                    playable(a);
+                    playable(b);
+                } else playable(card);
+            }
+        });
+        it('has independent starting checks through C2',()=>{
+            for (let index=0;index<levels.length;index++) {
+                const set = placementCards(lang,index);
+                expect(set).toHaveLength(4);
+                expect(set.at(-1).options).toBeNull();
+                set.forEach(playable);
+            }
+        });
+        for (const level of new Set(course.units.map(u=>u.level))) {
+            it(level+' offers each activity and missions can achieve the stage goal',()=>{
+                let p = place(initialProfile(),level,[]);
+                const start = p.highest;
+                for (const mode of Object.keys(modes)) {
+                    if (mode==='review') continue;
+                    const set = practicePlan(course,p,mode);
+                    expect(set.length,mode).toBeGreaterThan(0);
+                    expect(new Set(set.map(x=>x.id)).size,mode).toBe(set.length);
+                    expect(set.every(x=>x.level===level)).toBe(true);
+                }
+                const local = course.units.filter(u=>u.level===level);
+                expect(local.length).toBeGreaterThanOrEqual(4);
+                for (const unit of local) {
+                    const mission = practicePlan(course,p,'mission',unit.id);
+                    expect(mission).toHaveLength(10);
+                    expect(mission.filter(card=>card.kind==='talk').map(x=>x.turn)).toEqual([0,1]);
+                    for (const card of mission) p=record(p,card,{correct:true});
+                }
+                expect(growth(p,start).ready).toBe(true);
+                expect(p.highest).toBe(Math.min(start+1,6));
+            });
+        }
+        it('recommends recurring errors before normal practice and due cards after a delay',()=>{
+            const card = course.bank[0];
+            let p = initialProfile();
+            for(let n=0;n<2;n++) p = record(p,card,{correct:false});
+            expect(recommendation(course,p).mode).toBe('errors');
+            expect(practicePlan(course,p,'errors')).toEqual([card]);
+            p=record(p,card,{correct:true},Date.now()-2*DAY);
+            expect(recommendation(course,p).mode).toBe('review');
+            expect(practicePlan(course,p,'review')).toEqual([card]);
+            p=record(p,card,{correct:true});
+            expect(practicePlan(course,p,'errors')).toEqual([]);
+        });
+    });
+}
