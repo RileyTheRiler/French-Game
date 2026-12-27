@@ -157,3 +157,9 @@ These labels are editorial. They have not been calibrated against a French or Sp
 The French collection had two independent keys for a target band. Its main menu compared a numerical XP rank to an ordinal CEFR band to recommend a generic drill. Keep XP for game rewards and suggest a specific mission chosen by the learner’s target. Prefer the saved goals dialog choice, fall back to the earlier menu field where necessary and keep both keys in sync. Opening the mission selects French. It grants no placement, progress or world stage.
 
 The same dialog passed an object into a numeric weekly setting. This became `NaN`, persisted as `null` and prevented the profile from loading. Replace just that known null with the existing default. The unreadable-save guard still protects other malformed values.
+
+## 2026-12-27 · Schedule practice without claiming calibrated predictions
+
+The older French collection assumed a particular decay curve and an optimal time to review despite having no calibration data. Use the actual timetable and attempt history instead. A word with only a display timestamp has yet to receive a recorded answer. Keep game timing local to the game. A fast answer no longer lengthens the reminder because of its speed. The French concept queue uses earlier dates and repeated misses. The name of its stored object is kept for compatibility.
+
+A longer interval can still reflect a self-rating. The game cannot make an unbiased estimate of independent retention from self-rated cards or an individual player’s return frequency.

@@ -48,7 +48,7 @@
 - [x] P1 · Give learners a way to try familiar language in another situation. Each mission now links to a festival reply.
 - [x] P1 · Separate reading for detail, applying information and making an inference.
 - [x] P1 · Stop comparing XP with CEFR targets. Show actual counts from Falling Words and repair the goal controls.
-- [ ] P1 · Check which scheduling decisions still assume an unmeasured chance of remembering a word.
+- [x] P1 · Use recorded attempts and due dates instead of an assumed recall probability. Keep new words separate from scheduled reviews.
 - [ ] P2 · Check retention and transfer on an unseen task with consenting learners.
 
 ## Playable

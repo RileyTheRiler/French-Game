@@ -122,6 +122,9 @@ for(const lang of ['fr','es']){
         await fits(page);
         await page.goto('/progress');
         await button(page,task.level).click();
+        const levelsGroup=page.getByRole('group',{name:/practice level/});
+        const transition=await levelsGroup.getByRole('button').evaluateAll(nodes=>nodes.map(node=>getComputedStyle(node).transitionProperty));
+        expect(transition.some(css=>/background|^all$/.test(css))).toBe(false);
         const results=page.getByRole('region',{name:'Festival messages'});
         await expect(results.locator('div').filter({hasText:'Spelling to check'}).last()).toContainText('1');
         await scan(page);

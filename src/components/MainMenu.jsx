@@ -17,6 +17,7 @@ import ShopModal from './ShopModal';
 import AchievementsModal from './AchievementsModal';
 import GrammarModal from './GrammarModal';
 import StatsModal from './StatsModal';
+import { wordReviewStatus } from '../utils/srs';
 import { french } from '../learning/data/fr';
 import { saveActiveLanguage } from '../learning/storage';
 import GoalSettingsModal from './GoalSettingsModal';
@@ -39,7 +40,9 @@ const MainMenu = () => {
     const { t, i18n } = useTranslation();
     const { stats, level, progressToNextLevel, getWeeklySummary, setTargetCefr, setWeeklyGoal } = useProgress();
     const { getDueWords, CATEGORIES } = useVocabulary();
-    const dueCount = getDueWords().length;
+    const ready = getDueWords();
+    const dueCount = ready.filter(word=>wordReviewStatus(word)==='due').length;
+    const newCount = ready.length-dueCount;
     const [weeklySessions, setWeeklySessions] = useState(stats.weeklyGoal?.sessions || 5);
     const [weeklyMinutes, setWeeklyMinutes] = useState(stats.weeklyGoal?.minutes || 120);
     const targetLevel = stats.userGoals.targetCEFR;
@@ -106,8 +109,8 @@ const MainMenu = () => {
         // Priority 2: Weak Words (Words to Polish)
         if (weakWordsCount > 2) {
             return {
-                title: "Polissage de Prononciation",
-                description: `You have ${weakWordsCount} words that need pronunciation polish.`,
+                title: "Practise speaking",
+                description: `Revisit ${weakWordsCount} previously flagged words with the pronunciation coach.`,
                 icon: <Mic className="text-rose-400" size={24} />,
                 action: () => navigate('/pronunciation'),
                 btnText: t('menu.actions.polish_now'),
@@ -115,7 +118,18 @@ const MainMenu = () => {
             };
         }
 
-        // Priority 3: Focus Mode Suggestion (if none completed today)
+        if (newCount && !dueCount) {
+            return {
+                title: "Meet a few new words",
+                description: "Pick a topic, then try recalling a word before turning the card over.",
+                icon: <BookOpen className="text-pink-400" size={24} />,
+                action: () => navigate('/study-session'),
+                btnText: "Choose a topic",
+                color: "pink"
+            };
+        }
+
+        // Focus Mode Suggestion (if none completed today)
         const focusCompletedToday = Object.values(stats.focusModeStats || {}).some(s => s.lastCompletedToday);
         if (!focusCompletedToday) {
             return {
@@ -130,7 +144,7 @@ const MainMenu = () => {
 
         // Default
         return {
-            title: "Keep the Streak",
+            title: "Catch a few words",
             description: "Play a quick round of Falling Words.",
             icon: <Play className="text-violet-400" size={24} />,
             action: () => navigate('/game/falling-words'),
@@ -149,8 +163,8 @@ const MainMenu = () => {
         const actions = [];
         if (dueCount > 0) {
             actions.push({
-                title: 'Clear your review queue',
-                description: `${dueCount} cards are waiting in spaced repetition.`,
+                title: 'Revisit earlier cards',
+                description: dueCount === 1 ? 'One familiar card is due.' : `${dueCount} familiar cards are due.`,
                 cta: 'Study Session',
                 onClick: () => navigate('/study-session'),
                 icon: Book,
@@ -813,7 +827,7 @@ const MainMenu = () => {
                     <h3 className="text-xl font-bold text-white flex items-center gap-2">
                         <Zap size={18} className="text-amber-400" /> Next Best Actions
                     </h3>
-                    <p className="text-xs text-slate-500">Guided by your goals and accuracy.</p>
+                    <p className="text-xs text-slate-400">{dueCount} due · {newCount} new</p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {nextActions.map((action, idx) => (

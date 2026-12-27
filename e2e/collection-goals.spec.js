@@ -114,3 +114,23 @@ test('Falling Words counts catches and drops and respects both helper and speed 
     expect(positions[1]).toBeGreaterThan(positions[0]);
     expect(await page.pageErrors()).toEqual([]);
 });
+
+test('a fresh French deck has no review debt and a dated attempt becomes due before new cards',async ({page})=>{
+    await page.goto('/french');
+    await expect(page.getByText('0 due · '+vocabularyList.length+' new')).toBeVisible();
+    await expect(page.getByText('Memory Refresh')).toHaveCount(0);
+    await page.evaluate(()=>{
+        const words=JSON.parse(localStorage.getItem('frenchApp_vocab'));
+        words[2].lastSeen=Date.now()-4000;
+        words[7].lastPracticed=Date.now()-86400000;
+        words[7].nextReview=Date.now()-7000;
+        words[9].nextReview=Date.now()+86400000;
+        localStorage.setItem('frenchApp_vocab',JSON.stringify(words));
+    });
+    await page.reload();
+    await expect(page.getByText('1 due · '+(vocabularyList.length-2)+' new')).toBeVisible();
+    await expect(page.getByText('One familiar card is due.')).toBeVisible();
+    await page.goto('/game/srs-review');
+    await expect(page.getByText(/Last practised/)).toBeVisible();
+    expect(await page.pageErrors()).toEqual([]);
+});

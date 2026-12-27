@@ -317,3 +317,9 @@ Both new collection report paths passed local Chromium and axe tests, including 
 - 17 focused component tests passed. A save with a known null goal retained its XP, weekly minutes, CEFR choice and extra fields. A profile containing another malformed field remained unwritten.
 - Nine focused Chromium cases passed, including all six French mission links with high XP and a previous Spanish profile. Tested the target selector, goals dialog, keyboard controls, settings save and reload, a 320 px accessibility scan, previous vocabulary history and Falling Words.
 - The clock-controlled comparison ran three times. It measured travel over an equal time interval, checked the first-letter clue, and counted a catch followed by a drop. Both goal layouts fit at 320 and 1,200 px.
+
+## 2026-12-27 · Reminder audit and level switch
+
+- [Hosted run 52185560360](https://github.com/RileyTheRiler/French-Game/actions/runs/52185560360) for `ea4ab21` passed the production check and all 36 compatibility cases. The main browser suite had 308 first-pass successes and one success on retry. The narrow Spanish spelling case found level-switch text at 4.34:1 contrast while the button changed colour.
+- Changed toggle colours together and verified the computed transition properties as well as running the accessibility scan. The French and Spanish spelling cases passed three consecutive runs each locally.
+- 386 unit tests in 37 suites passed. Lint reported 0 errors and 72 warnings. All 12 goals, scheduling and French review browser checks passed. They included an untouched deck, a seen but unattempted word, a dated review and a future card.

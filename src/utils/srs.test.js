@@ -5,8 +5,9 @@ import {
     normalizeGrade,
     isPassingGrade,
     INITIAL_EF,
-    calculateRetentionProbability,
-    getOptimalReviewTime,
+    calculateConceptNextReview,
+    getWeakConcepts,
+    wordReviewStatus,
     getAdaptiveLearningRate,
     holdSuccessfulReview,
     sortByReviewPriority
@@ -89,50 +90,53 @@ describe('SRS Logic', () => {
         });
     });
 
-    describe('calculateRetentionProbability', () => {
-        it('returns high retention for not-yet-due cards', () => {
-            const futureState = {
-                interval: 7,
-                dueDate: Date.now() + 3 * 24 * 60 * 60 * 1000, // 3 days from now
-                ef: 2.5
+    describe('observed reviews', () => {
+        const now = 1800000000000;
+        const day = 86400000;
+        it('distinguishes unseen, scheduled and due words even with older saves',()=>{
+            expect(wordReviewStatus({lastSeen:now},now)).toBe('new');
+            expect(wordReviewStatus({reviewHistory:[{correct:true}]},now)).toBe('due');
+            expect(wordReviewStatus({lastPracticed:now-day},now)).toBe('due');
+            expect(wordReviewStatus({srs:{dueDate:now}},now)).toBe('due');
+            expect(wordReviewStatus({srs:{dueDate:now+1}},now)).toBe('later');
+            expect(wordReviewStatus({nextReview:now+1,srs:{dueDate:0}},now)).toBe('later');
+            expect(wordReviewStatus({nextReview:now-1,snoozeUntil:now+1},now)).toBe('later');
+        });
+        it('sorts by due time even if a recent word had a shorter interval',()=>{
+            const deck = [
+                {id:'later',nextReview:now+1},
+                {id:'new',srs:getInitialState()},
+                {id:'short',srs:{dueDate:now-day,ef:1.4,interval:1}},
+                {id:'old',srs:{dueDate:now-2*day,ef:2.5,interval:29}},
+                {id:'tied',nextReview:now-2*day}
+            ];
+            expect(sortByReviewPriority(deck,now).map(w=>w.id)).toEqual(['old','tied','short','new','later']);
+        });
+        it('does not lengthen an interval just because someone types faster',()=>{
+            const state={interval:10,repetition:3,ef:2.5};
+            expect(calculateNextReview(state,4,{now,responseTimeMs:1000}))
+                .toEqual(calculateNextReview(state,4,{now,responseTimeMs:16000}));
+        });
+        it('keeps the existing grammar steps and ignores early retries for scheduling',()=>{
+            let state=calculateConceptNextReview(null,4,{now});
+            expect(state).toMatchObject({interval:1,attempts:1,correct:1,dueDate:now+day});
+            state=calculateConceptNextReview(state,4,{now:now+200});
+            expect(state).toMatchObject({interval:1,repetition:1,attempts:2,correct:2,dueDate:now+day});
+            for(const interval of [3,7]) {
+                state=calculateConceptNextReview(state,4,{now:state.dueDate+day});
+                expect(state.interval).toBe(interval);
+            }
+            expect(state).not.toHaveProperty('masteryLevel');
+        });
+        it('uses recorded misses and due dates instead of any old mastery bonus',()=>{
+            const data = {
+                a:{attempts:4, correct:4, masteryLevel:0,dueDate:now+1},
+                b:{attempts:5, correct:2, masteryLevel:99,dueDate:now+1},
+                c:{attempts:8, correct:7, masteryLevel:80,dueDate:now},
+                d:{attempts:1, correct:0, masteryLevel:0,dueDate:now-1}
             };
-            const retention = calculateRetentionProbability(futureState);
-            expect(retention).toBeGreaterThan(0.9);
-        });
-
-        it('returns decayed retention for overdue cards', () => {
-            const overdueState = {
-                interval: 1,
-                dueDate: Date.now() - 2 * 24 * 60 * 60 * 1000, // 2 days ago
-                ef: 2.5
-            };
-            const retention = calculateRetentionProbability(overdueState);
-            expect(retention).toBeLessThan(0.9);
-            expect(retention).toBeGreaterThan(0);
-        });
-
-        it('returns 0 for null state', () => {
-            expect(calculateRetentionProbability(null)).toBe(0);
-            expect(calculateRetentionProbability({})).toBe(0);
-        });
-    });
-
-    describe('getOptimalReviewTime', () => {
-        it('returns now for new cards', () => {
-            const newState = { interval: 0, ef: 2.5 };
-            const optimal = getOptimalReviewTime(newState);
-            expect(optimal).toBeLessThanOrEqual(Date.now());
-        });
-
-        it('returns future time for established cards', () => {
-            const state = {
-                interval: 7,
-                dueDate: Date.now(),
-                ef: 2.5
-            };
-            const optimal = getOptimalReviewTime(state);
-            // Optimal review should be somewhere reasonable
-            expect(optimal).toBeGreaterThan(0);
+            expect(getWeakConcepts(data,now).map(c=>c.conceptId)).toEqual(['c','b']);
+            expect(calculateConceptNextReview(data.b,1,{now})).toMatchObject({masteryLevel:99,attempts:6,correct:2});
         });
     });
 

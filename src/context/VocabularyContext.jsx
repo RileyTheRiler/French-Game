@@ -2,7 +2,7 @@ import { legacySlot, validDecks, validVocabulary } from '../utils/legacyStorage'
 import React, { createContext, useContext, useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import { useProgress } from './ProgressContext';
 import { vocabularyList, CATEGORIES, getVocabularyByCategory, getAllCategories } from '../data/vocabulary';
-import { calculateNextReview, getInitialState, holdSuccessfulReview, isPassingGrade, normalizeGrade } from '../utils/srs';
+import { sortByReviewPriority, calculateNextReview, getInitialState, holdSuccessfulReview, isPassingGrade, normalizeGrade } from '../utils/srs';
 import { cacheVocabularyAudio } from '../utils/audio';
 import { playExample, stopExample } from '../learning/courseAudio';
 import { buildPracticeQueue } from '../utils/practiceQueue';
@@ -202,9 +202,10 @@ export const VocabularyProvider = ({ children }) => {
 
     const getDueWords = useCallback(() => {
         const now = Date.now();
-        return vocabularyRef.current
+        const ready = vocabularyRef.current
             .filter(word => (!word.snoozeUntil || word.snoozeUntil <= now) && word.nextReview <= now)
             .sort((a, b) => computePriority(b) - computePriority(a));
+        return sortByReviewPriority(ready,now);
     }, [computePriority]);
 
     const getPracticeQueue = useCallback((mode = 'default', limit) => {

@@ -1,4 +1,4 @@
-import { calculateRetentionProbability } from './srs';
+import { wordReviewStatus } from './srs';
 import { shuffle } from '../learning/model';
 import { GRAMMAR_DRILLS } from '../data/grammar';
 import { generateContextCloze } from '../data/contextClozeData';
@@ -11,8 +11,8 @@ export function makeDailyMix(vocabulary, priority, speed, random = Math.random) 
     const types = shuffle(['translate', 'listen', 'recall'], random);
     let contexts = 0;
     const queue = words.map((word) => {
-        const overdue = calculateRetentionProbability(word.srs) < 0.7;
-        if (overdue && contexts < 2) {
+        const ready = wordReviewStatus(word) !== 'later';
+        if (ready && contexts < 2) {
             const exercise = generateContextCloze(word, 2, random);
             if (exercise) {
                 contexts++;

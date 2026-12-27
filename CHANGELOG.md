@@ -147,3 +147,9 @@
 - Connected both French target controls to the same saved preference and a mission at the chosen band. Retired the comparison of XP with CEFR levels.
 - Repaired the weekly goal save and recovered the specific null value left behind by the earlier dialog. Added an accessible, keyboard-operable dialog with examples of what players can practise at each band.
 - Connected speed and hint preferences to Falling Words. The desktop game shows catches and drops from the current round, including repeat drops. An empty round starts without an accuracy percentage.
+
+## 27 December 2026 · Transparent reminders
+
+- Counted untried French cards separately from previous attempts. Earlier due dates get priority. Daily Mix chooses examples from ready words without estimating a probability of recall.
+- Removed the role of response speed in review dates, and the old recency bonus in selecting grammar to revisit. Preserved prior save fields.
+- Changed light and dark colours together on toggles so that switching practice levels stays readable throughout.

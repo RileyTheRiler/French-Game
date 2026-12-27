@@ -33,3 +33,5 @@ In **Progress**, see first attempts and later answers on different cards per ski
 The original French [vocabulary history](https://french-game-beryl.vercel.app/mastery) shows actual entries, including self-rated cards. The [practice plan](https://french-game-beryl.vercel.app/learn) can open a set of flashcards for a single topic. Both work with older French saves.
 
 In the [French collection](https://french-game-beryl.vercel.app/french), set **Target CEFR** and open the French mission below it. The game keeps your target separate from your XP level and your selected practice band. Use **Set goals** to change Falling Words speed and optional hints.
+
+At the French collection’s **Next Best Actions** heading, **due** counts scheduled reviews and **new** means cards available for a first attempt. The game still includes both kinds in Study. Seeing a word without answering it leaves it new.

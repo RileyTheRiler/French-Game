@@ -1,3 +1,4 @@
+import { calculateConceptNextReview, getWeakConcepts } from '../utils/srs';
 import { fillMissing, legacySlot, restoreProgress } from '../utils/legacyStorage';
 import { useLegacyState } from '../hooks/useLegacyState';
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
@@ -663,60 +664,20 @@ export const ProgressProvider = ({ children }) => {
         });
     }, []);
 
-    const logConceptAttempt = useCallback((conceptId, isCorrect, responseTimeMs = 0) => {
-        setStats(prev => {
-            const currentConcept = prev.conceptMastery?.[conceptId] || {
-                interval: 0, repetition: 0, ef: 2.5, dueDate: 0, attempts: 0, correct: 0, lastPracticed: null, masteryLevel: 0
-            };
-            const grade = isCorrect ? (responseTimeMs < 3000 ? 5 : 4) : 1;
-            const attempts = currentConcept.attempts + 1;
-            const correct = currentConcept.correct + (isCorrect ? 1 : 0);
-            let { interval, repetition, ef } = currentConcept;
-            if (isCorrect) {
-                if (repetition === 0) interval = 1;
-                else if (repetition === 1) interval = 3;
-                else if (repetition === 2) interval = 7;
-                else interval = Math.round(interval * ef * 0.9);
-                repetition += 1;
-            } else {
-                repetition = 0;
-                interval = 1;
-            }
-            ef = ef + (0.1 - (5 - grade) * (0.08 + (5 - grade) * 0.02));
-            if (ef < 1.3) ef = 1.3;
-            const accuracy = attempts > 0 ? correct / attempts : 0;
-            const recencyBonus = repetition >= 3 ? 20 : repetition * 5;
-            const masteryLevel = Math.min(100, Math.round(accuracy * 80 + recencyBonus));
-            const DAY_MS = 24 * 60 * 60 * 1000;
-            return {
-                ...prev,
-                conceptMastery: {
-                    ...prev.conceptMastery,
-                    [conceptId]: {
-                        interval, repetition, ef, dueDate: Date.now() + interval * DAY_MS, attempts, correct, lastPracticed: Date.now(), masteryLevel
-                    }
-                },
-                updatedAt: Date.now()
-            };
-        });
+    const logConceptAttempt = useCallback((conceptId, isCorrect) => {
+        const now = Date.now();
+        setStats(prev => ({
+            ...prev,
+            conceptMastery: {
+                ...prev.conceptMastery,
+                [conceptId]: calculateConceptNextReview(prev.conceptMastery?.[conceptId], isCorrect ? 4 : 1, { now })
+            },
+            updatedAt: now
+        }));
     }, []);
 
-    const getWeakConceptsList = useCallback(() => {
-        const conceptMastery = stats.conceptMastery || {};
-        const weakConcepts = [];
-        const now = Date.now();
-        const masteryThreshold = 70;
-        for (const [conceptId, state] of Object.entries(conceptMastery)) {
-            if (!state) continue;
-            const isWeak = state.masteryLevel < masteryThreshold;
-            const isOverdue = state.dueDate && now > state.dueDate;
-            const hasEnoughData = state.attempts >= 3;
-            if ((isWeak || isOverdue) && hasEnoughData) {
-                weakConcepts.push({ conceptId, ...state, isOverdue });
-            }
-        }
-        return weakConcepts.sort((a, b) => a.masteryLevel - b.masteryLevel);
-    }, [stats.conceptMastery]);
+    const getWeakConceptsList = useCallback(() => getWeakConcepts(stats.conceptMastery)
+        .map(({ conceptId, state, isOverdue }) => ({ conceptId, ...state, isOverdue })), [stats.conceptMastery]);
 
     const setLearningProfile = useCallback((profile) => {
         setStats(prev => ({
