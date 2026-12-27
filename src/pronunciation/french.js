@@ -35,6 +35,15 @@ const preferred = {
     // or ambiguous in the compiled lexicon.
     sophie:'sɔfi', jacques:'ʒak', camille:'kamij', dupont:'dypɔ̃', antoine:'ɑ̃twan', moreau:'mɔʁo',
     incluent:'ɛ̃kly', recontacterons:'ʁəkɔ̃taktəʁɔ̃', montréal:'mɔ̃ʁeal',
+    // Words and inflections from the original timed challenges.
+    régional:'ʁeʒjɔnal', panneau:'pano', ouvrez:'uvʁe', renseignements:'ʁɑ̃sɛɲəmɑ̃', quarante:'kaʁɑ̃t', chauffeur:'ʃofœʁ',
+    renouveler:'ʁənuvəle', samu:'samy', devez:'dəve', déchargé:'deʃaʁʒe', vôtre:'votʁ',
+    choisissez:'ʃwazise', avignon:'aviɲɔ̃', covoiturage:'kɔvwatyʁaʒ', durée:'dyʁe', réservez:'ʁezɛʁve',
+    consulte:'kɔ̃sylt', voie:'vwa', monte:'mɔ̃t', directement:'diʁɛktəmɑ̃', composte:'kɔ̃pɔst',
+    composté:'kɔ̃pɔste', termine:'tɛʁmin', valide:'valid', reconstituez:'ʁəkɔ̃stitɥe', faits:'fɛ',
+    déclarations:'deklaʁasjɔ̃', témoins:'temwɛ̃', racontent:'ʁakɔ̃t', déclenchement:'deklɑ̃ʃəmɑ̃',
+    relis:'ʁəli', brisée:'bʁize', événement:'evɛnmɑ̃', bris:'bʁi', sonnerie:'sɔnəʁi', reconstitué:'ʁəkɔ̃stitɥe',
+    chronologie:'kʁɔnɔlɔʒi',
     france:'fʁɑ̃s', euro:'øʁo', euros:'øʁo', texte:'tɛkst', fera:'fəʁa', ferai:'fəʁe', feront:'fəʁɔ̃',
     enverra:'ɑ̃vɛʁa', rappellerai:'ʁapɛlʁe', tous:'tus', marc:'maʁk', semaines:'səmɛn',
     adam:'adɑ̃', aline:'alin', bienvenue:'bjɛ̃vəny', buttes:'byt', chaumont:'ʃomɔ̃',
