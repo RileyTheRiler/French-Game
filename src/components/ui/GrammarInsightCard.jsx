@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { Lightbulb, ChevronDown, ChevronUp, ExternalLink, BookOpen, AlertTriangle } from 'lucide-react';
 import { FrenchTerms } from '../FrenchForm';
 import Words from '../../pronunciation/Words';
@@ -21,6 +21,7 @@ const GrammarInsightCard = ({
     className = ''
 }) => {
     const [isExpanded, setIsExpanded] = useState(!compact);
+    const reduced = useReducedMotion();
 
     if (!tip) return null;
 
@@ -80,10 +81,10 @@ const GrammarInsightCard = ({
                 <AnimatePresence>
                     {isExpanded && (
                         <motion.div
-                            initial={compact ? { height: 0, opacity: 0 } : false}
-                            animate={{ height: 'auto', opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.2 }}
+                            initial={compact && !reduced ? { height: 0 } : false}
+                            animate={{ height: 'auto' }}
+                            exit={reduced ? undefined : { height: 0 }}
+                            transition={{ duration: reduced ? 0 : 0.2 }}
                         >
                             <div className="px-4 pb-4 space-y-4">
                                 {/* Main Rule */}

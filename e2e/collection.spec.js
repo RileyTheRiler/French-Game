@@ -54,9 +54,15 @@ test('phone controls lead to the original menu and bilingual world', async ({ pa
     }
     await page.getByRole('link', { name: 'Falling Words' }).click();
     await expect(page.getByRole('textbox')).toBeInViewport();
-    for (const name of ['Listen then Type', 'Toggle Challenge mode']) {
-        await expect(page.getByRole('button', { name })).toBeInViewport({ ratio: 1 });
-    }
+    const timed = page.getByRole('button', { name: 'Time Attack · switch to Zen Mode', exact: true });
+    const untimed = page.getByRole('button', { name: 'Zen Mode · switch to Time Attack', exact: true });
+    await expect(page.getByRole('button', { name: 'Listen then Type' })).toBeInViewport({ ratio: 1 });
+    await expect(timed).toBeInViewport({ ratio: 1 });
+    await timed.click();
+    await expect(untimed).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole('timer')).toHaveCount(0);
+    await untimed.click();
+    await expect(page.getByRole('timer')).toBeInViewport({ ratio: 1 });
     await page.getByRole('button', { name: /Go back/ }).click();
     await expect(page).toHaveURL(/\/french$/);
     await page.getByRole('link', { name: 'World' }).click();

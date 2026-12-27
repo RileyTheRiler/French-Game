@@ -40,6 +40,14 @@
 - [ ] P2 · Check install, audio permissions and real microphone playback on physical iOS and Android phones.
 - [ ] P2 · Expand independent bilingual editorial review and learner testing.
 
+## Evidence and measurement
+
+- [x] P0 · Repair the mobile timed mode check and keep grammar explanations readable while opening.
+- [ ] P1 · Map learning claims to evidence and name the parts that still need a learner study.
+- [ ] P1 · Separate answers chosen from options, independent production and delayed performance.
+- [ ] P1 · Give learners a way to try familiar language in another situation.
+- [ ] P2 · Check retention and transfer on an unseen task with consenting learners.
+
 ## Playable
 - [x] Separate learner profiles, placement, recent evidence, weak skills, mixed practice and scheduled recall.
 - [x] 24 situations per language across A1–C2 with 14 practice modes, story paths and free practice.

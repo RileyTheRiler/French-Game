@@ -117,3 +117,7 @@
 ## B1 restaurant exchange
 
 - Changed *Je aimerais* to *J’aimerais* in the completed sentence about milk in a dish. Replaced the spoken model and added a check for French elision. Tests now require audio for the completed grammar, verb and correction prompts in both courses.
+
+## French accessibility follow-up
+
+- Keep grammar explanations readable while their panel opens. Check both timer modes on a phone and the return to the bilingual game.

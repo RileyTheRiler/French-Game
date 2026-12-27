@@ -280,3 +280,9 @@ Vercel marked preview 8882368482 and Production 8882384479 successful for `1983d
 - Confirmed that the server returned the same corrected pack as the file used for validation. The home page, verb workshop, A1 story, restaurant mission, café listening scene and French Falling Words accepted direct requests.
 - All four offline browser checks passed again after replacing the recording. They covered installing the shell, using both starter voices and progress offline, downloading the additional recordings, resuming the interrupted Spanish download, and playing and removing a single French review topic.
 - The [latest main run](https://github.com/RileyTheRiler/French-Game/actions/workflows/ci.yml?query=branch%3Amain) records the final deployment result. The production step checks Vercel’s status and the public site’s `/release.json` against the workflow commit before repeating the playthrough. The browser compatibility step uses Chromium and WebKit phone settings and desktop Firefox.
+
+### Phone controls and grammar contrast
+
+- [Run 52157381611](https://github.com/RileyTheRiler/French-Game/actions/runs/52157381611) for `eb10714` passed lint and unit tests. Of the Chromium browser checks, 285 passed directly, one passed on retry and one failed. The later workflow steps were skipped. Vercel reported successful deployment 8886752948 independently.
+- The 360 px phone test expected the obsolete name “Toggle Challenge mode”. It now checks the full visible area of both labels, switches to untimed play and back and verifies the clock in each mode. The intermittent grammar failure was a 3.71 to 1 contrast reading while text faded in. Kept the text opaque and respected reduced motion.
+- On the new cloud computer the saved setup installed 596 packages with Node 20.20.2 and npm 10.9.11. Both targeted tests passed three consecutive times in system Chromium. Targeted lint passed.
