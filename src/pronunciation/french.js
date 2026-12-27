@@ -80,6 +80,7 @@ const preferred = {
     sûre:'syʁ', sœurs:'sœʁ', tait:'tɛ', vaut:'vo', zoé:'zoe', divergent:'divɛʁʒ', souviennent:'suvjɛn',
     viennent:'vjɛn', tiennent:'tjɛn', reviennent:'ʁəvjɛn', vis:'vi', faisons:'fəzɔ̃', faisait:'fəzɛ',
     faisais:'fəzɛ', faisiez:'fəzje', faisions:'fəzjɔ̃', faisaient:'fəzɛ', faisant:'fəzɑ̃',
+    françaises:'fʁɑ̃sɛz', tutoie:'tytwa',
     jolie:'ʒɔli', bel:'bɛl', vieil:'vjɛj', heureuse:'øʁøz', feras:'fəʁa', ferez:'fəʁe',
     aimerai:'ɛməʁe', finirai:'finiʁe', serai:'səʁe', aurai:'oʁe', aurons:'oʁɔ̃', auront:'oʁɔ̃', aurez:'oʁe',
     j: 'ʒ', l: 'l', m: 'm', n: 'n', t: 't', s: 's', d: 'd', c: 's', qu: 'k',

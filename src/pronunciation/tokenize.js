@@ -40,6 +40,7 @@ export function liaisonSound(word, next) {
     // In “vous et Marie” or “chez vous avec …”, vous is a stressed pronoun.
     if (/^(nous|vous|elles)$/.test(lower) && /^(et|avec)$/.test(neighbour)) return;
     if (lower === 'quand' || (lower === 'comment' && /^allez(?:[-‐‑]vous)?$/.test(neighbour))) return 't';
+    if (lower === 'grand' && neighbour === 'homme') return 't';
     if (lower === 'neuf' && /^(heures?|ans?)$/.test(neighbour)) return 'v';
     if (/^(les|mes|tes|ses|ces|des|nos|vos|aux|leurs|deux|trois|ils|elles|nous|vous|très)$/.test(lower)) return 'z';
     if (/^(on|en|un|mon|ton|son)$/.test(lower)) return 'n';

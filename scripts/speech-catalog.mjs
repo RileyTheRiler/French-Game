@@ -6,7 +6,7 @@ import { verbLines } from '../src/data/verbData.js';
 import { replyLines } from '../src/learning/data/sceneReplies.js';
 import { sceneLines } from "../src/data/scene.js";
 import { escenas } from "../src/data/scenesEs.js";
-import { collectionLines, tracingLines, immersionLines } from '../src/data/collectionLines.js';
+import { collectionLines, tracingLines, immersionLines, sentenceLines } from '../src/data/collectionLines.js';
 import { DICTATION_SENTENCES } from '../src/data/dictationSentences.js';
 import { regionalLines } from '../src/data/regionData.js';
 import { survivalLines } from '../src/data/survivalScenarios.js';
@@ -130,6 +130,12 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     }
     if (lang==='fr') {
         add(...verbLines(), ...agreementLines());
+        appendBatch();
+        add(...endings);
+        appendBatch();
+    }
+    if (lang==='fr') {
+        add(...sentenceLines());
         appendBatch();
         add(...endings);
         appendBatch();

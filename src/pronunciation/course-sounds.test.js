@@ -3,7 +3,7 @@ import { verbLines } from '../data/verbData';
 import { replyLines } from '../learning/data/sceneReplies';
 import { sceneLines } from "../data/scene";
 import { escenas } from "../data/scenesEs";
-import { collectionLines, tracingLines, immersionLines } from '../data/collectionLines';
+import { collectionLines, tracingLines, immersionLines, sentenceLines } from '../data/collectionLines';
 import { DICTATION_SENTENCES } from '../data/dictationSentences';
 import { regionalLines } from '../data/regionData';
 import { survivalLines } from '../data/survivalScenarios';
@@ -26,7 +26,7 @@ describe('in-course sound coverage', () => {
                 ...(!card.options || card.targetOptions ? [card.answer,...(card.also??[])] : []),
                 ...(card.paths?.flatMap(path=>path.slice(0,2)) ?? [])
             ]);
-            if(lang==='fr') text.push(...verbLines(), ...agreementLines(), ...collectionLines(),...tracingLines(),...immersionLines(),...DICTATION_SENTENCES.map(item=>item.text),...regionalLines(),...survivalLines(),...freeChatLines());
+            if(lang==='fr') text.push(...verbLines(), ...agreementLines(), ...sentenceLines(), ...collectionLines(),...tracingLines(),...immersionLines(),...DICTATION_SENTENCES.map(item=>item.text),...regionalLines(),...survivalLines(),...freeChatLines());
             text.push(...replyLines(lang));
             if (lang==="es") text.push(...sceneLines(escenas));
             text.push(...birdLines(lang),...signs[lang],...townLines(lang), ...errands.flatMap(task=>task[lang]));

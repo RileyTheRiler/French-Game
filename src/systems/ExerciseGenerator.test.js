@@ -1,8 +1,37 @@
 import { describe, it, expect, vi } from 'vitest';
-import { sentences, generateCloze, generateSentenceBuilder, generateErrorSpotting } from './ExerciseGenerator';
+import { DRILL_CATEGORIES, GRAMMAR_DRILLS, GRAMMAR_TIPS, grammarExamples } from '../data/grammar';
+import { sentenceRound, sentences, generateCloze, generateSentenceBuilder, generateErrorSpotting } from './ExerciseGenerator';
 import { corrections } from '../data/frenchPhrases';
 
 describe('French practice material', () => {
+    it('keeps five distinct, playable prompts in every short round', () => {
+        for(const mode of ['builder','cloze','error_spotting']) for (const level of [1,2,3]) {
+            const items=sentenceRound(mode,level);
+            expect(items).toHaveLength(5);
+            expect(new Set(items.map(item=>item.id || item.translation)).size).toBe(5);
+        }
+        for (const sentence of sentences) {
+            expect(sentences.filter(other=>other.english===sentence.english)).toHaveLength(1);
+        }
+    });
+    it('links all grammar prompts to one answer, a rule and a spoken model', () => {
+        expect(GRAMMAR_DRILLS).toHaveLength(22);
+        expect(new Set(GRAMMAR_DRILLS.map(d=>d.id))).toEqual(new Set(Object.keys(grammarExamples)));
+        for (const d of GRAMMAR_DRILLS) {
+            expect(DRILL_CATEGORIES[d.category]).toBeDefined();
+            expect(GRAMMAR_TIPS.find(t=>t.id===d.tip)?.content.length).toBeGreaterThan(30);
+            expect(d.options).toContain(d.answer);
+            expect(new Set(d.options).size).toBe(d.options.length);
+            const [french, english, rule] = grammarExamples[d.id];
+            expect(english.length).toBeGreaterThan(4);
+            expect(rule.length).toBeGreaterThan(14);
+            if (d.prompt.includes('___')) {
+                const terms=d.answer.split('...');
+                expect(d.prompt.split(' (')[0].replace(/___/g,()=>terms.shift())).toBe(french);
+                expect(terms).toHaveLength(0);
+            }
+        }
+    });
     it('resolves every slot and retains all original scenarios', () => {
         expect(new Set(sentences.map(s => s.id)).size).toBe(30);
         for (const sentence of sentences) {
@@ -25,6 +54,7 @@ describe('French practice material', () => {
                 }));
                 const puzzle = generateSentenceBuilder(3);
                 expect(puzzle.tokens.map(t => t.text).join(' ')).toBe(puzzle.targetFrench);
+                expect(puzzle.tokens.every(token => /\p{L}/u.test(token.text))).toBe(true);
                 expect(puzzle.scrambled).not.toEqual(puzzle.tokens);
                 expect(new Set(puzzle.scrambled)).toEqual(new Set(puzzle.tokens));
             }
