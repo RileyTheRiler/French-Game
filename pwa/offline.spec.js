@@ -160,3 +160,47 @@ test('Spanish audio resumes after a network interruption, including consonant co
     await page.locator('.contrast-option').first().click();
     await expect(page.locator('.contrast-example[data-target=true] mark')).toBeVisible();
 });
+
+test('save just one French review topic, play words, examples and tapped sounds offline, then remove it',async({page,context})=>{
+    test.setTimeout(90_000);
+    await install(page);
+    const topic = page.getByLabel('Topic',{exact:true});
+    const save=page.getByRole('button',{name:'Download for offline use'});
+    const remove=page.getByRole('button',{name:'Remove offline pack'});
+    await page.goto('/study-session');
+    await topic.selectOption('numbers');
+    await save.click();
+    await expect(remove).toBeVisible({timeout:25000});
+    await page.getByLabel('CEFR Level').selectOption('A1');
+    await expect(remove).toBeEnabled();
+    await expect(topic).toBeEnabled();
+    const summary = await page.evaluate(async()=>{
+        const topic=await caches.open('lingolift-topic-fr-numbers');
+        const keys=await topic.keys();
+        const responses=await Promise.all(keys.map(key=>topic.match(key)));
+        return [keys.length,responses.every(response=>response.headers.get('content-type')==='audio/mpeg')];
+    });
+    expect(summary[0]).toBeGreaterThan(20);
+    expect(summary[1]).toBe(true);
+    await context.setOffline(true);
+    await page.reload();
+    await topic.selectOption('numbers');
+    await expect(remove).toBeVisible();
+    for(let i=0;i<10;i++){
+        await page.getByRole('button',{name:/Hear pronunciation for/}).click();
+        await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(i*2+1);
+        await page.getByRole('button',{name:'Reveal translation'}).click();
+        await page.getByRole('button',{name:'Listen to example'}).click();
+        await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(i*2+2);
+        if(i===9) break;
+        await page.getByRole('button',{name:'Good',exact:true}).click();
+    }
+    await page.locator('#flashcard-container p [data-pronounce]').last().click();
+    await page.getByRole('dialog').getByRole('button',{name:'Slowly'}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(21);
+    await page.keyboard.press('Escape');
+    await remove.click();
+    await expect(save).toBeEnabled();
+    expect(await page.evaluate(()=>caches.has('lingolift-topic-fr-numbers'))).toBe(false);
+    expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('frenchApp_vocab')).filter(w=>w.reviewHistory?.length).length)).toBe(9);
+});

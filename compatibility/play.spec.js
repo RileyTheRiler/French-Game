@@ -142,3 +142,30 @@ test('play a French challenge and revisit the regional, memory and dictation con
     await expect(page.getByRole('textbox')).toBeEditable();
     await fits(page);
 });
+
+test('read a French passage, inspect a translation, answer a question and flip a review card',async({page})=>{
+    await page.goto('/reading-room');
+    await press(page.locator('main button').filter({hasText:'Le petit lapin blanc'}));
+    const word=page.locator('[data-passage] [data-pronounce=lapin]');
+    await press(word);
+    const help=page.getByRole('dialog',{name:'Pronunciation of lapin'});
+    await expect(help).toContainText('rabbit');
+    await expect(help).toContainText('/lapɛ̃/');
+    await press(button(help,'Next word'));
+    await expect(page.getByRole('dialog')).toContainText('white');
+    await press(button(page,'Close pronunciation'));
+    await press(button(page,'Check understanding'));
+    await press(button(page,'Noir'));
+    await press(button(page,'Try again'));
+    await press(button(page,'Blanc'));
+    await press(button(page,'Next question'));
+    await expect(page.locator('main h2')).toHaveText('Question 2 of 2');
+    await fits(page);
+    await page.goto('/game/flashcards');
+    await press(page.locator('#flashcard-container h2 [data-pronounce]').first());
+    await press(button(page,'Close pronunciation'));
+    await press(button(page,'Reveal translation'));
+    await fits(page);
+    await press(button(page,'Good'));
+    await expect(page.locator('header')).toContainText('2 / 10');
+});
