@@ -107,6 +107,12 @@ def short_vowel_word(lang, text):
 # (dos, rythme) or choose a different sense of a word. Correct the phoneme
 # sequence, leaving the model's phrase breaks and surrounding words intact.
 FR_SOUNDS = {
+    # French readings of regional names. Some otherwise switch to English.
+    "wˈɪnstʌb": "vinʃtˈub", "kˈuːaɪnamˈan": "kwˈiɲ amˈan", "kuʒɛlˈɔpf": "kuɡəlˈɔpf",
+    "flaməkyˈɛʃ": "flamkˈœʃ", "baɛkəˈɔf": "bɛkəˈɔf", "ʃnˈap": "ʃnˈaps",
+    "ˈokoəniɡzbˈuʁ": "ˈo kœniɡsbˈuʁ", "kɛ̃pˈe": "kɛ̃pˈɛʁ",
+    "ʃˈɑ̃elizˈe": "ʃˈɑ̃z elizˈe", "sˈɛ̃emiljˈɔ̃": "sˈɛ̃t emiljˈɔ̃",
+    "deɡˈœ̃n isˈi": "deɡˈœ̃ isˈi", "kanlˈez a la- bulɑ̃ʒʁˈi": "kanlˈe a la- bulɑ̃ʒʁˈi",
     "ɹˈɪθm": "ʁˈitm", "dˈɒs": "dˈo", "mˈɑːkɪtɪŋ": "maʁkətˈiŋ", "dʒˈʊəɹi": "ʒyʁˈi",
     "stˈeɪkfʁˈit": "stˈɛkfʁˈit", "ˈiːmeɪl": "imˈɛl", "stɹˈɛs": "stʁˈɛs",
     "nunˈuʁ": "nunˈuʁs", "kɔ̃tʁəzˈɛn": "kɔ̃tʁəsˈɑ̃s", "kɔ̃vˈɛ̃k": "kɔ̃vˈɛ̃",
@@ -131,6 +137,8 @@ def french_reading(text, phonemes):
     for source, target in FR_SOUNDS.items():
         value = value.replace(source, target)
     # A sentence-final plus can be affirmative or negative in this course.
+    if text.lower().endswith("raz"):
+        value = value.replace("ʁˈaz", "ʁˈa")
     if re.search(r"(en plus|un peu plus|éclaire plus|dites-m'en plus)\b", text, flags=re.I):
         value = re.sub(r"plˈy(?=[.,!])", "plˈys", value)
     return list(value)

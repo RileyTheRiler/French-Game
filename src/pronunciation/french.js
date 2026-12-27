@@ -35,6 +35,17 @@ const preferred = {
     // or ambiguous in the compiled lexicon.
     sophie:'sɔfi', jacques:'ʒak', camille:'kamij', dupont:'dypɔ̃', antoine:'ɑ̃twan', moreau:'mɔʁo',
     incluent:'ɛ̃kly', recontacterons:'ʁəkɔ̃taktəʁɔ̃', montréal:'mɔ̃ʁeal',
+    // Common French readings for dictation and the six regional visits.
+    thomas:'tɔma', eiffel:'ɛfɛl', louvre:'luvʁ', élysées:'elize', bobo:'bobo', désigne:'deziɲ', nutella:'nytɛla',
+    provence:'pʁɔvɑ̃s', marseille:'maʁsɛj', lavande:'lavɑ̃d', cagole:'kagɔl', insultant:'ɛ̃syltɑ̃', dégun:'degœ̃',
+    noires:'nwaʁ', rouvrez:'ʁuvʁe', lentement:'lɑ̃tmɑ̃', boisson:'bwasɔ̃',
+    bretagne:'bʁətaɲ', pointe:'pwɛ̃t', raz:'ʁa', alignements:'aliɲmɑ̃', carnac:'kaʁnak', malo:'malo',
+    cathédrale:'katedʁal', quimper:'kɛ̃pɛʁ', fest:'fɛst', noz:'nɔz', kouign:'kwiɲ', amann:'aman',
+    alsace:'alzas', strasbourg:'stʁazbuʁ', colmar:'kɔlmaʁ', kœnigsbourg:'kœnigsbuʁ', hopla:'ɔpla',
+    partage:'paʁtaʒ', alsacien:'alzasjɛ̃', village:'vilaʒ', loire:'lwaʁ', orléans:'ɔʁleɑ̃', chambord:'ʃɑ̃bɔʁ',
+    chenonceau:'ʃənɔ̃so', amboise:'ɑ̃bwaz', tuffeau:'tyfo', tatin:'tatɛ̃', cave:'kav', pilat:'pila',
+    émilion:'emiljɔ̃', chocolatine:'ʃɔkɔlatin', chocolatines:'ʃɔkɔlatin', produits:'pʁɔdɥi', baignade:'bɛɲad',
+    surveillée:'syʁvɛje',
     // Words and inflections from the original timed challenges.
     régional:'ʁeʒjɔnal', panneau:'pano', ouvrez:'uvʁe', renseignements:'ʁɑ̃sɛɲəmɑ̃', quarante:'kaʁɑ̃t', chauffeur:'ʃofœʁ',
     renouveler:'ʁənuvəle', samu:'samy', devez:'dəve', déchargé:'deʃaʁʒe', vôtre:'votʁ',
@@ -121,6 +132,8 @@ function compoundForm(word, before, after, base) {
     if (after && /^(?:il|ils|elle|elles|on|être)$/.test(after) && /t$/.test(word)) {
         if (base && !base.endsWith('t')) return base + 't';
     }
+    if (word === 'champs' && after === 'élysées') return 'ʃɑ̃z';
+    if (word === 'saint' && after === 'émilion') return 'sɛ̃t';
     if (word === 'sous' && after === 'entendu') return 'suz';
     if (word === 'puis' && after === 'je') return 'pɥi';
     if (word === 'je' && before === 'puis') return 'ʒ';
@@ -136,6 +149,12 @@ const invalidVariants = new Set(['euro','euros','texte','fera','ferai','feront',
 // In loanwords and initialisms a spelling may have a unique correspondence.
 // Keep these localized to the word, without changing the general aligner.
 const specialSpellings = {
+    alcool: [['a','a'],['l','l'],['c','k'],['oo','ɔ'],['l','l']],
+    moelle: [['m','m'],['oe','wa'],['ll','l'],['e','']],
+    winstub: [['w','v'],['i','i'],['n','n'],['s','ʃ'],['t','t'],['u','u'],['b','b']],
+    flammekueche: [['f','f'],['l','l'],['a','a'],['mm','m'],['e',''],['k','k'],['ue','œ'],['ch','ʃ'],['e','']],
+    baeckeoffe: [['b','b'],['ae','ɛ'],['ck','k'],['e','ə'],['o','ɔ'],['ff','f'],['e','']],
+    kougelhopf: [['k','k'],['ou','u'],['g','g'],['e','ə'],['l','l'],['h',''],['o','ɔ'],['p','p'],['f','f']],
     tgv: [['t','te'],['g','ʒe'],['v','ve']],
     email: [['e','i'],['m','m'],['ai','ɛ'],['l','l']],
     steak: [['s','s'],['t','t'],['ea','ɛ'],['k','k']],

@@ -1,319 +1,189 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, Book, Utensils, Lightbulb, MapPin, Volume2, CheckCircle } from 'lucide-react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Book, Utensils, Lightbulb, MapPin, CheckCircle } from 'lucide-react';
 import { useProgress } from '../../context/ProgressContext';
 import { GameLayout } from '../layout/GameLayout';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
+import { stopExample } from '../../learning/courseAudio';
+import FrenchAudioButton from '../FrenchAudioButton';
+import Words from '../../pronunciation/Words';
 import SoundManager from '../../utils/SoundManager';
 
-const TABS = [
-    { id: 'dialect', label: 'Dialect', icon: Book },
-    { id: 'cuisine', label: 'Cuisine', icon: Utensils },
-    { id: 'culture', label: 'Culture', icon: Lightbulb }
+const tabs = [
+    { id: 'dialect', label: 'Local words', icon: Book, field: 'dialectWords' },
+    { id: 'cuisine', label: 'Cuisine', icon: Utensils, field: 'cuisineVocabulary' },
+    { id: 'culture', label: 'Culture', icon: Lightbulb, field: 'culturalTips' }
 ];
 
-const RegionExplorer = ({ region, onBack }) => {
-    const { addXP, updateRegionProgress } = useProgress();
-    const [activeTab, setActiveTab] = useState('dialect');
-    const [learnedItems, setLearnedItems] = useState(new Set());
-    const [selectedWord, setSelectedWord] = useState(null);
-    const [showQuiz, setShowQuiz] = useState(false);
-
-    const markAsLearned = (itemId) => {
-        if (!learnedItems.has(itemId)) {
-            const newLearned = new Set(learnedItems);
-            newLearned.add(itemId);
-            setLearnedItems(newLearned);
-            addXP(10);
-            SoundManager.playMatch();
-
-            // Update region progress
-            const totalItems = region.dialectWords.length + region.cuisineVocabulary.length + region.culturalTips.length;
-            const progress = Math.round((newLearned.size / totalItems) * 100);
-            updateRegionProgress?.(region.id, progress);
-        }
-    };
-
-    const speakWord = (text) => {
-        if ('speechSynthesis' in window) {
-            const utterance = new SpeechSynthesisUtterance(text);
-            utterance.lang = 'fr-FR';
-            utterance.rate = 0.8;
-            speechSynthesis.speak(utterance);
-        }
-    };
-
-    const renderDialectContent = () => (
-        <div className="space-y-4">
-            <p className="text-slate-300 mb-4">
-                Learn regional expressions unique to {region.name}
-            </p>
-
-            <div className="grid gap-3">
-                {region.dialectWords.map((word, idx) => {
-                    const itemId = `dialect-${idx}`;
-                    const isLearned = learnedItems.has(itemId);
-
-                    return (
-                        <motion.div
-                            key={idx}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: idx * 0.1 }}
-                        >
-                            <Card
-                                className={`p-4 transition-all ${isLearned
-                                        ? 'bg-emerald-900/30 border-emerald-500/30'
-                                        : 'bg-slate-800/60 hover:bg-slate-700/60'
-                                    }`}
-                            >
-                                <div className="flex items-start justify-between">
-                                    <div className="flex-1">
-                                        <div className="flex items-center gap-2 mb-1">
-                                            <h4 className="font-bold text-lg text-white">{word.word}</h4>
-                                            <Button
-                                                variant="ghost"
-                                                size="sm"
-                                                onClick={() => speakWord(word.word)}
-                                                className="p-1 h-auto"
-                                            >
-                                                <Volume2 size={16} className="text-indigo-400" />
-                                            </Button>
-                                            {isLearned && (
-                                                <CheckCircle className="text-emerald-400" size={16} />
-                                            )}
-                                        </div>
-                                        <p className="text-slate-400 text-sm">{word.meaning}</p>
-                                        <p className="text-indigo-300 text-sm mt-2 italic">"{word.example}"</p>
-                                    </div>
-
-                                    {!isLearned && (
-                                        <Button
-                                            size="sm"
-                                            variant="outline"
-                                            onClick={() => markAsLearned(itemId)}
-                                            className="shrink-0"
-                                        >
-                                            Mark Learned
-                                        </Button>
-                                    )}
-                                </div>
-                            </Card>
-                        </motion.div>
-                    );
-                })}
+function Phrase({ text, meaning, main = false }) {
+    return (
+        <div className="flex gap-2 items-center justify-between">
+            <div className="min-w-0">
+                <p className={main ? 'font-bold text-xl text-teal-200' : 'text-base text-white'}>
+                    <Words>{text}</Words>
+                </p>
+                {meaning && <p className="text-sm text-slate-300">{meaning}</p>}
             </div>
+            <FrenchAudioButton text={text} label={`Listen to ${text}`} />
         </div>
     );
+}
 
-    const renderCuisineContent = () => (
-        <div className="space-y-4">
-            <p className="text-slate-300 mb-4">
-                Discover the flavors and food vocabulary of {region.name}
-            </p>
-
-            <div className="grid gap-4">
-                {region.cuisineVocabulary.map((dish, idx) => {
-                    const itemId = `cuisine-${idx}`;
-                    const isLearned = learnedItems.has(itemId);
-
-                    return (
-                        <motion.div
-                            key={idx}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: idx * 0.1 }}
-                        >
-                            <Card
-                                className={`p-5 ${isLearned
-                                        ? 'bg-emerald-900/30 border-emerald-500/30'
-                                        : 'bg-slate-800/60'
-                                    }`}
-                            >
-                                <div className="flex items-start justify-between mb-3">
-                                    <div>
-                                        <h4 className="font-bold text-xl text-white flex items-center gap-2">
-                                            🍽️ {dish.dish}
-                                            {isLearned && <CheckCircle className="text-emerald-400" size={18} />}
-                                        </h4>
-                                        <p className="text-slate-400">{dish.description}</p>
-                                    </div>
-                                </div>
-
-                                <div className="flex flex-wrap gap-2 mt-3">
-                                    {dish.vocabulary.map((vocab, vIdx) => (
-                                        <Badge
-                                            key={vIdx}
-                                            variant="outline"
-                                            className="border-amber-500/30 text-amber-300 cursor-pointer hover:bg-amber-500/20"
-                                            onClick={() => speakWord(vocab)}
-                                        >
-                                            {vocab}
-                                        </Badge>
-                                    ))}
-                                </div>
-
-                                {!isLearned && (
-                                    <Button
-                                        size="sm"
-                                        variant="outline"
-                                        onClick={() => markAsLearned(itemId)}
-                                        className="mt-4"
-                                    >
-                                        Mark as Learned
-                                    </Button>
-                                )}
-                            </Card>
-                        </motion.div>
-                    );
-                })}
-            </div>
-        </div>
-    );
-
-    const renderCultureContent = () => (
-        <div className="space-y-4">
-            <p className="text-slate-300 mb-4">
-                Essential cultural tips for visiting {region.name}
-            </p>
-
-            <div className="grid gap-4">
-                {region.culturalTips.map((tip, idx) => {
-                    const itemId = `culture-${idx}`;
-                    const isLearned = learnedItems.has(itemId);
-
-                    return (
-                        <motion.div
-                            key={idx}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: idx * 0.1 }}
-                        >
-                            <Card
-                                className={`p-5 ${isLearned
-                                        ? 'bg-emerald-900/30 border-emerald-500/30'
-                                        : 'bg-gradient-to-br from-indigo-900/30 to-purple-900/30 border-indigo-500/20'
-                                    }`}
-                            >
-                                <div className="flex items-start gap-3">
-                                    <div className="p-2 bg-indigo-500/20 rounded-full shrink-0">
-                                        <Lightbulb className="text-indigo-400" size={20} />
-                                    </div>
-                                    <div className="flex-1">
-                                        <h4 className="font-bold text-white mb-2 flex items-center gap-2">
-                                            {tip.title}
-                                            {isLearned && <CheckCircle className="text-emerald-400" size={16} />}
-                                        </h4>
-                                        <p className="text-slate-300 text-sm leading-relaxed">{tip.tip}</p>
-
-                                        {!isLearned && (
-                                            <Button
-                                                size="sm"
-                                                variant="ghost"
-                                                onClick={() => markAsLearned(itemId)}
-                                                className="mt-3 text-indigo-400"
-                                            >
-                                                ✓ Got it!
-                                            </Button>
-                                        )}
-                                    </div>
-                                </div>
-                            </Card>
-                        </motion.div>
-                    );
-                })}
-            </div>
-
-            {/* Landmarks section */}
-            {region.landmarks && (
-                <Card className="p-5 bg-slate-800/60 mt-6">
-                    <h4 className="font-bold text-white mb-3 flex items-center gap-2">
-                        <MapPin className="text-rose-400" size={18} />
-                        Must-See Landmarks
-                    </h4>
-                    <div className="flex flex-wrap gap-2">
-                        {region.landmarks.map((landmark, idx) => (
-                            <Badge
-                                key={idx}
-                                variant="outline"
-                                className="border-rose-500/30 text-rose-300"
-                            >
-                                📍 {landmark}
-                            </Badge>
-                        ))}
-                    </div>
-                </Card>
+function Word({ item }) {
+    return (
+        <>
+            {item.breton && (
+                <p className="text-sm text-amber-100">
+                    Breton · <span lang="br">{item.breton}</span> · French equivalent below
+                </p>
             )}
-        </div>
+            <Phrase main text={item.word} meaning={item.meaning} />
+            <Phrase text={item.example} />
+        </>
     );
+}
 
-    const totalItems = region.dialectWords.length + region.cuisineVocabulary.length + region.culturalTips.length;
-    const progress = Math.round((learnedItems.size / totalItems) * 100);
+function Dish({ item }) {
+    return (
+        <>
+            <Phrase main text={item.dish} meaning={item.description} />
+            <div className="border-t border-slate-600 pt-2 mt-3 space-y-1">
+                {item.vocabulary.map(({ word, meaning }) => (
+                    <Phrase key={word} text={word} meaning={meaning} />
+                ))}
+            </div>
+        </>
+    );
+}
+
+function CultureTip({ item }) {
+    return (
+        <>
+            <h2 className="font-bold text-lg text-teal-200">{item.title}</h2>
+            <p className="text-sm mb-3 text-slate-300">{item.tip}</p>
+            <Phrase text={item.phrase} meaning={item.english} />
+        </>
+    );
+}
+
+const items = { dialect: Word, cuisine: Dish, culture: CultureTip };
+
+export default function RegionExplorer({ region, onBack }) {
+    const { stats, addXP, updateRegionProgress } = useProgress();
+    const [active, setActive] = useState(tabs[0]);
+    const top = useRef(null);
+    const available = tabs.flatMap((tab) => region[tab.field].map((_, i) => tab.id + '-' + i));
+    const saved = stats.regionReviewed?.[region.id];
+    const reviewed = new Set(Array.isArray(saved) ? saved.filter((id) => available.includes(id)) : []);
+    const previous = stats.regionProgress?.[region.id] || 0;
+    const progress = Math.round((100 * reviewed.size) / available.length);
+    const Item = items[active.id];
+
+    useEffect(() => () => stopExample(), [active]);
+    useLayoutEffect(() => {
+        top.current?.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+    }, []);
+
+    function mark(id) {
+        if (reviewed.has(id)) return;
+        const next = [...reviewed, id];
+        const percentage = Math.round((next.length / available.length) * 100);
+        // Older releases saved only a percentage. Keep it without guessing
+        // which items were marked or paying for that progress a second time.
+        if (percentage > previous) addXP(10);
+        updateRegionProgress(region.id, percentage, next);
+        SoundManager.playMatch();
+    }
 
     return (
         <GameLayout
-            title={region.name}
+            title={<Words>{region.name}</Words>}
             subtitle={region.description}
             onBack={onBack}
-            headerRight={
-                <Badge
-                    variant="outline"
-                    className="border-indigo-500/30 text-indigo-300"
-                    style={{ borderColor: `${region.color}50`, color: region.color }}
-                >
-                    {progress}% Complete
-                </Badge>
-            }
+            headerRight={<Badge variant="success">{Math.max(progress, previous)}% reviewed</Badge>}
         >
-            <div className="max-w-3xl mx-auto p-4">
-                {/* Progress bar */}
-                <div className="mb-6">
-                    <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
-                        <motion.div
-                            initial={{ width: 0 }}
-                            animate={{ width: `${progress}%` }}
-                            className="h-full"
-                            style={{ background: `linear-gradient(to right, ${region.color}, ${region.color}99)` }}
-                        />
-                    </div>
-                    <p className="text-sm text-slate-400 mt-2">
-                        {learnedItems.size} / {totalItems} items learned
-                    </p>
+            <div
+                ref={top}
+                data-explicit-words
+                tabIndex={-1}
+                className="focus:outline-none max-w-2xl mx-auto pb-8 [overflow-wrap:anywhere]"
+            >
+                <p role="status" className="mb-2 text-slate-200 text-sm">
+                    {reviewed.size} / {available.length} items checked
+                    {previous > progress && ` · Previous best ${previous}%`}
+                </p>
+                <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
+                    <div className="h-full bg-teal-300" style={{ width: progress + '%' }} />
                 </div>
-
-                {/* Tabs */}
-                <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
-                    {TABS.map(tab => (
+                <div className="flex flex-wrap gap-2 my-4" role="group" aria-label="Regional topics">
+                    {tabs.map((tab) => (
                         <Button
                             key={tab.id}
-                            variant={activeTab === tab.id ? 'primary' : 'outline'}
-                            onClick={() => setActiveTab(tab.id)}
-                            className="flex items-center gap-2 shrink-0"
+                            type="button"
+                            variant={active.id === tab.id ? 'primary' : 'outline'}
+                            size="sm"
+                            className="min-h-11"
+                            aria-pressed={tab.id === active.id}
+                            onClick={() => setActive(tab)}
                         >
                             <tab.icon size={16} />
                             {tab.label}
                         </Button>
                     ))}
                 </div>
-
-                {/* Tab content */}
-                <AnimatePresence mode="wait">
-                    <motion.div
-                        key={activeTab}
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -20 }}
-                    >
-                        {activeTab === 'dialect' && renderDialectContent()}
-                        {activeTab === 'cuisine' && renderCuisineContent()}
-                        {activeTab === 'culture' && renderCultureContent()}
-                    </motion.div>
-                </AnimatePresence>
+                <p className="text-sm text-slate-300 mb-3">
+                    Tap a word to see its sounds. The French voice gives one reading. Local pronunciations vary.
+                </p>
+                <div className="grid gap-3">
+                    {region[active.field].map((item, index) => {
+                        const id = active.id + '-' + index;
+                        const done = reviewed.has(id);
+                        return (
+                            <Card
+                                initial={false}
+                                key={id}
+                                className={`p-4 sm:p-5 ${done ? 'border-teal-400/50' : 'border-slate-600'}`}
+                            >
+                                <Item item={item} />
+                                <Button
+                                    type="button"
+                                    variant={done ? 'ghost' : 'outline'}
+                                    size="sm"
+                                    onClick={() => mark(id)}
+                                    className="min-h-10 mt-3"
+                                    disabled={done}
+                                    aria-label={
+                                        (done ? 'Reviewed ' : 'Mark reviewed ') +
+                                        (item.word || item.dish || item.title)
+                                    }
+                                >
+                                    {done ? (
+                                        <>
+                                            <CheckCircle size={17} />
+                                            Reviewed
+                                        </>
+                                    ) : (
+                                        'Mark reviewed'
+                                    )}
+                                </Button>
+                            </Card>
+                        );
+                    })}
+                </div>
+                {active.id === 'culture' && (
+                    <Card initial={false} className="mt-4 p-4">
+                        <h2 className="flex gap-2 font-bold mb-2">
+                            <MapPin size={20} />
+                            Local sights
+                        </h2>
+                        {region.landmarks.map((place) => (
+                            <Phrase text={place} key={place} />
+                        ))}
+                    </Card>
+                )}
             </div>
         </GameLayout>
     );
-};
-
-export default RegionExplorer;
+}

@@ -97,6 +97,7 @@ export const ProgressProvider = ({ children }) => {
         writingPadSessions: 0,
         patternDrillsCompleted: 0,
         regionProgress: {},
+        regionReviewed: {},
         mediaProgress: {},
         cognitiveStats: {
             flowMultiplier: 1.0,
@@ -812,9 +813,10 @@ export const ProgressProvider = ({ children }) => {
         setStats(prev => ({ ...prev, ...updates, updatedAt: Date.now() }));
     }, []);
 
-    const updateRegionProgress = useCallback((regionId, progress) => {
+    const updateRegionProgress = useCallback((regionId, progress, reviewed) => {
         setStats(prev => ({
             ...prev,
+            regionReviewed: reviewed ? { ...prev.regionReviewed, [regionId]: reviewed } : prev.regionReviewed,
             regionProgress: {
                 ...prev.regionProgress,
                 [regionId]: Math.max(prev.regionProgress?.[regionId] || 0, progress)

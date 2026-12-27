@@ -5,7 +5,7 @@ export const DICTATION_SENTENCES = [
         level: 'A1',
         text: "Je m'appelle Thomas.",
         translation: "My name is Thomas.",
-        grammar: "Present tense, Reflexive verbs"
+        grammar: "Present tense of the pronominal verb s’appeler"
     },
     {
         id: 'a1_2',
@@ -19,7 +19,7 @@ export const DICTATION_SENTENCES = [
         level: 'A1',
         text: "J'aime manger des pommes.",
         translation: "I like to eat apples.",
-        grammar: "Preferences, Partitive articles"
+        grammar: "Expressing a preference with aimer and a plural indefinite article"
     },
     {
         id: 'a1_4',
@@ -49,21 +49,21 @@ export const DICTATION_SENTENCES = [
         level: 'A2',
         text: "J'ai acheté une nouvelle voiture.",
         translation: "I bought a new car.",
-        grammar: "Passé Composé (avoir)"
+        grammar: "Passé composé (avoir)"
     },
     {
         id: 'a2_3',
         level: 'A2',
         text: "Elle est partie en vacances.",
         translation: "She left for vacation.",
-        grammar: "Passé Composé (être)"
+        grammar: "Passé composé (être)"
     },
     {
         id: 'a2_4',
         level: 'A2',
         text: "Je ne veux pas boire de café.",
         translation: "I do not want to drink any coffee.",
-        grammar: "Negation (ne...pas de)"
+        grammar: "Negation with ne … pas de"
     },
     {
         id: 'a2_5',
@@ -79,7 +79,7 @@ export const DICTATION_SENTENCES = [
         level: 'B1',
         text: "Si j'avais le temps, je voyagerais.",
         translation: "If I had time, I would travel.",
-        grammar: "Conditional (Si + Imparfait)"
+        grammar: "The imperfect after si and the conditional in the result"
     },
     {
         id: 'b1_2',
@@ -93,7 +93,7 @@ export const DICTATION_SENTENCES = [
         level: 'B1',
         text: "Après avoir mangé, ils sont sortis.",
         translation: "After having eaten, they went out.",
-        grammar: "Past Infinitive (Après avoir...)"
+        grammar: "Past infinitive after après"
     },
     {
         id: 'b1_4',
