@@ -105,3 +105,11 @@
 - Restored typing in Sentence Builder. Learners can alternate between tiles and a draft, insert accents, review a short grammar lesson or ask for a model. Fixed lost hint tokens, incorrect article suggestions, repeated scoring and delayed navigation after leaving a game.
 - Kept Speed Run and its five-second bonus. Reading a word's sounds or changing tabs pauses the clock.
 - Added 208 French clips and checks for the spoken examples, spelling, hint use, replay and phone layouts.
+
+## French review and Falling Words
+
+- Fixed a crash when revealing a word with a bilingual example. Review accepts both old text examples and current bilingual examples. Learners can hear the word and the sentence, then inspect their spelling and sounds.
+- Repaired the context index for 137 vocabulary items. The 177 examples include exact lines from the collection’s stories and conversations. Added 25 audio clips.
+- Repaired overdue ordering, the shorter interval for repeated errors, the last turn of Daily Mix and missing results on the completion screen. Revealing the listening prompt marks it as guided.
+- Separated the falling cards on phones. Added pause, a missed-word list with audio, a single spoken prompt with replay, and keyboard access to the end of a round. Fixes cover switching the timer, comparing a previous score mid-round and typing accents.
+- Optional voice input can catch a French word if the browser transcribes it while that card is visible. The user can keep typing after a mismatch.

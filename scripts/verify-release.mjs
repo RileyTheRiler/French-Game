@@ -188,6 +188,18 @@ async function checkGame(baseURL) {
         await page.getByRole('button', {name:'Hear ' + sentence.french, exact:true}).waitFor();
         await page.getByRole('button', {name:'Next sentence'}).click();
         await page.getByText('Sentence 2 of 5',{exact:true}).waitFor();
+        await page.goto('/game/srs-review');
+        await page.getByRole('button',{name:'Reveal translation'}).click();
+        const review = page.locator('main [data-word]');
+        await review.getByRole('button',{name:/^Hear /}).nth(1).waitFor();
+        await page.getByRole('button',{name:/^Good/}).click();
+        await page.getByRole('group',{name:'Missing word'}).getByRole('button').first().click();
+        await review.getByRole('button',{name:/^Hear /}).waitFor();
+        await page.goto('/game/falling-words');
+        await page.getByRole('button',{name:'Pause',exact:true}).click();
+        await page.getByRole('heading',{name:'Game paused'}).waitFor();
+        await page.getByRole('button',{name:'Resume',exact:true}).click();
+        await page.getByRole('timer').waitFor();
         await page.goto('/reading-room');
         await page.locator('main button').filter({hasText:'Le petit lapin blanc'}).click();
         await page.evaluate(() => {

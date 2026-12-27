@@ -34,7 +34,7 @@
 - [x] P1 · Restore typing in Sentence Builder and check its hints, tiles, word inspector, timed rounds and replay.
 - [x] P0 · Verify the updated French exercises on the production build.
 - [x] P0 · Repair the review card reveal, answer totals, new-card scheduling and context matching.
-- [ ] P1 · Check the original Falling Words round for readable translations, pausing, keyboard navigation and feedback after missed words.
+- [x] P1 · Check the original Falling Words round for readable translations, pausing, keyboard navigation and feedback after missed words.
 - [ ] P0 · Verify the combined French updates on the public release.
 - [ ] P2 · Check install, audio permissions and real microphone playback on physical iOS and Android phones.
 - [ ] P2 · Expand independent bilingual editorial review and learner testing.

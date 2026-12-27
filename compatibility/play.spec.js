@@ -262,3 +262,29 @@ test('switch between taps and typing, inspect the article correction and reveal 
     await expect(card.getByRole('button',{name:/Deep Dive/})).toBeVisible();
     await fits(page);
 });
+
+test('review a French word in context and control a timed round on a phone',async({page})=>{
+    await page.goto('/game/srs-review');
+    const card=page.locator('main [data-word]');
+    await press(button(page,'Reveal translation'));
+    await expect(card.getByRole('button',{name:/^Hear /})).toHaveCount(2);
+    await fits(page);
+    await press(page.getByRole('button',{name:/^Good/}));
+    await press(page.getByRole('group',{name:'Missing word'}).getByRole('button').first());
+    await expect(card.getByRole('button',{name:/^Hear /})).toBeVisible();
+    await press(card.locator('[data-pronounce]').last());
+    await expect(page.getByRole('dialog').locator('.pair').first()).toBeVisible();
+    await press(button(page,'Close pronunciation'));
+    await fits(page);
+    await page.goto('/game/falling-words');
+    await expect(page.getByRole('timer')).toBeVisible();
+    await fits(page);
+    await press(button(page,'Pause'));
+    await press(button(page,'Resume'));
+    await press(button(page,'Pause'));
+    await press(button(page,'Finish round'));
+    await expect(page.getByRole('heading',{name:'Round complete'})).toBeVisible();
+    await fits(page);
+    await press(button(page,'Return to Menu'));
+    await expect(page).toHaveURL(/\/french$/);
+});
