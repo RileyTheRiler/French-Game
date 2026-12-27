@@ -5,6 +5,11 @@ import es from './data/es-speech.json';
 import { courses } from './course';
 import { birdLines } from './data/bird';
 import { soundExamples } from './data/patterns';
+import { contrastWords } from './data/contrasts';
+import { signs } from './data/signs';
+import { vocabularyList } from '../data/vocabulary';
+import { SHADOWING_PHRASES } from '../data/shadowingData';
+import { prosodyDrills, rhythmWords } from '../data/speechDrills';
 import { comparisons } from '../pronunciation/comparisons';
 import { analyzeWord } from '../pronunciation/analyze';
 
@@ -25,7 +30,10 @@ for (const [lang,course] of Object.entries(courses)) {
             const text=(card.text || card.answer).toLowerCase();
             expect(clips[text]?.[0], text).toBeLessThan(core);
         }
-        for (const word of [...soundExamples[lang], ...birdLines(lang)]) expect(clips[word.toLowerCase()],word).toBeDefined();
+        const required = [...soundExamples[lang], ...birdLines(lang),...contrastWords(lang),...signs[lang]];
+        if (lang==='fr') required.push(...[...vocabularyList,...SHADOWING_PHRASES,...rhythmWords].map(w=>w.french),
+            ...prosodyDrills.map(drill=>drill.text));
+        for (const word of required) expect(clips[word.toLowerCase()],word).toBeDefined();
     });
 }
 it('links matching sounds, placing the same spelling before other spellings',()=>{

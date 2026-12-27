@@ -30,6 +30,10 @@ function collect(dir) {
     }
 }
 collect('src');
+// Retain readings from previous French collections for returning decks.
+for (const word of ['boite','brise','chienne','sache','vise','voile']) {
+    if (dictionary.has(word)) entries[word] = dictionary.get(word).join('|');
+}
 const words = Object.keys(entries).sort();
 writeFileSync('src/pronunciation/fr.json', JSON.stringify(entries, words, 2) + '\n');
 console.log(words.length, 'French entries selected from', dictionary.size);

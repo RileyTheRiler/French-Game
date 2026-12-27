@@ -6,6 +6,11 @@ import { firstWords } from '../src/learning/data/first.js';
 import { placement } from '../src/learning/data/placement.js';
 import { examples, soundExamples } from '../src/learning/data/patterns.js';
 import { birdLines } from '../src/learning/data/bird.js';
+import { contrastWords } from '../src/learning/data/contrasts.js';
+import { signs } from '../src/learning/data/signs.js';
+import { SHADOWING_PHRASES } from '../src/data/shadowingData.js';
+import { vocabularyList } from '../src/data/vocabulary.js';
+import { prosodyDrills, rhythmWords } from '../src/data/speechDrills.js';
 import { errands } from '../src/learning/data/errands.js';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -55,6 +60,12 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     appendBatch(soundExamples[lang]);
     // Append episodes last so existing speech packs keep their content hashes.
     add(...birdLines(lang));
+    appendBatch();
+    add(...contrastWords(lang),...signs[lang]);
+    if (lang==='fr') {
+        add(...[...vocabularyList,...SHADOWING_PHRASES,...rhythmWords].map(item=>item.french),
+            ...prosodyDrills.map(item=>item.text));
+    }
     appendBatch();
     const list = [...unique.values()];
     writeFileSync(join(process.argv[2], lang+'.json'),JSON.stringify(list,null,2));

@@ -8,6 +8,8 @@
 - [x] P1 · Apply narrative research to linked episodes, choices, consequences and retelling.
 - [ ] Deferred · Cross-device sessions, world save transfers and streak features. Local progress remains available.
 - [x] P1 · Test full story progression, both advanced story branches and late-game navigation.
+- [x] P1 · Link grapheme and sound patterns to listening and comparison in both languages.
+- [ ] P1 · Cover the word inspector in world signs, answer buttons and keyboard navigation.
 - [ ] P1 · Review older microphone exercises and accessibility after the primary release.
 - [ ] P2 · Expand independent bilingual editorial review and learner testing.
 

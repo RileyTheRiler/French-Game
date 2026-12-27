@@ -32,7 +32,7 @@ const preferred = {
     suis: 'sɥi', où: 'u', que: 'kə', qui: 'ki', leur: 'lœʁ', heures: 'œʁ', eau: 'o',
     // Frequent inflected forms, names, and contextual defaults missing
     // or ambiguous in the compiled lexicon.
-    ces:'se', chemin:'ʃəmɛ̃', quelques:'kɛlk', convient:'kɔ̃vjɛ̃',
+    naît:'nɛ', nait:'nɛ', ces:'se', chemin:'ʃəmɛ̃', quelques:'kɛlk', convient:'kɔ̃vjɛ̃',
     antérieures:'ɑ̃teʁjœʁ', clara:'klaʁa', contredisent:'kɔ̃tʁədiz', dépourvue:'depuʁvy', emma:'ɛma',
     fassent:'fas', fassiez:'fasje', fassions:'fasjɔ̃', financeur:'finɑ̃sœʁ', inclut:'ɛ̃kly', incomplète:'ɛ̃kɔ̃plɛt',
     internet:'ɛ̃tɛʁnɛt', lina:'lina', lou:'lu', lyon:'ljɔ̃', léa:'lea', autonomie:'otɔnɔmi', autrice:'otʁis',

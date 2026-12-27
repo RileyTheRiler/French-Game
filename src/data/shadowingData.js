@@ -60,7 +60,7 @@ export const SHADOWING_PHRASES = [
         id: 's8',
         category: 'Formal',
         french: "Je vous prie d'agréer, Monsieur, l'expression de mes sentiments distingués.",
-        english: "Please accept, Sir, the expression of my distinguished feelings.",
+        english: "Yours faithfully. (Formal letter closing)",
         difficulty: 'C1',
         audioNormal: null
     },

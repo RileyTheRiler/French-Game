@@ -1,0 +1,77 @@
+import { MINIMAL_PAIRS } from '../../data/minimalPairs.js';
+
+export const contrasts = {
+    fr: MINIMAL_PAIRS,
+    es: [
+        {
+            id:'r_rr', sounds:['ɾ','r'], title:'R and rr',
+            description:'Between vowels, tap the ridge behind your upper teeth once for r. Let the air make the tip of your tongue vibrate for rr.',
+            pairs:[
+                ['pero','but','perro','dog'],
+                ['caro','expensive','carro','car'],
+                ['coro','choir','corro','I run'],
+                ['cero','zero','cerro','hill']
+            ]
+        },
+        {
+            id:'n_ny', sounds:['n','ɲ'], title:'N and ñ',
+            description:'Use the tip of your tongue for n. For ñ, raise the middle of your tongue against the roof of your mouth.',
+            pairs:[
+                ['cana','grey hair','caña','cane'],
+                ['mono','monkey','moño','bow'],
+                ['pena','sorrow','peña','crag'],
+                ['una','one','uña','fingernail']
+            ]
+        },
+        {
+            id:'p_b', sounds:['p','b'], title:'P and b',
+            description:'Begin with your lips closed. The voice starts earlier for /b/. Keep the Spanish /p/ light, with very little puff of air.',
+            pairs:[
+                ['pala','shovel','bala','bullet'],
+                ['peso','weight','beso','kiss'],
+                ['pata','paw','bata','robe'],
+                ['pan','bread','van','they go']
+            ]
+        },
+        {
+            id:'k_g', sounds:['k','g'], title:'C and g',
+            description:'Start both sounds with the back of your tongue raised. Turn on your voice for /g/. The c before a, o or u sounds like /k/.',
+            pairs:[
+                ['casa','house','gasa','gauze'],
+                ['cama','bed','gama','range'],
+                ['coma','comma','goma','rubber'],
+                ['col','cabbage','gol','goal']
+            ]
+        },
+        {
+            id:'s_j', sounds:['s','x'], title:'S and j',
+            description:'Air passes near the front of the mouth for /s/ and further back for /x/. The sound of j can be softer in other accents.',
+            pairs:[
+                ['casa','house','caja','box'],
+                ['pasa','raisin','paja','straw'],
+                ['oso','bear','ojo','eye']
+            ]
+        },
+        {
+            id:'e_a', sounds:['e','a'], title:'E and a',
+            description:'The tongue is higher and farther forward for e. Open your mouth a little wider for a.',
+            pairs:[
+                ['mesa','table','masa','dough'],
+                ['peso','weight','paso','step'],
+                ['queso','cheese','caso','case']
+            ]
+        },
+        {
+            id:'stress', sounds:[], title:'Word stress',
+            description:'Listen for the stronger syllable. A written accent can move the stress and change the meaning or tense.',
+            pairs:[
+                ['papa','potato','papá','dad'],
+                ['peso','weight','pesó','it weighed'],
+                ['hablo','I speak','habló','she spoke'],
+                ['canto','I sing','cantó','he sang']
+            ]
+        }
+    ]
+};
+
+export const contrastWords = lang => contrasts[lang].flatMap(group => group.pairs.flatMap(([a,,b]) => [a,b]));

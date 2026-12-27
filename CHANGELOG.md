@@ -25,3 +25,8 @@
 - Connected the playroom, street and practice library to an illustrated story. Each decision changes an exchange, consequence, retelling and the next opening or final scene.
 - Added a short phrase retrieval task, optional event ordering, local microphone replay and model retelling. A completed chapter contributes one situation to growth after four distinct independent successes.
 - Added chapter, accessibility, offline and public release checks. Replaced the outdated French-only guide.
+
+## Sound practice
+
+- Added a listening game for seven sound contrasts in each language. Compare spellings after listening, play each word again or make a local recording. The Sounds lookup links a selected phoneme to a matching drill.
+- Repaired the original French minimal-pair list and linked its drill to the same engine. Added model clips for the older pronunciation material. A speech-recognition service is optional and labelled separately from device-only recording.

@@ -1,16 +1,19 @@
+import { Link } from 'react-router-dom';
+import { contrasts } from '../learning/data/contrasts';
 import { comparisons } from './comparisons';
 import { useState } from 'react';
 import { Volume2, Turtle } from 'lucide-react';
 import { analyzeWord, soundTip } from './analyze';
 import { playExample } from '../learning/courseAudio';
 
-export default function SoundPanel({ word, lang, next }) {
+export default function SoundPanel({ word, lang, next, practice }) {
     const reading = analyzeWord(word, lang, next);
     const [active, setActive] = useState(null);
     const [notice, setNotice] = useState('');
     if (!reading) return <p>Choose a word to see its sounds.</p>;
     const { parts, ipa, link, notes, source } = reading;
     const selected = parts[active];
+    const group = practice && selected && contrasts[lang].find(item=>item.sounds.includes(selected.sound));
     const similar = comparisons(selected,word,lang);
     function listen(rate, example) {
         setNotice('');
@@ -50,6 +53,9 @@ export default function SoundPanel({ word, lang, next }) {
                 <Volume2 size={14}/><span>{ex.before}<b>{ex.letters}</b>{ex.after}</span>
             </button>)}
         </div>}
+        {group && <Link to={'/sounds/practice?focus='+group.id} className="ll-link">
+            Practise /{group.sounds.join('/ and /')}/ →
+        </Link>}
         {link && <p className="sound-example">In <strong lang="fr">{word} {next}</strong>, a liaison joins the words with <span className="ipa">/{link.sound}/</span>. Listen for the link.</p>}
         <div className="sound-actions">
             <button type="button" onClick={() => listen(0.92)}><Volume2 size={17} /> Listen</button>

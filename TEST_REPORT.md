@@ -90,3 +90,13 @@ Vercel marked 91b8d90 ready. The remote check of the generated deployment addres
 ### Advanced play
 
 The A1 unlock scenarios passed again alongside two complete C1 to C2 journeys. Started with separate C1 checks, completed a ten-task mediation mission with a different path per language and played the council chapter. Confirmed the new-stage link, driving, going on foot, delivering the theatre invitation and visiting all seven locations. Inspected rendered screenshots at 320, 375, 390, 900 and 1280 px. Replaced truncated phone chapter names with the band and a labelled native picker.
+
+### The Paper Bird · public verification
+
+89/89 local Chromium tests passed on the branch. Vercel preview 8881611970 and production 8881622245 succeeded for `bd71a1f`. [Run 52114586401](https://github.com/RileyTheRiler/French-Game/actions/runs/52114586401) passed every stage. The public test included choosing the bridge in [the first story](https://french-game-beryl.vercel.app/story/A1) in Spanish and checking for the matching conversation.
+
+### Sound contrasts
+
+- 14/14 data tests check that each pair differs by exactly the intended phoneme or stress, retains the spelling and has one answer in the queue. All 3 speech inventory tests passed. Decoded 3,176 French and 2,853 Spanish clips including the classic 137-word list, 15 shadowing phrases, 22 rhythm words and 3 prosody lines.
+- 3/3 new Chromium cases passed. Matched the actual audio blobs against the catalog byte ranges before answering a French /s/ vs /z/ round and a Spanish stress round. Inspected a word first and verified the highlighted spelling after choosing. With audio disabled, followed /y/ from the word inspector into a comparison round. The accessibility scan of the comparison and speaking controls passed.
+- All 9 earlier pronunciation and speech browser cases passed. These tests use synthetic audio. A human should still check the clarity of individual contrasts, especially the regional distinction between /e/ and /ɛ/.

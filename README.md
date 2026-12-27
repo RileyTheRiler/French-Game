@@ -9,13 +9,13 @@ LingoLift is an illustrated French and Spanish learning game. Choose a language 
 - **World** opens in the playroom. Listen to the prompt and tap a picture or press 1, 2 or 3. Find five different objects to walk to the bakery. Complete practical situations to unlock more of the neighbourhood. Older characters can run errands, cycle, take the tram and travel farther.
 - **The Paper Bird** follows a clue from a bakery to a theatre. Choose a route, reply to someone, assemble a sentence and recall a useful phrase. Put the events in order and optionally record a retelling. The next chapter reflects your choice.
 - **Practice** has 14 activities and 24 missions per language. Pick a band from A1 to C2 at any time. Review due cards, retry mistakes or play a mixed round based on recent answers. Hints and models support practice without raising independent scores.
-- **Sounds** shows which letters go with each sound. Hover, tap or focus a word and press Enter. Turn on **Word sounds** to inspect words inside choices without submitting them. Escape closes the panel. The pronunciation guides use broad French and Latin American Spanish transcriptions. Estimates are labelled.
+- **Sounds** shows which letters go with each sound. Hover, tap or focus a word and press Enter. Turn on **Word sounds** to inspect words inside choices without submitting them. Escape closes the panel. The pronunciation guides use broad French and Latin American Spanish transcriptions. Estimates are labelled. [Hear the difference](https://french-game-beryl.vercel.app/sounds/practice) lets you match model words, compare the changing letters and hear them again.
 - **Progress** distinguishes independent answers from guided practice. Stages represent a fictional character’s growing freedom. The short check and CEFR labels guide practice and do not certify a learner’s level.
 - **[Original French collection](https://french-game-beryl.vercel.app/french)** preserves the earlier games and their existing local data.
 
 ## Offline and privacy
 
-Open the game online once to cache the app and starter audio. Use your browser’s install or Add to Home Screen command where supported. Visit Sounds to save the rest of a language’s audio for offline use. The bundled examples use synthesized speech. Microphone practice is optional. New recordings are kept in memory for playback and released when you leave the exercise.
+Open the game online once to cache the app and starter audio. Use your browser’s install or Add to Home Screen command where supported. Visit Sounds to save the rest of a language’s audio for offline use. The bundled examples use synthesized speech. Microphone practice is optional. Local recordings are kept in memory for playback and released when you leave the exercise. Optional browser dictation can use a remote speech service.
 
 Progress is stored on the current browser and origin. Clearing site data can remove it. The bilingual game needs no paid API or server credentials.
 

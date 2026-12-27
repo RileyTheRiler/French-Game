@@ -1,7 +1,4 @@
-const signs = {
-    fr: ['Maison', 'Boulangerie', 'Marché', 'Gare', 'Atelier', 'Mairie', 'Théâtre'],
-    es: ['Casa', 'Panadería', 'Mercado', 'Estación', 'Taller', 'Alcaldía', 'Teatro']
-};
+import { signs } from '../data/signs';
 
 function Tree({ x }) {
     return <g transform={`translate(${x} 285)`}>

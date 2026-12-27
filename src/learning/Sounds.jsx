@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { AudioLines, ArrowRight, Search } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { AudioLines, ArrowRight, Ear, Search } from 'lucide-react';
 import SoundPanel from '../pronunciation/SoundPanel';
 import { wordPattern } from '../pronunciation/analyze';
 import { useLearner } from './useLearner';
 import { Listen, Line } from './Elements';
 import './library.css';
+import '../pronunciation/pairs.css';
 
 import OfflineAudio from './components/OfflineAudio';
 import { examples } from './data/patterns';
@@ -41,7 +43,7 @@ export default function Sounds() {
                     </div>
                 </form>
                 {notice && <p className="ll-warning" role="alert">{notice}</p>}
-                <SoundPanel key={word} word={word} lang={lang}/>
+                <SoundPanel key={word} word={word} lang={lang} practice/>
             </section>
             <section className="ll-panel ll-examples">
                 <h2>Listen for a pattern</h2>
@@ -52,6 +54,13 @@ export default function Sounds() {
                 </div>)}
             </section>
         </div>
+        <Link className="contrast-invite" to="/sounds/practice">
+            <span className="ear-art"><Ear size={33}/></span>
+            <div><h2>Hear the difference</h2>
+                <p>Can you tell {lang==='fr'?'poisson from poison':'pero from perro'}? Play a listening round and see which letters change.</p>
+            </div>
+            <ArrowRight size={21}/>
+        </Link>
         <OfflineAudio/>
         <p className="ll-footnote ll-subtle">Slashes mark symbols in the International Phonetic Alphabet (IPA). An isolated word may sound different in a phrase. {lang==='fr' ?
             <>French readings include <a href="/ipa-dict-LICENSE.txt">ipa-dict</a> entries and labelled spelling estimates. Listen for links between adjacent words.</> :

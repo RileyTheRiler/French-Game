@@ -1,0 +1,54 @@
+.contrast-wrap { width:min(100%,720px); margin-inline:auto }
+.contrast-wrap .ll-spread { margin-bottom:12px }
+.contrast-game { max-width:720px; margin-inline:auto }
+.contrast-game>label { display:flex; align-items:center; flex-wrap:wrap; gap:7px 15px; font-weight:750; justify-content:space-between; border-bottom:1px solid var(--ll-border); padding-bottom:19px }
+.contrast-game select { border-radius:12px; border:1px solid #bacdc2; padding:10px; max-width:100%; min-height:46px; background:var(--ll-paper); color:var(--ll-ink); font:inherit }
+.contrast-round { display:flex; flex-direction:column; gap:18px; padding-top:19px }
+.contrast-round .ll-kicker { margin:0 }
+.contrast-round .ll-spread { margin-bottom:0 }
+.contrast-round progress { width:100%; height:8px; appearance:none; overflow:hidden; border:0; border-radius:6px; background:var(--ll-border); accent-color:var(--ll-teal) }
+.contrast-round progress::-webkit-progress-bar { background:var(--ll-border) }
+.contrast-round progress::-webkit-progress-value { background:var(--ll-teal) }
+.contrast-round>h2 { font-size:clamp(1.55rem,4.5vw,2.1rem); text-align:center }
+.contrast-players { justify-content:center }
+.contrast-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
+.contrast-option,.contrast-example { padding:18px; background:#f9faf4; border:1px solid #c8d7cb; border-radius:17px; display:flex; flex-direction:column; gap:4px; text-align:left; color:var(--ll-ink) }
+.contrast-option { min-height:123px; align-items:center; justify-content:center; box-shadow:0 3px 0 #d3dfd2 }
+.contrast-option strong,.contrast-example .sound-word { font-family:Fraunces,Georgia,serif; font-weight:660; font-size:clamp(1.5rem,4vw,2.1rem) }
+.contrast-option span,.contrast-example>span { text-align:center }
+.contrast-option:disabled { color:var(--ll-muted); background:#f5f4ef; box-shadow:none; border-style:dashed }
+.contrast-option:not(:disabled):hover { background:var(--ll-mint); border-color:var(--ll-teal); transform:translateY(-2px) }
+.contrast-round>.ll-link { align-self:center }
+.contrast-answer { text-align:center; font-size:1.08rem; font-weight:750 }
+.contrast-answer .sound-word { color:var(--ll-teal) }
+.contrast-example[data-target=true] { background:var(--ll-mint); border-color:#91c9ad }
+.contrast-example mark { color:#124943; background:#ffd887; border-radius:5px; text-decoration:underline 2px #b66826; text-underline-offset:4px }
+.contrast-example .ipa { font-size:1.2rem; color:#2c6154 }
+.contrast-example small { display:flex; gap:4px; font-weight:820; align-self:center; color:var(--ll-teal); align-items:center; margin-top:4px }
+.contrast-tip { padding:14px 17px; border-radius:14px; background:#fbefd5; color:#634011 }
+.contrast-oral { display:grid; gap:10px; text-align:left; font-size:.93rem }
+.contrast-oral summary { font-weight:760; cursor:pointer; color:var(--ll-teal) }
+.contrast-oral details>p { margin-top:8px }
+.contrast-oral audio { max-width:100% }
+.ll-app.sound-classic { min-height:0; border-radius:24px; max-width:720px; margin-inline:auto }
+.contrast-invite { display:flex; gap:20px; padding:21px 24px; background:#e7f3e8; border:1px solid #c2dcc8; border-radius:22px; align-items:center; margin-block:22px; color:var(--ll-ink) }
+.contrast-invite:hover { background:#def0df; border-color:#7ca58b }
+.contrast-invite>div { flex:1 }
+.contrast-invite h2 { font-size:1.53rem }
+.contrast-invite p { font-size:.95rem; margin-top:5px }
+.ear-art { width:65px; height:65px; border-radius:50%; display:grid; place-items:center; background:#fff6dd; color:#975523 }
+@media(max-width:530px) {
+  .contrast-game { padding:16px }
+  .contrast-game select { width:100% }
+  .contrast-game>label { padding-bottom:14px }
+  .contrast-choices { gap:9px }
+  .contrast-example,.contrast-option { padding:12px 6px; align-items:center; font-size:.92rem }
+  .contrast-example .ll-row { flex-direction:column; align-items:center; gap:6px }
+  .contrast-option { min-height:96px }
+  .contrast-round { gap:14px }
+  .contrast-players .ll-btn { padding-inline:12px; gap:7px }
+  .contrast-invite { padding:18px; gap:13px }
+  .contrast-invite h2 { font-size:1.3rem }
+  .ear-art { width:45px; height:45px }
+  .ear-art svg { width:25px }
+}

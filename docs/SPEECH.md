@@ -6,7 +6,9 @@ The offline app includes the eight first-word prompts, 24 listening passages and
 
 The app chooses the clip by language and normalised text. The packs are concatenated complete MP3 files. Each index entry holds a pack number, starting byte and length. The browser slices a single MP3 into a temporary object URL, preserving pitch for the slower speed. Unlisted words and uncached material can fall back to browser speech synthesis. Browser speech services depend on the system, accent, and voice settings, and some may require a connection.
 
-Recording uses a short in-memory MediaRecorder stream. Stopping, cancelling, changing activities and leaving a recording exercise close the track. The app never sends these recordings to a server and never grades the learner by matching a waveform. Microphone access is optional. Recordings and learner-written answers are excluded from the generation catalog.
+Local recording uses a short in-memory MediaRecorder stream. Stopping, cancelling, changing activities and leaving a recording exercise close the track. The app never sends these recordings to a server and never grades the learner by matching a waveform. Microphone access is optional. Recordings and learner-written answers are excluded from the generation catalog.
+
+Optional browser dictation is a separate action. If available, the browser may use a remote speech service when the learner explicitly requests transcription. The result is displayed for comparison and is never treated as a precise assessment of individual sounds or spoken proficiency.
 
 ## Sources
 
