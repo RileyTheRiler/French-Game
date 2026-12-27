@@ -1,0 +1,48 @@
+// Each row fills one template. Articles, contractions and collocations belong
+// to a particular frame. An independent random noun and adjective can disagree.
+export const phraseSlots = {
+    p1: [['un café', 'a coffee'], ['un croissant', 'a croissant'], ['un sandwich', 'a sandwich']],
+    p2: [['une soupe', 'a bowl of soup'], ['une salade', 'a salad'], ['une carafe d’eau', 'a jug of water']],
+    p3: [['café', 'coffee', 'chaud', 'hot'], ['pain', 'bread', 'frais', 'fresh'], ['fromage', 'cheese', 'délicieux', 'delicious']],
+    p4: [['un sac', 'bag', 'bleu', 'blue'], ['un manteau', 'coat', 'noir', 'black'], ['un vélo', 'bike', 'rouge', 'red']],
+    p5: [['le musée', 'museum'], ['le marché', 'market'], ['le parc', 'park']],
+    p6: [['la gare', 'station'], ['la banque', 'bank'], ['la pharmacie', 'pharmacy']],
+    p7: [['du pain', 'bread'], ['un sandwich', 'a sandwich'], ['du riz', 'rice']],
+    p8: [['du thé', 'tea'], ['du jus de pomme', 'apple juice'], ['de l’eau', 'water']],
+    p9: [['le billet', 'ticket'], ['le livre', 'book'], ['le sac', 'bag']],
+    p10: [['la chemise', 'shirt'], ['la robe', 'dress'], ['la jupe', 'skirt']],
+    p11: [['un cadeau', 'a gift'], ['un plan', 'a map'], ['un chargeur', 'a charger']],
+    p12: [['midi', 'noon'], ['huit heures', 'eight o’clock'], ['minuit', 'midnight']],
+    p13: [['la piscine', 'pool'], ['la plage', 'beach'], ['la bibliothèque', 'library']],
+    p14: [['marché', 'market'], ['cinéma', 'cinema'], ['bureau', 'office']],
+    p15: [['le chocolat', 'chocolate'], ['le poisson', 'fish'], ['le fromage', 'cheese']],
+    p16: [['le thé', 'tea'], ['le café', 'coffee'], ['le jus d’orange', 'orange juice']],
+    p17: [['Le magasin', 'shop'], ['Le musée', 'museum'], ['Le marché', 'market']],
+    p18: [['La banque', 'bank'], ['La poste', 'post office'], ['La mairie', 'town hall']],
+    p21: [['Le parc', 'park'], ['Le théâtre', 'theatre'], ['Le restaurant', 'restaurant']],
+    p22: [['La place', 'square'], ['La station de métro', 'metro station'], ['La mairie', 'town hall']],
+    p23: [['Il pleut', 'It’s raining'], ['Il va pleuvoir', 'It’s going to rain'], ['Il bruine', 'It’s drizzling']],
+    p24: [['Il fait beau', 'The weather is nice'], ['Il fait bon', 'It’s pleasant outside'], ['Le soleil brille', 'The sun is shining']],
+    p25: [['Mon frère', 'My brother'], ['Mon père', 'My father'], ['Mon cousin', 'My cousin']],
+    p26: [['ma mère', 'my mother'], ['ma tante', 'my aunt'], ['ma sœur', 'my sister']],
+    p27: [['la tête', 'head'], ['la gorge', 'throat'], ['la main', 'hand']],
+    p28: [['dos', 'back'], ['bras', 'arm'], ['genou', 'knee']],
+    p29: [['triste', 'sad'], ['calme', 'calm'], ['de bonne humeur', 'in a good mood']],
+    p30: [['de bonne humeur', 'in a good mood'], ['libre', 'free'], ['de repos', 'off work']],
+};
+
+// One incorrect token per sentence so the original tap-to-correct game is solvable.
+export const corrections = [
+    ['La musée est ouvert.', 'The museum is open.', 'La', 'Le', 'Musée is masculine, even though it ends in -ée.'],
+    ['Je voudrais un salade.', 'I would like a salad.', 'un', 'une', 'Salade takes the feminine article une.'],
+    ['Tu habite ici ?', 'Do you live here?', 'habite', 'habites', 'With tu, regular -er verbs end in -es in the present.'],
+    ['Nous prendons le train.', 'We are taking the train.', 'prendons', 'prenons', 'Prendre has an irregular plural stem, pren-.'],
+    ['Vous avez une billet ?', 'Do you have a ticket?', 'une', 'un', 'Billet is masculine. Use un billet.'],
+    ['Elle sont à Paris.', 'She is in Paris.', 'sont', 'est', 'Elle is singular. Use est.'],
+    ['Ils arrive demain.', 'They arrive tomorrow.', 'arrive', 'arrivent', 'Use the silent plural ending -ent with ils.'],
+    ['Ces pommes sont vert.', 'These apples are green.', 'vert', 'vertes', 'Vert agrees with pommes in gender and number.'],
+    ['Nous allons aux cinéma.', 'We’re going to the cinema.', 'aux', 'au', 'Cinéma is singular. À and le contract to au.'],
+    ['La banque ouvre a neuf heures.', 'The bank opens at nine.', 'a', 'à', 'The preposition à introduces a time. A is a form of avoir.'],
+    ['Je ne bois pas du café.', 'I don’t drink coffee.', 'du', 'de', 'After a simple negation, du usually becomes de.'],
+    ['Vous faisez quoi demain ?', 'What are you doing tomorrow?', 'faisez', 'faites', 'The vous form of faire is faites.'],
+];

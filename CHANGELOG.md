@@ -8,3 +8,4 @@
 - Restored the video library, flashcard review controls and real-context tests. Fixed repeated review credits and a resetting clock in Falling Words.
 - Fixed timer and review state in focus sessions, Daily Mix, conjugation and SRS. Moved computed values out of state synchronization effects.
 - Replaced simulated audio scoring in Listen & Repeat with a local recorder, playback and self-check. Speech now respects the requested language.
+- Constrained the French sentence builder, cloze and error games to solvable examples across all 30 original templates. Added generator tests for articles, punctuation and answer reconstruction.

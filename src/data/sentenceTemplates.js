@@ -201,7 +201,7 @@ export const SENTENCE_TEMPLATES = [
     {
         id: 'p14',
         level: 2,
-        french: "Je vais à {{place:m}}.",
+        french: "Je vais au {{place:m}}.",
         english: "I am going to the {{place:english}}.",
         category: 'travel',
         constraints: {
@@ -344,7 +344,7 @@ export const SENTENCE_TEMPLATES = [
     {
         id: 'p26',
         level: 3,
-        french: "Je visite {{family:f}} ce weekend.",
+        french: "Je rends visite à {{family:f}} ce week-end.",
         english: "I am visiting {{family:english}} this weekend.",
         category: 'family',
         constraints: {
@@ -366,7 +366,7 @@ export const SENTENCE_TEMPLATES = [
     {
         id: 'p28',
         level: 3,
-        french: "J'ai mal à {{body:m}}.",
+        french: "J'ai mal au {{body:m}}.",
         english: "My {{body:english}} hurts.",
         category: 'health',
         constraints: {
@@ -388,7 +388,7 @@ export const SENTENCE_TEMPLATES = [
     {
         id: 'p30',
         level: 3,
-        french: "Je suis {{emotion}} parce que c'est le weekend.",
+        french: "Je suis {{emotion}} parce que c'est le week-end.",
         english: "I am {{emotion:english}} because it's the weekend.",
         category: 'feelings',
         constraints: {

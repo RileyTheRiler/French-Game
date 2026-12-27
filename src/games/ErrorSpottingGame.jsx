@@ -107,7 +107,7 @@ const ErrorSpottingGame = () => {
                 <Card className="w-full mb-8 p-12 text-center relative overflow-visible">
                     <div className="flex flex-wrap justify-center gap-3 text-3xl md:text-4xl font-bold leading-relaxed">
                         {words.map((word, idx) => {
-                            const isErrorTarget = word.includes(puzzle.error.target);
+                            const isErrorTarget = word.replace(/[.,!?]/g, '') === puzzle.error.target;
 
                             return (
                                 <motion.button

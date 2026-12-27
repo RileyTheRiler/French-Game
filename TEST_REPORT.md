@@ -14,3 +14,7 @@ Node 20 and system Chromium via Playwright. All 47 existing unit and component t
 ## Recovery iteration 3
 
 All 47 tests and 3 Playwright checks passed after the lifecycle repairs. ESLint reached zero errors with 299 warnings, largely unused variables and declaration order. An exploratory run exposed semantically invalid prompts from the legacy random generator. Add constraints and test the resulting exercise bank before release.
+
+## Recovery iteration 4
+
+The French generator tests pass across all 30 templates (86 variants), three-way cloze alternatives, tile reconstruction and 12 error corrections. Fixed an initial regression where a one-letter target matched inside another word and a trailing period prevented a correction.
