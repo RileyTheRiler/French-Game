@@ -14,6 +14,8 @@
 
 10. Try [Festival messages](https://french-game-beryl.vercel.app/messages). In Spanish, open [the pharmacy follow-up](https://french-game-beryl.vercel.app/messages/pharmacy). Try a reply about sore feet before opening the earlier phrase about a headache. Compare *me duele* with *me duelen* and listen to both forms.
 
+11. Try [Reading](https://french-game-beryl.vercel.app/practice/read). Answer once and open **Read again**. Look for the exact part of the text that supports the new answer. In Progress, open **What did I read for?** to see how the first questions differed.
+
 ## Release status
 
 The live-site check runs against the public address and verifies the revision in `/release.json`. The [latest main run](https://github.com/RileyTheRiler/French-Game/actions/workflows/ci.yml?query=branch%3Amain) also checks the production build with Chromium and WebKit phone settings and desktop Firefox. The [test report](TEST_REPORT.md) records local results, browser issues and previous public releases.

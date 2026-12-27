@@ -1,12 +1,25 @@
 import { Link } from 'react-router-dom';
 import { ChartNoAxesColumn, ChevronRight, MapPin, Milestone, TimerReset } from 'lucide-react';
 import { growth, needsWork, dueItems, skills, skillEvidence, stages, modes } from './model';
+import { readingBreakdown, readingLabels } from './reading';
 import { messageStats } from './messages/drafts';
 import { laterReviews, responseFormats } from './practiceEvidence';
 import { useLearner } from './useLearner';
 import { LevelSelector, Line, Suggestion } from './Elements';
 import { Character } from './world/Avatar';
 import './library.css';
+
+function ReadingDetails({ profile, course }) {
+    return <details className="ll-counts ll-reading">
+        <summary>What did I read for?</summary>
+        <p>These are the same reading cards, grouped by the main question. Story choices also count here.</p>
+        <dl>{readingBreakdown(profile,course).map(row=>
+            <div key={row.focus} className="ll-row ll-spread">
+                <dt>{readingLabels[row.focus]}</dt><dd>{row.correct} of {row.attempts} correct</dd>
+            </div>)}</dl>
+        <p>Optional questions after feedback give you another way to use the passage. They carry no extra score.</p>
+    </details>;
+}
 
 function DelayedChecks({ profile }) {
     const rows = laterReviews(profile);
@@ -52,6 +65,7 @@ export default function Progress() {
                         <div className="ll-row ll-spread"><strong>{skills[s.skill]}</strong>
                             <span>{s.correct} of {s.attempts} correct</span></div>
                         <meter min="0" max={s.attempts} value={s.correct} aria-label={skills[s.skill]}/>
+                        {s.skill==='reading' && <ReadingDetails profile={profile} course={course}/>}
                     </div>) : <p className="ll-empty">Try a few cards at {profile.level} without help to see your results here.</p>}
                     <p className="ll-subtle">{guided} unscored attempts at {profile.level}, including help, writing to compare and self-assessed speaking.</p>
                     <details className="ll-counts">

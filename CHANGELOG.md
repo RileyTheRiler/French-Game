@@ -135,3 +135,9 @@
 - Added 24 original writing exchanges per language in six connected chapters. Each asks for a new use of a phrase from a mission, with a cue, a chance to revise and spoken examples.
 - Added first-draft categories to Progress and kept unrecognised wording available for comparison. No text is saved.
 - Added 437 audio clips and corresponding pronunciation support. Extended the mobile, offline and release checks to cover the new writing activity.
+
+## 27 December 2026 · A second reading
+
+- Added 48 optional follow-up questions supported by direct quotations, with passage playback and word inspection. Players can skip the second question without losing progress.
+- Grouped the original reading answers by type in Progress. A different question on a familiar passage adds no extra score.
+- Kept Spanish opening marks, closing punctuation and French punctuation spaces attached to their words on narrow screens.

@@ -1,3 +1,4 @@
+import Reread from './Reread';
 import SpellingNote from './SpellingNote';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
@@ -45,6 +46,7 @@ export function Feedback({ result, advance, last }) {
                 'Other translations may be valid. Compare your message with the model, then try it again later.' :
                 'Guided practice is saved separately from independent answers.'}</p>}
         </div>
+        {item.kind==='read' && <Reread key={item.id} item={item}/>}
         <button type="button" ref={button} className="ll-btn" onClick={advance}>{last ? 'See results' : 'Next'} <ArrowRight size={18}/></button>
     </div>;
 }

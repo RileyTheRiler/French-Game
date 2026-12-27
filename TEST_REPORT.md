@@ -303,3 +303,11 @@ Both new collection report paths passed local Chromium and axe tests, including 
 - 18 focused Chromium tests passed, including all 48 replies in sequence by chapter, narrow layouts, accessibility scans, revision, help and local separation of results. All 12 Chromium phone cases and four production offline cases passed.
 - The 48 primary examples differ from the previously catalogued speech after normalisation. The answer lists cover 201 forms in total. This checks example novelty and matching, without scoring the meaning of arbitrary prose.
 - Decoded all 9,943 clips (6,106 French and 3,837 Spanish) with the speech audit. Tested festival playback offline with device synthesis disabled. Decoding and coverage cannot evaluate the naturalness of the voices.
+
+## 2026-12-27 · Reading for different purposes
+
+- Both French and Spanish production-build journeys passed on the festival version at `ea4ab21` in 5.5 minutes total. [Preview](https://github.com/RileyTheRiler/French-Game/deployments) 8890098187 and production 8890146770 succeeded on Vercel.
+- 384 unit tests in 37 suites passed. ESLint reported 0 errors and 74 warnings. New checks cover quotations, score grouping, unknown cards and punctuation with interactive and embedded words.
+- 12 focused browser cases answered all 48 original reading questions and their follow-ups at widths from 320 to 1,080 px. They checked feedback, inspecting words, passage playback without speech synthesis, keyboard access, unchanged profiles and reconciled totals. Accessibility scans included both C2 follow-ups sampled by the tests.
+- Inspected the result on phone and desktop layouts. Moved the response heading into view above mobile navigation and kept punctuation attached to pronunciation buttons. The second question stays outside the review queue.
+- All 37 reading, pronunciation and message browser cases passed together after the mobile adjustments. These are software checks. A comprehension benefit from the extra question remains untested.

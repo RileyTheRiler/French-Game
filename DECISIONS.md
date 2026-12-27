@@ -145,3 +145,9 @@ The only active consumer of the old recommendation service was the practice plan
 A familiar sentence can work as a clue without answering the new question. Every festival task changes the purpose, referent, relationship or constraints of a mission. Learners can compare the earlier phrase with a model and an alternative after making their own attempt. The resident’s follow-up belongs to the example exchange. We cannot infer the meaning of arbitrary text.
 
 A normalised match records similarity to a listed answer. Missing accents get a second look, and other writing can be compared without declaring a failed communication. Keep the first category per task and the comparison flag locally. Store no draft or transcript. Exclude these categories from placement, adaptive difficulty and growth. Either task may be opened first, so these results alone cannot show transfer from the mission.
+
+## 2026-12-27 · Reading for different purposes
+
+[Vajjala and Lucic (2019)](https://aclanthology.org/W19-4437/) report that the kind of comprehension question mattered among more than 100 readers of English. A short passage can pose more than one challenge. Label each primary question by its main demand and let the learner take a second look for a different purpose. A missed detail and a missed implication now have distinct descriptions. A branching story and a chapter opening have a separate story category.
+
+These labels are editorial. They have not been calibrated against a French or Spanish assessment. The second question follows feedback and shares the original passage, so it remains optional and unscored. Pull the progress breakdown from the existing window of results. An unknown older card stays in the total without a guessed label.

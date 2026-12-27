@@ -108,3 +108,8 @@
 .ll-drafts dl>div { padding:7px 0; border-top:1px solid var(--ll-border) }
 .ll-drafts dd { font-weight:800; color:var(--ll-teal) }
 .ll-drafts .ll-link { margin-top:8px }
+
+.ll-reading.ll-counts { margin-top:1px }
+.ll-reading dl { margin:14px 0; display:grid; gap:8px }
+.ll-reading dt { font-weight:670; color:var(--ll-ink) }
+.ll-reading dd { margin:0 }
