@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '../ui/Button';
 import LanguageSwitcher from '../LanguageSwitcher';
@@ -11,12 +11,13 @@ export const GameLayout = ({
     children,
     headerRight
 }) => {
+    const reduceMotion = useReducedMotion();
     return (
         <div className="min-h-screen flex flex-col p-4 md:p-8 max-w-7xl mx-auto w-full">
             {/* Header */}
             <motion.header
-                initial={{ y: -50, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
+                initial={reduceMotion ? false : { y: -8 }}
+                animate={{ y: 0 }}
                 className="flex flex-wrap items-center justify-between gap-y-3 mb-5 sm:mb-8"
                 role="banner"
             >

@@ -1,7 +1,7 @@
 import Words from '../pronunciation/Words';
 import { playExample, stopExample } from '../learning/courseAudio';
 import { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
     Send,
     User,
@@ -142,31 +142,21 @@ const VocabularyPanel = ({ vocabulary, isOpen, onToggle }) => {
                 )}
             </button>
 
-            <AnimatePresence>
-                {isOpen && (
-                    <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                        className="overflow-hidden"
-                    >
-                        <div className="px-4 pb-4 grid grid-cols-1 gap-2">
-                            {vocabulary.map((item, idx) => (
-                                <div
-                                    key={idx}
-                                    className="flex flex-wrap gap-2 justify-between items-center p-2 bg-slate-800/50 rounded-lg text-sm"
-                                >
-                                    <span className="font-medium text-white">
-                                        <Words>{item.french}</Words>
-                                    </span>
-                                    <span className="text-slate-400">{item.english}</span>
-                                </div>
-                            ))}
+            {isOpen && (
+                <div className="px-4 pb-4 grid grid-cols-1 gap-2">
+                    {vocabulary.map((item, idx) => (
+                        <div
+                            key={idx}
+                            className="flex flex-wrap gap-2 justify-between items-center p-2 bg-slate-800/50 rounded-lg text-sm"
+                        >
+                            <span className="font-medium text-white">
+                                <Words>{item.french}</Words>
+                            </span>
+                            <span className="text-slate-400">{item.english}</span>
                         </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+                    ))}
+                </div>
+            )}
         </div>
     );
 };
