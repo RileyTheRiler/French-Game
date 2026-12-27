@@ -13,3 +13,7 @@ See [ROADMAP.md](ROADMAP.md), [TEST_REPORT.md](TEST_REPORT.md) and [DECISIONS.md
 ## Bilingual practice branch
 
 The recovered French build passed Vercel preview. Word inspection, separate progress models and check-in content are now in place. Current work covers the illustrated world and a shared bilingual course player. Production is still on the earlier main branch.
+
+## Curriculum milestone
+
+The illustrated world and shared activity player are connected. The 48 bilingual situations cover every stage. Next priorities are the sound alignment audit, end-to-end activity checks, accessible offline use, and a verified Vercel rollout.

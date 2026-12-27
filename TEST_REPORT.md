@@ -37,3 +37,8 @@ Seven model tests passed for separate browser keys, preservation of old progress
 ### First two course bands
 
 All 11 initial course checks passed for A1 and A2. These cover both story branches, unique model answers and distractors, a complete mission at every included level, recommendations, scheduling, and the full starting check. The checks confirm structure and reachability. They do not establish CEFR validity.
+
+### All six bands
+
+- 19/19 course tests passed. Per language, 24 situations × 20 activities yield 480 IDs. A set of 24 separate starting tasks and eight illustrated objects supplements these.
+- Reviewed French and Spanish situations side by side, clarifying ambiguous corrections, alternatives, verb tenses, and regional terms. Upper bands include inference, qualified statements, mediation and literary language. This is internal editorial review only.
