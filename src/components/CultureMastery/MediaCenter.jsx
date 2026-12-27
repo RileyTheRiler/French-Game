@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Play, Search, Filter, Clock, Zap, BookOpen, Film, Radio, Users } from 'lucide-react';
+import { Play, Search, CheckCircle, Zap, Film, Radio, Users } from 'lucide-react';
 import { useProgress } from '../../context/ProgressContext';
 import { GameLayout } from '../layout/GameLayout';
 import { Card } from '../ui/Card';
@@ -19,7 +19,6 @@ const MediaCenter = () => {
     const [selectedClip, setSelectedClip] = useState(null);
     const [activeTab, setActiveTab] = useState('all');
     const [searchQuery, setSearchQuery] = useState('');
-    const [quizMode, setQuizMode] = useState(false);
     const [viewMode, setViewMode] = useState('browse'); // browse, watch, quiz
 
     const categories = useMemo(() => ['all', ...getCategories()], []);
@@ -46,7 +45,7 @@ const MediaCenter = () => {
         setViewMode('quiz');
     };
 
-    const handleQuizComplete = (score) => {
+    const handleQuizComplete = () => {
         // Results are handled inside ComprehensionQuiz via ProgressContext
         setViewMode('browse');
         setSelectedClip(null);

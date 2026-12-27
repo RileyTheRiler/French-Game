@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef, useMemo } from 'react';
-// eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, X, RotateCcw, Timer, Zap, Lightbulb, BookOpen, AlertTriangle } from 'lucide-react';
 import { useProgress } from '../context/ProgressContext';
