@@ -60,7 +60,8 @@ export const GRAMMAR_TIPS = {
 // ============================================================================
 
 export const FEMININE_NOUNS = new Set([
-    'maison', 'voiture', 'table', 'chaise', 'pomme', 'baguette',
+    'carafe', 'chemise', 'gorge', 'jupe', 'main', 'mairie', 'piscine',
+    'robe', 'salade', 'soupe', 'station', 'maison', 'voiture', 'table', 'chaise', 'pomme', 'baguette',
     'bibliothèque', 'école', 'université', 'rue', 'ville', 'fleur',
     'porte', 'fenêtre', 'cuisine', 'chambre', 'salle', 'place',
     'femme', 'fille', 'mère', 'sœur', 'tante', 'grand-mère',
@@ -73,7 +74,8 @@ export const FEMININE_NOUNS = new Set([
 ]);
 
 export const MASCULINE_NOUNS = new Set([
-    'livre', 'chat', 'chien', 'café', 'pain', 'fromage',
+    'billet', 'cadeau', 'chargeur', 'jus', 'magasin', 'manteau', 'plan',
+    'poisson', 'sac', 'sandwich', 'soleil', 'thé', 'livre', 'chat', 'chien', 'café', 'pain', 'fromage',
     'appartement', 'bureau', 'jardin', 'parc', 'pays', 'jour',
     'matin', 'soir', 'croissant', 'chocolat', 'vin', 'homme',
     'garçon', 'père', 'frère', 'oncle', 'grand-père', 'fils',
@@ -113,6 +115,9 @@ export const BANGS_ADJECTIVES = new Set([
  * @property {Object} miniLesson - Detailed mini-lesson object
  */
 
+const ageWords = age => `${age} ${Number(age)===1?'an':'ans'}`;
+const joinArticle = (article,noun) => article==='l’' ? article+noun : article+' '+noun;
+
 export const GRAMMAR_RULES = {
     // -------------------------------------------------------------------------
     // Gender Agreement Rules
@@ -125,43 +130,34 @@ export const GRAMMAR_RULES = {
         /**
          * Check for gender mismatches between articles and nouns
          * @param {string} userInput - The user's French input
-         * @param {Object} context - Additional context (e.g., target sentence, word metadata)
          * @returns {GrammarError|null}
          */
-        check: (userInput, context = {}) => {
+        check: userInput => {
             const words = userInput.toLowerCase().split(/\s+/);
 
             for (let i = 0; i < words.length - 1; i++) {
                 const article = words[i].replace(/[.,!?]/g, '');
                 const noun = words[i + 1].replace(/[.,!?]/g, '');
 
-                // Check masculine article with feminine noun
-                if ((article === 'le' || article === 'un') && FEMININE_NOUNS.has(noun)) {
-                    return {
-                        ruleId: 'gender_article_mismatch',
-                        errorType: 'masculine_with_feminine',
-                        found: `${article} ${noun}`,
-                        expected: `${article === 'le' ? 'la' : 'une'} ${noun}`,
-                        explanation: `"${noun}" is feminine, so use "${article === 'le' ? 'la' : 'une'}" instead of "${article}".`,
-                        miniLesson: GRAMMAR_RULES.gender_article_mismatch.getMiniLesson({
-                            article, noun, correctArticle: article === 'le' ? 'la' : 'une', gender: 'feminine'
-                        })
-                    };
-                }
-
-                // Check feminine article with masculine noun
-                if ((article === 'la' || article === 'une') && MASCULINE_NOUNS.has(noun)) {
-                    return {
-                        ruleId: 'gender_article_mismatch',
-                        errorType: 'feminine_with_masculine',
-                        found: `${article} ${noun}`,
-                        expected: `${article === 'la' ? 'le' : 'un'} ${noun}`,
-                        explanation: `"${noun}" is masculine, so use "${article === 'la' ? 'le' : 'un'}" instead of "${article}".`,
-                        miniLesson: GRAMMAR_RULES.gender_article_mismatch.getMiniLesson({
-                            article, noun, correctArticle: article === 'la' ? 'le' : 'un', gender: 'masculine'
-                        })
-                    };
-                }
+                if (!['le','la','un','une'].includes(article)) continue;
+                // These lists include only silent-h nouns. Avoid teaching
+                // "la école" or "le homme" as a gender correction.
+                const feminine=FEMININE_NOUNS.has(noun);
+                if (!feminine && !MASCULINE_NOUNS.has(noun)) continue;
+                const definite=article==='le'||article==='la';
+                const elide=definite && /^[aeiouhéèêàâîôû]/u.test(noun);
+                const correctArticle=elide ? 'l’' : definite ? (feminine?'la':'le') : (feminine?'une':'un');
+                if (article===correctArticle) continue;
+                const gender=feminine?'feminine':'masculine';
+                const expected=joinArticle(correctArticle,noun);
+                return {
+                    ruleId:'gender_article_mismatch',
+                    errorType:elide?'elision':feminine?'masculine_with_feminine':'feminine_with_masculine',
+                    found:joinArticle(article,noun),expected,
+                    explanation:elide?`Use "${expected}" before this vowel sound.`:
+                        `"${noun}" is ${gender}, so use "${correctArticle}" instead of "${article}".`,
+                    miniLesson:GRAMMAR_RULES.gender_article_mismatch.getMiniLesson({article,noun,correctArticle,gender})
+                };
             }
 
             return null;
@@ -170,9 +166,10 @@ export const GRAMMAR_RULES = {
         getMiniLesson: ({ article, noun, correctArticle, gender }) => ({
             title: '📚 Gender Agreement',
             content: `In French, every noun has a gender (masculine or feminine), and articles must match!`,
-            keyPoint: `"${noun}" is **${gender}**, so it uses **${correctArticle}**.`,
+            keyPoint:correctArticle==='l’' ? `Before this vowel sound, both le and la become **l’**. The noun is still **${gender}**.` :
+                `"${noun}" is **${gender}**, so it uses **${correctArticle}** here.`,
             examples: [
-                { wrong: `${article} ${noun}`, correct: `${correctArticle} ${noun}` },
+                { wrong: `${article} ${noun}`, correct: joinArticle(correctArticle,noun) },
                 ...(gender === 'feminine'
                     ? [{ correct: 'la maison', note: 'house is feminine' }, { correct: 'la table', note: 'table is feminine' }]
                     : [{ correct: 'le livre', note: 'book is masculine' }, { correct: 'le café', note: 'coffee is masculine' }]
@@ -180,7 +177,7 @@ export const GRAMMAR_RULES = {
             ],
             tip: gender === 'feminine'
                 ? 'Many nouns ending in -e are feminine (but not all!)'
-                : 'Many nouns for professions and objects are masculine.',
+                : 'Learn the noun with an article, for example un musée.',
             relatedConcepts: ['adjective_agreement', 'plural_articles']
         })
     },
@@ -191,10 +188,10 @@ export const GRAMMAR_RULES = {
     age_avoir_not_etre: {
         id: 'age_avoir_not_etre',
         conceptId: 'avoir_expressions',
-        title: 'Age Uses "Avoir" Not "Être"',
+        title: 'Giving your age with “avoir”',
 
-        check: (userInput, context = {}) => {
-            const pattern = /je\s+suis\s+(\d+)\s*ans?/i;
+        check: userInput => {
+            const pattern = /\bje\s+suis\s+(\d+)\s*ans?\b/i;
             const match = userInput.match(pattern);
 
             if (match) {
@@ -202,7 +199,7 @@ export const GRAMMAR_RULES = {
                     ruleId: 'age_avoir_not_etre',
                     errorType: 'wrong_verb_for_age',
                     found: match[0],
-                    expected: `J'ai ${match[1]} ans`,
+                    expected: `J'ai ${ageWords(match[1])}`,
                     explanation: `In French, we say "I have X years" (J'ai X ans), not "I am X years."`,
                     miniLesson: GRAMMAR_RULES.age_avoir_not_etre.getMiniLesson({ age: match[1] })
                 };
@@ -214,11 +211,11 @@ export const GRAMMAR_RULES = {
         getMiniLesson: ({ age }) => ({
             title: '📚 Expressing Age with "Avoir"',
             content: `Unlike English ("I am 25"), French uses the verb "avoir" (to have): "J'ai 25 ans" (I have 25 years).`,
-            keyPoint: `Say **"J'ai ${age} ans"** not "Je suis ${age} ans".`,
+            keyPoint: `Say **"J'ai ${ageWords(age)}"** not "Je suis ${ageWords(age)}".`,
             examples: [
-                { wrong: `Je suis ${age} ans`, correct: `J'ai ${age} ans` },
+                { wrong: `Je suis ${ageWords(age)}`, correct: `J'ai ${ageWords(age)}` },
                 { correct: "Elle a 30 ans", note: "She is 30 (has 30 years)" },
-                { correct: "Quel âge as-tu?", note: "How old are you? (What age do you have?)" }
+                { correct: "Quel âge as-tu ?", note: "How old are you? (What age do you have?)" }
             ],
             tip: '"Avoir" is used for many expressions that use "to be" in English: avoir faim (to be hungry), avoir froid (to be cold).',
             relatedConcepts: ['avoir_expressions', 'verb_conjugation']
@@ -276,13 +273,13 @@ export const GRAMMAR_RULES = {
         conceptId: 'negation',
         title: 'Negation: ne...pas',
 
-        check: (userInput, context = {}) => {
+        check: userInput => {
             // Check for "pas" without "ne" (informal but okay) - only flag in Scholar mode
             // Check for incorrect placement like "Je pas comprends"
 
             const incorrectPatterns = [
                 { pattern: /\bje\s+pas\s+\w+/i, desc: 'pas before verb without ne' },
-                { pattern: /\b(\w+)\s+ne\s+pas\b/i, desc: 'ne pas together without verb' }
+                { pattern: /\b(je|tu|il|elle|on|vous|nous|elles|ils)\s+ne\s+pas\b/i, desc: 'ne pas together without verb' }
             ];
 
             for (const { pattern, desc } of incorrectPatterns) {
@@ -292,7 +289,7 @@ export const GRAMMAR_RULES = {
                         errorType: desc,
                         found: userInput.match(pattern)?.[0] || '',
                         expected: 'ne + verb + pas',
-                        explanation: `French negation wraps around the verb: "ne" before, "pas" after.`,
+                        explanation: `In this statement, put “ne” before the conjugated verb and “pas” after it.`,
                         miniLesson: GRAMMAR_RULES.negation_structure.getMiniLesson({})
                     };
                 }
@@ -302,15 +299,15 @@ export const GRAMMAR_RULES = {
         },
 
         getMiniLesson: () => ({
-            title: '📚 The Negation Sandwich',
-            content: `French uses two words to make a sentence negative: "ne" before the verb and "pas" after it.`,
+            title: '📚 Negating a verb',
+            content: `In standard writing, put “ne” before the conjugated verb and “pas” after it.`,
             keyPoint: `Structure: **Subject + ne + VERB + pas**`,
             examples: [
                 { wrong: 'Je pas comprends', correct: 'Je ne comprends pas' },
                 { correct: "Elle n'aime pas le fromage", note: "ne becomes n' before vowels" },
                 { correct: "Nous ne parlons pas anglais", note: "We don't speak English" }
             ],
-            tip: 'In casual speech, French speakers often drop "ne" - but keep it in writing and formal contexts!',
+            tip: 'In casual speech, French speakers often drop “ne”. Keep it in formal writing.',
             relatedConcepts: ['negation_advanced', 'ne_plus', 'ne_jamais']
         })
     },
@@ -323,7 +320,7 @@ export const GRAMMAR_RULES = {
         conceptId: 'adjective_agreement',
         title: 'Adjective Gender/Number Agreement',
 
-        check: (userInput, context = {}) => {
+        check: userInput => {
             // Common patterns: masculine adj + feminine noun
             const patterns = [
                 { pattern: /\b(un|le)\s+(petit|grand|bon|mauvais|nouveau)\s+(maison|table|femme|fille|voiture)\b/i, gender: 'feminine' },
@@ -347,7 +344,7 @@ export const GRAMMAR_RULES = {
             return null;
         },
 
-        getMiniLesson: ({ gender }) => ({
+        getMiniLesson: () => ({
             title: '📚 Adjective Agreement',
             content: `French adjectives change form to match their noun's gender (masculine/feminine) and number (singular/plural).`,
             keyPoint: `Most feminine adjectives add **-e**: petit → petite`,

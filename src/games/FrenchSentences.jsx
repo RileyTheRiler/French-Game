@@ -5,7 +5,7 @@ import { useProgress } from '../context/ProgressContext';
 import { GameLayout } from '../components/layout/GameLayout';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
-import { Gap, SpokenForm } from '../components/FrenchForm';
+import { Gap, SentenceLevel, SpokenForm } from '../components/FrenchForm';
 import Words from '../pronunciation/Words';
 import { stopExample } from '../learning/courseAudio';
 import SoundManager from '../utils/SoundManager';
@@ -185,20 +185,7 @@ export default function FrenchSentences({ mode }) {
                             {first} of {deck.length} on the first try.{' '}
                             {first < deck.length && `You fixed ${deck.length - first} with help.`}
                         </p>
-                        {blank && (
-                            <label className="block">
-                                Next round
-                                <select
-                                    value={level}
-                                    onChange={(e) => setLevel(Number(e.target.value))}
-                                    className="block mt-2 bg-slate-800 p-3 border border-slate-500 rounded-xl w-full"
-                                >
-                                    <option value={1}>Everyday basics</option>
-                                    <option value={2}>More situations</option>
-                                    <option value={3}>All sentences</option>
-                                </select>
-                            </label>
-                        )}
+                        {blank && <SentenceLevel level={level} setLevel={setLevel} />}
                         <Button onClick={restart} className="w-full">
                             <RotateCcw size={18} aria-hidden="true" />
                             Try another round

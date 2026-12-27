@@ -141,3 +141,153 @@ test('grammar hints teach a rule, guided answers stay separate and explanations 
     await expect(group).toBeVisible();
     await expect(main(page)).not.toContainText('Guided practice');
 });
+
+const builder = (page) => page.goto('/game/sentence-builder');
+const translation = (page) => page.getByRole('textbox', { name: 'Your French translation' });
+const built = (page) => page.getByRole('group', { name: 'Your sentence' });
+const available = (page) => page.getByRole('group', { name: 'Available words' });
+async function target(page) {
+    const prompt = await main(page).locator('h2').innerText();
+    const model = sentences.find((item) => item.english === prompt);
+    expect(model).toBeTruthy();
+    return { text: model.french, tokens: model.french.match(/\S+(?:\s+[?!;:»]+)?/gu) };
+}
+async function place(page, word) {
+    await button(available(page), 'Add word ' + word)
+        .first()
+        .press('Enter');
+}
+
+test('builder keeps two drafts, accepts a keyboard round and leaves time to review', async ({ page }) => {
+    test.setTimeout(90000);
+    await builder(page);
+    const { text, tokens } = await target(page);
+    await scan(page);
+    await place(page, tokens[0]);
+    await click(page, 'Type my answer');
+    await translation(page).fill('Mon essai');
+    await click(page, 'Use word tiles');
+    await expect(built(page)).toContainText(tokens[0]);
+    await button(built(page), 'Remove word ' + tokens[0]).press('Space');
+    await expect(button(page, 'Check answer')).toBeDisabled();
+    await click(page, 'Type my answer');
+    await expect(translation(page)).toHaveValue('Mon essai');
+    await click(page, 'Use word tiles');
+    for (const token of tokens) await place(page, token);
+    await expect(button(page, 'Check answer')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(main(page)).toContainText('Right on the first try');
+    await hear(page, text);
+    await expect.poll(() => score(page)).toBe(20);
+    await scan(page);
+    await click(page, 'Next sentence');
+    await click(page, 'Type my answer');
+    for (let i = 1; i < 5; i++) {
+        const item = await target(page);
+        await translation(page).fill(
+            item.text
+                .replaceAll("'", '’')
+                .toLowerCase()
+                .replace(/[.?!,]/g, '')
+        );
+        await translation(page).press('Enter');
+        await expect(main(page)).toContainText(item.text);
+        await click(page, i === 4 ? 'Finish round' : 'Next sentence');
+    }
+    await expect(main(page)).toContainText('5 of 5 on the first try');
+    await expect.poll(() => score(page)).toBe(140);
+    await page.getByRole('combobox').selectOption('3');
+    await click(page, 'Try another round');
+    await expect(translation(page)).toHaveValue('');
+    await expect(main(page)).toContainText('Sentence 1 of 5');
+});
+
+test('builder shows a real lesson, leaves the draft after three attempts and supports accent entry', async ({
+    page
+}) => {
+    await page.addInitScript(() =>
+        localStorage.setItem('frenchApp_progress', JSON.stringify({ globalDifficulty: 75 }))
+    );
+    await builder(page);
+    await expect(translation(page)).toBeEditable();
+    const { text } = await target(page);
+    await translation(page).fill('la café');
+    await translation(page).press('Enter');
+    const lesson = page.getByRole('complementary', { name: 'Grammar help' });
+    await expect(lesson).toContainText('le café');
+    await scan(page);
+    await click(page, 'Close grammar help');
+    await expect(lesson).toHaveCount(0);
+    await translation(page).fill('e');
+    await translation(page).selectText();
+    await click(page, 'é');
+    await expect(translation(page)).toHaveValue('é');
+    await translation(page).press('Enter');
+    await translation(page).fill('Troisième essai');
+    await click(page, 'Check answer');
+    await expect(available(page)).toBeVisible();
+    await expect(main(page)).toContainText('Try the tiles');
+    await click(page, 'Show the model');
+    await hear(page, text);
+    await click(page, 'Hide model');
+    await click(page, 'Type my answer');
+    await expect(translation(page)).toHaveValue('Troisième essai');
+    await translation(page).fill(text);
+    await translation(page).press('Enter');
+    await expect(main(page)).toContainText('Solved with help');
+});
+
+test('builder protects hint tokens on wrong prefixes and handles correction without guessing punctuation', async ({
+    page
+}) => {
+    await page.addInitScript(() =>
+        localStorage.setItem('frenchApp_progress', JSON.stringify({ inventory: { hint_token: 1 } }))
+    );
+    await builder(page);
+    const { tokens } = await target(page);
+    await place(page, tokens[1]);
+    await click(page, 'Hint (1)');
+    await expect(main(page)).toContainText('You still have your hint');
+    await click(page, 'Start over');
+    await click(page, 'Hint (1)');
+    await expect(built(page)).toContainText(tokens[0]);
+    await expect(button(page, 'Hint (1)')).toHaveCount(0);
+    for (const token of tokens.slice(1)) await place(page, token);
+    await click(page, 'Check answer');
+    await expect(main(page)).toContainText('Solved with help');
+});
+
+test('builder speed clock pauses on inspection, awards once, expires and replays', async ({ page }) => {
+    test.setTimeout(85000);
+    await page.clock.install();
+    await builder(page);
+    await click(page, 'Speed Run');
+    const item = await target(page);
+    await click(page, 'Sounds');
+    await available(page).locator('[data-pronounce]').first().click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.clock.fastForward(71000);
+    await page.keyboard.press('Escape');
+    await click(page, 'Done');
+    await expect(main(page)).toContainText('Clock paused');
+    await click(page, 'Resume');
+    await expect(built(page).getByRole('button')).toHaveCount(0);
+    await click(page, 'Type my answer');
+    await translation(page).fill(item.text);
+    await translation(page).press('Enter');
+    await expect(main(page)).toContainText('1 solved');
+    await click(page, 'Pause');
+    await expect(translation(page)).not.toBeVisible();
+    await click(page, 'Resume');
+    await page.clock.fastForward(71000);
+    await expect(main(page)).toContainText('Time’s up');
+    await expect(main(page)).toContainText('1 solved · 5 XP');
+    await expect.poll(() => score(page)).toBe(5);
+    await click(page, 'Speed Run');
+    await expect(main(page)).toContainText('0 solved');
+    await click(page, 'Pause');
+    await click(page, 'Switch to untimed practice');
+    await expect(main(page)).toContainText('Sentence 1 of 5');
+    await page.clock.fastForward(71000);
+    await expect(translation(page)).toBeEditable();
+});

@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Check, X, RotateCcw, Timer, Zap, Lightbulb, BookOpen, AlertTriangle } from 'lucide-react';
+import { useState, useEffect, useRef, useLayoutEffect, useReducer } from 'react';
+import { motion } from 'framer-motion';
+import { Check, X, RotateCcw, Timer, Zap, Lightbulb, Pause, Play, ArrowRight } from 'lucide-react';
 import { useProgress } from '../context/ProgressContext';
 import { GameLayout } from './layout/GameLayout';
 import { Card } from './ui/Card';
@@ -9,646 +9,545 @@ import SoundManager from '../utils/SoundManager';
 import { Button } from './ui/Button';
 import { checkGrammar } from '../data/grammarTips';
 import { getDifficultyConfig } from './ui/DifficultyDial';
-import { generateSentenceBuilder } from '../systems/ExerciseGenerator';
+import { sentenceRound } from '../systems/ExerciseGenerator';
+import { builderRound, newBuilderRound, checkSentence, hintTile } from '../systems/builderRound';
+import { SentenceLevel, SpokenForm, VerbAccents, VerbInput } from './FrenchForm';
+import { stopExample } from '../learning/courseAudio';
+import Words from '../pronunciation/Words';
 
-const WordTile = ({ word, onClick, variant = "default" }) => (
+const WordTile = ({ word, onClick, variant = 'default' }) => (
     <motion.button
-        layoutId={`word-${word.id}`}
-        initial={{ scale: 0.8, opacity: 0 }}
+        type="button"
+        initial={false}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.8, opacity: 0 }}
         whileHover={{ scale: 1.05, y: -2 }}
         whileTap={{ scale: 0.95 }}
-        onClick={() => onClick(word)}
-        onKeyDown={(event) => {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                onClick(word);
-            }
-        }}
+        onClick={(event) => onClick(word, event.detail === 0)}
         className={`
-            font-bold px-5 py-3 rounded-xl shadow-lg transition-colors border-b-4 active:border-b-0 active:translate-y-1
-            ${variant === 'selected'
-                ? 'bg-indigo-500 text-white border-indigo-700 hover:bg-indigo-400'
-                : 'bg-white text-slate-800 border-slate-300 hover:bg-slate-50'
+            font-bold break-words max-w-full px-3 sm:px-4 py-2 min-h-11 min-w-11 rounded-xl shadow-lg transition-colors border-b-4 active:border-b-0 active:translate-y-1
+            ${
+                variant === 'selected'
+                    ? 'bg-indigo-700 text-white border-indigo-900 hover:bg-indigo-600'
+                    : 'bg-white text-slate-800 border-slate-300 hover:bg-slate-50'
             }
         `}
-        aria-pressed={variant === 'selected'}
         aria-label={`${variant === 'selected' ? 'Remove' : 'Add'} word ${word.text}`}
     >
-        {word.text}
+        <Words interactive={false}>{word.text}</Words>
     </motion.button>
 );
 
-const SentenceBuilder = () => {
-    const navigate = useNavigate();
-    const onExit = () => navigate('/french');
+const letters = ['à', 'â', 'é', 'è', 'ê', 'î', 'ù', 'û', 'œ', '’'];
 
-    // Merged useProgress from both branches
-    const { addXP, globalDifficulty, logConceptAttempt, stats, consumeItem } = useProgress();
+function LearningMoment({ error, dismiss }) {
+    const lesson = error.miniLesson;
+    return (
+        <aside
+            aria-label="Grammar help"
+            className="space-y-2 rounded-xl p-4 text-left bg-indigo-950 text-indigo-50 break-words"
+        >
+            <div className="flex items-start justify-between gap-2">
+                <h3 className="font-bold pt-2">{lesson.title}</h3>
+                <Button
+                    type="button"
+                    size="icon"
+                    variant="ghost"
+                    onClick={dismiss}
+                    aria-label="Close grammar help"
+                >
+                    <X size={18} />
+                </Button>
+            </div>
+            <p>{error.explanation}</p>
+            {lesson.keyPoint && (
+                <p>
+                    {lesson.keyPoint
+                        .split(/(\*\*.*?\*\*)/g)
+                        .map((part, i) => (i % 2 ? <strong key={i}>{part.slice(2, -2)}</strong> : part))}
+                </p>
+            )}
+            {lesson.examples?.slice(0, 3).map((ex, i) => (
+                <div key={i} className="p-2 bg-slate-950/60 rounded-lg">
+                    {ex.wrong && (
+                        <span className="text-red-200">
+                            <span className="sr-only">Earlier form </span>
+                            <s lang="fr">{ex.wrong}</s> →{' '}
+                        </span>
+                    )}
+                    <strong className="text-teal-100">
+                        <Words>{ex.correct}</Words>
+                    </strong>
+                    {ex.note && <p className="text-sm text-slate-300">{ex.note}</p>}
+                </div>
+            ))}
+            {lesson.tip && <p className="text-sm text-indigo-100">{lesson.tip}</p>}
+        </aside>
+    );
+}
 
-    const difficultyConfig = useMemo(() => getDifficultyConfig(globalDifficulty), [globalDifficulty]);
+function AgreementHint({ words, delay }) {
+    const [hint, setHint] = useState(null);
+    useEffect(() => {
+        const text = words.map((w) => w.text).join(' ');
+        const error = checkGrammar(text).find((item) => item.ruleId === 'gender_article_mismatch');
+        if (!error) return;
+        const timer = setTimeout(() => setHint({ words, error }), delay * 1000);
+        return () => clearTimeout(timer);
+    }, [words, delay]);
+    if (hint?.words !== words) return null;
+    return (
+        <div role="status" className="text-amber-100">
+            Look at the article in <Words>{hint.error.found}</Words>. {hint.error.explanation}
+        </div>
+    );
+}
 
-    // Difficulty Settings
-    const hintDelay = difficultyConfig.hintDelay;
-    const isFreeFormEnabled = difficultyConfig.strictSpelling;
-    const warningTimerRef = useRef(null);
-
-    // Game State
-    const [puzzle, setPuzzle] = useState(null);
-    const [availableWords, setAvailableWords] = useState([]);
+// One mounted puzzle owns both drafts. Changing modes leaves each draft
+// intact. Advancing replaces only this panel, with no pending redirects.
+function Puzzle({ round, typing, setTyping, delay, solve, next }) {
+    const puzzle = round.deck[round.index];
+    const { stats, consumeItem, logConceptAttempt } = useProgress();
     const [builtSentence, setBuiltSentence] = useState([]);
-    const [typedAnswer, setTypedAnswer] = useState(''); // Free-form input
-    const [failureCount, setFailureCount] = useState(0); // Track failures for adaptive help
-    const [showFallbackTiles, setShowFallbackTiles] = useState(false); // Show tiles if struggling
-    const [status, setStatus] = useState('loading'); // 'loading', 'playing', 'correct', 'wrong'
-    const [feedback, setFeedback] = useState('');
+    const [typedAnswer, setTypedAnswer] = useState('');
+    const [misses, setMisses] = useState(0);
+    const [usedHint, setUsedHint] = useState(false);
+    const [reveal, setReveal] = useState(false);
+    const [message, setMessage] = useState('');
+    const [result, setResult] = useState(null);
+    const field = useRef(null);
+    const heading = useRef(null);
+    const check = useRef(null);
+    const pool = useRef(null);
+    const chosen = useRef(null);
+    const afterMove = useRef(null);
+    const availableWords = puzzle.scrambled.filter((word) => !builtSentence.includes(word));
+    const playing = round.phase === 'playing';
+    const canCheck = typing ? !!typedAnswer.trim() : !availableWords.length;
+    const credits = stats.inventory?.hint_token || 0;
+    const guided = usedHint || misses > 0;
+    const correct = round.phase === 'correct';
+    const feedback = useRef(null);
 
-    // const [grammarWarnings, setGrammarWarnings] = useState([]); // REMOVED
-    const [visibleGrammarWarnings, setVisibleGrammarWarnings] = useState([]); // Delayed display
-    const [questionCount, setQuestionCount] = useState(0);
-    const [learningMoment, setLearningMoment] = useState(null); // { miniLesson, onDismiss }
-    const MAX_QUESTIONS = 5;
-
-    // Speed Run State
-    const [isSpeedRun, setIsSpeedRun] = useState(false);
-    const [timeLeft, setTimeLeft] = useState(60);
-    const [score, setScore] = useState(0);
-    const [speedRunActive, setSpeedRunActive] = useState(false);
-
-    // Derived State (useMemo)
-    const grammarWarnings = useMemo(() => {
-        const warnings = [];
-        // Simple Agreement Check logic
-        for (let i = 0; i < builtSentence.length - 1; i++) {
-            const current = builtSentence[i];
-            const next = builtSentence[i + 1];
-
-            // Check 1: Article - Noun Gender Agreement
-            // E.g. "Le" (m) + "Pomme" (f)
-            if (current.metadata?.type === 'expression' || current.metadata?.type === 'particle') {
-                if (current.cleanText.toLowerCase() === 'le' && next.metadata?.gender === 'f') {
-                    warnings.push(`Mismatch: 'Le' is masculine, but '${next.cleanText}' is feminine.`);
-                }
-                if (current.cleanText.toLowerCase() === 'la' && next.metadata?.gender === 'm') {
-                    warnings.push(`Mismatch: 'La' is feminine, but '${next.cleanText}' is masculine.`);
-                }
-                if (current.cleanText.toLowerCase() === 'un' && next.metadata?.gender === 'f') {
-                    warnings.push(`Mismatch: 'Un' is masculine, but '${next.cleanText}' is feminine.`);
-                }
-                if (current.cleanText.toLowerCase() === 'une' && next.metadata?.gender === 'm') {
-                    warnings.push(`Mismatch: 'Une' is feminine, but '${next.cleanText}' is masculine.`);
-                }
-            }
-        }
-        return warnings;
+    useLayoutEffect(() => {
+        if (correct) feedback.current.focus();
+        else if (playing) (field.current ?? heading.current)?.focus({ preventScroll: true });
+    }, [typing, correct, playing]);
+    useLayoutEffect(() => {
+        if (!afterMove.current) return;
+        const area = afterMove.current === 'remove' ? chosen : pool;
+        const firstButton = area.current?.querySelector('button');
+        const fallback = afterMove.current === 'remove' ? pool.current?.querySelector('button') : check.current;
+        (firstButton ?? fallback)?.focus();
+        afterMove.current = null;
     }, [builtSentence]);
 
-    // Helper Functions
-    const loadNextPuzzle = () => {
-        const newPuzzle = generateSentenceBuilder(1);
-        if (newPuzzle) {
-            setPuzzle(newPuzzle);
-            setAvailableWords(newPuzzle.scrambled);
-            setBuiltSentence([]);
-            setTypedAnswer(''); // Reset input
-            setFailureCount(0);
-            setShowFallbackTiles(false);
-            setStatus('playing');
-            setFeedback('');
-            // setGrammarWarnings([]); // REMOVED - Derived
-        } else {
-            // Fallback if generator fails
-            navigate('/french');
-        }
-    };
+    function clearFeedback() {
+        setResult(null);
+        setMessage('');
+    }
 
-    const endSpeedRun = () => {
-        setSpeedRunActive(false);
-        setStatus('finished');
-        SoundManager.playLevelUp();
-        addXP(score * 5); // 5 XP per correct
-    };
+    function toggleMode() {
+        clearFeedback();
+        setTyping(!typing);
+    }
 
-    const startSpeedRun = () => {
-        setIsSpeedRun(true);
-        setSpeedRunActive(true);
-        setTimeLeft(60);
-        setScore(0);
-        setQuestionCount(0);
-        loadNextPuzzle();
-    };
-
-    const handleWordClick = (word) => {
-        if (status !== 'playing') return;
+    function addWord(word, keyboard) {
+        if (!playing || builtSentence.includes(word)) return;
         SoundManager.playPop();
-        setBuiltSentence(prev => [...prev, word]);
-        setAvailableWords(prev => prev.filter(w => w.id !== word.id));
-    };
+        clearFeedback();
+        setBuiltSentence((prev) => [...prev, word]);
+        if (keyboard) afterMove.current = 'add';
+    }
 
-    const handleRemoveWord = (word) => {
-        if (status !== 'playing') return;
+    function removeWord(word, keyboard) {
+        if (!playing) return;
         SoundManager.playPop();
-        setAvailableWords(prev => [...prev, word]);
-        setBuiltSentence(prev => prev.filter(w => w.id !== word.id));
-    };
+        clearFeedback();
+        setBuiltSentence((prev) => prev.filter((w) => w.id !== word.id));
+        if (keyboard) afterMove.current = 'remove';
+    }
 
-    const useHintToken = () => {
-        if (!stats.inventory?.['hint_token']) return;
-
-        // Fix for useHintToken using puzzle data instead of missing targetSentenceData
-        const targetWords = puzzle.targetFrench.split(' ');
-        const nextText = targetWords[builtSentence.length];
-
-        if (!nextText) return;
-
-        const hintWord = availableWords.find(w => w.text === nextText);
-        if (!hintWord) return;
-
-        const consumed = consumeItem('hint_token');
-        if (!consumed) return;
-
-        SoundManager.playSuccess();
-        setBuiltSentence(prev => [...prev, hintWord]);
-        setAvailableWords(prev => prev.filter(w => w.id !== hintWord.id));
-        setFeedback('Hint used!');
-    };
-
-    const handleSuccess = () => {
-        if (isSpeedRun) {
-            setScore(prev => prev + 1);
-            setTimeLeft(prev => prev + 5); // Bonus time
-            setFeedback('+5s Bonus!');
-            loadNextPuzzle();
-        } else {
-            setTimeout(() => {
-                if (questionCount < MAX_QUESTIONS - 1) {
-                    setQuestionCount(prev => prev + 1);
-                    loadNextPuzzle();
-                } else {
-                    SoundManager.playLevelUp();
-                    setFeedback('All sentences completed!');
-                    setTimeout(onExit, 2000);
-                }
-            }, 1500);
-        }
-    };
-
-    const checkAnswer = () => {
-        // Determine user answer based on active mode
-        // If Free-Form is enabled and we haven't fallen back to tiles yet, use typedAnswer
-        const isUsingFreeForm = isFreeFormEnabled && !showFallbackTiles;
-
-        let isCorrect = false;
-
-        if (isUsingFreeForm) {
-            // Normalization: remove punctuation, case-insensitive, trim
-            const normalize = (str) => str.toLowerCase().replace(/[.,/#!$%^&*;:{}=\-_`~()]/g, "").trim();
-            const normalizedTyped = normalize(typedAnswer);
-            const normalizedTarget = normalize(puzzle.targetFrench);
-            isCorrect = normalizedTyped === normalizedTarget;
-        } else {
-            // Tile logic (strict order usually, or joined string)
-            const currentString = builtSentence.map(w => w.text).join(' ');
-            isCorrect = currentString === puzzle.targetFrench;
-        }
-
-        if (isCorrect) {
-            setStatus('correct');
-            setFeedback('Perfect! 🎉');
-            SoundManager.playSuccess();
-            // Bonus XP for free-form
-            if (!isSpeedRun) addXP(isUsingFreeForm ? 30 : 20);
-
-            handleSuccess();
-        } else {
-            // Check for specific grammar errors to provide feedback
-            const userAnswer = isUsingFreeForm ? typedAnswer : builtSentence.map(w => w.text).join(' ');
-            const grammarErrors = checkGrammar(userAnswer, { scenario: 'sentence_builder' });
-
-            if (grammarErrors.length > 0 && !isSpeedRun) {
-                // Show Learning Moment modal for the first detected error
-                const error = grammarErrors[0];
-
-                // Log concept attempt as failed
-                if (error.miniLesson?.relatedConcepts) {
-                    const conceptId = error.ruleId || error.miniLesson.relatedConcepts[0];
-                    logConceptAttempt(conceptId, false);
-                }
-
-                setLearningMoment({
-                    error,
-                    miniLesson: error.miniLesson,
-                    onDismiss: () => {
-                        setLearningMoment(null);
-                        setStatus('playing');
-                        setFeedback('');
-                    }
-                });
-                setStatus('wrong');
-                setFeedback(error.explanation);
-                SoundManager.playMiss();
-            } else {
-                setStatus('wrong');
-                setFeedback('Not quite right.');
-                SoundManager.playMiss();
-
-                // Adaptive Help Logic (only in normal mode)
-                if (!isSpeedRun && isUsingFreeForm) {
-                    const newFailures = failureCount + 1;
-                    setFailureCount(newFailures);
-                    if (newFailures >= 3) {
-                        setShowFallbackTiles(true);
-                        setFeedback("Let's try with the word blocks instead.");
-                    }
-                }
-
-                setTimeout(() => {
-                    setStatus('playing');
-                    setFeedback('');
-                }, 1000); // Faster reset for speed run
-            }
-        }
-    };
-
-    // Effects
-    useEffect(() => {
-        if (speedRunActive && timeLeft > 0) {
-            const timer = setInterval(() => {
-                setTimeLeft(prev => prev - 1);
-            }, 1000);
-            return () => clearInterval(timer);
-        } else if (speedRunActive && timeLeft === 0) {
-            setTimeout(() => {
-                endSpeedRun();
-            }, 0);
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [speedRunActive, timeLeft]);
-
-    useEffect(() => {
-        setTimeout(() => {
-            loadNextPuzzle();
-        }, 0);
-    }, []);
-
-    // Grammar check effect removed (replaced by useMemo)
-
-    useEffect(() => {
-        // Clear any pending timer
-        if (warningTimerRef.current) {
-            clearTimeout(warningTimerRef.current);
-        }
-
-        // If no warnings or instant mode, update immediately
-        if (grammarWarnings.length === 0 || hintDelay === 0) {
-            setTimeout(() => {
-                setVisibleGrammarWarnings(grammarWarnings);
-            }, 0);
+    function spendHint() {
+        if (!playing || !credits) return;
+        const word = hintTile(puzzle, builtSentence);
+        if (!word) {
+            setMessage('Check the words already in place. You still have your hint.');
             return;
         }
+        if (!consumeItem('hint_token')) return;
+        addWord(word, false);
+        setUsedHint(true);
+        setMessage('Added the next word.');
+    }
 
-        // Delay showing warnings to let user think
-        warningTimerRef.current = setTimeout(() => {
-            setVisibleGrammarWarnings(grammarWarnings);
-        }, hintDelay * 1000);
-
-        return () => {
-            if (warningTimerRef.current) {
-                clearTimeout(warningTimerRef.current);
-            }
-        };
-    }, [grammarWarnings, hintDelay]);
-
-    if (!puzzle) return <div className="text-white text-center p-10">Loading...</div>;
-
-    if (status === 'finished') {
-        return (
-            <GameLayout title="Speed Run Complete" onBack={onExit}>
-                <div className="flex flex-col items-center justify-center h-[60vh] gap-6">
-                    <Zap size={80} className="text-amber-400" />
-                    <h2 className="text-4xl font-black text-white">Time's Up!</h2>
-                    <p className="text-2xl text-slate-300">Sentences cleared: {score}</p>
-                    <p className="text-indigo-400 font-bold">+ {score * 5} XP Earned</p>
-                    <div className="flex gap-4">
-                        <Button onClick={onExit} variant="secondary">Exit</Button>
-                        <Button onClick={startSpeedRun}>Try Again</Button>
-                    </div>
-                </div>
-            </GameLayout>
-        );
+    function checkAnswer(event) {
+        event.preventDefault();
+        if (!playing || !canCheck) return;
+        const response = checkSentence(puzzle, typing ? typedAnswer : null, builtSentence);
+        if (response.verdict === 'correct') {
+            solve(!guided, typing);
+            return;
+        }
+        SoundManager.playMiss();
+        setMisses((n) => n + 1);
+        setResult(response);
+        if (response.error && !round.timed) logConceptAttempt(response.error.ruleId, false);
+        if (typing && !round.timed && misses === 2) {
+            setTyping(false);
+            setMessage('Try the tiles for a clue. Your typed answer is still available.');
+        } else if (response.verdict === 'accent') {
+            setMessage('Check the accents.');
+        } else {
+            setMessage(
+                typing
+                    ? 'This differs from the model. Try again or use the tiles.'
+                    : 'Check the order. Tap a word to move it back.'
+            );
+        }
     }
 
     return (
-        <GameLayout
-            title="Sentence Builder"
-            subtitle="Arrange the words to translate the sentence."
-            onBack={onExit}
-            headerRight={
-                <div className="flex items-center gap-4">
-                    {!isSpeedRun && (
-                        <Button
-                            size="sm"
-                            variant="ghost"
-                            onClick={startSpeedRun}
-                            className="text-amber-400 hover:text-amber-300 hover:bg-amber-500/10"
-                        >
-                            <Zap size={16} className="mr-1" /> Speed Run
-                        </Button>
-                    )}
-                    {isSpeedRun ? (
-                        <div className={`flex items-center gap-2 font-mono text-xl ${timeLeft < 10 ? 'text-red-500 animate-pulse' : 'text-amber-400'}`}>
-                            <Timer size={20} />
-                            {timeLeft}s
-                            <span className="ml-2 text-white">Score: {score}</span>
-                        </div>
-                    ) : (
-                        <div className="text-white/50 text-sm font-bold bg-white/10 px-3 py-1 rounded-full">
-                            {questionCount + 1} / {MAX_QUESTIONS}
-                        </div>
-                    )}
+        <Card initial={false} className="p-4 sm:p-6 space-y-4">
+            <div>
+                <p className="text-teal-200 text-sm font-semibold mb-2">
+                    {typing ? 'Translate into French' : 'Build the French sentence'}
+                </p>
+                <h2 className="font-bold text-xl sm:text-2xl text-white outline-none" ref={heading} tabIndex={-1}>
+                    {puzzle.targetEnglish}
+                </h2>
+            </div>
+            {correct ? (
+                <div ref={feedback} tabIndex={-1} className="space-y-4 outline-none">
+                    <p className="text-teal-100 font-bold flex items-center gap-2">
+                        <Check size={18} />
+                        {guided ? 'Solved with help' : 'Right on the first try'}
+                    </p>
+                    <div className="rounded-xl bg-teal-950 text-lg p-3">
+                        <SpokenForm text={puzzle.targetFrench} />
+                    </div>
+                    <Button className="w-full" onClick={next}>
+                        {round.index === round.deck.length - 1 ? 'Finish round' : 'Next sentence'}
+                        <ArrowRight size={18} aria-hidden="true" />
+                    </Button>
                 </div>
-            }
-        >
-            <div className="max-w-2xl mx-auto flex flex-col h-[calc(100vh-200px)]">
-                {/* Target Sentence */}
-                <Card className="mb-8 text-center p-8 bg-slate-800/50 border-white/5" role="region" aria-label="Sentence prompt">
-                    <p className="text-slate-400 text-sm uppercase tracking-widest font-bold mb-4">Translate this</p>
-                    <h2 className="text-3xl md:text-4xl font-black text-white">
-                        "{puzzle.targetEnglish}"
-                    </h2>
-                </Card>
-
-                {/* Construction Area */}
-                <div className="flex-1 relative">
-                    {/* Grammar Warnings Overlay */}
-                    <AnimatePresence>
-                        {visibleGrammarWarnings.length > 0 && (
-                            <motion.div
-                                initial={{ opacity: 0, y: 10 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0 }}
-                                className="absolute -top-12 left-0 right-0 mx-auto w-fit z-10"
-                            >
-                                <div className="bg-amber-500/90 text-white text-sm font-medium px-4 py-2 rounded-full shadow-lg flex items-center gap-2 backdrop-blur-sm">
-                                    <AlertTriangle size={16} className="text-amber-200" />
-                                    {visibleGrammarWarnings[0]}
-                                </div>
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
-
-                    {isFreeFormEnabled && !showFallbackTiles ? (
-                        <div className="mb-8 relative">
-                            <input
-                                type="text"
+            ) : (
+                <form className="space-y-4" onSubmit={checkAnswer} hidden={!playing}>
+                    <Button type="button" size="sm" variant="outline" onClick={toggleMode} className="min-h-11">
+                        {typing ? 'Use word tiles' : 'Type my answer'}
+                    </Button>
+                    {typing ? (
+                        <>
+                            <p id="sentence-tip" className="text-slate-300 text-sm">
+                                Match the model wording. Accents count. Capitals and final punctuation are
+                                optional.
+                            </p>
+                            <VerbInput
+                                inputRef={field}
+                                label="Your French translation"
+                                description="sentence-tip"
                                 value={typedAnswer}
-                                onChange={(e) => setTypedAnswer(e.target.value)}
-                                placeholder="Type the French translation here..."
-                                className={`
-                                    w-full bg-slate-900/50 rounded-3xl p-6 text-2xl text-center text-white font-bold 
-                                    border-2 transition-all outline-none placeholder:text-slate-600 placeholder:font-normal
-                                    ${status === 'correct' ? 'border-green-500 bg-green-500/10' : ''}
-                                    ${status === 'wrong' ? 'border-red-500 bg-red-500/10 animate-shake' : 'border-white/10 focus:border-indigo-500'}
-                                `}
-                                onKeyDown={(e) => {
-                                    if (e.key === 'Enter') checkAnswer();
+                                change={(text) => {
+                                    setTypedAnswer(text);
+                                    clearFeedback();
                                 }}
-                                autoFocus
-                                disabled={status !== 'playing'}
                             />
-                            {status === 'wrong' && (
-                                <p className="text-red-400 text-sm mt-2 text-center animate-pulse">
-                                    {failureCount}/3 attempts before help
-                                </p>
-                            )}
-                        </div>
+                            <VerbAccents
+                                field={field}
+                                letters={letters}
+                                change={(text) => {
+                                    setTypedAnswer(text);
+                                    clearFeedback();
+                                }}
+                            />
+                        </>
                     ) : (
-                        <div className={`
-                            min-h-[120px] bg-slate-900/50 rounded-3xl p-6 mb-8 flex flex-wrap gap-3 justify-center items-center border-2 border-dashed transition-colors
-                            ${status === 'correct' ? 'border-green-500 bg-green-500/10' : ''}
-                            ${status === 'wrong' ? 'border-red-500 bg-red-500/10' : 'border-white/10'}
-                        `}>
-                            <AnimatePresence mode="popLayout">
-                                {builtSentence.length === 0 && (
-                                    <motion.p
-                                        initial={{ opacity: 0 }}
-                                        animate={{ opacity: 1 }}
-                                        exit={{ opacity: 0 }}
-                                        className="text-white/20 font-medium absolute pointer-events-none"
-                                        aria-hidden="true"
-                                    >
-                                        Tap words to build your sentence...
-                                    </motion.p>
+                        <>
+                            <div
+                                role="group"
+                                aria-label="Your sentence"
+                                className="rounded-2xl p-3 border-2 border-dashed border-slate-500 flex items-center flex-wrap min-h-20 gap-2 bg-slate-950/40"
+                                ref={chosen}
+                            >
+                                {!builtSentence.length && (
+                                    <p className="text-sm text-slate-300">
+                                        Choose words below. Tap again to move them back.
+                                    </p>
                                 )}
                                 {builtSentence.map((word) => (
-                                    <WordTile
-                                        key={word.id}
-                                        word={word}
-                                        onClick={handleRemoveWord}
-                                        variant="selected"
-                                    />
+                                    <WordTile key={word.id} word={word} variant="selected" onClick={removeWord} />
                                 ))}
-                            </AnimatePresence>
+                            </div>
+                            <div
+                                role="group"
+                                aria-label="Available words"
+                                className="flex gap-2 flex-wrap"
+                                ref={pool}
+                            >
+                                {availableWords.map((word) => (
+                                    <WordTile key={word.id} word={word} onClick={addWord} />
+                                ))}
+                            </div>
+                            {!round.timed && !result && <AgreementHint words={builtSentence} delay={delay} />}
+                        </>
+                    )}
+                    <div role="status" className="text-amber-100 break-words">
+                        {message}
+                        {result?.changes?.map(({ word, from, to }, i) => (
+                            <p key={i}>
+                                Write <strong lang="fr">{to}</strong> in <Words>{word}</Words> in place of{' '}
+                                <span lang="fr">{from}</span>.
+                            </p>
+                        ))}
+                    </div>
+                    <button
+                        ref={check}
+                        type="submit"
+                        disabled={!canCheck}
+                        className="w-full rounded-xl font-bold p-3 text-white bg-indigo-700 hover:bg-indigo-600 disabled:bg-slate-700 disabled:text-slate-300"
+                    >
+                        Check answer
+                    </button>
+                    {!typing && (
+                        <div className="flex items-center flex-wrap gap-2">
+                            <Button
+                                type="button"
+                                variant="ghost"
+                                disabled={!builtSentence.length}
+                                onClick={() => {
+                                    clearFeedback();
+                                    setBuiltSentence([]);
+                                }}
+                            >
+                                <RotateCcw size={16} />
+                                Start over
+                            </Button>
+                            {credits > 0 && (
+                                <Button
+                                    variant="outline"
+                                    type="button"
+                                    disabled={!availableWords.length}
+                                    onClick={spendHint}
+                                >
+                                    <Lightbulb size={16} />
+                                    Hint ({credits})
+                                </Button>
+                            )}
                         </div>
                     )}
-
-                    {/* Word Bank */}
-                    <div className="p-6 bg-slate-900/30 rounded-3xl min-h-[100px]">
-                        <div className="flex flex-wrap gap-3 justify-center">
-                            <AnimatePresence mode="popLayout">
-                                {availableWords.map((word) => (
-                                    <WordTile
-                                        key={word.id}
-                                        word={word}
-                                        onClick={handleWordClick}
-                                    />
-                                ))}
-                            </AnimatePresence>
+                </form>
+            )}
+            {playing && !round.timed && misses > 0 && (
+                <>
+                    {result?.error?.miniLesson && (
+                        <LearningMoment
+                            error={result.error}
+                            dismiss={() => {
+                                clearFeedback();
+                                (field.current ?? heading.current)?.focus();
+                            }}
+                        />
+                    )}
+                    {reveal ? (
+                        <div className="space-y-1 rounded-xl p-3 bg-slate-900">
+                            <p className="text-sm text-slate-300">Use this model, then try it yourself.</p>
+                            <SpokenForm text={puzzle.targetFrench} />
+                            <Button
+                                variant="ghost"
+                                onClick={() => {
+                                    stopExample();
+                                    setReveal(false);
+                                }}
+                            >
+                                Hide model
+                            </Button>
                         </div>
-                    </div>
-                </div>
+                    ) : (
+                        <Button variant="outline" onClick={() => setReveal(true)}>
+                            Show the model
+                        </Button>
+                    )}
+                </>
+            )}
+        </Card>
+    );
+}
 
-                {/* Footer Controls */}
-                <div className="h-24 flex items-center justify-center relative">
-                    <AnimatePresence mode="wait">
-                        {status === 'correct' && (
-                            <motion.div
-                                key="correct"
-                                initial={{ scale: 0.5, opacity: 0 }}
-                                animate={{ scale: 1, opacity: 1 }}
-                                exit={{ scale: 0.5, opacity: 0 }}
-                                className="flex items-center gap-2 text-green-400 font-black text-2xl bg-green-400/10 px-6 py-3 rounded-full"
-                                role="status"
-                            >
-                                <Check size={28} strokeWidth={3} /> {feedback}
-                            </motion.div>
+export default function SentenceBuilder() {
+    const navigate = useNavigate();
+    const { addXP, globalDifficulty } = useProgress();
+    const config = getDifficultyConfig(globalDifficulty);
+    const [typing, setTyping] = useState(config.preferFreeForm);
+    const [level, setLevel] = useState(1);
+    const [round, dispatch] = useReducer(builderRound, level, (n) => newBuilderRound(sentenceRound('builder', n)));
+    const { phase, timed, index, deck, score, first } = round;
+    const finished = phase === 'finished';
+    const paused = phase === 'paused';
+    const completed = useRef(null);
+    const title = useRef(null);
+    const leave = () => navigate('/french');
+
+    useEffect(() => () => stopExample(), []);
+    useLayoutEffect(() => {
+        if (finished) title.current.focus();
+    }, [finished]);
+    useEffect(() => {
+        if (!timed || phase !== 'playing') return;
+        function pause() {
+            dispatch({ type: 'pause', now: performance.now() });
+        }
+        function hidden() {
+            if (document.hidden) pause();
+        }
+        const timer = setInterval(() => dispatch({ type: 'tick', now: performance.now() }), 200);
+        document.addEventListener('visibilitychange', hidden);
+        document.addEventListener('lingolift:inspect', pause);
+        return () => {
+            clearInterval(timer);
+            document.removeEventListener('visibilitychange', hidden);
+            document.removeEventListener('lingolift:inspect', pause);
+        };
+    }, [timed, phase]);
+
+    function start(speed) {
+        stopExample();
+        dispatch({ type: 'start', timed: speed, deck: sentenceRound('builder', level), now: performance.now() });
+    }
+
+    function solve(firstTry, typed) {
+        const now = performance.now();
+        if (phase !== 'playing' || completed.current === deck[index]) return;
+        if (timed && now >= round.deadline) {
+            dispatch({ type: 'tick', now });
+            return;
+        }
+        completed.current = deck[index];
+        stopExample();
+        SoundManager.playSuccess();
+        addXP(timed ? 5 : typed ? 30 : 20);
+        const refill = timed && index === deck.length - 1;
+        dispatch({
+            type: 'solve',
+            index,
+            first: firstTry,
+            now,
+            deck: refill ? sentenceRound('builder', level) : null
+        });
+    }
+
+    function next() {
+        stopExample();
+        if (index === deck.length - 1) SoundManager.playLevelUp();
+        dispatch({ type: 'next' });
+    }
+
+    return (
+        <GameLayout title="Sentence Builder" onBack={leave}>
+            <div className="max-w-2xl mx-auto space-y-4" data-explicit-words="">
+                {finished ? (
+                    <Card initial={false} className="space-y-5 p-5">
+                        <h2 ref={title} tabIndex={-1} className="text-2xl font-bold outline-none">
+                            {timed ? 'Time’s up' : 'Round complete'}
+                        </h2>
+                        {timed ? (
+                            <p>
+                                {score} solved · {score * 5} XP
+                            </p>
+                        ) : (
+                            <p>
+                                {first} of {score} on the first try.{' '}
+                                {score > first && `You fixed ${score - first} with help.`}
+                            </p>
                         )}
-
-                        {status === 'wrong' && (
-                            <motion.div
-                                key="wrong"
-                                initial={{ x: -20, opacity: 0 }}
-                                animate={{ x: 0, opacity: 1 }}
-                                exit={{ x: 20, opacity: 0 }}
-                                className="flex items-center gap-2 text-red-400 font-bold text-xl bg-red-400/10 px-6 py-3 rounded-full"
-                                role="status"
-                            >
-                                <X size={24} /> {feedback}
-                            </motion.div>
-                        )}
-
-                        {status === 'playing' && (
-                            <motion.div
-                                key="playing"
-                                initial={{ y: 20, opacity: 0 }}
-                                animate={{ y: 0, opacity: 1 }}
-                                exit={{ y: 20, opacity: 0 }}
-                            >
-                                <div className="flex items-center gap-3">
+                        <SentenceLevel level={level} setLevel={setLevel} />
+                        <div className="flex flex-wrap gap-2">
+                            <Button onClick={() => start(false)}>
+                                <RotateCcw size={18} aria-hidden="true" />
+                                Try another round
+                            </Button>
+                            <Button variant="outline" onClick={() => start(true)}>
+                                <Zap size={16} aria-hidden="true" />
+                                Speed Run
+                            </Button>
+                        </div>
+                        <Button variant="ghost" onClick={leave}>
+                            French collection
+                        </Button>
+                    </Card>
+                ) : (
+                    <>
+                        <div className="flex flex-wrap gap-2 justify-between items-center font-semibold text-slate-200">
+                            {timed ? (
+                                <>
+                                    <span className="inline-flex items-center gap-1 text-amber-100" role="timer">
+                                        <Timer size={18} aria-hidden="true" />
+                                        {Math.ceil(round.remaining / 1000)}s
+                                    </span>
+                                    <span>{score} solved</span>
                                     <Button
-                                        onClick={checkAnswer}
-                                        disabled={builtSentence.length === 0}
-                                        size="lg"
-                                        className="px-12 rounded-full shadow-xl shadow-indigo-500/20"
+                                        size="sm"
+                                        variant="outline"
+                                        className="min-h-11"
+                                        onClick={() =>
+                                            dispatch({ type: paused ? 'resume' : 'pause', now: performance.now() })
+                                        }
                                     >
-                                        Check Answer
+                                        {paused ? (
+                                            <>
+                                                <Play size={16} aria-hidden="true" />
+                                                Resume
+                                            </>
+                                        ) : (
+                                            <>
+                                                <Pause size={16} aria-hidden="true" />
+                                                Pause
+                                            </>
+                                        )}
                                     </Button>
-                                    <Button
-                                        variant="secondary"
-                                        size="lg"
-                                        disabled={!stats.inventory?.['hint_token'] || status !== 'playing'}
-                                        onClick={useHintToken}
-                                        className="rounded-full"
-                                    >
-                                        Hint ({stats.inventory?.['hint_token'] || 0})
-                                    </Button>
-                                </div>
-                                <Button
-                                    onClick={checkAnswer}
-                                    disabled={isFreeFormEnabled && !showFallbackTiles ? typedAnswer.length === 0 : builtSentence.length === 0}
-                                    size="lg"
-                                    className="px-12 rounded-full shadow-xl shadow-indigo-500/20"
-                                    aria-label="Check answer. Press Enter to submit."
-                                >
-                                    Check Answer
-                                </Button>
-                            </motion.div>
+                                </>
+                            ) : (
+                                <>
+                                    <span>
+                                        Sentence {index + 1} of {deck.length}
+                                    </span>
+                                    {index === 0 && phase === 'playing' && (
+                                        <Button
+                                            size="sm"
+                                            variant="outline"
+                                            className="min-h-11"
+                                            onClick={() => start(true)}
+                                        >
+                                            <Zap size={16} aria-hidden="true" />
+                                            Speed Run
+                                        </Button>
+                                    )}
+                                </>
+                            )}
+                        </div>
+                        {timed && (
+                            <p className="text-sm text-slate-300">
+                                {paused
+                                    ? 'Clock paused. Resume to answer.'
+                                    : 'Each correct answer adds five seconds. Inspect a word to pause.'}
+                            </p>
                         )}
-                    </AnimatePresence>
-                </div>
-            </div>
-
-            {/* Learning Moment Modal */}
-            <AnimatePresence>
-                {learningMoment && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-                        onClick={learningMoment.onDismiss}
-                    >
-                        <motion.div
-                            initial={{ scale: 0.9, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            exit={{ scale: 0.9, opacity: 0 }}
-                            className="bg-slate-900 border border-indigo-500/30 p-6 rounded-2xl max-w-lg w-full shadow-2xl relative overflow-hidden"
-                            onClick={e => e.stopPropagation()}
-                        >
-                            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500" />
-
-                            <div className="flex flex-col space-y-4">
-                                {/* Header */}
-                                <div className="flex items-center gap-3">
-                                    <div className="p-3 rounded-full bg-amber-500/20 text-amber-400">
-                                        <Lightbulb size={24} />
-                                    </div>
-                                    <div>
-                                        <h3 className="text-xl font-bold text-white">
-                                            {learningMoment.miniLesson?.title || 'Learning Moment'}
-                                        </h3>
-                                        <p className="text-sm text-slate-400">Let's learn from this!</p>
-                                    </div>
-                                </div>
-
-                                {/* Error Display */}
-                                <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-4">
-                                    <div className="flex items-center gap-2 text-red-400 font-medium mb-2">
-                                        <X size={16} />
-                                        <span>Your answer:</span>
-                                    </div>
-                                    <p className="text-white font-mono">{learningMoment.error?.found}</p>
-                                </div>
-
-                                {/* Correct Answer */}
-                                <div className="bg-green-500/10 border border-green-500/30 rounded-xl p-4">
-                                    <div className="flex items-center gap-2 text-green-400 font-medium mb-2">
-                                        <Check size={16} />
-                                        <span>Should be:</span>
-                                    </div>
-                                    <p className="text-white font-mono">{learningMoment.error?.expected}</p>
-                                </div>
-
-                                {/* Key Point */}
-                                {learningMoment.miniLesson?.keyPoint && (
-                                    <div className="bg-indigo-500/10 border border-indigo-500/30 rounded-xl p-4">
-                                        <div className="flex items-center gap-2 text-indigo-400 font-medium mb-2">
-                                            <BookOpen size={16} />
-                                            <span>Key Point</span>
-                                        </div>
-                                        <p className="text-slate-200">
-                                            {learningMoment.miniLesson.keyPoint.split(/(\*\*.*?\*\*)/g).map((part, index) => (
-                                                part.startsWith('**') && part.endsWith('**')
-                                                    ? <strong key={index} className="text-white">{part.slice(2, -2)}</strong>
-                                                    : part
-                                            ))}
-                                        </p>
-                                    </div>
-                                )}
-
-                                {/* Examples */}
-                                {learningMoment.miniLesson?.examples && learningMoment.miniLesson.examples.length > 0 && (
-                                    <div className="space-y-2">
-                                        <p className="text-sm text-slate-400 font-medium">Examples:</p>
-                                        <div className="grid gap-2">
-                                            {learningMoment.miniLesson.examples.slice(0, 3).map((ex, idx) => (
-                                                <div key={idx} className="flex items-center gap-2 text-sm">
-                                                    {ex.wrong && (
-                                                        <>
-                                                            <span className="text-red-400 line-through">{ex.wrong}</span>
-                                                            <span className="text-slate-500">→</span>
-                                                        </>
-                                                    )}
-                                                    <span className="text-green-400">{ex.correct}</span>
-                                                    {ex.note && <span className="text-slate-500">({ex.note})</span>}
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </div>
-                                )}
-
-                                {/* Tip */}
-                                {learningMoment.miniLesson?.tip && (
-                                    <div className="text-sm text-amber-300 bg-amber-500/10 px-3 py-2 rounded-lg">
-                                        💡 {learningMoment.miniLesson.tip}
-                                    </div>
-                                )}
-
-                                {/* Dismiss Button */}
-                                <Button
-                                    onClick={learningMoment.onDismiss}
-                                    className="w-full mt-2"
-                                >
-                                    Got it, let me try again!
-                                </Button>
-                            </div>
-                        </motion.div>
-                    </motion.div>
+                        <Puzzle
+                            key={`${timed}-${index}`}
+                            round={round}
+                            typing={typing}
+                            setTyping={setTyping}
+                            delay={config.hintDelay}
+                            solve={solve}
+                            next={next}
+                        />
+                        {paused && (
+                            <Button variant="outline" onClick={() => start(false)}>
+                                Switch to untimed practice
+                            </Button>
+                        )}
+                    </>
                 )}
-            </AnimatePresence>
+            </div>
         </GameLayout>
     );
-};
-
-export default SentenceBuilder;
+}

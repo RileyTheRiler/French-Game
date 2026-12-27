@@ -37,7 +37,7 @@ export function VerbInput({ label, value, change, disabled, inputRef, descriptio
     );
 }
 
-export function VerbAccents({ field, change }) {
+export function VerbAccents({ field, change, letters = ['é', 'ê'] }) {
     function insert(char) {
         const input = field.current;
         if (!input || input.disabled || input.value.length >= input.maxLength) return;
@@ -46,9 +46,13 @@ export function VerbAccents({ field, change }) {
         change(input.value, input.name);
     }
     return (
-        <div className="flex gap-2 items-center text-slate-300 text-sm" role="group" aria-label="Insert an accent">
+        <div
+            className="flex flex-wrap gap-2 items-center text-slate-300 text-sm"
+            role="group"
+            aria-label="Insert an accent"
+        >
             Accents
-            {['é', 'ê'].map((char) => (
+            {letters.map((char) => (
                 <button
                     key={char}
                     type="button"
@@ -94,5 +98,22 @@ export function FrenchTerms({ text }) {
         ) : (
             part
         )
+    );
+}
+
+export function SentenceLevel({ level, setLevel }) {
+    return (
+        <label className="block">
+            Next round
+            <select
+                value={level}
+                onChange={(e) => setLevel(Number(e.target.value))}
+                className="block mt-2 bg-slate-800 p-3 border border-slate-500 rounded-xl w-full"
+            >
+                <option value={1}>Everyday basics</option>
+                <option value={2}>More situations</option>
+                <option value={3}>All sentences</option>
+            </select>
+        </label>
     );
 }
