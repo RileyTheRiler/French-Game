@@ -36,7 +36,7 @@
 - [x] P0 · Repair the review card reveal, answer totals, new-card scheduling and context matching.
 - [x] P1 · Check the original Falling Words round for readable translations, pausing, keyboard navigation and feedback after missed words.
 - [x] P1 · Read the completed French and Spanish verb and grammar models and the corrected sentences. Check that an apostrophe joins the feedback and the spoken model.
-- [ ] P0 · Verify the combined French updates and the B1 correction on the public release.
+- [x] P0 · Exercise the combined French updates and B1 correction on the production build. The [main workflow](https://github.com/RileyTheRiler/French-Game/actions/workflows/ci.yml?query=branch%3Amain) repeats the check on Vercel and verifies the public revision.
 - [ ] P2 · Check install, audio permissions and real microphone playback on physical iOS and Android phones.
 - [ ] P2 · Expand independent bilingual editorial review and learner testing.
 
