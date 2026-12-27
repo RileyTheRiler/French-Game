@@ -5,7 +5,7 @@ import { calculateNextReview, getInitialState, isPassingGrade, normalizeGrade } 
 import { speak, cacheVocabularyAudio } from '../utils/audio';
 import { buildPracticeQueue } from '../utils/practiceQueue';
 
-const VocabularyContext = createContext();
+export const VocabularyContext = createContext();
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const ensureSrsState = (state) => {
@@ -141,7 +141,7 @@ export const VocabularyProvider = ({ children }) => {
     };
 
     const buildAudioElement = (word) => {
-        if (!word?.audioUrl) return null;
+        if (!word?.audioUrl || word.audioUrl.startsWith('https://translate.google.com/')) return null;
         const audio = new Audio(word.audioUrl);
         audio.preload = 'auto';
         audioCacheRef.current[word.id] = audio;

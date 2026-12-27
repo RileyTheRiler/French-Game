@@ -23,7 +23,7 @@ const StudySession = () => {
     const { addXP, addCoins, updateDailyStat } = useProgress();
     const { showToast } = useToast();
 
-    const [dueWords, setDueWords] = useState([]);
+    const [dueWords, setDueWords] = useState(() => getDueWords());
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isFlipped, setIsFlipped] = useState(false);
     const [sessionComplete, setSessionComplete] = useState(false);
@@ -43,14 +43,12 @@ const StudySession = () => {
     }, [vocabulary]);
 
     useEffect(() => {
-        if (filterCategory === 'all') {
-            setDownloadStatus('disabled');
-            return;
-        }
-        setDownloadStatus('checking');
+        if (filterCategory === 'all') return;
+        let active = true;
         isCategoryDownloaded(filterCategory).then(isDown => {
-            setDownloadStatus(isDown ? 'downloaded' : 'idle');
-        });
+            if (active) setDownloadStatus(isDown ? 'downloaded' : 'idle');
+        }).catch(() => { if (active) setDownloadStatus('idle'); });
+        return () => { active = false; };
     }, [filterCategory]);
 
     const handleDownload = async () => {
@@ -75,11 +73,15 @@ const StudySession = () => {
         showToast('Local assets removed.', 'info');
     };
 
-    useEffect(() => {
+    // Snapshot each queue so grading a word never resets an active review.
+    const changeFilter = (cefr, category) => {
+        setFilterCEFR(cefr);
+        setFilterCategory(category);
+        setDownloadStatus('checking');
         const baseDue = getDueWords();
         const filtered = baseDue.filter(word => {
-            const matchesCEFR = filterCEFR === 'all' || word.cefr === filterCEFR;
-            const matchesCategory = filterCategory === 'all' || word.category === filterCategory;
+            const matchesCEFR = cefr === 'all' || word.cefr === cefr;
+            const matchesCategory = category === 'all' || word.category === category;
             return matchesCEFR && matchesCategory;
         });
 
@@ -92,8 +94,11 @@ const StudySession = () => {
         setCurrentStreak(0);
         setBestStreak(0);
         setSessionReward(null);
-        preloadAudioForWords(filtered);
-    }, [filterCEFR, filterCategory, getDueWords, preloadAudioForWords]);
+    };
+
+    useEffect(() => {
+        preloadAudioForWords(dueWords);
+    }, [dueWords, preloadAudioForWords]);
 
     useEffect(() => {
         const current = dueWords[currentIndex];
@@ -200,7 +205,7 @@ const StudySession = () => {
                 <label className="text-sm text-slate-400 font-semibold">CEFR Level</label>
                 <select
                     value={filterCEFR}
-                    onChange={(e) => setFilterCEFR(e.target.value)}
+                    onChange={(e) => changeFilter(e.target.value, filterCategory)}
                     className="bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400"
                 >
                     <option value="all">All levels</option>
@@ -214,7 +219,7 @@ const StudySession = () => {
                 <div className="flex gap-2">
                     <select
                         value={filterCategory}
-                        onChange={(e) => setFilterCategory(e.target.value)}
+                        onChange={(e) => changeFilter(filterCEFR, e.target.value)}
                         className="bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400 flex-1"
                     >
                         <option value="all">All topics</option>

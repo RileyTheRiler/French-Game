@@ -50,7 +50,7 @@ const FallingWordsGame = () => {
 
     const onExit = () => navigate('/');
 
-    const { getPracticeQueue, updateWordProgress, markWordSeen, getDueWords, getWeightedPracticeWords, vocabulary, CATEGORIES } = useVocabulary();
+    const { getPracticeQueue, updateWordProgress, markWordSeen, CATEGORIES } = useVocabulary();
     const {
         stats,
         addXP,
@@ -83,7 +83,8 @@ const FallingWordsGame = () => {
     // Ghost State
     const [isGhostMode, setIsGhostMode] = useState(false);
     const [ghostScore, setGhostScore] = useState(0);
-    const [hasGhostData, setHasGhostData] = useState(false);
+    const [hasGhostData, setHasGhostData] = useState(() => Boolean(localStorage.getItem(GHOST_STORAGE_KEY)));
+    const frame = useRef(null);
 
     // Rivals State
     const [opponentScore, setOpponentScore] = useState(0);
@@ -199,36 +200,6 @@ const FallingWordsGame = () => {
         return () => clearInterval(interval);
     }, [isRivalsMode, gameOver]);
 
-    // Initialize Game
-    useEffect(() => {
-        const savedGhost = localStorage.getItem(GHOST_STORAGE_KEY);
-        if (savedGhost) setHasGhostData(true);
-
-        try {
-            const words = getPracticeQueue('fallingWords', 40);
-            const weighted = getWeightedPracticeWords ? getWeightedPracticeWords(40) : getDueWords();
-            const finalWords = (words && words.length) ? words : ((weighted && weighted.length) ? weighted : (vocabulary || []));
-
-            if (!finalWords || finalWords.length === 0) {
-                console.warn("No words available!");
-                validWords.current = [];
-            } else {
-                validWords.current = finalWords;
-            }
-        } catch (e) {
-            console.error("Error fetching words:", e);
-            validWords.current = vocabulary || [];
-        }
-
-        SoundManager.init();
-        startGame();
-
-        return () => {
-            isPlayingRef.current = false;
-            if (requestRef.current) cancelAnimationFrame(requestRef.current);
-        };
-    }, [getPracticeQueue, getWeightedPracticeWords, getDueWords, vocabulary]);
-
     // Init Speech Recognition
     useEffect(() => {
         const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -250,6 +221,7 @@ const FallingWordsGame = () => {
         };
         recognitionRef.current.onerror = () => setIsShadowing(false);
         recognitionRef.current.onend = () => setIsShadowing(false);
+        return () => recognitionRef.current?.abort();
     }, []);
 
     const getCategoryAccuracy = (category) => {
@@ -263,7 +235,8 @@ const FallingWordsGame = () => {
         return perf?.averageResponseTime || performanceSummary.averageResponse || 2000;
     };
 
-    const startGame = () => {
+    const startGame = useCallback(() => {
+        validWords.current = getPracticeQueue('fallingWords', 40);
         isPlayingRef.current = true;
 
         if (isGhostModeRef.current) {
@@ -283,8 +256,8 @@ const FallingWordsGame = () => {
             setTimeLeft(INITIAL_TIME_SECONDS);
         }
 
-        requestRef.current = requestAnimationFrame(gameLoop);
-    };
+        requestRef.current = requestAnimationFrame(time => frame.current(time));
+    }, [getPracticeQueue]);
 
     const spawnWord = () => {
         if (validWords.current.length === 0) return;
@@ -378,12 +351,12 @@ const FallingWordsGame = () => {
         lastTimeRef.current = time;
         const timeElapsed = time - startTimeRef.current;
 
-        if (!isZenModeRef.current && !gameOver) {
+        if (!isZenModeRef.current) {
             timeLeftRef.current -= (deltaTime / 1000);
             if (timeLeftRef.current <= 0) {
                 timeLeftRef.current = 0;
                 setTimeLeft(0);
-                endGame(parseInt(document.getElementById('current-score-hidden')?.innerText || '0'));
+                endGame(score);
                 return;
             }
             setTimeLeft(Math.ceil(timeLeftRef.current));
@@ -451,14 +424,13 @@ const FallingWordsGame = () => {
 
             if (newY > 100) {
                 mistakes++;
-                updateWordProgress(word.wordId, false);
                 recordCategoryPerformance(word.category, {
                     success: false,
                     responseTime: time - word.spawnedAt,
                     mode: 'fallingWords'
                 });
                 updateWordProgress(word.wordId, 'again');
-                logWordAttempt(word.category || 'General', false, performance.now() - word.spawnTime);
+                logWordAttempt(word.category || 'General', false, performance.now() - word.spawnTime, word.wordId);
             } else {
                 word.y = newY;
                 nextWords.push(word);
@@ -475,11 +447,21 @@ const FallingWordsGame = () => {
 
         if (isPlayingRef.current) {
             setRenderedWords([...activeWordsRef.current]);
-            requestRef.current = requestAnimationFrame(gameLoop);
+            requestRef.current = requestAnimationFrame(time => frame.current(time));
         }
     };
 
-    const endGame = (finalScore) => {
+    // Use live game state without restarting the timer on each vocabulary update.
+    useEffect(() => { frame.current = gameLoop; });
+    useEffect(() => {
+        startGame();
+        return () => {
+            isPlayingRef.current = false;
+            cancelAnimationFrame(requestRef.current);
+        };
+    }, [startGame]);
+
+    function endGame(finalScore) {
         isPlayingRef.current = false;
         setGameOver(true);
         SoundManager.playGameOver();
@@ -501,11 +483,10 @@ const FallingWordsGame = () => {
 
             SoundManager.playMatch();
             spawnParticles(word.x + '%', word.y + '%');
-            updateWordProgress(word.wordId, true);
             setWordsCaught(prev => prev + 1);
             updateDailyStat('dailyWordsCaught', 1);
             updateWordProgress(word.wordId, 'good');
-            logWordAttempt(word.category || 'General', true, performance.now() - word.spawnTime);
+            logWordAttempt(word.category || 'General', true, performance.now() - word.spawnTime, word.wordId);
 
             const responseTime = performance.now() - word.spawnedAt;
             recordCategoryPerformance(word.category, {
@@ -532,19 +513,12 @@ const FallingWordsGame = () => {
                 setTimeout(() => setAddedTime(null), 1000);
             }
 
-            setScore(s => {
-                const newScore = Math.floor(s + (12 * totalMultiplier));
-                const timeElapsed = performance.now() - startTimeRef.current;
-                recordingRef.current.push({ time: timeElapsed, score: newScore });
-                return newScore;
-            });
-
-            setCombo(c => {
-                const newCombo = c + 1;
-                if (newCombo > maxCombo) setMaxCombo(newCombo);
-                updateDailyStat('dailyStreak', newCombo, 'max');
-                return newCombo;
-            });
+            const newScore = Math.floor(score + 12 * totalMultiplier);
+            recordingRef.current.push({ time: performance.now() - startTimeRef.current, score: newScore });
+            setScore(newScore);
+            setCombo(combo + 1);
+            setMaxCombo(Math.max(maxCombo, combo + 1));
+            updateDailyStat('dailyStreak', combo + 1, 'max');
 
             setInputValue('');
             activeWordsRef.current.splice(matchIndex, 1);
@@ -571,6 +545,8 @@ const FallingWordsGame = () => {
         setGameOver(false);
         setInputValue('');
         setCombo(0);
+        setMaxCombo(0);
+        setLevel(1);
         setIsShaking(false);
         setParticles([]);
         setWordsCaught(0);
@@ -597,7 +573,7 @@ const FallingWordsGame = () => {
     const inputRef = useRef(null);
     useEffect(() => {
         if (inputRef.current) inputRef.current.focus();
-    });
+    }, [gameOver]);
 
     const hintData = useMemo(() => {
         const strugglingCategory = performanceSummary.lowestCategory?.category;
@@ -666,8 +642,7 @@ const FallingWordsGame = () => {
                     )}
                     <Badge variant="primary" className="text-lg py-1 px-4">
                         <TrendingUp size={16} className="mr-2 text-indigo-300" />
-                        {score}
-                        <span id="current-score-hidden" className="hidden">{score}</span>
+                        <span>Score: {score}</span>
                     </Badge>
 
                     {!isZenMode && (
@@ -758,7 +733,8 @@ const FallingWordsGame = () => {
                     {renderedWords.map(word => (
                         <WordItem
                             key={word.id}
-                            text={word.translation}
+                            text={listenMode ? '♫' : word.translation}
+                            hintDelay={difficultySettings?.hintDelay ?? 8}
                             x={word.x}
                             y={word.y}
                             isMatched={false}

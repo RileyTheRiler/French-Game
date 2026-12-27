@@ -52,6 +52,7 @@ export const ToastProvider = ({ children }) => {
     // Optimize context value to prevent unnecessary re-renders
     const contextValue = useMemo(() => ({
         addToast,
+        showToast: (message, type = 'info') => addToast({ message, type }),
         removeToast,
         showAchievement,
         showSuccess,

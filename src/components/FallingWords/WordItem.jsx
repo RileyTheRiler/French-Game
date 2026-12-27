@@ -2,43 +2,21 @@ import React, { memo, useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { formatRelativeTime } from '../../utils/time';
 
-const WordItem = memo(({ text, x, y, isMatched, hint, spawnTime, hintDelay = 8, mastery, lastSeen }) => {
-    // Only show hint after hintDelay seconds have passed since spawn
-    const [showHint, setShowHint] = useState(false);
+const WordItem = memo(({ text, x, y, isMatched, hint, hintDelay = 8, mastery, lastSeen }) => {
+    const [elapsed, setElapsed] = useState(false);
+    const showHint = hint && (hint.startsWith('[') || hintDelay === 0 || elapsed);
     const tooltip = `Lvl ${mastery || 1} • Last seen ${formatRelativeTime(lastSeen)}`;
-
     useEffect(() => {
-        if (!hint || hintDelay === 0) {
-            setShowHint(!!hint && hintDelay === 0);
-            return;
-        }
-
-        if (hint.startsWith('[')) {
-             setShowHint(true);
-             return;
-        }
-
-        const spawnTimestamp = spawnTime || Date.now();
-        const elapsed = Date.now() - spawnTimestamp;
-        const remainingDelay = Math.max(0, (hintDelay * 1000) - elapsed);
-
-        if (remainingDelay <= 0) {
-            setShowHint(true);
-            return;
-        }
-
-        const timer = setTimeout(() => {
-            setShowHint(true);
-        }, remainingDelay);
-
+        if (!hint || hintDelay === 0 || hint.startsWith('[')) return;
+        const timer = setTimeout(() => setElapsed(true), hintDelay * 1000);
         return () => clearTimeout(timer);
-    }, [hint, spawnTime, hintDelay]);
+    }, [hint, hintDelay]);
 
     return (
         <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            className={`absolute px-6 py-3 rounded-2xl font-black shadow-2xl transition-all whitespace-nowrap backdrop-blur-md border border-white/20
+            className={`absolute px-6 py-3 rounded-2xl font-black shadow-2xl whitespace-nowrap backdrop-blur-md border border-white/20
                 ${isMatched ? 'scale-150 opacity-0 bg-emerald-500 text-white' : 'bg-white/10 text-white'}
             `}
             style={{

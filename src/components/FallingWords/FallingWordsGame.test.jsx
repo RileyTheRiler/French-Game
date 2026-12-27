@@ -4,6 +4,7 @@ import FallingWordsGame from './FallingWordsGame';
 import { VocabularyContext } from '../../context/VocabularyContext';
 import { ProgressContext } from '../../context/ProgressContext';
 import { MemoryRouter } from 'react-router-dom';
+import '../../i18n';
 
 // Mocks
 vi.mock('../../utils/SoundManager', () => ({
@@ -16,19 +17,9 @@ vi.mock('../../utils/SoundManager', () => ({
     },
 }));
 
-vi.mock('lucide-react', () => ({
-    Ghost: () => <div data-testid="icon-ghost" />,
-    Swords: () => <div data-testid="icon-swords" />,
-    X: () => <div data-testid="icon-x" />,
-    ArrowLeft: () => <div data-testid="icon-arrow-left" />,
-    Pause: () => <div data-testid="icon-pause" />,
-    Play: () => <div data-testid="icon-play" />,
-    Volume2: () => <div data-testid="icon-volume" />,
-    Settings: () => <div data-testid="icon-settings" />,
-}));
-
 const mockVocabulary = {
-    getDueWords: vi.fn(),
+    getPracticeQueue: () => mockVocabulary.getWeightedPracticeWords() || mockVocabulary.vocabulary,
+    markWordSeen: vi.fn(),
     updateWordProgress: vi.fn(),
     getWeightedPracticeWords: vi.fn(),
     vocabulary: [
@@ -38,6 +29,9 @@ const mockVocabulary = {
 };
 
 const mockProgress = {
+    globalDifficulty: 50,
+    setModeDifficulty: vi.fn(), recordCategoryPerformance: vi.fn(),
+    addXP: vi.fn(), addCoins: vi.fn(), updateDailyStat: vi.fn(), incrementStat: vi.fn(),
     logWordAttempt: vi.fn(),
     difficultySettings: {
         globalMultiplier: 1.0,
@@ -67,6 +61,7 @@ describe('FallingWordsGame', () => {
     });
 
     afterEach(() => {
+        vi.restoreAllMocks();
         vi.useRealTimers();
     });
 
@@ -95,7 +90,7 @@ describe('FallingWordsGame', () => {
         // Check if word translation is on screen (game shows English translation as falling item?)
         // The code says: text={word.translation}
         // So we expect "Cat" to be on screen.
-        expect(await screen.findByText('Cat')).toBeInTheDocument();
+        expect(screen.getByText('Cat')).toBeInTheDocument();
 
         // Type the correct answer "Chat"
         const input = screen.getByPlaceholderText(/Type the French translation/i);
@@ -106,7 +101,9 @@ describe('FallingWordsGame', () => {
         // but handleInputChange checks immediately against activeWordsRef.
 
         // Wait for update
-        expect(screen.getByText(/Score: \d+/)).toBeInTheDocument();
+        expect(screen.getByText(/Score: [1-9]/)).toBeInTheDocument();
+        expect(mockVocabulary.updateWordProgress).toHaveBeenCalledTimes(1);
+        expect(mockVocabulary.updateWordProgress).toHaveBeenCalledWith('1', 'good');
         expect(input.value).toBe(''); // Input should clear
     });
     it('shows timer in default mode', () => {
@@ -123,7 +120,7 @@ describe('FallingWordsGame', () => {
             vi.advanceTimersByTime(91000);
         });
 
-        expect(await screen.findByText("Time's Up!")).toBeInTheDocument();
+        expect(screen.getByText("Time's Up!")).toBeInTheDocument();
     });
 
     it('adds time on correct answer', async () => {
@@ -145,6 +142,6 @@ describe('FallingWordsGame', () => {
         fireEvent.change(input, { target: { value: 'Chat' } });
 
         // Check for +5s popup
-        expect(await screen.findByText('+5s')).toBeInTheDocument();
+        expect(screen.getByText('+5s')).toBeInTheDocument();
     });
 });

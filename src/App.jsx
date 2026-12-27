@@ -50,7 +50,7 @@ const DictationGame = lazy(() => import('./games/DictationGame'));
 const ConjugationBlitz = lazy(() => import('./games/ConjugationBlitz'));
 const MemoryMatchGame = lazy(() => import('./games/MemoryMatchGame'));
 const CultureQuestGame = lazy(() => import('./games/CultureQuestGame'));
-const VideoImmersion = lazy(() => import('./components/VideoImmersion'));
+const VideoImmersion = lazy(() => import('./components/VideoImmersion/VideoImmersionMode'));
 const SmartImport = lazy(() => import('./pages/SmartImport'));
 const VoiceCall = lazy(() => import('./pages/VoiceCall'));
 const MasteryDashboard = lazy(() => import('./pages/MasteryDashboard'));

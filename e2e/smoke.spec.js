@@ -1,34 +1,22 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('Smoke Tests', () => {
-    test('renders home page and navigates to games', async ({ page }) => {
-        // 1. Go to Home
-        await page.goto('/');
-        await expect(page).toHaveTitle(/French/i);
+test('home renders usable learning content', async ({ page }) => {
+    await page.goto('/');
+    await expect(page).toHaveTitle(/French/i);
+    await expect(page.getByRole('heading', { name: 'Quick onboarding checklist' })).toBeVisible();
+});
 
-        // Check for main menu items
-        // Assuming we have some text like "Practice" or "Arcade" based on MainMenu.jsx
-        // I'll check for the "Arcade" section or similar.
-        // Let's assume standard flow: Home -> Games
+test('Falling Words starts and accepts keyboard input', async ({ page }) => {
+    await page.goto('/game/falling-words');
+    await expect(page.getByRole('heading', { name: 'Falling Words' })).toBeVisible();
+    await page.getByPlaceholder('Type the French translation...').fill('test');
+    await expect(page.getByText('Score: 0')).toBeVisible();
+});
 
-        // Wait for connection/load
-        await page.waitForTimeout(1000);
-    });
-
-    test('navigates to Falling Words game', async ({ page }) => {
-        await page.goto('/');
-
-        // Click on "Falling Words" (assuming it's a visible link/button)
-        // I recall from grep results FallingWordsGame is a component.
-        // Let's try navigating directly if UI is complex, but smoke test should try clicking.
-        // I'll navigate directly to be safe for a basic smoke test if selectors are unknown.
-        await page.goto('/games/falling-words');
-
-        await expect(page.getByText('Falling Words')).toBeVisible();
-    });
-
-    test('navigates to Onboarding checks', async ({ page }) => {
-        await page.goto('/onboarding');
-        await expect(page.getByText(/Welcome/i)).toBeVisible();
-    });
+test('onboarding has selectable practice goals', async ({ page }) => {
+    await page.goto('/onboarding');
+    for (const name of ['Explore Le Quartier', 'Review Study Session', 'Try Falling Words']) {
+        await page.getByRole('button', { name: new RegExp(name) }).click();
+    }
+    await expect(page.getByRole('button', { name: 'Claim rewards & continue' })).toBeEnabled();
 });

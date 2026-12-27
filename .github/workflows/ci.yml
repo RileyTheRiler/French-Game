@@ -32,6 +32,8 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: E2E Tests
+        env:
+          PLAYWRIGHT_HTML_OPEN: never
         run: npm run test:e2e
         
       - name: Build

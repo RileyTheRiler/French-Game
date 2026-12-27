@@ -1,9 +1,16 @@
 // Simple Procedural Sound Manager (No external assets required)
-const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+let audioCtx;
+function ensureAudio() {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio || localStorage.getItem('frenchApp_audio') === 'false') return false;
+    audioCtx ??= new Audio();
+    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+    return true;
+}
 
 const SoundManager = {
     playTone: (freq, type, duration) => {
-        if (audioCtx.state === 'suspended') audioCtx.resume();
+        if (!ensureAudio()) return;
 
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
@@ -33,11 +40,7 @@ const SoundManager = {
         setTimeout(() => SoundManager.playTone(150, 'sawtooth', 0.4), 100);
     },
 
-    init: () => {
-        if (audioCtx.state === 'suspended') {
-            audioCtx.resume();
-        }
-    },
+    init: ensureAudio,
 
     playMatch: () => {
         SoundManager.playSuccess();
@@ -45,7 +48,6 @@ const SoundManager = {
 
     playLevelUp: () => {
         // Arpeggio
-        const now = audioCtx.currentTime;
         SoundManager.playTone(400, 'sine', 0.1);
         setTimeout(() => SoundManager.playTone(500, 'sine', 0.1), 100);
         setTimeout(() => SoundManager.playTone(600, 'sine', 0.1), 200);

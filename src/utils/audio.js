@@ -44,6 +44,7 @@ export const speak = (text, lang = 'fr-FR', options = {}) => {
     // Default to true if not set
     if (audioEnabled !== null && JSON.parse(audioEnabled) === false) return;
 
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
     // Cancel currently speaking
     window.speechSynthesis.cancel();
 
@@ -51,12 +52,13 @@ export const speak = (text, lang = 'fr-FR', options = {}) => {
     utterance.lang = lang;
 
     // Find a specific voice if possible (prioritize Google or native quality)
-    const voice = voices.find(v => v.lang.includes('fr') && (v.name.includes('Google') || v.name.includes('Premium')));
+    const prefix = lang.split('-')[0];
+    const voice = voices.find(v => v.lang.startsWith(prefix) && (v.name.includes('Google') || v.name.includes('Premium')));
     if (voice) utterance.voice = voice;
 
-    // Fallback: any french voice
+    // Never force a voice in a different language.
     if (!utterance.voice) {
-        utterance.voice = voices.find(v => v.lang.includes('fr'));
+        utterance.voice = voices.find(v => v.lang.startsWith(prefix)) || null;
     }
 
     utterance.rate = options.rate || 0.9; // Slightly slower for learning
@@ -70,7 +72,7 @@ const playAudioUrl = (src) => new Promise((resolve, reject) => {
         const audio = new Audio(src);
         audio.onended = resolve;
         audio.onerror = reject;
-        audio.play();
+        audio.play().catch(reject);
     } catch (error) {
         reject(error);
     }
@@ -81,7 +83,7 @@ export const cacheWordAudio = async (word) => {
     if (cachedAudio[word.id]) return cachedAudio[word.id];
 
     // If we have a recorded URL, fetch and store it locally
-    if (word.audioUrl) {
+    if (word.audioUrl && !word.audioUrl.startsWith('https://translate.google.com/')) {
         try {
             const response = await fetch(word.audioUrl);
             const blob = await response.blob();
