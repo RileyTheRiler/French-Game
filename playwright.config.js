@@ -10,6 +10,7 @@ export default defineConfig({
     use: {
         baseURL: 'http://localhost:5173', // Vite dev server
         trace: 'on-first-retry',
+        launchOptions: { executablePath: process.env.CHROMIUM_PATH },
     },
     projects: [
         {

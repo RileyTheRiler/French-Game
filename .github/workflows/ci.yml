@@ -2,21 +2,24 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, feature/release-checks ]
   pull_request:
     branches: [ main ]
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      deployments: read
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v6
         with:
-          node-version: '20'
+          node-version: '22'
           cache: 'npm'
 
       - name: Install dependencies
@@ -28,13 +31,19 @@ jobs:
       - name: Unit & Component Tests
         run: npm run test
 
-      - name: Install Playwright Browsers
-        run: npx playwright install --with-deps chromium
+      - name: Use the Chrome shipped on the runner
+        run: |
+          chrome="$(command -v google-chrome)"
+          "$chrome" --version
+          echo "CHROMIUM_PATH=$chrome" >> "$GITHUB_ENV"
 
       - name: E2E Tests
         env:
           PLAYWRIGHT_HTML_OPEN: never
-        run: npm run test:e2e
-        
+        run: npm run test:e2e -- --reporter=list
+
       - name: Build
         run: npm run build
+
+      - name: Test the offline app
+        run: npm run test:offline
