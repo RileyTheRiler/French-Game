@@ -4,7 +4,7 @@ import { ArrowRight, CircleHelp, Eye, Lightbulb, MessagesSquare } from 'lucide-r
 import { useLearner } from '../useLearner';
 import { followStory } from '../course';
 import { checkAnswer } from '../model';
-import { Line, Listen } from '../Elements';
+import { Line, Listen, Prompt } from '../Elements';
 import { ResponseField, Options, SentenceTiles } from './Input';
 import { Speaking, Listening } from './Oral';
 import FallingCloud from './FallingCloud';
@@ -78,7 +78,7 @@ export default function Exercise({ original, finish, falling, untimed, slowDown 
                         <div className="ll-passage"><div><Line>{item.scene}</Line></div><Listen compact text={item.scene}/></div>
                     </>}
                     {falling ? <FallingCloud item={item} untimed={untimed} slowDown={slowDown} onLand={onLand}/> :
-                        <h2>{item.prompt}</h2>}
+                        <h2><Prompt item={item}/></h2>}
                     {writing && <p className="ll-subtle">Try the phrase from this situation. If your wording differs, compare it with a model.</p>}
                     {choice ? <Options options={item.options} target={item.targetOptions} submit={submit}/> :
                         build ? <SentenceTiles item={item} submit={submit}/> : <ResponseField item={item} submit={submit}/>}

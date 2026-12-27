@@ -12,6 +12,14 @@ export function Line({ children, interactive }) {
     return <Words lang={lang} interactive={interactive}>{children}</Words>;
 }
 
+// Instructions are in English. Identify the embedded verb explicitly so
+// only the word being studied opens the target-language sound inspector.
+export function Prompt({ item }) {
+    if (!item.term) return item.prompt;
+    const at = item.prompt.indexOf(item.term);
+    return <>{item.prompt.slice(0, at)}<Line>{item.term}</Line>{item.prompt.slice(at + item.term.length)}</>;
+}
+
 export function Listen({ text, slow, compact, onPlay, unavailable, disabled }) {
     const { language, lang } = useLearner();
     const [failed, setFailed] = useState(false);

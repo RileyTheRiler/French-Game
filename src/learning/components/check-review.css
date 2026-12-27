@@ -1,0 +1,17 @@
+.ll-check-reviews { width:100%; display:grid; grid-template-columns:minmax(0,1fr); gap:9px }
+.ll-check-reviews details { border:1px solid var(--ll-border); border-radius:16px; background:#fcfbf6 }
+.ll-check-reviews summary { display:flex; list-style:none; align-items:center; justify-content:space-between; cursor:pointer; border-radius:16px; font-weight:770; color:var(--ll-teal); padding:12px 17px; min-height:47px }
+.ll-check-reviews summary::-webkit-details-marker { display:none }
+.ll-check-reviews summary:hover { background:var(--ll-mint) }
+.ll-check-reviews details[open] summary svg { transform:rotate(180deg) }
+.ll-check-reviews ol { padding:0 17px }
+.ll-check-reviews li { padding:20px 0; border-top:1px solid var(--ll-border); display:grid; gap:10px; grid-template-columns:minmax(0,1fr) }
+.ll-check-reviews li>.ll-row>span { display:inline-flex; gap:6px; align-items:center; font-size:.87rem; font-weight:750; color:#974316 }
+.ll-check-reviews li[data-correct=true]>.ll-row>span { color:var(--ll-teal) }
+.ll-check-model { padding:10px 12px 10px 16px; display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:10px; background:var(--ll-mint); border-radius:13px; font-size:1.03rem; line-height:1.7; font-weight:680 }
+.ll-check-model .ll-audio-note { left:auto; right:0 }
+@media(max-width:500px) {
+    .ll-check-reviews ol { padding:0 11px }
+    .ll-check-reviews li { padding:15px 0; font-size:.93rem }
+    .ll-check-model { padding:9px; font-size:.97rem; gap:6px }
+}

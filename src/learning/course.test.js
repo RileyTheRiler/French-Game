@@ -46,7 +46,11 @@ for (const [lang,course] of Object.entries(courses)) {
                 const set = placementCards(lang,index);
                 expect(set).toHaveLength(4);
                 expect(set.at(-1).options).toBeNull();
-                set.forEach(playable);
+                for (const item of set) {
+                    playable(item);
+                    expect(item.why?.length).toBeGreaterThan(20);
+                    if (item.term) expect(item.prompt).toContain(item.term);
+                }
             }
         });
         for (const level of new Set(course.units.map(u=>u.level))) {

@@ -12,11 +12,11 @@ function choice(row, targetOptions = false) {
 
 export function placementCards(lang, band) {
     return placement[lang][band].map((row, index) => ({
-        ...choice(row, index > 0),
+        ...row, targetOptions: index > 0,
         id: 'placement-' + band + '-' + index, level: levels[band], isCheck: true,
         kind: ['read', 'talk', 'grammar', 'verbs'][index],
         skill: ['reading', 'interaction', 'grammar', 'writing'][index],
-        options: index < 3 ? row.slice(2, 5) : null, also: index === 3 ? row.slice(3) : []
+        options: row.distractors ? [row.answer, ...row.distractors] : null
     }));
 }
 
@@ -34,7 +34,8 @@ function expand(unit) {
         add('everyday', i, 'writing', { answer, meaning, also, prompt: meaning });
     });
     const [text, infinitive, answer, why, ...also] = unit.verb;
-    add('verbs', 0, 'verbs', { text, prompt: 'Complete the sentence with ' + infinitive + '.', answer, why, also });
+    add('verbs', 0, 'verbs', { text, term:infinitive.split(' ')[0],
+        prompt: 'Complete the sentence with ' + infinitive + '.', answer, why, also });
     add('grammar', 0, 'grammar', choice(unit.grammar, true));
     const [error, repair, explanation, ...variants] = unit.fix;
     add('fix', 0, 'grammar', { text: error, answer: repair, prompt: 'Rewrite the sentence to fix the mistake.', why: explanation, also: variants });
