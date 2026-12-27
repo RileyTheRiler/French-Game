@@ -1,0 +1,62 @@
+import Words from '../pronunciation/Words';
+import ExampleAudio from './FrenchAudioButton';
+
+// Write the whole phrase together so elisions and liaison keep their context.
+export function SpokenForm({ text }) {
+    return (
+        <div className="flex min-w-0 items-center gap-2">
+            <strong className="flex-1 min-w-0 break-words leading-relaxed text-teal-100">
+                <Words>{text}</Words>
+            </strong>
+            <ExampleAudio text={text} label={'Hear ' + text} />
+        </div>
+    );
+}
+
+export function VerbInput({ label, value, change, disabled, inputRef, description, onFocus, name }) {
+    return (
+        <input
+            ref={inputRef}
+            type="text"
+            name={name}
+            onFocus={onFocus}
+            lang="fr"
+            value={value}
+            aria-label={label}
+            aria-describedby={description}
+            maxLength={100}
+            autoCapitalize="none"
+            autoComplete="off"
+            autoCorrect="off"
+            spellCheck={false}
+            disabled={disabled}
+            onChange={(event) => change(event.target.value)}
+            className="p-2 border-2 border-slate-500 rounded-xl text-center min-w-0 w-full text-lg bg-slate-950 text-white focus:border-indigo-300 focus-visible:outline-indigo-300 disabled:opacity-70"
+        />
+    );
+}
+
+export function VerbAccents({ field, change }) {
+    function insert(char) {
+        const input = field.current;
+        if (!input || input.disabled || input.value.length >= input.maxLength) return;
+        input.focus();
+        input.setRangeText(char, input.selectionStart, input.selectionEnd, 'end');
+        change(input.value, input.name);
+    }
+    return (
+        <div className="flex gap-2 items-center text-slate-300 text-sm" role="group" aria-label="Insert an accent">
+            Accents
+            {['é', 'ê'].map((char) => (
+                <button
+                    key={char}
+                    type="button"
+                    onClick={() => insert(char)}
+                    className="rounded-lg bg-slate-700 hover:bg-slate-600 text-white text-lg font-bold w-11 h-11"
+                >
+                    {char}
+                </button>
+            ))}
+        </div>
+    );
+}

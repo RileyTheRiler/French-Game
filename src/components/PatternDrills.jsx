@@ -1,640 +1,365 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import {
-    ArrowLeft, Check, X, Lightbulb, Trophy,
-    RotateCcw, Table, Shuffle, ChevronRight
-} from 'lucide-react';
+import { ArrowRight, Check, CircleHelp, Puzzle, Shuffle, Table, TextCursorInput } from 'lucide-react';
+import { useProgress } from '../context/ProgressContext';
+import { DRILL_TYPES, generateDrillSession } from '../data/patternDrillsData';
+import { stopExample } from '../learning/courseAudio';
+import { checkForm } from '../games/verbRound';
+import Words from '../pronunciation/Words';
 import { GameLayout } from './layout/GameLayout';
 import { Card } from './ui/Card';
 import { Button } from './ui/Button';
-import { Badge } from './ui/Badge';
-import { useProgress } from '../context/ProgressContext';
-import { getDifficultyConfig } from './ui/DifficultyDial';
-import {
-    DRILL_TYPES,
-    generateConjugationExercise,
-    generateAgreementExercise,
-    generatePatternCompletionExercise,
-    generateDrillSession,
-} from '../data/patternDrillsData';
-import { TENSES } from '../data/verbData';
+import { VerbAccents, VerbInput, SpokenForm } from './FrenchForm';
 
-const PatternDrills = () => {
-    const navigate = useNavigate();
-    const { addXP, incrementStat, globalDifficulty } = useProgress();
-    const difficultyConfig = React.useMemo(() => getDifficultyConfig(globalDifficulty), [globalDifficulty]);
+const { CONJUGATION_TABLE, AGREEMENT_MATCHING, PATTERN_COMPLETION } = DRILL_TYPES;
+const modes = [
+    ['all', 'Mixed Practice', 'Try all three kinds of exercise.', Shuffle],
+    [CONJUGATION_TABLE, 'Conjugation Tables', 'Type the missing verb forms.', TextCursorInput],
+    [AGREEMENT_MATCHING, 'Agreement Matching', 'Find the form that goes with the noun.', Puzzle],
+    [PATTERN_COMPLETION, 'Pattern Completion', 'Complete a present tense pattern.', Table]
+];
 
-    // Session state
-    const [sessionStarted, setSessionStarted] = useState(false);
-    const [drillType, setDrillType] = useState('all');
-    const [exercises, setExercises] = useState([]);
-    const [currentIndex, setCurrentIndex] = useState(0);
-
-    // Exercise state
-    const [userAnswers, setUserAnswers] = useState({});
-    const [showResult, setShowResult] = useState(false);
-    const [isCorrect, setIsCorrect] = useState(false);
-    const [showHint, setShowHint] = useState(false);
-
-    // Progress tracking
-    const [correctCount, setCorrectCount] = useState(0);
-    const [sessionComplete, setSessionComplete] = useState(false);
-
-    const currentExercise = exercises[currentIndex];
-
-    // Start a new session
-    const startSession = useCallback(() => {
-        let newExercises = [];
-
-        if (drillType === 'all') {
-            newExercises = generateDrillSession(10, globalDifficulty);
-        } else if (drillType === DRILL_TYPES.CONJUGATION_TABLE) {
-            newExercises = Array(10).fill(null).map(() => generateConjugationExercise(null, null, null, globalDifficulty)).filter(Boolean);
-        } else if (drillType === DRILL_TYPES.AGREEMENT_MATCHING) {
-            newExercises = Array(10).fill(null).map(() => generateAgreementExercise(globalDifficulty)).filter(Boolean);
-        } else if (drillType === DRILL_TYPES.PATTERN_COMPLETION) {
-            newExercises = Array(10).fill(null).map(() => generatePatternCompletionExercise(globalDifficulty)).filter(Boolean);
-        }
-
-        setExercises(newExercises);
-        setCurrentIndex(0);
-        setUserAnswers({});
-        setShowResult(false);
-        setShowHint(false);
-        setCorrectCount(0);
-        setSessionStarted(true);
-        setSessionComplete(false);
-    }, [drillType, globalDifficulty]);
-
-    // Handle conjugation table answer
-    const handleConjugationInput = (pronoun, value) => {
-        setUserAnswers(prev => ({
-            ...prev,
-            [pronoun]: value.toLowerCase().trim(),
-        }));
-    };
-
-    // Check conjugation table answers
-    const checkConjugationAnswers = () => {
-        const exercise = currentExercise;
-        let allCorrect = true;
-
-        exercise.cells.forEach(cell => {
-            if (cell.isBlank) {
-                const userAnswer = userAnswers[cell.pronoun] || '';
-                if (userAnswer !== cell.correctAnswer) {
-                    allCorrect = false;
-                }
-            }
-        });
-
-        setIsCorrect(allCorrect);
-        setShowResult(true);
-
-        if (allCorrect) {
-            setCorrectCount(prev => prev + 1);
-            addXP(5);
-        }
-    };
-
-    // Handle agreement exercise answer
-    const handleAgreementAnswer = (option) => {
-        const correct = option === currentExercise.correctAnswer;
-        setUserAnswers({ selected: option });
-        setIsCorrect(correct);
-        setShowResult(true);
-
-        if (correct) {
-            setCorrectCount(prev => prev + 1);
-            addXP(3);
-        }
-    };
-
-    // Handle pattern completion answer
-    const handlePatternAnswer = (option) => {
-        const correct = option === currentExercise.correctAnswer;
-        setUserAnswers({ selected: option });
-        setIsCorrect(correct);
-        setShowResult(true);
-
-        if (correct) {
-            setCorrectCount(prev => prev + 1);
-            addXP(3);
-        }
-    };
-
-    // Move to next exercise
-    const nextExercise = () => {
-        if (currentIndex < exercises.length - 1) {
-            setCurrentIndex(prev => prev + 1);
-            setUserAnswers({});
-            setShowResult(false);
-            setShowHint(false);
-        } else {
-            // Session complete
-            setSessionComplete(true);
-            addXP(10); // Bonus
-            incrementStat('patternDrillsCompleted');
-        }
-    };
-
-    // Render conjugation table exercise
-    const renderConjugationExercise = () => {
-        const exercise = currentExercise;
-
-        return (
-            <div className="space-y-6">
-                {/* Verb info */}
-                <div className="text-center">
-                    <h2 className="text-3xl font-bold text-white mb-2">
-                        {exercise.verb}
-                    </h2>
-                    <p className="text-slate-400">{exercise.translation}</p>
-                    <Badge variant="purple" className="mt-2">{exercise.tenseName}</Badge>
-                </div>
-
-                {/* Conjugation table */}
-                <Card className="p-4 bg-slate-800/50 border-slate-700">
-                    <div className="grid grid-cols-2 gap-3">
-                        {exercise.cells.map(cell => (
-                            <div
-                                key={cell.pronoun}
-                                className={`p-3 rounded-lg ${showResult
-                                    ? cell.isBlank
-                                        ? userAnswers[cell.pronoun] === cell.correctAnswer
-                                            ? 'bg-green-500/20 border border-green-500/50'
-                                            : 'bg-red-500/20 border border-red-500/50'
-                                        : 'bg-slate-700/50'
-                                    : cell.isBlank
-                                        ? 'bg-purple-500/10 border border-purple-500/30'
-                                        : 'bg-slate-700/50'
-                                    }`}
-                            >
-                                <div className="text-sm text-slate-400 mb-1">{cell.pronoun}</div>
-                                {cell.isBlank ? (
-                                    <input
-                                        type="text"
-                                        value={userAnswers[cell.pronoun] || ''}
-                                        onChange={(e) => handleConjugationInput(cell.pronoun, e.target.value)}
-                                        disabled={showResult}
-                                        placeholder="..."
-                                        className="w-full bg-transparent text-white text-lg font-medium outline-none placeholder-slate-600"
-                                        autoCapitalize="none"
-                                        autoCorrect="off"
+function VerbTable({ exercise, result, grade }) {
+    const [values, setValues] = useState({});
+    const field = useRef(null);
+    const blanks = exercise.cells.filter((cell) => cell.isBlank);
+    const ready = blanks.every(({ pronoun }) => values[pronoun]?.trim());
+    const verdict = (cell) => checkForm(cell, values[cell.pronoun] || '');
+    function change(value, name) {
+        setValues((previous) => ({ ...previous, [name]: value }));
+    }
+    return (
+        <form
+            className="space-y-4"
+            onSubmit={(event) => {
+                event.preventDefault();
+                if (!result && ready) grade(blanks.every((cell) => verdict(cell) === 'correct'));
+            }}
+        >
+            <p className="text-slate-200">
+                <Words>{exercise.tenseName}</Words> · Type the missing forms. Include any accents.
+            </p>
+            <div className="grid sm:grid-cols-2 gap-2">
+                {exercise.cells.map((cell) => {
+                    const { pronoun, subject, isBlank, phrase } = cell;
+                    const error = isBlank && result && !result.guided && verdict(cell) !== 'correct';
+                    return (
+                        <div key={pronoun} data-pronoun={pronoun} className="bg-slate-800 rounded-xl p-3 min-w-0">
+                            {isBlank && !result ? (
+                                <div className="flex items-center gap-3">
+                                    <span className="text-slate-100 font-bold" lang="fr">
+                                        {subject}
+                                    </span>
+                                    <VerbInput
+                                        label={'Verb for ' + pronoun}
+                                        value={values[pronoun] || ''}
+                                        change={(v) => change(v, pronoun)}
+                                        name={pronoun}
+                                        inputRef={cell === blanks[0] ? field : undefined}
+                                        onFocus={(event) => {
+                                            field.current = event.target;
+                                        }}
                                     />
+                                </div>
+                            ) : (
+                                <>
+                                    <SpokenForm text={phrase} />
+                                    {isBlank && result && !result.guided && (
+                                        <span className={error ? 'text-amber-200 break-words' : 'text-green-300'}>
+                                            {error ? (
+                                                <>
+                                                    {verdict(cell) === 'accent' ? 'Check accents' : 'You wrote'} ·{' '}
+                                                    <span lang="fr">{values[pronoun]}</span>
+                                                </>
+                                            ) : (
+                                                'Correct'
+                                            )}
+                                        </span>
+                                    )}
+                                </>
+                            )}
+                        </div>
+                    );
+                })}
+            </div>
+            {!result && (
+                <>
+                    <VerbAccents field={field} change={change} />
+                    <Button className="w-full" type="submit" disabled={!ready}>
+                        Check answers
+                    </Button>
+                    <Button className="w-full" type="button" variant="ghost" onClick={() => grade(false, true)}>
+                        Show table · guided
+                    </Button>
+                </>
+            )}
+        </form>
+    );
+}
+
+function Match({ exercise, grade, result }) {
+    const [hint, setHint] = useState(false);
+    const agreement = exercise.type === AGREEMENT_MATCHING;
+    const missing = exercise.pattern?.find((item) => item.isHidden);
+    return (
+        <div className="space-y-4">
+            {agreement ? (
+                <p className="text-slate-200">
+                    Choose the form of “{exercise.adjective.meaning}” for this{' '}
+                    {exercise.noun.gender === 'f' ? 'feminine' : 'masculine'} singular noun.
+                </p>
+            ) : (
+                <>
+                    <p className="text-slate-200">Find the missing form in the present tense.</p>
+                    <div className="grid sm:grid-cols-2 gap-2">
+                        {exercise.pattern.map(({ pronoun, subject, phrase, isHidden }) => (
+                            <div
+                                data-pronoun={pronoun}
+                                key={pronoun}
+                                className={
+                                    'rounded-xl px-3 flex flex-col justify-center min-h-12 ' +
+                                    (isHidden ? 'bg-violet-950 border-2 border-violet-400' : 'bg-slate-800')
+                                }
+                            >
+                                {isHidden && !result ? (
+                                    <span lang="fr">{subject} ___</span>
                                 ) : (
-                                    <div className="text-lg font-medium text-white">
-                                        {cell.conjugation}
-                                    </div>
-                                )}
-                                {showResult && cell.isBlank && userAnswers[cell.pronoun] !== cell.correctAnswer && (
-                                    <div className="text-sm text-green-400 mt-1">
-                                        → {cell.correctAnswer}
-                                    </div>
+                                    <SpokenForm text={phrase} />
                                 )}
                             </div>
                         ))}
                     </div>
-                </Card>
-
-                {/* Action buttons */}
-                {!showResult ? (
-                    <Button
-                        onClick={checkConjugationAnswers}
-                        className="w-full py-4 bg-gradient-to-r from-purple-600 to-indigo-600"
-                        disabled={Object.keys(userAnswers).length < currentExercise.totalBlanks}
-                    >
-                        <Check className="w-5 h-5 mr-2" />
-                        Check Answers
-                    </Button>
-                ) : (
-                    <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                    >
-                        <Button
-                            onClick={nextExercise}
-                            className={`w-full py-4 ${isCorrect
-                                ? 'bg-gradient-to-r from-green-600 to-emerald-600'
-                                : 'bg-gradient-to-r from-slate-600 to-slate-700'
-                                }`}
-                        >
-                            Continue
-                            <ChevronRight className="w-5 h-5 ml-2" />
+                    {!result && !hint && (
+                        <Button type="button" variant="ghost" onClick={() => setHint(true)}>
+                            <CircleHelp size={18} /> Show hint
                         </Button>
-                    </motion.div>
-                )}
-            </div>
-        );
-    };
-
-    // Render agreement matching exercise
-    const renderAgreementExercise = () => {
-        const exercise = currentExercise;
-
-        return (
-            <div className="space-y-6">
-                {/* Question */}
-                <div className="text-center">
-                    <p className="text-slate-400 mb-2">Choose the correct form of the adjective:</p>
-                    <h2 className="text-2xl font-bold text-white mb-2">
-                        {exercise.noun.fullNoun} + <span className="text-purple-400">{exercise.adjective.meaning}</span>
-                    </h2>
-                    <Badge variant={exercise.noun.gender === 'f' ? 'pink' : 'blue'}>
-                        {exercise.noun.gender === 'f' ? '♀ Feminine' : '♂ Masculine'}
-                    </Badge>
-                </div>
-
-                {/* Options */}
-                <div className="grid gap-3">
-                    {exercise.options.slice(0, difficultyConfig.numOptions).map((option, index) => {
-                        const isSelected = userAnswers.selected === option;
-                        const isCorrectOption = option === exercise.correctAnswer;
-
-                        return (
-                            <motion.button
-                                key={option}
-                                onClick={() => !showResult && handleAgreementAnswer(option)}
-                                disabled={showResult}
-                                whileHover={{ scale: showResult ? 1 : 1.02 }}
-                                whileTap={{ scale: showResult ? 1 : 0.98 }}
-                                className={`p-4 rounded-xl border-2 text-left transition-all text-lg font-medium ${showResult
-                                    ? isCorrectOption
-                                        ? 'border-green-500 bg-green-500/20 text-green-400'
-                                        : isSelected
-                                            ? 'border-red-500 bg-red-500/20 text-red-400'
-                                            : 'border-slate-700 bg-slate-800/50 text-slate-500'
-                                    : 'border-slate-700 bg-slate-800/50 text-white hover:border-purple-500 hover:bg-purple-500/10'
-                                    }`}
-                            >
-                                <div className="flex items-center justify-between">
-                                    <span>{exercise.noun.fullNoun} <span className="text-purple-400">{option}</span></span>
-                                    {showResult && isCorrectOption && <Check className="w-5 h-5 text-green-400" />}
-                                    {showResult && isSelected && !isCorrectOption && <X className="w-5 h-5 text-red-400" />}
-                                </div>
-                            </motion.button>
-                        );
-                    })}
-                </div>
-
-                {/* Explanation */}
-                {showResult && (
-                    <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                    >
-                        <Card className="p-4 bg-slate-800/50 border-slate-700">
-                            <p className="text-slate-300">{exercise.explanation}</p>
-                        </Card>
+                    )}
+                    {hint && (
+                        <p role="status" className="text-amber-200">
+                            {exercise.hint} This answer is guided.
+                        </p>
+                    )}
+                </>
+            )}
+            {!result ? (
+                <div role="group" aria-label="Possible forms" className="grid gap-3">
+                    {exercise.options.map((option) => (
                         <Button
-                            onClick={nextExercise}
-                            className={`w-full mt-4 py-4 ${isCorrect
-                                ? 'bg-gradient-to-r from-green-600 to-emerald-600'
-                                : 'bg-gradient-to-r from-slate-600 to-slate-700'
-                                }`}
+                            key={option}
+                            variant="outline"
+                            className="min-h-12 text-lg"
+                            onClick={() => grade(option === exercise.correctAnswer, hint, option)}
                         >
-                            Continue
-                            <ChevronRight className="w-5 h-5 ml-2" />
+                            <Words interactive={false}>{option}</Words>
                         </Button>
-                    </motion.div>
-                )}
-            </div>
-        );
-    };
-
-    // Render pattern completion exercise
-    const renderPatternExercise = () => {
-        const exercise = currentExercise;
-
-        return (
-            <div className="space-y-6">
-                {/* Verb info */}
-                <div className="text-center">
-                    <h2 className="text-2xl font-bold text-white mb-2">
-                        {exercise.verb} <span className="text-slate-400 text-lg">({exercise.translation})</span>
-                    </h2>
-                    <p className="text-slate-400">Complete the missing conjugation</p>
-                    {showHint && (
-                        <motion.p
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            className="text-purple-400 text-sm mt-2"
-                        >
-                            💡 {exercise.hint}
-                        </motion.p>
+                    ))}
+                </div>
+            ) : (
+                <div className="space-y-2 p-4 rounded-2xl bg-slate-800">
+                    <p>
+                        You chose <Words>{result.choice}</Words>
+                    </p>
+                    {agreement ? (
+                        <>
+                            <SpokenForm text={exercise.phrase} />
+                            <p className="text-slate-200">{exercise.explanation}</p>
+                        </>
+                    ) : (
+                        <p>
+                            The missing form is <Words>{missing.conjugation}</Words>.
+                        </p>
                     )}
                 </div>
-
-                {/* Pattern display */}
-                <Card className="p-4 bg-slate-800/50 border-slate-700">
-                    <div className="grid grid-cols-3 gap-2 text-center">
-                        {exercise.pattern.map(item => (
-                            <div
-                                key={item.pronoun}
-                                className={`p-2 rounded-lg ${item.isHidden
-                                    ? showResult
-                                        ? isCorrect
-                                            ? 'bg-green-500/20 border border-green-500/50'
-                                            : 'bg-red-500/20 border border-red-500/50'
-                                        : 'bg-purple-500/20 border border-purple-500/50'
-                                    : 'bg-slate-700/50'
-                                    }`}
-                            >
-                                <div className="text-xs text-slate-400">{item.pronoun}</div>
-                                <div className="text-lg font-medium text-white">
-                                    {item.isHidden ? (
-                                        showResult ? (
-                                            <span className={isCorrect ? 'text-green-400' : 'text-red-400'}>
-                                                {exercise.correctAnswer}
-                                            </span>
-                                        ) : (
-                                            '?'
-                                        )
-                                    ) : (
-                                        item.conjugation
-                                    )}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </Card>
-
-                {/* Options */}
-                {!showResult && (
-                    <div className="grid gap-3">
-                        {exercise.options.slice(0, difficultyConfig.numOptions).map(option => (
-                            <Button
-                                key={option}
-                                onClick={() => handlePatternAnswer(option)}
-                                variant="secondary"
-                                className="py-4 text-lg"
-                            >
-                                {option}
-                            </Button>
-                        ))}
-                    </div>
-                )}
-
-                {/* Hint button */}
-                {!showResult && !showHint && (
-                    <button
-                        onClick={() => setShowHint(true)}
-                        className="flex items-center justify-center gap-2 text-slate-400 hover:text-purple-400 transition-colors mx-auto"
-                    >
-                        <Lightbulb className="w-4 h-4" />
-                        Show hint
-                    </button>
-                )}
-
-                {/* Continue */}
-                {showResult && (
-                    <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                    >
-                        <Button
-                            onClick={nextExercise}
-                            className={`w-full py-4 ${isCorrect
-                                ? 'bg-gradient-to-r from-green-600 to-emerald-600'
-                                : 'bg-gradient-to-r from-slate-600 to-slate-700'
-                                }`}
-                        >
-                            Continue
-                            <ChevronRight className="w-5 h-5 ml-2" />
-                        </Button>
-                    </motion.div>
-                )}
-            </div>
-        );
-    };
-
-    // Session selection screen
-    if (!sessionStarted) {
-        return (
-            <GameLayout
-                title="Pattern Drills"
-                subtitle="Master Grammar"
-                icon={<Table className="w-6 h-6" />}
-                onExit={() => navigate('/french')}
-            >
-                <div className="max-w-2xl mx-auto space-y-6">
-                    <Card className="p-6 bg-gradient-to-br from-indigo-900/40 to-purple-900/40 border-indigo-500/30">
-                        <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-                            <Table className="w-5 h-5 text-indigo-400" />
-                            Grammar Pattern Exercises
-                        </h2>
-                        <p className="text-slate-300 mb-6">
-                            Learn through repetition and pattern recognition. Master verb conjugations and agreement rules!
-                        </p>
-
-                        {/* Drill type selection */}
-                        <div className="space-y-4">
-                            <h3 className="text-sm font-medium text-slate-400 uppercase tracking-wider">
-                                Choose Exercise Type
-                            </h3>
-                            <div className="grid gap-3">
-                                {[
-                                    { key: 'all', name: 'Mixed Practice', icon: '🎲', desc: 'All exercise types combined' },
-                                    { key: DRILL_TYPES.CONJUGATION_TABLE, name: 'Conjugation Tables', icon: '📊', desc: 'Fill in verb conjugation blanks' },
-                                    { key: DRILL_TYPES.AGREEMENT_MATCHING, name: 'Agreement Matching', icon: '🔗', desc: 'Match adjectives to nouns' },
-                                    { key: DRILL_TYPES.PATTERN_COMPLETION, name: 'Pattern Completion', icon: '🧩', desc: 'Complete verb patterns' },
-                                ].map(type => (
-                                    <button
-                                        key={type.key}
-                                        onClick={() => setDrillType(type.key)}
-                                        className={`p-4 rounded-xl border-2 text-left transition-all ${drillType === type.key
-                                            ? 'border-indigo-500 bg-indigo-500/20'
-                                            : 'border-slate-700 bg-slate-800/50 hover:border-slate-600'
-                                            }`}
-                                    >
-                                        <div className="flex items-center gap-3">
-                                            <span className="text-2xl">{type.icon}</span>
-                                            <div>
-                                                <div className="font-medium text-white">{type.name}</div>
-                                                <div className="text-sm text-slate-400">{type.desc}</div>
-                                            </div>
-                                        </div>
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* Start Button */}
-                        <Button
-                            onClick={startSession}
-                            className="w-full mt-6 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500"
-                        >
-                            <Shuffle className="w-5 h-5 mr-2" />
-                            Start Practice Session
-                        </Button>
-                    </Card>
-                </div>
-            </GameLayout>
-        );
-    }
-
-    // Session complete screen
-    if (sessionComplete) {
-        const accuracy = Math.round((correctCount / exercises.length) * 100);
-
-        return (
-            <GameLayout
-                title="Session Complete"
-                subtitle="Great work!"
-                icon={<Trophy className="w-6 h-6" />}
-                onExit={() => navigate('/french')}
-            >
-                <div className="max-w-md mx-auto">
-                    <motion.div
-                        initial={{ scale: 0.8, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        className="text-center"
-                    >
-                        <Card className="p-8 bg-gradient-to-br from-indigo-900/40 to-purple-900/40 border-indigo-500/30">
-                            <div className="text-6xl mb-4">📊</div>
-                            <h2 className="text-2xl font-bold text-white mb-2">
-                                Pattern Mastery!
-                            </h2>
-                            <p className="text-slate-300 mb-6">
-                                {correctCount} / {exercises.length} correct ({accuracy}%)
-                            </p>
-
-                            {/* Accuracy indicator */}
-                            <div className="w-32 h-32 mx-auto mb-6 relative">
-                                <svg className="w-full h-full transform -rotate-90">
-                                    <circle
-                                        cx="64"
-                                        cy="64"
-                                        r="56"
-                                        fill="none"
-                                        stroke="#334155"
-                                        strokeWidth="8"
-                                    />
-                                    <circle
-                                        cx="64"
-                                        cy="64"
-                                        r="56"
-                                        fill="none"
-                                        stroke={accuracy >= 80 ? '#10b981' : accuracy >= 60 ? '#f59e0b' : '#ef4444'}
-                                        strokeWidth="8"
-                                        strokeDasharray={`${accuracy * 3.52} 352`}
-                                        strokeLinecap="round"
-                                    />
-                                </svg>
-                                <div className="absolute inset-0 flex items-center justify-center">
-                                    <span className="text-3xl font-bold text-white">{accuracy}%</span>
-                                </div>
-                            </div>
-
-                            <div className="bg-slate-800/50 rounded-xl p-4 mb-6">
-                                <div className="text-3xl font-bold text-yellow-400">
-                                    +{correctCount * 3 + 10} XP
-                                </div>
-                                <div className="text-sm text-slate-400">earned this session</div>
-                            </div>
-
-                            <div className="flex gap-3">
-                                <Button
-                                    onClick={() => {
-                                        setSessionStarted(false);
-                                        setSessionComplete(false);
-                                    }}
-                                    variant="secondary"
-                                    className="flex-1"
-                                >
-                                    New Session
-                                </Button>
-                                <Button
-                                    onClick={() => navigate('/french')}
-                                    className="flex-1 bg-gradient-to-r from-indigo-600 to-purple-600"
-                                >
-                                    Done
-                                </Button>
-                            </div>
-                        </Card>
-                    </motion.div>
-                </div>
-            </GameLayout>
-        );
-    }
-
-    // Active exercise screen
-    return (
-        <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-950">
-            {/* Header */}
-            <div className="p-4 flex items-center justify-between">
-                <button
-                    onClick={() => navigate('/french')}
-                    className="p-2 rounded-lg bg-slate-800/50 hover:bg-slate-700/50 transition-colors"
-                >
-                    <ArrowLeft className="w-5 h-5 text-slate-300" />
-                </button>
-
-                <div className="flex items-center gap-2">
-                    <Badge variant="purple">
-                        {currentIndex + 1} / {exercises.length}
-                    </Badge>
-                    <Badge variant="green">
-                        {correctCount} correct
-                    </Badge>
-                </div>
-
-                <div className="w-10" /> {/* Spacer */}
-            </div>
-
-            {/* Progress bar */}
-            <div className="px-4 mb-6">
-                <div className="h-2 bg-slate-800 rounded-full overflow-hidden">
-                    <motion.div
-                        className="h-full bg-gradient-to-r from-indigo-500 to-purple-500"
-                        initial={{ width: 0 }}
-                        animate={{ width: `${((currentIndex + 1) / exercises.length) * 100}%` }}
-                        transition={{ duration: 0.3 }}
-                    />
-                </div>
-            </div>
-
-            {/* Exercise content */}
-            <div className="px-4 max-w-lg mx-auto">
-                <AnimatePresence mode="wait">
-                    <motion.div
-                        key={currentIndex}
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={{ opacity: 0, x: -20 }}
-                    >
-                        {currentExercise?.type === DRILL_TYPES.CONJUGATION_TABLE && renderConjugationExercise()}
-                        {currentExercise?.type === DRILL_TYPES.AGREEMENT_MATCHING && renderAgreementExercise()}
-                        {currentExercise?.type === DRILL_TYPES.PATTERN_COMPLETION && renderPatternExercise()}
-                    </motion.div>
-                </AnimatePresence>
-            </div>
-
-            {/* Result overlay */}
-            <AnimatePresence>
-                {showResult && (
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="fixed top-20 left-0 right-0 flex justify-center pointer-events-none"
-                    >
-                        <motion.div
-                            initial={{ scale: 0.5, y: -20 }}
-                            animate={{ scale: 1, y: 0 }}
-                            className={`px-6 py-3 rounded-full font-bold text-lg ${isCorrect
-                                ? 'bg-green-500 text-white'
-                                : 'bg-red-500 text-white'
-                                }`}
-                        >
-                            {isCorrect ? '✓ Correct!' : '✗ Incorrect'}
-                        </motion.div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            )}
         </div>
     );
-};
+}
 
-export default PatternDrills;
+function Drill({ exercise, index, total, submit, advance }) {
+    const [result, setResult] = useState(null);
+    const lock = useRef(false);
+    const title = useRef(null);
+    const outcome = useRef(null);
+    const table = exercise.type === CONJUGATION_TABLE;
+    const label = table
+        ? 'Conjugation Table'
+        : exercise.type === AGREEMENT_MATCHING
+          ? 'Agreement Matching'
+          : 'Pattern Completion';
+    useLayoutEffect(() => {
+        title.current.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+    }, []);
+    useLayoutEffect(() => {
+        if (result) outcome.current.focus();
+    }, [result]);
+    function grade(correct, guided = false, choice) {
+        if (lock.current) return;
+        lock.current = true;
+        stopExample();
+        setResult({ correct, guided, choice });
+        submit(correct, guided, table ? 5 : 3);
+    }
+    return (
+        <Card initial={false} className="p-4 sm:p-6 space-y-4" data-pattern-type={exercise.type}>
+            <span className="text-sm font-bold text-violet-200">
+                {label} · {index + 1} of {total}
+            </span>
+            <div>
+                <h2 ref={title} tabIndex={-1} className="text-white text-2xl font-bold focus:outline-none">
+                    <Words>{exercise.verb || exercise.noun.fullNoun}</Words>
+                </h2>
+                <p className="text-slate-300">{exercise.translation || exercise.noun.english}</p>
+            </div>
+            {table ? (
+                <VerbTable exercise={exercise} grade={grade} result={result} />
+            ) : (
+                <Match exercise={exercise} grade={grade} result={result} />
+            )}
+            {result && (
+                <div ref={outcome} tabIndex={-1} className="space-y-4 focus:outline-none">
+                    <h3 className={'font-bold text-lg ' + (result.correct ? 'text-green-300' : 'text-amber-200')}>
+                        {result.guided ? 'Guided practice · ' : ''}
+                        {result.correct ? 'That’s right' : table ? 'Review the forms' : 'Check the model'}
+                    </h3>
+                    <Button className="w-full" onClick={advance}>
+                        {index + 1 === total ? 'See results' : 'Next exercise'} <ArrowRight size={17} />
+                    </Button>
+                </div>
+            )}
+        </Card>
+    );
+}
+
+function Menu({ kind, setKind, start }) {
+    return (
+        <Card initial={false} className="p-4 sm:p-7 space-y-5">
+            <h2 className="text-2xl text-white font-bold">Choose a pattern</h2>
+            <div className="grid gap-3" role="group" aria-label="Exercise type">
+                {modes.map(([id, title, description, Icon]) => (
+                    <button
+                        type="button"
+                        key={id}
+                        aria-pressed={kind === id}
+                        aria-label={title}
+                        onClick={() => setKind(id)}
+                        className={
+                            'rounded-2xl border-2 p-3 sm:p-4 text-left flex items-center gap-3 ' +
+                            (kind === id
+                                ? 'bg-violet-950 border-violet-400'
+                                : 'bg-slate-800 border-slate-600 hover:border-violet-300')
+                        }
+                    >
+                        <Icon className="text-violet-200 shrink-0" size={22} />
+                        <span className="flex-1">
+                            <strong>{title}</strong>
+                            <span className="block text-sm text-slate-200">{description}</span>
+                        </span>
+                        {kind === id && <Check className="text-violet-200 shrink-0" size={20} />}
+                    </button>
+                ))}
+            </div>
+            <Button className="w-full" onClick={start}>
+                Start 10 exercises <ArrowRight size={17} />
+            </Button>
+        </Card>
+    );
+}
+
+export default function PatternDrills() {
+    const navigate = useNavigate();
+    const { addXP, incrementStat, globalDifficulty } = useProgress();
+    const [kind, setKind] = useState('all');
+    const [exercises, setExercises] = useState([]);
+    const [index, setIndex] = useState(0);
+    const [tally, setTally] = useState({ checked: 0, correct: 0, guided: 0 });
+    const summary = useRef(null);
+    const current = exercises[index];
+    const total = exercises.length;
+    const exit = () => navigate('/french');
+    useEffect(() => () => stopExample(), []);
+    useLayoutEffect(() => {
+        if (!current) {
+            window.scrollTo(0, 0);
+            summary.current?.focus();
+        }
+    }, [current]);
+    function start() {
+        setExercises(generateDrillSession(10, globalDifficulty, kind));
+        setTally({ checked: 0, correct: 0, guided: 0 });
+        setIndex(0);
+    }
+    function submit(correct, guided, reward) {
+        if (correct && !guided) addXP(reward);
+        setTally((previous) => ({
+            checked: previous.checked + 1,
+            correct: previous.correct + Number(correct && !guided),
+            guided: previous.guided + Number(guided)
+        }));
+    }
+    function advance() {
+        stopExample();
+        if (index + 1 === total) {
+            addXP(10);
+            incrementStat('patternDrillsCompleted');
+        }
+        setIndex(index + 1);
+    }
+    return (
+        <GameLayout title="Pattern Drills" onBack={exit}>
+            <div className="max-w-2xl mx-auto pb-24" data-explicit-words>
+                {!total ? (
+                    <Menu kind={kind} setKind={setKind} start={start} />
+                ) : current ? (
+                    <>
+                        <div className="flex gap-4 items-center mb-4">
+                            <div
+                                role="progressbar"
+                                aria-label="Exercises checked"
+                                aria-valuenow={tally.checked}
+                                aria-valuemin={0}
+                                aria-valuemax={total}
+                                className="flex-1 min-w-0 rounded-full h-2 bg-slate-700"
+                            >
+                                <div
+                                    className="h-full rounded-full bg-violet-300"
+                                    style={{ width: (100 * tally.checked) / total + '%' }}
+                                />
+                            </div>
+                            <span>{tally.correct} correct</span>
+                        </div>
+                        <Drill
+                            key={index}
+                            exercise={current}
+                            index={index}
+                            total={total}
+                            submit={submit}
+                            advance={advance}
+                        />
+                    </>
+                ) : (
+                    <Card initial={false} className="p-5 space-y-4 text-center">
+                        <h2 ref={summary} tabIndex={-1} className="text-2xl font-bold focus:outline-none">
+                            Round complete
+                        </h2>
+                        <strong className="block text-3xl text-teal-200">
+                            {tally.correct} of {total} correct without help
+                        </strong>
+                        <p>
+                            {tally.guided} guided · {total - tally.guided - tally.correct} to review
+                        </p>
+                        <Button onClick={start} className="w-full">
+                            Play again
+                        </Button>
+                        <Button variant="outline" onClick={() => setExercises([])} className="w-full">
+                            Choose exercise type
+                        </Button>
+                        <Button variant="ghost" onClick={exit} className="w-full">
+                            Back to collection
+                        </Button>
+                    </Card>
+                )}
+            </div>
+        </GameLayout>
+    );
+}
