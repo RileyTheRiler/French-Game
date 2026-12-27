@@ -196,13 +196,13 @@ export default function SoundLens({ lang = 'fr', legacy = false, enabled = false
             else if (legacy) setInspect(false);
             else onToggle?.();
         }
-        document.addEventListener('pointerover', hover);
-        if (active && legacy) document.addEventListener('pointermove', hover);
+        // A scene change or scroll can put a new word under a stationary
+        // pointer. Only an actual mouse movement should open its panel.
+        document.addEventListener('pointermove', hover);
         document.addEventListener('pointerout', leave);
         document.addEventListener('click', click, true);
         document.addEventListener('keydown', escape, true);
         return () => {
-            document.removeEventListener('pointerover', hover);
             document.removeEventListener('pointermove', hover);
             document.removeEventListener('pointerout', leave);
             document.removeEventListener('click', click, true);
