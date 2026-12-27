@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Words from '../pronunciation/Words';
 import ExampleAudio from './FrenchAudioButton';
 
@@ -58,5 +59,40 @@ export function VerbAccents({ field, change }) {
                 </button>
             ))}
         </div>
+    );
+}
+
+export function Gap({ text }) {
+    const parts = text.split(/_{3,}/);
+    return (
+        <div className="text-xl md:text-2xl leading-relaxed py-4 px-3 bg-slate-950/50 rounded-xl" lang="fr">
+            {parts.map((part, i) => (
+                <Fragment key={i}>
+                    {i > 0 && (
+                        <span className="rounded-md bg-violet-300/20 text-violet-100 px-2">
+                            <span lang="en" className="sr-only">
+                                blank
+                            </span>
+                            <span aria-hidden="true">____</span>
+                        </span>
+                    )}
+                    <Words>{part}</Words>
+                </Fragment>
+            ))}
+        </div>
+    );
+}
+
+// Grammar notes use English explanations and put French examples in quotes.
+// A bare elision has no independent sound. Keep the full forms interactive.
+export function FrenchTerms({ text }) {
+    return text?.split(/(“[^”]+”)/g).map((part, i) =>
+        i % 2 && !part.endsWith('’”') ? (
+            <Fragment key={i}>
+                “<Words>{part.slice(1, -1)}</Words>”
+            </Fragment>
+        ) : (
+            part
+        )
     );
 }

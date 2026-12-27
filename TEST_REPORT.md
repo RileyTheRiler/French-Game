@@ -227,8 +227,17 @@ Vercel marked preview 8882368482 and Production 8882384479 successful for `1983d
 - All 304 unit and component tests passed across 26 suites. Lint reported 131 warnings and zero errors. The production build and service worker completed with 172 precache entries.
 - All four offline browser tests passed against the production build. With the network and system voice turned off, the French café and Spanish museum scenes loaded and played from the saved packs. The Spanish pack test also simulated an interrupted download and a successful resume.
 
+- All seven local phone checks passed and the local production smoke test succeeded. [Hosted run 52147547586](https://github.com/RileyTheRiler/French-Game/actions/runs/52147547586) confirmed the public release at `44e661c` after deployment. All 304 unit, 263 Chromium, four offline and 21 compatibility tests passed. The compatibility run used Firefox, iPhone WebKit emulation and Pixel Chrome emulation. Neither browser suite reported a retry.
+
 ### Conjugation Blitz and Pattern Drills
 
 - Before repair the Enter key did not submit, verb table models were empty, the same form could occur twice in a list and every adjective was placed after its noun. Some difficulty settings could remove the answer from a list.
 - All 76 targeted unit tests for the two games, speech packs and spelling passed. All 5,661 French clips and 3,612 Spanish clips decoded, about 199 minutes in total. Spot-checked *j’aime cette chanson*, *vous aimez cette chanson*, *nous faisions du pain le dimanche*, *le vieil homme* and several isolated forms.
 - Eight Chromium tests passed at 320 px. They cover Enter, resubmitting a missed form, accent replacement, the timer during inspection and on expiry, ten mixed turns, all three drill modes, turning to hints and examples, using audio without device speech, and automated accessibility scans.
+
+### Fill in the Blank, Spot the Error and Grammar Drill
+
+- Found that the hint button disappeared without revealing the rule. Several drills allowed two defensible answers. The correction game separated punctuation from words and offered no keyboard controls. The short games could repeat a question or reload the page.
+- Verified the catalog and pronunciation data against 5,869 French and 3,612 Spanish clips. All 9,481 decoded, about 203 minutes. Listened to *Vous allez bien ?*, *On se tutoie ?*, *Je le lui donne.*, *J’ai mangé une pomme.* and *Où est le musée ?*.
+- All 70 focused tests passed, then the expanded generator suite passed 5/5. The checks include all 22 grammar prompts, two-part negation, 30 sentence patterns, five distinct prompts per round, attached punctuation and one target per correction.
+- Three full Chromium rounds passed at 320 px. Exercised an incorrect answer, hint, corrected sentence, real MP3 playback with system speech unavailable, keyboard input, an explanation, difficulty, restart and axe scans. Nine attempts counted toward grammar category accuracy when one of ten questions used a hint.

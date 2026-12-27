@@ -30,7 +30,8 @@
 - [x] P1 · Make the six Media Center scripts and three Video Immersion dialogues playable with clear captions, linked pronunciations and real audio. Check every answer and return path.
 - [x] P1 · Adapt the nine scenes for Spanish, add a speaking prompt before each model, and link each scene to a related task in town.
 - [x] P1 · Repair the Enter key in Conjugation Blitz, restore the examples in Pattern Drills, remove duplicate answer choices and verify French elision.
-- [ ] P1 · Check the French grammar, cloze, error spotting and sentence building flows through feedback, keyboard input and replay.
+- [x] P1 · Verify the restored grammar hints, cloze and error spotting exercises, including guided answers, speech, keyboard input and replay.
+- [ ] P1 · Restore typing in Sentence Builder and check its hints, tiles, word inspector, timed rounds and replay.
 - [ ] P2 · Check install, audio permissions and real microphone playback on physical iOS and Android phones.
 - [ ] P2 · Expand independent bilingual editorial review and learner testing.
 
