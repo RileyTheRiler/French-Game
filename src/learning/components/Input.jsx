@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { ArrowRight, RotateCcw, Undo2 } from 'lucide-react';
 import { shuffle } from '../model';
+import { sentenceWords } from '../course';
 import { useLearner } from '../useLearner';
 import { Line } from '../Elements';
 
@@ -50,9 +51,9 @@ export function Options({ options, target = false, submit }) {
 }
 
 function scrambled(text) {
-    const tokens = text.trim().split(/\s+/u).map((word, i) => ({ word, i }));
+    const tokens = sentenceWords(text).map((word, i) => ({ word, i }));
     const result = shuffle(tokens);
-    if (result.length>1 && result.every(({i},j) => i===j)) result.push(result.shift());
+    if (result.length>1 && result.every(({word},j) => tokens[j].word===word)) result.push(result.shift());
     return result;
 }
 

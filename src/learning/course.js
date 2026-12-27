@@ -5,6 +5,12 @@ import { firstWords } from './data/first';
 import { placement } from './data/placement';
 import { levels, shuffle, mixedQueue, dueItems, needsWork, skillEvidence, adapt } from './model';
 
+// French uses a space before strong punctuation. Preserve it while
+// keeping the mark with its word rather than creating an answer tile.
+export function sentenceWords(text) {
+    return text.match(/\S+(?:\s+[?!;:»]+)?/gu) ?? [];
+}
+
 function choice(row, targetOptions = false) {
     const [text, prompt, answer, other, another, why] = row;
     return { text, prompt, answer, options: [answer, other, another], why, targetOptions };

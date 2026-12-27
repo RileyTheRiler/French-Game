@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { courses, followStory, placementCards, practicePlan, recommendation } from './course';
+import { courses, followStory, placementCards, practicePlan, recommendation, sentenceWords } from './course';
 import { initialProfile, checkAnswer, normalize, levels, record, growth, modes, place, DAY } from './model';
 
 function playable(item) {
@@ -40,6 +40,16 @@ for (const [lang,course] of Object.entries(courses)) {
                     playable(b);
                 } else playable(card);
             }
+        });
+        it('joins punctuation to its word across every mission and chapter',()=>{
+            const items=[...course.bank, ...course.episodes].filter(card=>card.kind==='build');
+            expect(items).toHaveLength(54);
+            for (const {answer} of items) {
+                const parts=sentenceWords(answer);
+                expect(parts.every(token=>/\p{L}/u.test(token)),answer).toBe(true);
+                expect(parts.join(' ')).toBe(answer);
+            }
+            expect(sentenceWords('Où est le parc ?')).toEqual(['Où','est','le','parc ?']);
         });
         it('has independent starting checks through C2',()=>{
             for (let index=0;index<levels.length;index++) {

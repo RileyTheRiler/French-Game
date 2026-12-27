@@ -22,10 +22,14 @@ export async function complete(page, item, path=0) {
         await choices.nth(index).click();
     } else if (item.kind==='build') {
         const available=page.locator('.ll-pool button:enabled');
-        for (const token of item.answer.split(/\s+/)) {
-            const index=(await available.allTextContents()).indexOf(token);
-            expect(index).toBeGreaterThanOrEqual(0);
+        let rest=item.answer;
+        while (rest) {
+            const tokens=await available.allTextContents();
+            const index=tokens.findIndex(word=>word===rest || rest.startsWith(word+' '));
+            expect(index,rest).toBeGreaterThanOrEqual(0);
+            expect(tokens[index]).toMatch(/\p{L}/u);
             await available.nth(index).click();
+            rest=rest.slice(tokens[index].length).trimStart();
         }
         await button(page,'Check').click();
     } else {
