@@ -100,7 +100,7 @@ export const townSpanish = {
     },
     making_plans:{
         start:['¡Hola! ¿Qué vas a hacer el fin de semana?','Hi! What are you doing this weekend?',
-            ['Todavía no sé. ¿Tienes algún plan?','idea'],['Hola, ¿qué me propone usted?','formal','Usted is polite, but it sounds distant between these friends.']],
+            ['Todavía no sé. ¿Tienes algún plan?','idea'],['Hola, ¿qué me propone usted?','formal','‹Usted› is polite, but it sounds distant between these friends.']],
         formal:['¿Desde cuándo me hablas de usted? ¡Nos conocemos de toda la vida!','Since when are you so formal with me? We’ve been friends forever!',
             ['¡Perdón! ¿Qué se te ocurre?','idea']],
         idea:['Podemos ir al cine o hacer un picnic. ¿Qué se te antoja?','We could go to the movies or have a picnic. What sounds good?',

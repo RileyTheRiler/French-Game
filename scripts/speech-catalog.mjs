@@ -18,7 +18,10 @@ import { spanish } from '../src/learning/data/es.js';
 import { firstWords } from '../src/learning/data/first.js';
 import { placement } from '../src/learning/data/placement.js';
 import { examples, soundExamples } from '../src/learning/data/patterns.js';
-import { birdLines } from '../src/learning/data/bird.js';
+import { notePhrases } from '../src/learning/lessonNotes.js';
+import { townFrench } from '../src/learning/data/town-fr.js';
+import { townSpanish } from '../src/learning/data/town-es.js';
+import { birdLines, birdChapters } from '../src/learning/data/bird.js';
 import { townLines } from '../src/learning/data/town.js';
 import { contrastWords, contrastPhrases } from '../src/learning/data/contrasts.js';
 import { signs } from '../src/learning/data/signs.js';
@@ -152,6 +155,18 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
         add(...endings);
         appendBatch();
     }
+    // Only the annotated words and their linked forms have a play button.
+    // Avoid synthesizing English instructional text or unused fragments.
+    const notes = notePhrases([units, birdChapters(lang), lang==='fr' ? townFrench : townSpanish]);
+    for (const phrase of notes) {
+        for (const {word,next} of phraseTokens(phrase)) {
+            parts.add(word);
+            if (lang==='fr' && (contextualEnding(word,next) || liaisonSound(word,next))) {
+                parts.add(word+' '+next);
+            }
+        }
+    }
+    appendBatch();
     const list = [...unique.values()];
     if (lang==='fr') {
         const links = [];

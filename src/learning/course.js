@@ -1,3 +1,4 @@
+import { withExamples } from './lessonNotes';
 import { birdChapters } from './data/bird';
 import { french } from './data/fr';
 import { spanish } from './data/es';
@@ -28,9 +29,9 @@ export function placementCards(lang, band) {
 
 function expand(unit) {
     const cards = [];
-    const add = (kind, index, skill, fields) => cards.push({
+    const add = (kind, index, skill, fields) => cards.push(withExamples({
         kind, skill, unit: unit.id, id: unit.id + '-' + kind + '-' + index, level: unit.level, ...fields
-    });
+    }));
     unit.words.forEach(([answer, meaning, ...also], i) => {
         add('recall', i, 'vocabulary', { answer, meaning, also, prompt: meaning });
     });
@@ -55,7 +56,7 @@ function expand(unit) {
 
 export function followStory(item, path) {
     const [action, scene, prompt, answer, other, why] = item.paths[path];
-    return { ...item, action, scene, prompt, answer, options: [answer, other], why, path };
+    return withExamples({ ...item, action, scene, prompt, answer, options: [answer, other], why, path });
 }
 
 // Only a conversation from the chosen branch enters a learner's queue.
@@ -63,7 +64,7 @@ export function followStory(item, path) {
 function episode(content, i) {
     const level = levels[i];
     const unit = 'bird-' + level;
-    const card = (kind, skill, fields, n = 0) => ({
+    const card = (kind, skill, fields, n = 0) => withExamples({
         id: `${unit}-${kind}-${n}`, level, unit, kind, skill, episode: content.title, ...fields
     });
     const reading = card('read', 'reading', choice(content.opening));

@@ -11,6 +11,8 @@ import { Badge } from './ui/Badge';
 import SoundManager from '../utils/SoundManager';
 import { npcSystem } from '../systems/NPCSystem';
 import { getDifficultyConfig } from './ui/DifficultyDial';
+import { withExamples } from '../learning/lessonNotes';
+import Explanation from '../pronunciation/Explanation';
 import { SCENARIOS } from '../data/conversationScenarios';
 import { matchReply } from '../learning/dialogue';
 import { playExample, stopExample } from '../learning/courseAudio';
@@ -147,7 +149,7 @@ const ConversationSimulator = () => {
         SoundManager.playPop();
         if (option.feedback && (learnerType === 'scholar' || !option.isCorrect)) {
             setFeedbackModal({
-                text: option.feedback,
+                ...withExamples({text:option.feedback}, 'text'),
                 isCorrect: option.isCorrect,
                 onDismiss: () => {
                     setFeedbackModal(null);
@@ -450,7 +452,7 @@ const ConversationSimulator = () => {
                 <dialog
                     ref={feedback}
                     onCancel={feedbackModal.onDismiss}
-                    data-lens-control
+                    data-explicit-words=""
                     aria-labelledby="reply-help"
                     className="m-auto bg-transparent max-w-md w-[92%] backdrop:bg-black/60"
                 >
@@ -474,10 +476,10 @@ const ConversationSimulator = () => {
                                 <h3 id="reply-help" className="text-xl font-bold text-white mb-2">
                                     {feedbackModal.isCorrect ? 'Correct, but...' : 'Learning Moment'}
                                 </h3>
-                                <p className="text-slate-300 leading-relaxed">{feedbackModal.text}</p>
+                                <p className="text-slate-300 leading-relaxed"><Explanation item={feedbackModal} field="text" lang="fr"/></p>
                             </div>
 
-                            <Button onClick={feedbackModal.onDismiss} className="w-full mt-2">
+                            <Button data-lens-control onClick={feedbackModal.onDismiss} className="w-full mt-2">
                                 Got it
                             </Button>
                         </div>

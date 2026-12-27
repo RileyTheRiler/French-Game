@@ -65,7 +65,17 @@ test('the classic bakery keeps corrections editable and cancels an old reply on 
     await expect(input(page)).toHaveValue('Je voudrais deux baguettes, s’il vous plaît.');
     await expect(log(page)).not.toContainText('Autre chose');
     await page.getByRole('button',{name:'Donne-moi du pain.'}).click();
-    await expect(page.getByRole('dialog')).toContainText('stranger');
+    const feedback=page.getByRole('dialog',{name:'Learning Moment'});
+    await expect(feedback).toContainText('stranger');
+    const term=feedback.locator('[data-pronounce="voudrais"]');
+    await term.click();
+    const inspector=feedback.getByRole('dialog',{name:'Pronunciation of voudrais'});
+    await expect(inspector).toBeVisible();
+    await button(inspector,'Listen').click();
+    await expect.poll(()=>page.evaluate(()=>window.clipsPlayed.length)).toBeGreaterThan(1);
+    await page.keyboard.press('Escape');
+    await expect(inspector).toHaveCount(0);
+    await expect(term).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toHaveCount(0);
     await expect(log(page)).toContainText('pain de campagne');

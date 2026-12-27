@@ -329,3 +329,13 @@ Both new collection report paths passed local Chromium and axe tests, including 
 - 388 tests passed in 38 suites. Lint reported 0 errors and 72 warnings. The production build precached 188 entries. The local release playthrough, all four offline cases and all 12 Chromium phone cases passed.
 - Two focused browser scenarios opened all six guidance topics by keyboard, checked every source destination, selected all six bands in each language and followed a link into a writing task. Accessibility scans passed with the sections open. Inspected 320, 780 and 1,330 px layouts.
 - Tests verify the presence and consistency of links, the available guidance offline, lack of external requests before choosing a source, and unchanged practice results when reading the guide. Source destinations were not opened by these browser tests. See [the source audit](docs/LEARNING_EVIDENCE.md) for what was read directly.
+
+- The [hosted run at 3890e07](https://github.com/RileyTheRiler/French-Game/actions/runs/52188463023) passed 327 browser scenarios, 36 compatibility checks and the public release playthrough on Vercel. The production deployment was 8890491999.
+
+## 2026-12-27 · Word sounds in explanations
+
+- Compared the plain text before and after annotating 432 examples. The 425 recorded fields per language were unchanged. The bilingual course test covers all 424 marked course examples. The original French chat has another eight. A separate dialog test played a word, closed the panel and returned to the correction.
+- Decoded all 6,114 French and 3,852 Spanish clips. All 9,943 previously shipped recordings were byte-identical. The 23 additions cover missing examples. Decoding and checking available sound mappings do not test naturalness.
+- 391 tests passed in 39 suites. ESLint reported 0 errors and 72 warnings. The production build precached 189 entries. The local release playthrough, 4 offline checks and 12 Chromium phone cases passed.
+- 90 targeted Chromium scenarios passed across the town, story, conversation, pronunciation and note suites. Checks included a 320 px viewport, hover, keyboard use, Escape and focus, audio with device speech disabled, and a single guided response with no independent score.
+- Both fresh-profile journeys passed on the production build in 6.6 minutes. They played through all 48 missions and companion writing tasks, every practice card, travel, deliveries and the two paths from Baby to Mentor.

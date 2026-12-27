@@ -1,6 +1,7 @@
 import { stopExample } from '../courseAudio';
 import { useCallback, useRef, useState } from 'react';
 import { ArrowRight, CircleHelp, Eye, Lightbulb, MessagesSquare } from 'lucide-react';
+import Explanation from '../../pronunciation/Explanation';
 import { useLearner } from '../useLearner';
 import { followStory } from '../course';
 import { checkAnswer } from '../model';
@@ -25,7 +26,7 @@ function Passage({ item, previous }) {
 }
 
 export default function Exercise({ original, finish, falling, untimed, slowDown }) {
-    const { course, inspect } = useLearner();
+    const { course, inspect, lang } = useLearner();
     const [item, setItem] = useState(original);
     const [hint, setHint] = useState(false);
     const [guided, setGuided] = useState(false);
@@ -85,7 +86,7 @@ export default function Exercise({ original, finish, falling, untimed, slowDown 
                 </>}
             </>}
         {!speak && item.answer && <>
-            {hint && <p className="ll-hint"><Lightbulb size={20}/>{help}</p>}
+            {hint && <p className="ll-hint"><Lightbulb size={20}/>{item.why ? <Explanation item={item} lang={lang}/> : help}</p>}
             <div className="ll-row ll-help">
                 {!check && !hint && help && !audio &&
                     <button type="button" className="ll-link" onClick={() => setHint(true)}><CircleHelp size={17}/> Hint</button>}

@@ -3,6 +3,7 @@ import SpellingNote from './SpellingNote';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Compass, Info, RefreshCw } from 'lucide-react';
+import Explanation from '../../pronunciation/Explanation';
 import { useLearner } from '../useLearner';
 import { Line, Listen } from '../Elements';
 import { stages } from '../model';
@@ -18,6 +19,7 @@ const reasonLabels = {
 };
 
 export function Feedback({ result, advance, last }) {
+    const { lang } = useLearner();
     const { item, input, match, assisted, correct, reason } = result;
     const target = !item.options || item.targetOptions;
     const model = item.text?.includes('___') ?
@@ -41,7 +43,7 @@ export function Feedback({ result, advance, last }) {
             <div className="ll-solution">{target ? <><p><Line>{model}</Line></p><Listen text={model} compact/></> : <p>{model}</p>}</div>
             {target && <SpellingNote response={result}/>}
             {item.meaning && <p>{item.meaning}</p>}
-            {item.why && <p>{item.why}</p>}
+            {item.why && <p><Explanation item={item} lang={lang}/></p>}
             {assisted && <p className="ll-subtle">{reason==='compare' ?
                 'Other translations may be valid. Compare your message with the model, then try it again later.' :
                 'Guided practice is saved separately from independent answers.'}</p>}

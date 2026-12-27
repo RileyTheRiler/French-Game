@@ -63,6 +63,9 @@ function Popover({ entry, close, hold, leave, move }) {
             window.removeEventListener('scroll', place, true);
         };
     }, [target, pinned, close]);
+    // A modal dialog makes the rest of the document inert. Keep the sound
+    // controls in that same top layer so clicks and focus stay available.
+    const host = target.closest('dialog[open]') ?? document.body;
     return createPortal(<aside ref={box} role="dialog" tabIndex={-1} aria-label={'Pronunciation of ' + word}
         className="sound-popover" onPointerEnter={hold} onPointerLeave={leave}
         onFocus={hold} onBlur={event => {
@@ -77,7 +80,7 @@ function Popover({ entry, close, hold, leave, move }) {
             <button type="button" aria-label="Next word" aria-keyshortcuts="ArrowRight"
                 disabled={line.index===line.words.length-1} onClick={()=>move(1)}>Next <ArrowRight size={17}/></button>
         </div>}
-    </aside>, document.body);
+    </aside>, host);
 }
 
 export default function SoundLens({ lang = 'fr', legacy = false, enabled = false, onToggle }) {

@@ -20,7 +20,7 @@ export const SCENARIOS = [
                         text: "Je veux café.",
                         nextNode: 'correction_polite',
                         isCorrect: false,
-                        feedback: "Use the article un and soften the request with je voudrais."
+                        feedback: "Use the article ‹un› and soften the request with ‹je voudrais›."
                     },
                     {
                         text: "Au revoir.",
@@ -115,7 +115,7 @@ export const SCENARIOS = [
                         text: "Lyon, maintenant.",
                         nextNode: 'correction_polite',
                         isCorrect: false,
-                        feedback: "Add a greeting and je voudrais for a more polite request."
+                        feedback: "Add a greeting and ‹je voudrais› for a more polite request."
                     }
                 ]
             },
@@ -202,7 +202,7 @@ export const SCENARIOS = [
                         text: "Donne-moi du pain.",
                         nextNode: 'correction_polite',
                         isCorrect: false,
-                        feedback: "You are addressing a stranger. Use je voudrais and name the loaf."
+                        feedback: "You are addressing a stranger. Use ‹je voudrais› and name the loaf."
                     }
                 ]
             },
@@ -280,7 +280,7 @@ export const SCENARIOS = [
                         text: "Le musée, maintenant !",
                         nextNode: 'confused',
                         isCorrect: false,
-                        feedback: "Begin with excusez-moi to get a stranger’s attention."
+                        feedback: "Begin with ‹excusez-moi› to get a stranger’s attention."
                     }
                 ]
             },
@@ -456,7 +456,7 @@ export const SCENARIOS = [
                         text: "Bonjour, que souhaitez-vous me proposer ?",
                         nextNode: 'too_formal',
                         isCorrect: false,
-                        feedback: "Marie uses tu with you. Here vous sounds unusually formal."
+                        feedback: "‹Marie› uses ‹tu› with you. Here ‹vous› sounds unusually formal."
                     }
                 ]
             },

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Check, ChevronRight, CircleHelp, Keyboard, Languages, MessageCircleMore, Mic,
     RotateCcw, Send, Square, Turtle, Volume2 } from 'lucide-react';
+import Explanation from '../../pronunciation/Explanation';
 import Words from '../../pronunciation/Words';
 import { useTranscript } from '../../hooks/useTranscript';
 import { playExample, stopExample } from '../courseAudio';
@@ -150,7 +151,7 @@ function Turn({ scene, state, lang, choose, restart, auto, toggleAuto, classic, 
             {previous && <div className="town-previous">
                 <span>Your reply · model</span> <Words lang={lang}>{previous.choice.text}</Words>
             </div>}
-            {previous?.choice.note && <p className="town-note">{previous.choice.note}</p>}
+            {previous?.choice.note && <p className="town-note"><Explanation item={previous.choice} lang={lang} field="note"/></p>}
             {node.done ? <div className="town-ending">
                 <h2>{node.success ? <><Check size={25}/>{classic?'Call complete':'Conversation complete'}</> : 'You left before ordering'}</h2>
                 <Recap scene={scene} state={state} lang={lang} play={play}/>

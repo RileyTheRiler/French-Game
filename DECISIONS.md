@@ -169,3 +169,9 @@ A longer interval can still reflect a self-rating. The game cannot make an unbia
 Link the findings, assumptions and proposed tests in [the evidence review](docs/LEARNING_EVIDENCE.md). Each in-game topic has a source, a limit and a concrete way to practise. Keep the guidance in the app for offline play and open external references only when selected. The guide uses the selected language and band and favours a mission with an unfinished follow-up. Opening a topic never adds a result to the profile.
 
 A published learning principle, a plausible adaptation and a tested outcome are separate claims. A test checks source coverage for the player guide. It cannot establish the quality of the underlying literature, the completeness of the review or a learning effect. A formal study would require new prompts, independent raters, consent and a plan for interpreting mixed results.
+
+## 2026-12-27 · Pronunciation inside explanations
+
+Identify complete examples when authoring a mixed-language note. The reader can then pronounce the French *on* in “Use *on* on its own” without guessing a language for the second occurrence. Extract the example boundary before looking for a linked sound. Preserve the wording of prompts, transcripts and screen reader labels. Keep fragments such as endings in plain text where a sound in isolation would be misleading.
+
+The sound panel shares the native dialog containing the correction. A modal dialog makes elements outside it inert. Escape returns focus to the selected word, leaving the correction in place. Opening Hint still makes the attempt guided. Looking up an example in the feedback cannot add another answer. This is an access and usability change. Its learning effect has not been measured.

@@ -159,3 +159,9 @@
 - Added [How practice works](https://french-game-beryl.vercel.app/evidence) to Progress and Practice. It pairs an actual mission with a new request at the selected band and gives sources and limitations for all 14 practice modes.
 - Added a [learning evidence review](docs/LEARNING_EVIDENCE.md), a description of what each result represents, and a proposal for a controlled learner study. It introduces no telemetry.
 - Added source coverage, keyboard, accessibility and offline checks. The release script opens a source entry and plays both reading questions on the production site.
+
+## 27 December 2026 · Word sounds in hints and corrections
+
+- Learners can inspect the French and Spanish examples inside explanations, including in the original French conversation dialog. English instructions stay in English.
+- Added 23 recordings to the offline voice catalog. Existing recordings and the plain wording of the lesson notes are unchanged.
+- Tested keyboard, pointer and touch-sized controls, a return to the correction with Escape and the distinction between guided and independent answers.
