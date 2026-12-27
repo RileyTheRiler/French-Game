@@ -79,3 +79,16 @@ export const sceneReplies = {
     }
 };
 export const replyLines = (lang) => Object.values(sceneReplies[lang]).map(([text]) => text);
+
+// Reuse the situation with a new speaker or task that has its own outcome.
+export const sceneSteps = {
+    cafe_order: ['/meet/cafe_basic', 'A1', 'Order a coffee from Nora'],
+    directions: ['/mission/directions', 'A1', 'Find your way to the park'],
+    intro: ['/mission/meet', 'A1', 'Introduce yourself to a neighbour'],
+    weather_report: ['/meet/making_plans', 'B1', 'Pick a picnic or a film to suit the forecast'],
+    cafe_scene: ['/meet/restaurant_dinner', 'A2', 'Get a table and order dinner'],
+    interview_chef: ['/mission/restaurant', 'B1', 'Check the ingredients before you order'],
+    news_headline: ['/mission/press', 'C1', 'Correct a public statement'],
+    movie_trailer: ['/story/A1', 'A1', 'Follow another paper bird across town'],
+    street_interview: ['/meet/directions', 'A1', 'Ask someone how to get to the museum']
+};

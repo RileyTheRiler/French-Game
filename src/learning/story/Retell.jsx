@@ -5,28 +5,29 @@ import { Line, Listen } from '../Elements';
 import { shuffle } from '../model';
 import { stopExample } from '../courseAudio';
 
-function Rehearse({ events }) {
+export function Rehearse({ events, prompt, meaning }) {
     const { clip, start, stop, error, status, recording, reset } = useVoiceRecorder();
     const heading = useRef(null);
     useEffect(() => { heading.current?.focus(); }, []);
     const [model, setModel] = useState(false);
     const busy = status === 'requesting' || status === 'saving';
     return <>
-        <h2 tabIndex={-1} ref={heading}>Tell it your way</h2>
-        <p>Try it aloud. Where did you start, what did you choose and what happened because of it?</p>
+        <h2 tabIndex={-1} ref={heading}>{prompt ? 'Your turn' : 'Tell it your way'}</h2>
+        <p>{prompt || 'Try it aloud. Where did you start, what did you choose and what happened because of it?'}</p>
         <div className="ll-row">
             {recording ? <button type="button" className="ll-btn ll-stop" onClick={stop}><Square size={17}/> Stop recording</button> :
                 busy ? <button type="button" className="ll-btn secondary" onClick={reset}>Cancel recording</button> :
                     <button type="button" className="ll-btn" onClick={() => { stopExample(); start(); }}>
-                        <Mic size={18}/>{clip ? 'Record again' : 'Record retelling'}</button>}
+                        <Mic size={18}/>{clip ? 'Record again' : prompt ? 'Record a response' : 'Record retelling'}</button>}
             <button type="button" className="ll-btn secondary" aria-expanded={model} disabled={recording || busy}
                 onClick={() => setModel(!model)}>{model ? 'Hide example' : 'Compare with an example'}</button>
         </div>
         <p className="ll-subtle" role="status">{error || (recording ? 'Recording for up to 30 seconds…' :
-            busy ? 'Waiting for the microphone…' : 'Optional and ungraded. Audio stays on this device until you leave the chapter.')}</p>
-        {clip && <audio aria-label="Your retelling" src={clip} controls/>}
+            busy ? 'Waiting for the microphone…' : prompt ? 'Optional and ungraded. Audio stays on this device until you leave the scene.' : 'Optional and ungraded. Audio stays on this device until you leave the chapter.')}</p>
+        {clip && <audio aria-label={prompt ? 'Your response' : 'Your retelling'} src={clip} controls/>}
         {model && <ol className="story-model">{events.map(line =>
             <li key={line}><Line>{line}</Line><Listen text={line} compact/></li>)}</ol>}
+        {model && meaning && <p className="ll-subtle">{meaning}</p>}
     </>;
 }
 

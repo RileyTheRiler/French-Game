@@ -22,7 +22,7 @@ export function SceneGrid({ clips, onSelectVideo }) {
                                 <span>{clip.difficulty}</span> · {clip.transcript.length} lines
                             </div>
                             <h2>
-                                <Words>{clip.titleFr}</Words>
+                                <Words>{clip.titleLocal}</Words>
                             </h2>
                             <h3>{title}</h3>
                             <p>{clip.description || clip.goal}</p>

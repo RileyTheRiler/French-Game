@@ -2,9 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { lineAt, loadScene } from '../../learning/sceneAudio';
 import { stopExample } from '../../learning/courseAudio';
 
+// Seek just inside the take. A rounded currentTime in Firefox or WebKit
+// can otherwise redisplay the previous caption at the exact boundary.
+const cueStart = (cue) => (cue.start === 0 ? 0 : cue.start + 0.008);
+
 export default function useScenePlayer(clip) {
     const audio = useRef(null);
     const limit = useRef(null);
+    const requestedLine = useRef(0);
     const [cues, setCues] = useState([]);
     const [problem, setProblem] = useState(false);
     const [seconds, setSeconds] = useState(0);
@@ -31,7 +36,7 @@ export default function useScenePlayer(clip) {
             if (stop && player.currentTime >= stop.end - 0.025) {
                 pause();
                 limit.current = null;
-                player.currentTime = stop.start;
+                player.currentTime = cueStart(stop);
             }
             const now = player.currentTime;
             if (player.paused || Math.abs(now - lastTick) >= 0.06) {
@@ -63,7 +68,13 @@ export default function useScenePlayer(clip) {
                 if (!alive) return;
                 url = URL.createObjectURL(track);
                 player.onloadedmetadata = () => {
-                    if (alive) setCues(cues);
+                    if (!alive) return;
+                    // The arrows also work while the recording downloads.
+                    // Keep the line the learner chose when playback becomes available.
+                    const time = cueStart(cues[requestedLine.current]);
+                    if (time) player.currentTime = time;
+                    setSeconds(time);
+                    setCues(cues);
                 };
                 player.src = url;
             })
@@ -98,8 +109,9 @@ export default function useScenePlayer(clip) {
     function goTo(i) {
         stopExample();
         audio.current.pause();
+        requestedLine.current = i;
         setManualLine(i);
-        if (ready) seek(cues[i].start);
+        if (ready) seek(cueStart(cues[i]));
     }
 
     function play(i) {
@@ -107,7 +119,7 @@ export default function useScenePlayer(clip) {
         if (!ready) return;
         stopExample();
         if (i !== undefined) {
-            seek(cues[i].start);
+            seek(cueStart(cues[i]));
             limit.current = cues[i];
         } else if (player.ended || player.currentTime >= duration - 0.02) {
             seek(0);

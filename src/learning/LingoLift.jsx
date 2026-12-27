@@ -13,6 +13,7 @@ const FrenchCollection = lazy(() => import('../App'));
 const TownMap = lazy(() => import('./world/TownMap'));
 const Meet = lazy(() => import('./town/Meet'));
 const Practice = lazy(() => import('./Practice'));
+const Scenes = lazy(() => import('./scenes/Scenes'));
 const Storybook = lazy(() => import('./story/Storybook'));
 const Session = lazy(() => import('./Session'));
 const Progress = lazy(() => import('./Progress'));
@@ -78,6 +79,7 @@ export default function LingoLift() {
                 <Route index element={<World/>}/>
                 <Route path="map" element={<TownMap/>}/>
                 <Route path="meet/:id?" element={<Meet/>}/>
+                <Route path="scenes/:id?" element={<Scenes/>}/>
                 <Route path="story/:level?" element={<Storybook/>}/>
                 <Route path="practice" element={<Practice/>}/>
                 <Route path="practice/:mode" element={<Session/>}/>

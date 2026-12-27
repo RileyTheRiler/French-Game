@@ -1,7 +1,7 @@
 import { People } from './town/People';
 import { StoryInvite } from './story/PaperBird';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, AudioLines, Blocks, BookOpenText, Bookmark, BookMarked, Boxes, ChevronRight, Clock3,
+import { ArrowUpRight, AudioLines, Clapperboard, Blocks, BookOpenText, Bookmark, BookMarked, Boxes, ChevronRight, Clock3,
     Gamepad2, GitBranch, Headphones, LetterText, ListChecks, MessageCircleMore, Mic, PenLine, ScanText, SpellCheck, TimerReset } from 'lucide-react';
 import { useLearner } from './useLearner';
 import { modes, stages, dueItems, needsWork } from './model';
@@ -29,6 +29,7 @@ export default function Practice() {
             <div className="ll-panel ll-shortcuts">
                 <Link to="/practice/review"><Clock3/> Due now <b>{due}</b></Link>
                 <Link to="/practice/errors"><BookMarked/> Revisit mistakes <b>{errors}</b></Link>
+                <Link to="/scenes"><Clapperboard/> Listening scenes <ChevronRight size={16}/></Link>
                 <Link to="/practice/saved"><Bookmark/> Saved cards <b>{profile.saved.length}</b></Link>
             </div>
         </div>

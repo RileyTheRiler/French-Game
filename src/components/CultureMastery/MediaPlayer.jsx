@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Pause, Play, RotateCcw, SkipBack, SkipForward, Repeat1, ArrowRight, AudioLines } from 'lucide-react';
 import Words from '../../pronunciation/Words';
 import { clockTime } from '../../learning/sceneAudio';
-import FrenchAudioButton from '../FrenchAudioButton';
+import ExampleAudio from '../FrenchAudioButton';
 import { Button } from '../ui/Button';
 import SubtitleOverlay from '../VideoImmersion/SubtitleOverlay';
 import useScenePlayer from '../VideoImmersion/useScenePlayer';
@@ -31,6 +31,8 @@ export default function MediaPlayer({ clip, onQuizStart, retry }) {
         title.current.focus({ preventScroll: true });
         window.scrollTo(0, 0);
     }, []);
+    const { lang } = clip;
+    const language = lang === 'es' ? 'Spanish' : 'French';
     const turn = clip.transcript[line];
     const controls = [
         ['Start over', RotateCcw, () => goTo(0), false],
@@ -42,7 +44,7 @@ export default function MediaPlayer({ clip, onQuizStart, retry }) {
     return (
         <div data-explicit-words className="scene-player">
             <h2 tabIndex={-1} ref={title} className="scene-title">
-                <Words>{clip.titleFr}</Words>
+                <Words lang={lang}>{clip.titleLocal}</Words>
             </h2>
             <p className="scene-goal">{clip.goal}</p>
             <div className="scene-layout">
@@ -50,7 +52,12 @@ export default function MediaPlayer({ clip, onQuizStart, retry }) {
                     <section className="scene-window" aria-label="Illustrated listening scene">
                         <audio preload="auto" ref={audio} />
                         <Stage clip={clip} line={line} playing={playing} />
-                        <SubtitleOverlay turn={turn} name={clip.cast[turn.speaker][0]} captions={captions} />
+                        <SubtitleOverlay
+                            lang={lang}
+                            turn={turn}
+                            name={clip.cast[turn.speaker][0]}
+                            captions={captions}
+                        />
                         <div className="scene-controls">
                             <div className="scene-time">
                                 <span>{clockTime(seconds)}</span>
@@ -99,7 +106,7 @@ export default function MediaPlayer({ clip, onQuizStart, retry }) {
                                     Captions
                                     <select value={captions} onChange={(e) => setCaptions(e.target.value)}>
                                         <option value="both">Bilingual</option>
-                                        <option value="french">French</option>
+                                        <option value={lang}>{language}</option>
                                         <option value="english">English</option>
                                         <option value="off">Off</option>
                                     </select>
@@ -121,7 +128,8 @@ export default function MediaPlayer({ clip, onQuizStart, retry }) {
                             </p>
                         ))}
                     <p className="scene-helper">
-                        One synthetic voice reads the parts. Choose a French word to pause and inspect the sounds.
+                        One synthetic voice reads the parts. Choose a {language} word to pause and inspect the
+                        sounds.
                     </p>
                     <Button className="w-full" onClick={onQuizStart}>
                         Check understanding <ArrowRight size={17} />
@@ -145,7 +153,7 @@ export default function MediaPlayer({ clip, onQuizStart, retry }) {
                                         <AudioLines size={17} /> {i + 1} · {clip.cast[part.speaker][0]}
                                     </button>
                                     <div className="scene-text">
-                                        <Words>{part.french}</Words>
+                                        <Words lang={lang}>{part.text}</Words>
                                     </div>
                                     <p>{part.english}</p>
                                 </li>
@@ -155,15 +163,15 @@ export default function MediaPlayer({ clip, onQuizStart, retry }) {
                     <details>
                         <summary>Useful phrases</summary>
                         {clip.vocabulary.map((item) => (
-                            <div key={item.french} className="scene-term">
+                            <div key={item.text} className="scene-term">
                                 <div>
                                     <strong>
-                                        <Words>{item.french}</Words>
+                                        <Words lang={lang}>{item.text}</Words>
                                     </strong>
                                     <p>{item.english}</p>
                                 </div>
                                 <span onClickCapture={() => audio.current.pause()}>
-                                    <FrenchAudioButton text={item.french} label={'Hear ' + item.french} />
+                                    <ExampleAudio lang={lang} text={item.text} label={'Hear ' + item.text} />
                                 </span>
                             </div>
                         ))}

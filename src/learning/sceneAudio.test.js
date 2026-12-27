@@ -5,6 +5,9 @@ import { MEDIA_CLIPS } from '../data/mediaClips';
 import catalog from './data/fr-speech.json';
 import spanish from './data/es-speech.json';
 import { escenas } from '../data/scenesEs';
+import { sceneSteps, sceneReplies } from './data/sceneReplies';
+import { courses } from './course';
+import { towns } from './data/town';
 import { clockTime, cueSheet, lineAt } from './sceneAudio';
 
 const library = [...MEDIA_CLIPS, ...VIDEO_CONTENT];
@@ -51,6 +54,24 @@ describe('Bilingual captioned scenes', () => {
             expect(q.correctAnswer).toBeTruthy();
             expect(new Set(q.options).size).toBe(q.options.length);
             expect(q.clue).toBeTruthy();
+        }
+    });
+    it.each(['fr', 'es'])('offers a model and a related playable task after each %s scene', (lang) => {
+        const course = courses[lang];
+        const inventory = lang === 'es' ? spanish : catalog;
+        const clips = lang === 'es' ? escenas : library;
+        for (const { id, retell } of clips) {
+            const [answer, meaning] = sceneReplies[lang][id];
+            expect(retell).toBeTruthy();
+            expect(meaning).toBeTruthy();
+            expect(inventory.clips[answer.toLowerCase()]).toBeDefined();
+            const [path, level, task] = sceneSteps[id];
+            const [, kind, destination] = path.split('/');
+            const choices = { meet: towns[lang], mission: course.units, story: course.book };
+            const field = kind === 'story' ? 'level' : 'id';
+            const next = choices[kind]?.find((item) => item[field] === destination);
+            expect(next?.level, lang + ' ' + path).toBe(level);
+            expect(task).toBeTruthy();
         }
     });
     it.each([...library, ...escenas])('aligns each line to actual MP3 frame boundaries in $lang · $id', (clip) => {

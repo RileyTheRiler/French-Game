@@ -31,7 +31,22 @@ function Cup({ tea, milk }) {
     );
 }
 
-function Pastry() {
+function Pastry({ mexican }) {
+    if (mexican)
+        return (
+            <g>
+                <ellipse cy="4" rx="54" ry="11" fill="#e6e9d9" />
+                <path d="M-40 -6C-41 -54 42 -54 40 -6C37 12 -38 12 -40 -6" fill="#bc672e" />
+                <path d="M-40 -10C-37 -51 39 -51 40 -10C30 3 -31 3 -40 -10" fill="#ffd585" />
+                <path
+                    d="M-33 -9C-25 -34 26 -34 33 -9 M-20 -6C-13 -22 13 -22 20 -6M-11 -34L-14 -26M10 -34L9 -26"
+                    fill="none"
+                    stroke="#d4813b"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                />
+            </g>
+        );
     return (
         <g strokeLinejoin="round">
             <ellipse cy="8" rx="49" ry="11" fill="#814028" opacity=".25" />
@@ -226,8 +241,49 @@ function Skyline({ night }) {
     );
 }
 
-function Route({ cue }) {
+function Plaza({ cue }) {
+    return (
+        <g>
+            <path d="M62 83H498V205H62Z" fill="#c65652" />
+            <path d="M50 89H510M46 120H514M50 194H510" stroke="#ffe6b2" strokeWidth="9" />
+            <path d="M223 83Q233 65 245 67Q245 50 280 49Q315 50 315 67Q327 65 337 83Z" fill="#ffddab" />
+            <path d="M280 53V22" stroke="#74423c" strokeWidth="4" />
+            <path d="M282 21H313V37H282" fill="#fff5e4" />
+            <path d="M282 21H292V37H282" fill="#257a62" />
+            <path d="M303 21H313V37H303" fill="#c33934" />
+            {[112, 181, 250, 319, 388].map((x) => (
+                <path
+                    key={x}
+                    transform={`translate(${x} 0)`}
+                    d="M0 195V155A30 30 0 0 1 60 155V195Z"
+                    fill="#57556b"
+                    stroke="#f8cd8f"
+                    strokeWidth="7"
+                />
+            ))}
+            <path
+                d="M224 167H336M221 175H339M212 183H348M209 191H351M201 199H359"
+                stroke="#f7d59e"
+                strokeWidth="7"
+            />
+            {cue === 'bridge' && (
+                <>
+                    <path d="M0 192H560V246H0Z" fill="#387f94" />
+                    <path d="M145 245V175H415V245H366Q351 167 304 245H261Q219 172 196 245Z" fill="#d8a06c" />
+                </>
+            )}
+            {cue === 'pastry' && (
+                <g transform="translate(280 216)">
+                    <Pastry mexican />
+                </g>
+            )}
+        </g>
+    );
+}
+
+function Route({ cue, mexican }) {
     if (cue === 'fountain') return <Fountain />;
+    if (mexican && cue !== 'light' && cue !== 'turn') return <Plaza cue={cue} />;
     if (cue === 'museum' || cue === 'bridge' || cue === 'arrived') return <Museum bridge={cue === 'bridge'} />;
     if (cue === 'light' || cue === 'turn')
         return (
@@ -333,7 +389,7 @@ function Props({ clip, cue }) {
     if (clip.setting === 'kitchen') return <Cook cue={cue} />;
     if (clip.setting === 'studio') return <Mystery cue={cue} />;
     if (cue === 'payment') return <Money />;
-    if (cue === 'pastry') return <Pastry />;
+    if (cue === 'pastry') return <Pastry mexican={clip.lang === 'es'} />;
     if (clip.setting === 'party')
         return (
             <g>
@@ -400,7 +456,7 @@ function Stage({ clip, line = 0, playing = false }) {
             </defs>
             <path d="M0 0H560V246H0Z" fill={`url(#${sky})`} />
             <Skyline night={night} />
-            {outside && <Route cue={cue} />}
+            {outside && <Route cue={cue} mexican={clip.lang === 'es'} />}
             {news && (
                 <>
                     <path d="M0 0H560V246H0" fill="#173753" opacity=".48" />

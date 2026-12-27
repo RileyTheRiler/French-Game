@@ -136,13 +136,13 @@ export function FrenchQuestion({ quiz, questionInFrench = true, evidence, onCont
                                     {correct && (
                                         <>
                                             <p className="font-semibold">
-                                                <Words>{evidence.french}</Words>
+                                                <Words>{evidence.text}</Words>
                                             </p>
                                             <p className="text-sm text-slate-300">{evidence.english}</p>
                                         </>
                                     )}
                                 </div>
-                                <FrenchAudioButton text={evidence.french} label="Replay evidence" />
+                                <FrenchAudioButton text={evidence.text} label="Replay evidence" />
                             </div>
                         )}
                     </div>

@@ -159,6 +159,9 @@
     font-size: clamp(1.5rem, 3vw, 2.2rem);
     margin-top: 0;
 }
+.scene-player .scene-title:focus {
+    outline: none;
+}
 .scene-goal {
     color: var(--mist);
     max-width: 62ch;
