@@ -9,6 +9,7 @@ LingoLift is an illustrated French and Spanish learning game. Choose a language 
 - **World** opens in the playroom. Listen to the prompt and tap a picture or press 1, 2 or 3. Find five different objects to walk to the bakery. Complete practical situations to unlock more of the neighbourhood. Older characters can run errands, cycle, take the tram and travel farther.
 - **[Town map](https://french-game-beryl.vercel.app/map)** shows the seven places in Bellevue or Villa Sol. Select a sign to hear it, see the residents and find out how to travel there. You can still read a delivery clue while choosing a destination.
 - **[Talk in town](https://french-game-beryl.vercel.app/meet/bakery)** lets you meet 12 residents per language. Tap the person in the street or choose a conversation from Practice. Listen to their line, choose a reply or try your own words. You can edit a dictated reply before sending it. These are branching scenes, so the game will offer possible responses if it cannot match a phrase.
+- **[Listening scenes](https://french-game-beryl.vercel.app/scenes)** has nine illustrated conversations and short reports in each language. Start with [a café order](https://french-game-beryl.vercel.app/scenes/cafe_order). Hide the captions, check what you heard and replay the line that gives the answer. You can record your own order, compare it with a model, then take the customer’s part in a conversation with Nora.
 - **The Paper Bird** follows a clue from a bakery to a theatre. Choose a route, reply to someone, assemble a sentence and recall a useful phrase. Put the events in order and optionally record a retelling. The next chapter reflects your choice.
 - **Starting check** offers four tasks per band. Review each answer, listen to a full example and choose whether to use the suggested starting point.
 - **Practice** has 14 activities and 24 missions per language. Pick a band from A1 to C2 at any time. Review due cards, retry mistakes or play a mixed round based on recent answers. Hints and models support practice without raising independent scores.
@@ -52,6 +53,7 @@ The main branch workflow verifies the Vercel deployment for the pushed revision,
 ## Where to work
 
 - `src/learning` contains the shared course engine, world, placement, activities and story. Language-specific lessons and story paths live in `src/learning/data`.
+- `src/data/videoContent.js`, `mediaClips.js` and `scenesEs.js` hold the scene scripts. The player and both captioned collections use the same transcript and question format.
 - `src/pronunciation` maps spelling to sound and provides the interactive inspector.
 - `src/App.jsx` and the original game modules serve the French collection.
 - [Narrative design and evidence](docs/NARRATIVE.md) and [audio production and credits](docs/SPEECH.md) document the content pipeline.

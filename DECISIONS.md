@@ -94,3 +94,10 @@ The French voice models one reading, with regional variation acknowledged. Breto
 - An audio control, a pronunciation lookup and a card flip must be usable independently. Both review queues now share one card face. Handwriting is self-checked against a guide. Typed equivalents check the spelling including accents.
 - French study downloads contain complete MP3 clips for a single topic. A cache key includes the source pack digest, offset and length. Removing one download preserves the other topics and learner progress. A custom sentence may rely on a device voice. We show unavailability when neither a clip nor a device voice exists.
 - The default JavaScript undefined-name check ignores JSX tags. The local lint rule checks tag references, including member expressions, without a new dependency. It caught a missing icon that only renders after a media quiz has been completed.
+
+## Listening scenes
+
+- The earlier players referenced nonexistent video files or advanced a timer without playable media. Reuse the script topics and lesson identifiers. Stage original illustrations in the browser and synchronize them to real playback. Use the original mystery *The music box* in the old trailer slot. Its plot connects to the paper bird, with no film clips or soundtrack.
+- French and Spanish share a player, question structure and activity routes. The French collection keeps its own review history. Adapt speakers, places, food, prices and idioms to the Spanish situations. One synthesized voice per language reads all roles. Name and highlight the current speaker.
+- Captions, translations and spoken clues can support the entire quiz. Record that a scene was reviewed in that language and show the first-attempt count. Keep this evidence separate from placement, independent recall and the growth trail. Offer an ungraded response before the model, followed by a conversation or another related task.
+- Capture only the learner’s explicit request to record. Release the microphone and the temporary replay when leaving. A reader can reach the quiz, view the model and enter the town without recording anything.

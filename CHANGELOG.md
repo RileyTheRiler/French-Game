@@ -84,3 +84,10 @@
 - Separated listening, spelling and flipping on review cards. Corrected number and colour cues, let learners review phrases saved from cultural articles and repaired custom deck and quiz creation.
 - Made sentence playlists play real examples. Listen & Repeat now stops cleanly and supports practice without microphone access. Tracing retains ink when toggling a guide and accepts keyboard input.
 - Caught additional missing component imports before release. Removed first-frame fades on headers and chat vocabulary that occasionally obscured text during accessibility checks.
+
+## Illustrated listening in both languages
+
+- Play nine [listening scenes](https://french-game-beryl.vercel.app/scenes) in French and nine in Spanish. The examples range from buying a pastry and asking for directions to interpreting a news report and predicting a mystery’s ending.
+- Switch among bilingual, single-language and hidden captions. Slow the speaker down, replay a line or inspect a word to pause the scene. The arrows also work without audio.
+- Listen for a clue after a miss and try again. Compare your own optional recording with a model reply and use the language in a related town exchange, mission or story.
+- Restored the French collection’s Media Center and Video Immersion activities. Kept their identifiers and best results. Replaced missing film files and silent placeholders with local narration and original illustrations.

@@ -6,9 +6,17 @@ The offline app includes the eight first-word prompts, 24 listening passages and
 
 The French collection also offers per-topic downloads. In [Study](https://french-game-beryl.vercel.app/study-session), select a specific topic and choose **Download for offline use**. Each of the 14 topics includes headwords, example sentences, words in the inspector and linked pronunciations where applicable. A topic download extracts only those clips from the source packs. Removing it leaves progress, starter packs, other topics and any separately cached full audio intact. Replacement clips must all arrive before an older topic is retired.
 
-The catalog includes 5,033 French and 3,265 Spanish recordings. On [Sounds](https://french-game-beryl.vercel.app/sounds), open French and compare the last consonant of *dix* alone, before a consonant in *dix minutes* and before a vowel in *dix heures*. The letter stays the same while the realization changes from /s/ to silence to /z/. **Word alone** plays the dictionary form when the passage uses a linked or contextual pronunciation.
+The catalog includes 5,346 French and 3,612 Spanish recordings. On [Sounds](https://french-game-beryl.vercel.app/sounds), open French and compare the last consonant of *dix* alone, before a consonant in *dix minutes* and before a vowel in *dix heures*. The letter stays the same while the realization changes from /s/ to silence to /z/. **Word alone** plays the dictionary form when the passage uses a linked or contextual pronunciation.
 
 The app chooses the clip by language and normalised text. The packs are concatenated complete MP3 files. Each index entry holds a pack number, starting byte and length. The browser slices a single MP3 into a temporary object URL, preserving pitch for the slower speed. Unlisted words and uncached material can fall back to browser speech synthesis. Browser speech services depend on the system, accent, and voice settings, and some may require a connection.
+
+## Captioned listening
+
+Each language has nine scenes with 79 spoken turns. They reuse the course recordings. Opening a scene loads the packs containing its lines. The player joins the complete takes into one temporary audio file so a phone user can play the whole dialogue with a single gesture. No speech engine, external video or music service is required. Each language uses one synthetic voice for all speakers. Speaker names, illustrations and the active speaker indicator distinguish the parts.
+
+The files are tagless 40 kb/s MP3s. Each 5,000 bytes corresponds to a second. Tests walk the MP3 frames for all 158 turns to check that cue boundaries stay within 12 ms of the encoded positions. Captions follow the player clock at every speed. Play one line from the transcript to stop at the end of that turn. Choosing a word pauses the scene. Arrows and the transcript still work when the audio cannot load. Use **Save audio** on Sounds for the complete offline course.
+
+## Recording
 
 Local recording uses a short in-memory MediaRecorder stream. Stopping, cancelling, changing activities and leaving a recording exercise close the track. The app never sends these recordings to a server and never grades the learner by matching a waveform. Microphone access is optional. Recordings and learner-written answers are excluded from the generation catalog.
 

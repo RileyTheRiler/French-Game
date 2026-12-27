@@ -24,6 +24,14 @@ I inspected the ACL Anthology abstracts and the authors’ FairytaleQA repositor
 - A useful response, a sentence built from parts and a phrase retrieved without the original clue provide different evidence. Taking a hint keeps the story moving. Retelling is optional.
 - A chapter is self-contained so a returning learner can start at an appropriate stage. The same route is available through free practice. Real age, time spent and streaks play no role.
 
+## From listening to action
+
+- In the [café scene](https://french-game-beryl.vercel.app/scenes/cafe_order) the server explains that the pastries have just come out of the oven. A listener needs to identify the order and the price. One wrong answer points to the relevant spoken turn. Learners can turn off the translation or all captions.
+- The next task changes the speaker. The learner orders something else, then decides whether to compare the recording with a model. In [Nora’s café](https://french-game-beryl.vercel.app/meet/cafe_basic), the learner is a customer who has to reply to a question. In Spanish, a coffee with milk changes both the amount to pay and the possible replies. In French, the learner has to clarify an incomplete order.
+- The [music box mystery](https://french-game-beryl.vercel.app/scenes/movie_trailer) ends when a visitor brings a second paper bird to a museum. The learner predicts what the visitor says and what it changes. The model is one possible ending. The link back to *The Paper Bird* gives the same object a different purpose in a second story.
+
+Each listening scene points to a related exchange, mission or story. Remembering a caption, interpreting a scene with visual support, producing a new line and adapting it to a different speaker all place different demands on the learner. The app marks the guided scene as reviewed without increasing its estimate of independent performance.
+
 ## How to evaluate it
 
 In a future learner study, compare the same target phrases in connected and standalone tasks. Keep exposure count, audio access, support and response format similar. Counterbalance the order and separate French and Spanish results. Check immediate understanding, unaided production after a delay, and transfer to a new situation. Ask for a short explanation of how the choice changed the outcome. Collect feedback with consent. Completion and time-on-task alone would not settle the question.
