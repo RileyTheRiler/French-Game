@@ -59,7 +59,7 @@ export function FrenchPassage({ content, speaker }) {
     );
 }
 
-export function FrenchQuestion({ quiz, onContinue, nextLabel = 'Continue' }) {
+export function FrenchQuestion({ quiz, questionInFrench = true, onContinue, nextLabel = 'Continue' }) {
     const [selected, setSelected] = useState(null);
     const [retried, setRetried] = useState(false);
     const feedback = useRef(null);
@@ -85,13 +85,13 @@ export function FrenchQuestion({ quiz, onContinue, nextLabel = 'Continue' }) {
             {quiz.questionEn && <p className="text-slate-300">{quiz.questionEn}</p>}
             <div className="flex items-center gap-2 justify-between">
                 <h3 className="text-xl font-bold text-white">
-                    <Words>{quiz.question}</Words>
+                    {questionInFrench ? <Words>{quiz.question}</Words> : quiz.question}
                 </h3>
-                <FrenchAudioButton text={quiz.question} label="Listen to question" />
+                {questionInFrench && <FrenchAudioButton text={quiz.question} label="Listen to question" />}
             </div>
             <div className="space-y-2" ref={answers}>
                 {quiz.options.map((option, i) => (
-                    <div key={option} className="flex items-center gap-1">
+                    <div key={i} className="flex items-center gap-1">
                         <Button
                             variant="outline"
                             disabled={answered}

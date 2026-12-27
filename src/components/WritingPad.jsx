@@ -1,524 +1,292 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useLayoutEffect, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import {
-    ArrowLeft, Eraser, Undo, RotateCcw, Check,
-    Palette, PenTool, Eye, EyeOff, Volume2, ChevronRight
-} from 'lucide-react';
+import { Undo, Eraser, Eye, EyeOff, Check, RotateCcw } from 'lucide-react';
 import { GameLayout } from './layout/GameLayout';
 import { Card } from './ui/Card';
 import { Button } from './ui/Button';
-import { Badge } from './ui/Badge';
 import { useProgress } from '../context/ProgressContext';
 import { getDifficultyConfig } from './ui/DifficultyDial';
+import { ACCENT_CHARACTERS, TRACE_WORDS } from '../data/tracing';
+import FrenchAudioButton from './FrenchAudioButton';
+import Words from '../pronunciation/Words';
+import { stopExample } from '../learning/courseAudio';
 
-// French accent characters for practice
-const ACCENT_CHARACTERS = [
-    { char: 'é', name: 'e accent aigu', example: 'café' },
-    { char: 'è', name: 'e accent grave', example: 'mère' },
-    { char: 'ê', name: 'e accent circonflexe', example: 'fête' },
-    { char: 'ë', name: 'e tréma', example: 'Noël' },
-    { char: 'à', name: 'a accent grave', example: 'là' },
-    { char: 'â', name: 'a accent circonflexe', example: 'gâteau' },
-    { char: 'ç', name: 'c cédille', example: 'français' },
-    { char: 'î', name: 'i accent circonflexe', example: 'île' },
-    { char: 'ï', name: 'i tréma', example: 'naïf' },
-    { char: 'ô', name: 'o accent circonflexe', example: 'hôtel' },
-    { char: 'û', name: 'u accent circonflexe', example: 'sûr' },
-    { char: 'ù', name: 'u accent grave', example: 'où' },
-    { char: 'œ', name: 'o-e ligature', example: 'cœur' },
-    { char: 'æ', name: 'a-e ligature', example: 'curriculum vitæ' },
-];
+const inks = { Black: '#172033', Blue: '#1652c7', Purple: '#792ecb', Green: '#006b49', Red: '#bf2430' };
+const lines = [2, 4, 6, 8];
+const SIZE = 900;
 
-// Common words for tracing practice
-const TRACE_WORDS = [
-    { word: 'français', english: 'French', difficulty: 'easy' },
-    { word: 'château', english: 'castle', difficulty: 'easy' },
-    { word: 'révolution', english: 'revolution', difficulty: 'medium' },
-    { word: 'être', english: 'to be', difficulty: 'easy' },
-    { word: 'déjà', english: 'already', difficulty: 'easy' },
-    { word: 'après', english: 'after', difficulty: 'easy' },
-    { word: 'pâté', english: 'pâté', difficulty: 'easy' },
-    { word: 'garçon', english: 'boy', difficulty: 'easy' },
-    { word: 'façade', english: 'facade', difficulty: 'medium' },
-    { word: 'maître', english: 'master', difficulty: 'medium' },
-    { word: 'naïveté', english: 'naivety', difficulty: 'hard' },
-    { word: 'Noël', english: 'Christmas', difficulty: 'easy' },
-];
+function point(event) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    return [((event.clientX - rect.left) * SIZE) / rect.width, ((event.clientY - rect.top) * SIZE) / rect.height];
+}
 
-const STROKE_COLORS = [
-    { name: 'Black', value: '#1e293b' },
-    { name: 'Blue', value: '#3b82f6' },
-    { name: 'Purple', value: '#8b5cf6' },
-    { name: 'Green', value: '#10b981' },
-    { name: 'Red', value: '#ef4444' },
-];
+function draw(ctx, stroke) {
+    const { points, width, ink } = stroke;
+    ctx.fillStyle = ink;
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = width;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    if (points.length === 1) {
+        ctx.arc(...points[0], width / 2, 0, Math.PI * 2);
+        ctx.fill();
+    } else {
+        ctx.moveTo(...points[0]);
+        for (const p of points.slice(1)) ctx.lineTo(...p);
+        ctx.stroke();
+    }
+}
 
-const STROKE_WIDTHS = [2, 4, 6, 8];
+// Keep the guide behind the drawing. Undo and resizing use the original
+// points, so switching a guide on or off never erases the learner's stroke.
+function Trace({ target, guide, color, width, onComplete }) {
+    const pad = useRef(null);
+    const current = useRef(null);
+    const [strokes, setStrokes] = useState([]);
+    const [typed, setTyped] = useState('');
+    useLayoutEffect(() => {
+        const ctx = pad.current.getContext('2d');
+        ctx.clearRect(0, 0, SIZE, SIZE);
+        strokes.forEach((stroke) => draw(ctx, stroke));
+    }, [strokes]);
+    function start(event) {
+        if (!event.isPrimary || event.button !== 0 || current.current) return;
+        event.currentTarget.setPointerCapture(event.pointerId);
+        const stroke = { id: event.pointerId, ink: color, width: width * 3, points: [point(event)] };
+        current.current = stroke;
+        draw(pad.current.getContext('2d'), stroke);
+    }
+    function move(event) {
+        const stroke = current.current;
+        if (stroke?.id !== event.pointerId) return;
+        const last = stroke.points.at(-1);
+        const next = point(event);
+        stroke.points.push(next);
+        draw(pad.current.getContext('2d'), { ...stroke, points: [last, next] });
+    }
+    function finish(event) {
+        const stroke = current.current;
+        if (stroke?.id !== event.pointerId) return;
+        current.current = null;
+        setStrokes((previous) => [...previous, stroke]);
+    }
+    const matches = typed.normalize('NFC').trim().toLowerCase() === target.toLowerCase();
+    return (
+        <>
+            <div className="relative bg-white rounded-2xl overflow-hidden">
+                {guide && (
+                    <div
+                        className="absolute inset-0 grid place-items-center select-none text-indigo-300 font-serif"
+                        aria-hidden="true"
+                        style={{
+                            fontSize:
+                                target.length === 1
+                                    ? 'min(48vw, 11rem)'
+                                    : `min(${120 / target.length}vw, ${440 / target.length}px)`
+                        }}
+                    >
+                        {target}
+                    </div>
+                )}
+                <canvas
+                    ref={pad}
+                    width={SIZE}
+                    height={SIZE}
+                    className="relative block w-full aspect-square cursor-crosshair touch-none"
+                    aria-label={'Draw ' + target + ' here or type it below'}
+                    onPointerDown={start}
+                    onPointerMove={move}
+                    onPointerUp={finish}
+                    onLostPointerCapture={finish}
+                    onPointerCancel={finish}
+                />
+            </div>
+            <div className="flex justify-center gap-2">
+                <Button
+                    variant="outline"
+                    className="flex-1 min-h-11"
+                    disabled={!strokes.length}
+                    onClick={() => setStrokes(strokes.slice(0, -1))}
+                >
+                    <Undo size={17} /> Undo
+                </Button>
+                <Button
+                    variant="outline"
+                    className="flex-1 min-h-11"
+                    disabled={!strokes.length}
+                    onClick={() => setStrokes([])}
+                >
+                    <Eraser size={17} /> Clear
+                </Button>
+            </div>
+            <details className="text-slate-200">
+                <summary className="cursor-pointer py-2">Use a keyboard</summary>
+                <input
+                    aria-label="Type the example"
+                    value={typed}
+                    onChange={(event) => setTyped(event.target.value)}
+                    lang="fr"
+                    autoComplete="off"
+                    spellCheck="false"
+                    className="w-full rounded-xl py-2 px-3 bg-slate-800 text-white"
+                />
+                <span role="status">
+                    {typed && (matches ? 'The spelling matches.' : 'Compare the letters and accents.')}
+                </span>
+            </details>
+            <Button className="w-full" onClick={onComplete} disabled={!strokes.length && !matches}>
+                <Check size={18} /> Done
+            </Button>
+        </>
+    );
+}
 
-const WritingPad = () => {
+function WritingPad() {
     const navigate = useNavigate();
     const { addXP, incrementStat, globalDifficulty } = useProgress();
-    const difficultyConfig = React.useMemo(() => getDifficultyConfig(globalDifficulty), [globalDifficulty]);
-    const canvasRef = useRef(null);
-    const contextRef = useRef(null);
-
-    // Drawing state
-    const [isDrawing, setIsDrawing] = useState(false);
-    const [strokeColor, setStrokeColor] = useState(STROKE_COLORS[0].value);
-    const [strokeWidth, setStrokeWidth] = useState(4);
-    const [history, setHistory] = useState([]);
-    const [historyIndex, setHistoryIndex] = useState(-1);
-
-    // Practice state
-    const [mode, setMode] = useState('characters'); // 'characters' or 'words'
-    const [currentIndex, setCurrentIndex] = useState(0);
-    const [showGuide, setShowGuide] = useState(difficultyConfig.showHints);
-    const [practiceComplete, setPracticeComplete] = useState(false);
-    const [completedCount, setCompletedCount] = useState(0);
-
-    const currentItem = mode === 'characters'
-        ? ACCENT_CHARACTERS[currentIndex]
-        : TRACE_WORDS[currentIndex];
-
-    // Initialize canvas
-    // Draw the guide character/word
-    const drawGuide = useCallback(() => {
-        const canvas = canvasRef.current;
-        const ctx = contextRef.current;
-        if (!canvas || !ctx) return;
-
-        // Clear canvas
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        // Draw guide text
-        ctx.save();
-        ctx.fillStyle = 'rgba(139, 92, 246, 0.15)'; // Light purple
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-
-        const text = mode === 'characters' ? currentItem.char : currentItem.word;
-        const fontSize = mode === 'characters' ? 180 : Math.max(40, 200 / text.length);
-        ctx.font = `${fontSize}px 'Georgia', serif`;
-
-        const centerX = canvas.width / 4;
-        const centerY = canvas.height / 4;
-        ctx.fillText(text, centerX, centerY);
-        ctx.restore();
-    }, [currentItem, mode]);
+    const [showGuide, setShowGuide] = useState(() => getDifficultyConfig(globalDifficulty).showHints);
+    const [color, setColor] = useState(inks.Black);
+    const [width, setWidth] = useState(4);
+    const [characters, setCharacters] = useState(true);
+    const [index, setIndex] = useState(0);
+    const items = characters ? ACCENT_CHARACTERS : TRACE_WORDS;
+    const item = items[index];
+    const text = characters ? item?.example : item?.word;
+    const exit = () => navigate('/french');
 
     useEffect(() => {
-        const canvas = canvasRef.current;
-        if (!canvas) return;
-
-        // Set canvas size
-        const rect = canvas.getBoundingClientRect();
-        canvas.width = rect.width * 2;
-        canvas.height = rect.height * 2;
-        canvas.style.width = `${rect.width}px`;
-        canvas.style.height = `${rect.height}px`;
-
-        const ctx = canvas.getContext('2d');
-        ctx.scale(2, 2);
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.strokeStyle = strokeColor;
-        ctx.lineWidth = strokeWidth;
-        contextRef.current = ctx;
-
-        // Draw initial guide if enabled
-        if (showGuide) {
-            drawGuide();
+        window.scrollTo(0, 0);
+        return () => stopExample();
+    }, [item]);
+    function complete() {
+        const last = index + 1 === items.length;
+        addXP(last ? 12 : 2);
+        if (last) incrementStat('writingPadSessions');
+        setIndex(index + 1);
+    }
+    function choose(mode) {
+        if (mode !== characters) {
+            setCharacters(mode);
+            setIndex(0);
         }
-    }, [currentIndex, mode, showGuide]);
-
-    // Update stroke settings
-    useEffect(() => {
-        if (contextRef.current) {
-            contextRef.current.strokeStyle = strokeColor;
-            contextRef.current.lineWidth = strokeWidth;
-        }
-    }, [strokeColor, strokeWidth]);
-
-    // Drawing handlers
-    const startDrawing = ({ nativeEvent }) => {
-        const { offsetX, offsetY } = getCoordinates(nativeEvent);
-        contextRef.current.beginPath();
-        contextRef.current.moveTo(offsetX, offsetY);
-        setIsDrawing(true);
-    };
-
-    const draw = ({ nativeEvent }) => {
-        if (!isDrawing) return;
-        const { offsetX, offsetY } = getCoordinates(nativeEvent);
-        contextRef.current.lineTo(offsetX, offsetY);
-        contextRef.current.stroke();
-    };
-
-    const stopDrawing = () => {
-        if (isDrawing) {
-            contextRef.current.closePath();
-            setIsDrawing(false);
-            saveToHistory();
-        }
-    };
-
-    // Get coordinates for both mouse and touch events
-    const getCoordinates = (event) => {
-        if (event.touches && event.touches[0]) {
-            const canvas = canvasRef.current;
-            const rect = canvas.getBoundingClientRect();
-            return {
-                offsetX: event.touches[0].clientX - rect.left,
-                offsetY: event.touches[0].clientY - rect.top,
-            };
-        }
-        return {
-            offsetX: event.offsetX,
-            offsetY: event.offsetY,
-        };
-    };
-
-    // Touch event handlers
-    const handleTouchStart = (e) => {
-        e.preventDefault();
-        startDrawing({ nativeEvent: e });
-    };
-
-    const handleTouchMove = (e) => {
-        e.preventDefault();
-        draw({ nativeEvent: e });
-    };
-
-    const handleTouchEnd = (e) => {
-        e.preventDefault();
-        stopDrawing();
-    };
-
-    // Save canvas state to history
-    const saveToHistory = () => {
-        const canvas = canvasRef.current;
-        const imageData = canvas.toDataURL();
-        const newHistory = history.slice(0, historyIndex + 1);
-        newHistory.push(imageData);
-        setHistory(newHistory);
-        setHistoryIndex(newHistory.length - 1);
-    };
-
-    // Undo last stroke
-    const undo = () => {
-        if (historyIndex <= 0) {
-            clearCanvas();
-            return;
-        }
-
-        const previousIndex = historyIndex - 1;
-        const img = new Image();
-        img.src = history[previousIndex];
-        img.onload = () => {
-            const canvas = canvasRef.current;
-            const ctx = contextRef.current;
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            if (showGuide) drawGuide();
-            ctx.drawImage(img, 0, 0, canvas.width / 2, canvas.height / 2);
-        };
-        setHistoryIndex(previousIndex);
-    };
-
-    // Clear canvas
-    const clearCanvas = () => {
-        const canvas = canvasRef.current;
-        const ctx = contextRef.current;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        if (showGuide) drawGuide();
-        setHistory([]);
-        setHistoryIndex(-1);
-    };
-
-    // Complete current item and move to next
-    const completeItem = () => {
-        setCompletedCount(prev => prev + 1);
-
-        // Award XP
-        addXP(2);
-
-        // Move to next
-        const items = mode === 'characters' ? ACCENT_CHARACTERS : TRACE_WORDS;
-        if (currentIndex < items.length - 1) {
-            setCurrentIndex(prev => prev + 1);
-            clearCanvas();
-        } else {
-            // Practice complete
-            setPracticeComplete(true);
-            addXP(10); // Bonus for completing all
-            incrementStat('writingPadSessions');
-        }
-    };
-
-    // Play pronunciation
-    const playAudio = () => {
-        const text = mode === 'characters' ? currentItem.example : currentItem.word;
-        const audioUrl = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=fr&q=${encodeURIComponent(text)}`;
-        new Audio(audioUrl).play().catch(console.error);
-    };
-
-    // Practice complete screen
-    if (practiceComplete) {
-        return (
-            <GameLayout
-                title="Writing Practice"
-                subtitle="Session Complete"
-                icon={<PenTool className="w-6 h-6" />}
-                onExit={() => navigate('/french')}
-            >
-                <div className="max-w-md mx-auto">
-                    <motion.div
-                        initial={{ scale: 0.8, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        className="text-center"
-                    >
-                        <Card className="p-8 bg-gradient-to-br from-green-900/40 to-emerald-900/40 border-green-500/30">
-                            <div className="text-6xl mb-4">✍️</div>
-                            <h2 className="text-2xl font-bold text-white mb-2">
-                                Great Practice!
-                            </h2>
-                            <p className="text-slate-300 mb-6">
-                                You practiced {completedCount} {mode === 'characters' ? 'characters' : 'words'}
-                            </p>
-
-                            <div className="bg-slate-800/50 rounded-xl p-4 mb-6">
-                                <div className="text-3xl font-bold text-yellow-400">
-                                    +{completedCount * 2 + 10} XP
-                                </div>
-                                <div className="text-sm text-slate-400">earned this session</div>
-                            </div>
-
-                            <div className="flex gap-3">
-                                <Button
-                                    onClick={() => {
-                                        setCurrentIndex(0);
-                                        setCompletedCount(0);
-                                        setPracticeComplete(false);
-                                        clearCanvas();
-                                    }}
-                                    variant="secondary"
-                                    className="flex-1"
-                                >
-                                    Practice Again
-                                </Button>
-                                <Button
-                                    onClick={() => navigate('/french')}
-                                    className="flex-1 bg-gradient-to-r from-green-600 to-emerald-600"
-                                >
-                                    Done
-                                </Button>
-                            </div>
-                        </Card>
-                    </motion.div>
-                </div>
-            </GameLayout>
-        );
     }
 
     return (
-        <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-950">
-            {/* Header */}
-            <div className="p-4 flex items-center justify-between">
-                <button
-                    onClick={() => navigate('/french')}
-                    className="p-2 rounded-lg bg-slate-800/50 hover:bg-slate-700/50 transition-colors"
-                >
-                    <ArrowLeft className="w-5 h-5 text-slate-300" />
-                </button>
-
-                <div className="flex items-center gap-2">
-                    <Badge variant="purple">
-                        {currentIndex + 1} / {mode === 'characters' ? ACCENT_CHARACTERS.length : TRACE_WORDS.length}
-                    </Badge>
-                </div>
-
-                <div className="flex items-center gap-2">
-                    <button
-                        onClick={playAudio}
-                        className="p-2 rounded-lg bg-slate-800/50 hover:bg-slate-700/50 transition-colors"
+        <GameLayout title="Writing Practice" subtitle="Try the accents, then trace a word" onBack={exit}>
+            <div data-explicit-words className="mx-auto max-w-sm space-y-4 pb-20">
+                <div className="flex gap-2">
+                    <Button
+                        className="flex-1 px-3"
+                        variant={characters ? 'primary' : 'outline'}
+                        aria-pressed={characters}
+                        onClick={() => choose(true)}
                     >
-                        <Volume2 className="w-5 h-5 text-slate-300" />
-                    </button>
-                </div>
-            </div>
-
-            {/* Mode selector */}
-            <div className="px-4 mb-4">
-                <div className="flex bg-slate-800/50 rounded-xl p-1 max-w-md mx-auto">
-                    <button
-                        onClick={() => { setMode('characters'); setCurrentIndex(0); clearCanvas(); }}
-                        className={`flex-1 py-2 px-4 rounded-lg font-medium text-sm transition-colors ${mode === 'characters'
-                            ? 'bg-purple-500 text-white'
-                            : 'text-slate-400 hover:text-white'
-                            }`}
+                        Characters
+                    </Button>
+                    <Button
+                        className="flex-1 px-3"
+                        variant={!characters ? 'primary' : 'outline'}
+                        aria-pressed={!characters}
+                        onClick={() => choose(false)}
                     >
-                        ✨ Accent Characters
-                    </button>
-                    <button
-                        onClick={() => { setMode('words'); setCurrentIndex(0); clearCanvas(); }}
-                        className={`flex-1 py-2 px-4 rounded-lg font-medium text-sm transition-colors ${mode === 'words'
-                            ? 'bg-purple-500 text-white'
-                            : 'text-slate-400 hover:text-white'
-                            }`}
-                    >
-                        📝 Word Tracing
-                    </button>
+                        Words
+                    </Button>
                 </div>
-            </div>
-
-            {/* Current character/word info */}
-            <div className="px-4 mb-4">
-                <Card className="p-4 bg-slate-800/50 border-slate-700">
-                    <div className="flex items-center justify-between">
-                        <div>
-                            {mode === 'characters' ? (
-                                <>
-                                    <div className="flex items-center gap-3">
-                                        <span className="text-4xl font-serif">{currentItem.char}</span>
-                                        <div>
-                                            <div className="text-white font-medium">{currentItem.name}</div>
-                                            <div className="text-slate-400 text-sm">
-                                                Example: <span className="text-purple-400">{currentItem.example}</span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </>
-                            ) : (
-                                <>
-                                    <div className="text-2xl font-serif text-white">{currentItem.word}</div>
-                                    <div className="text-slate-400 text-sm">{currentItem.english}</div>
-                                </>
-                            )}
+                {item ? (
+                    <>
+                        <div className="flex gap-2 justify-between items-center">
+                            <div>
+                                <span role="status" className="text-sm text-slate-300">
+                                    {index + 1} / {items.length}
+                                </span>
+                                {characters && (
+                                    <p className="text-base text-white" lang="fr">
+                                        <strong className="text-2xl">{item.char}</strong> · {item.name}
+                                    </p>
+                                )}
+                                <h2 className="text-xl text-cyan-200 font-bold">
+                                    <Words>{text}</Words>
+                                </h2>
+                                {!characters && (
+                                    <p className="text-sm text-slate-300">
+                                        {item.english} · {item.difficulty}
+                                    </p>
+                                )}
+                            </div>
+                            <FrenchAudioButton key={text} text={text} label="Listen to example" />
+                            <Button
+                                size="icon"
+                                variant="outline"
+                                className="shrink-0 w-11 h-11"
+                                aria-label="Tracing guide"
+                                aria-pressed={showGuide}
+                                onClick={() => setShowGuide(!showGuide)}
+                            >
+                                {showGuide ? <Eye size={20} /> : <EyeOff size={20} />}
+                            </Button>
                         </div>
-                        <Badge variant={currentItem.difficulty === 'easy' ? 'green' : currentItem.difficulty === 'medium' ? 'yellow' : 'red'}>
-                            {mode === 'words' ? currentItem.difficulty : 'practice'}
-                        </Badge>
-                    </div>
-                </Card>
-            </div>
-
-            {/* Canvas area */}
-            <div className="px-4">
-                <div className="relative bg-slate-800 rounded-2xl border-2 border-slate-700 overflow-hidden">
-                    {/* Guide toggle */}
-                    <button
-                        onClick={() => {
-                            setShowGuide(!showGuide);
-                            if (!showGuide) {
-                                // Redraw guide
-                                drawGuide();
-                            }
-                        }}
-                        className="absolute top-3 right-3 z-10 p-2 rounded-lg bg-slate-700/80 hover:bg-slate-600/80 transition-colors"
-                    >
-                        {showGuide ? (
-                            <Eye className="w-4 h-4 text-purple-400" />
-                        ) : (
-                            <EyeOff className="w-4 h-4 text-slate-400" />
-                        )}
-                    </button>
-
-                    {/* Canvas */}
-                    <canvas
-                        ref={canvasRef}
-                        onMouseDown={startDrawing}
-                        onMouseMove={draw}
-                        onMouseUp={stopDrawing}
-                        onMouseLeave={stopDrawing}
-                        onTouchStart={handleTouchStart}
-                        onTouchMove={handleTouchMove}
-                        onTouchEnd={handleTouchEnd}
-                        className="w-full aspect-square bg-white/5 cursor-crosshair touch-none"
-                    />
-                </div>
-            </div>
-
-            {/* Tools */}
-            <div className="px-4 mt-4 space-y-3">
-                {/* Color picker */}
-                <div className="flex items-center justify-center gap-2">
-                    {STROKE_COLORS.map(color => (
-                        <button
-                            key={color.value}
-                            onClick={() => setStrokeColor(color.value)}
-                            className={`w-8 h-8 rounded-full border-2 transition-transform ${strokeColor === color.value
-                                ? 'border-white scale-110'
-                                : 'border-transparent hover:scale-105'
-                                }`}
-                            style={{ backgroundColor: color.value }}
-                            title={color.name}
+                        <p className="text-sm text-slate-300">
+                            Draw the {characters ? 'character' : 'word'} and compare it with the guide.
+                        </p>
+                        <div className="flex flex-wrap justify-center items-center gap-2">
+                            <div className="flex gap-1" role="group" aria-label="Ink colour">
+                                {Object.entries(inks).map(([name, value]) => (
+                                    <button
+                                        key={name}
+                                        className="grid place-items-center w-9 h-9 border rounded-full text-white aria-pressed:ring-2 ring-white"
+                                        aria-label={name}
+                                        aria-pressed={value === color}
+                                        style={{ backgroundColor: value }}
+                                        onClick={() => setColor(value)}
+                                    >
+                                        {value === color && <Check size={16} />}
+                                    </button>
+                                ))}
+                            </div>
+                            <div className="flex gap-1" role="group" aria-label="Stroke width">
+                                {lines.map((size) => (
+                                    <button
+                                        key={size}
+                                        aria-label={'Width ' + size}
+                                        aria-pressed={size === width}
+                                        className="w-9 h-9 grid place-items-center rounded-full bg-slate-800 aria-pressed:bg-indigo-600"
+                                        onClick={() => setWidth(size)}
+                                    >
+                                        <span
+                                            className="bg-white rounded-full"
+                                            style={{ width: size * 2, height: size * 2 }}
+                                        />
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                        <Trace
+                            key={characters + '-' + index}
+                            target={item.char || item.word}
+                            guide={showGuide}
+                            color={color}
+                            width={width}
+                            onComplete={complete}
                         />
-                    ))}
-                </div>
-
-                {/* Stroke width */}
-                <div className="flex items-center justify-center gap-3">
-                    {STROKE_WIDTHS.map(width => (
-                        <button
-                            key={width}
-                            onClick={() => setStrokeWidth(width)}
-                            className={`flex items-center justify-center w-10 h-10 rounded-lg transition-colors ${strokeWidth === width
-                                ? 'bg-purple-500'
-                                : 'bg-slate-800 hover:bg-slate-700'
-                                }`}
-                        >
-                            <div
-                                className="bg-white rounded-full"
-                                style={{ width: width * 2, height: width * 2 }}
-                            />
-                        </button>
-                    ))}
-                </div>
-
-                {/* Actions */}
-                <div className="flex items-center justify-center gap-3">
-                    <Button
-                        onClick={undo}
-                        variant="secondary"
-                        className="px-4"
-                    >
-                        <Undo className="w-4 h-4 mr-1" />
-                        Undo
-                    </Button>
-                    <Button
-                        onClick={clearCanvas}
-                        variant="secondary"
-                        className="px-4"
-                    >
-                        <Eraser className="w-4 h-4 mr-1" />
-                        Clear
-                    </Button>
-                    <Button
-                        onClick={completeItem}
-                        className="px-6 bg-gradient-to-r from-green-600 to-emerald-600"
-                    >
-                        <Check className="w-4 h-4 mr-1" />
-                        Done
-                        <ChevronRight className="w-4 h-4 ml-1" />
-                    </Button>
-                </div>
+                    </>
+                ) : (
+                    <Card initial={false} className="space-y-5">
+                        <h2 className="text-2xl font-bold text-white">Practice complete</h2>
+                        <p>
+                            You practised {items.length} {characters ? 'characters' : 'words'}. Try them again with
+                            the guide hidden.
+                        </p>
+                        <Button className="w-full" onClick={() => setIndex(0)}>
+                            <RotateCcw size={16} /> Practice again
+                        </Button>
+                        <Button className="w-full" variant="outline" onClick={exit}>
+                            Return to menu
+                        </Button>
+                    </Card>
+                )}
             </div>
-
-            {/* Progress */}
-            <div className="fixed bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-slate-900 to-transparent">
-                <div className="h-2 bg-slate-800 rounded-full overflow-hidden max-w-lg mx-auto">
-                    <motion.div
-                        className="h-full bg-gradient-to-r from-purple-500 to-pink-500"
-                        initial={{ width: 0 }}
-                        animate={{
-                            width: `${((currentIndex + 1) / (mode === 'characters' ? ACCENT_CHARACTERS.length : TRACE_WORDS.length)) * 100}%`
-                        }}
-                        transition={{ duration: 0.3 }}
-                    />
-                </div>
-            </div>
-        </div>
+        </GameLayout>
     );
-};
-
+}
 export default WritingPad;

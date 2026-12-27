@@ -7,13 +7,13 @@ export const PLAYBACK_SPEEDS = [
     { value: 0.75, label: '0.75x' },
     { value: 1.0, label: '1x' },
     { value: 1.25, label: '1.25x' },
-    { value: 1.5, label: '1.5x' },
+    { value: 1.5, label: '1.5x' }
 ];
 
 export const SESSION_TYPES = {
     VOCABULARY_REVIEW: 'vocabulary_review',
     SENTENCE_PRACTICE: 'sentence_practice',
-    MIXED: 'mixed',
+    MIXED: 'mixed'
 };
 
 export const SESSION_TEMPLATES = {
@@ -22,22 +22,22 @@ export const SESSION_TEMPLATES = {
         description: 'Listen to vocabulary words with translations',
         icon: '📚',
         itemsPerSession: 20,
-        includeExamples: false,
+        includeExamples: false
     },
     [SESSION_TYPES.SENTENCE_PRACTICE]: {
         name: 'Sentence Practice',
         description: 'Listen to example sentences in context',
         icon: '💬',
         itemsPerSession: 15,
-        includeExamples: true,
+        includeExamples: true
     },
     [SESSION_TYPES.MIXED]: {
         name: 'Mixed Review',
         description: 'Words and sentences for complete immersion',
         icon: '🎧',
         itemsPerSession: 25,
-        includeExamples: true,
-    },
+        includeExamples: true
+    }
 };
 
 /**
@@ -46,14 +46,10 @@ export const SESSION_TEMPLATES = {
  * @param {string} options.sessionType - Type of session (vocabulary_review, sentence_practice, mixed)
  * @param {string} options.category - Filter by vocabulary category (optional)
  * @param {string} options.cefr - Filter by CEFR level (optional)
- * @returns {Array} Playlist items with audio URLs and text
+ * @returns {Array} French prompts and English translations
  */
 export function generatePodcastPlaylist(options = {}) {
-    const {
-        sessionType = SESSION_TYPES.MIXED,
-        category = null,
-        cefr = null,
-    } = options;
+    const { sessionType = SESSION_TYPES.MIXED, category = null, cefr = null } = options;
 
     const template = SESSION_TEMPLATES[sessionType];
 
@@ -61,33 +57,40 @@ export function generatePodcastPlaylist(options = {}) {
     let filteredVocab = [...vocabularyList];
 
     if (category) {
-        filteredVocab = filteredVocab.filter(v => v.category === category);
+        filteredVocab = filteredVocab.filter((v) => v.category === category);
     }
 
     if (cefr) {
-        filteredVocab = filteredVocab.filter(v => v.cefr === cefr);
+        filteredVocab = filteredVocab.filter((v) => v.cefr === cefr);
     }
 
-    // Shuffle and limit
-    const shuffled = filteredVocab.sort(() => Math.random() - 0.5);
+    // The sentence queue contains only phrases, while mixed practice
+    // introduces each phrase with its headword.
+    const shuffled =
+        sessionType === SESSION_TYPES.SENTENCE_PRACTICE
+            ? filteredVocab.filter((v) => v.example?.french)
+            : filteredVocab;
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
     const selected = shuffled.slice(0, template.itemsPerSession);
 
     // Build playlist
     const playlist = [];
 
-    selected.forEach((vocab, index) => {
-        // Add the word
-        playlist.push({
-            id: `${vocab.id}-word`,
-            type: 'word',
-            french: vocab.french,
-            english: vocab.english,
-            audioUrl: vocab.audioUrl,
-            displayText: vocab.french,
-            translation: vocab.english,
-            ipa: vocab.ipa,
-            index: playlist.length,
-        });
+    selected.forEach((vocab) => {
+        if (sessionType !== SESSION_TYPES.SENTENCE_PRACTICE)
+            playlist.push({
+                id: `${vocab.id}-word`,
+                type: 'word',
+                french: vocab.french,
+                english: vocab.english,
+                displayText: vocab.french,
+                translation: vocab.english,
+                ipa: vocab.ipa,
+                index: playlist.length
+            });
 
         // Add example if included
         if (template.includeExamples && vocab.example) {
@@ -96,10 +99,9 @@ export function generatePodcastPlaylist(options = {}) {
                 type: 'example',
                 french: vocab.example.french,
                 english: vocab.example.english,
-                audioUrl: buildTtsUrl(vocab.example.french),
                 displayText: vocab.example.french,
                 translation: vocab.example.english,
-                index: playlist.length,
+                index: playlist.length
             });
         }
     });
@@ -107,14 +109,9 @@ export function generatePodcastPlaylist(options = {}) {
     return playlist;
 }
 
-// TTS URL builder (same as vocabulary.js)
-function buildTtsUrl(text) {
-    return `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=fr&q=${encodeURIComponent(text)}`;
-}
-
 export default {
     PLAYBACK_SPEEDS,
     SESSION_TYPES,
     SESSION_TEMPLATES,
-    generatePodcastPlaylist,
+    generatePodcastPlaylist
 };

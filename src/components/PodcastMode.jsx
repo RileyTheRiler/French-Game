@@ -1,493 +1,331 @@
-import { speak } from '../utils/audio';
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import {
-    ArrowLeft, Play, Pause, SkipForward, SkipBack,
-    Volume2, Headphones, Moon, Sun, Settings, List
-} from 'lucide-react';
+import { Play, Pause, SkipForward, SkipBack, Headphones, Moon, Sun, List } from 'lucide-react';
 import { GameLayout } from './layout/GameLayout';
 import { Card } from './ui/Card';
 import { Button } from './ui/Button';
 import { Badge } from './ui/Badge';
 import { useProgress } from '../context/ProgressContext';
 import { getDifficultyConfig } from './ui/DifficultyDial';
-import {
-    generatePodcastPlaylist,
-    PLAYBACK_SPEEDS,
-    SESSION_TYPES,
-    SESSION_TEMPLATES
-} from '../data/podcastData';
+import { generatePodcastPlaylist, PLAYBACK_SPEEDS, SESSION_TYPES, SESSION_TEMPLATES } from '../data/podcastData';
 import { CATEGORIES } from '../data/vocabulary';
+import { playExample, stopExample, hasActiveExample } from '../learning/courseAudio';
+import Words from '../pronunciation/Words';
 
-const PodcastMode = () => {
-    const navigate = useNavigate();
-    const { addXP, incrementStat, stats, globalDifficulty } = useProgress();
-    const difficultyConfig = React.useMemo(() => getDifficultyConfig(globalDifficulty), [globalDifficulty]);
-    const [audioError, setAudioError] = useState(false);
-
-    // Session state
-    const [sessionStarted, setSessionStarted] = useState(false);
-    const [sessionType, setSessionType] = useState(SESSION_TYPES.MIXED);
-    const [selectedCategory, setSelectedCategory] = useState(null);
-    const [playlist, setPlaylist] = useState([]);
+function PodcastPlayer({ playlist, onBack, onFinish }) {
+    const { stats, globalDifficulty } = useProgress();
+    const config = getDifficultyConfig(globalDifficulty);
     const [currentIndex, setCurrentIndex] = useState(0);
-
-    // Playback state
-    const [isPlaying, setIsPlaying] = useState(false);
-    const [playbackSpeed, setPlaybackSpeed] = useState(stats.preferredPlaybackSpeed || difficultyConfig.audioSpeed);
-    const [showTranslation, setShowTranslation] = useState(difficultyConfig.showTranslations === 'always');
+    const [isPlaying, setIsPlaying] = useState(true);
+    const [audioError, setAudioError] = useState(false);
+    const [showTranslation, setShowTranslation] = useState(config.showTranslations === 'always');
     const [dimMode, setDimMode] = useState(false);
     const [showPlaylist, setShowPlaylist] = useState(false);
-
-    // Session complete
-    const [sessionComplete, setSessionComplete] = useState(false);
-    const [xpEarned, setXpEarned] = useState(0);
-
+    const [speed, setSpeed] = useState(() => {
+        const preferred = stats.preferredPlaybackSpeed || config.audioSpeed;
+        return PLAYBACK_SPEEDS.map((s) => s.value).reduce((a, b) =>
+            Math.abs(a - preferred) < Math.abs(b - preferred) ? a : b
+        );
+    });
+    const heard = useRef(new Set());
     const currentItem = playlist[currentIndex];
-
-    // Start session
-    const startSession = useCallback(() => {
-        const newPlaylist = generatePodcastPlaylist({
-            sessionType,
-            category: selectedCategory,
-        });
-        setPlaylist(newPlaylist);
-        setCurrentIndex(0);
-        setSessionStarted(true);
-        setSessionComplete(false);
-        setXpEarned(0);
-    }, [sessionType, selectedCategory]);
-
-    const finishSession = useCallback(() => {
-        setIsPlaying(false);
-        const earned = playlist.length * 2;
-        setXpEarned(earned);
-        addXP(earned);
-        incrementStat('podcastSessionsCompleted');
-        setSessionComplete(true);
-    }, [playlist.length, addXP, incrementStat]);
+    const last = playlist.length - 1;
 
     useEffect(() => {
-        if (!isPlaying || !currentItem) return;
-        let stopped = false;
+        window.scrollTo(0, 0);
+        return () => stopExample();
+    }, []);
+
+    useEffect(() => {
+        if (!isPlaying) return;
+        let disposed = false;
+        let ownsClip = true;
         let timer;
-        const onError = () => {
-            if (stopped) return;
-            setAudioError(true);
-            setIsPlaying(false);
-        };
-        const utterance = speak(currentItem.french, 'fr-FR', {
-            rate: playbackSpeed,
-            onError,
+        playExample(currentItem.french, 'fr', {
+            rate: 0.92 * speed,
+            onStop() {
+                ownsClip = false;
+                // Natural completion fires onEnd in the same turn. If a
+                // learner plays a word in the inspector, pause the playlist
+                // without cutting that word off when this effect cleans up.
+                queueMicrotask(() => {
+                    if (!disposed && !timer) setIsPlaying(false);
+                });
+            },
+            onError() {
+                if (disposed) return;
+                setAudioError(true);
+                setIsPlaying(false);
+            },
             onEnd() {
-                if (stopped) return;
+                if (disposed) return;
+                heard.current.add(currentItem.id);
                 timer = setTimeout(() => {
-                    if (currentIndex < playlist.length - 1) setCurrentIndex(i => i + 1);
-                    else finishSession();
+                    if (disposed) return;
+                    if (hasActiveExample()) setIsPlaying(false);
+                    else if (currentIndex < last) setCurrentIndex((n) => n + 1);
+                    else onFinish(heard.current.size);
                 }, 1500);
             }
         });
-        if (!utterance) queueMicrotask(onError);
         return () => {
-            stopped = true;
+            disposed = true;
             clearTimeout(timer);
-            window.speechSynthesis?.cancel();
+            if (ownsClip) stopExample();
         };
-    }, [currentItem, currentIndex, isPlaying, playbackSpeed, playlist.length, finishSession]);
+    }, [isPlaying, currentItem, currentIndex, last, onFinish, speed]);
 
-    const togglePlayPause = () => {
+    function go(index) {
+        setCurrentIndex(index);
         setAudioError(false);
-        setIsPlaying(playing => !playing);
-    };
-
-    // Skip forward
-    const skipForward = () => {
-        if (currentIndex < playlist.length - 1) {
-            setCurrentIndex(prev => prev + 1);
+        if (showPlaylist) {
+            setShowPlaylist(false);
+            window.scrollTo(0, 0);
         }
-    };
-
-    // Skip back
-    const skipBack = () => {
-        if (currentIndex > 0) {
-            setCurrentIndex(prev => prev - 1);
-        }
-    };
-
-    // Session selection screen
-    if (!sessionStarted) {
-        return (
-            <GameLayout
-                title="Podcast Mode"
-                subtitle="Listen & Learn"
-                icon={<Headphones className="w-6 h-6" />}
-                onExit={() => navigate('/french')}
-            >
-                <div className="max-w-2xl mx-auto space-y-6">
-                    <Card className="p-6 bg-gradient-to-br from-purple-900/40 to-indigo-900/40 border-purple-500/30">
-                        <h2 className="text-xl font-bold text-white mb-4 flex items-center gap-2">
-                            <Headphones className="w-5 h-5 text-purple-400" />
-                            Audio Learning Session
-                        </h2>
-                        <p className="text-slate-300 mb-6">
-                            Perfect for commutes, workouts, or relaxing. Just listen — no screen required!
-                        </p>
-
-                        {/* Session Type Selection */}
-                        <div className="space-y-4">
-                            <h3 className="text-sm font-medium text-slate-400 uppercase tracking-wider">
-                                Choose Session Type
-                            </h3>
-                            <div className="grid gap-3">
-                                {Object.entries(SESSION_TEMPLATES).map(([key, template]) => (
-                                    <button
-                                        key={key}
-                                        onClick={() => setSessionType(key)}
-                                        className={`p-4 rounded-xl border-2 text-left transition-all ${sessionType === key
-                                            ? 'border-purple-500 bg-purple-500/20'
-                                            : 'border-slate-700 bg-slate-800/50 hover:border-slate-600'
-                                            }`}
-                                    >
-                                        <div className="flex items-center gap-3">
-                                            <span className="text-2xl">{template.icon}</span>
-                                            <div>
-                                                <div className="font-medium text-white">{template.name}</div>
-                                                <div className="text-sm text-slate-400">{template.description}</div>
-                                            </div>
-                                        </div>
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* Category Filter */}
-                        <div className="mt-6 space-y-3">
-                            <h3 className="text-sm font-medium text-slate-400 uppercase tracking-wider">
-                                Filter by Category (Optional)
-                            </h3>
-                            <div className="flex flex-wrap gap-2">
-                                <button
-                                    onClick={() => setSelectedCategory(null)}
-                                    className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all ${selectedCategory === null
-                                        ? 'bg-purple-500 text-white'
-                                        : 'bg-slate-700 text-slate-300 hover:bg-slate-600'
-                                        }`}
-                                >
-                                    All Categories
-                                </button>
-                                {Object.entries(CATEGORIES).map(([key, cat]) => (
-                                    <button
-                                        key={key}
-                                        onClick={() => setSelectedCategory(key)}
-                                        className={`px-3 py-1.5 rounded-full text-sm font-medium transition-all ${selectedCategory === key
-                                            ? 'bg-purple-500 text-white'
-                                            : 'bg-slate-700 text-slate-300 hover:bg-slate-600'
-                                            }`}
-                                    >
-                                        {cat.icon} {cat.name}
-                                    </button>
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* Start Button */}
-                        <Button
-                            onClick={startSession}
-                            className="w-full mt-6 py-4 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500"
-                        >
-                            <Play className="w-5 h-5 mr-2" />
-                            Start Listening Session
-                        </Button>
-                    </Card>
-                </div>
-            </GameLayout>
-        );
     }
 
-    // Session complete screen
-    if (sessionComplete) {
-        return (
-            <GameLayout
-                title="Session Complete"
-                subtitle="Great listening!"
-                icon={<Headphones className="w-6 h-6" />}
-                onExit={() => navigate('/french')}
-            >
-                <div className="max-w-md mx-auto">
-                    <motion.div
-                        initial={{ scale: 0.8, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 1 }}
-                        className="text-center"
-                    >
-                        <Card className="p-8 bg-gradient-to-br from-green-900/40 to-emerald-900/40 border-green-500/30">
-                            <div className="text-6xl mb-4">🎧</div>
-                            <h2 className="text-2xl font-bold text-white mb-2">
-                                Listening Complete!
-                            </h2>
-                            <p className="text-slate-300 mb-6">
-                                You listened to {playlist.length} items
-                            </p>
-
-                            <div className="bg-slate-800/50 rounded-xl p-4 mb-6">
-                                <div className="text-3xl font-bold text-yellow-400">
-                                    +{xpEarned} XP
-                                </div>
-                                <div className="text-sm text-slate-400">earned this session</div>
-                            </div>
-
-                            <div className="flex gap-3">
-                                <Button
-                                    onClick={() => {
-                                        setSessionStarted(false);
-                                        setSessionComplete(false);
-                                    }}
-                                    variant="secondary"
-                                    className="flex-1"
-                                >
-                                    New Session
-                                </Button>
-                                <Button
-                                    onClick={() => navigate('/french')}
-                                    className="flex-1 bg-gradient-to-r from-green-600 to-emerald-600"
-                                >
-                                    Done
-                                </Button>
-                            </div>
-                        </Card>
-                    </motion.div>
-                </div>
-            </GameLayout>
-        );
-    }
-
-    // Active listening screen
     return (
-        <div className={`min-h-screen transition-colors duration-500 ${dimMode
-            ? 'bg-black'
-            : 'bg-gradient-to-b from-slate-900 via-purple-900/20 to-slate-900'
-            }`}>
-            {/* Header */}
-            <div className={`p-4 flex items-center justify-between transition-opacity ${dimMode ? 'opacity-30' : 'opacity-100'
-                }`}>
-                <button
-                    onClick={() => navigate('/french')}
-                    className="p-2 rounded-lg bg-slate-800/50 hover:bg-slate-700/50 transition-colors"
+        <GameLayout title="Podcast Mode" subtitle="Listen, repeat, then check the translation" onBack={onBack}>
+            <div data-explicit-words className="max-w-xl mx-auto pb-24 space-y-4">
+                <Card
+                    initial={false}
+                    className={`space-y-4 p-4 sm:p-6 ${dimMode ? 'bg-black text-slate-300' : 'bg-slate-900 text-white'}`}
                 >
-                    <ArrowLeft className="w-5 h-5 text-slate-300" />
-                </button>
-
-                <div className="flex items-center gap-2">
-                    <Badge variant="purple">
-                        {currentIndex + 1} / {playlist.length}
-                    </Badge>
-                </div>
-
-                <div className="flex items-center gap-2">
-                    <button
-                        onClick={() => setShowPlaylist(!showPlaylist)}
-                        className="p-2 rounded-lg bg-slate-800/50 hover:bg-slate-700/50 transition-colors"
-                    >
-                        <List className="w-5 h-5 text-slate-300" />
-                    </button>
-                    <button
-                        onClick={() => setDimMode(!dimMode)}
-                        className="p-2 rounded-lg bg-slate-800/50 hover:bg-slate-700/50 transition-colors"
-                    >
-                        {dimMode ? (
-                            <Sun className="w-5 h-5 text-yellow-400" />
-                        ) : (
-                            <Moon className="w-5 h-5 text-slate-300" />
-                        )}
-                    </button>
-                </div>
-            </div>
-
-            {/* Main content */}
-            <div className="flex flex-col items-center justify-center min-h-[60vh] px-4">
-                <AnimatePresence mode="wait">
-                    <motion.div
-                        key={currentIndex}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
-                        className="text-center max-w-lg"
-                    >
-                        {/* Current item type badge */}
-                        <Badge
-                            variant={currentItem?.type === 'word' ? 'purple' : 'blue'}
-                            className="mb-4"
-                        >
-                            {currentItem?.type === 'word' ? '📚 Vocabulary' : '💬 Sentence'}
+                    <div className="flex justify-between items-center gap-2 flex-wrap">
+                        <Badge>
+                            {currentIndex + 1} / {playlist.length}
                         </Badge>
-
-                        {/* French text */}
-                        <h1 className={`font-bold mb-4 ${dimMode ? 'text-slate-400' : 'text-white'
-                            } ${currentItem?.type === 'word' ? 'text-5xl' : 'text-3xl'}`}>
-                            {currentItem?.displayText}
-                        </h1>
-
-                        {/* IPA pronunciation */}
-                        {currentItem?.ipa && (
-                            <p className="text-lg text-purple-400 mb-4 font-mono">
-                                /{currentItem.ipa}/
+                        <span className="text-sm">{currentItem.type === 'word' ? 'Vocabulary' : 'Sentence'}</span>
+                        <Button
+                            size="icon"
+                            variant="ghost"
+                            className="h-11 w-11"
+                            aria-label="Dim screen"
+                            aria-pressed={dimMode}
+                            onClick={() => setDimMode(!dimMode)}
+                        >
+                            {dimMode ? <Sun size={20} /> : <Moon size={20} />}
+                        </Button>
+                    </div>
+                    <progress
+                        className="block w-full h-2 accent-indigo-400"
+                        aria-label="Playlist position"
+                        max={playlist.length}
+                        value={currentIndex + 1}
+                    />
+                    <div className="min-h-48 flex flex-col gap-3 items-center justify-center text-center">
+                        <h2
+                            className="font-bold text-2xl sm:text-3xl [overflow-wrap:anywhere]"
+                            key={currentItem.id}
+                        >
+                            <Words>{currentItem.displayText}</Words>
+                        </h2>
+                        {currentItem.ipa && <p className="text-base text-cyan-200">/{currentItem.ipa}/</p>}
+                        {showTranslation && (
+                            <p className="text-lg text-slate-300" data-translation="">
+                                {currentItem.translation}
                             </p>
                         )}
-
-                        {/* Translation */}
-                        <AnimatePresence>
-                            {showTranslation && (
-                                <motion.p
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    exit={{ opacity: 0 }}
-                                    className={`text-xl ${dimMode ? 'text-slate-600' : 'text-slate-400'}`}
-                                >
-                                    {currentItem?.translation}
-                                </motion.p>
-                            )}
-                        </AnimatePresence>
-                    </motion.div>
-                </AnimatePresence>
-
-                {/* Audio visualization placeholder */}
-                <div className="mt-8 flex items-center gap-1">
-                    {[...Array(20)].map((_, i) => (
-                        <motion.div
-                            key={i}
-                            animate={{
-                                height: isPlaying ? [8, 24, 8] : 8,
-                            }}
-                            transition={{
-                                duration: 0.5,
-                                repeat: Infinity,
-                                delay: i * 0.05,
-                            }}
-                            className={`w-1 rounded-full ${isPlaying ? 'bg-purple-500' : 'bg-slate-700'
-                                }`}
-                            style={{ minHeight: 8 }}
-                        />
-                    ))}
-                </div>
-            </div>
-
-            {audioError && <p role="alert">Audio unavailable. Check your device’s French voice and audio settings.</p>}
-            {/* Controls */}
-            <div className={`fixed bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-slate-900 to-transparent transition-opacity ${dimMode ? 'opacity-50' : 'opacity-100'
-                }`}>
-                {/* Playback speed */}
-                <div className="flex justify-center gap-2 mb-4">
-                    {PLAYBACK_SPEEDS.map(speed => (
-                        <button
-                            key={speed.value}
-                            onClick={() => setPlaybackSpeed(speed.value)}
-                            className={`px-3 py-1 rounded-full text-sm font-medium transition-all ${playbackSpeed === speed.value
-                                ? 'bg-purple-500 text-white'
-                                : 'bg-slate-800 text-slate-400 hover:bg-slate-700'
-                                }`}
-                        >
-                            {speed.label}
-                        </button>
-                    ))}
-                </div>
-
-                {/* Main controls */}
-                <div className="flex items-center justify-center gap-6">
-                    <button
-                        onClick={skipBack}
-                        disabled={currentIndex === 0}
-                        className="p-3 rounded-full bg-slate-800 hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                    >
-                        <SkipBack className="w-6 h-6 text-white" />
-                    </button>
-
-                    <button
-                        aria-label={isPlaying ? 'Pause audio' : 'Play audio'}
-                        onClick={togglePlayPause}
-                        className="p-6 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 transition-all shadow-lg shadow-purple-500/30"
-                    >
-                        {isPlaying ? (
-                            <Pause className="w-8 h-8 text-white" />
-                        ) : (
-                            <Play className="w-8 h-8 text-white ml-1" />
-                        )}
-                    </button>
-
-                    <button
-                        onClick={skipForward}
-                        disabled={currentIndex === playlist.length - 1}
-                        className="p-3 rounded-full bg-slate-800 hover:bg-slate-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-                    >
-                        <SkipForward className="w-6 h-6 text-white" />
-                    </button>
-                </div>
-
-                {/* Toggle translation */}
-                <div className="flex justify-center mt-4">
-                    <button
-                        onClick={() => setShowTranslation(!showTranslation)}
-                        className="text-sm text-slate-400 hover:text-white transition-colors"
-                    >
-                        {showTranslation ? 'Hide' : 'Show'} Translation
-                    </button>
-                </div>
-
-                {/* Progress bar */}
-                <div className="mt-4">
-                    <div className="h-1 bg-slate-800 rounded-full overflow-hidden">
-                        <motion.div
-                            className="h-full bg-gradient-to-r from-purple-500 to-indigo-500"
-                            initial={{ width: 0 }}
-                            animate={{ width: `${((currentIndex + 1) / playlist.length) * 100}%` }}
-                            transition={{ duration: 0.3 }}
-                        />
                     </div>
-                </div>
-            </div>
-
-            {/* Playlist sidebar */}
-            <AnimatePresence>
-                {showPlaylist && (
-                    <motion.div
-                        initial={{ x: '100%' }}
-                        animate={{ x: 0 }}
-                        exit={{ x: '100%' }}
-                        className="fixed right-0 top-0 bottom-0 w-80 bg-slate-900 border-l border-slate-700 p-4 overflow-y-auto"
-                    >
-                        <div className="flex items-center justify-between mb-4">
-                            <h3 className="font-bold text-white">Playlist</h3>
-                            <button
-                                onClick={() => setShowPlaylist(false)}
-                                className="p-1 rounded hover:bg-slate-800"
+                    <div className="flex justify-center gap-1" role="group" aria-label="Playback speed">
+                        {PLAYBACK_SPEEDS.map((s) => (
+                            <Button
+                                key={s.value}
+                                size="sm"
+                                variant={s.value === speed ? 'primary' : 'ghost'}
+                                aria-pressed={s.value === speed}
+                                onClick={() => setSpeed(s.value)}
+                                className="px-2 min-h-11 min-w-11"
                             >
-                                ✕
-                            </button>
-                        </div>
-                        <div className="space-y-2">
-                            {playlist.map((item, index) => (
-                                <button
-                                    key={item.id}
-                                    onClick={() => setCurrentIndex(index)}
-                                    className={`w-full p-3 rounded-lg text-left transition-colors ${index === currentIndex
-                                        ? 'bg-purple-500/20 border border-purple-500/50'
-                                        : 'bg-slate-800/50 hover:bg-slate-700/50'
-                                        }`}
-                                >
-                                    <div className="flex items-center gap-2">
-                                        <span className="text-xs text-slate-500">{index + 1}</span>
-                                        <div>
-                                            <div className="text-sm text-white truncate">{item.displayText}</div>
-                                            <div className="text-xs text-slate-400 truncate">{item.translation}</div>
-                                        </div>
-                                    </div>
-                                </button>
-                            ))}
-                        </div>
-                    </motion.div>
+                                {s.label}
+                            </Button>
+                        ))}
+                    </div>
+                    <div className="flex justify-center gap-4 items-center">
+                        <Button
+                            size="icon"
+                            variant="outline"
+                            aria-label="Previous item"
+                            disabled={currentIndex === 0}
+                            className="w-12 h-12 rounded-full"
+                            onClick={() => go(currentIndex - 1)}
+                        >
+                            <SkipBack size={21} />
+                        </Button>
+                        <Button
+                            size="icon"
+                            className="w-16 h-16 rounded-full"
+                            aria-label={isPlaying ? 'Pause audio' : 'Play audio'}
+                            onClick={() => {
+                                setAudioError(false);
+                                setIsPlaying(!isPlaying);
+                            }}
+                        >
+                            {isPlaying ? <Pause size={26} /> : <Play size={26} />}
+                        </Button>
+                        <Button
+                            size="icon"
+                            variant="outline"
+                            aria-label="Next item"
+                            disabled={currentIndex === last}
+                            className="w-12 h-12 rounded-full"
+                            onClick={() => go(currentIndex + 1)}
+                        >
+                            <SkipForward size={21} />
+                        </Button>
+                    </div>
+                    {audioError && (
+                        <p role="alert" className="text-amber-200">
+                            Audio unavailable. Check your connection or save French audio from Sounds, then press
+                            play.
+                        </p>
+                    )}
+                    <div className="flex flex-wrap justify-center gap-2">
+                        <Button
+                            size="sm"
+                            variant="ghost"
+                            className="min-h-11"
+                            aria-pressed={showTranslation}
+                            onClick={() => setShowTranslation(!showTranslation)}
+                        >
+                            {showTranslation ? 'Hide' : 'Show'} Translation
+                        </Button>
+                        <Button
+                            size="sm"
+                            variant="outline"
+                            className="min-h-11"
+                            aria-expanded={showPlaylist}
+                            onClick={() => setShowPlaylist(!showPlaylist)}
+                        >
+                            <List size={15} />
+                            Playlist
+                        </Button>
+                    </div>
+                </Card>
+                {showPlaylist && (
+                    <div role="group" aria-label="Playlist items" className="space-y-2">
+                        {playlist.map((item, index) => (
+                            <Button
+                                key={item.id}
+                                variant={index === currentIndex ? 'primary' : 'outline'}
+                                aria-current={index === currentIndex ? 'step' : undefined}
+                                className="w-full text-left justify-start"
+                                onClick={() => go(index)}
+                            >
+                                <span>{index + 1}</span>
+                                <span>
+                                    <Words interactive={false}>{item.displayText}</Words>
+                                    {showTranslation && <span className="block text-sm">{item.translation}</span>}
+                                </span>
+                            </Button>
+                        ))}
+                    </div>
                 )}
-            </AnimatePresence>
-        </div>
+            </div>
+        </GameLayout>
     );
-};
+}
 
-export default PodcastMode;
+export default function PodcastMode() {
+    const navigate = useNavigate();
+    const { addXP, incrementStat } = useProgress();
+    const [sessionType, setSessionType] = useState(SESSION_TYPES.MIXED);
+    const [category, setCategory] = useState(null);
+    const [playlist, setPlaylist] = useState(null);
+    const [completed, setCompleted] = useState(null);
+
+    const finishSession = useCallback(
+        (count) => {
+            if (count) {
+                addXP(count * 2);
+                incrementStat('podcastSessionsCompleted');
+            }
+            setCompleted(count);
+        },
+        [addXP, incrementStat]
+    );
+    function newSession() {
+        setPlaylist(null);
+        setCompleted(null);
+    }
+    const exit = () => navigate('/french');
+
+    if (completed !== null)
+        return (
+            <GameLayout title="Listening complete" onBack={newSession}>
+                <Card initial={false} className="max-w-md mx-auto text-center space-y-4">
+                    <Headphones size={42} className="mx-auto text-indigo-200" />
+                    <p className="text-lg">
+                        You listened to {completed} of {playlist.length} items in full.
+                    </p>
+                    <p className="text-slate-300">Try saying one of the phrases from memory.</p>
+                    <Button className="w-full" onClick={newSession}>
+                        New session
+                    </Button>
+                    <Button className="w-full" variant="outline" onClick={exit}>
+                        Done
+                    </Button>
+                </Card>
+            </GameLayout>
+        );
+
+    if (playlist?.length)
+        return <PodcastPlayer playlist={playlist} onBack={newSession} onFinish={finishSession} />;
+
+    return (
+        <GameLayout title="Podcast Mode" subtitle="Hands-free French listening" onBack={exit}>
+            <div data-explicit-words className="max-w-2xl mx-auto space-y-5 pb-20">
+                <p className="text-slate-300">
+                    Listen and repeat in the pauses. Choose a word for its pronunciation, or reveal a translation
+                    when you need it.
+                </p>
+                <div className="space-y-2" role="group" aria-label="Listening activity">
+                    {Object.entries(SESSION_TEMPLATES).map(([key, template]) => (
+                        <Button
+                            key={key}
+                            variant={sessionType === key ? 'primary' : 'outline'}
+                            aria-pressed={sessionType === key}
+                            className="w-full px-4 py-3 text-left justify-start gap-4"
+                            onClick={() => setSessionType(key)}
+                        >
+                            <span className="text-xl" aria-hidden="true">
+                                {template.icon}
+                            </span>
+                            <span>
+                                <span className="font-semibold">{template.name}</span>
+                                <span className="block text-sm">{template.description}</span>
+                            </span>
+                        </Button>
+                    ))}
+                </div>
+                <h2 className="font-bold text-white">Choose a category</h2>
+                <div className="flex flex-wrap gap-2">
+                    {[[null, { name: 'All Categories' }], ...Object.entries(CATEGORIES)].map(([key, cat]) => (
+                        <Button
+                            key={key ?? 'all'}
+                            size="sm"
+                            className="min-h-11 rounded-full"
+                            variant={category === key ? 'primary' : 'outline'}
+                            aria-pressed={category === key}
+                            onClick={() => setCategory(key)}
+                        >
+                            {cat.icon && <span aria-hidden="true">{cat.icon}</span>}
+                            {cat.name}
+                        </Button>
+                    ))}
+                </div>
+                {playlist?.length === 0 && (
+                    <p className="text-amber-200" role="status">
+                        No clips for this selection. Try another category.
+                    </p>
+                )}
+                <Button
+                    className="w-full"
+                    onClick={() => setPlaylist(generatePodcastPlaylist({ sessionType, category }))}
+                >
+                    <Play size={18} /> Start Listening Session
+                </Button>
+            </div>
+        </GameLayout>
+    );
+}

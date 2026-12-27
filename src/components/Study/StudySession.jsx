@@ -1,7 +1,6 @@
-import Words from '../../pronunciation/Words';
+import FrenchReviewCard, { ReviewGrades } from '../FrenchReviewCard';
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { Volume2, Ghost, Download, Trash2, CheckCircle2, Loader2 } from 'lucide-react';
-import { LoadingState } from '../ui/LoadingState';
+import { Ghost, Download, Trash2, CheckCircle2, Loader2 } from 'lucide-react';
 import { EmptyState } from '../ui/EmptyState';
 import { SuccessState } from '../ui/SuccessState';
 import { triggerShake, triggerConfetti } from '../../utils/InteractionEffects';
@@ -9,7 +8,11 @@ import { useVocabulary } from '../../context/VocabularyContext';
 import { useProgress } from '../../context/ProgressContext';
 import SoundManager from '../../utils/SoundManager';
 import { useNavigate } from 'react-router-dom';
-import { downloadCategoryAssets, isCategoryDownloaded, deleteCategoryAssets } from '../../services/downloadManager';
+import {
+    downloadCategoryAssets,
+    isCategoryDownloaded,
+    deleteCategoryAssets
+} from '../../services/downloadManager';
 import { useToast } from '../../context/ToastContext';
 import { calculateRewards } from '../../utils/rewardSystem';
 import { formatRelativeTime } from '../../utils/time';
@@ -17,10 +20,8 @@ import { formatRelativeTime } from '../../utils/time';
 const StudySession = () => {
     const navigate = useNavigate();
     const onExit = () => navigate('/french');
-    const {
-        getDueWords, updateWordProgress, vocabulary, playWordAudio,
-        preloadAudioForWords, CATEGORIES, markWordSeen
-    } = useVocabulary();
+    const { getDueWords, updateWordProgress, vocabulary, preloadAudioForWords, CATEGORIES, markWordSeen } =
+        useVocabulary();
     const { addXP, addCoins, updateDailyStat } = useProgress();
     const { showToast } = useToast();
 
@@ -40,16 +41,22 @@ const StudySession = () => {
     const containerRef = useRef(null);
 
     const cefrLevels = useMemo(() => {
-        return Array.from(new Set(vocabulary.map(word => word.cefr))).sort();
+        return Array.from(new Set(vocabulary.map((word) => word.cefr).filter(Boolean))).sort();
     }, [vocabulary]);
 
     useEffect(() => {
         if (filterCategory === 'all') return;
         let active = true;
-        isCategoryDownloaded(filterCategory).then(isDown => {
-            if (active) setDownloadStatus(isDown ? 'downloaded' : 'idle');
-        }).catch(() => { if (active) setDownloadStatus('idle'); });
-        return () => { active = false; };
+        isCategoryDownloaded(filterCategory)
+            .then((isDown) => {
+                if (active) setDownloadStatus(isDown ? 'downloaded' : 'idle');
+            })
+            .catch(() => {
+                if (active) setDownloadStatus('idle');
+            });
+        return () => {
+            active = false;
+        };
     }, [filterCategory]);
 
     const handleDownload = async () => {
@@ -58,9 +65,8 @@ const StudySession = () => {
         try {
             await downloadCategoryAssets(filterCategory);
             setDownloadStatus('downloaded');
-            showToast('Lesson assets downloaded!', 'success');
-        } catch (e) {
-            console.error(e);
+            showToast('Topic audio saved for offline review.', 'success');
+        } catch {
             setDownloadStatus('idle');
             showToast('Download failed.', 'error');
         }
@@ -69,18 +75,23 @@ const StudySession = () => {
     const handleDeleteDownload = async () => {
         if (filterCategory === 'all') return;
         setDownloadStatus('checking');
-        await deleteCategoryAssets(filterCategory);
-        setDownloadStatus('idle');
-        showToast('Local assets removed.', 'info');
+        try {
+            await deleteCategoryAssets(filterCategory);
+            setDownloadStatus('idle');
+            showToast('Topic audio removed.', 'info');
+        } catch {
+            setDownloadStatus('downloaded');
+            showToast('Could not remove topic audio.', 'error');
+        }
     };
 
     // Snapshot each queue so grading a word never resets an active review.
     const changeFilter = (cefr, category) => {
         setFilterCEFR(cefr);
         setFilterCategory(category);
-        setDownloadStatus('checking');
+        if (category !== filterCategory) setDownloadStatus(category === 'all' ? 'idle' : 'checking');
         const baseDue = getDueWords();
-        const filtered = baseDue.filter(word => {
+        const filtered = baseDue.filter((word) => {
             const matchesCEFR = cefr === 'all' || word.cefr === cefr;
             const matchesCategory = category === 'all' || word.category === category;
             return matchesCEFR && matchesCategory;
@@ -110,7 +121,8 @@ const StudySession = () => {
 
     useEffect(() => {
         if (containerRef.current) {
-            containerRef.current.focus();
+            containerRef.current.focus({ preventScroll: true });
+            window.scrollTo(0, 0);
         }
     }, [currentIndex, sessionComplete]);
 
@@ -159,7 +171,7 @@ const StudySession = () => {
         setIsFlipped(false);
 
         if (currentIndex < dueWords.length - 1) {
-            setCurrentIndex(prev => prev + 1);
+            setCurrentIndex((prev) => prev + 1);
         } else {
             finalizeSession({
                 correct: nextCorrect,
@@ -174,7 +186,9 @@ const StudySession = () => {
     };
 
     const handleKeyDown = (event) => {
-        if (event.target.closest('button, select, input')) return;
+        if (event.repeat || event.defaultPrevented || event.target.closest('select,input')) return;
+        const control = event.target.closest('button,a');
+        if (control && !control.hasAttribute('data-flip')) return;
         if (event.key === 'Escape') {
             event.preventDefault();
             handleExit();
@@ -183,7 +197,7 @@ const StudySession = () => {
 
         if (sessionComplete || dueWords.length === 0) return;
 
-        if (event.key === ' ' || event.key === 'Enter') {
+        if (!control && (event.key === ' ' || event.key === 'Enter')) {
             event.preventDefault();
             handleCardClick();
         }
@@ -204,29 +218,40 @@ const StudySession = () => {
     const filterControls = (
         <div className="w-full max-w-3xl mb-6 grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="flex flex-col gap-2">
-                <label className="text-sm text-slate-400 font-semibold">CEFR Level</label>
+                <label htmlFor="review-level" className="text-sm text-slate-400 font-semibold">
+                    CEFR Level
+                </label>
                 <select
+                    id="review-level"
                     value={filterCEFR}
                     onChange={(e) => changeFilter(e.target.value, filterCategory)}
                     className="bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400"
                 >
                     <option value="all">All levels</option>
-                    {cefrLevels.map(level => (
-                        <option key={level} value={level}>{level}</option>
+                    {cefrLevels.map((level) => (
+                        <option key={level} value={level}>
+                            {level}
+                        </option>
                     ))}
                 </select>
             </div>
             <div className="flex flex-col gap-2">
-                <label className="text-sm text-slate-400 font-semibold">Topic</label>
+                <label htmlFor="review-topic" className="text-sm text-slate-400 font-semibold">
+                    Topic
+                </label>
                 <div className="flex gap-2">
                     <select
+                        id="review-topic"
                         value={filterCategory}
+                        disabled={downloadStatus === 'downloading' || downloadStatus === 'checking'}
                         onChange={(e) => changeFilter(filterCEFR, e.target.value)}
                         className="bg-slate-900 border border-white/10 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-400 flex-1"
                     >
                         <option value="all">All topics</option>
                         {Object.entries(CATEGORIES).map(([key, value]) => (
-                            <option key={key} value={key}>{value.name}</option>
+                            <option key={key} value={key}>
+                                {value.name}
+                            </option>
                         ))}
                     </select>
 
@@ -234,11 +259,21 @@ const StudySession = () => {
                         <button
                             onClick={downloadStatus === 'downloaded' ? handleDeleteDownload : handleDownload}
                             disabled={downloadStatus === 'checking' || downloadStatus === 'downloading'}
-                            className={`p-2 rounded-xl border transition-colors ${downloadStatus === 'downloaded'
-                                ? 'bg-emerald-900/30 border-emerald-500/30 text-emerald-400 hover:bg-emerald-900/50 hover:text-red-400 hover:border-red-500/30 group'
-                                : 'bg-slate-800 border-white/10 text-slate-400 hover:bg-slate-700 hover:text-white'
-                                }`}
-                            title={downloadStatus === 'downloaded' ? "Remove offline pack" : "Download for offline use"}
+                            className={`p-2 rounded-xl border transition-colors ${
+                                downloadStatus === 'downloaded'
+                                    ? 'bg-emerald-900/30 border-emerald-500/30 text-emerald-400 hover:bg-emerald-900/50 hover:text-red-400 hover:border-red-500/30 group'
+                                    : 'bg-slate-800 border-white/10 text-slate-400 hover:bg-slate-700 hover:text-white'
+                            }`}
+                            aria-label={
+                                downloadStatus === 'downloaded'
+                                    ? 'Remove offline pack'
+                                    : 'Download for offline use'
+                            }
+                            title={
+                                downloadStatus === 'downloaded'
+                                    ? 'Remove offline pack'
+                                    : 'Download for offline use'
+                            }
                         >
                             {downloadStatus === 'downloading' ? (
                                 <Loader2 size={20} className="animate-spin text-indigo-400" />
@@ -300,114 +335,46 @@ const StudySession = () => {
     }
 
     const currentWord = dueWords[currentIndex];
-    const metaTooltip = currentWord ? `Lvl ${currentWord.level} • Last seen ${formatRelativeTime(currentWord.lastSeen || currentWord.lastPracticed)}` : '';
+    const metaTooltip = currentWord
+        ? `Lvl ${currentWord.level} • Last seen ${formatRelativeTime(currentWord.lastSeen || currentWord.lastPracticed)}`
+        : '';
 
     return (
         <main
-            className="flex flex-col items-center justify-center min-h-screen text-white p-4"
+            className="!outline-none flex flex-col items-center pb-24 text-white p-4"
             onKeyDown={handleKeyDown}
             tabIndex={-1}
             ref={containerRef}
             role="main"
             aria-label="Study session flashcards"
+            data-explicit-words
         >
+            <h1 className="text-xl font-bold">Spaced review</h1>
             <div className="mb-4 text-gray-400" aria-live="polite">
                 Word {currentIndex + 1} of {dueWords.length}
             </div>
 
             {filterControls}
 
-            {/* Flashcard - 3D Container */}
-            <div
-                id="flashcard-container"
-                onClick={handleCardClick}
-                className="relative w-full max-w-md h-64 group perspective-1000 cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-500 rounded-2xl"
+            <FrenchReviewCard
+                word={currentWord}
+                flipped={isFlipped}
+                onFlip={handleCardClick}
                 title={metaTooltip}
-                role="button"
-                tabIndex={0}
-                aria-pressed={isFlipped}
-                aria-label={isFlipped ? 'Hide translation' : 'Reveal translation'}
-            >
-                <div className={`
-                    w-full h-full relative transform-style-preserve-3d transition-transform duration-700
-                    ${isFlipped ? 'rotate-y-180' : ''}
-                `}>
-                    {/* Front Face */}
-                    <div className="absolute w-full h-full glass-panel flex flex-col items-center justify-center backface-hidden border-t border-white/10 bg-gradient-to-br from-slate-800/80 to-slate-900/80">
-                        <h2 className="text-5xl font-black bg-clip-text text-transparent bg-gradient-to-b from-indigo-300 to-indigo-500 mb-2 drop-shadow-lg">
-                            <Words>{currentWord.french}</Words>
-                        </h2>
-                        <button
-                            className="mt-3 flex items-center gap-2 text-sm text-indigo-200 bg-indigo-500/10 border border-indigo-500/20 px-4 py-2 rounded-full hover:bg-indigo-500/20 transition-colors"
-                            onClick={(e) => { e.stopPropagation(); playWordAudio(currentWord); }}
-                        >
-                            <Volume2 size={18} /> Écouter
-                        </button>
-                        <p className="text-xs text-indigo-400 uppercase tracking-[0.2em] mt-4 font-semibold">
-                            French
-                        </p>
-                        <p className="text-xs text-slate-500 mt-2 animate-pulse">
-                            (Click to reveal)
-                        </p>
-                    </div>
-
-                    {/* Back Face */}
-                    <div className="absolute w-full h-full glass-panel flex flex-col items-center justify-center backface-hidden rotate-y-180 border-t border-white/10 bg-gradient-to-br from-indigo-900/80 to-purple-900/80">
-                        <h2 className="text-5xl font-black text-white mb-2 drop-shadow-xl">
-                            {currentWord.english}
-                        </h2>
-                        <p className="text-sm text-indigo-200 italic mb-2">{currentWord.ipa}</p>
-                        <p className="text-center text-slate-200 px-6 text-base">
-                            <Words>{currentWord.example?.french}</Words>
-                            <span className="block text-slate-400 text-sm mt-1">{currentWord.example?.english}</span>
-                        </p>
-                        <p className="text-xs text-pink-300 uppercase tracking-[0.2em] mt-4 font-semibold">
-                            English
-                        </p>
-                    </div>
-                </div>
-            </div>
-
+            />
+            {isFlipped && <ReviewGrades onRate={handleResult} />}
             <div className="flex flex-wrap gap-3 mt-4 text-sm text-slate-400 justify-center">
-                <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10">Mastery Lvl {currentWord.level}</span>
-                <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10">Last seen: {formatRelativeTime(currentWord.lastSeen || currentWord.lastPracticed)}</span>
+                <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10">
+                    Review level {currentWord.level}
+                </span>
+                <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10">
+                    Last seen {formatRelativeTime(currentWord.lastSeen || currentWord.lastPracticed)}
+                </span>
             </div>
-
-            {/* Controls */}
-            {isFlipped && (
-                <div className="flex flex-wrap gap-4 mt-8 animate-fade-in justify-center">
-                    <button
-                        onClick={(e) => { e.stopPropagation(); handleResult('again'); }}
-                        className="px-8 py-4 bg-red-600 rounded-xl font-bold hover:bg-red-500 transition-colors shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
-                        aria-label="Mark again. Shortcut Left Arrow"
-                    >
-                        Again
-                    </button>
-                    <button
-                        onClick={(e) => { e.stopPropagation(); handleResult('hard'); }}
-                        className="px-6 py-4 bg-amber-600 rounded-xl font-bold hover:bg-amber-500 transition-colors shadow-lg min-w-[120px]"
-                    >
-                        Hard
-                    </button>
-                    <button
-                        onClick={(e) => { e.stopPropagation(); handleResult('good'); }}
-                        className="px-8 py-4 bg-green-600 rounded-xl font-bold hover:bg-green-500 transition-colors shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-green-300"
-                        aria-label="Mark good. Shortcut Right Arrow"
-                    >
-                        Good
-                    </button>
-                    <button
-                        onClick={(e) => { e.stopPropagation(); handleResult('easy'); }}
-                        className="px-6 py-4 bg-blue-600 rounded-xl font-bold hover:bg-blue-500 transition-colors shadow-lg min-w-[120px]"
-                    >
-                        Easy
-                    </button>
-                </div>
-            )}
 
             <button
                 onClick={handleExit}
-                className="mt-12 text-gray-500 hover:text-white underline focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded"
+                className="mt-12 text-slate-300 hover:text-white underline focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 rounded"
                 aria-label="Exit study mode"
             >
                 Exit Study Mode

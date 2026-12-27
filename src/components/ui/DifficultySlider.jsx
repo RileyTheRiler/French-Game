@@ -27,6 +27,8 @@ export const DifficultySlider = ({
             </div>
             <input
                 type="range"
+                aria-label={label}
+                aria-valuetext={DIFFICULTY_LABELS[value]}
                 min={min}
                 max={max}
                 step={1}
@@ -34,7 +36,7 @@ export const DifficultySlider = ({
                 onChange={(e) => onChange?.(Number(e.target.value))}
                 className="w-full accent-indigo-400"
             />
-            <div className="flex justify-between text-[10px] text-slate-500">
+            <div className="flex justify-between text-[10px] text-slate-400">
                 <span>Assist</span>
                 <span>Standard</span>
                 <span>Pressure</span>

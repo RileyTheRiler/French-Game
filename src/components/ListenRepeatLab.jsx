@@ -1,11 +1,8 @@
 import Words from '../pronunciation/Words';
-import React, { useState } from 'react';
+import { useState, useRef, useEffect, useMemo } from 'react';
 import { useVoiceRecorder } from '../hooks/useVoiceRecorder';
-import { motion, AnimatePresence } from 'framer-motion';
-import {
-    Mic, Play, Pause, Square, RefreshCcw, CheckCircle2,
-    ChevronRight, Volume2, Info, Award, Zap, Library
-} from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Mic, Play, Square, ChevronRight, Volume2 } from 'lucide-react';
 import { SHADOWING_PHRASES } from '../data/shadowingData';
 import { useProgress } from '../context/ProgressContext';
 import { Badge } from './ui/Badge';
@@ -15,26 +12,35 @@ import { useNavigate } from 'react-router-dom';
 import SoundManager from '../utils/SoundManager';
 import { getDifficultyConfig } from './ui/DifficultyDial';
 import { GameLayout } from './layout/GameLayout';
-import { speak } from '../utils/audio';
+import { playExample, stopExample } from '../learning/courseAudio';
 
 // Waveform Component (Decorative / Simulated)
 const Waveform = ({ active, bars = 20, color = 'bg-indigo-500' }) => {
+    const reduce = useReducedMotion();
+    if (reduce) return null;
     return (
-        <div className="flex items-center justify-center gap-[2px] h-12">
+        <div aria-hidden="true" className="flex items-center justify-center gap-[2px] h-8 mt-2">
             {[...Array(bars)].map((_, i) => (
                 <motion.div
                     key={i}
-                    animate={active ? {
-                        height: [10, 10 + (i * 17) % 40, 10],
-                    } : {
-                        height: 4
+                    animate={
+                        active
+                            ? {
+                                  height: [10, 10 + ((i * 17) % 22), 10]
+                              }
+                            : {
+                                  height: 4
+                              }
                     }
+                    transition={
+                        active
+                            ? {
+                                  duration: 0.5 + (i % 5) / 5,
+                                  repeat: Infinity,
+                                  ease: 'easeInOut'
+                              }
+                            : {}
                     }
-                    transition={active ? {
-                        duration: 0.5 + (i % 5) / 5,
-                        repeat: Infinity,
-                        ease: "easeInOut"
-                    } : {}}
                     className={`w-1 rounded-full ${color} opacity-80`}
                 />
             ))}
@@ -45,16 +51,21 @@ const Waveform = ({ active, bars = 20, color = 'bg-indigo-500' }) => {
 const ListenRepeatLab = () => {
     const navigate = useNavigate();
     const { stats, updateStats, addXP, globalDifficulty } = useProgress();
-    const difficultyConfig = React.useMemo(() => getDifficultyConfig(globalDifficulty), [globalDifficulty]);
+    const difficultyConfig = useMemo(() => getDifficultyConfig(globalDifficulty), [globalDifficulty]);
 
-    const [currentStep, setCurrentStep] = useState('library'); // library, practice, results
+    const [currentStep, setCurrentStep] = useState('library');
     const [selectedPhrase, setSelectedPhrase] = useState(null);
     const recorder = useVoiceRecorder();
+    const take = useRef(null);
+    const [slow, setSlow] = useState(false);
+    useEffect(() => () => stopExample(), []);
     const [isPlayingOriginal, setIsPlayingOriginal] = useState(false);
     const [audioWarning, setAudioWarning] = useState('');
     const { recording: isRecording, clip } = recorder;
 
-    const handleSelectPhrase = phrase => {
+    const handleSelectPhrase = (phrase) => {
+        stopExample();
+        window.scrollTo(0, 0);
         setSelectedPhrase(phrase);
         setCurrentStep('practice');
         setAudioWarning('');
@@ -62,22 +73,25 @@ const ListenRepeatLab = () => {
     };
 
     const leave = () => {
-        window.speechSynthesis?.cancel();
+        stopExample();
         recorder.reset();
         setIsPlayingOriginal(false);
         setCurrentStep('library');
     };
 
     const playOriginal = () => {
-        setIsPlayingOriginal(true);
+        if (isPlayingOriginal) return stopExample();
+        take.current?.pause();
         setAudioWarning('');
-        const onError = () => {
-            setIsPlayingOriginal(false);
-            setAudioWarning('French audio unavailable. Check your device voices and sound settings.');
-        };
-        if (!speak(selectedPhrase.french, 'fr-FR', {
-            rate: difficultyConfig.audioSpeed, onEnd: () => setIsPlayingOriginal(false), onError
-        })) onError();
+        setIsPlayingOriginal(true);
+        playExample(selectedPhrase.french, 'fr', {
+            rate: slow ? 0.65 : 0.92 * difficultyConfig.audioSpeed,
+            onStop: () => setIsPlayingOriginal(false),
+            onError: () =>
+                setAudioWarning(
+                    'French audio unavailable. Check your sound settings or save French audio from Sounds.'
+                )
+        });
     };
 
     const handleComplete = () => {
@@ -102,51 +116,49 @@ const ListenRepeatLab = () => {
     const renderLibrary = () => (
         <GameLayout
             title="Listen & Repeat Lab"
-            subtitle="Shadowing exercises to perfect your accent"
+            subtitle="Repeat a phrase and compare it with the example"
             onBack={() => navigate('/french')}
         >
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 max-w-5xl mx-auto">
-                {SHADOWING_PHRASES.map((phrase, idx) => {
+            <div data-explicit-words className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-20 max-w-5xl mx-auto">
+                {SHADOWING_PHRASES.map((phrase) => {
                     const phraseProgress = stats.shadowingProgress?.[phrase.id];
 
-
                     return (
-                        <motion.div
+                        <Card
                             key={phrase.id}
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: idx * 0.05 }}
+                            initial={false}
+                            onClick={() => handleSelectPhrase(phrase)}
+                            className="group p-0 hover:border-cyan-200 relative overflow-hidden flex flex-col justify-between h-full border-white/5 bg-slate-900/40 backdrop-blur-sm"
                         >
-                            <Card
-                                onClick={() => handleSelectPhrase(phrase)}
-                                hover
-                                className="group relative overflow-hidden flex flex-col justify-between h-full border-white/5 bg-slate-900/40 backdrop-blur-sm"
-                            >
-                                <div className="p-5">
-                                    <div className="flex justify-between items-start mb-3">
-                                        <Badge variant="outline" className="border-indigo-500/30 text-indigo-400 capitalize">
-                                            {phrase.category}
-                                        </Badge>
-                                        <Badge variant="secondary" className="bg-white/5 text-slate-400">
-                                            {phrase.difficulty}
-                                        </Badge>
-                                    </div>
-                                    <h3 className="text-lg font-bold text-white mb-1 group-hover:text-indigo-400 transition-colors">
-                                        <Words interactive={false}>{phrase.french}</Words>
-                                    </h3>
-                                    <p className="text-sm text-slate-400 italic mb-4">{phrase.english}</p>
+                            <div className="p-5">
+                                <div className="flex justify-between items-start mb-3">
+                                    <Badge
+                                        variant="outline"
+                                        className="border-indigo-500/30 text-indigo-200 capitalize"
+                                    >
+                                        {phrase.category}
+                                    </Badge>
+                                    <Badge variant="secondary" className="bg-white/5 text-slate-300">
+                                        {phrase.difficulty}
+                                    </Badge>
                                 </div>
+                                <h3 className="text-lg font-bold text-white mb-1 group-hover:text-indigo-200 transition-colors">
+                                    <Words interactive={false}>{phrase.french}</Words>
+                                </h3>
+                                <p className="text-sm text-slate-300 italic mb-4">{phrase.english}</p>
+                            </div>
 
-                                <div className="p-4 bg-white/5 flex justify-between items-center">
-                                    <div className="flex gap-1">
-                                        <span className="text-xs text-slate-300">
-                                            {phraseProgress ? `Practised ${phraseProgress.attempts} times` : 'New phrase'}
-                                        </span>
-                                    </div>
-                                    <Play size={14} aria-hidden="true" />
+                            <div className="p-4 bg-white/5 flex justify-between items-center">
+                                <div className="flex gap-1">
+                                    <span className="text-xs text-slate-300">
+                                        {phraseProgress
+                                            ? `Practised ${phraseProgress.attempts} times`
+                                            : 'New phrase'}
+                                    </span>
                                 </div>
-                            </Card>
-                        </motion.div>
+                                <Play size={14} aria-hidden="true" />
+                            </div>
+                        </Card>
                     );
                 })}
             </div>
@@ -154,61 +166,99 @@ const ListenRepeatLab = () => {
     );
 
     const renderPractice = () => (
-        <GameLayout
-            title="Shadowing Session"
-            subtitle={selectedPhrase.category}
-            onBack={leave}
-        >
-            <div className="max-w-2xl mx-auto px-4 mt-8 flex flex-col items-center">
-                <Card className="w-full p-8 md:p-12 mb-8 bg-slate-950/60 backdrop-blur-xl border-white/5 text-center">
-                    <h2 className="text-3xl font-black text-white mb-4 leading-tight">
+        <GameLayout title="Shadowing Session" subtitle={selectedPhrase.category} onBack={leave}>
+            <div data-explicit-words className="max-w-2xl mx-auto pb-24 flex flex-col items-center">
+                <Card
+                    initial={false}
+                    className="w-full p-4 md:p-8 mb-2 bg-slate-950/60 backdrop-blur-xl border-white/5 text-center"
+                >
+                    <h2 className="text-2xl sm:text-3xl font-black text-white mb-2 leading-tight">
                         <Words>{selectedPhrase.french}</Words>
                     </h2>
-                    <p className="text-xl text-slate-400 italic mb-10">{selectedPhrase.english}</p>
+                    <p className="text-lg text-slate-300 italic mb-4">{selectedPhrase.english}</p>
 
-                    {/* Native Audio Control */}
-                    <div className="flex flex-col items-center gap-4 mb-12">
+                    {/* Example playback */}
+                    <div className="flex flex-col items-center gap-2 mb-4">
                         <Button
                             variant={isPlayingOriginal ? 'primary' : 'outline'}
                             size="lg"
-                            className={`rounded-full h-20 w-20 p-0 shadow-lg ${isPlayingOriginal ? 'shadow-indigo-500/50' : ''}`}
+                            className={`rounded-full h-16 w-16 p-0 shadow-lg ${isPlayingOriginal ? 'shadow-indigo-500/50' : ''}`}
                             onClick={playOriginal}
-                            disabled={isRecording} aria-label="Listen to example"
+                            disabled={isRecording || recorder.status === 'requesting'}
+                            aria-label={isPlayingOriginal ? 'Stop example' : 'Listen to example'}
                         >
-                            {isPlayingOriginal ? <Volume2 size={32} className="animate-pulse" /> : <Play size={32} fill="currentColor" />}
+                            {isPlayingOriginal ? <Square size={24} /> : <Play size={32} fill="currentColor" />}
                         </Button>
-                        <p className="text-xs uppercase tracking-widest text-slate-500 font-bold">Listen to example</p>
+                        <p className="text-xs uppercase tracking-widest text-slate-300 font-bold">
+                            {isPlayingOriginal ? 'Stop example' : 'Listen to example'}
+                        </p>
+                        <Button
+                            variant="outline"
+                            size="sm"
+                            aria-pressed={slow}
+                            className="min-h-11"
+                            onClick={() => {
+                                stopExample();
+                                setSlow(!slow);
+                            }}
+                        >
+                            <Volume2 size={16} />
+                            Slow playback {slow ? 'on' : 'off'}
+                        </Button>
                         <Waveform active={isPlayingOriginal} bars={30} color="bg-indigo-400" />
                     </div>
 
-                    <div className="w-full h-px bg-white/5 mb-12" />
+                    <div className="w-full h-px bg-white/5 mb-5" />
 
                     {/* recording Control */}
                     <div className="flex flex-col items-center gap-4">
                         <motion.div whileTap={{ scale: 0.9 }}>
                             <Button
-                                variant={isRecording ? 'destructive' : clip ? 'secondary' : 'primary'}
+                                variant={isRecording ? 'danger' : clip ? 'secondary' : 'primary'}
                                 size="lg"
-                                className={`rounded-full h-24 w-24 p-0 shadow-2xl transition-all duration-300 ${isRecording ? 'animate-pulse ring-4 ring-red-500/20 shadow-red-500/50' : ''
-                                    }`}
+                                className={`rounded-full h-16 w-16 p-0 shadow-2xl transition-all duration-300 ${
+                                    isRecording ? 'animate-pulse ring-4 ring-red-500/20 shadow-red-500/50' : ''
+                                }`}
                                 aria-label={isRecording ? 'Stop recording' : 'Record your voice'}
                                 disabled={recorder.status === 'requesting' || recorder.status === 'saving'}
                                 onClick={isRecording ? recorder.stop : recorder.start}
                             >
-                                {isRecording ? <Square size={36} fill="currentColor" /> : <Mic size={36} fill="currentColor" />}
+                                {isRecording ? (
+                                    <Square size={36} fill="currentColor" />
+                                ) : (
+                                    <Mic size={36} fill="currentColor" />
+                                )}
                             </Button>
                         </motion.div>
-                        <p className={`text-sm font-bold uppercase tracking-widest ${isRecording ? 'text-red-500 animate-pulse' : 'text-slate-400'}`}>
+                        <p
+                            className={`text-sm font-bold uppercase tracking-widest ${isRecording ? 'text-rose-200' : 'text-slate-300'}`}
+                        >
                             {isRecording ? 'Recording...' : clip ? 'Rerecord' : 'Tap to Repeat'}
                         </p>
-                        <Waveform active={isRecording} bars={40} color="bg-red-500" />
+                        <Waveform active={isRecording} bars={30} color="bg-red-500" />
                     </div>
                 </Card>
 
-                <p role="status" className="my-4 text-slate-300">{audioWarning || recorder.error ||
-                    'Recording is optional and stays on this device. Repeat aloud, then compare the rhythm and last syllable.'}</p>
-                {clip && <audio controls src={clip} aria-label="Your recording" className="mb-4 max-w-full" />}
-                <Button onClick={handleComplete} disabled={isRecording} className="mb-6">
+                <p role="status" className="my-4 text-slate-300">
+                    {audioWarning ||
+                        recorder.error ||
+                        'Recording is optional and stays on this device. Repeat aloud, then compare the rhythm and last syllable.'}
+                </p>
+                {clip && (
+                    <audio
+                        ref={take}
+                        onPlay={() => stopExample()}
+                        controls
+                        src={clip}
+                        aria-label="Your recording"
+                        className="mb-4 max-w-full"
+                    />
+                )}
+                <Button
+                    onClick={handleComplete}
+                    disabled={isRecording || recorder.status === 'requesting' || recorder.status === 'saving'}
+                    className="mb-6"
+                >
                     I practised aloud <ChevronRight size={16} />
                 </Button>
             </div>
