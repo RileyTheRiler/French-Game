@@ -1,3 +1,4 @@
+import { phraseTokens } from './tokenize';
 import { freeChatLines } from '../data/conversationReplies';
 import { describe, expect, it } from 'vitest';
 import { courses, placementCards } from '../learning/course';
@@ -55,6 +56,14 @@ describe('in-course sound coverage', () => {
         expect(result.link.sound).toBe(sound);
         expect(result.parts.map(p=>p.letters).join('')).toBe(word);
         expect(analyzeWord(word,'fr').link).toBeFalsy();
+    });
+    it('keeps the next word intact and never joins across punctuation or a word fragment',()=>{
+        const words=phraseTokens('Vous intéresse-t-elle ? Les, amis. On y va.');
+        expect(words[0]).toMatchObject({word:'Vous', next:'intéresse-t-elle'});
+        expect(words[2]).toMatchObject({word:'Les', next:undefined});
+        expect(words[4]).toMatchObject({word:'On', next:'y'});
+        expect(phraseTokens('Parlez-vous anglais ?')[0].word).toBe('Parlez-vous');
+        expect(analyzeWord('Parlez-vous','fr','anglais').link).toBeFalsy();
     });
     it('leaves aspirated h, protected vowels and optional liaisons alone',()=>{
         for (const [word,next] of [['les','héros'],['les','onze'],['et','elle'],['enfants','adorables']]) {

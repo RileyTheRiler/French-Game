@@ -1,7 +1,8 @@
 import { french, liaison } from './french';
 import { spanish } from './spanish';
 
-export const wordPattern = /\p{L}+(?:[’'‐‑-]\p{L}+)*/gu;
+import { wordPattern } from './tokenize';
+export { wordPattern };
 const sounds = {
     a: 'Open your mouth. Keep the vowel steady.', b: 'Bring the lips together. In Spanish, b and v share this sound.',
     d: 'Touch the tongue just behind the upper teeth.', e: 'A clear, steady vowel. Avoid an English “ay” glide.',

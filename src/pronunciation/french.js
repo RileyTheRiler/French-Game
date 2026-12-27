@@ -1,4 +1,5 @@
 import readings from './fr.json';
+import { liaisonSound } from './tokenize';
 
 // Spelling correspondences, in preference order. A multi-letter cluster
 // may encode several phonemes (oi), or a silent grammatical suffix (ent).
@@ -34,7 +35,7 @@ const preferred = {
     // or ambiguous in the compiled lexicon.
     sophie:'sɔfi', jacques:'ʒak', camille:'kamij', dupont:'dypɔ̃', antoine:'ɑ̃twan', moreau:'mɔʁo',
     incluent:'ɛ̃kly', recontacterons:'ʁəkɔ̃taktəʁɔ̃', montréal:'mɔ̃ʁeal',
-    euro:'øʁo', euros:'øʁo', texte:'tɛkst', fera:'fəʁa', ferai:'fəʁe', feront:'fəʁɔ̃',
+    france:'fʁɑ̃s', euro:'øʁo', euros:'øʁo', texte:'tɛkst', fera:'fəʁa', ferai:'fəʁe', feront:'fəʁɔ̃',
     enverra:'ɑ̃vɛʁa', rappellerai:'ʁapɛlʁe', tous:'tus', marc:'maʁk', semaines:'səmɛn',
     adam:'adɑ̃', aline:'alin', bienvenue:'bjɛ̃vəny', buttes:'byt', chaumont:'ʃomɔ̃',
     frites:'fʁit', hugo:'ygo', inès:'inɛs', luc:'lyk', nora:'nɔʁa', paul:'pɔl', recadrer:'ʁəkadʁe',
@@ -147,22 +148,12 @@ export function french(word, before, after) {
     return { parts, source: override ? 'French word form' : 'French dictionary', variants: compound || invalidVariants.has(word) ? [] : variants.filter(v => v !== ipa) };
 }
 
-// A short whitelist avoids guessing in optional liaisons, across punctuation,
-// or before words with aspirated h. Multi-letter nasal vowels stay intact.
+// Keep nasal vowels intact and show the spelling that supplies the link.
 export function liaison(word, next, parts) {
-    if (!next) return;
-    const neighbour = next.toLowerCase();
-    if (!/^[aàâæeéèêëiîïoôœuùûü]/.test(neighbour) &&
-        !/^(y|yeux)$/.test(neighbour) && !/^h(abit|eure|omm|ôt|ôp|iver|orair|istoire|ier|umain|onnêt)/.test(neighbour)) return;
-    if (/^(oui|onze|huit|ouistiti)/.test(neighbour)) return;
-    const lower = word.toLowerCase();
-    const joinsWithT = lower==='quand' || lower==='comment' && /^allez(?:[-‐‑]vous)?$/.test(neighbour);
-    const timeOrAge = lower==='neuf' && /^(heures?|ans?)$/.test(neighbour);
-    const sound = joinsWithT ? 't' : timeOrAge ? 'v' : /^(les|mes|tes|ses|ces|des|nos|vos|aux|leurs|deux|trois|ils|elles|nous|vous|très)$/.test(lower)
-        ? 'z' : /^(on|en|un|mon|ton|son)$/.test(lower) ? 'n' : null;
+    const sound = liaisonSound(word, next);
     if (!sound) return;
     const last = parts.at(-1);
-    if (timeOrAge) {
+    if (sound === 'v') {
         last.sound = 'v';
         last.sounds = ['v'];
         last.link = true;
