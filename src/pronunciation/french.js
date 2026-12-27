@@ -6,7 +6,7 @@ import { liaisonSound } from './tokenize';
 const matches = {
     a: 'a|ɑ|ə', à: 'a', â: 'ɑ|a', e: 'ə|ɛ|e|a|', é: 'e|ɛ', è: 'ɛ|e', ê: 'ɛ|e', ë: 'ɛ|ə|e',
     i: 'i|j|ij', î: 'i', ï: 'i|j', y: 'i|j|ij', o: 'ɔ|o|ə', ô: 'o|ɔ', u: 'y|ɥ|u|', û: 'y', ù: 'y', ü: 'y|ɥ',
-    b: 'b|p|', c: 'k|s|g|', ç: 's', d: 'd|', f: 'f|', g: 'g|ʒ|', h: '', k: 'k', l: 'l|j|',
+    b: 'b|p|', c: 'k|s|g|', ç: 's', d: 'd|t|', f: 'f|', g: 'g|ʒ|', h: '', k: 'k', l: 'l|j|',
     m: 'm|', n: 'n|', p: 'p|', q: 'k', r: 'ʁ|', s: 's|z|', t: 't|s|', v: 'v', w: 'w|v',
     x: 'ks|gz|s|z|', z: 'z|', œ: 'œ|e|ɛ', æ: 'e',
     eau: 'o', au: 'o|ɔ', eu: 'ø|œ|y', eû: 'ø|y', œu: 'œ|ø', ou: 'u|w', où: 'u', oû: 'u',
@@ -35,6 +35,12 @@ const preferred = {
     // or ambiguous in the compiled lexicon.
     sophie:'sɔfi', jacques:'ʒak', camille:'kamij', dupont:'dypɔ̃', antoine:'ɑ̃twan', moreau:'mɔʁo',
     incluent:'ɛ̃kly', recontacterons:'ʁəkɔ̃taktəʁɔ̃', montréal:'mɔ̃ʁeal',
+    // Three illustrated conversations and six listening scripts.
+    tourner:'tuʁne', travaillent:'tʁavaj', lille:'lil', repart:'ʁəpaʁ', brillera:'bʁijəʁa',
+    pleuvra:'pløvʁa', neigera:'nɛʒəʁa', privilégie:'pʁivileʒi', moderniser:'mɔdɛʁnize', bœuf:'bœf',
+    buts:'byt', mène:'mɛn', bord:'bɔʁ', fleuve:'flœv', restaure:'ʁɛstɔʁ', anciennes:'ɑ̃sjɛn',
+    scellée:'sele', visiteur:'vizitœʁ', découverte:'dekuvɛʁt', surprenante:'syʁpʁənɑ̃t',
+    disparu:'dispaʁy', invité:'ɛ̃vite',
     // The earlier story, short texts and vocabulary examples.
     suffisent:'syfiz', esprit:'ɛspʁi', feux:'fø', jeux:'ʒø', cosette:'kozɛt', jean:'ʒɑ̃', valjean:'valʒɑ̃',
     marius:'maʁjys', noms:'nɔ̃', cités:'site', unesco:'ynɛsko', inscrit:'ɛ̃skʁi', culturel:'kyltyʁɛl',
@@ -134,7 +140,7 @@ function estimate(word) {
 // Within a hyphenated form, the usual isolated word can lose a
 // schwa or gain a linking consonant. Preserve the letter that supplies it.
 function compoundForm(word, before, after, base) {
-    if (after && /^(?:il|ils|elle|elles|on|être)$/.test(after) && /t$/.test(word)) {
+    if (after && /^(?:il|ils|elle|elles|on|être)$/.test(after) && /(?:t|.d)$/.test(word)) {
         if (base && !base.endsWith('t')) return base + 't';
     }
     if (word === 'champs' && after === 'élysées') return 'ʃɑ̃z';

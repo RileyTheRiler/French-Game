@@ -1,3 +1,6 @@
+import { sceneLines } from './scene.js';
+import { VIDEO_CONTENT } from './videoContent.js';
+import { MEDIA_CLIPS } from './mediaClips.js';
 import { ACCENT_CHARACTERS, TRACE_WORDS } from './tracing.js';
 // Used by the offline generator and coverage checks. Keep the individual
 // French activities lazy-loaded at runtime.
@@ -36,6 +39,8 @@ export function collectionLines() {
         )
     ].filter(Boolean);
 }
+
+export const immersionLines = () => sceneLines([...VIDEO_CONTENT, ...MEDIA_CLIPS]);
 
 export function tracingLines() {
     return [...ACCENT_CHARACTERS.map((item) => item.example), ...TRACE_WORDS.map((item) => item.word)];

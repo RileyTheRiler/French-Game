@@ -1,4 +1,4 @@
-import { collectionLines, tracingLines } from '../data/collectionLines';
+import { collectionLines, tracingLines, immersionLines } from '../data/collectionLines';
 import { DICTATION_SENTENCES } from '../data/dictationSentences';
 import { regionalLines } from '../data/regionData';
 import { survivalLines } from '../data/survivalScenarios';
@@ -21,7 +21,7 @@ describe('in-course sound coverage', () => {
                 ...(!card.options || card.targetOptions ? [card.answer,...(card.also??[])] : []),
                 ...(card.paths?.flatMap(path=>path.slice(0,2)) ?? [])
             ]);
-            if(lang==='fr') text.push(...collectionLines(),...tracingLines(),...DICTATION_SENTENCES.map(item=>item.text),...regionalLines(),...survivalLines(),...freeChatLines());
+            if(lang==='fr') text.push(...collectionLines(),...tracingLines(),...immersionLines(),...DICTATION_SENTENCES.map(item=>item.text),...regionalLines(),...survivalLines(),...freeChatLines());
             text.push(...birdLines(lang),...signs[lang],...townLines(lang), ...errands.flatMap(task=>task[lang]));
             const words = new Set(text.filter(Boolean).flatMap(line=>line.normalize('NFC').match(wordPattern) ?? []));
             const issues = [];
@@ -71,6 +71,10 @@ describe('in-course sound coverage', () => {
         expect(result.parts.at(-1).sounds).toEqual([]);
         expect(result.muted).toBe(true);
         expect(analyzeWord(word,'fr').ipa).toBe(alone);
+    });
+    it('distinguishes verb inversion from elision before an infinitive',()=>{
+        expect(analyzeWord('prend-il','fr').ipa).toBe('pʁɑ̃til');
+        expect(analyzeWord('d’être','fr').ipa).toBe('dɛtʁ');
     });
     it('keeps the next word intact and never joins across punctuation or a word fragment',()=>{
         const words=phraseTokens('Vous intéresse-t-elle ? Les, amis. On y va.');
