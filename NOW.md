@@ -9,3 +9,7 @@ The checkout at `728e0a4` could not compile. On `recovery/lingolift`, Vite build
 3. Validate mobile, desktop, offline use and Vercel.
 
 See [ROADMAP.md](ROADMAP.md), [TEST_REPORT.md](TEST_REPORT.md) and [DECISIONS.md](DECISIONS.md).
+
+## Bilingual practice branch
+
+The recovered French build passed Vercel preview. Word inspection, separate progress models and check-in content are now in place. Current work covers the illustrated world and a shared bilingual course player. Production is still on the earlier main branch.
