@@ -1,0 +1,102 @@
+import { useEffect, useRef, useState } from 'react';
+import { ArrowRight, Check, Hand, Map, KeyRound } from 'lucide-react';
+import { useLearner } from '../useLearner';
+import { record, shuffle } from '../model';
+import { Line, Listen } from '../Elements';
+import { Character } from './Avatar';
+import { Prop } from './Props';
+import Room from './Room';
+
+function round(first, profile) {
+    const priority = card => {
+        const r = profile.records[card.id];
+        return r ? Number(r.solved) * 1e16 + r.last : 0;
+    };
+    const target = [...first].sort((a, b) => priority(a) - priority(b))[0];
+    const others = shuffle(first.filter(item => item.id !== target.id)).slice(0, 2);
+    return { target, choices: shuffle([...others, target]) };
+}
+
+export default function Nursery({ goOut }) {
+    const { lang, course, profile, update } = useLearner();
+    const [{ target, choices }, setRound] = useState(() => round(course.first, profile));
+    const [picked, setPicked] = useState(null);
+    const [position, setPosition] = useState(50);
+    const [facing, setFacing] = useState(1);
+    const [moving, setMoving] = useState(false);
+    const [grew, setGrew] = useState(false);
+    const timer = useRef();
+    const buttons = useRef([]);
+    const next = useRef();
+    const correct = target === picked;
+
+    function choose(item, index) {
+        if (picked) return;
+        const x = [21, 50, 79][index];
+        setFacing(x < position ? -1 : 1);
+        setPosition(x);
+        setPicked(item);
+        setMoving(true);
+        clearTimeout(timer.current);
+        timer.current = setTimeout(() => setMoving(false), 540);
+        const updated = update(p => record(p, target, { correct: item === target }));
+        setGrew(profile.highest === 0 && updated.highest > 0);
+    }
+
+    function another() {
+        setPicked(null);
+        setRound(round(course.first, profile));
+        setGrew(false);
+        setPosition(50);
+        setFacing(1);
+        requestAnimationFrame(() => buttons.current[0]?.focus({ preventScroll: true }));
+    }
+
+    useEffect(() => {
+        if (picked) next.current?.focus({ preventScroll: true });
+        function shortcut(event) {
+            if (event.altKey || event.metaKey || event.ctrlKey || event.repeat ||
+                event.target.closest?.('input,select,textarea,dialog,[role="dialog"]')) return;
+            if (['1','2','3'].includes(event.key) && !picked) buttons.current[Number(event.key)-1]?.click();
+        }
+        document.addEventListener('keydown', shortcut);
+        return () => document.removeEventListener('keydown', shortcut);
+    }, [picked]);
+    useEffect(() => () => clearTimeout(timer.current), []);
+
+    return <section aria-label="First words game" className="ll-room">
+        <div className="ll-playroom">
+            <Room lang={lang} />
+            <div className="ll-bubble">
+                <Listen key={target.id} compact text={target.answer}/>
+                <div aria-live="polite">Find <strong><Line>{target.answer}</Line></strong></div>
+            </div>
+            <div className="ll-toys">
+                {choices.map((item, i) => <button key={item.object} type="button"
+                    className="ll-toy" aria-label={item.meaning} aria-keyshortcuts={String(i+1)}
+                    data-result={picked && (item === target ? 'correct' : item === picked ? 'incorrect' : 'other')}
+                    disabled={Boolean(picked)} onClick={() => choose(item, i)} ref={node => { buttons.current[i] = node; }}>
+                    <Prop name={item.object} />
+                    <span>{picked && item === target ? <Check size={16}/> : i+1}</span>
+                </button>)}
+            </div>
+            <div className="ll-crawler" style={{ left: position + '%' }}>
+                <Character stage={0} facing={facing} moving={moving}/>
+            </div>
+        </div>
+        <div className={'ll-room-feedback' + (picked ? ' picked' : '')}>
+            {!picked ? <><Hand size={19}/><span>Tap a picture to crawl to it<span className="ll-keys"> or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span>.</span></> : <>
+                <div role="status">
+                    {grew ? <><strong>First steps!</strong> You can walk to the bakery.</> :
+                        <><strong>{correct ? (lang === 'fr' ? 'Bravo!' : '¡Muy bien!') : 'Look again.'}</strong>{' '}
+                            {!correct && <>That’s <Line>{picked.answer}</Line>. </>}
+                            <Line>{target.answer}</Line> = {target.meaning}.</>}
+                </div>
+                <button ref={next} className="ll-btn" type="button" onClick={grew ? goOut : another}>
+                    {grew ? <>Go outside <Map size={18}/></> : <>Next <ArrowRight size={18}/></>}
+                </button>
+            </>}
+            {profile.highest > 0 && !picked && <button className="ll-link" type="button" onClick={goOut}><KeyRound size={16}/> Go outside</button>}
+        </div>
+    </section>;
+}

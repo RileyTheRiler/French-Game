@@ -1,0 +1,43 @@
+.ll-street-wrap { display:grid; gap:20px; min-width:0 }
+.ll-street-view { position:relative; isolation:isolate; overflow:hidden; background:linear-gradient(#94d4ed,#fdf1ca 80%); height:clamp(305px,31vw,399px) }
+.ll-clouds { position:absolute; inset:0; background:radial-gradient(ellipse at 30% 10%,#fff9dc 0 6%,transparent 6.5%),radial-gradient(ellipse at 22% 15%,#fff9dc 0 9%,transparent 9.5%),radial-gradient(circle at 84% 16%,#ffdfa2 0 34px,transparent 35px) }
+.ll-blocks { display:flex; position:absolute; left:50%; bottom:0; width:max-content; height:93%; transition-property:transform; transition-timing-function:ease-in-out }
+.ll-building { flex:none; height:100%; width:auto; aspect-ratio:460/380; margin-right:-.5px }
+.ll-route { position:absolute; top:4%; left:3%; padding:6px 15px; border-radius:30px; background:#fffdefed; font-size:.84rem; font-weight:800; box-shadow:var(--ll-shadow) }
+.ll-road { position:absolute; inset:40% 0 0; cursor:crosshair; user-select:none }
+.ll-walker { position:absolute; bottom:5%; transition:left .42s ease-in-out; transform:translateX(-50%); width:107px; pointer-events:none }
+.ll-walker>.character { width:100% }
+.ll-walker>div { position:absolute; width:150%; bottom:-1%; left:-25% }
+.ll-walker>span { position:absolute; display:grid; place-items:center; top:36%; right:2%; padding:7px; background:#fff1c7; border:2px solid #ac7146; border-radius:12px; color:#864615 }
+.ll-walker.with-tram,.ll-walker.with-car { bottom:17%; width:97px }
+.ll-walker.with-tram>div,.ll-walker.with-car>div { bottom:-19%; width:188%; left:-44% }
+.ll-walker.with-bike { bottom:12%; width:102px }
+.ll-walker.with-bike>div { bottom:-17%; width:139%; left:-19% }
+.ll-walker.with-bike .character { transform:rotate(6deg) }
+.ll-stops { display:flex; align-items:center; justify-content:space-between; gap:5px; padding:16px 20px 4px; font-size:.89rem }
+.ll-stops .ll-btn { min-width:22% }
+.ll-stops .ll-btn:disabled { opacity:.6 }
+.ll-dest { display:flex; justify-content:center; align-items:center; gap:10px; font-weight:730; margin:4px 12px }
+.ll-dest select { border:1px solid #bad1c7; border-radius:14px; padding:8px 18px; min-height:44px }
+.ll-walk-tip { text-align:center; padding:6px 15px 15px; font-size:.82rem }
+.ll-local { display:grid; grid-template-columns:1fr 1fr; gap:14px }
+.ll-local-title { grid-column:1/-1; margin:3px 0 8px }
+.ll-local-title h2 { margin-top:6px; font-size:1.65rem }
+.ll-unit-link { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:19px; background:var(--ll-paper); border-radius:18px; box-shadow:var(--ll-shadow); border:1px solid var(--ll-border) }
+.ll-unit-link:hover { transform:translateY(-2px); border-color:var(--ll-teal) }
+.ll-unit-link p { color:var(--ll-muted); font-size:.88rem; margin-top:4px }
+.ll-unit-link>svg { color:#337c6b; width:20px }
+.ll-done { background:#d3f2e1; color:#135c49; border-radius:50%; padding:7px }
+.ll-parcel { border-radius:20px; background:#fff0cd; padding:18px 24px; display:grid; gap:9px; font-size:.94rem }
+.ll-parcel>.ll-row>p { flex:1 0 65%; font-size:1.12rem; font-weight:700 }
+.ll-parcel>.ll-row:first-child>svg { color:#9c541d }
+@media(max-width:580px) {
+  .ll-street-view { height:268px }
+  .ll-walker { width:84px }
+  .ll-walker.with-bike,.ll-walker.with-car,.ll-walker.with-tram { width:76px }
+  .ll-route { top:3%; font-size:.73rem; padding:4px 10px }
+  .ll-stops { padding:10px 9px 2px; font-size:.8rem }
+  .ll-stops .ll-btn,.ll-stops .ll-link { padding:9px; gap:6px; font-size:.79rem; min-height:44px }
+  .ll-local { grid-template-columns:1fr; gap:10px }
+  .ll-parcel { padding:17px; font-size:.86rem }
+}

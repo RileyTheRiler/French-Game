@@ -10,3 +10,4 @@
 - Replaced simulated audio scoring in Listen & Repeat with a local recorder, playback and self-check. Speech now respects the requested language.
 - Constrained the French sentence builder, cloze and error games to solvable examples across all 30 original templates. Added generator tests for articles, punctuation and answer reconstruction.
 - Added word-level IPA panels, letter groups, stress and silent-letter cues, sound tips, keyboard access, and slow/normal device speech. Bundled font files locally.
+- Added eight illustrated first words, a seven-stage character, two neighbourhoods, keyboard and touch travel, and six delivery errands per language. Story progression is independent of free practice.
