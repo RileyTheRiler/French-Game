@@ -109,6 +109,14 @@ test('optional course packs can be saved, verified and used offline',async({page
     await page.getByText('The metro strike',{exact:true}).click();
     await page.getByRole('button',{name:'Listen to scene'}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await page.goto('/culture-map');
+    await page.getByRole('button',{name:'Visit Paris'}).click();
+    await page.getByRole('button',{name:'Cuisine'}).click();
+    await page.getByRole('button',{name:'Listen to le jambon'}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await page.goto('/game/dictation');
+    await page.getByRole('button',{name:'Listen slowly'}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
     await page.goto('/game/voice-call');
     await page.getByRole('button',{name:'Listen slowly'}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);

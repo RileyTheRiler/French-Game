@@ -115,3 +115,30 @@ test('French text chat, keyboard entry and review',async({page})=>{
     await expect(page.getByRole('heading',{name:'Topics spotted'})).toBeVisible();
     await fits(page);
 });
+
+test('play a French challenge and revisit the regional, memory and dictation controls',async({page})=>{
+    await page.goto('/survival-challenge');
+    await press(button(page,'Untimed'));
+    await press(page.getByText('The metro strike',{exact:true}));
+    for (const line of ['Excusez-moi','Y a-t-il','Merci beaucoup']) {
+        await press(page.getByRole('group',{name:'Responses'}).getByRole('button').filter({hasText:line}));
+    }
+    await expect(page.getByRole('heading',{name:'Mission complete!'})).toBeVisible();
+    await fits(page);
+    await page.goto('/culture-map');
+    await press(button(page,'Visit Paris'));
+    await press(button(page,'Cuisine'));
+    await press(button(page,'Mark reviewed Croque-monsieur'));
+    await expect(button(page,'Reviewed Croque-monsieur')).toBeDisabled();
+    await fits(page);
+    await page.goto('/game/memory-match');
+    await press(button(page,'Face-down card 1'));
+    await expect(page.getByRole('button',{name:/Face-down card/})).toHaveCount(11);
+    await fits(page);
+    await page.goto('/game/dictation');
+    await press(button(page,'Reveal sentence'));
+    await expect(page.getByRole('heading',{name:'Guided practice'})).toBeVisible();
+    await press(button(page,'Try again'));
+    await expect(page.getByRole('textbox')).toBeEditable();
+    await fits(page);
+});
