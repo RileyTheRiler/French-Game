@@ -115,12 +115,15 @@ export function practicePlan(course, profile, mode, unitId) {
 export function recommendation(course, profile) {
     const due = dueItems(profile, course.reviewBank).length;
     if (due) return { mode: 'review', copy: `${due} due for review. Try retrieving them before checking.` };
-    const recurring = needsWork(profile, course.reviewBank).filter(item => profile.records[item.id].misses >= 2);
+    const recurring = needsWork(profile, course.reviewBank).filter(item => {
+        const entry = profile.records[item.id];
+        return entry.misses >= 2 && entry.latest === 'missed';
+    });
     if (recurring.length) return { mode: 'errors', copy: 'Revisit the items you missed more than once.' };
     const weak = skillEvidence(profile).find(s => s.attempts >= 2 && s.accuracy < 0.7);
     if (weak) {
         const item = course.bank.find(card => card.skill === weak.skill && card.level === profile.level);
-        if (item) return { mode: item.kind, copy: `You recalled ${weak.correct} of ${weak.attempts} recent answers in this skill.` };
+        if (item) return { mode: item.kind, copy: `You got ${weak.correct} of ${weak.attempts} recent items right in this skill.` };
     }
     const { level, stretch, support } = adapt(profile);
     return { mode: 'mixed', copy: stretch ? `Ready for a stretch? Try a mix at ${level}.` :

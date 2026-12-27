@@ -44,7 +44,7 @@
 
 - [x] P0 · Repair the mobile timed mode check and keep grammar explanations readable while opening.
 - [ ] P1 · Map learning claims to evidence and name the parts that still need a learner study.
-- [ ] P1 · Separate answers chosen from options, independent production and delayed performance.
+- [x] P1 · Separate answers chosen from options, independent production and delayed performance.
 - [ ] P1 · Give learners a way to try familiar language in another situation.
 - [ ] P2 · Check retention and transfer on an unseen task with consenting learners.
 
@@ -55,3 +55,4 @@
 - [x] Phoneme and spelling inspection by hover, tap or keyboard.
 - [x] Offline PWA shell, bilingual starter audio and optional local voice packs.
 - [x] Browser coverage of each activity, language switching, layouts, accessibility, audio and offline play.
+- [ ] P1 · Replace French collection fluency projections, default skill estimates and unsupported retention percentages with observable practice history.

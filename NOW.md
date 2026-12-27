@@ -21,3 +21,7 @@ The live-site check runs against the public address and verifies the revision in
 Check speech, installation, recording and interrupted playback on physical iOS and Android devices. Arrange independent review of both languages, including dialect choices and the leap from guided listening to unscripted speech. Streaks and cross-device sessions are deferred. Learners can play without signing up.
 
 [Backlog](ROADMAP.md) · [Narrative research](docs/NARRATIVE.md) · [Change log](CHANGELOG.md) · [Decisions](DECISIONS.md)
+
+## Reading your results
+
+In **Progress**, see first attempts and later answers on different cards per skill. Open **After a day** to see how you did when the same card came due in Spaced review, split by choosing, arranging and typing. Early retries let you correct mistakes while keeping the next reminder. An empty section means no qualifying reviews yet.

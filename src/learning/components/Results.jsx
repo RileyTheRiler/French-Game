@@ -64,7 +64,7 @@ export function Summary({ results, startStage, retry, restart }) {
         {independent.length>0 &&
             <p><strong>{correct.length} of {independent.length}</strong> independent answers correct.</p>}
         {independent.length<results.length && <p>{results.length-independent.length} guided or self-assessed.</p>}
-        <p className="ll-subtle">Cards you recalled will return at longer intervals. Missed cards return in 10 minutes, guided cards in 30 minutes.</p>
+        <p className="ll-subtle">An early retry keeps your next check in place. Missed cards return in 10 minutes. Guided cards return within 30 minutes.</p>
         <div className="ll-row">
             {repeats.length>0 && <button type="button" className="ll-btn" onClick={() => retry(repeats)}><RefreshCw size={18}/> Retry {repeats.length}</button>}
             <Link className={'ll-btn'+(grew ? '' : ' secondary')} to="/"><Compass size={18}/> {grew ? 'Explore '+stage.place.toLowerCase() : 'My world'}</Link>

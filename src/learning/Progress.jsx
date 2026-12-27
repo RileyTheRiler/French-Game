@@ -1,10 +1,31 @@
 import { Link } from 'react-router-dom';
 import { ChartNoAxesColumn, ChevronRight, MapPin, Milestone, TimerReset } from 'lucide-react';
 import { growth, needsWork, dueItems, skills, skillEvidence, stages, modes } from './model';
+import { laterReviews, responseFormats } from './practiceEvidence';
 import { useLearner } from './useLearner';
 import { LevelSelector, Line, Suggestion } from './Elements';
 import { Character } from './world/Avatar';
 import './library.css';
+
+function DelayedChecks({ profile }) {
+    const rows = laterReviews(profile);
+    return <section className="ll-panel ll-later" aria-labelledby="later-heading">
+        <h2 id="later-heading">After a day</h2>
+        <p className="ll-subtle">Due cards you tried in Spaced review at {profile.level}, at least 24 hours after your last attempt on that card.</p>
+        {rows.length ? rows.map(row => <div key={row.format} className="ll-later-row">
+            <strong>{responseFormats[row.format]}</strong>
+            <p>{row.correct} correct · {row.missed} missed
+                {row.guided > 0 && <> · {row.guided} with help</>}
+                {row.compare > 0 && <> · {row.compare} to compare</>}</p>
+        </div>) : <p className="ll-empty">No reviews after a full day yet. Come back when a card is due and try it before looking at the answer.</p>}
+        <details className="ll-counts">
+            <summary>How we count reviews</summary>
+            <p>These are results on familiar cards. The words can appear in other activities, and a story can take a different path.</p>
+            <p>Hints, transcripts and revealed answers count as help. Writing we can’t match is left for you to compare. Neither counts as correct or missed.</p>
+            <p>We keep the last 100 qualifying reviews for this language. The one-day gap is a reporting rule. Older saves without review details don’t add results here.</p>
+        </details>
+    </section>;
+}
 
 export default function Progress() {
     const { language, profile, course, lang, installation } = useLearner();
@@ -24,17 +45,23 @@ export default function Progress() {
             <div className="ll-stack">
                 <section className="ll-panel">
                     <h2>{profile.level} skills</h2>
-                    <p className="ll-subtle">Correct answers in your last 12 independent attempts per skill, drawn from up to 100 recent answers.</p>
+                    <p className="ll-subtle">Up to 12 different cards per skill. We use your first answer or a later answer after a day, without hints.</p>
                     {evidence.length ? evidence.map(s => <div className="ll-skill" key={s.skill}>
                         <div className="ll-row ll-spread"><strong>{skills[s.skill]}</strong>
                             <span>{s.correct} of {s.attempts} correct</span></div>
                         <meter min="0" max={s.attempts} value={s.correct} aria-label={skills[s.skill]}/>
-                    </div>) : <p className="ll-empty">Complete a few activities at {profile.level} to see where you’re confident and what to revisit.</p>}
-                    <p className="ll-subtle">{guided} guided attempts, including hints and self-assessed speaking, are recorded separately.</p>
+                    </div>) : <p className="ll-empty">Try a few cards at {profile.level} without help to see your results here.</p>}
+                    <p className="ll-subtle">{guided} unscored attempts at {profile.level}, including help, writing to compare and self-assessed speaking.</p>
+                    <details className="ll-counts">
+                        <summary>Which answers count?</summary>
+                        <p>We look at the latest 100 scored attempts in this language after leaving out same-card retries within 24 hours and use the most recent one per card. Older saves may include quick retries.</p>
+                        <p>Your practice level helps you choose tasks. These scores describe those tasks and can’t measure your overall proficiency.</p>
+                    </details>
                 </section>
+                <DelayedChecks profile={profile}/>
                 <section className="ll-panel">
                     <h2>What to revisit</h2>
-                    <p className="ll-subtle">Missed items from all levels stay here until you retrieve them twice in a row.</p>
+                    <p className="ll-subtle">A missed card stays here until you answer it correctly without help, at least a day after your last try. Cards from all levels appear here.</p>
                     {weak.slice(0,5).map(item => {
                         const record = profile.records[item.id];
                         return <div key={item.id} className="ll-weak">

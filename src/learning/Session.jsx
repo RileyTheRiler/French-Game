@@ -73,7 +73,7 @@ function Round({ mode, unit, restart }) {
     function finish(answer) {
         if (result) return;
         update(p => {
-            const changed = record(p, answer.item, answer);
+            const changed = record(p, answer.item, { ...answer, review: mode === 'review' });
             if (step+1!==queue.length) return changed;
             const completed = unit ? { ...changed.completed, [unit.id]:Date.now() } : changed.completed;
             return { ...changed, completed, sessions:changed.sessions+1 };

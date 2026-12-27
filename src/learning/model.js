@@ -1,4 +1,5 @@
-import { calculateNextReview } from '../utils/srs.js';
+import { distinctEvidence, responseFormat, reviewSchedule, timingOf, unresolved } from './practiceEvidence.js';
+export { DAY } from './practiceEvidence.js';
 
 export const languages = {
     fr: { name: 'French', local: 'Français', voice: 'fr-FR', city: 'Bellevue' },
@@ -36,7 +37,6 @@ export const modes = {
     fix: ['Spot & repair', 'Rewrite the mistake.'],
     everyday: ['Everyday writing', 'Write a practical message.'],
 };
-export const DAY = 86400000;
 export const initialProfile = () => ({
     version: 1, placement: null, level: 'A1', records: {}, recent: [], visits: {}, saved: [],
     journeys: {}, position: 0, highest: 0, completed: {}, sessions: 0
@@ -85,15 +85,17 @@ export function place(profile, level, details, now = Date.now()) {
 // transcript or self-assessment keeps the item in practice without grading it.
 export function record(profile, item, result, now = Date.now()) {
     const { id, unit, level, kind, skill } = item;
-    const previous = profile.records[id] || {
+    const prior = profile.records[id];
+    const previous = prior || {
         unit, level, kind, skill, attempts: 0, correct: 0, misses: 0, assisted: 0, streak: 0, lapses: 0
     };
     const independent = !result.assisted && typeof result.correct === 'boolean' && kind !== 'speak';
     const success = independent && result.correct;
     const error = independent && !result.correct;
-    const grade = success ? 4 : error ? 1 : 2;
-    const srs = calculateNextReview(previous.srs, grade, { now });
-    if (!success) srs.dueDate = now + (error ? 10 : 30) * 60000;
+    const timing = timingOf(prior, now);
+    const latest = success ? 'correct' : error ? 'missed' : 'guided';
+    const srs = reviewSchedule(prior, latest, now);
+    const dueReview = result.review === true && prior?.srs?.dueDate <= now;
     const entry = {
         ...previous, last: now, srs,
         attempts: previous.attempts + Number(independent),
@@ -103,16 +105,29 @@ export function record(profile, item, result, now = Date.now()) {
         streak: success ? previous.streak + 1 : 0,
         lapses: previous.lapses + Number(error && Boolean(previous.streak)),
         solved: Boolean(previous.solved || success),
-        latest: success ? 'recalled' : error ? 'missed' : 'guided'
+        revisit: error || (unresolved(prior) && !(success && timing === 'later')),
+        latest
     };
-    const recent = independent ? [{ id, skill, level, correct: success, date: now }, ...profile.recent].slice(0, 100) : profile.recent;
-    return advance({ ...profile, records: { ...profile.records, [id]: entry }, recent });
+    // A quick retry still counts as practice. It cannot replace the first attempt
+    // or push other observations out of the window used to choose difficulty.
+    const observation = { id, skill, level, correct: success, date: now, timing };
+    const recent = independent && timing !== 'repeat'
+        ? [observation, ...profile.recent].slice(0, 100) : profile.recent;
+    const updated = { ...profile, records: { ...profile.records, [id]: entry }, recent };
+    const format = responseFormat(kind);
+    if (dueReview && timing === 'later' && format) {
+        // Count help and unrecognised writing separately so they do not
+        // disappear from the report or get treated as incorrect answers.
+        const outcome = result.reason === 'compare' ? 'compare' : latest;
+        updated.reviewChecks = [{ level, format, outcome }, ...(profile.reviewChecks ?? [])].slice(0, 100);
+    }
+    return advance(updated);
 }
 
 export function skillEvidence(profile, level = profile.level) {
     const stats = {};
-    for (const item of profile.recent) {
-        if (item.level !== level || !skills[item.skill]) continue;
+    for (const item of distinctEvidence(profile, level)) {
+        if (!skills[item.skill]) continue;
         const stat = stats[item.skill] ??= { skill: item.skill, attempts: 0, correct: 0 };
         if (stat.attempts >= 12) continue;
         stat.attempts++;
@@ -129,22 +144,18 @@ export function dueItems(profile, bank, now = Date.now()) {
 }
 
 export function needsWork(profile, bank) {
-    return bank.filter(item => {
-        const r = profile.records[item.id];
-        return r && r.misses > 0 && r.streak < 2;
-    }).sort((a, b) => profile.records[b.id].misses - profile.records[a.id].misses);
+    return bank.filter(item => unresolved(profile.records[item.id])).sort((a, b) => profile.records[b.id].misses - profile.records[a.id].misses);
 }
 
 // Increase challenge only after broad, independent retrieval. This changes
 // the next mixed session, not the learner's selected course or placement.
 export function adapt(profile) {
     const level = profile.level;
-    const last = profile.recent.filter(item => item.level === level && item.skill !== 'speaking').slice(0, 12);
-    const distinct = [...new Map(last.map(item => [item.id, item])).values()];
+    const last = distinctEvidence(profile, level).filter(item => item.skill !== 'speaking').slice(0, 12);
     const accuracy = last.filter(item => item.correct).length / (last.length || 1);
     const current = levels.indexOf(level);
-    if (distinct.length >= 5 && accuracy < 0.5) return { level: levels[Math.max(0, current - 1)], support: true };
-    if (distinct.length >= 9 && accuracy >= 0.85 && new Set(last.map(item => item.skill)).size >= 3) {
+    if (last.length >= 5 && accuracy < 0.5) return { level: levels[Math.max(0, current - 1)], support: true };
+    if (last.length >= 9 && accuracy >= 0.85 && new Set(last.map(item => item.skill)).size >= 3) {
         return { level: levels[Math.min(levels.length - 1, current + 1)], stretch: true };
     }
     return { level };
@@ -165,7 +176,8 @@ export function mixedQueue(profile, bank, now = Date.now(), random = Math.random
     const weak = skillEvidence(profile).find(row => row.accuracy < 0.8)?.skill;
     const candidates = shuffle(bank.filter(item => item.level === level && item.kind !== 'speak' && !item.episode), random);
     const fresh = candidates.filter(item => !profile.records[item.id]);
-    const sorted = [...due.slice(0, 3), ...needsWork(profile, bank).slice(0, 2),
+    const missed = needsWork(profile, bank).filter(item => profile.records[item.id].latest === 'missed');
+    const sorted = [...due.slice(0, 3), ...missed.slice(0, 2),
         ...fresh.filter(item => item.skill === weak).slice(0, 2), ...fresh, ...candidates];
     const queue = [];
     const seen = new Set();

@@ -286,3 +286,7 @@ Vercel marked preview 8882368482 and Production 8882384479 successful for `1983d
 - [Run 52157381611](https://github.com/RileyTheRiler/French-Game/actions/runs/52157381611) for `eb10714` passed lint and unit tests. Of the Chromium browser checks, 285 passed directly, one passed on retry and one failed. The later workflow steps were skipped. Vercel reported successful deployment 8886752948 independently.
 - The 360 px phone test expected the obsolete name “Toggle Challenge mode”. It now checks the full visible area of both labels, switches to untimed play and back and verifies the clock in each mode. The intermittent grammar failure was a 3.71 to 1 contrast reading while text faded in. Kept the text opaque and respected reduced motion.
 - On the new cloud computer the saved setup installed 596 packages with Node 20.20.2 and npm 10.9.11. Both targeted tests passed three consecutive times in system Chromium. Targeted lint passed.
+
+## Review timing and response formats
+
+Local checks passed for the 30 model and course tests and 8 additional timing, scoring and compatibility tests. Six focused Chromium scenarios passed in both languages, including the French desktop and 320 px Spanish review flows with expanded reporting details and automated WCAG checks. The browser clock advanced one day in the test. This verifies the calculation, with no evidence about a learner's memory from a simulated delay.

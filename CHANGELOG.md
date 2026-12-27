@@ -121,3 +121,8 @@
 ## French accessibility follow-up
 
 - Keep grammar explanations readable while their panel opens. Check both timer modes on a phone and the return to the bilingual game.
+
+## Practice evidence
+
+- Keep early retries from moving a bilingual card straight to a much longer interval. Leave misses in the revisit list until a correct answer after a full day. Hints generate a reminder without lowering the ease factor.
+- Separate the results of choosing, arranging and typing on delayed reviews. Keep both guided attempts and alternative translations visible. Use different cards when suggesting difficulty, so rapid repeats cannot inflate the evidence.

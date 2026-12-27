@@ -60,10 +60,16 @@ it('uses failed retrieval for quick review and intervals for later retention', (
     expect(dueItems(profile, [card], now)).toEqual([]);
     expect(dueItems(profile, [card], now + 600000)).toEqual([card]);
     attempt(card);
-    expect(profile.records[card.id].srs.dueDate).toBe(now + DAY);
-    expect(needsWork(profile, [card])).toHaveLength(1);
     attempt(card);
-    expect(profile.records[card.id].srs.dueDate).toBe(now + 6 * DAY);
+    expect(profile.records[card.id].srs.dueDate).toBe(now + 600000);
+    expect(needsWork(profile, [card])).toHaveLength(1);
+    const review = now + 11 * 60000;
+    profile = record(profile, card, {correct:true, review:true}, review);
+    profile = record(profile, card, {correct:true}, review);
+    expect(profile.records[card.id].srs.dueDate).toBe(review + DAY);
+    expect(needsWork(profile, [card])).toHaveLength(1);
+    profile = record(profile, card, {correct:true, review:true}, review + DAY);
+    expect(profile.records[card.id].srs.dueDate).toBe(review + 7 * DAY);
     expect(needsWork(profile, [card])).toHaveLength(0);
 });
 it('adapts across skills while interleaving due items without duplicates', () => {

@@ -96,3 +96,10 @@
 .ll-offline a { text-decoration:underline; font-weight:750 }
 .ll-offline>div+div { flex:none; max-width:270px }
 @media(max-width:800px) { .ll-offline { align-items:start; flex-direction:column } }
+
+.ll-counts { margin-top:14px; color:var(--ll-muted); font-size:.91rem }
+.ll-counts summary { color:var(--ll-teal); cursor:pointer; padding:12px 0; font-weight:750 }
+.ll-counts summary:hover { text-decoration:underline }
+.ll-counts p+p { margin-top:10px }
+.ll-later-row { padding:15px 0; border-top:1px solid var(--ll-border) }
+.ll-later-row p { margin-top:4px; color:#365a4f; font-size:.93rem }

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { courses, followStory, placementCards, practicePlan, recommendation, sentenceWords } from './course';
 import { initialProfile, checkAnswer, normalize, levels, record, growth, modes, place, DAY } from './model';
 
@@ -99,14 +99,21 @@ for (const [lang,course] of Object.entries(courses)) {
         it('recommends recurring errors before normal practice and due cards after a delay',()=>{
             const card = course.bank[0];
             let p = initialProfile();
-            for(let n=0;n<2;n++) p = record(p,card,{correct:false});
-            expect(recommendation(course,p).mode).toBe('errors');
-            expect(practicePlan(course,p,'errors')).toEqual([card]);
-            p=record(p,card,{correct:true},Date.now()-2*DAY);
-            expect(recommendation(course,p).mode).toBe('review');
-            expect(practicePlan(course,p,'review')).toEqual([card]);
-            p=record(p,card,{correct:true});
-            expect(practicePlan(course,p,'errors')).toEqual([]);
+            vi.useFakeTimers();
+            try {
+                for(let n=0;n<2;n++) p = record(p,card,{correct:false});
+                expect(recommendation(course,p).mode).toBe('errors');
+                expect(practicePlan(course,p,'errors')).toEqual([card]);
+                p=record(p,card,{correct:true});
+                expect(recommendation(course,p).mode).not.toBe('errors');
+                vi.setSystemTime(Date.now()+DAY);
+                expect(recommendation(course,p).mode).toBe('review');
+                expect(practicePlan(course,p,'review')).toEqual([card]);
+                p=record(p,card,{correct:true,review:true});
+                expect(practicePlan(course,p,'errors')).toEqual([]);
+            } finally {
+                vi.useRealTimers();
+            }
         });
     });
 }
