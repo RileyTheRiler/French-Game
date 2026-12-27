@@ -1,223 +1,260 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Timer, Trophy, RotateCcw, Sparkles } from 'lucide-react';
+import { motion as Motion, useReducedMotion } from 'framer-motion';
+import { Check, Trophy, RotateCcw, Sparkles } from 'lucide-react';
+import confetti from 'canvas-confetti';
 import { useProgress } from '../context/ProgressContext';
 import { useVocabulary } from '../context/VocabularyContext';
 import { GameLayout } from '../components/layout/GameLayout';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
+import FrenchAudioButton from '../components/FrenchAudioButton';
 import SoundManager from '../utils/SoundManager';
-import confetti from 'canvas-confetti';
-import { speak } from '../utils/audio';
+import { vocabularyList } from '../data/vocabulary';
+import { playExample, stopExample } from '../learning/courseAudio';
+import Words from '../pronunciation/Words';
+import { flipCard, memoryDeck, newBoard } from './memoryDeck';
 
-const MemoryMatchGame = () => {
+function PairReview({ cards, turns, replay, exit }) {
+    const title = useRef(null);
+    useEffect(() => {
+        title.current?.focus();
+    }, []);
+    return (
+        <Card initial={false} className="max-w-lg mx-auto p-4 sm:p-6">
+            <h2 ref={title} tabIndex={-1} className="text-2xl font-bold mb-2 flex items-center gap-2">
+                <Trophy className="text-amber-300" />
+                Well done!
+            </h2>
+            <p>
+                You matched all {cards.length / 2} pairs in {turns} turns.
+            </p>
+            <div className="flex flex-wrap gap-2 my-4">
+                <Button type="button" onClick={replay}>
+                    Play again
+                </Button>
+                <Button type="button" variant="outline" onClick={exit}>
+                    Back to menu
+                </Button>
+            </div>
+            <h3 className="text-teal-200 font-bold">Your pairs</h3>
+            <ul className="divide-y divide-slate-600">
+                {cards
+                    .filter((c) => c.lang === 'fr')
+                    .map((card) => (
+                        <li key={card.pair} className="flex gap-2 py-2 items-center justify-between">
+                            <div className="min-w-0">
+                                <strong>
+                                    <Words>{card.text}</Words>
+                                </strong>
+                                <p className="text-slate-300">
+                                    {cards.find((c) => c.lang === 'en' && c.pair === card.pair).text}
+                                </p>
+                            </div>
+                            <FrenchAudioButton text={card.text} label={`Listen to ${card.text}`} />
+                        </li>
+                    ))}
+            </ul>
+        </Card>
+    );
+}
+
+export default function MemoryMatchGame() {
     const navigate = useNavigate();
-    const { addXP } = useProgress();
+    const { addXP, audioEnabled, reducedMotion } = useProgress();
+    const reduceMotion = useReducedMotion() || reducedMotion;
     const { getWeightedPracticeWords } = useVocabulary();
 
-    const [cards, setCards] = useState([]);
-    const [flipped, setFlipped] = useState([]);
-    const [solved, setSolved] = useState([]);
-    const [disabled, setDisabled] = useState(false);
-    const [turns, setTurns] = useState(0);
-    const [gameComplete, setGameComplete] = useState(false);
-    const [difficulty, setDifficulty] = useState('normal'); // normal = 6 pairs, hard = 8 pairs
+    function deal(count) {
+        // Some older imports have fewer distinct translations than a full board.
+        const words = getWeightedPracticeWords(Infinity);
+        const cards = memoryDeck(words, count);
+        if (cards.length === count * 2) return newBoard(cards);
+        return newBoard(
+            memoryDeck([...words, ...vocabularyList.map((item) => ({ ...item, priorityScore: -1 }))], count)
+        );
+    }
+    const [board, setBoard] = useState(() => deal(6));
+    const [message, setMessage] = useState('Turn over two cards. Match French with English.');
+    const [unavailable, setUnavailable] = useState(false);
+    const { cards, matches, open, turns } = board;
+    const mismatched = open.length === 2;
+    const complete = matches.length * 2 === cards.length;
+    const first = useRef(null);
 
-    const startNewGame = () => {
-        const pairCount = difficulty === 'hard' ? 8 : 6;
-        const words = getWeightedPracticeWords(pairCount);
-
-        // Create pairs (French and English)
-        const newCards = [];
-        words.forEach(word => {
-            newCards.push({
-                id: `fr-${word.id}`,
-                wordId: word.id,
-                content: word.french,
-                type: 'french',
-                wordObj: word
-            });
-            newCards.push({
-                id: `en-${word.id}`,
-                wordId: word.id,
-                content: word.english,
-                type: 'english',
-                wordObj: word
-            });
-        });
-
-        // Shuffle
-        setCards(newCards.sort(() => Math.random() - 0.5));
-        setFlipped([]);
-        setSolved([]);
-        setTurns(0);
-        setGameComplete(false);
-        setDisabled(false);
-    };
-
-    // Initialize Game
+    useEffect(() => () => stopExample(), []);
     useEffect(() => {
-        // Wrap in setTimeout to prevent synchronous setState update in effect
-        setTimeout(() => {
-            startNewGame();
-        }, 0);
-    }, []);
+        if (!mismatched) return;
+        // Never remove a word while its sound panel is being studied.
+        let timer;
+        function hide() {
+            if (document.hidden || document.querySelector('.sound-popover')) {
+                timer = setTimeout(hide, 400);
+                return;
+            }
+            setBoard((previous) => ({ ...previous, open: [] }));
+            setMessage('Try another pair.');
+        }
+        timer = setTimeout(hide, 1600);
+        return () => clearTimeout(timer);
+    }, [mismatched]);
+    useEffect(() => {
+        if (!complete && turns === 0 && first.current && document.activeElement === document.body) {
+            first.current.focus({ preventScroll: true });
+        }
+    }, [cards, complete, turns]);
 
-    const checkForMatch = (currentId) => {
-        const firstId = flipped[0];
-        const secondId = currentId;
-        const firstCard = cards.find(c => c.id === firstId);
-        const secondCard = cards.find(c => c.id === secondId);
-
-        if (firstCard.wordId === secondCard.wordId) {
-            // Match
+    function reset(count) {
+        stopExample();
+        setMessage('Turn over two cards. Match French with English.');
+        setUnavailable(false);
+        setBoard(deal(count));
+    }
+    function listen(text) {
+        setUnavailable(false);
+        playExample(text, 'fr', { onError: () => setUnavailable(true) });
+    }
+    function reveal(index) {
+        const card = cards[index];
+        const next = flipCard(board, index);
+        if (next === board) {
+            if (card.lang === 'fr' && (open.includes(index) || matches.includes(card.pair))) listen(card.text);
+            return;
+        }
+        setBoard(next);
+        if (card.lang === 'fr' && audioEnabled) listen(card.text);
+        const label = card.lang === 'fr' ? 'French' : 'English';
+        if (next.open.length === 1) {
+            SoundManager.playFlip();
+            setMessage(`${label} card ${index + 1}. Find the translation.`);
+        } else if (next.open.length === 2) {
+            SoundManager.playMiss();
+            setMessage('Not a match. Remember where these cards are.');
+        } else if (next.matches.length * 2 === cards.length) {
+            addXP(30);
+            SoundManager.playLevelUp();
+            if (!reduceMotion) confetti({ particleCount: 70, spread: 70, disableForReducedMotion: true });
+        } else {
             SoundManager.playMatch();
-            setSolved(prev => [...prev, firstId, secondId]);
-            setFlipped([]);
-            setDisabled(false);
-        } else {
-            // No Match
-            SoundManager.playClick(); // or a soft fail sound
-            setTimeout(() => {
-                setFlipped([]);
-                setDisabled(false);
-            }, 1000);
+            setMessage(`Match! ${next.matches.length} of ${cards.length / 2} pairs found.`);
         }
-    };
-
-    const handleClick = (id) => {
-        if (disabled || gameComplete) return;
-        if (flipped.includes(id) || solved.includes(id)) return;
-
-        if (flipped.length === 0) {
-            setFlipped([id]);
-            const card = cards.find(c => c.id === id);
-            if (card.type === 'french') speak(card.content);
-            SoundManager.playClick();
-        } else {
-            setFlipped(prev => [...prev, id]);
-            setDisabled(true);
-            setTurns(t => t + 1);
-            checkForMatch(id);
-        }
-    };
-
-    const handleWin = () => {
-        setGameComplete(true);
-        SoundManager.playLevelUp();
-        confetti({
-            particleCount: 100,
-            spread: 70,
-            origin: { y: 0.6 }
-        });
-
-        // XP Calculation: Base 20 - turns penalty? Or fix 20? 
-        // Let's give nice XP.
-        addXP(30);
-    };
-
-    // Check Win Condition
-    useEffect(() => {
-        if (cards.length > 0 && solved.length === cards.length) {
-            // Wrap in setTimeout to prevent synchronous setState update in effect
-            setTimeout(() => {
-                handleWin();
-            }, 0);
-        }
-    }, [solved]);
-
+    }
+    const exit = () => navigate('/french');
     return (
-        <GameLayout
-            title="Memory Match"
-            subtitle="Match French words with their meanings"
-            onBack={() => navigate('/french')}
-        >
-            <div className="max-w-4xl mx-auto flex flex-col items-center gap-6 min-h-[60vh]">
-
-                {/* HUD */}
-                <div className="flex justify-between w-full max-w-md bg-slate-800/50 rounded-xl p-4 border border-white/5">
-                    <div className="flex items-center gap-2 text-indigo-300">
-                        <RotateCcw size={20} />
-                        <span className="font-bold text-xl">{turns} Turns</span>
-                    </div>
-                    <div className="flex items-center gap-2 text-amber-300">
-                        <Trophy size={20} />
-                        <span className="font-bold text-xl">{solved.length / 2} / {cards.length / 2} Pairs</span>
-                    </div>
-                </div>
-
-                {/* Grid */}
-                <div className={`grid gap-4 w-full max-w-2xl ${difficulty === 'hard' ? 'grid-cols-4' : 'grid-cols-3 md:grid-cols-4'}`}>
-                    {cards.map(card => {
-                        const isFlipped = flipped.includes(card.id) || solved.includes(card.id);
-                        const isSolved = solved.includes(card.id);
-
-                        return (
-                            <motion.button
-                                key={card.id}
-                                className={`
-                                    aspect-[3/4] rounded-xl text-lg font-bold p-2 flex items-center justify-center text-center shadow-lg transition-all relative perspective-1000
-                                `}
-                                onClick={() => handleClick(card.id)}
-                                initial={{ rotateY: 0 }}
-                                animate={{
-                                    rotateY: isFlipped ? 180 : 0,
-                                    scale: isSolved ? 0.95 : 1
-                                }}
-                                transition={{ duration: 0.3 }}
-                                style={{ transformStyle: 'preserve-3d' }}
+        <GameLayout title="Memory Match" subtitle="Match French words with their meanings" onBack={exit}>
+            <div data-explicit-words className="max-w-2xl mx-auto pb-6 [overflow-wrap:anywhere]">
+                {complete ? (
+                    <PairReview cards={cards} turns={turns} replay={() => reset(cards.length / 2)} exit={exit} />
+                ) : (
+                    <>
+                        <div className="flex flex-wrap justify-between items-center gap-3 rounded-xl bg-slate-800/60 p-3 text-sm sm:text-base">
+                            <div className="flex items-center gap-2 text-indigo-200">
+                                <RotateCcw size={18} />
+                                {turns} turns
+                            </div>
+                            <div className="flex items-center gap-2 text-amber-200">
+                                <Trophy size={18} />
+                                {matches.length} / {cards.length / 2} pairs
+                            </div>
+                            <select
+                                className="bg-slate-900 text-white rounded-lg border border-slate-500 px-2 min-h-10"
+                                aria-label="Board size"
+                                disabled={turns > 0 || open.length > 0}
+                                value={cards.length / 2}
+                                onChange={(e) => reset(Number(e.target.value))}
                             >
-                                {/* Front (Card Back) */}
-                                <div className={`
-                                    absolute inset-0 bg-indigo-600 rounded-xl backface-hidden flex items-center justify-center border-b-4 border-indigo-800
-                                    ${isSolved ? 'opacity-0' : 'opacity-100'}
-                                `}
-                                    style={{ backfaceVisibility: 'hidden' }}>
-                                    <Sparkles className="text-indigo-400/50" size={32} />
-                                </div>
-
-                                {/* Back (Content) */}
-                                <div className={`
-                                    absolute inset-0 bg-white rounded-xl backface-hidden flex items-center justify-center p-2 border-b-4 
-                                    ${isSolved ? 'border-emerald-500 bg-emerald-50 text-emerald-700' : 'border-slate-300 text-slate-800'}
-                                `}
-                                    style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}>
-                                    <span className="break-words">{card.content}</span>
-                                </div>
-                            </motion.button>
-                        );
-                    })}
-                </div>
-
-                {/* Win State */}
-                <AnimatePresence>
-                    {gameComplete && (
-                        <motion.div
-                            initial={{ scale: 0.8, opacity: 0 }}
-                            animate={{ scale: 1, opacity: 1 }}
-                            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm"
+                                <option value="6">6 pairs</option>
+                                <option value="8">8 pairs</option>
+                            </select>
+                        </div>
+                        <p className="my-3 min-h-10 sm:min-h-6 text-sm sm:text-base text-slate-100" role="status">
+                            {message}
+                        </p>
+                        {unavailable && (
+                            <p role="status" className="text-amber-200">
+                                Sound unavailable. You can keep matching the words.
+                            </p>
+                        )}
+                        <div
+                            role="group"
+                            aria-label="Memory cards"
+                            className={`grid gap-2 sm:gap-3 ${cards.length === 16 ? 'grid-cols-4' : 'grid-cols-3 sm:grid-cols-4'}`}
                         >
-                            <Card className="p-8 max-w-sm w-full text-center space-y-6 m-4">
-                                <div className="w-20 h-20 bg-amber-500/20 rounded-full flex items-center justify-center mx-auto">
-                                    <Trophy size={40} className="text-amber-500" />
-                                </div>
-                                <div>
-                                    <h2 className="text-3xl font-bold text-white mb-2">Well Done!</h2>
-                                    <p className="text-slate-400">You matched all pairs in {turns} turns.</p>
-                                </div>
-                                <div className="flex flex-col gap-3">
-                                    <Button onClick={startNewGame} className="w-full py-4 text-lg">Play Again</Button>
-                                    <Button variant="ghost" onClick={() => navigate('/french')}>Back to Menu</Button>
-                                </div>
-                            </Card>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-
+                            {cards.map((card, i) => {
+                                const matched = matches.includes(card.pair);
+                                const up = matched || open.includes(i);
+                                const french = card.lang === 'fr';
+                                return (
+                                    <button
+                                        key={i}
+                                        ref={i === 0 ? first : null}
+                                        type="button"
+                                        aria-label={up ? undefined : `Face-down card ${i + 1}`}
+                                        aria-disabled={up ? !french : mismatched}
+                                        className="relative min-w-0 rounded-xl shadow-lg focus-visible:ring-4 focus-visible:ring-amber-300"
+                                        onClick={() => reveal(i)}
+                                    >
+                                        <Motion.span
+                                            key={String(up)}
+                                            initial={reduceMotion ? false : { rotateY: 90 }}
+                                            animate={{ rotateY: 0 }}
+                                            transition={{ duration: 0.18 }}
+                                            className={`flex h-full min-h-24 sm:min-h-32 items-center justify-center p-1.5 flex-col gap-1 rounded-xl border-b-4 font-bold ${
+                                                !up
+                                                    ? 'bg-indigo-600 border-indigo-800 text-white'
+                                                    : matched
+                                                      ? 'bg-emerald-50 text-emerald-900 border-emerald-500'
+                                                      : 'bg-white text-slate-900 border-slate-300'
+                                            }`}
+                                        >
+                                            {up ? (
+                                                <>
+                                                    <span
+                                                        className="text-xs font-semibold flex gap-1 justify-center"
+                                                        aria-hidden="true"
+                                                    >
+                                                        {matched && <Check size={15} />}
+                                                        {french ? 'FR' : 'EN'}
+                                                    </span>
+                                                    <span className="sr-only">
+                                                        {matched ? 'Matched. ' : ''}
+                                                        {french ? 'French' : 'English'} card {i + 1}.{' '}
+                                                        {french ? 'Listen to ' : ''}
+                                                    </span>
+                                                    <span
+                                                        className="block min-w-0 max-w-full text-sm sm:text-lg"
+                                                        lang={card.lang}
+                                                    >
+                                                        {french ? (
+                                                            <Words interactive={false}>{card.text}</Words>
+                                                        ) : (
+                                                            card.text
+                                                        )}
+                                                    </span>
+                                                </>
+                                            ) : (
+                                                <>
+                                                    <Sparkles
+                                                        aria-hidden="true"
+                                                        size={25}
+                                                        className="text-indigo-200"
+                                                    />
+                                                    <span aria-hidden="true" className="text-sm">
+                                                        {i + 1}
+                                                    </span>
+                                                </>
+                                            )}
+                                        </Motion.span>
+                                    </button>
+                                );
+                            })}
+                        </div>
+                        <p className="mt-3 text-slate-300 text-sm">
+                            Tap a revealed French card to hear it again. Choose Sounds to inspect its letters.
+                        </p>
+                    </>
+                )}
             </div>
         </GameLayout>
     );
-};
-
-export default MemoryMatchGame;
+}

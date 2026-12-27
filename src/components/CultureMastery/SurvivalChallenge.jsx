@@ -139,7 +139,7 @@ function Scene({ round, choose, hint, paused }) {
     return (
         <>
             {timed && (
-                <div className="mb-4">
+                <div className="sticky top-[60px] z-10 mb-2 py-2 bg-slate-950">
                     <div className="flex items-center gap-2 text-sm mb-2">
                         <Clock size={16} />
                         {paused ? 'Paused' : 'Time remaining'}
