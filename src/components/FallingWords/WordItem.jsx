@@ -1,4 +1,4 @@
-import React, { memo, useState, useEffect } from 'react';
+import { memo, useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { formatRelativeTime } from '../../utils/time';
 
@@ -14,10 +14,11 @@ const WordItem = memo(({ text, x, y, isMatched, hint, hintDelay = 8, mastery, la
 
     return (
         <motion.div
-            initial={{ scale: 0.8, opacity: 0 }}
+            initial={false}
+            data-drop=""
             animate={{ scale: 1, opacity: 1 }}
             className={`absolute w-max max-w-[90%] text-center break-words px-3 sm:px-6 py-2 sm:py-3 rounded-2xl font-black shadow-2xl backdrop-blur-md border border-white/20
-                ${isMatched ? 'scale-150 opacity-0 bg-emerald-500 text-white' : 'bg-white/10 text-white'}
+                ${isMatched ? 'scale-150 opacity-0 bg-emerald-500 text-white' : 'bg-slate-700 text-white'}
             `}
             style={{
                 left: `${x}%`,
@@ -30,8 +31,8 @@ const WordItem = memo(({ text, x, y, isMatched, hint, hintDelay = 8, mastery, la
             <span className="relative z-10 flex flex-col items-center">
                 {/* Scholar Mode Metadata */}
                 {showHint && hint && hint.startsWith('[') && (
-                    <span className="text-[10px] uppercase tracking-widest text-indigo-300 mb-1 font-bold opacity-80">
-                        {hint.replace(/[\[\]]/g, '')}
+                    <span className="text-[10px] uppercase tracking-widest text-indigo-100 mb-1 font-bold">
+                        {hint.replace(/[[\]]/g, '')}
                     </span>
                 )}
                 <span className="text-base sm:text-xl">{text}</span>

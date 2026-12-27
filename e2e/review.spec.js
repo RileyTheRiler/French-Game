@@ -228,3 +228,173 @@ test('Daily Mix speed round pauses on inspection and includes the final match in
     await expect(main(page)).toContainText((await score(page)) + ' XP · 25 coins');
     expect((await saved(page)).map((w) => w.reviewHistory.length)).toEqual([1, 1, 1, 1, 1]);
 });
+
+test('Falling Words catches accents, freezes on pause and reviews each missed word with audio', async ({
+    page
+}) => {
+    test.setTimeout(90000);
+    await seed(page, ['f5']);
+    await page.clock.install();
+    await page.goto('/game/falling-words');
+    const input = page.getByRole('textbox', { name: 'Type the matching French word' });
+    await expect(input).toBeVisible();
+    await page.clock.fastForward(4800);
+    await expect(page.locator('[data-drop]')).toContainText('coffee');
+    await input.fill('cafe');
+    await expect(main(page)).toContainText('Check the accents.');
+    await input.fill('café');
+    await expect(input).toHaveValue('');
+    await expect(page.getByText(/Score: [1-9]/)).toBeVisible();
+    await page.clock.fastForward(6200);
+    await expect(page.locator('[data-drop]')).toHaveCount(1);
+    await click(page, 'Pause');
+    await expect(main(page)).toContainText('1 word caught');
+    const heading = page.getByRole('heading', { name: 'Game paused' });
+    await expect(heading).toBeFocused();
+    const left = await main(page)
+        .getByText(/s left/)
+        .innerText();
+    await page.clock.fastForward(140000);
+    await expect(main(page)).toContainText(left);
+    await button(page, 'Resume').press('Enter');
+    await expect(input).toBeVisible();
+    await page.clock.fastForward(36000);
+    await page.keyboard.press('Escape');
+    await expect(heading).toBeVisible();
+    const reviews = page.getByRole('region', { name: 'Missed words' });
+    await expect(reviews).toContainText('coffee');
+    await hear(page, 'café');
+    await reviews.locator('[data-pronounce]').first().click();
+    await expect(page.getByRole('dialog')).toContainText('café');
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await click(page, 'Resume');
+    await expect(input).toBeVisible();
+    await page.clock.fastForward(125000);
+    await expect(page.getByRole('heading', { name: "Time's Up!" })).toBeVisible();
+    await expect(reviews.locator('[data-pronounce]')).toHaveCount(1);
+    await scan(page);
+    const records = await saved(page);
+    expect(records[0].reviewHistory.map((r) => r.grade)).toEqual(expect.arrayContaining([1, 4]));
+    await button(page, 'Return to Menu').press('Enter');
+    await expect(page).toHaveURL(/\/french$/);
+});
+
+test('Falling Words keeps cards separate on phones, offers spoken prompts, and preserves time between modes', async ({
+    page
+}) => {
+    test.setTimeout(90000);
+    await seed(page, ['b1', 'o2', 'f5', 'f9', 't2', 'b4', 'c3', 'v5']);
+    await page.addInitScript(() =>
+        localStorage.setItem(
+            'frenchApp_fw_ghost',
+            JSON.stringify([
+                { time: 0, score: 0 },
+                { time: 5000, score: 21 }
+            ])
+        )
+    );
+    await page.clock.install();
+    await page.goto('/game/falling-words');
+    const timer = page.getByRole('timer');
+    await expect(timer).toBeVisible();
+    const chips = page.locator('[data-drop]');
+    for (let i = 0; i < 5; i++) await page.clock.fastForward(4100);
+    await expect.poll(() => chips.count()).toBeGreaterThan(1);
+    const boxes = await chips.evaluateAll((nodes) =>
+        nodes
+            .map((n) => {
+                const { top, bottom, left, right } = n.getBoundingClientRect();
+                return { top, bottom, left, right };
+            })
+            .sort((a, b) => a.top - b.top)
+    );
+    for (const [i, b] of boxes.entries()) {
+        expect(b.left).toBeGreaterThanOrEqual(0);
+        expect(b.right).toBeLessThanOrEqual(320);
+        if (i) expect(b.top).toBeGreaterThan(boxes[i - 1].bottom);
+    }
+    await click(page, 'Compete against your previous run');
+    await expect(page.getByText('Previous score 21')).toBeVisible();
+    await click(page, 'Compete against your previous run');
+    await click(page, 'Listen then Type');
+    await expect(chips).toHaveCount(1);
+    await expect(chips.locator('[aria-label="Spoken word"]')).toBeVisible();
+    await expect.poll(() => sound(page)).toBeGreaterThan(0);
+    const before = await sound(page);
+    await click(page, 'Replay');
+    await expect.poll(() => sound(page)).toBeGreaterThan(before);
+    await scan(page);
+    const left = await timer.innerText();
+    await click(page, 'Time Attack · switch to Zen Mode');
+    await expect(timer).toHaveCount(0);
+    await page.clock.fastForward(125000);
+    await expect(chips).toHaveCount(1);
+    await click(page, 'Zen Mode · switch to Time Attack');
+    const seconds = (text) => text.split(':').reduce((n, x) => n * 60 + Number(x), 0);
+    const remaining = seconds(await timer.innerText());
+    expect(remaining).toBeLessThanOrEqual(seconds(left));
+    expect(remaining).toBeGreaterThan(seconds(left) - 6);
+    await click(page, 'Pause');
+    await click(page, 'Finish round');
+    await expect(main(page)).toContainText('Round complete');
+    await button(page, 'Play Again').press('Enter');
+    await expect(timer).toHaveText(/1:(30|29)/);
+    await expect(page.getByRole('region', { name: 'Missed words' })).toHaveCount(0);
+    await expect(page.getByText('Score: 0', { exact: true })).toBeVisible();
+});
+
+test('Falling Words offers a playable alternative when all French words are snoozed', async ({ page }) => {
+    await seed(page, [{ ...vocabularyList[0], snoozeUntil: Date.now() + 86400000 }]);
+    await page.goto('/game/falling-words');
+    await expect(main(page)).toContainText('No words available');
+    await expect(page.getByRole('timer')).toHaveCount(0);
+    await click(page, 'Play course words');
+    await expect(page).toHaveURL(/\/practice\/falling$/);
+    await expect(main(page)).toContainText('Falling Words');
+});
+
+test('Falling Words accepts a matching transcript only while the same prompt is on screen', async ({ page }) => {
+    test.setTimeout(90000);
+    await seed(page, ['f5']);
+    await page.addInitScript(() => {
+        window.SpeechRecognition = class {
+            start() {
+                window.recognizer = this;
+            }
+            abort() {
+                this.onend?.();
+            }
+        };
+        window.speak = (transcript) => {
+            const active = window.recognizer;
+            active.onresult({ results: [[{ transcript }]] });
+            active.onend();
+        };
+    });
+    await page.clock.install();
+    await page.goto('/game/falling-words');
+    const input = page.getByRole('textbox', { name: 'Type the matching French word' });
+    await expect(input).toBeVisible();
+    await expect(main(page)).toContainText('speech service');
+    await page.clock.fastForward(4800);
+    await expect(page.locator('[data-drop]')).toContainText('coffee');
+    await input.fill('ca');
+    await click(page, 'Speak the word');
+    await page.evaluate(() => window.speak('pain'));
+    await expect(main(page)).toContainText('Try again');
+    await expect(input).toHaveValue('ca');
+    await click(page, 'Speak the word');
+    await page.clock.fastForward(36000);
+    await expect(page.locator('[data-drop]')).toContainText('coffee');
+    await page.evaluate(() => window.speak('Café.'));
+    await expect(page.getByText('Score: 0')).toBeVisible();
+    await expect(input).toHaveValue('ca');
+    await click(page, 'Speak the word');
+    await page.evaluate(() => window.speak('Café.'));
+    await expect(main(page)).toContainText('Caught!');
+    await expect(page.getByText(/Score: [1-9]/)).toBeVisible();
+    await expect(input).toHaveValue('');
+    await expect.poll(async () => (await saved(page))[0].reviewHistory.length).toBe(2);
+    await fits(page);
+});
