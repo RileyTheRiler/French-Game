@@ -47,7 +47,8 @@
 - [x] P1 · Separate answers chosen from options, independent production and delayed performance.
 - [x] P1 · Give learners a way to try familiar language in another situation. Each mission now links to a festival reply.
 - [x] P1 · Separate reading for detail, applying information and making an inference.
-- [ ] P1 · Review French game scores, due dates and the treatment of empty histories.
+- [x] P1 · Stop comparing XP with CEFR targets. Show actual counts from Falling Words and repair the goal controls.
+- [ ] P1 · Check which scheduling decisions still assume an unmeasured chance of remembering a word.
 - [ ] P2 · Check retention and transfer on an unseen task with consenting learners.
 
 ## Playable

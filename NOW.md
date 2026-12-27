@@ -31,3 +31,5 @@ Check speech, installation, recording and interrupted playback on physical iOS a
 In **Progress**, see first attempts and later answers on different cards per skill. Open **After a day** to see how you did when the same card came due in Spaced review, split by choosing, arranging and typing. Early retries let you correct mistakes while keeping the next reminder. An empty section means no qualifying reviews yet.
 
 The original French [vocabulary history](https://french-game-beryl.vercel.app/mastery) shows actual entries, including self-rated cards. The [practice plan](https://french-game-beryl.vercel.app/learn) can open a set of flashcards for a single topic. Both work with older French saves.
+
+In the [French collection](https://french-game-beryl.vercel.app/french), set **Target CEFR** and open the French mission below it. The game keeps your target separate from your XP level and your selected practice band. Use **Set goals** to change Falling Words speed and optional hints.

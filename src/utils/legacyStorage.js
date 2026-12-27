@@ -36,6 +36,31 @@ export function restoreChatAverages(value) {
     return { ...value, conversationStats: result };
 }
 
+// A former goals dialog passed an object into the weekly number control.
+// JSON persisted the resulting NaN as null. Repair only that known field,
+// preserving the rest of the save and the guards on other invalid values.
+export function restoreProgress(value) {
+    const saved = restoreChatAverages(value);
+    if (!isObject(saved)) return saved;
+    const result = { ...saved };
+    if (isObject(saved.weeklyGoal) && saved.weeklyGoal.sessionsPerWeek === null) {
+        result.weeklyGoal = { ...saved.weeklyGoal };
+        delete result.weeklyGoal.sessionsPerWeek;
+    }
+    // The goals dialog and the menu used different keys. Prefer the
+    // learner's saved dialog choice, then fall back to the older menu key.
+    if (saved.userGoals === undefined || isObject(saved.userGoals)) {
+        const target = saved.userGoals?.targetCEFR ?? saved.targetCefr;
+        if (typeof target === 'string' && /^[ABC][12]$/.test(target) &&
+            (saved.targetCefr === undefined || typeof saved.targetCefr === 'string') &&
+            saved.userGoals?.targetCEFR !== null) {
+            result.targetCefr = target;
+            result.userGoals = { ...saved.userGoals, targetCEFR:target };
+        }
+    }
+    return result;
+}
+
 export function legacySlot(key, defaults, { validate, migrate, hydrate, raw = false, removeNull = false } = {}) {
     let previous;
     let blocked = false;

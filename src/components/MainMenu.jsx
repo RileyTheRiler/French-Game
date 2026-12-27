@@ -17,6 +17,8 @@ import ShopModal from './ShopModal';
 import AchievementsModal from './AchievementsModal';
 import GrammarModal from './GrammarModal';
 import StatsModal from './StatsModal';
+import { french } from '../learning/data/fr';
+import { saveActiveLanguage } from '../learning/storage';
 import GoalSettingsModal from './GoalSettingsModal';
 import SocialModal from './SocialModal';
 import WeeklyRecapModal from './WeeklyRecapModal';
@@ -40,7 +42,7 @@ const MainMenu = () => {
     const dueCount = getDueWords().length;
     const [weeklySessions, setWeeklySessions] = useState(stats.weeklyGoal?.sessions || 5);
     const [weeklyMinutes, setWeeklyMinutes] = useState(stats.weeklyGoal?.minutes || 120);
-    const [targetLevel, setTargetLevel] = useState(stats.targetCefr || 'B1');
+    const targetLevel = stats.userGoals.targetCEFR;
 
     // Calculate weak words count
     const weakWordsCount = Object.values(stats.weakWords || {}).filter(w => w.strength < 70).length;
@@ -63,8 +65,8 @@ const MainMenu = () => {
         let worst = null;
         let minAcc = 1;
         Object.entries(perf).forEach(([cat, data]) => {
-            if (data.accuracy < minAcc) {
-                minAcc = data.accuracy;
+            if (data.attempts >= 3 && data.correct / data.attempts < minAcc) {
+                minAcc = data.correct / data.attempts;
                 worst = { category: cat, ...data };
             }
         });
@@ -160,7 +162,7 @@ const MainMenu = () => {
             const cat = CATEGORIES?.[toughestCategory.category];
             actions.push({
                 title: `Strengthen ${cat?.name || toughestCategory.category}`,
-                description: `Accuracy ${Math.round((toughestCategory.accuracy || 0) * 100)}%`,
+                description: `${toughestCategory.correct} of ${toughestCategory.attempts} correct in this topic.`,
                 cta: 'Play Falling Words',
                 onClick: () => navigate('/game/falling-words'),
                 icon: Target,
@@ -168,14 +170,16 @@ const MainMenu = () => {
             });
         }
 
-        const cefrRank = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
-        const levelGap = (cefrRank[targetLevel] || 3) - (level || 1);
-        if (levelGap > 1) {
+        const mission = french.find(unit => unit.level === targetLevel);
+        if (mission) {
             actions.push({
-                title: 'Bridge to your CEFR goal',
-                description: `Target ${targetLevel}. Complete a grammar drill.`,
-                cta: 'Open Grammar',
-                onClick: () => navigate('/game/grammar'),
+                title: `French ${targetLevel} · ${mission.title}`,
+                description: mission.goal,
+                cta: 'Try this mission',
+                onClick: () => {
+                    saveActiveLanguage('fr');
+                    navigate('/mission/' + mission.id);
+                },
                 icon: Compass,
                 color: 'indigo'
             });
@@ -192,7 +196,7 @@ const MainMenu = () => {
             });
         }
         return actions.slice(0, 3);
-    }, [CATEGORIES, dueCount, level, navigate, targetLevel, toughestCategory]);
+    }, [CATEGORIES, dueCount, navigate, targetLevel, toughestCategory]);
 
     const containerVariants = {
         hidden: { opacity: 0 },
@@ -755,15 +759,16 @@ const MainMenu = () => {
                         <div>
                             <p className="text-xs uppercase text-slate-400 mb-1">Target CEFR</p>
                             <select
+                                aria-label="Target CEFR"
                                 value={targetLevel}
-                                onChange={(e) => setTargetLevel(e.target.value)}
+                                onChange={(e) => setTargetCefr(e.target.value)}
                                 className="w-full bg-slate-900 border border-white/10 rounded-xl p-3 text-white"
                             >
                                 {['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].map(level => (
                                     <option key={level} value={level}>{level}</option>
                                 ))}
                             </select>
-                            <p className="text-xs text-slate-500 mt-2">We'll tune difficulty toward {targetLevel}.</p>
+                            <p className="text-xs text-slate-400 mt-2">See a French {targetLevel} mission below. Your XP level only affects the game.</p>
                         </div>
                         <div>
                             <p className="text-xs uppercase text-slate-400 mb-1">Sessions / week</p>
@@ -771,6 +776,7 @@ const MainMenu = () => {
                                 type="range"
                                 min="2"
                                 max="14"
+                                aria-label="Sessions per week"
                                 value={weeklySessions}
                                 onChange={(e) => setWeeklySessions(Number(e.target.value))}
                                 className="w-full accent-indigo-400"
@@ -784,6 +790,7 @@ const MainMenu = () => {
                                 min="60"
                                 max="300"
                                 step="15"
+                                aria-label="Minutes per week"
                                 value={weeklyMinutes}
                                 onChange={(e) => setWeeklyMinutes(Number(e.target.value))}
                                 className="w-full accent-indigo-400"
@@ -930,7 +937,7 @@ const MainMenu = () => {
             >
                 <h2 className="text-xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-4 flex items-center gap-2">
                     <Brain className="w-5 h-5 text-purple-400" />
-                    Cognitive Mastery
+                    Memory and goals
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <button

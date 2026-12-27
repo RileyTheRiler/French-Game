@@ -2,10 +2,10 @@ import { memo, useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { formatRelativeTime } from '../../utils/time';
 
-const WordItem = memo(({ text, x, y, isMatched, hint, hintDelay = 8, mastery, lastSeen }) => {
+const WordItem = memo(({ text, x, y, isMatched, hint, hintDelay = 8, lastSeen }) => {
     const [elapsed, setElapsed] = useState(false);
     const showHint = hint && (hint.startsWith('[') || hintDelay === 0 || elapsed);
-    const tooltip = `Lvl ${mastery || 1} • Last seen ${formatRelativeTime(lastSeen)}`;
+    const tooltip = lastSeen ? 'Last seen '+formatRelativeTime(lastSeen) : undefined;
     useEffect(() => {
         if (!hint || hintDelay === 0 || hint.startsWith('[')) return;
         const timer = setTimeout(() => setElapsed(true), hintDelay * 1000);

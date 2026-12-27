@@ -1,4 +1,4 @@
-import { fillMissing, legacySlot, restoreChatAverages } from '../utils/legacyStorage';
+import { fillMissing, legacySlot, restoreProgress } from '../utils/legacyStorage';
 import { useLegacyState } from '../hooks/useLegacyState';
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 import { calculateLevel, getLevelProgress } from '../utils/gamificationUtils';
@@ -29,7 +29,7 @@ export const ProgressProvider = ({ children }) => {
         placementComplete: false,
         placementResult: null,
         onboardingRewarded: false,
-        targetCefr: 'B1',
+        targetCefr: 'A1',
         categoryPerformance: {},
         weeklyGoal: {
             sessions: 5,
@@ -123,7 +123,7 @@ export const ProgressProvider = ({ children }) => {
         lastWeeklyRecap: null
     }), []);
 
-    const [progress] = useState(() => legacySlot('frenchApp_progress', defaultStats, { migrate: restoreChatAverages }));
+    const [progress] = useState(() => legacySlot('frenchApp_progress', defaultStats, { migrate: restoreProgress }));
     const [stats, setStats] = useState(progress.initial);
     useEffect(() => { progress.save(stats); }, [progress, stats]);
 
@@ -431,8 +431,10 @@ export const ProgressProvider = ({ children }) => {
         setStats({ ...defaultStats });
     }, [defaultStats]);
 
-    const setTargetCefr = useCallback((level = 'B1') => {
-        setStats(prev => ({ ...prev, targetCefr: level }));
+    const setTargetCefr = useCallback((level) => {
+        if (!/^[ABC][12]$/.test(level)) return;
+        setStats(prev => ({ ...prev, targetCefr: level,
+            userGoals: { ...prev.userGoals, targetCEFR: level }, updatedAt:Date.now() }));
     }, []);
 
     const setWeeklyGoal = useCallback((goal = {}) => {
@@ -477,7 +479,7 @@ export const ProgressProvider = ({ children }) => {
         });
     }, []);
 
-    const validateProgress = useCallback(incoming => fillMissing(defaultStats, restoreChatAverages(incoming)), [defaultStats]);
+    const validateProgress = useCallback(incoming => fillMissing(defaultStats, restoreProgress(incoming)), [defaultStats]);
     const hydrateProgress = useCallback((incomingStats) => {
         if (!incomingStats) return;
         setStats(prev => ({
@@ -630,6 +632,7 @@ export const ProgressProvider = ({ children }) => {
         setStats(prev => ({
             ...prev,
             userGoals: { ...prev.userGoals, ...newGoals },
+            targetCefr: newGoals.targetCEFR ?? prev.targetCefr,
             updatedAt: Date.now()
         }));
     }, []);
@@ -747,6 +750,7 @@ export const ProgressProvider = ({ children }) => {
     }, []);
 
     const updateWeeklyGoal = useCallback((sessionsPerWeek) => {
+        if (!Number.isFinite(sessionsPerWeek)) return;
         setStats(prev => ({
             ...prev,
             weeklyGoal: {

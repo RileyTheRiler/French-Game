@@ -151,3 +151,9 @@ A normalised match records similarity to a listed answer. Missing accents get a 
 [Vajjala and Lucic (2019)](https://aclanthology.org/W19-4437/) report that the kind of comprehension question mattered among more than 100 readers of English. A short passage can pose more than one challenge. Label each primary question by its main demand and let the learner take a second look for a different purpose. A missed detail and a missed implication now have distinct descriptions. A branching story and a chapter opening have a separate story category.
 
 These labels are editorial. They have not been calibrated against a French or Spanish assessment. The second question follows feedback and shares the original passage, so it remains optional and unscored. Pull the progress breakdown from the existing window of results. An unknown older card stays in the total without a guessed label.
+
+## 2026-12-27 · A target is a preference
+
+The French collection had two independent keys for a target band. Its main menu compared a numerical XP rank to an ordinal CEFR band to recommend a generic drill. Keep XP for game rewards and suggest a specific mission chosen by the learner’s target. Prefer the saved goals dialog choice, fall back to the earlier menu field where necessary and keep both keys in sync. Opening the mission selects French. It grants no placement, progress or world stage.
+
+The same dialog passed an object into a numeric weekly setting. This became `NaN`, persisted as `null` and prevented the profile from loading. Replace just that known null with the existing default. The unreadable-save guard still protects other malformed values.

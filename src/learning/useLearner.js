@@ -1,6 +1,6 @@
 import { stopExample } from './courseAudio';
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { activeKey, activeLanguage, loadProfile, profileKey, validProfile } from './storage';
+import { saveActiveLanguage, activeLanguage, loadProfile, profileKey, validProfile } from './storage';
 import { courses } from './course';
 import { languages } from './model';
 
@@ -51,7 +51,7 @@ export function useLearningState() {
 
     function changeLanguage(next) {
         if (next === lang || !Object.hasOwn(languages, next)) return;
-        try { localStorage.setItem(activeKey, next); } catch { /* session only */ }
+        saveActiveLanguage(next);
         stopExample();
         setLang(next);
     }

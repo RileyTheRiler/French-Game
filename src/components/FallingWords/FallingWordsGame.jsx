@@ -126,6 +126,7 @@ const FallingWordsGame = () => {
     const [showLevelUp, setShowLevelUp] = useState(false);
     const [addedTime, setAddedTime] = useState(null);
     const [wordsCaught, setWordsCaught] = useState(0);
+    const [wordsDropped, setWordsDropped] = useState(0);
     const [sessionReward, setSessionReward] = useState(null);
 
     // Game Logic State
@@ -307,7 +308,6 @@ const FallingWordsGame = () => {
             categoryAccuracy: getCategoryAccuracy(randomWord.category),
             categoryResponse: getCategoryResponse(randomWord.category),
             target: randomWord,
-            mastery: randomWord.level,
             lastSeen: randomWord.lastSeen,
             gender: randomWord.gender
         };
@@ -474,7 +474,8 @@ const FallingWordsGame = () => {
         const responseSpeedMod = perf.averageResponse > 3500 ? 0.9 : 1.05;
         const baseSpeed = INITIAL_FALL_SPEED * (band?.speed || 1);
         const dynamicScale = 1 + difficultyProgress * (band?.speed || 1);
-        const difficultyMultiplier = Math.max(0.75, (globalDifficulty ?? 50) / 50);
+        const pace = Math.min(2, Math.max(0.5, difficultySettings?.globalMultiplier ?? 1));
+        const difficultyMultiplier = pace * Math.max(0.75, (globalDifficulty ?? 50) / 50);
 
         currentFallSpeedRef.current = Math.min(
             baseSpeed *
@@ -509,6 +510,7 @@ const FallingWordsGame = () => {
             logWordAttempt(word.category || 'General', false, time - word.spawnTime, word.wordId);
         }
         if (drops.missed.length) {
+            setWordsDropped(previous => previous + drops.missed.length);
             setMissed((previous) => [
                 ...new Map([...drops.missed.map((w) => w.target), ...previous].map((w) => [w.id, w])).values()
             ]);
@@ -661,6 +663,7 @@ const FallingWordsGame = () => {
         setIsShaking(false);
         setParticles([]);
         setWordsCaught(0);
+        setWordsDropped(0);
         setSessionReward(null);
         rewardGrantedRef.current = false;
         spawnTimerRef.current = 0;
@@ -837,7 +840,7 @@ const FallingWordsGame = () => {
                     )}
                     {!isRivalsMode && (
                         <Badge variant="outline" className="hidden lg:inline-flex text-xs py-1 px-3">
-                            Avg Acc: {Math.round((performanceSummary.averageAccuracy ?? 1) * 100)}%
+                            {wordsCaught + wordsDropped ? wordsCaught+' caught · '+wordsDropped+' dropped' : 'No words attempted'}
                         </Badge>
                     )}
                     <Badge
@@ -968,9 +971,9 @@ const FallingWordsGame = () => {
                                 x={word.x}
                                 y={word.y}
                                 isMatched={false}
-                                mastery={word.mastery}
                                 lastSeen={word.lastSeen}
                                 hint={
+                                    difficultySettings?.showHints === false ? null :
                                     difficultySettings?.learnerType === 'scholar'
                                         ? `[${word.gender || word.category || '?'}]`
                                         : !listenMode && difficulty <= 2 && difficultyConfig.showHints

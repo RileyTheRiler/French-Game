@@ -37,6 +37,11 @@ export function loadProfile(lang) {
     }
 }
 
+export function saveActiveLanguage(lang) {
+    if (!Object.hasOwn(languages, lang)) return;
+    try { localStorage.setItem(activeKey, lang); } catch { /* Session only. */ }
+}
+
 export function activeLanguage() {
     try {
         const lang = localStorage.getItem(activeKey);

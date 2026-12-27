@@ -311,3 +311,9 @@ Both new collection report paths passed local Chromium and axe tests, including 
 - 12 focused browser cases answered all 48 original reading questions and their follow-ups at widths from 320 to 1,080 px. They checked feedback, inspecting words, passage playback without speech synthesis, keyboard access, unchanged profiles and reconciled totals. Accessibility scans included both C2 follow-ups sampled by the tests.
 - Inspected the result on phone and desktop layouts. Moved the response heading into view above mobile navigation and kept punctuation attached to pronunciation buttons. The second question stays outside the review queue.
 - All 37 reading, pronunciation and message browser cases passed together after the mobile adjustments. These are software checks. A comprehension benefit from the extra question remains untested.
+
+## 2026-12-27 · French collection goals and actual round counts
+
+- 17 focused component tests passed. A save with a known null goal retained its XP, weekly minutes, CEFR choice and extra fields. A profile containing another malformed field remained unwritten.
+- Nine focused Chromium cases passed, including all six French mission links with high XP and a previous Spanish profile. Tested the target selector, goals dialog, keyboard controls, settings save and reload, a 320 px accessibility scan, previous vocabulary history and Falling Words.
+- The clock-controlled comparison ran three times. It measured travel over an equal time interval, checked the first-letter clue, and counted a catch followed by a drop. Both goal layouts fit at 320 and 1,200 px.

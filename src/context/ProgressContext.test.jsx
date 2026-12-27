@@ -28,6 +28,33 @@ describe('ProgressContext', () => {
         vi.useRealTimers();
     });
 
+    it('recovers the old weekly goal dialog null without resetting practice data or a saved CEFR choice', () => {
+        const saved={xp:572,targetCefr:'B2',weeklyGoal:{sessionsPerWeek:null,minutes:90,custom:true}};
+        localStorage.setItem('frenchApp_progress',JSON.stringify(saved));
+        const {result}=renderHook(()=>useProgress(),{wrapper});
+        expect(result.current.stats.xp).toBe(572);
+        expect(result.current.userGoals.targetCEFR).toBe('B2');
+        expect(result.current.weeklyGoal).toMatchObject({sessionsPerWeek:3,minutes:90,custom:true});
+        act(()=>result.current.updateWeeklyGoal({sessionsPerWeek:7}));
+        expect(result.current.weeklyGoal.sessionsPerWeek).toBe(3);
+        act(()=>result.current.updateWeeklyGoal(5));
+        act(()=>result.current.updateUserGoals({targetCEFR:'C2'}));
+        expect(result.current.stats.targetCefr).toBe('C2');
+        act(()=>result.current.setTargetCefr('B1'));
+        expect(result.current.userGoals.targetCEFR).toBe('B1');
+        expect(JSON.parse(localStorage.getItem('frenchApp_progress'))).toMatchObject({
+            xp:572,weeklyGoal:{sessionsPerWeek:5,minutes:90,custom:true},targetCefr:'B1',userGoals:{targetCEFR:'B1'}
+        });
+    });
+
+    it('preserves unreadable saves when a weekly goal has a different error too',()=>{
+        const raw=JSON.stringify({xp:57,weeklyGoal:{sessionsPerWeek:null,minutes:'a lot'}});
+        localStorage.setItem('frenchApp_progress',raw);
+        const {result}=renderHook(()=>useProgress(),{wrapper});
+        act(()=>result.current.updateWeeklyGoal(4));
+        expect(localStorage.getItem('frenchApp_progress')).toBe(raw);
+    });
+
     it('initializes with default values', () => {
         const { result } = renderHook(() => useProgress(), { wrapper });
         expect(result.current.stats.xp).toBe(0);

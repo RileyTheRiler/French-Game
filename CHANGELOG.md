@@ -141,3 +141,9 @@
 - Added 48 optional follow-up questions supported by direct quotations, with passage playback and word inspection. Players can skip the second question without losing progress.
 - Grouped the original reading answers by type in Progress. A different question on a familiar passage adds no extra score.
 - Kept Spanish opening marks, closing punctuation and French punctuation spaces attached to their words on narrow screens.
+
+## 27 December 2026 · French practice goals
+
+- Connected both French target controls to the same saved preference and a mission at the chosen band. Retired the comparison of XP with CEFR levels.
+- Repaired the weekly goal save and recovered the specific null value left behind by the earlier dialog. Added an accessible, keyboard-operable dialog with examples of what players can practise at each band.
+- Connected speed and hint preferences to Falling Words. The desktop game shows catches and drops from the current round, including repeat drops. An empty round starts without an accuracy percentage.
