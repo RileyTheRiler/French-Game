@@ -2,7 +2,7 @@ import CollectionWarning from './components/CollectionWarning';
 import SoundLens from './pronunciation/SoundLens';
 import React, { createContext, useContext, useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { Routes, Route, useLocation, Navigate, Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { VocabularyProvider } from './context/VocabularyContext';
 import { ProgressProvider, useProgress } from './context/ProgressContext';
 import { SyncProvider } from './context/SyncContext';
@@ -82,20 +82,19 @@ const DialectTours = lazy(() => import('./components/RealWorld/DialectTours'));
 const ProsodyLab = lazy(() => import('./components/Pronunciation/ProsodyLab'));
 const GrammarTreeVisualizer = lazy(() => import('./components/GrammarTreeVisualizer'));
 
-const screenVariants = {
-  initial: { opacity: 0, scale: 0.98 },
-  animate: { opacity: 1, scale: 1, transition: { duration: 0.4, ease: "easeOut" } },
-  exit: { opacity: 0, scale: 1.02, transition: { duration: 0.3, ease: "easeIn" } }
+// Keep the background and text fully opaque throughout the transition.
+// Fading the page into the dark shell made light activities briefly illegible.
+const LazyRoute = ({ children }) => {
+  const reduceMotion = useReducedMotion();
+  return (
+    <Suspense fallback={<LoadingFallback />}>
+      <motion.div initial={reduceMotion ? false : { y: 5 }} animate={{ y: 0 }}
+        transition={{ duration: 0.18, ease: 'easeOut' }} className="w-full h-full">
+        {children}
+      </motion.div>
+    </Suspense>
+  );
 };
-
-// Wrapper component for lazy-loaded routes with Suspense
-const LazyRoute = ({ children }) => (
-  <Suspense fallback={<LoadingFallback />}>
-    <motion.div variants={screenVariants} initial="initial" animate="animate" exit="exit" className="w-full h-full">
-      {children}
-    </motion.div>
-  </Suspense>
-);
 
 const AppRoutes = () => {
   const location = useLocation();
