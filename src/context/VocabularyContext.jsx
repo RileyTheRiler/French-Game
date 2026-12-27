@@ -3,7 +3,8 @@ import React, { createContext, useContext, useEffect, useMemo, useState, useCall
 import { useProgress } from './ProgressContext';
 import { vocabularyList, CATEGORIES, getVocabularyByCategory, getAllCategories } from '../data/vocabulary';
 import { calculateNextReview, getInitialState, isPassingGrade, normalizeGrade } from '../utils/srs';
-import { speak, cacheVocabularyAudio } from '../utils/audio';
+import { cacheVocabularyAudio } from '../utils/audio';
+import { playExample, stopExample } from '../learning/courseAudio';
 import { buildPracticeQueue } from '../utils/practiceQueue';
 
 export const VocabularyContext = createContext();
@@ -160,12 +161,13 @@ export const VocabularyProvider = ({ children }) => {
         const cached = audioCacheRef.current[word.id] || buildAudioElement(word);
 
         if (cached) {
+            stopExample();
             cached.currentTime = 0;
-            cached.play().catch(() => speak(word.french));
+            cached.play().catch(() => playExample(word.french, 'fr'));
             return;
         }
 
-        speak(word.french);
+        playExample(word.french, 'fr');
     }, []);
 
     const markWordSeen = useCallback((wordId) => {

@@ -120,7 +120,8 @@ FR_SOUNDS = {
     "emanˈɑ̃": "emˈan", "divɛʁʒˈɑ̃": "divˈɛʁʒ", "kɔmˌɑ̃ alˈe": "kɔmˌɑ̃t alˈe",
 }
 FR_SINGLE = {
-    "steward": "stiwˈaʁt",
+    "steward": "stiwˈaʁt", "quignon": "kiɲˈɔ̃",
+    "vitæ": "vitˈe", "curriculum vitæ": "kyʁikylˈɔm vitˈe", "révolution": "ʁevɔlysjˈɔ̃",
     "on y": "ɔ̃n ˈi", "vous y": "vuz ˈi",
     "au": "ˈo", "aux": "ˈo", "ou": "ˈu", "rythme": "ʁˈitmə", "la": "lˈa",
     "as": "ˈa", "vis": "vˈi", "y": "ˈi", "fils": "fˈis", "pays": "peˈi",

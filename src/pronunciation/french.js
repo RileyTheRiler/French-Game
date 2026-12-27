@@ -50,7 +50,7 @@ const preferred = {
     partage:'paʁtaʒ', alsacien:'alzasjɛ̃', village:'vilaʒ', loire:'lwaʁ', orléans:'ɔʁleɑ̃', chambord:'ʃɑ̃bɔʁ',
     chenonceau:'ʃənɔ̃so', amboise:'ɑ̃bwaz', tuffeau:'tyfo', tatin:'tatɛ̃', cave:'kav', pilat:'pila',
     émilion:'emiljɔ̃', chocolatine:'ʃɔkɔlatin', chocolatines:'ʃɔkɔlatin', produits:'pʁɔdɥi', baignade:'bɛɲad',
-    surveillée:'syʁvɛje',
+    surveillée:'syʁvɛje', gratuit:'gʁatɥi', curriculum:'kyʁikylɔm', vitæ:'vite',
     // Words and inflections from the original timed challenges.
     régional:'ʁeʒjɔnal', panneau:'pano', ouvrez:'uvʁe', renseignements:'ʁɑ̃sɛɲəmɑ̃', quarante:'kaʁɑ̃t', chauffeur:'ʃofœʁ',
     renouveler:'ʁənuvəle', samu:'samy', devez:'dəve', déchargé:'deʃaʁʒe', vôtre:'votʁ',

@@ -1,3 +1,4 @@
+import { ACCENT_CHARACTERS, TRACE_WORDS } from './tracing.js';
 // Used by the offline generator and coverage checks. Keep the individual
 // French activities lazy-loaded at runtime.
 import { passageText } from './passage.js';
@@ -9,7 +10,9 @@ import { vocabularyList } from './vocabulary.js';
 export function collectionLines() {
     return [
         ...vocabularyList.map((word) => word.example?.french),
-        ...CULTURE_ARTICLES.flatMap((article) => article.highlights.map((item) => item.french)),
+        ...CULTURE_ARTICLES.flatMap((article) =>
+            [...article.highlights, article.model].map((item) => item.french)
+        ),
         ...GRADED_READERS.flatMap((book) => [
             book.title,
             passageText(book.content),
@@ -32,4 +35,8 @@ export function collectionLines() {
                 .filter((speaker) => speaker !== 'Narrator')
         )
     ].filter(Boolean);
+}
+
+export function tracingLines() {
+    return [...ACCENT_CHARACTERS.map((item) => item.example), ...TRACE_WORDS.map((item) => item.word)];
 }

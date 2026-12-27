@@ -1,6 +1,4 @@
-const buildTtsUrl = (text) => `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=fr&q=${encodeURIComponent(text)}`;
-
-const BASE_VOCABULARY = [
+export const vocabularyList = [
     // === BASICS ===
     {
         id: 'b1', french: 'bonjour', english: 'hello', category: 'basics',
@@ -198,11 +196,6 @@ const BASE_VOCABULARY = [
     { id: 'w9', french: 'le nuage', english: 'the cloud', category: 'weather', cefr: 'A1', pos: 'noun', gender: 'm', ipa: 'lə nɥaʒ', example: { french: 'Un nuage cache le soleil.', english: 'A cloud hides the sun.' } },
     { id: 'w10', french: "l'orage", english: 'the storm', category: 'weather', cefr: 'A2', pos: 'noun', gender: 'm', ipa: 'lɔ.ʁaʒ', example: { french: "L'orage approche vite.", english: 'The storm is coming fast.' } },
 ];
-
-export const vocabularyList = BASE_VOCABULARY.map(entry => ({
-    ...entry,
-    audioUrl: entry.audioUrl || buildTtsUrl(entry.french)
-}));
 
 export const CATEGORIES = {
     basics: { name: 'Basics', icon: '👋', color: 'indigo' },

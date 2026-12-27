@@ -1,80 +1,68 @@
 import { getVocabularyByCategory } from '../data/vocabulary';
+import { contextualEnding, liaisonSound, phraseTokens } from '../pronunciation/tokenize';
+import { extract, manifest, slicePath, topicSource } from '../learning/speechPacks';
 
-const CACHE_NAME = 'french-game-media';
+const cacheName = (category) => 'lingolift-topic-fr-' + category;
 
-export const isCategoryDownloaded = async (categoryId) => {
-    if (!('caches' in window)) return false;
-
-    // Check if we have at least one audio file associated with this category cached
-    const vocab = getVocabularyByCategory(categoryId);
-    if (!vocab.length) return true; // Empty category is "downloaded"
-
-    const cache = await caches.open(CACHE_NAME);
-    // Be efficient: check a few random samples
-    const samples = vocab.slice(0, 3);
-    for (const word of samples) {
-        if (word.audio) {
-            const match = await cache.match(word.audio);
-            if (!match) return false;
-        }
-        if (word.image) {
-            const match = await cache.match(word.image);
-            if (!match) return false;
-        }
-    }
-    return true;
-};
-
-export const downloadCategoryAssets = async (categoryId, onProgress) => {
-    if (!('caches' in window)) throw new Error("Offline storage not supported");
-
-    const vocab = getVocabularyByCategory(categoryId);
-    const urls = [];
-
-    vocab.forEach(word => {
-        if (word.audio) urls.push(word.audio);
-        if (word.image) urls.push(word.image);
-    });
-
-    const uniqueUrls = [...new Set(urls)];
-    const total = uniqueUrls.length;
-    let completed = 0;
-
-    const cache = await caches.open(CACHE_NAME);
-
-    // Fetch and cache each URL
-    // We do this manually to track progress, rather than cache.addAll
-    await Promise.all(uniqueUrls.map(async (url) => {
-        try {
-            // Check if already cached
-            const existing = await cache.match(url);
-            if (!existing) {
-                await cache.add(url);
+// Study mode offers the headword, a sentence and inspection of each word.
+// Collect all three, including the examples for silent or linked endings.
+export async function categoryClips(category) {
+    const words = getVocabularyByCategory(category);
+    if (!words.length) return [];
+    const texts = new Set();
+    for (const word of words) {
+        for (const phrase of [word.french, word.example?.french].filter(Boolean)) {
+            const line = phrase.normalize('NFC').trim().toLowerCase();
+            texts.add(line);
+            for (const { word: token, next } of phraseTokens(line)) {
+                texts.add(token);
+                if (contextualEnding(token, next) || liaisonSound(token, next)) texts.add(token + ' ' + next);
             }
-        } catch (e) {
-            console.warn(`Failed to cache ${url}`, e);
-        } finally {
-            completed++;
-            if (onProgress) onProgress(completed / total);
         }
-    }));
-
-    return true;
-};
-
-export const deleteCategoryAssets = async (categoryId) => {
-    if (!('caches' in window)) return;
-
-    const vocab = getVocabularyByCategory(categoryId);
-    const urls = new Set();
-    vocab.forEach(word => {
-        if (word.audio) urls.add(word.audio);
-        if (word.image) urls.add(word.image);
-    });
-
-    const cache = await caches.open(CACHE_NAME);
-    for (const url of urls) {
-        await cache.delete(url);
     }
+    const { files, clips } = await manifest('fr');
+    return [...texts].map((text) => {
+        if (!Object.hasOwn(clips, text)) throw new Error('Unlisted topic audio');
+        const [index, from, size] = clips[text];
+        const file = files[index];
+        return { file, from, size, path: slicePath(file, from, size) };
+    });
+}
+
+async function paths(cache) {
+    return new Set((await cache.keys()).map((request) => new URL(request.url).pathname));
+}
+
+export async function isCategoryDownloaded(category) {
+    if (!globalThis.caches || !(await caches.has(cacheName(category)))) return false;
+    const clips = await categoryClips(category);
+    const present = await paths(await caches.open(cacheName(category)));
+    return clips.length > 0 && clips.every((clip) => present.has(clip.path));
+}
+
+export async function downloadCategoryAssets(category, onProgress) {
+    const clips = await categoryClips(category);
+    if (!clips.length || !globalThis.caches) throw new Error('Topic unavailable');
+    const cache = await caches.open(cacheName(category));
+    const present = await paths(cache);
+    let completed = 0;
+    for (const file of new Set(clips.map((clip) => clip.file))) {
+        let pack;
+        for (const clip of clips.filter((c) => c.file === file)) {
+            if (!present.has(clip.path)) {
+                pack ??= await topicSource(file);
+                await cache.put(clip.path, new Response(extract(pack, clip.from, clip.size)));
+            }
+            onProgress?.(++completed / clips.length);
+        }
+    }
+    // An interrupted upgrade leaves the older clips in place until all
+    // replacements have arrived. Never delete the main pack or another topic.
+    const needed = new Set(clips.map((clip) => clip.path));
+    for (const path of present) if (!needed.has(path)) await cache.delete(path);
     return true;
-};
+}
+
+export async function deleteCategoryAssets(category) {
+    return globalThis.caches?.delete(cacheName(category));
+}

@@ -1,38 +1,8 @@
-import { speak } from '../utils/audio';
+import { speak } from '../utils/deviceSpeech';
 import { languages } from './model';
+import { SPEECH_CACHE as CACHE, manifest, fromCache, obtain, readClip } from './speechPacks';
 
-// The app ships complete MP3 files packed together to avoid thousands of
-// individual requests. Clip boundaries are byte offsets, never seek times.
-const packPath = name => '/speech/' + name;
-const CACHE = 'lingolift-speech-v1';
-const manifest = async lang => (await (lang === 'es'
-    ? import('./data/es-speech.json')
-    : import('./data/fr-speech.json'))).default;
 let active;
-
-async function fromCache(name) {
-    try {
-        // Workbox appends a revision parameter to its starter pack keys.
-        return await caches.match(packPath(name), { ignoreSearch: true });
-    } catch { return null; }
-}
-
-async function obtain(name, keep = false) {
-    const hit = await fromCache(name);
-    if (hit) return hit;
-    const url = packPath(name);
-    const response = await fetch(url);
-    if (!response.ok || response.headers.get('content-type')?.includes('text/html')) {
-        throw new Error('Lesson audio unavailable');
-    }
-    try {
-        const cache = await caches.open(CACHE);
-        await cache.put(url, response.clone());
-    } catch (error) {
-        if (keep) throw error;
-    }
-    return response;
-}
 
 export async function offlineInfo(lang) {
     const { files, bytes } = await manifest(lang);
@@ -85,7 +55,7 @@ export function stopExample() {
     window.speechSynthesis?.cancel();
 }
 
-export async function playExample(text, lang, { rate=0.92, onStart, onError, onEnd, onStop } = {}) {
+export async function playExample(text, lang, { rate=0.92, offlineOnly=false, pitch, onStart, onError, onEnd, onStop } = {}) {
     stopExample();
     const take = {onStop};
     active = take;
@@ -107,11 +77,9 @@ export async function playExample(text, lang, { rate=0.92, onStart, onError, onE
         const key = text.normalize('NFC').trim().toLowerCase();
         if (!Object.hasOwn(clips,key)) throw new Error('Unlisted word');
         const [number, from, size] = clips[key];
-        const response = await obtain(files[number]);
-        const pack = await response.blob();
+        const clip = await readClip(files[number],from,size,offlineOnly);
         if (active !== take) return;
-        if (pack.size<from+size) throw new Error('Truncated speech file');
-        take.url = URL.createObjectURL(pack.slice(from,from+size,'audio/mpeg'));
+        take.url = URL.createObjectURL(clip);
         const player = take.audio = new Audio(take.url);
         player.playbackRate = Math.max(.5,Math.min(1.5,rate/.92));
         player.preservesPitch = true;
@@ -124,7 +92,7 @@ export async function playExample(text, lang, { rate=0.92, onStart, onError, onE
         take.url = null;
         // A new word or an uncached clip can still use the device voice.
         try {
-            if (!speak(text, languages[lang].voice, { rate, onError:fail, onStart:start, onEnd:end, explicit:true })) fail();
+            if (!speak(text, languages[lang].voice, { rate, pitch, offlineOnly, onError:fail, onStart:start, onEnd:end, explicit:true })) fail();
         } catch { fail(); }
     }
 }

@@ -1,70 +1,16 @@
 import { legacySlot } from './legacyStorage';
-/**
- * Text-to-Speech Helper
- */
+import { playExample } from '../learning/courseAudio';
+export { speak, warmVoiceCache } from './deviceSpeech';
 
-let voices = [];
 const AUDIO_CACHE_KEY = 'frenchApp_audioCache';
 const OFFLINE_AUDIO_PREF_KEY = 'frenchApp_offlineAudio';
 
 const cache = legacySlot(AUDIO_CACHE_KEY, {});
 let cachedAudio = cache.initial;
 
-// Load voices asynchronously
-if (typeof window !== 'undefined' && window.speechSynthesis) {
-    const loadVoices = () => {
-        voices = window.speechSynthesis.getVoices();
-    };
-    window.speechSynthesis.onvoiceschanged = loadVoices;
-    loadVoices();
-}
-
 const saveAudioCache = () => {
     if (typeof window === 'undefined') return;
     cache.save(cachedAudio);
-};
-
-export const speak = (text, lang = 'fr-FR', options = {}) => {
-    if (typeof lang === 'number') {
-        options = { rate: lang };
-        lang = 'fr-FR';
-    }
-    if (typeof options === 'number') options = { rate: options };
-    if (typeof lang === 'object') {
-        options = lang;
-        lang = options.lang || 'fr-FR';
-    }
-
-    // Check Global Audio Setting
-    try {
-        if (!options.explicit && localStorage.getItem('frenchApp_audio') === 'false') return;
-    } catch { /* A blocked storage key should not prevent playback. */ }
-
-    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
-    // Cancel currently speaking
-    window.speechSynthesis.cancel();
-
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = lang;
-
-    // Find a specific voice if possible (prioritize Google or native quality)
-    const prefix = lang.split('-')[0];
-    const voice = voices.find(v => v.lang.startsWith(prefix) && (v.name.includes('Google') || v.name.includes('Premium')));
-    if (voice) utterance.voice = voice;
-
-    // Never force a voice in a different language.
-    if (!utterance.voice) {
-        utterance.voice = voices.find(v => v.lang.startsWith(prefix)) || null;
-    }
-
-    utterance.rate = options.rate || 0.9; // Slightly slower for learning
-    utterance.pitch = options.pitch || 1.0;
-
-    utterance.onstart = options.onStart || null;
-    utterance.onend = options.onEnd || null;
-    utterance.onerror = options.onError || null;
-    window.speechSynthesis.speak(utterance);
-    return utterance;
 };
 
 const playAudioUrl = (src) => new Promise((resolve, reject) => {
@@ -122,7 +68,7 @@ export const playWordAudio = async (word, options = {}) => {
     if (!word) return;
 
     let source = cachedAudio[word.id];
-    if (!source && preferCache) {
+    if (!source && preferCache && !offlineOnly) {
         source = await cacheWordAudio(word);
     }
 
@@ -137,16 +83,7 @@ export const playWordAudio = async (word, options = {}) => {
 
     if (offlineOnly && source && source.type !== 'tts' && !source.objectUrl) return;
 
-    speak(word.audio?.text || word.french, { rate, pitch });
-};
-
-export const warmVoiceCache = () => {
-    if (voices.length === 0 && typeof window !== 'undefined' && window.speechSynthesis) {
-        // Trigger a no-op utterance so voices are hydrated before offline use
-        const utterance = new SpeechSynthesisUtterance('');
-        utterance.volume = 0;
-        window.speechSynthesis.speak(utterance);
-    }
+    return playExample(word.audio?.text || word.french, 'fr', { rate, pitch, offlineOnly });
 };
 
 export const getCachedAudio = () => cachedAudio;

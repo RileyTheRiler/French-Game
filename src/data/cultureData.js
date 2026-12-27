@@ -47,28 +47,33 @@ export const CULTURE_ARTICLES = [
         title: "The Art of the Baguette",
         category: 'Gastronomy',
         image: '🥖',
-        content: "In France, the **baguette** is more than just bread; it's a way of life! Every morning, millions of people visit their local **boulangerie** (bakery) to buy a **tradition** (a traditional baguette made only with flour, water, salt, and yeast). When you enter, it's polite to say '**Bonjour**' to the **boulanger** (baker). Don't forget to tear off the **croûton** (the end of the baguette) and eat it on the way home—it's a French tradition called 'le quignon'!",
+        content: "At the **boulangerie**, greet the **boulanger** with **Bonjour** before ordering a **baguette**. For a long loaf made to the French tradition standard, ask for a **tradition**. On the walk home, someone might tear off the crusty end. You may hear it called a **croûton** or a **quignon**, depending on the region and the family.",
+        task: "Order one traditional baguette politely.",
+        model: { french: "Une tradition, s’il vous plaît.", english: "One traditional baguette, please." },
         highlights: [
             { french: 'baguette', english: 'long French bread stick' },
             { french: 'boulangerie', english: 'bakery' },
             { french: 'tradition', english: 'traditional recipe baguette' },
             { french: 'Bonjour', english: 'Hello/Good morning' },
             { french: 'boulanger', english: 'baker' },
-            { french: 'croûton', english: 'the crusty end of the bread' }
+            { french: 'croûton', english: 'the crusty end of the bread' },
+            { french: "quignon", english: "the end of a loaf" }
         ],
         xpReward: 30
     },
     {
         id: 'paris_cinema',
-        title: "Paris: Birthplace of Cinema",
+        title: "A Night at the Movies in Paris",
         category: 'Cinema',
         image: '🎬',
-        content: "Did you know that the first public film screening took place in Paris? The Lumière brothers showed their first **films** (movies) at the Grand Café in 1895. Since then, Paris has become the city with the most **cinémas** per square mile. Parisians love the **septième art** (seventh art), which is how they refer to cinema. You can find many small **salles de cinéma** (movie theaters) in the Latin Quarter showing everything from modern **succès** (hits) to classic black and white films.",
+        content: "In December 1895 the Lumière brothers held a famous paid screening of their **films** at the Grand Café in Paris. Today the city has many **cinémas**. In the Latin Quarter, small **salles de cinéma** show everything from black-and-white classics to recent **succès**. A friend who loves the **septième art** is a fan of cinema.",
+        task: "You and a friend are at the box office. Ask for two seats.",
+        model: { french: "Deux places, s’il vous plaît.", english: "Two tickets, please." },
         highlights: [
             { french: 'films', english: 'movies' },
             { french: 'cinémas', english: 'movie theaters' },
             { french: 'septième art', english: 'the seventh art (cinema)' },
-            { french: 'salles de cinéma', english: 'movie theater rooms' },
+            { french: 'salles de cinéma', english: 'movie theaters or screening rooms' },
             { french: 'succès', english: 'hits/successes' }
         ],
         xpReward: 30
@@ -78,12 +83,16 @@ export const CULTURE_ARTICLES = [
         title: "Summer Festivals in France",
         category: 'Culture',
         image: '🎪',
-        content: "Every year on June 21st, France celebrates the **Fête de la Musique**. It's a day when everyone—amateurs and professionals—plays music in the **rues** (streets) for free. In July, the world's most famous bicycle race, the **Tour de France**, passes through beautiful **paysages** (landscapes). Finally, on July 14th, the country celebrates its **fête nationale** (national holiday) with amazing **feux d'artifice** (fireworks) and military parades.",
+        content: "It’s 21 June. During the **Fête de la Musique**, musicians play free concerts in the **rues** across France. In July you might see the **Tour de France**, a cycling race that crosses a variety of **paysages**. Around 14 July many towns celebrate the **fête nationale** with **feux d’artifice**.",
+        task: "You see a concert in the square. Ask if it is free.",
+        model: { french: "C’est gratuit ?", english: "Is it free?" },
         highlights: [
             { french: 'rues', english: 'streets' },
             { french: 'paysages', english: 'landscapes' },
             { french: 'fête nationale', english: 'national holiday' },
-            { french: 'feux d\'artifice', english: 'fireworks' }
+            { french: 'feux d’artifice', english: 'fireworks' },
+            { french: "Fête de la Musique", english: "Music Day" },
+            { french: "Tour de France", english: "Tour of France cycling race" }
         ],
         xpReward: 30
     },
@@ -92,13 +101,15 @@ export const CULTURE_ARTICLES = [
         title: "French Café Culture",
         category: 'Lifestyle',
         image: '☕',
-        content: "The French café is a social institution. Whether it's a small **zinc** (neighborhood bar) or a grand café on a boulevard, it's where people meet to talk, read, or just people-watch. When you order an '**un café**', you'll get a small, strong espresso. If you want milk, ask for '**un café au lait**' or '**un crème**'. It's common to spend hours over a single drink. The waiter will never rush you, as the table is yours until you ask for '**l'addition**' (the check)!",
+        content: "At a café you can often stand at the **zinc** or sit at a table. Ask for **un café** and you’ll usually get an espresso. For milk, try **un café au lait** or **un crème**. When you’re ready to leave, catch the server’s eye and ask for **l’addition**.",
+        task: "You're ready to pay. Ask the server for the bill.",
+        model: { french: "L’addition, s’il vous plaît.", english: "The bill, please." },
         highlights: [
-            { french: 'zinc', english: 'traditional neighborhood bar table/counter' },
+            { french: 'zinc', english: 'a café counter' },
             { french: 'un café', english: 'an espresso' },
             { french: 'un café au lait', english: 'coffee with milk' },
-            { french: 'un crème', english: 'coffee with cream/milk' },
-            { french: 'l\'addition', english: 'the bill/check' }
+            { french: 'un crème', english: 'coffee with hot milk' },
+            { french: 'l’addition', english: 'the bill/check' }
         ],
         xpReward: 30
     },
@@ -107,13 +118,16 @@ export const CULTURE_ARTICLES = [
         title: "The Paris Métro",
         category: 'Travel',
         image: '🚇',
-        content: "Navigating Paris is easy thanks to the **métro**. Opened in 1900, many stations still feature beautiful **Art Nouveau** entrances designed by Hector Guimard. Each **ligne** (line) has a number and a color. To find your way, look at the **direction** (the last stop of the line). Be sure to keep your **ticket** until you exit the station. If you want to be a true Parisian, avoid talking loudly on the train—it's a place of quiet **trajets** (commutes)!",
+        content: "The first Paris **métro** line opened in 1900. Look for the **Art nouveau** entrances designed by Hector Guimard. Each **ligne** has a number and a colour. Check the terminal station to pick the right **direction**. Keep your **ticket** or pass available for inspection throughout your **trajets**.",
+        task: "Check that you are walking the right way.",
+        model: { french: "C’est la bonne direction ?", english: "Is this the right way?" },
         highlights: [
             { french: 'métro', english: 'subway/underground' },
             { french: 'ligne', english: 'line' },
             { french: 'direction', english: 'destination/direction' },
             { french: 'ticket', english: 'ticket' },
-            { french: 'trajets', english: 'journeys/commutes' }
+            { french: 'trajets', english: 'journeys/commutes' },
+            { french: "Art nouveau", english: "decorative style known for flowing lines" }
         ],
         xpReward: 30
     }
