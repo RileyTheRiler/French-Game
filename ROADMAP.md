@@ -24,7 +24,10 @@
 - [x] P1 · Keep face-down Memory Match cards hidden from assistive technology and cancel delayed actions when leaving.
 - [x] P1 · Support all 15 French dictations without a device voice, with accent feedback and a chance to retry.
 - [x] P1 · Correct the regional map and local examples and make food words, phrases and map labels accessible.
-- [ ] P1 · Check spoken flashcards, Listen & Repeat, podcasts, reading and the earlier stories without a system voice.
+- [x] P1 · Check spoken flashcards, Listen & Repeat, podcasts, reading and the earlier stories without a system voice.
+- [x] P0 · Fix missing icons during lesson creation and when revisiting a completed quiz. Check JSX references before publishing.
+- [x] P1 · Test French topic downloads with the network and browser speech disabled.
+- [ ] P1 · Make the six Media Center scripts and three Video Immersion dialogues playable with clear captions, linked pronunciations and real audio. Check every answer and return path.
 - [ ] P2 · Check install, audio permissions and real microphone playback on physical iOS and Android phones.
 - [ ] P2 · Expand independent bilingual editorial review and learner testing.
 
