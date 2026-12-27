@@ -1,0 +1,81 @@
+import { lazy, Suspense, useEffect, useRef } from 'react';
+import { Link, NavLink, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { AudioLines, ChartNoAxesColumn, ChevronDown, Compass, Gamepad2 } from 'lucide-react';
+import { languages } from './model';
+import { Learner, useLearner, useLearningState } from './useLearner';
+import SoundLens from '../pronunciation/SoundLens';
+import World from './world/World';
+import './lingolift.css';
+
+const FrenchCollection = lazy(() => import('../App'));
+const Practice = lazy(() => import('./Practice'));
+const Session = lazy(() => import('./Session'));
+const Progress = lazy(() => import('./Progress'));
+const Sounds = lazy(() => import('./Sounds'));
+const CheckIn = lazy(() => import('./CheckIn'));
+
+function Header() {
+    const { lang, language, changeLanguage } = useLearner();
+    return <header className="ll-header"><div className="ll-wrap">
+        <Link className="ll-brand" to="/" aria-label="LingoLift home">
+            <img src="/lingolift.svg" width="39" height="43" alt=""/>LingoLift
+        </Link>
+        <nav className="ll-nav" aria-label="Main">
+            <NavLink to="/" end><Compass/>World</NavLink>
+            <NavLink to="/practice"><Gamepad2/>Practice</NavLink>
+            <NavLink to="/sounds"><AudioLines/>Sounds</NavLink>
+            <NavLink to="/progress"><ChartNoAxesColumn/>Progress</NavLink>
+        </nav>
+        <label className="ll-language">
+            <span className={'ll-flag ' + lang} aria-hidden="true"/>
+            <span>{language.name}</span><ChevronDown size={16}/>
+            <select aria-label="Learning language" value={lang} onChange={e => changeLanguage(e.target.value)}>
+                {Object.entries(languages).map(([key, value]) =>
+                    <option value={key} key={key}>{value.name}</option>)}
+            </select>
+        </label>
+    </div></header>;
+}
+
+function Layout() {
+    const state = useLearningState();
+    const { lang, language, error, inspect, toggle } = state;
+    const { pathname } = useLocation();
+    const main = useRef(null);
+    useEffect(() => {
+        document.title = `LingoLift · Learn ${language.name} through play`;
+        window.scrollTo(0, 0);
+        main.current?.focus({ preventScroll: true });
+        return () => window.speechSynthesis?.cancel();
+    }, [pathname, language]);
+    return <Learner.Provider value={state}>
+        <div className="ll-app" data-inspect={inspect}>
+            <a href="#main" className="ll-skip">Skip to activity</a>
+            <Header />
+            <SoundLens key={lang} lang={lang} enabled={inspect} onToggle={toggle}/>
+            <main id="main" ref={main} tabIndex={-1} className="ll-main ll-wrap">
+                {error && <p className="ll-warning" role="alert">{error}</p>}
+                <Suspense fallback={<p role="status">Opening {language.name}…</p>}>
+                    <Outlet key={lang + pathname} />
+                </Suspense>
+            </main>
+        </div>
+    </Learner.Provider>;
+}
+
+export default function LingoLift() {
+    return <Suspense fallback={<p role="status">Opening LingoLift…</p>}>
+        <Routes>
+            <Route element={<Layout/>}>
+                <Route index element={<World/>}/>
+                <Route path="practice" element={<Practice/>}/>
+                <Route path="practice/:mode" element={<Session/>}/>
+                <Route path="mission/:unitId" element={<Session/>}/>
+                <Route path="progress" element={<Progress/>}/>
+                <Route path="sounds" element={<Sounds/>}/>
+                <Route path="check-in" element={<CheckIn/>}/>
+            </Route>
+            <Route path="*" element={<FrenchCollection/>}/>
+        </Routes>
+    </Suspense>;
+}

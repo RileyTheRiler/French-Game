@@ -116,18 +116,11 @@ const AppRoutes = () => {
       <Confetti ref={confettiRef} />
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
-          <Route path="/" element={
-            !stats.onboardingComplete ? <Navigate to="/onboarding" replace /> :
-              !stats.placementComplete ? <Navigate to="/placement" replace /> :
-                !stats.learningProfile?.completed ? <Navigate to="/profile-quiz" replace /> :
-                  <motion.div variants={screenVariants} initial="initial" animate="animate" exit="exit" className="w-full h-full">
-                    <MainMenu />
-                  </motion.div>
-          } />
+          <Route path="/french" element={<MainMenu />} />
           <Route path="/profile-quiz" element={
             !stats.onboardingComplete ? <Navigate to="/onboarding" replace /> :
               !stats.placementComplete ? <Navigate to="/placement" replace /> :
-                stats.learningProfile?.completed ? <Navigate to="/" replace /> :
+                stats.learningProfile?.completed ? <Navigate to="/french" replace /> :
                   <LazyRoute><LearningProfileQuiz /></LazyRoute>
           } />
           <Route path="/decks" element={<LazyRoute><CustomDeckManager /></LazyRoute>} />
@@ -135,12 +128,12 @@ const AppRoutes = () => {
           <Route path="/focus/:mode" element={<LazyRoute><FocusSession /></LazyRoute>} />
           <Route path="/onboarding" element={
             stats.onboardingComplete
-              ? <Navigate to={stats.placementComplete ? "/" : "/placement"} replace />
+              ? <Navigate to={stats.placementComplete ? "/french" : "/placement"} replace />
               : <LazyRoute><OnboardingChecklist /></LazyRoute>
           } />
           <Route path="/placement" element={
             !stats.onboardingComplete ? <Navigate to="/onboarding" replace /> :
-              stats.placementComplete ? <Navigate to="/" replace /> :
+              stats.placementComplete ? <Navigate to="/french" replace /> :
                 <LazyRoute><PlacementQuiz /></LazyRoute>
           } />
           <Route path="/game/falling-words" element={
@@ -254,6 +247,7 @@ const AppRoutes = () => {
           <Route path="/lab/prosody" element={<LazyRoute><ProsodyLab /></LazyRoute>} />
           <Route path="/lab/sentence-blueprint" element={<LazyRoute><GrammarTreeVisualizer /></LazyRoute>} />
 
+          <Route path="*" element={<Navigate to="/french" replace />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </AnimatePresence>

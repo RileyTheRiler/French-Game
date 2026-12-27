@@ -1,0 +1,54 @@
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, AudioLines, Blocks, BookOpenText, Bookmark, BookMarked, Boxes, ChevronRight, Clock3,
+    Gamepad2, GitBranch, Headphones, LetterText, ListChecks, MessageCircleMore, Mic, PenLine, ScanText, SpellCheck, TimerReset } from 'lucide-react';
+import { useLearner } from './useLearner';
+import { modes, stages, dueItems, needsWork } from './model';
+import { LevelSelector, Suggestion } from './Elements';
+import './library.css';
+
+const icons = {
+    mixed: Boxes, review: TimerReset, recall: LetterText, falling: Gamepad2, build: Blocks,
+    verbs: PenLine, grammar: ListChecks, listen: Headphones, speak: Mic,
+    talk: MessageCircleMore, story: GitBranch, read: BookOpenText, fix: SpellCheck, everyday: ScanText
+};
+
+export default function Practice() {
+    const { course, profile, language, lang } = useLearner();
+    const level = profile.level;
+    const due = dueItems(profile, course.bank).length;
+    const errors = needsWork(profile, course.bank).length;
+    return <div className="ll-library">
+        <div className="ll-heading">
+            <div><div className="ll-kicker"><Gamepad2 size={18}/> {language.name} practice</div><h1>Choose an activity</h1></div>
+            <LevelSelector/>
+        </div>
+        <div className="ll-practice-row">
+            <Suggestion/>
+            <div className="ll-panel ll-shortcuts">
+                <Link to="/practice/review"><Clock3/> Due now <b>{due}</b></Link>
+                <Link to="/practice/errors"><BookMarked/> Revisit mistakes <b>{errors}</b></Link>
+                <Link to="/practice/saved"><Bookmark/> Saved cards <b>{profile.saved.length}</b></Link>
+            </div>
+        </div>
+        <div className="ll-section-head"><h2>Activities</h2><span className="ll-subtle">{level} · Change level at any time</span></div>
+        <div className="ll-modes">
+            {Object.entries(modes).map(([key, [title, copy]], i) => {
+                const Icon = icons[key];
+                return <Link key={key} to={'/practice/' + key} className="ll-mode">
+                    <div className={'ll-mode-icon ll-colour-' + (i%4)}><Icon/></div>
+                    <div><strong>{title}</strong><p>{copy}</p></div>
+                </Link>;
+            })}
+        </div>
+        <div className="ll-section-head"><h2>Everyday missions</h2><span className="ll-subtle">{stages.find(s => s.level===level).skill}</span></div>
+        <div className="ll-missions">
+            {course.units.filter(u => u.level === level).map(unit => <Link key={unit.id} className="ll-unit-link" to={'/mission/' + unit.id}>
+                <div><strong>{unit.title}</strong><p>{unit.goal}</p></div><ChevronRight/>
+            </Link>)}
+        </div>
+        <div className="ll-collection">
+            <Link to="/sounds" className="ll-btn secondary"><AudioLines size={19}/> Explore sounds</Link>
+            {lang==='fr' && <Link to="/french" className="ll-btn secondary">Original French collection <ArrowUpRight size={19}/></Link>}
+        </div>
+    </div>;
+}

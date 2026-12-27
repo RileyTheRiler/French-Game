@@ -27,3 +27,9 @@ Playwright then verified hover, click, Escape dismissal and Enter without flippi
 ## Learning model
 
 Seven model tests passed for separate browser keys, preservation of old progress, placement, unique evidence, intervals and retries, mixed difficulty, and accent-aware feedback.
+
+### World and course shell
+
+- 82/82 Vitest tests, production build, ESLint on the new modules, and 9/9 Chromium checks passed. A first parallel build/test run hit the default 5-second visibility timeout loading the original French Falling Words on cold Vite. A standalone rerun passed with the same assertions.
+- Tested the five-word transition to walking, returning home with arrow keys, B1 placement, bicycle travel, a saved delivery, Spanish switching and reload, incorrect answers and a malformed previous save.
+- Manually inspected rendered Chromium screenshots of the room at 1320 and 390 px, street at 1300 px, conversation at 350 px, Falling Words at 375 px, and desktop library and pronunciation. Reduced the phone heading size and moved the toys up for character clearance.

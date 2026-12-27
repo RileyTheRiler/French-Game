@@ -11,3 +11,4 @@
 - Constrained the French sentence builder, cloze and error games to solvable examples across all 30 original templates. Added generator tests for articles, punctuation and answer reconstruction.
 - Added word-level IPA panels, letter groups, stress and silent-letter cues, sound tips, keyboard access, and slow/normal device speech. Bundled font files locally.
 - Added eight illustrated first words, a seven-stage character, two neighbourhoods, keyboard and touch travel, and six delivery errands per language. Story progression is independent of free practice.
+- Added a bilingual home, check-in, practice library, progress report and pronunciation study page. The shared player supports timed or untimed recall, speech comparison, two-turn dialogues, branched reading, grammar and writing. Original French routes remain available.

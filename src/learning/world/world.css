@@ -147,3 +147,17 @@
   .ll-room-feedback:not(.picked) { flex-wrap:wrap; gap:5px }
   .ll-stage-figure { width:54px }
 }
+@media (max-width:500px) {
+  .ll-world-title { flex-wrap:nowrap; gap:6px }
+  .ll-world-title h1 { font-size:clamp(1.39rem,7.1vw,1.9rem) }
+  .ll-world-title .ll-lens { font-size:.76rem; gap:4px; padding:7px 9px }
+  .ll-toys { top:35%; bottom:24% }
+  .ll-crawler { width:min(26%,99px); bottom:1% }
+}
+@media (min-width:501px) and (max-width:1040px) {
+  .ll-toys { top:36%; bottom:24% }
+}
+@media (max-width:365px) {
+  .ll-world-title h1 svg { display:none }
+  .ll-world-title .ll-lens { padding-inline:6px }
+}

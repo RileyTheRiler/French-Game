@@ -3,7 +3,8 @@ import { test, expect } from '@playwright/test';
 test('home renders usable learning content', async ({ page }) => {
     await page.goto('/');
     await expect(page).toHaveTitle(/French/i);
-    await expect(page.getByRole('heading', { name: 'Quick onboarding checklist' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'The playroom' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'ball', exact: true })).toBeVisible();
 });
 
 test('Falling Words starts and accepts keyboard input', async ({ page }) => {
