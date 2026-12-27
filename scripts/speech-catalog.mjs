@@ -1,6 +1,7 @@
 // Generate a list of public course strings only. User input, private decks,
 // microphone recordings and language records do not enter the speech pack.
-import { phraseTokens, liaisonSound, wordPattern } from '../src/pronunciation/tokenize.js';
+import { phraseTokens, contextualEnding, liaisonSound, wordPattern } from '../src/pronunciation/tokenize.js';
+import { collectionLines } from '../src/data/collectionLines.js';
 import { DICTATION_SENTENCES } from '../src/data/dictationSentences.js';
 import { regionalLines } from '../src/data/regionData.js';
 import { survivalLines } from '../src/data/survivalScenarios.js';
@@ -24,6 +25,7 @@ import { join } from 'node:path';
 for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     const phrases = new Set();
     const parts = new Set();
+    const endings = new Set();
     const add = (...items) => items.forEach(line => {
         if (!line) return;
         line = line.normalize('NFC').trim();
@@ -53,7 +55,10 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
             // Add common liaison contexts as units for the pronunciation panel.
             for (const line of phrases) {
                 for (const {word, next} of phraseTokens(line)) {
-                    if (liaisonSound(word, next)) parts.add(word + ' ' + next);
+                    // Append the newer contextual readings at the end to
+                    // avoid invalidating previously downloaded packs.
+                    if (contextualEnding(word, next)) endings.add(word+' '+next);
+                    else if (liaisonSound(word, next)) parts.add(word + ' ' + next);
                 }
             }
         }
@@ -95,6 +100,10 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
         add(...survivalLines());
         appendBatch();
         add(...DICTATION_SENTENCES.map(item=>item.text), ...regionalLines());
+        appendBatch();
+        add(...collectionLines());
+        appendBatch();
+        add(...endings);
         appendBatch();
     }
     const list = [...unique.values()];

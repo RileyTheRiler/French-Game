@@ -94,7 +94,7 @@ const BASE_VOCABULARY = [
     { id: 'n10', french: 'dix', english: 'ten', category: 'numbers', cefr: 'A1', pos: 'numeral', gender: null, ipa: 'dis', example: { french: 'Dix minutes suffisent.', english: 'Ten minutes are enough.' } },
 
     // === TRAVEL ===
-    { id: 't1', french: "l'aéroport", english: 'the airport', category: 'travel', cefr: 'A2', pos: 'noun', gender: 'm', ipa: 'le.ʁɔ.pɔʁ', example: { french: "Nous arrivons à l'aéroport tôt.", english: 'We arrive at the airport early.' } },
+    { id: 't1', french: "l'aéroport", english: 'the airport', category: 'travel', cefr: 'A2', pos: 'noun', gender: 'm', ipa: 'le.ʁɔ.pɔʁ', example: { french: "Nous arrivons tôt à l'aéroport.", english: 'We arrive at the airport early.' } },
     { id: 't2', french: 'la gare', english: 'the train station', category: 'travel', cefr: 'A2', pos: 'noun', gender: 'f', ipa: 'la ɡaʁ', example: { french: 'La gare est au centre-ville.', english: 'The train station is downtown.' } },
     { id: 't3', french: "l'hôtel", english: 'the hotel', category: 'travel', cefr: 'A2', pos: 'noun', gender: 'm', ipa: 'lo.tɛl', example: { french: "L'hôtel a une belle vue.", english: 'The hotel has a nice view.' } },
     { id: 't4', french: 'le billet', english: 'the ticket', category: 'travel', cefr: 'A2', pos: 'noun', gender: 'm', ipa: 'lə bi.jɛ', example: { french: 'J’achète un billet de train.', english: 'I am buying a train ticket.' } },
@@ -125,7 +125,7 @@ const BASE_VOCABULARY = [
     { id: 'e5', french: 'excité', english: 'excited', category: 'emotions', cefr: 'A2', pos: 'adjective', gender: null, ipa: 'ɛk.si.te', example: { french: 'Les enfants sont excités.', english: 'The children are excited.' } },
     { id: 'e6', french: 'nerveux', english: 'nervous', category: 'emotions', cefr: 'A2', pos: 'adjective', gender: null, ipa: 'nɛʁ.vø', example: { french: 'Je suis nerveux avant l’examen.', english: 'I am nervous before the exam.' } },
     { id: 'e7', french: 'surpris', english: 'surprised', category: 'emotions', cefr: 'A2', pos: 'adjective', gender: null, ipa: 'syʁ.pʁi', example: { french: 'Nous sommes surpris par la nouvelle.', english: 'We are surprised by the news.' } },
-    { id: 'e8', french: 'confus', english: 'confused', category: 'emotions', cefr: 'B1', pos: 'adjective', gender: null, ipa: 'kɔ̃.fy', example: { french: 'Je suis confus par ces instructions.', english: 'I am confused by these instructions.' } },
+    { id: 'e8', french: 'confus', english: 'confused', category: 'emotions', cefr: 'B1', pos: 'adjective', gender: null, ipa: 'kɔ̃.fy', example: { french: 'Tout est confus dans mon esprit.', english: 'Everything is muddled in my mind.' } },
 
     // === COMMON VERBS ===
     { id: 'v1', french: 'manger', english: 'to eat', category: 'verbs', cefr: 'A1', pos: 'verb', gender: null, ipa: 'mɑ̃.ʒe', example: { french: 'Je vais manger maintenant.', english: 'I am going to eat now.' } },
@@ -150,7 +150,7 @@ const BASE_VOCABULARY = [
     { id: 'o8', french: 'la chaise', english: 'the chair', category: 'objects', cefr: 'A1', pos: 'noun', gender: 'f', ipa: 'la ʃɛz', example: { french: 'La chaise est confortable.', english: 'The chair is comfortable.' } },
 
     // === TIME ===
-    { id: 'tm1', french: "aujourd'hui", english: 'today', category: 'time', cefr: 'A1', pos: 'adverb', gender: null, ipa: 'o.ʒuʁ.dɥi', example: { french: "Aujourd'hui il fait beau.", english: 'The weather is nice today.' } },
+    { id: 'tm1', french: "aujourd'hui", english: 'today', category: 'time', cefr: 'A1', pos: 'adverb', gender: null, ipa: 'o.ʒuʁ.dɥi', example: { french: "Aujourd'hui, il fait beau.", english: 'The weather is nice today.' } },
     { id: 'tm2', french: 'demain', english: 'tomorrow', category: 'time', cefr: 'A1', pos: 'adverb', gender: null, ipa: 'də.mɛ̃', example: { french: 'Nous partons demain matin.', english: 'We leave tomorrow morning.' } },
     { id: 'tm3', french: 'hier', english: 'yesterday', category: 'time', cefr: 'A1', pos: 'adverb', gender: null, ipa: 'jɛʁ', example: { french: 'Hier, il a plu toute la journée.', english: 'Yesterday, it rained all day.' } },
     { id: 'tm4', french: 'maintenant', english: 'now', category: 'time', cefr: 'A1', pos: 'adverb', gender: null, ipa: 'mɛ̃.tə.nɑ̃', example: { french: 'Je dois partir maintenant.', english: 'I have to leave now.' } },
@@ -171,7 +171,7 @@ const BASE_VOCABULARY = [
     { id: 'fam9', french: 'la grand-mère', english: 'the grandmother', category: 'family', cefr: 'A2', pos: 'noun', gender: 'f', ipa: 'la ɡʁɑ̃.mɛʁ', example: { french: 'Ma grand-mère fait des gâteaux.', english: 'My grandmother makes cakes.' } },
     { id: 'fam10', french: "l'oncle", english: 'the uncle', category: 'family', cefr: 'A2', pos: 'noun', gender: 'm', ipa: 'lɔ̃kl', example: { french: "L'oncle arrive dimanche.", english: 'The uncle arrives on Sunday.' } },
     { id: 'fam11', french: 'la tante', english: 'the aunt', category: 'family', cefr: 'A2', pos: 'noun', gender: 'f', ipa: 'la tɑ̃t', example: { french: 'Ma tante habite loin.', english: 'My aunt lives far away.' } },
-    { id: 'fam12', french: 'le cousin', english: 'the cousin (m)', category: 'family', cefr: 'A2', pos: 'noun', gender: 'm', ipa: 'lə ku.zɛ̃', example: { french: 'Mon cousin visite cet été.', english: 'My cousin is visiting this summer.' } },
+    { id: 'fam12', french: 'le cousin', english: 'the cousin (m)', category: 'family', cefr: 'A2', pos: 'noun', gender: 'm', ipa: 'lə ku.zɛ̃', example: { french: 'Mon cousin vient nous voir cet été.', english: 'My cousin is visiting this summer.' } },
 
     // === BODY PARTS ===
     { id: 'body1', french: 'la tête', english: 'the head', category: 'body', cefr: 'A1', pos: 'noun', gender: 'f', ipa: 'la tɛt', example: { french: 'J’ai mal à la tête.', english: 'I have a headache.' } },

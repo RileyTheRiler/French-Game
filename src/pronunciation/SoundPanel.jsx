@@ -6,12 +6,13 @@ import { Volume2, Turtle } from 'lucide-react';
 import { analyzeWord, soundTip } from './analyze';
 import { playExample } from '../learning/courseAudio';
 
-export default function SoundPanel({ word, lang, next, practice }) {
+export default function SoundPanel({ word, lang, next, practice, gloss }) {
     const reading = analyzeWord(word, lang, next);
     const [active, setActive] = useState(null);
     const [notice, setNotice] = useState('');
     if (!reading) return <p>Choose a word to see its sounds.</p>;
-    const { parts, ipa, link, notes, source } = reading;
+    const { parts, ipa, link, muted, notes, source } = reading;
+    const contextual = link || muted;
     const selected = parts[active];
     const group = practice && selected && contrasts[lang].find(item=>item.sounds.includes(selected.sound));
     const similar = comparisons(selected,word,lang);
@@ -20,13 +21,14 @@ export default function SoundPanel({ word, lang, next, practice }) {
         const onError = event => {
             if (!['canceled','interrupted'].includes(event?.error)) setNotice('Audio unavailable. Enable sound and install a voice for this language.');
         };
-        playExample(example ?? (link ? word + ' ' + next : word), lang, { rate, onError });
+        playExample(example ?? (contextual ? word + ' ' + next : word), lang, { rate, onError });
     }
     return <div className="sound-panel">
         <div className="sound-heading">
             <strong lang={lang}>{word}</strong>
             <span className="ipa">/{ipa}/</span>
         </div>
+        {gloss && <p className="sound-gloss"><strong>In this sentence</strong> · {gloss}</p>}
         <div className="sound-parts" aria-label="Letters and sounds">
             {parts.map((part, i) => part.separator ?
                 <span key={i} aria-hidden="true">{part.letters}</span> :
@@ -57,12 +59,14 @@ export default function SoundPanel({ word, lang, next, practice }) {
             Practise /{group.sounds.join('/ and /')}/ →
         </Link>}
         {link && <p className="sound-example">In <strong lang="fr">{word} {next}</strong>, a liaison joins the words with <span className="ipa">/{link.sound}/</span>. Listen for the link.</p>}
+        {muted && <p className="sound-example">In <strong lang="fr">{word} {next}</strong>, the final <b lang="fr">{parts.at(-1).letters}</b> is silent. Compare the number on its own.</p>}
         <div className="sound-actions">
             <button type="button" onClick={() => listen(0.92)}><Volume2 size={17} /> Listen</button>
             <button type="button" onClick={() => listen(0.6)}><Turtle size={17} /> Slowly</button>
+            {contextual && <button type="button" onClick={() => listen(0.92, word)}>Word alone</button>}
         </div>
         {notice && <p role="status">{notice}</p>}
         {notes.map(note => <p key={note}>{note}</p>)}
-        <small>{source} · {lang === 'es' ? 'Latin American Spanish' : link ? 'France, linked pronunciation' : 'France, spoken alone'} · IPA</small>
+        <small>{source} · {lang === 'es' ? 'Latin American Spanish' : contextual ? 'France, in this phrase' : 'France, spoken alone'} · IPA</small>
     </div>;
 }

@@ -1,3 +1,4 @@
+import { collectionLines } from '../data/collectionLines';
 import { DICTATION_SENTENCES } from '../data/dictationSentences';
 import { regionalLines } from '../data/regionData';
 import { survivalLines } from '../data/survivalScenarios';
@@ -20,7 +21,7 @@ describe('in-course sound coverage', () => {
                 ...(!card.options || card.targetOptions ? [card.answer,...(card.also??[])] : []),
                 ...(card.paths?.flatMap(path=>path.slice(0,2)) ?? [])
             ]);
-            if(lang==='fr') text.push(...DICTATION_SENTENCES.map(item=>item.text),...regionalLines(),...survivalLines(),...freeChatLines());
+            if(lang==='fr') text.push(...collectionLines(),...DICTATION_SENTENCES.map(item=>item.text),...regionalLines(),...survivalLines(),...freeChatLines());
             text.push(...birdLines(lang),...signs[lang],...townLines(lang), ...errands.flatMap(task=>task[lang]));
             const words = new Set(text.filter(Boolean).flatMap(line=>line.normalize('NFC').match(wordPattern) ?? []));
             const issues = [];
@@ -39,6 +40,7 @@ describe('in-course sound coverage', () => {
         ['fr',"aujourd'hui",'oʒuʁdɥi'], ['fr','dix-huit','dizɥit'], ['fr','vingt-deux','vɛ̃tdø'],
         ['fr','quatre-vingt-un','katʁvɛ̃œ̃'], ['fr','quatre-vingt-dix','katʁvɛ̃dis'],
         ['fr','chef-d’œuvre','ʃɛdœvʁ'], ['fr','euros','øʁo'], ['fr','Marc','maʁk'],
+        ['fr','Champs-Élysées','ʃɑ̃zelize'], ['fr','Saint-Émilion','sɛ̃temiljɔ̃'],
         ['fr','fassent','fas'], ['fr','souviennent','suvjɛn'], ['fr','Lyon','ljɔ̃'],
         ['es','ascensor','asenˈsoɾ'], ['es','escena','eˈsena'], ['es','escuela','esˈkwela'],
         ['es','conexión','konekˈsjon'], ['es','excepcional','eksepsjoˈnal'],
@@ -49,6 +51,7 @@ describe('in-course sound coverage', () => {
         expect(analyzeWord(word,lang).ipa).toBe(ipa);
     });
     it.each([
+        ['six','heures','siz','z'], ['vingt','ans','vɛ̃t','t'], ['C’est','une','sɛt','t'], ['dix','heures','diz','z'],
         ['les','yeux','lez','z'],['neuf','heures','nœv','v'],['neuf','ans','nœv','v'],
         ['comment','allez-vous','kɔmɑ̃t','t'],['quand','il','kɑ̃t','t'],
         ['les','amis','lez','z'],['elles','ont','ɛlz','z'],['vous','aimez','vuz','z'],
@@ -60,6 +63,15 @@ describe('in-course sound coverage', () => {
         expect(result.parts.map(p=>p.letters).join('')).toBe(word);
         expect(analyzeWord(word,'fr').link).toBeFalsy();
     });
+    it.each([
+        ['dix','minutes','di','dis'],['six','pommes','si','sis'],['huit','jours','ɥi','ɥit']
+    ])('marks the silent ending in %s %s',(word,next,ipa,alone)=>{
+        const result=analyzeWord(word,'fr',next);
+        expect(result.ipa).toBe(ipa);
+        expect(result.parts.at(-1).sounds).toEqual([]);
+        expect(result.muted).toBe(true);
+        expect(analyzeWord(word,'fr').ipa).toBe(alone);
+    });
     it('keeps the next word intact and never joins across punctuation or a word fragment',()=>{
         const words=phraseTokens('Vous intéresse-t-elle ? Les, amis. On y va.');
         expect(words[0]).toMatchObject({word:'Vous', next:'intéresse-t-elle'});
@@ -69,7 +81,7 @@ describe('in-course sound coverage', () => {
         expect(analyzeWord('Parlez-vous','fr','anglais').link).toBeFalsy();
     });
     it('leaves aspirated h, protected vowels and optional liaisons alone',()=>{
-        for (const [word,next] of [['les','héros'],['les','onze'],['et','elle'],['enfants','adorables']]) {
+        for (const [word,next] of [['vous','et'],['vous','avec'],['les','héros'],['les','onze'],['et','elle'],['enfants','adorables']]) {
             expect(analyzeWord(word,'fr',next).link).toBeFalsy();
         }
     });

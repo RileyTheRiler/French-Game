@@ -7,13 +7,13 @@
 export const BRANCHING_STORIES = [
     {
         id: 'cafe_mystery',
-        title: "Le Mystère du Café",
-        description: "A mysterious letter arrives at your favorite Parisian café. Your choices will determine the outcome of this intriguing tale.",
+        title: "Le mystère du café",
+        description: "A waiter hands you a letter at your favourite Paris café. Who sent it, and can you make the meeting?",
         level: 2,
-        estimatedTime: '15 min',
+        estimatedTime: '3–6 min',
         coverColor: 'from-amber-500 to-orange-600',
-        voiceActed: true,
-        totalEndings: 3,
+        voiceActed: false,
+        totalEndings: 4,
         nodes: {
             start: {
                 id: 'start',
@@ -37,7 +37,7 @@ export const BRANCHING_STORIES = [
                     { word: "mystérieuse", translation: "mysterious" },
                     { word: ".", translation: "" }
                 ],
-                audio: null, // Placeholder for voice acting
+                audio: null,
                 background: 'cafe',
                 choices: [
                     { text: "Ouvrir la lettre immédiatement", textEn: "Open the letter immediately", nextNode: 'open_letter' },
@@ -54,7 +54,7 @@ export const BRANCHING_STORIES = [
                     { word: "est", translation: "is" },
                     { word: "écrite", translation: "written" },
                     { word: "à", translation: "by" },
-                    { word: "la", translation: "" },
+                    { word: "la", translation: "the" },
                     { word: "main", translation: "hand" },
                     { word: ":", translation: "" },
                     { word: '"', translation: "" },
@@ -87,8 +87,7 @@ export const BRANCHING_STORIES = [
                     { word: "Un", translation: "A" },
                     { word: "homme", translation: "man" },
                     { word: "mystérieux", translation: "mysterious" },
-                    { word: "l'a", translation: "left it" },
-                    { word: "laissée", translation: "" },
+                    { word: "l'a laissée", translation: "left it" },
                     { word: "pour", translation: "for" },
                     { word: "vous", translation: "you" },
                     { word: ".", translation: "" },
@@ -110,13 +109,13 @@ export const BRANCHING_STORIES = [
             quiz_patience: {
                 id: 'quiz_patience',
                 type: 'quiz',
-                question: "Comment dit-on 'Thank you' en français?",
-                questionEn: "How do you say 'Thank you' in French?",
+                question: "Le serveur vous a aidé. Que lui dites-vous ?",
+                questionEn: "Thank the waiter for his help.",
                 options: ["S'il vous plaît", "Merci", "De rien", "Pardon"],
                 correctAnswer: "Merci",
                 feedback: {
-                    correct: "Parfait! 'Merci' est la bonne réponse!",
-                    incorrect: "Essayez encore. 'Merci' signifie 'Thank you'."
+                    correct: "The waiter smiles as you put the letter away.",
+                    incorrect: "De rien is a reply to thanks. You are the one offering thanks."
                 },
                 onCorrect: 'keep_letter',
                 xpBonus: 10
@@ -134,14 +133,29 @@ export const BRANCHING_STORIES = [
                     { word: "votre", translation: "your" },
                     { word: "poche", translation: "pocket" },
                     { word: ".", translation: "" },
-                    { word: "Plus", translation: "Later" },
-                    { word: "tard", translation: "" },
+                    { word: "Le", translation: "That" },
+                    { word: "soir", translation: "evening" },
                     { word: ",", translation: "" },
                     { word: "vous", translation: "you" },
                     { word: "la", translation: "it" },
                     { word: "lisez", translation: "read" },
-                    { word: "chez", translation: "at" },
-                    { word: "vous", translation: "home" },
+                    { word: "chez vous", translation: "at home" },
+                    { word: ":", translation: "" },
+                    { word: "\"", translation: "" },
+                    { word: "Retrouvez-moi", translation: "Meet me" },
+                    { word: "au", translation: "at the" },
+                    { word: "jardin", translation: "garden" },
+                    { word: "du", translation: "of the" },
+                    { word: "Luxembourg", translation: "Luxembourg" },
+                    { word: "à", translation: "at" },
+                    { word: "midi", translation: "noon" },
+                    { word: ".", translation: "" },
+                    { word: "\"", translation: "" },
+                    { word: "Il", translation: "It" },
+                    { word: "est", translation: "is" },
+                    { word: "déjà", translation: "already" },
+                    { word: "trop", translation: "too" },
+                    { word: "tard", translation: "late" },
                     { word: ".", translation: "" }
                 ],
                 audio: null,
@@ -218,11 +232,9 @@ export const BRANCHING_STORIES = [
                     { word: ",", translation: "" },
                     { word: "vous", translation: "you" },
                     { word: "êtes", translation: "are" },
-                    { word: "en", translation: "" },
-                    { word: "retard", translation: "late" },
+                    { word: "en retard", translation: "late" },
                     { word: ".", translation: "" },
-                    { word: "Une", translation: "Another" },
-                    { word: "autre", translation: "" },
+                    { word: "Une autre", translation: "Another" },
                     { word: "fois", translation: "time" },
                     { word: "peut-être", translation: "perhaps" },
                     { word: ".", translation: "" },
@@ -237,13 +249,13 @@ export const BRANCHING_STORIES = [
             talk_woman: {
                 id: 'talk_woman',
                 type: 'quiz',
-                question: "Comment commencer une conversation poliment?",
-                questionEn: "How to start a conversation politely?",
-                options: ["Hé!", "Bonjour, madame", "Quoi?", "Toi!"],
+                question: "Vous voulez saluer cette inconnue. Que dites-vous ?",
+                questionEn: "Greet the stranger politely.",
+                options: ["Hé !", "Bonjour, madame", "Quoi ?", "Toi !"],
                 correctAnswer: "Bonjour, madame",
                 feedback: {
-                    correct: "Excellent! C'est très poli!",
-                    incorrect: "'Bonjour, madame' est la façon polie de commencer."
+                    correct: "She smiles and begins to explain.",
+                    incorrect: "Use a polite greeting before asking the woman who she is."
                 },
                 onCorrect: 'woman_reveals',
                 xpBonus: 15
@@ -300,7 +312,7 @@ export const BRANCHING_STORIES = [
                 background: 'garden',
                 choices: [
                     { text: "Accepter d'aider Marie", textEn: "Agree to help Marie", nextNode: 'ending_adventure' },
-                    { text: "Poliment refuser", textEn: "Politely decline", nextNode: 'ending_safe' }
+                    { text: "Refuser poliment", textEn: "Politely decline", nextNode: 'ending_safe' }
                 ]
             },
             ignore_letter: {
@@ -314,7 +326,7 @@ export const BRANCHING_STORIES = [
                     { word: "la", translation: "the" },
                     { word: "lettre", translation: "letter" },
                     { word: ".", translation: "" },
-                    { word: "La", translation: "" },
+                    { word: "La", translation: "The" },
                     { word: "vie", translation: "Life" },
                     { word: "continue", translation: "continues" },
                     { word: "normalement", translation: "normally" },
@@ -382,20 +394,18 @@ export const BRANCHING_STORIES = [
             ending_mystery: {
                 id: 'ending_mystery',
                 type: 'ending',
-                title: "Le Mystère Reste",
+                title: "Le mystère reste entier",
                 titleEn: "The Mystery Remains",
                 content: [
                     { word: "Vous", translation: "You" },
-                    { word: "ne", translation: "never" },
+                    { word: "ne", translation: "part of “never”" },
                     { word: "saurez", translation: "will know" },
-                    { word: "jamais", translation: "" },
-                    { word: "ce", translation: "what" },
-                    { word: "qu'il", translation: "was in" },
-                    { word: "y", translation: "" },
-                    { word: "avait", translation: "" },
-                    { word: "dans", translation: "" },
-                    { word: "cette", translation: "that" },
-                    { word: "lettre", translation: "letter" },
+                    { word: "jamais", translation: "never" },
+                    { word: "qui", translation: "who" },
+                    { word: "vous", translation: "for you" },
+                    { word: "attendait", translation: "was waiting" },
+                    { word: "au", translation: "at the" },
+                    { word: "jardin", translation: "garden" },
                     { word: ".", translation: "" },
                     { word: "Parfois", translation: "Sometimes" },
                     { word: ",", translation: "" },
@@ -411,7 +421,7 @@ export const BRANCHING_STORIES = [
             ending_missed: {
                 id: 'ending_missed',
                 type: 'ending',
-                title: "Occasion Manquée",
+                title: "Occasion manquée",
                 titleEn: "Missed Opportunity",
                 content: [
                     { word: "Vous", translation: "You" },
@@ -440,10 +450,10 @@ export const BRANCHING_STORIES = [
     },
     {
         id: 'market_adventure',
-        title: "Au Marché de Provence",
-        description: "Explore the colorful markets of Provence and make choices that lead to delicious discoveries or amusing misunderstandings.",
+        title: "Au marché de Provence",
+        description: "Pick a market stall, ask the price and choose what to take home.",
         level: 1,
-        estimatedTime: '10 min',
+        estimatedTime: '2–4 min',
         coverColor: 'from-emerald-500 to-teal-600',
         voiceActed: false,
         totalEndings: 2,
@@ -497,20 +507,20 @@ export const BRANCHING_STORIES = [
                 audio: null,
                 background: 'cheese',
                 choices: [
-                    { text: "Oui, s'il vous plaît!", textEn: "Yes, please!", nextNode: 'taste_cheese' },
-                    { text: "Combien ça coûte?", textEn: "How much does it cost?", nextNode: 'cheese_price' }
+                    { text: "Oui, s'il vous plaît !", textEn: "Yes, please!", nextNode: 'taste_cheese' },
+                    { text: "Combien ça coûte ?", textEn: "How much does it cost?", nextNode: 'cheese_price' }
                 ]
             },
             cheese_price: {
                 id: 'cheese_price',
                 type: 'quiz',
-                question: "Le vendeur dit 'Cinq euros'. Combien est-ce?",
-                questionEn: "The seller says 'Cinq euros'. How much is that?",
+                question: "Le vendeur annonce « cinq euros ». Combien payez-vous ?",
+                questionEn: "Choose the amount the seller just said.",
                 options: ["3 euros", "5 euros", "15 euros", "50 euros"],
                 correctAnswer: "5 euros",
                 feedback: {
-                    correct: "Bravo! Cinq = 5!",
-                    incorrect: "Rappelez-vous: cinq = 5"
+                    correct: "You pay five euros for the cheese.",
+                    incorrect: "Cinq means five. Quinze is fifteen and cinquante is fifty."
                 },
                 onCorrect: 'buy_cheese',
                 xpBonus: 10
@@ -590,13 +600,13 @@ export const BRANCHING_STORIES = [
             buy_strawberries: {
                 id: 'buy_strawberries',
                 type: 'quiz',
-                question: "Comment dit-on 'strawberries' en français?",
-                questionEn: "How do you say 'strawberries' in French?",
-                options: ["Framboises", "Fraises", "Cerises", "Pommes"],
-                correctAnswer: "Fraises",
+                question: "Le vendeur demande « Quel fruit désirez-vous ? »",
+                questionEn: "Ask for some strawberries.",
+                options: ["Des framboises, s’il vous plaît.", "Des fraises, s’il vous plaît.", "Des cerises, s’il vous plaît.", "Des pommes, s’il vous plaît."],
+                correctAnswer: "Des fraises, s’il vous plaît.",
                 feedback: {
-                    correct: "Parfait! Les fraises sont délicieuses!",
-                    incorrect: "Les 'strawberries' sont les 'fraises'!"
+                    correct: "The seller puts the strawberries in your bag.",
+                    incorrect: "Fraises are strawberries. Framboises are raspberries."
                 },
                 onCorrect: 'ending_healthy',
                 xpBonus: 10
@@ -634,8 +644,7 @@ export const BRANCHING_STORIES = [
                 content: [
                     { word: "Vous", translation: "You" },
                     { word: "rentrez", translation: "return" },
-                    { word: "chez", translation: "" },
-                    { word: "vous", translation: "home" },
+                    { word: "chez vous", translation: "home" },
                     { word: "avec", translation: "with" },
                     { word: "un", translation: "a" },
                     { word: "délicieux", translation: "delicious" },
@@ -653,20 +662,23 @@ export const BRANCHING_STORIES = [
             ending_healthy: {
                 id: 'ending_healthy',
                 type: 'ending',
-                title: "Le Gourmand Sain",
-                titleEn: "The Healthy Foodie",
+                title: "Le plein de fruits",
+                titleEn: "A bagful of fruit",
                 content: [
-                    { word: "Vos", translation: "Your" },
-                    { word: "sacs", translation: "bags" },
-                    { word: "sont", translation: "are" },
-                    { word: "pleins", translation: "full" },
+                    { word: "Vous", translation: "You" },
+                    { word: "rentrez", translation: "return" },
+                    { word: "du", translation: "from the" },
+                    { word: "marché", translation: "market" },
+                    { word: "avec", translation: "with" },
+                    { word: "un", translation: "a" },
+                    { word: "sac", translation: "bag" },
+                    { word: "plein", translation: "full" },
                     { word: "de", translation: "of" },
-                    { word: "fruits", translation: "fruits" },
+                    { word: "fruits", translation: "fruit" },
                     { word: "frais", translation: "fresh" },
-                    { word: "!", translation: "" },
-                    { word: "Délicieux", translation: "Delicious" },
-                    { word: "et", translation: "and" },
-                    { word: "sain", translation: "healthy" },
+                    { word: ".", translation: "" },
+                    { word: "Quel", translation: "What a" },
+                    { word: "régal", translation: "treat" },
                     { word: "!", translation: "" }
                 ],
                 endingType: 'good',
@@ -679,9 +691,9 @@ export const BRANCHING_STORIES = [
     {
         id: 'flight_nice',
         title: "Vol pour Nice",
-        description: "Your flight to the French Riviera is full of surprises. Meet fellow travelers and handle unexpected situations high above the clouds.",
+        description: "Choose a seat on a flight to Nice. Help a nervous passenger or order a drink.",
         level: 2,
-        estimatedTime: '12 min',
+        estimatedTime: '2–4 min',
         coverColor: 'from-blue-400 to-indigo-600',
         voiceActed: false,
         totalEndings: 2,
@@ -732,13 +744,13 @@ export const BRANCHING_STORIES = [
             cafe_order: {
                 id: 'cafe_order',
                 type: 'quiz',
-                question: "Comment dit-on 'Sugar' en français?",
-                questionEn: "How do you say 'Sugar' in French?",
-                options: ["Sel", "Sucre", "Poivre", "Lait"],
-                correctAnswer: "Sucre",
+                question: "Vous voulez sucrer votre café. Que demandez-vous ?",
+                questionEn: "Ask for something to sweeten your coffee.",
+                options: ["Du sel, s’il vous plaît.", "Du sucre, s’il vous plaît.", "Du poivre, s’il vous plaît.", "Du lait, s’il vous plaît."],
+                correctAnswer: "Du sucre, s’il vous plaît.",
                 feedback: {
-                    correct: "Oui! Un café avec du sucre.",
-                    incorrect: "Le 'sucre' est nécessaire pour le café sucré!"
+                    correct: "You get sugar with your coffee.",
+                    incorrect: "Sucre means sugar. Lait means milk."
                 },
                 onCorrect: 'ending_relaxed',
                 xpBonus: 10
@@ -759,13 +771,13 @@ export const BRANCHING_STORIES = [
             reassure: {
                 id: 'reassure',
                 type: 'quiz',
-                question: "Que dites-vous pour rassurer quelqu'un?",
-                questionEn: "What do you say to reassure someone?",
-                options: ["Ne vous inquiétez pas", "Au secours!", "C'est terrible", "Regardez!"],
-                correctAnswer: "Ne vous inquiétez pas",
+                question: "Votre voisine a peur. Que lui dites-vous ?",
+                questionEn: "Help the nervous passenger feel safe.",
+                options: ["Ne vous inquiétez pas.", "Au secours !", "C’est terrible !", "Regardez !"],
+                correctAnswer: "Ne vous inquiétez pas.",
                 feedback: {
-                    correct: "Très bien! C'est la phrase parfaite.",
-                    incorrect: "'Ne vous inquiétez pas' signifie 'Don't worry'."
+                    correct: "She relaxes and you begin to chat.",
+                    incorrect: "Ne vous inquiétez pas means “don’t worry”. Au secours is a cry for help."
                 },
                 onCorrect: 'ending_friend',
                 xpBonus: 15
@@ -786,10 +798,10 @@ export const BRANCHING_STORIES = [
             ending_relaxed: {
                 id: 'ending_relaxed',
                 type: 'ending',
-                title: "Le Voyageur Paisible",
+                title: "Le voyageur paisible",
                 titleEn: "The Peaceful Traveler",
                 content: [
-                    { word: "Le", translation: "The" }, { word: "vol", translation: "flight" }, { word: "se", translation: "" }, { word: "passe", translation: "goes" }, { word: "bien", translation: "well" }, { word: ".", translation: "" },
+                    { word: "Le", translation: "The" }, { word: "vol", translation: "flight" }, { word: "se passe", translation: "goes" }, { word: "bien", translation: "well" }, { word: ".", translation: "" },
                     { word: "Vous", translation: "You" }, { word: "arrivez", translation: "arrive" }, { word: "à", translation: "at" }, { word: "Nice", translation: "Nice" }, { word: "reposé", translation: "rested" }, { word: ".", translation: "" }
                 ],
                 endingType: 'good',
@@ -799,7 +811,7 @@ export const BRANCHING_STORIES = [
             ending_friend: {
                 id: 'ending_friend',
                 type: 'ending',
-                title: "Le Nouvel Ami",
+                title: "Le nouvel ami",
                 titleEn: "The New Friend",
                 content: [
                     { word: "Vous", translation: "You" }, { word: "avez", translation: "have" }, { word: "partagé", translation: "shared" }, { word: "un", translation: "a" }, { word: "bon", translation: "good" }, { word: "moment", translation: "moment" }, { word: ".", translation: "" },

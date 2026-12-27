@@ -12,6 +12,20 @@ export function phraseTokens(text) {
     });
 }
 
+// Isolated six and dix end in /s/. Before counted nouns the same x
+// can be silent or supply /z/. Keep optional readings out of this list.
+export function contextualEnding(word, next) {
+    if (!next) return;
+    const number=word.toLowerCase();
+    const noun=next.toLowerCase();
+    if (/^(six|dix|huit)$/.test(number) &&
+        /^(jours?|kilos?|minutes?|semaines?|pommes?|premières?|cents?|mois|personnes?|livres?|francs?|fois|mètres?)$/.test(noun)) return 'silent';
+    if (/^(six|dix|vingt)$/.test(number) && /^(heures?|ans?|enfants?|euros?|amis?|élèves?|étudiants?)$/.test(noun)) {
+        return number==='vingt'?'t':'z';
+    }
+    if (/^c[’']est$/.test(number) && /^(un|une)$/.test(noun)) return 't';
+}
+
 // Include frequent links before a vowel or a known mute h. A space with
 // punctuation, an aspirated h or a protected word breaks the link.
 export function liaisonSound(word, next) {
@@ -20,7 +34,11 @@ export function liaisonSound(word, next) {
     if (!/^[aàâæeéèêëiîïoôœuùûü]/.test(neighbour) &&
         !/^(y|yeux)$/.test(neighbour) && !/^h(abit|eure|omm|ôt|ôp|iver|orair|istoire|ier|umain|onnêt)/.test(neighbour)) return;
     if (/^(oui|onze|huit|ouistiti)/.test(neighbour)) return;
+    const contextual=contextualEnding(word,next);
+    if (contextual && contextual!=='silent') return contextual;
     const lower = word.toLowerCase();
+    // In “vous et Marie” or “chez vous avec …”, vous is a stressed pronoun.
+    if (/^(nous|vous|elles)$/.test(lower) && /^(et|avec)$/.test(neighbour)) return;
     if (lower === 'quand' || (lower === 'comment' && /^allez(?:[-‐‑]vous)?$/.test(neighbour))) return 't';
     if (lower === 'neuf' && /^(heures?|ans?)$/.test(neighbour)) return 'v';
     if (/^(les|mes|tes|ses|ces|des|nos|vos|aux|leurs|deux|trois|ils|elles|nous|vous|très)$/.test(lower)) return 'z';

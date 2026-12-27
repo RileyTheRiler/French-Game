@@ -52,6 +52,14 @@ export default function Sounds() {
                     <p><Line>{line}</Line></p>
                     <Listen compact text={line}/>
                 </div>)}
+                {lang === 'fr' && <>
+                    <h3>Three ways to say <i lang="fr">dix</i></h3>
+                    {['dix','dix minutes','dix heures'].map((line,i) => <div key={line}>
+                        <span><strong>x</strong><span className="ipa">{['/s/','silent','/z/'][i]}</span></span>
+                        <p><Line>{line}</Line></p>
+                        <Listen compact text={line}/>
+                    </div>)}
+                </>}
             </section>
         </div>
         <Link className="contrast-invite" to="/sounds/practice">

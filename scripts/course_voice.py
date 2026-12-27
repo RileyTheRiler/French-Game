@@ -107,6 +107,7 @@ def short_vowel_word(lang, text):
 # (dos, rythme) or choose a different sense of a word. Correct the phoneme
 # sequence, leaving the model's phrase breaks and surrounding words intact.
 FR_SOUNDS = {
+    "vˈɛ̃ ˈœʁ": "vˈɛ̃t ˈœʁ", "vuz e maʁˈi": "vu e maʁˈi",
     # French readings of regional names. Some otherwise switch to English.
     "wˈɪnstʌb": "vinʃtˈub", "kˈuːaɪnamˈan": "kwˈiɲ amˈan", "kuʒɛlˈɔpf": "kuɡəlˈɔpf",
     "flaməkyˈɛʃ": "flamkˈœʃ", "baɛkəˈɔf": "bɛkəˈɔf", "ʃnˈap": "ʃnˈaps",
@@ -119,7 +120,8 @@ FR_SOUNDS = {
     "emanˈɑ̃": "emˈan", "divɛʁʒˈɑ̃": "divˈɛʁʒ", "kɔmˌɑ̃ alˈe": "kɔmˌɑ̃t alˈe",
 }
 FR_SINGLE = {
-    "on y": "ɔ̃n ˈi",
+    "steward": "stiwˈaʁt",
+    "on y": "ɔ̃n ˈi", "vous y": "vuz ˈi",
     "au": "ˈo", "aux": "ˈo", "ou": "ˈu", "rythme": "ʁˈitmə", "la": "lˈa",
     "as": "ˈa", "vis": "vˈi", "y": "ˈi", "fils": "fˈis", "pays": "peˈi",
     "quai": "kˈɛ", "ces": "sˈe", "mon": "mˈɔ̃", "tous": "tˈus",

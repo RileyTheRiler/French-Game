@@ -32,6 +32,7 @@
 .sound-tip { font-size: .86rem; min-height: 46px; }
 .sound-panel p { margin: 0; }
 .sound-panel small { font-size: .74rem; color: #526667; }
+.sound-panel .sound-gloss { padding: 6px 10px; background: #edf5ec; color: #20534b; border-radius: 8px; }
 .sound-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .sound-actions button, .legacy-lens { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 43px; padding: 8px 15px; border-radius: 30px; background: #184e46; color: white; font-weight: 750; }
 .sound-actions button+button { background: #edf2ee; color: #184e46; }

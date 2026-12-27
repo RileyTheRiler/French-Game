@@ -35,6 +35,11 @@ const preferred = {
     // or ambiguous in the compiled lexicon.
     sophie:'sɔfi', jacques:'ʒak', camille:'kamij', dupont:'dypɔ̃', antoine:'ɑ̃twan', moreau:'mɔʁo',
     incluent:'ɛ̃kly', recontacterons:'ʁəkɔ̃taktəʁɔ̃', montréal:'mɔ̃ʁeal',
+    // The earlier story, short texts and vocabulary examples.
+    suffisent:'syfiz', esprit:'ɛspʁi', feux:'fø', jeux:'ʒø', cosette:'kozɛt', jean:'ʒɑ̃', valjean:'valʒɑ̃',
+    marius:'maʁjys', noms:'nɔ̃', cités:'site', unesco:'ynɛsko', inscrit:'ɛ̃skʁi', culturel:'kyltyʁɛl',
+    immatériel:'imateʁjɛl', inscrite:'ɛ̃skʁit', luxembourg:'lyksɑ̃buʁ', aidé:'ede', inconnue:'ɛ̃kɔny',
+    attendait:'atɑ̃dɛ', régal:'ʁegal', nice:'nis', sucrer:'sykʁe',
     // Common French readings for dictation and the six regional visits.
     thomas:'tɔma', eiffel:'ɛfɛl', louvre:'luvʁ', élysées:'elize', bobo:'bobo', désigne:'deziɲ', nutella:'nytɛla',
     provence:'pʁɔvɑ̃s', marseille:'maʁsɛj', lavande:'lavɑ̃d', cagole:'kagɔl', insultant:'ɛ̃syltɑ̃', dégun:'degœ̃',
@@ -149,6 +154,8 @@ const invalidVariants = new Set(['euro','euros','texte','fera','ferai','feront',
 // In loanwords and initialisms a spelling may have a unique correspondence.
 // Keep these localized to the word, without changing the general aligner.
 const specialSpellings = {
+    steward: [['s','s'],['t','t'],['e','i'],['w','w'],['a','a'],['r','ʁ'],['d','t']],
+    payez: [['p','p'],['a','e'],['y','j'],['ez','e']],
     alcool: [['a','a'],['l','l'],['c','k'],['oo','ɔ'],['l','l']],
     moelle: [['m','m'],['oe','wa'],['ll','l'],['e','']],
     winstub: [['w','v'],['i','i'],['n','n'],['s','ʃ'],['t','t'],['u','u'],['b','b']],
@@ -181,9 +188,9 @@ export function liaison(word, next, parts) {
     const sound = liaisonSound(word, next);
     if (!sound) return;
     const last = parts.at(-1);
-    if (sound === 'v') {
-        last.sound = 'v';
-        last.sounds = ['v'];
+    if (sound === 'v' || /^(six|dix)$/i.test(word)) {
+        last.sound = sound;
+        last.sounds = [sound];
         last.link = true;
     } else if (last.letters.toLowerCase() === 'es' && !last.sound) {
         last.letters = last.letters[0];
