@@ -53,7 +53,9 @@ export default function Progress() {
     const next = course.reviewBank.map(item => profile.records[item.id]?.srs.dueDate).filter(Boolean).sort((a,b)=>a-b)[0];
     return <>
         <div className="ll-heading">
-            <div><div className="ll-kicker"><ChartNoAxesColumn size={18}/> {language.name}</div><h1>Your progress</h1></div>
+            <div><div className="ll-kicker"><ChartNoAxesColumn size={18}/> {language.name}</div><h1>Your progress</h1>
+                <Link to="/evidence" className="ll-link">How practice works <ChevronRight size={17}/></Link>
+            </div>
             <LevelSelector/>
         </div>
         <div className="ll-progress-grid">

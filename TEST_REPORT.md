@@ -323,3 +323,9 @@ Both new collection report paths passed local Chromium and axe tests, including 
 - [Hosted run 52185560360](https://github.com/RileyTheRiler/French-Game/actions/runs/52185560360) for `ea4ab21` passed the production check and all 36 compatibility cases. The main browser suite had 308 first-pass successes and one success on retry. The narrow Spanish spelling case found level-switch text at 4.34:1 contrast while the button changed colour.
 - Changed toggle colours together and verified the computed transition properties as well as running the accessibility scan. The French and Spanish spelling cases passed three consecutive runs each locally.
 - 386 unit tests in 37 suites passed. Lint reported 0 errors and 72 warnings. All 12 goals, scheduling and French review browser checks passed. They included an untouched deck, a seen but unattempted word, a dated review and a future card.
+
+## 2026-12-27 · In-game evidence guide
+
+- 388 tests passed in 38 suites. Lint reported 0 errors and 72 warnings. The production build precached 188 entries. The local release playthrough, all four offline cases and all 12 Chromium phone cases passed.
+- Two focused browser scenarios opened all six guidance topics by keyboard, checked every source destination, selected all six bands in each language and followed a link into a writing task. Accessibility scans passed with the sections open. Inspected 320, 780 and 1,330 px layouts.
+- Tests verify the presence and consistency of links, the available guidance offline, lack of external requests before choosing a source, and unchanged practice results when reading the guide. Source destinations were not opened by these browser tests. See [the source audit](docs/LEARNING_EVIDENCE.md) for what was read directly.

@@ -153,3 +153,9 @@
 - Counted untried French cards separately from previous attempts. Earlier due dates get priority. Daily Mix chooses examples from ready words without estimating a probability of recall.
 - Removed the role of response speed in review dates, and the old recency bonus in selecting grammar to revisit. Preserved prior save fields.
 - Changed light and dark colours together on toggles so that switching practice levels stays readable throughout.
+
+## 27 December 2026 · Learning research for players
+
+- Added [How practice works](https://french-game-beryl.vercel.app/evidence) to Progress and Practice. It pairs an actual mission with a new request at the selected band and gives sources and limitations for all 14 practice modes.
+- Added a [learning evidence review](docs/LEARNING_EVIDENCE.md), a description of what each result represents, and a proposal for a controlled learner study. It introduces no telemetry.
+- Added source coverage, keyboard, accessibility and offline checks. The release script opens a source entry and plays both reading questions on the production site.

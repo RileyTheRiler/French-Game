@@ -73,6 +73,9 @@ test('manifest, install assets, both voices, routes and progress work offline',a
     await page.goto('/meet/bakery');
     await page.locator('.town-choice').filter({hasText:'Un bolillo, por favor.'}).click();
     await expect(page.locator('.town-line')).toContainText('¿Algo más?');
+    await page.goto('/evidence');
+    await page.locator('summary').filter({hasText:'Come back after a gap'}).click();
+    await expect(page.getByRole('link',{name:/Kim & Webb/})).toBeVisible();
     await page.goto('/mission/reviewer');
     await expect(page.getByRole('heading',{name:'Read between the lines'})).toBeVisible();
     expect(errors).toEqual([]);

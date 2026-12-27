@@ -56,6 +56,7 @@ export default function Practice() {
             </Link>)}
         </div>
         <div className="ll-collection">
+            <Link to="/evidence" className="ll-btn secondary"><BookOpenText size={19}/> How practice works</Link>
             <Link to="/sounds" className="ll-btn secondary"><AudioLines size={19}/> Explore sounds</Link>
             {lang==='fr' && <Link to="/french" className="ll-btn secondary">Original French collection <ArrowUpRight size={19}/></Link>}
         </div>

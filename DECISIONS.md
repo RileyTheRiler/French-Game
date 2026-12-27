@@ -163,3 +163,9 @@ The same dialog passed an object into a numeric weekly setting. This became `NaN
 The older French collection assumed a particular decay curve and an optimal time to review despite having no calibration data. Use the actual timetable and attempt history instead. A word with only a display timestamp has yet to receive a recorded answer. Keep game timing local to the game. A fast answer no longer lengthens the reminder because of its speed. The French concept queue uses earlier dates and repeated misses. The name of its stored object is kept for compatibility.
 
 A longer interval can still reflect a self-rating. The game cannot make an unbiased estimate of independent retention from self-rated cards or an individual player’s return frequency.
+
+## 2026-12-27 · Making the evidence inspectable
+
+Link the findings, assumptions and proposed tests in [the evidence review](docs/LEARNING_EVIDENCE.md). Each in-game topic has a source, a limit and a concrete way to practise. Keep the guidance in the app for offline play and open external references only when selected. The guide uses the selected language and band and favours a mission with an unfinished follow-up. Opening a topic never adds a result to the profile.
+
+A published learning principle, a plausible adaptation and a tested outcome are separate claims. A test checks source coverage for the player guide. It cannot establish the quality of the underlying literature, the completeness of the review or a learning effect. A formal study would require new prompts, independent raters, consent and a plan for interpreting mixed results.
