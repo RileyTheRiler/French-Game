@@ -13,7 +13,7 @@ describe('sound-to-letter maps', () => {
         ['fr', 'poisson', 'pwasɔ̃', 'p oi ss on'],
         ['fr', 'pain', 'pɛ̃', 'p ain'],
         ['fr', 'est', 'ɛ', 'e s t'],
-        ['fr', 'aujourd’hui', 'oʒuʁɥi', 'au j ou r d ’ h u i'],
+        ['fr', 'aujourd’hui', 'oʒuʁdɥi', 'au j ou r d ’ h u i'],
         ['fr', 'oignon', 'ɔɲɔ̃', 'oi gn on'],
         ['es', 'guitarra', 'giˈtara', 'gu i t a rr a'],
         ['es', 'chico', 'ˈt͡ʃiko', 'ch i c o'],

@@ -12,7 +12,7 @@ describe('in-course sound coverage', () => {
         it(lang + ' retains every spelling and maps every course word',()=>{
             const checks = Array.from({length:6},(_,i)=>placementCards(lang,i)).flat();
             const text = [...course.first,...course.bank,...checks].flatMap(card=>[
-                card.text, ...((card.targetOptions ? card.options : []) ?? []),
+                card.text, card.term, ...((card.targetOptions ? card.options : []) ?? []),
                 ...(!card.options || card.targetOptions ? [card.answer,...(card.also??[])] : []),
                 ...(card.paths?.flatMap(path=>path.slice(0,2)) ?? [])
             ]);
@@ -32,6 +32,9 @@ describe('in-course sound coverage', () => {
     it.each([
         ['fr','s’est-il','sɛtil'], ['fr','est-ce','ɛs'], ['fr','faut-il','fotil'],
         ['fr','dix-neuf','diznœf'], ['fr','peut-être','pøtɛtʁ'], ['fr','faisons','fəzɔ̃'],
+        ['fr',"aujourd'hui",'oʒuʁdɥi'], ['fr','dix-huit','dizɥit'], ['fr','vingt-deux','vɛ̃tdø'],
+        ['fr','quatre-vingt-un','katʁvɛ̃œ̃'], ['fr','quatre-vingt-dix','katʁvɛ̃dis'],
+        ['fr','chef-d’œuvre','ʃɛdœvʁ'], ['fr','euros','øʁo'], ['fr','Marc','maʁk'],
         ['fr','fassent','fas'], ['fr','souviennent','suvjɛn'], ['fr','Lyon','ljɔ̃'],
         ['es','estoy','esˈtoi'], ['es','voy','boi'], ['es','hoy','oi'], ['es','hay','ai'],
         ['es','prácticamente','ˌpɾaktikaˈmente']

@@ -27,13 +27,15 @@ const preferred = {
     un: 'œ̃', femme: 'fam', lis: 'li', semaine: 'səmɛn', cheval: 'ʃəval', chemise: 'ʃəmiz',
     fenêtre: 'fənɛtʁ', ville: 'vil', fille: 'fij', monsieur: 'məsjø', messieurs: 'mesjø',
     six: 'sis', dix: 'dis', plus: 'ply', août: 'ut', fils: 'fis', et: 'e', sept: 'sɛt', seconde: 'səgɔ̃d',
-    hui: 'ɥi', aujourd: 'oʒuʁ', yeux: 'jø', oignon: 'ɔɲɔ̃', accueil: 'akœj', mille: 'mil', eux: 'ø',
+    hui: 'ɥi', aujourd: 'oʒuʁd', yeux: 'jø', oignon: 'ɔɲɔ̃', accueil: 'akœj', mille: 'mil', eux: 'ø',
     veut: 'vø', voulons: 'vulɔ̃', peuvent: 'pœv', as: 'a', ont: 'ɔ̃',
     suis: 'sɥi', où: 'u', que: 'kə', qui: 'ki', leur: 'lœʁ', heures: 'œʁ', eau: 'o',
     // Frequent inflected forms, names, and contextual defaults missing
     // or ambiguous in the compiled lexicon.
     sophie:'sɔfi', jacques:'ʒak', camille:'kamij', dupont:'dypɔ̃', antoine:'ɑ̃twan', moreau:'mɔʁo',
     incluent:'ɛ̃kly', recontacterons:'ʁəkɔ̃taktəʁɔ̃', montréal:'mɔ̃ʁeal',
+    euro:'øʁo', euros:'øʁo', texte:'tɛkst', fera:'fəʁa', ferai:'fəʁe', feront:'fəʁɔ̃',
+    enverra:'ɑ̃vɛʁa', rappellerai:'ʁapɛlʁe', tous:'tus', marc:'maʁk', semaines:'səmɛn',
     adam:'adɑ̃', aline:'alin', bienvenue:'bjɛ̃vəny', buttes:'byt', chaumont:'ʃomɔ̃',
     frites:'fʁit', hugo:'ygo', inès:'inɛs', luc:'lyk', nora:'nɔʁa', paul:'pɔl', recadrer:'ʁəkadʁe',
     naît:'nɛ', nait:'nɛ', ces:'se', chemin:'ʃəmɛ̃', quelques:'kɛlk', convient:'kɔ̃vjɛ̃',
@@ -113,12 +115,13 @@ function compoundForm(word, before, after, base) {
     if (word === 'puis' && after === 'je') return 'pɥi';
     if (word === 'je' && before === 'puis') return 'ʒ';
     if (word === 'ce' && ['est','fût'].includes(before)) return 's';
-    if (word === 'vingt' && after) return 'vɛ̃t';
-    if (word === 'dix' && after === 'neuf') return 'diz';
+    if (word === 'chef' && after === 'd') return 'ʃɛ';
+    if (word === 'vingt' && before !== 'quatre' && /^(?:et|deux|trois|quatre|cinq|six|sept|huit|neuf)$/.test(after)) return 'vɛ̃t';
+    if (word === 'dix' && ['huit', 'neuf'].includes(after)) return 'diz';
     if (word === 'dix' && after === 'sept') return 'di';
 }
 
-const invalidVariants = new Set(['fassent','fassiez','fassions','souviennent','rejoignent','faisons','faisait','faisais','faisiez','faisions','faisaient','faisant']);
+const invalidVariants = new Set(['euro','euros','texte','fera','ferai','feront','enverra','rappellerai','marc','fassent','fassiez','fassions','souviennent','rejoignent','faisons','faisait','faisais','faisiez','faisions','faisaient','faisant']);
 
 // In loanwords and initialisms a spelling may have a unique correspondence.
 // Keep these localized to the word, without changing the general aligner.
