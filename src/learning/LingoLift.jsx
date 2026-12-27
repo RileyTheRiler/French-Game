@@ -1,6 +1,8 @@
+import { stopExample } from './courseAudio';
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import { Link, NavLink, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { AudioLines, ChartNoAxesColumn, ChevronDown, Compass, Gamepad2 } from 'lucide-react';
+import { useInstall } from './useInstall';
 import { languages } from './model';
 import { Learner, useLearner, useLearningState } from './useLearner';
 import SoundLens from '../pronunciation/SoundLens';
@@ -39,6 +41,7 @@ function Header() {
 
 function Layout() {
     const state = useLearningState();
+    const installation = useInstall();
     const { lang, language, error, inspect, toggle } = state;
     const { pathname } = useLocation();
     const main = useRef(null);
@@ -46,14 +49,15 @@ function Layout() {
         document.title = `LingoLift · Learn ${language.name} through play`;
         window.scrollTo(0, 0);
         main.current?.focus({ preventScroll: true });
-        return () => window.speechSynthesis?.cancel();
+        return () => stopExample();
     }, [pathname, language]);
-    return <Learner.Provider value={state}>
+    return <Learner.Provider value={{ ...state, installation }}>
         <div className="ll-app" data-inspect={inspect}>
             <a href="#main" className="ll-skip">Skip to activity</a>
             <Header />
             <SoundLens key={lang} lang={lang} enabled={inspect} onToggle={toggle}/>
             <main id="main" ref={main} tabIndex={-1} className="ll-main ll-wrap">
+                {installation.offline && <p className="ll-warning" role="status">Offline · Your progress stays on this device. Saved audio is available.</p>}
                 {error && <p className="ll-warning" role="alert">{error}</p>}
                 <Suspense fallback={<p role="status">Opening {language.name}…</p>}>
                     <Outlet key={lang + pathname} />

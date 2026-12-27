@@ -51,3 +51,10 @@ Checked 1,849 unique lowercased French course forms and 1,818 Spanish forms from
 
 - 28/28 Playwright checks passed, one per activity and language, with French desktop and Spanish phone layouts. The due-date check submits an incorrect answer, checks the separate saved and mistakes lists, advances the browser clock, recalls the item and checks the one-day interval.
 - 9/9 automated axe WCAG A/AA checks passed on the world, library, progress, sounds, check-in, mission preview, builder, dialogue and Falling Words entry screens. This does not establish full accessibility conformance.
+
+### Audio and PWA
+
+- All 2,632 French and 2,484 Spanish MP3 slices decoded with non-silent samples. Their aggregate durations are 52.72 and 65.03 minutes. These checks do not provide an independent native-speaker review. Three catalog tests check the packs, starter membership and letter-pattern comparisons.
+- Five Playwright voice tests passed. Both languages played normal and slow examples without device TTS. Missing audio exposed a guided transcript. Simulated microphone denial and a local synthetic test stream covered the optional speaking path and track and object URL cleanup.
+- Both production-preview PWA checks passed in Chromium with network and device speech disabled after installation. The shell, stored progress, language switch, lesson routes, core voices and the optional French download remained usable.
+- The existing Vercel integration reported a successful bilingual preview for 7d77de2 (deployment 8880830211). Direct HTTP requests from this cloud workspace met a network-proxy 403.

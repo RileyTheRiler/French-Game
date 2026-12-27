@@ -1,0 +1,24 @@
+LingoLift speech credits
+
+The lesson text is original. Audio was synthesised offline with the medium
+Piper voices fr_FR-siwis and es_MX-ald, via sherpa-onnx. The supplied clips
+are synthetic readings of the lessons. The application does not distribute
+the model weights, original recordings or training data.
+
+French (France)
+SIWIS French Speech Synthesis Database, University of Edinburgh DataShare.
+https://datashare.is.ed.ac.uk/handle/10283/2353
+The model card lists Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+The voice is used to generate new readings. Timing, silence, peak level and
+encoding were adjusted for practice. No endorsement is implied.
+
+Spanish (Mexico)
+Ald Mexican Spanish Speech Dataset, rmcpantoja.
+https://huggingface.co/datasets/rmcpantoja/Ald_Mexican_Spanish_speech_dataset
+The model card lists the Unlicense.
+https://unlicense.org/
+
+Model cards accompanied the releases at
+https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models
+The two model archives are listed in the project documentation.

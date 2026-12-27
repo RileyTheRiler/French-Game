@@ -14,3 +14,6 @@
 - [x] P1 · First eight situations per language and reusable coverage checks.
 - [x] P1 · Extend the station, studio, city hall and theatre into complete B1–C2 sets.
 - [x] P1 · B1 station, B2 studio and reusable bilingual activity coverage through B2.
+- [x] P1 · Generate and verify core audio for browsers without system speech, with optional extra offline packs.
+- [x] P1 · Automated activity, voice, offline and accessibility checks.
+- [ ] P1 · Verify a production release through the Vercel integration and the repository workflow.

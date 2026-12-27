@@ -1,0 +1,26 @@
+export const examples = {
+    fr: [
+        ['ch', '/ʃ/', 'Le chat cherche une chaise.'],
+        ['ou', '/u/', 'Un jour, nous partons pour Tours.'],
+        ['eau', '/o/', 'Le bateau glisse sur l’eau.'],
+        ['on', '/ɔ̃/', 'Le garçon joue au ballon.'],
+        ['oi', '/wa/', 'Je vois trois voitures.'],
+        ['gn', '/ɲ/', 'La montagne est magnifique.'],
+        ['s', '/z/', 'Les amis arrivent.'],
+    ],
+    es: [
+        ['ch', '/t͡ʃ/', 'La chica toma leche.'],
+        ['qu', '/k/', 'Quiero un poco de queso.'],
+        ['rr', '/r/', 'El perro corre rápido.'],
+        ['ll', '/ʝ/', 'La lluvia cae en la calle.'],
+        ['ñ', '/ɲ/', 'La niña sueña con España.'],
+        ['h', 'silent', 'Hola, hoy hay helado.']
+    ]
+};
+
+// Short and concrete comparison words for the phoneme tiles. Kept separate
+// from assessment content so exploring an example never changes a score.
+export const soundExamples = {
+    fr: 'bonjour bon ballon maison chat chien chercher chaise chaud rouge jour jouer gâteau bateau beau jaune autre eau pont garçon monde chanson enfant temps chambre pain main train matin bien lundi brun un peur sœur fleur cœur feu deux peu bleu pluie huit rue lune du tout loup vous cou livre vite fille ville famille travail école café parler aimer fenêtre lait neige mère air soir noix trois voir oiseau moi jardin joli gare devant manger montagne ligne poisson classe petit grand tapis prix amis nez français soleil pomme livre lait eau chocolat boulangerie baguette croissant merci fromage salut ami hôtel avec beaucoup bouteille monsieur bonsoir oignon accueil'.split(' '),
+    es: 'hola hoy hay hablar hora huevo helado chocolate chico noche leche coche lluvia calle llave llamar playa yo ayer guitarra guerra queso quiero aquí pequeño pingüino vergüenza año mañana niño sueño España español casa cine cielo corazón zapato cinco cena brazo barco vaca beber vivir amigo naranja gente giro México trabajo gato grande ahora agua sol libro perro pero rápido correr río carro caro rosa verde rojo escuela estrella madre padre pan gracias día dos bien tienda cuerpo fuego mundo ocho tres mesa amor café también acción tiempo muy autobús hombre mujer ciudad historia cuento feliz luz quieto escuela buenos tortilla arroz estoy comida familia manzana bocadillo pelota'.split(' ')
+};

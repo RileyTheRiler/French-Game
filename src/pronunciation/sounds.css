@@ -38,3 +38,8 @@
 .legacy-lens[aria-pressed=true] { background: #f8c972; color: #163235; }
 .sound-parts .pair[data-liaison=true]:not([aria-pressed=true]) { background:#ffefbf; border-color:#d9a652; color:#5a3715 }
 .sound-example { color:#6c5018; font-size:.85rem; background:#fff5d6; border-radius:13px; padding:8px 12px }
+.sound-comparisons { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:.82rem }
+.sound-comparisons>span { flex:1 0 100%; font-weight:730 }
+.sound-comparisons button { display:inline-flex; align-items:center; gap:5px; min-height:38px; padding:6px 10px; color:#164940; background:#edf4ec; border-radius:12px }
+.sound-comparisons button:hover { background:#d8ece3 }
+.sound-comparisons b { font-weight:800; text-decoration:underline 2px #d8753b; text-underline-offset:3px }

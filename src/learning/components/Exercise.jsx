@@ -1,3 +1,4 @@
+import { stopExample } from '../courseAudio';
 import { useCallback, useRef, useState } from 'react';
 import { ArrowRight, CircleHelp, Eye, Lightbulb, MessagesSquare } from 'lucide-react';
 import { useLearner } from '../useLearner';
@@ -45,7 +46,7 @@ export default function Exercise({ original, finish, falling, untimed, slowDown 
     function submit(input, action) {
         if (submitLock.current) return;
         submitLock.current = true;
-        window.speechSynthesis?.cancel();
+        stopExample();
         const match = input == null ? 'different' : checkAnswer(item,input);
         const variant = writing && input && match==='different';
         finish({

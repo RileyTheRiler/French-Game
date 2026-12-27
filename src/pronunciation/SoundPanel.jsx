@@ -1,7 +1,8 @@
+import { comparisons } from './comparisons';
 import { useState } from 'react';
 import { Volume2, Turtle } from 'lucide-react';
 import { analyzeWord, soundTip } from './analyze';
-import { speak } from '../utils/audio';
+import { playExample } from '../learning/courseAudio';
 
 export default function SoundPanel({ word, lang, next }) {
     const reading = analyzeWord(word, lang, next);
@@ -10,12 +11,13 @@ export default function SoundPanel({ word, lang, next }) {
     if (!reading) return <p>Choose a word to see its sounds.</p>;
     const { parts, ipa, link, notes, source } = reading;
     const selected = parts[active];
-    function listen(rate) {
+    const similar = comparisons(selected,word,lang);
+    function listen(rate, example) {
         setNotice('');
         const onError = event => {
             if (!['canceled','interrupted'].includes(event?.error)) setNotice('Audio unavailable. Enable sound and install a voice for this language.');
         };
-        if (!speak(link ? word + ' ' + next : word, lang === 'es' ? 'es-MX' : 'fr-FR', { rate, onError })) onError();
+        playExample(example ?? (link ? word + ' ' + next : word), lang, { rate, onError });
     }
     return <div className="sound-panel">
         <div className="sound-heading">
@@ -42,6 +44,12 @@ export default function SoundPanel({ word, lang, next }) {
                     ? 'The underline marks the stressed vowel. The ˈ sign comes before the stressed syllable.'
                     : 'Letters in the same box work together.'}</p>}
         </div>
+        {similar.length>0 && <div className="sound-comparisons">
+            <span>{selected.sound ? 'Same sound' : 'Also silent'}</span>
+            {similar.map(ex=><button key={ex.word} type="button" lang={lang} onClick={()=>listen(.92,ex.word)}>
+                <Volume2 size={14}/><span>{ex.before}<b>{ex.letters}</b>{ex.after}</span>
+            </button>)}
+        </div>}
         {link && <p className="sound-example">In <strong lang="fr">{word} {next}</strong>, a liaison joins the words with <span className="ipa">/{link.sound}/</span>. Listen for the link.</p>}
         <div className="sound-actions">
             <button type="button" onClick={() => listen(0.92)}><Volume2 size={17} /> Listen</button>

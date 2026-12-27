@@ -90,3 +90,9 @@
   .ll-suggest h2 { font-size:1.62rem }
   .ll-suggest p { font-size:.87rem }
 }
+.ll-offline { display:flex; align-items:center; justify-content:space-between; gap:22px; margin:21px 0 }
+.ll-offline h2 { font-size:1.43rem }
+.ll-offline p { margin-top:6px; max-width:72ch; font-size:.88rem }
+.ll-offline a { text-decoration:underline; font-weight:750 }
+.ll-offline>div+div { flex:none; max-width:270px }
+@media(max-width:800px) { .ll-offline { align-items:start; flex-direction:column } }

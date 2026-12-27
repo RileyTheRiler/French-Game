@@ -1,3 +1,4 @@
+import { stopExample } from '../learning/courseAudio';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 // Captures a single short take. Audio stays in memory and is discarded on navigation.
@@ -38,7 +39,7 @@ export function useVoiceRecorder() {
 
     async function start() {
         reset();
-        window.speechSynthesis?.cancel();
+        stopExample();
         if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
             setError('Recording is unavailable here. Repeat aloud and compare with the example.');
             return;

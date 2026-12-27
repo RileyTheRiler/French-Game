@@ -1,0 +1,70 @@
+import { expect, test } from '@playwright/test';
+
+async function install(page) {
+    await page.addInitScript(()=>{
+        Object.defineProperty(window,'speechSynthesis',{ value:undefined });
+        const play=HTMLMediaElement.prototype.play;
+        window.started=[];
+        HTMLMediaElement.prototype.play=async function(){
+            await play.call(this);
+            window.started.push(this.duration);
+        };
+    });
+    await page.goto('/');
+    await expect(page.getByRole('heading',{name:'The playroom'})).toBeVisible();
+    await page.evaluate(()=>navigator.serviceWorker.ready);
+    await page.reload();
+    await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+}
+
+test('manifest, install assets, both voices, routes and progress work offline',async({page,context})=>{
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    await install(page);
+    const manifest=await page.evaluate(async()=>{
+        const href=document.querySelector('link[rel="manifest"]').href;
+        return await (await fetch(href)).json();
+    });
+    expect(manifest.name).toMatch(/LingoLift/);
+    expect(manifest.display).toBe('standalone');
+    expect(manifest.icons.filter(i=>i.purpose==='maskable')).toHaveLength(1);
+    for(const icon of manifest.icons) {
+        const response=await page.request.get('/'+icon.src);
+        expect(response.headers()['content-type']).toContain('image/png');
+        expect((await response.body()).length).toBeGreaterThan(512);
+    }
+    await page.getByRole('button',{name:'ball',exact:true}).click();
+    await context.setOffline(true);
+    await page.reload();
+    await expect(page.getByText('le lait',{exact:true})).toBeVisible();
+    await expect(page.getByText(/Offline · Your progress/)).toBeVisible();
+    await page.getByRole('button',{name:'Listen',exact:true}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await page.goto('/practice/listen');
+    await page.getByRole('button',{name:'Listen',exact:true}).click();
+    await expect(page.locator('.ll-choice')).toHaveCount(3);
+    await page.getByLabel('Learning language').selectOption('es');
+    await expect(page.getByText(/Spanish · A1/i)).toBeVisible();
+    await page.getByRole('button',{name:'Listen slowly'}).click();
+    await expect(page.locator('.ll-choice')).toHaveCount(3);
+    await page.goto('/sounds');
+    await expect(page.locator('.ll-lookup .sound-heading')).toContainText('chocolate');
+    await page.goto('/mission/reviewer');
+    await expect(page.getByRole('heading',{name:'Read between the lines'})).toBeVisible();
+    expect(errors).toEqual([]);
+});
+
+test('optional course packs can be saved, verified and used offline',async({page,context})=>{
+    await install(page);
+    await page.goto('/sounds');
+    await page.getByRole('button',{name:/Save audio/}).click();
+    await expect(page.getByText('Audio saved',{exact:true})).toBeVisible({timeout:30000});
+    await context.setOffline(true);
+    await page.reload();
+    await expect(page.getByText('Audio saved',{exact:true})).toBeVisible();
+    await page.locator('.ll-lookup').getByRole('button',{name:'Listen',exact:true}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await page.locator('[data-pronounce=Les]').click();
+    await page.getByRole('dialog').getByRole('button',{name:'Slowly',exact:true}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(2);
+});

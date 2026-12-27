@@ -1,3 +1,4 @@
+import { stopExample } from './courseAudio';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, Bookmark, ChevronLeft, MapPin, RotateCcw } from 'lucide-react';
@@ -81,7 +82,7 @@ function Round({ mode, unit, restart }) {
     }
 
     function next() {
-        window.speechSynthesis?.cancel();
+        stopExample();
         setResults([...results,result]);
         setResult(null);
     }

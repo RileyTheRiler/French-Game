@@ -6,25 +6,8 @@ import { useLearner } from './useLearner';
 import { Listen, Line } from './Elements';
 import './library.css';
 
-const examples = {
-    fr: [
-        ['ch', '/ʃ/', 'Le chat cherche une chaise.'],
-        ['ou', '/u/', 'Un jour, nous partons pour Tours.'],
-        ['eau', '/o/', 'Le bateau glisse sur l’eau.'],
-        ['on', '/ɔ̃/', 'Le garçon joue au ballon.'],
-        ['oi', '/wa/', 'Je vois trois voitures.'],
-        ['gn', '/ɲ/', 'La montagne est magnifique.'],
-        ['s', '/z/', 'Les amis arrivent.'],
-    ],
-    es: [
-        ['ch', '/t͡ʃ/', 'La chica toma leche.'],
-        ['qu', '/k/', 'Quiero un poco de queso.'],
-        ['rr', '/r/', 'El perro corre rápido.'],
-        ['ll', '/ʝ/', 'La lluvia cae en la calle.'],
-        ['ñ', '/ɲ/', 'La niña sueña con España.'],
-        ['h', 'silent', 'Hola, hoy hay helado.']
-    ]
-};
+import OfflineAudio from './components/OfflineAudio';
+import { examples } from './data/patterns';
 
 export default function Sounds() {
     const { lang, language } = useLearner();
@@ -69,6 +52,7 @@ export default function Sounds() {
                 </div>)}
             </section>
         </div>
+        <OfflineAudio/>
         <p className="ll-footnote ll-subtle">Slashes mark symbols in the International Phonetic Alphabet (IPA). An isolated word may sound different in a phrase. {lang==='fr' ?
             <>French readings include <a href="/ipa-dict-LICENSE.txt">ipa-dict</a> entries and labelled spelling estimates. Listen for links between adjacent words.</> :
             'The spelling model uses Latin American Spanish. Local accents and connected speech vary.'}</p>

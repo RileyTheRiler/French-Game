@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, AudioLines, Volume2, Turtle } from 'lucide-react';
-import { speak } from '../utils/audio';
+import { playExample } from './courseAudio';
 import { useLearner } from './useLearner';
 import { levels, modes } from './model';
 import { recommendation } from './course';
@@ -13,7 +13,7 @@ export function Line({ children, interactive }) {
 }
 
 export function Listen({ text, slow, compact, onPlay, unavailable, disabled }) {
-    const { language } = useLearner();
+    const { language, lang } = useLearner();
     const [failed, setFailed] = useState(false);
     const Icon = slow ? Turtle : Volume2;
     function play() {
@@ -23,8 +23,7 @@ export function Listen({ text, slow, compact, onPlay, unavailable, disabled }) {
             setFailed(true);
             unavailable?.();
         }
-        if (speak(text, language.voice, { rate: slow ? 0.62 : 0.92, onError })) onPlay?.();
-        else onError();
+        playExample(text, lang, { rate: slow ? 0.62 : 0.92, onStart:onPlay, onError });
     }
     const label = slow ? 'Listen slowly' : 'Listen';
     return <span className="ll-play">

@@ -1,3 +1,4 @@
+import { stopExample } from './courseAudio';
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { activeKey, activeLanguage, loadProfile, profileKey, validProfile } from './storage';
 import { courses } from './course';
@@ -51,7 +52,7 @@ export function useLearningState() {
     function changeLanguage(next) {
         if (next === lang || !Object.hasOwn(languages, next)) return;
         try { localStorage.setItem(activeKey, next); } catch { /* session only */ }
-        window.speechSynthesis?.cancel();
+        stopExample();
         setLang(next);
     }
 

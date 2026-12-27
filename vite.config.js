@@ -1,22 +1,29 @@
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
-// https://vite.dev/config/
+// Keep the full listening course, speaking models and first words ready
+// offline. Extra vocabulary packs are cached on demand or by language.
+const starterPacks = ['fr', 'es'].flatMap(lang => {
+  const index = JSON.parse(readFileSync(new URL(`./src/learning/data/${lang}-speech.json`, import.meta.url), 'utf8'))
+  return index.files.slice(0, index.core).map(name => 'speech/' + name)
+})
+
 export default defineConfig({
   plugins: [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'masked-icon.svg', 'favicon-32x32.png', 'favicon-16x16.png'],
+      includeAssets: ['lingolift.svg', 'apple-touch-icon.png', 'ipa-dict-LICENSE.txt', 'speech-credits.txt', ...starterPacks],
       manifest: {
-        name: 'French Language Game',
-        short_name: 'FrenchGame',
-        description: 'Learn French through gamified lessons - vocabulary, pronunciation, grammar and more',
-        theme_color: '#0f172a',
-        background_color: '#0f172a',
+        name: 'LingoLift · French and Spanish',
+        short_name: 'LingoLift',
+        description: 'Explore an evolving world and practise French or Spanish through games, stories and conversation.',
+        theme_color: '#faf8f0',
+        background_color: '#faf9f2',
         display: 'standalone',
-        orientation: 'portrait-primary',
+        id: '/',
         start_url: '/',
         scope: '/',
         lang: 'en',
@@ -33,7 +40,7 @@ export default defineConfig({
             type: 'image/png'
           },
           {
-            src: 'pwa-512x512.png',
+            src: 'maskable.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable'
@@ -44,14 +51,14 @@ export default defineConfig({
             name: 'Daily Mix',
             short_name: 'Daily',
             description: 'Start your daily practice session',
-            url: '/game/daily-mix',
+            url: '/practice/mixed',
             icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }]
           },
           {
-            name: 'Study Session',
+            name: 'Spaced review',
             short_name: 'Study',
-            description: 'Review flashcards with spaced repetition',
-            url: '/study-session',
+            description: 'Practise cards due for review',
+            url: '/practice/review',
             icons: [{ src: 'pwa-192x192.png', sizes: '192x192' }]
           }
         ]
@@ -60,35 +67,8 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,png,svg,mp3,wav,woff,woff2}'],
         navigateFallback: 'index.html',
         navigateFallbackDenylist: [/^\/api/],
+        cleanupOutdatedCaches: true,
         runtimeCaching: [
-          {
-            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'google-fonts-cache',
-              expiration: {
-                maxEntries: 10,
-                maxAgeSeconds: 60 * 60 * 24 * 365 // 1 year
-              },
-              cacheableResponse: {
-                statuses: [0, 200]
-              }
-            }
-          },
-          {
-            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'gstatic-fonts-cache',
-              expiration: {
-                maxEntries: 10,
-                maxAgeSeconds: 60 * 60 * 24 * 365 // 1 year
-              },
-              cacheableResponse: {
-                statuses: [0, 200]
-              }
-            }
-          },
           {
             urlPattern: ({ request }) => request.destination === 'image',
             handler: 'CacheFirst',
@@ -123,6 +103,9 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
+          'course-fr': ['./src/learning/data/fr.js'],
+          'course-es': ['./src/learning/data/es.js'],
+          'french-ipa': ['./src/pronunciation/fr.json'],
           'vendor-react': ['react', 'react-dom', 'react-router-dom'],
           'vendor-animation': ['framer-motion'],
           'vendor-i18n': ['i18next', 'react-i18next', 'i18next-browser-languagedetector']

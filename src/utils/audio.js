@@ -20,7 +20,7 @@ const loadAudioCache = () => {
 let cachedAudio = loadAudioCache();
 
 // Load voices asynchronously
-if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+if (typeof window !== 'undefined' && window.speechSynthesis) {
     const loadVoices = () => {
         voices = window.speechSynthesis.getVoices();
     };
@@ -45,9 +45,9 @@ export const speak = (text, lang = 'fr-FR', options = {}) => {
     }
 
     // Check Global Audio Setting
-    const audioEnabled = localStorage.getItem('frenchApp_audio');
-    // Default to true if not set
-    if (audioEnabled !== null && JSON.parse(audioEnabled) === false) return;
+    try {
+        if (!options.explicit && localStorage.getItem('frenchApp_audio') === 'false') return;
+    } catch { /* A blocked storage key should not prevent playback. */ }
 
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
     // Cancel currently speaking
@@ -69,6 +69,7 @@ export const speak = (text, lang = 'fr-FR', options = {}) => {
     utterance.rate = options.rate || 0.9; // Slightly slower for learning
     utterance.pitch = options.pitch || 1.0;
 
+    utterance.onstart = options.onStart || null;
     utterance.onend = options.onEnd || null;
     utterance.onerror = options.onError || null;
     window.speechSynthesis.speak(utterance);
