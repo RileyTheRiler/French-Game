@@ -7,6 +7,7 @@ LingoLift is an illustrated French and Spanish learning game. Choose a language 
 ## Start playing
 
 - **World** opens in the playroom. Listen to the prompt and tap a picture or press 1, 2 or 3. Find five different objects to walk to the bakery. Complete practical situations to unlock more of the neighbourhood. Older characters can run errands, cycle, take the tram and travel farther.
+- **[Town map](https://french-game-beryl.vercel.app/map)** shows the seven places in Bellevue or Villa Sol. Select a sign to hear it, see the residents and find out how to travel there. You can still read a delivery clue while choosing a destination.
 - **[Talk in town](https://french-game-beryl.vercel.app/meet/bakery)** lets you meet 12 residents per language. Tap the person in the street or choose a conversation from Practice. Listen to their line, choose a reply or try your own words. You can edit a dictated reply before sending it. These are branching scenes, so the game will offer possible responses if it cannot match a phrase.
 - **The Paper Bird** follows a clue from a bakery to a theatre. Choose a route, reply to someone, assemble a sentence and recall a useful phrase. Put the events in order and optionally record a retelling. The next chapter reflects your choice.
 - **Practice** has 14 activities and 24 missions per language. Pick a band from A1 to C2 at any time. Review due cards, retry mistakes or play a mixed round based on recent answers. Hints and models support practice without raising independent scores.

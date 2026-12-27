@@ -76,6 +76,13 @@ async function checkGame(baseURL) {
         assert.equal(await page.getByRole('progressbar').getAttribute('aria-valuenow'), '1');
         await page.getByLabel('Learning language').selectOption('es');
         await page.getByText('la pelota', { exact: true }).waitFor();
+        await page.locator('.ll-map-link').click();
+        await page.getByRole('heading', { name: 'Villa Sol map' }).waitFor();
+        await page.locator('.map-pin').nth(2).click();
+        await page.locator('.map-name').filter({hasText:'Mercado'}).waitFor();
+        await page.locator('.map-locked').filter({hasText:'5 more words'}).waitFor();
+        await page.getByRole('button', {name:'Continue growing'}).click();
+        await page.getByRole('heading', {name:'The playroom'}).waitFor();
         await page.goto('/sounds');
         await page.getByLabel('Look up a Spanish word').fill('chocolate');
         await page.getByRole('button', { name: 'Show pronunciation' }).click();
@@ -116,11 +123,11 @@ async function checkGame(baseURL) {
         await page.getByRole('button',{name:'Review conversation'}).click();
         await page.getByRole('heading',{name:'Topics spotted'}).waitFor();
         assert.deepEqual(errors, []);
-        console.log('Verified French object selection, language switch, deep links, IPA, The Paper Bird, a bakery conversation, French text chat and Spanish course audio on', baseURL);
-        if (production) console.log('::notice title=Playable LingoLift::' + baseURL + ' passed French, Spanish, story, town conversation, French chat, sound comparisons and audio checks');
+        console.log('Verified French object selection, language switch, town map, deep links, IPA, The Paper Bird, a bakery conversation, French text chat and Spanish course audio on', baseURL);
+        if (production) console.log('::notice title=Playable LingoLift::' + baseURL + ' passed French, Spanish, map, story, town conversation, French chat, sound comparisons and audio checks');
         if (process.env.GITHUB_STEP_SUMMARY) {
             await appendFile(process.env.GITHUB_STEP_SUMMARY,
-                'Verified [LingoLift](' + baseURL + ') in mobile Chrome, including The Paper Bird, word navigation, a bakery conversation, French chat, Spanish sound contrasts and direct routes.\n');
+                'Verified [LingoLift](' + baseURL + ') in mobile Chrome, including the town map, The Paper Bird, word navigation, a bakery conversation, French chat, Spanish sound contrasts and direct routes.\n');
         }
     } finally {
         await browser.close();

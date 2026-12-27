@@ -37,6 +37,13 @@ test('grow, meet a neighbour, switch languages and keep the worlds separate',asy
         await press(button(page,i===4?'Go outside':'Next'));
     }
     await expect(page.getByRole('heading',{name:'Toddler',exact:true})).toBeVisible();
+    await press(page.locator('.ll-map-link'));
+    await expect(page.locator('.map-pin[aria-current=location]')).toHaveText('Boulangerie');
+    await press(page.locator('.map-pin').first());
+    await fits(page);
+    await press(button(page,'Walk here'));
+    await expect(page.locator('.ll-crawler')).toHaveAttribute('data-stage','1');
+    await press(button(page,'Go outside'));
     await press(page.getByRole('link',{name:'Talk to Luc'}));
     await expect(page.locator('.town-byline')).toContainText('Luc');
     await fits(page);

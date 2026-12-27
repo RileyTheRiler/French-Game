@@ -54,6 +54,11 @@ test('manifest, install assets, both voices, routes and progress work offline',a
     await page.locator('.ll-choice').filter({hasText:'In the park'}).click();
     await page.getByRole('button',{name:'Next', exact:true}).click();
     await expect(page.locator('.story-fork')).toHaveCount(2);
+    await page.goto('/map');
+    await expect(page.locator('h1')).toHaveText('Villa Sol map');
+    await page.locator('.map-pin').nth(2).click();
+    await expect(page.locator('.map-name')).toContainText('Mercado');
+    await expect(page.locator('.map-locked')).toContainText('5 more words');
     await page.goto('/meet/bakery');
     await page.locator('.town-choice').filter({hasText:'Un bolillo, por favor.'}).click();
     await expect(page.locator('.town-line')).toContainText('¿Algo más?');

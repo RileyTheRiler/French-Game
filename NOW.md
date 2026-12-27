@@ -1,9 +1,17 @@
 # LingoLift · 27 December 2026
 
-[Play LingoLift](https://french-game-beryl.vercel.app) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1) · [Hear the difference](https://french-game-beryl.vercel.app/sounds/practice)
+[Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
 
-1. The public town release passed [mobile Chrome verification](https://github.com/RileyTheRiler/French-Game/actions/runs/52119078563). Reach the residents from the street or through Practice.
-2. The French collection text chats now offer specific practice feedback. Full local checks passed. Verify this release in production, including the extra browser engines on the hosted runner.
-3. Improve wayfinding and show access to locations from the playroom. Leave streaks and cross-device sessions for later.
+1. Pick French or Spanish at the top of the screen. Find five objects in the playroom or choose a starting stage with the short check.
+2. Open the map above the world title. Select a building to see who is there and what opens it. Visit familiar places, return home or try a delivery. Free practice stays open at every level.
+3. Hover over a word or tap it to compare its spelling and sounds. Use **Word sounds** when inspecting words inside an answer or a map pin.
 
-See [backlog](ROADMAP.md), [narrative research](docs/NARRATIVE.md), [test report](TEST_REPORT.md), [change log](CHANGELOG.md) and [decisions](DECISIONS.md).
+## Release status
+
+The live-site check runs against the public address and verifies the revision in `/release.json`. The [latest main run](https://github.com/RileyTheRiler/French-Game/actions/workflows/ci.yml?query=branch%3Amain) also checks the production build with Chromium and WebKit phone settings and desktop Firefox. The [test report](TEST_REPORT.md) records local results, browser issues and previous public releases.
+
+## Next
+
+Prioritize real-device checks and feedback from French and Spanish speakers. Streaks and cross-device sessions are deferred. Learners can play without signing up.
+
+[Backlog](ROADMAP.md) · [Narrative research](docs/NARRATIVE.md) · [Change log](CHANGELOG.md) · [Decisions](DECISIONS.md)

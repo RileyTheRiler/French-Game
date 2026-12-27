@@ -47,3 +47,10 @@
 - Updated nine free chat scenarios with topic-specific responses, a mobile vocabulary panel, synthesized models and inspectable words. A greeting, a drink order and a farewell now receive different responses from the first turn.
 - Replaced letter grades and inferred fluency in the chat recap with detected topics, specific French suggestions, a transcript and example phrases. Kept the collection bonus separate from proficiency.
 - Repaired old chat averages that could prevent the rest of the French collection from loading. New chat summaries omit typed messages.
+
+## Town map and playroom
+
+- Added maps for Bellevue and Villa Sol. Select one of seven landmarks to hear its name, look up its sounds, see nearby people and stories, or preview the next stage.
+- Added travel along the illustrated streets. An errand’s destination clue stays with the character. People who prefer reduced motion arrive immediately. Leaving the map or switching languages cancels an unfinished trip.
+- Kept the character’s current age when returning to familiar toys. Fixed a cropped toy on narrow phones and kept the travel action above mobile navigation.
+- Adjusted the story chapter selector and route choices after an overflow check failed on WebKit. Added screen geometry to future failure reports.

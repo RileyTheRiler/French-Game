@@ -57,3 +57,9 @@ The original rhythm game counted the time between clicks. The updated version re
 The old chat calculated a letter grade and a fluency rating partly from text length. It added complete result objects to historical numeric averages. The updated game offers line-specific suggestions, detected topic cues, a transcript and a sample for a missing topic. The original bonus is tied to a collection activity. The bilingual placement model never uses it.
 
 The free chat uses local, finite patterns. A phrase can be valid even when no pattern matches. Reuse the same cues for the reply and review views. Keep typed messages out of new history entries. Preserve the legacy counts, earned bonuses and correctly typed historical fields. For the two affected averages specifically, load null values as missing. Any other malformed save stays protected by the existing read and write safeguards.
+
+## Moving through the town
+
+Use the same seven places, access rules and delivery clues on the map and in the street. Exploring a sign is free. A visit changes the character’s location only on arrival and contributes no language evidence. The first five distinct recognitions unlock walking while the learner remains at home until they choose to leave. The age of a returning character follows the highest stage reached.
+
+Roads drawn as SVG paths also provide travel distances. Interpolate across the actual curves in either direction. Respect reduced motion and cancel pending frames when leaving the map. Keep selection and travel separate so tapping a sign can show the surrounding language, including signs in areas that have yet to open.

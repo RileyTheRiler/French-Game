@@ -141,3 +141,15 @@ All 132 local browser cases passed for `7b2b3bc`. A separate sweep of 51 origina
 ### Release check for French text chats
 
 All 206 local unit and component tests and all 153 Chromium cases passed. ESLint reported zero errors and 253 warnings in the older collection. The production build, both offline PWA checks and built-site verification passed with the added French café order and review. The four additional tests on a Chromium phone profile passed using touch input. Firefox and WebKit browser downloads from the Playwright CDN returned HTTP 403 in this workspace. The existing CI workflow installs those engines on the hosted runner and exercises the same four built-app flows. Browser profiles emulate a screen size and input method. They do not substitute for a physical phone or real microphone.
+
+### Public chat release and mobile story layout
+
+Vercel marked preview 8882368482 and Production 8882384479 successful for `1983d5f`. The [hosted run](https://github.com/RileyTheRiler/French-Game/actions/runs/52120992343) verified the revision on the public address and completed the mobile Chrome playthrough. The new compatibility step then found horizontal overflow at the Spanish story fork on the WebKit phone profile. Eleven of twelve checks passed, including all four Firefox checks and listening on all three engines. Constrained the native chapter selector and gave the story reply and speaker separate columns. Added a failure message with the viewport, width and overhanging elements. All 29 Chromium story tests passed after these changes.
+
+### Town maps and growth
+
+- Three path and state tests and 23 focused browser cases passed. The latter included all seven Spanish destinations, checked a 320 px viewport, inspected “Boulangerie” without changing the selected pin, exercised an animated multi-stop return trip, delivered a ticket, cancelled travel during a language change and checked reduced motion. The map was included in the WCAG A and AA scans.
+- A phone screenshot exposed an aspect-ratio problem that clipped the last playroom object. Constraining the playroom and measuring the travel button against the bottom bar corrected both hazards. Screenshots were inspected at 320, 390 and desktop widths.
+- All 209 unit and component tests passed. ESLint reported zero errors and 253 warnings. The production build, two network-disabled PWA tests and all four local Chromium phone checks passed. The local release script played through the locked market in Spanish and returned to the playroom before checking the story, speech and conversations.
+- A clean install from the current lockfile installed 596 packages with Node 20.20.2 and npm 10.9.11. All three startup smoke tests passed with the system Chromium executable.
+- The full Chromium regression suite passed 158 of 158 cases on the development server. Hosted browser and public verification run after the production push.
