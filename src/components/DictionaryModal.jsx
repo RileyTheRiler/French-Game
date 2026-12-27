@@ -1,3 +1,4 @@
+import Words from '../pronunciation/Words';
 import React, { useState, useEffect } from 'react';
 import { useVocabulary } from '../context/VocabularyContext';
 import { useProgress } from '../context/ProgressContext';
@@ -102,7 +103,7 @@ const DictionaryModal = ({ onClose, initialSearchTerm = '' }) => {
                                         <div className="flex justify-between items-start gap-3">
                                             <div className="flex-1">
                                                 <div className="flex items-center gap-2">
-                                                    <h3 className="text-xl font-bold text-white group-hover:text-[var(--accent-primary)] transition-colors">{word.french}</h3>
+                                                    <h3 className="text-xl font-bold text-white group-hover:text-[var(--accent-primary)] transition-colors"><Words>{word.french}</Words></h3>
                                                     <button
                                                         onClick={() => playWordAudio(word, { preferCache: true, offlineOnly: offlineAudio })}
                                                         className="p-1.5 rounded-full bg-white/5 hover:bg-white/10 text-indigo-300 border border-white/10 transition-colors"

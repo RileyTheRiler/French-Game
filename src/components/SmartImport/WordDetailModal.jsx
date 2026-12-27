@@ -1,3 +1,4 @@
+import Words from '../../pronunciation/Words';
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Save, Volume2 } from 'lucide-react';
@@ -51,7 +52,7 @@ const WordDetailModal = ({ isOpen, onClose, word, onSave }) => {
                     <form onSubmit={handleSubmit} className="space-y-4">
                         <div>
                             <label className="block text-slate-400 text-sm mb-1">French Word</label>
-                            <div className="text-xl font-bold text-white capitalize">{word}</div>
+                            <div className="text-xl font-bold text-white capitalize"><Words>{word}</Words></div>
                         </div>
 
                         <div>

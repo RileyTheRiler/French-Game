@@ -1,3 +1,4 @@
+import Words from '../pronunciation/Words';
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-motion';
@@ -296,7 +297,7 @@ const VisualStoryCards = () => {
                             {/* Word at bottom */}
                             <div className="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-black/80 to-transparent">
                                 <h2 className="text-3xl font-bold text-white text-center">
-                                    {currentCard?.french}
+                                    <Words>{currentCard?.french}</Words>
                                 </h2>
                                 {currentCard?.ipa && (
                                     <p className="text-center text-white/70 mt-1 font-mono">
@@ -340,7 +341,7 @@ const VisualStoryCards = () => {
 
                                 <div className="text-center">
                                     <h2 className="text-2xl font-bold text-white mb-2">
-                                        {currentCard?.french}
+                                        <Words>{currentCard?.french}</Words>
                                     </h2>
                                     <div className="text-4xl font-bold text-purple-400 mb-4">
                                         {currentCard?.english}
@@ -350,7 +351,7 @@ const VisualStoryCards = () => {
                                     {currentCard?.example && (
                                         <div className="mt-6 p-4 bg-slate-800/50 rounded-xl">
                                             <p className="text-slate-300 italic mb-2">
-                                                "{currentCard.example.french}"
+                                                "<Words>{currentCard.example.french}</Words>"
                                             </p>
                                             <p className="text-slate-500 text-sm">
                                                 "{currentCard.example.english}"

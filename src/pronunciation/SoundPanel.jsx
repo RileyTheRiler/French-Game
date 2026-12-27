@@ -1,0 +1,51 @@
+import { useState } from 'react';
+import { Volume2, Turtle } from 'lucide-react';
+import { analyzeWord, soundTip } from './analyze';
+import { speak } from '../utils/audio';
+
+export default function SoundPanel({ word, lang }) {
+    const reading = analyzeWord(word, lang);
+    const [active, setActive] = useState(null);
+    const [notice, setNotice] = useState('');
+    if (!reading) return <p>Choose a word to see its sounds.</p>;
+    const { parts, ipa, notes, source } = reading;
+    const selected = parts[active];
+    function listen(rate) {
+        setNotice('');
+        const onError = () => setNotice('Audio unavailable. Enable sound and install a voice for this language.');
+        if (!speak(word, lang === 'es' ? 'es-MX' : 'fr-FR', { rate, onError })) onError();
+    }
+    return <div className="sound-panel">
+        <div className="sound-heading">
+            <strong lang={lang}>{word}</strong>
+            <span className="ipa">/{ipa}/</span>
+        </div>
+        <div className="sound-parts" aria-label="Letters and sounds">
+            {parts.map((part, i) => part.separator ?
+                <span key={i} aria-hidden="true">{part.letters}</span> :
+                <button key={i} type="button" className={part.sound ? 'pair' : 'pair quiet'}
+                    data-stress={part.stress} aria-pressed={i === active}
+                    onPointerEnter={e => { if (e.pointerType === 'mouse') setActive(i); }}
+                    onFocus={() => setActive(i)} onClick={() => setActive(i)}>
+                    <b lang={lang}>{part.letters}</b>
+                    <span className="ipa">{part.sound ? part.sounds.map(sound => '/' + sound + '/').join(' ') : 'silent'}</span>
+                    {part.stress && <span className="sr-only">stressed vowel</span>}
+                </button>)}
+        </div>
+        <div aria-live="polite" className="sound-tip">
+            {selected ? selected.sound ? selected.sounds.map((sound, i) =>
+                <p key={i}><strong className="ipa">/{sound}/</strong> {soundTip(sound)}</p>) :
+                <p>The letters <strong>{selected.letters}</strong> are silent in this word.</p>
+                : <p>Choose a letter group for a sound tip. {lang === 'es'
+                    ? 'The underline marks the stressed vowel. The ˈ sign comes before the stressed syllable.'
+                    : 'Letters in the same box work together.'}</p>}
+        </div>
+        <div className="sound-actions">
+            <button type="button" onClick={() => listen(0.92)}><Volume2 size={17} /> Listen</button>
+            <button type="button" onClick={() => listen(0.6)}><Turtle size={17} /> Slowly</button>
+        </div>
+        {notice && <p role="status">{notice}</p>}
+        {notes.map(note => <p key={note}>{note}</p>)}
+        <small>{source} · {lang === 'es' ? 'Latin American Spanish' : 'France, spoken alone'} · IPA</small>
+    </div>;
+}

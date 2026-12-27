@@ -1,0 +1,71 @@
+import { french } from './french';
+import { spanish } from './spanish';
+
+export const wordPattern = /\p{L}+(?:[’'‐‑-]\p{L}+)*/gu;
+const sounds = {
+    a: 'Open your mouth. Keep the vowel steady.', b: 'Bring the lips together. In Spanish, b and v share this sound.',
+    d: 'Touch the tongue just behind the upper teeth.', e: 'A clear, steady vowel. Avoid an English “ay” glide.',
+    ɛ: 'An open vowel like the one in “bed”.', ə: 'A short, relaxed vowel. It may drop in rapid French.',
+    f: 'Blow between the upper teeth and lower lip.', g: 'A voiced sound like g in “go”.',
+    i: 'A short, clear “ee” sound.', j: 'Glide like the y in “yes”.', k: 'Like k in “ski”, with little puff of air.',
+    l: 'Touch the tongue just behind the top teeth.', m: 'Close your lips and let the air pass through your nose.',
+    n: 'Touch the ridge behind the upper teeth and let air pass through your nose.', ɲ: 'Like the middle sound in “canyon”, pronounced as one consonant.',
+    o: 'Round your lips for a steady o sound.', ɔ: 'An open o with rounded lips.', p: 'Close and release your lips with very little puff of air.',
+    ʁ: 'A French r, made with light friction at the back of the mouth.', r: 'Let the tongue tip vibrate near the ridge behind your teeth.',
+    ɾ: 'Tap the tongue tip once against the ridge behind your teeth.', s: 'An unvoiced s, as in “see”.',
+    t: 'Place your tongue against the back of your upper teeth.', 't͡ʃ': 'One sound, like ch in “chair”.',
+    u: 'Round your lips for a steady “oo”.', v: 'Like f, but vibrate your vocal cords.', w: 'A quick glide like w in “we”.',
+    x: 'Make a breathy friction sound at the back of your mouth.', y: 'Say “ee” while rounding your lips tightly.',
+    z: 'Like s with your voice switched on.', ʃ: 'Like sh in “shoe”.', ʒ: 'Like the middle sound in “measure”.',
+    ʝ: 'A voiced y-like sound with the middle of your tongue close to the roof of your mouth.',
+    ɥ: 'Start with French u and glide quickly into the next vowel.', ø: 'Round your lips while holding a close e.',
+    œ: 'Round your lips while saying the vowel in “bed”.', ɑ: 'An open back vowel, close to a in “father”.',
+    'ɑ̃': 'A nasal vowel. Start with an open a and let air flow through your nose.',
+    'ɔ̃': 'Round your lips for a nasal o. Avoid adding a separate n.',
+    'ɛ̃': 'An open, front nasal vowel. Avoid adding a separate n.',
+    'œ̃': 'A rounded nasal vowel. Many speakers in France use /ɛ̃/ here.',
+    ŋ: 'The final sound of “sing”.'
+};
+export const splitSounds = value => value.match(/t͡ʃ|\P{M}\p{M}*/gu) ?? [];
+export function soundTip(sound) {
+    return sounds[sound] ?? 'Listen to the word and compare this sound with its neighbours.';
+}
+
+export function analyzeWord(input, lang) {
+    const word = input.normalize('NFC').match(wordPattern)?.[0];
+    if (!word || word.length > 80) return null;
+    const parts = [];
+    const notes = [];
+    const segments = word.split(/([’'‐‑-])/u);
+    let source;
+    let approximate = false;
+    let offset = 0;
+    for (const piece of segments) {
+        const lower = piece.toLowerCase();
+        if (!/\p{L}/u.test(lower)) {
+            parts.push({ letters: piece, separator: true, sound: '' });
+            offset += piece.length;
+            continue;
+        }
+        const reading = lang === 'es' ? spanish(lower) : french(lower);
+        source = reading.source;
+        approximate ||= Boolean(reading.approximate);
+        for (const part of reading.parts) {
+            const letters = word.slice(offset, offset + part.letters.length);
+            offset += letters.length;
+            parts.push({ ...part, letters, sounds: splitSounds(part.sound) });
+        }
+        if (lang === 'fr' && lower === 'est') notes.push('As a verb, est is /ɛ/. The compass direction east is /ɛst/.');
+        else if (lang === 'fr' && lower === 'plus') notes.push('Plus may also be /plys/ or /plyz/ depending on meaning and the next sound.');
+        else if (reading.variants?.length && !['chat', 'un'].includes(lower)) {
+            notes.push('Other readings in context include ' + reading.variants.map(v => '/' + v + '/').join(', ') + '.');
+        }
+    }
+    if (lang === 'es') {
+        if (parts.some(p => ['qu', 'gu'].includes(p.letters.toLowerCase()))) notes.push('In qu and gu before e or i, the u is silent. A diaeresis in gü makes it audible.');
+        if (parts.some(p => p.sound === 's' && /[cz]/i.test(p.letters))) notes.push('Most of Spain uses /θ/ for this spelling. Here it sounds like /s/.');
+        if (/ll/i.test(word)) notes.push('This model uses the same sound for ll and consonant y. Regional accents vary.');
+    } else if (parts.at(-1)?.sound === '') notes.push('A final letter can be silent here but heard before a vowel in a liaison.');
+    const ipa = parts.map(part => (part.accent ? 'ˈ' : '') + part.sound).join('');
+    return { word, parts, ipa, notes, source: approximate ? 'Spelling estimate' : source, approximate };
+}

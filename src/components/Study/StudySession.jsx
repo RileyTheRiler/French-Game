@@ -1,3 +1,4 @@
+import Words from '../../pronunciation/Words';
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { Volume2, Ghost, Download, Trash2, CheckCircle2, Loader2 } from 'lucide-react';
 import { LoadingState } from '../ui/LoadingState';
@@ -173,6 +174,7 @@ const StudySession = () => {
     };
 
     const handleKeyDown = (event) => {
+        if (event.target.closest('button, select, input')) return;
         if (event.key === 'Escape') {
             event.preventDefault();
             handleExit();
@@ -333,7 +335,7 @@ const StudySession = () => {
                     {/* Front Face */}
                     <div className="absolute w-full h-full glass-panel flex flex-col items-center justify-center backface-hidden border-t border-white/10 bg-gradient-to-br from-slate-800/80 to-slate-900/80">
                         <h2 className="text-5xl font-black bg-clip-text text-transparent bg-gradient-to-b from-indigo-300 to-indigo-500 mb-2 drop-shadow-lg">
-                            {currentWord.french}
+                            <Words>{currentWord.french}</Words>
                         </h2>
                         <button
                             className="mt-3 flex items-center gap-2 text-sm text-indigo-200 bg-indigo-500/10 border border-indigo-500/20 px-4 py-2 rounded-full hover:bg-indigo-500/20 transition-colors"
@@ -356,7 +358,7 @@ const StudySession = () => {
                         </h2>
                         <p className="text-sm text-indigo-200 italic mb-2">{currentWord.ipa}</p>
                         <p className="text-center text-slate-200 px-6 text-base">
-                            {currentWord.example?.french}
+                            <Words>{currentWord.example?.french}</Words>
                             <span className="block text-slate-400 text-sm mt-1">{currentWord.example?.english}</span>
                         </p>
                         <p className="text-xs text-pink-300 uppercase tracking-[0.2em] mt-4 font-semibold">

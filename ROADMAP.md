@@ -9,3 +9,5 @@
 - [ ] P1 · Validate keyboard, mobile and desktop flows, offline shell, accessibility and progress.
 - [ ] P1 · Deploy with existing Vercel integration and verify the release.
 - [ ] P2 · Broaden coverage with independent educator review and learner testing.
+- [x] P1 · Add a hover, tap and keyboard pronunciation inspector.
+- [ ] P1 · Build a stage-based world with physical interactions and growth from a baby to a mentor. Keep free practice unrestricted.

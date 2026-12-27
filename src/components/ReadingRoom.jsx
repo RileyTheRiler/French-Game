@@ -1,3 +1,4 @@
+import Words from '../pronunciation/Words';
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -246,7 +247,7 @@ const ReaderView = ({ reader, onBack, onComplete }) => {
                                             : 'hover:bg-indigo-500/20 hover:text-indigo-300'
                                         }`}
                                 >
-                                    {item.word}
+                                    <Words interactive={false}>{item.word}</Words>
                                 </span>
 
                                 <AnimatePresence>

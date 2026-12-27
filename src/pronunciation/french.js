@@ -1,0 +1,98 @@
+import readings from './fr.json';
+
+// Spelling correspondences, in preference order. A multi-letter cluster
+// may encode several phonemes (oi), or a silent grammatical suffix (ent).
+const matches = {
+    a: 'a|ɑ|ə', à: 'a', â: 'ɑ|a', e: 'ə|ɛ|e|a|', é: 'e|ɛ', è: 'ɛ|e', ê: 'ɛ|e', ë: 'ɛ|ə|e',
+    i: 'i|j|ij', î: 'i', ï: 'i|j', y: 'i|j|ij', o: 'ɔ|o|ə', ô: 'o|ɔ', u: 'y|ɥ|u|', û: 'y', ù: 'y', ü: 'y|ɥ',
+    b: 'b|p|', c: 'k|s|g|', ç: 's', d: 'd|', f: 'f|', g: 'g|ʒ|', h: '', k: 'k', l: 'l|j|',
+    m: 'm|', n: 'n|', p: 'p|', q: 'k', r: 'ʁ|', s: 's|z|', t: 't|s|', v: 'v', w: 'w|v',
+    x: 'ks|gz|s|z|', z: 'z|', œ: 'œ|e|ɛ', æ: 'e',
+    eau: 'o', au: 'o|ɔ', eu: 'ø|œ|y', eû: 'ø|y', œu: 'œ|ø', ou: 'u|w', où: 'u', oû: 'u',
+    ai: 'ɛ|e|ə', aî: 'ɛ|e', ei: 'ɛ|e', oi: 'wa|ɔ', oî: 'wa', oin: 'wɛ̃', oy: 'waj|wa', ay: 'ɛj|ej|ei',
+    ain: 'ɛ̃', aim: 'ɛ̃', ein: 'ɛ̃', an: 'ɑ̃', am: 'ɑ̃', en: 'ɑ̃|ɛ̃',
+    em: 'ɑ̃', in: 'ɛ̃', im: 'ɛ̃', on: 'ɔ̃', om: 'ɔ̃', un: 'œ̃|ɛ̃', um: 'œ̃|ɛ̃|ɔm', yn: 'ɛ̃', ym: 'ɛ̃',
+    ch: 'ʃ|k|tʃ', sch: 'ʃ', gn: 'ɲ|gn', ph: 'f', th: 't', qu: 'k|kw', gu: 'g', ge: 'ʒ',
+    cc: 'k|ks', zz: 'z|dz', oo: 'u', j: 'ʒ|dʒ', ll: 'l|j', il: 'j', ss: 's', sc: 's|sk', ck: 'k', sh: 'ʃ', ng: 'ŋ',
+    er: 'e', ez: 'e', et: 'ɛ|e', ed: 'e', ent: '', es: '', aient: 'ɛ', ti: 'sj',
+    ueil: 'œj',
+    oeu: 'œ|ø',
+};
+for (const letter of 'bdfgmnprtz') matches[letter + letter] = matches[letter];
+const groups = Object.fromEntries(Object.entries(matches).map(([key, value]) => [key, value.split('|')]));
+const preferred = {
+    est: 'ɛ', bateau: 'bato', beau: 'bo', bonjour: 'bɔ̃ʒuʁ', fais: 'fɛ', fait: 'fɛ', fasse: 'fas', fasses: 'fas',
+    peut: 'pø', veux: 'vø', peux: 'pø', ai: 'e', tu: 'ty', dans: 'dɑ̃', prix: 'pʁi', chez: 'ʃe',
+    pays: 'pei', heureux: 'øʁø', assez: 'ase', salle: 'sal', déjà: 'deʒa',
+    un: 'œ̃', femme: 'fam', lis: 'li', semaine: 'səmɛn', cheval: 'ʃəval', chemise: 'ʃəmiz',
+    fenêtre: 'fənɛtʁ', ville: 'vil', fille: 'fij', monsieur: 'məsjø', messieurs: 'mesjø',
+    six: 'sis', dix: 'dis', plus: 'ply', août: 'ut', fils: 'fis', et: 'e', sept: 'sɛt', seconde: 'səgɔ̃d',
+    hui: 'ɥi', aujourd: 'oʒuʁ', yeux: 'jø', oignon: 'ɔɲɔ̃', accueil: 'akœj', mille: 'mil', eux: 'ø',
+    veut: 'vø', voulons: 'vulɔ̃', peuvent: 'pœv', as: 'a', ont: 'ɔ̃',
+    suis: 'sɥi', où: 'u', que: 'kə', qui: 'ki', leur: 'lœʁ', heures: 'œʁ', eau: 'o',
+    j: 'ʒ', l: 'l', m: 'm', n: 'n', t: 't', s: 's', d: 'd', c: 's', qu: 'k',
+    jusqu: 'ʒysk', lorsqu: 'lɔʁsk', puisqu: 'pɥisk', presqu: 'pʁɛsk',
+};
+
+// Minimise rare correspondences, then the number of letter groups. Never
+// invent a forced alignment if a spelling has no path to its dictionary IPA.
+function align(word, ipa) {
+    const memo = new Map();
+    function solve(i, j) {
+        if (i === word.length) return j === ipa.length ? { cost: 0, parts: [] } : null;
+        const key = i + ':' + j;
+        if (memo.has(key)) return memo.get(key);
+        let best = null;
+        for (let length = Math.min(5, word.length - i); length; length--) {
+            const letters = word.slice(i, i + length);
+            const candidates = groups[letters];
+            if (!candidates) continue;
+            for (const [index, sound] of candidates.entries()) {
+                if (!ipa.startsWith(sound, j)) continue;
+                const tail = solve(i + length, j + sound.length);
+                if (!tail) continue;
+                let cost = 1 + index * 0.08 + tail.cost;
+                if (!sound && i + length < word.length && !['h', 'e'].includes(letters)) cost += 4;
+                if (!best || cost < best.cost) best = { cost, parts: [{ letters, sound }, ...tail.parts] };
+            }
+        }
+        memo.set(key, best);
+        return best;
+    }
+    return solve(0, 0)?.parts;
+}
+
+const vowel = /[aàâeéèêëiïîoôœuùûüy]/;
+function estimate(word) {
+    const parts = [];
+    for (let i = 0; i < word.length;) {
+        const rest = word.slice(i);
+        const next = rest[1] ?? '';
+        let letters = rest[0];
+        let sound = groups[letters]?.[0] ?? letters;
+        const cluster = rest.match(/^(eau|œu|ou|au|ai[nm](?![aeiouy])|ein(?![aeiouy])|oin(?![aeiouy])|ai|ei|oi|qu|gu(?=[eiéèê])|ch|gn|ph|th|ss|ll|[aeiou][nm](?![aeiouyéèêœnm])|(?:ez|er|ent|es)$)/u)?.[0];
+        if (cluster && groups[cluster]) {
+            letters = cluster;
+            sound = groups[cluster][0];
+        } else if (i && /^[esxtdzp]$/.test(rest)) sound = '';
+        else if (letters === 'c' && /[eiéèêy]/.test(next)) sound = 's';
+        else if (letters === 'g' && /[eiéèêy]/.test(next)) sound = 'ʒ';
+        else if (letters === 's' && vowel.test(word[i - 1] ?? '') && vowel.test(next)) sound = 'z';
+        else if (letters === 'i' && vowel.test(next)) sound = 'j';
+        else if (letters === 'u' && vowel.test(next)) sound = 'ɥ';
+        else if (letters === 'e' && next && !vowel.test(next) && !vowel.test(rest[2] ?? '')) sound = 'ɛ';
+        else if (next === letters && groups[letters + next]) letters += next;
+        parts.push({ letters, sound });
+        i += letters.length;
+    }
+    return parts;
+}
+
+export function french(word) {
+    const variants = Object.hasOwn(readings, word) ? readings[word].split('|').map(s => s.replaceAll('ʼ', '')) : [];
+    const override = Object.hasOwn(preferred, word) ? preferred[word] : '';
+    const ipa = (override || variants[0])?.replaceAll('ʼ', '');
+    const parts = ipa && word.length <= 50 ? align(word, ipa) : null;
+    if (!parts) return { parts: estimate(word), source: 'Spelling estimate', approximate: true };
+    return { parts, source: override ? 'French word form' : 'French dictionary', variants: variants.filter(v => v !== ipa) };
+}

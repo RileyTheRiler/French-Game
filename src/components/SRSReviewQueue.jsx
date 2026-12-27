@@ -1,3 +1,4 @@
+import Words from '../pronunciation/Words';
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -220,7 +221,7 @@ const SRSReviewQueue = () => {
                     <Card className="p-10 text-center min-h-[300px] flex flex-col justify-center mb-6">
                         {!isRevealed ? (
                             <>
-                                <h2 className="text-5xl font-black text-white mb-4">{currentWord.french}</h2>
+                                <h2 className="text-5xl font-black text-white mb-4"><Words>{currentWord.french}</Words></h2>
                                 <p className="text-slate-400 mb-8">{currentWord.ipa || ''}</p>
                                 <Button
                                     variant="ghost"
@@ -236,7 +237,7 @@ const SRSReviewQueue = () => {
                                 animate={{ opacity: 1, scale: 1 }}
                                 className="space-y-4"
                             >
-                                <h2 className="text-5xl font-black text-white">{currentWord.french}</h2>
+                                <h2 className="text-5xl font-black text-white"><Words>{currentWord.french}</Words></h2>
                                 <p className="text-3xl text-indigo-300">{currentWord.english}</p>
                                 {currentWord.example && (
                                     <p className="text-slate-400 italic text-lg mt-4">"{currentWord.example}"</p>

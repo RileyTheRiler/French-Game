@@ -1,3 +1,4 @@
+import Words from '../pronunciation/Words';
 import React, { useState } from 'react';
 import { useVoiceRecorder } from '../hooks/useVoiceRecorder';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -131,7 +132,7 @@ const ListenRepeatLab = () => {
                                         </Badge>
                                     </div>
                                     <h3 className="text-lg font-bold text-white mb-1 group-hover:text-indigo-400 transition-colors">
-                                        {phrase.french}
+                                        <Words interactive={false}>{phrase.french}</Words>
                                     </h3>
                                     <p className="text-sm text-slate-400 italic mb-4">{phrase.english}</p>
                                 </div>
@@ -161,7 +162,7 @@ const ListenRepeatLab = () => {
             <div className="max-w-2xl mx-auto px-4 mt-8 flex flex-col items-center">
                 <Card className="w-full p-8 md:p-12 mb-8 bg-slate-950/60 backdrop-blur-xl border-white/5 text-center">
                     <h2 className="text-3xl font-black text-white mb-4 leading-tight">
-                        {selectedPhrase.french}
+                        <Words>{selectedPhrase.french}</Words>
                     </h2>
                     <p className="text-xl text-slate-400 italic mb-10">{selectedPhrase.english}</p>
 

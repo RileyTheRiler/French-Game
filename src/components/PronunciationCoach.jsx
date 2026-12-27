@@ -1,3 +1,4 @@
+import Words from '../pronunciation/Words';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mic, MicOff, Volume2, Check, X, Award, AlertCircle, PlaySquare, Layers, Repeat, Music, Lightbulb } from 'lucide-react';
@@ -328,7 +329,7 @@ const PronunciationCoach = () => {
                     <Badge variant="outline" className="mb-6 text-slate-500 border-white/10 relative z-10">Target Word</Badge>
 
                     <div className="relative z-10">
-                        <h2 className="text-6xl font-black text-white mb-2 lowercase tracking-wide">{currentWord.french}</h2>
+                        <h2 className="text-6xl font-black text-white mb-2 lowercase tracking-wide"><Words>{currentWord.french}</Words></h2>
 
                         {/* IPA & Mouth Shape */}
                         <div className="flex items-center justify-center gap-4 mb-8">

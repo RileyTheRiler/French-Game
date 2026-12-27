@@ -1,3 +1,4 @@
+import Words from '../pronunciation/Words';
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -313,7 +314,7 @@ const FlashcardMode = ({ mode = 'standard' }) => {
                         >
                             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,_rgba(99,102,241,0.15),_transparent)]" />
                             <Badge variant="primary" className="absolute top-8 left-8 bg-indigo-500/20 text-indigo-300 border-indigo-500/30 font-bold px-4 py-1">Lvl {currentWord.level}</Badge>
-                            <h2 className="text-7xl font-black text-white px-12 text-center drop-shadow-2xl lowercase tracking-tight">{currentWord.french}</h2>
+                            <h2 className="text-7xl font-black text-white px-12 text-center drop-shadow-2xl lowercase tracking-tight"><Words>{currentWord.french}</Words></h2>
                             <div className="absolute bottom-8 flex flex-col items-center gap-2 opacity-40">
                                 <p className="text-slate-500 text-xs font-black tracking-[0.3em] uppercase">Click to Reveal</p>
                                 <div className="w-12 h-1 bg-white/10 rounded-full" />

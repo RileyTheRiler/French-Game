@@ -1,3 +1,4 @@
+import Words from '../pronunciation/Words';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, Send, User, Bot, Lightbulb, Award } from 'lucide-react';
@@ -319,7 +320,7 @@ const ConversationSimulator = () => {
                                     {!msg.isUser && !msg.isSystem && (
                                         <p className="text-xs text-indigo-300 mb-1 font-bold">{msg.speaker}</p>
                                     )}
-                                    <p className="leading-relaxed">{msg.text}</p>
+                                    <p className="leading-relaxed"><Words>{msg.text}</Words></p>
                                 </div>
                             </div>
                         </motion.div>
@@ -415,7 +416,7 @@ const ConversationSimulator = () => {
                                                         onClick={() => handleOptionClick(opt)}
                                                         className="w-full text-left p-4 bg-slate-800/80 hover:bg-slate-700 hover:translate-x-1 border border-white/10 hover:border-indigo-500/50 rounded-xl transition-all flex items-center justify-between group"
                                                     >
-                                                        <span className="text-slate-200 group-hover:text-white font-medium">{opt.text}</span>
+                                                        <span className="text-slate-200 group-hover:text-white font-medium"><Words interactive={false}>{opt.text}</Words></span>
                                                     </motion.button>
                                                 ))}
                                             </motion.div>

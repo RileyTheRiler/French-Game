@@ -1,3 +1,4 @@
+import Words from '../pronunciation/Words';
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -354,7 +355,7 @@ const StoryReader = ({ story, onBack, onComplete, savedProgress, onSaveProgress 
                                             >
                                                 <div className="flex items-center justify-between">
                                                     <div>
-                                                        <p className="text-white font-medium">{choice.text}</p>
+                                                        <p className="text-white font-medium"><Words interactive={false}>{choice.text}</Words></p>
                                                         <p className="text-slate-400 text-sm">{choice.textEn}</p>
                                                     </div>
                                                     <ChevronRight size={20} className="text-slate-500 group-hover:text-indigo-400 transition-colors" />
