@@ -14,8 +14,11 @@
 - [x] P1 · Fix automatic microphone activation and unavailable speech in the original voice call.
 - [x] P1 · Add people to meet in the street, with practical choices in both languages and a chance to repair misunderstandings.
 - [x] P1 · Stop duplicate submissions, misleading scores and stale callbacks in the older French text chats.
-- [ ] P1 · Verify the map and story layout fix in the built app on WebKit, Firefox and Chromium.
+- [x] P1 · Verify the map and story layout fix in the built app on WebKit, Firefox and Chromium.
 - [x] P1 · Show how to reach people and places, preview locked areas and keep the character’s age consistent on returning home.
+- [x] P1 · Complete both courses using the player controls without granting a starting stage.
+- [x] P1 · Give feedback on each starting task, replay the completed sentence and let learners compare spelling mistakes.
+- [ ] P1 · Verify refreshed audio, download recovery and the public review screen on the next production release.
 - [ ] P2 · Check install, audio permissions and real microphone playback on physical iOS and Android phones.
 - [ ] P2 · Expand independent bilingual editorial review and learner testing.
 

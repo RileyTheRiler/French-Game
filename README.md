@@ -10,6 +10,7 @@ LingoLift is an illustrated French and Spanish learning game. Choose a language 
 - **[Town map](https://french-game-beryl.vercel.app/map)** shows the seven places in Bellevue or Villa Sol. Select a sign to hear it, see the residents and find out how to travel there. You can still read a delivery clue while choosing a destination.
 - **[Talk in town](https://french-game-beryl.vercel.app/meet/bakery)** lets you meet 12 residents per language. Tap the person in the street or choose a conversation from Practice. Listen to their line, choose a reply or try your own words. You can edit a dictated reply before sending it. These are branching scenes, so the game will offer possible responses if it cannot match a phrase.
 - **The Paper Bird** follows a clue from a bakery to a theatre. Choose a route, reply to someone, assemble a sentence and recall a useful phrase. Put the events in order and optionally record a retelling. The next chapter reflects your choice.
+- **Starting check** offers four tasks per band. Review each answer, listen to a full example and choose whether to use the suggested starting point.
 - **Practice** has 14 activities and 24 missions per language. Pick a band from A1 to C2 at any time. Review due cards, retry mistakes or play a mixed round based on recent answers. Hints and models support practice without raising independent scores.
 - **Sounds** shows which letters go with each sound. Hover, tap or focus a word and press Enter. Turn on **Word sounds** to inspect words inside choices without submitting them. Use Previous and Next or the arrow keys to move through the sentence. Escape returns to the word. The pronunciation guides use broad French and Latin American Spanish transcriptions. Estimates are labelled. [Hear the difference](https://french-game-beryl.vercel.app/sounds/practice) lets you match model words, compare the changing letters and hear them again.
 - **Progress** distinguishes independent answers from guided practice. Stages represent a fictional character’s growing freedom. The short check and CEFR labels guide practice and do not certify a learner’s level.
@@ -44,7 +45,9 @@ npm run test:offline
 npm run test:compat
 ```
 
-Set `CHROMIUM_PATH` to a local Chrome or Chromium executable to use an existing installation. With `npm run preview` running on port 4173, run `node scripts/verify-release.mjs` to exercise a production build. The compatibility suite uses Chromium and WebKit phone profiles and desktop Firefox. On Linux, Playwright may also need its recommended OS dependencies. The main branch workflow verifies the Vercel deployment for the pushed revision, checks the public release marker, and plays through mobile Chrome at the permanent address.
+Set `CHROMIUM_PATH` to a local Chrome or Chromium executable to use an existing installation. With `npm run preview` running on port 4173, run `node scripts/verify-release.mjs` to exercise a production build. The compatibility suite uses Chromium and WebKit phone profiles and desktop Firefox. On Linux, Playwright may also need its recommended OS dependencies. For a longer release audit, run `npm run test:journey` after a production build. Two fresh browsers travel from the playroom to the theatre, handle all 24 missions per language and answer every core card through the interface.
+
+The main branch workflow verifies the Vercel deployment for the pushed revision, checks the public release marker, and plays through mobile Chrome at the permanent address.
 
 ## Where to work
 

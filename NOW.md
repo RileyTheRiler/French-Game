@@ -2,7 +2,7 @@
 
 [Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
 
-1. Pick French or Spanish at the top of the screen. Find five objects in the playroom or choose a starting stage with the short check.
+1. Pick French or Spanish at the top of the screen. Find five objects in the playroom or choose a starting stage with the short check. Open **Review answers** to hear the corrections before deciding where to start.
 2. Open the map above the world title. Select a building to see who is there and what opens it. Visit familiar places, return home or try a delivery. Free practice stays open at every level.
 3. Hover over a word or tap it to compare its spelling and sounds. Use **Word sounds** when inspecting words inside an answer or a map pin.
 

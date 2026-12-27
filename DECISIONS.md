@@ -63,3 +63,11 @@ The free chat uses local, finite patterns. A phrase can be valid even when no pa
 Use the same seven places, access rules and delivery clues on the map and in the street. Exploring a sign is free. A visit changes the character’s location only on arrival and contributes no language evidence. The first five distinct recognitions unlock walking while the learner remains at home until they choose to leave. The age of a returning character follows the highest stage reached.
 
 Roads drawn as SVG paths also provide travel distances. Interpolate across the actual curves in either direction. Respect reduced motion and cancel pending frames when leaving the map. Keep selection and travel separate so tapping a sign can show the surrounding language, including signs in areas that have yet to open.
+
+
+## Feedback and audio quality
+
+- Show the answer key after a learner has attempted all four tasks in a starting band. Keep the responses only in the active review. Reuse the normal word inspector and spoken examples. Applying a starting stage records the decision and the per-band results without counting the placement sample as practice.
+- For a near miss, compare against the accepted wording whose letters match when accents are removed. Show the differing letters. Keep the original attempt in the review queue and count any successful retry separately. The distinction matters for pairs like Spanish *sí* and *si* or French *où* and *ou*.
+- Keep synthetic speech generation out of the web application. Use the phonetic input, timings and credits described in [speech production](docs/SPEECH.md). Check for gaps at both the word and phrase level. During refresh, complete the selected language before retiring its older downloads. Never clear a second course or a progress key when refreshing audio.
+- The optional full playthrough is a release test. It exercises every core card without a login, a starting check or preloaded progress. Keep the normal browser suite shorter so changes to individual activities receive timely feedback.

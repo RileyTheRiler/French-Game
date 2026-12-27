@@ -153,3 +153,24 @@ Vercel marked preview 8882368482 and Production 8882384479 successful for `1983d
 - All 209 unit and component tests passed. ESLint reported zero errors and 253 warnings. The production build, two network-disabled PWA tests and all four local Chromium phone checks passed. The local release script played through the locked market in Spanish and returned to the playroom before checking the story, speech and conversations.
 - A clean install from the current lockfile installed 596 packages with Node 20.20.2 and npm 10.9.11. All three startup smoke tests passed with the system Chromium executable.
 - The full Chromium regression suite passed 158 of 158 cases on the development server. Hosted browser and public verification run after the production push.
+
+
+### Public map and full playthroughs
+
+- Vercel approved preview 8882631074 and Production 8882639546 for `37ab25c`. [GitHub Actions 52123088911](https://github.com/RileyTheRiler/French-Game/actions/runs/52123088911) verified the build on the public alias, including all 12 compatibility cases. The Spanish story fork now fits the WebKit phone viewport.
+- An axe scan of the French voice call passed on retry. Text during the entrance animation briefly had insufficient contrast. Changed the transition to keep full opacity. The focused Chromium scan then passed seven times in a row.
+- Two fresh-profile Chromium runs reached Mentor with no stage seeding or check-in. Each found five objects, played all 24 ten-question missions, travelled between places, completed the six deliveries and answered the rest of the course bank. The audit submitted 504 exercises per language, including repeated construction cards, and verified all 480 distinct core records. Spanish used a 360 px viewport. The test clicked the real audio controls for listening and used self-assessment for speaking.
+
+### Starting checks, wording and pronunciation
+
+- Tested all six bands in each language, first with correct responses, then sampled skips and incorrect replies. The review plays the full sentence, allows word inspection and saves no transcript. All 11 checks of the starting review and sound inspector passed, including keyboard focus and switching languages. Inspected French desktop and Spanish 320 px review screens.
+- Tested all 108 construction prompts for word-only tiles and exact sentence reconstruction. Twelve French questions had a free-standing question mark. The new grouping preserves the space before it. Both 320 px spelling cases passed, including inspection of a missed form, the model, a retry and the recorded results.
+- Compared French and Spanish phonetic readings against the speech front end. Listening checks covered the playroom, bakery, short vowels, French liaison, synthetic place names and sound contrasts. Corrections include the pronounced d in *aujourd’hui*, the x in *Oaxaca* and several French words where the voice switched to English. These are internal checks. Independent native-speaker and physical-device testing remain open.
+
+
+### Refreshed course release candidate
+
+- 231 unit and component tests passed. The build succeeded. ESLint reported zero errors and 253 existing warnings. A local audio audit decoded all 3,880 French and 3,265 Spanish clips, totalling 154.81 minutes. Every listed word and linked phrase had a clip. The phoneme input contained the expected boundary sound in all 132 French linking examples.
+- All three offline scenarios passed. They included a French starting review and the Spanish sound game after a download interruption and resume. The original interruption test expected an alert. The accessible UI uses a status for the recoverable message, so the test now queries that status. The local release check and all four Chromium phone cases passed against the built game.
+- The first Chromium run passed 163 of 165. A separate browser command to exit a bakery chat sometimes arrived after the reply was delivered. The revised test exits in the same browser task and advances the clock through the reply. It passed repeated checks.
+- At 320 px the sound panel could overlap its trigger. An event trace confirmed that removing the panel sent another pointer event to the underlying word without any movement. The panel now stays closed until pointer movement or explicit selection. Both spelling tests verify dismissal past the hover delay. All six targeted correction, cancellation and keyboard cases passed. The hosted run checks the complete set again.

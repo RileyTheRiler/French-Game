@@ -54,3 +54,12 @@
 - Added travel along the illustrated streets. An errand’s destination clue stays with the character. People who prefer reduced motion arrive immediately. Leaving the map or switching languages cancels an unfinished trip.
 - Kept the character’s current age when returning to familiar toys. Fixed a cropped toy on narrow phones and kept the travel action above mobile navigation.
 - Adjusted the story chapter selector and route choices after an overflow check failed on WebKit. Added screen geometry to future failure reports.
+
+
+## Starting checks, sounds and playthroughs
+
+- Added an expandable answer review to each band in the starting check. Compare responses with spoken model sentences, read explanations and inspect the words in verb prompts. Corrected an ambiguous French participle question at C2 and clarified present-tense prompts in both languages.
+- Made missed spellings inspectable. Feedback now points out the letters that need to change, including ñ in Spanish. French construction tiles keep punctuation with the last word.
+- Updated French readings for *aujourd’hui*, compounds and names. Updated Spanish sc, xc, stress boundaries and the pronunciation of *Oaxaca*.
+- Regenerated 3,880 French and 3,265 Spanish examples. The Spanish sound game presents both words in the same short phrase. Linked French examples use the same word boundaries as the pronunciation panel.
+- Added a release audit from the playroom to Mentor, including every core card for each language. Extended public smoke coverage to the starting review. Kept text legible through the original collection’s page transitions.
