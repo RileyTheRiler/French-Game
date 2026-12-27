@@ -40,30 +40,25 @@ async function deploymentURL() {
     throw new Error('No successful production deployment for ' + sha);
 }
 
-async function publicURL(deployment) {
-    const addresses = production
-        ? [`https://french-game-${team}.vercel.app`, deployment]
-        : [deployment];
-    for (const address of addresses) {
-        try {
-            const response = await fetch(address + '/manifest.webmanifest', {
-                redirect: 'manual', signal: AbortSignal.timeout(15000)
-            });
-            console.log('Manifest', address, response.status);
-            if (!response.ok) continue;
-            const manifest = await response.json();
-            if (manifest.short_name !== 'LingoLift' || !manifest.name?.includes('Spanish')) continue;
-            if (production && address !== deployment) {
-                const release = await fetch(address + '/release.json', { redirect: 'error', signal: AbortSignal.timeout(15000) });
-                if (!release.ok || (await release.json()).commit !== sha) continue;
-                console.log('Confirmed production alias for commit', sha);
-            }
-            return address;
-        } catch {
-            console.warn('Could not read a LingoLift manifest from', address);
-        }
+const canonical = 'https://french-game-beryl.vercel.app';
+
+async function publicURL() {
+    const address = production ? canonical : 'http://localhost:4173';
+    const response = await fetch(address + '/manifest.webmanifest', {
+        redirect: 'manual', signal: AbortSignal.timeout(15000)
+    });
+    assert.equal(response.status, 200, 'Manifest at ' + address + ' returned ' + response.status);
+    const manifest = await response.json();
+    assert.equal(manifest.short_name, 'LingoLift');
+    assert.match(manifest.name, /Spanish/);
+    if (production) {
+        const release = await fetch(address + '/release.json', { redirect: 'error', signal: AbortSignal.timeout(15000) });
+        assert.equal(release.status, 200, 'Production version check returned ' + release.status);
+        assert.match(release.headers.get('content-type') ?? '', /json/, 'Missing production version marker');
+        assert.equal((await release.json()).commit, sha, 'The public address has a different build');
+        console.log('Confirmed production alias for commit', sha);
     }
-    throw new Error('No publicly readable production manifest');
+    return address;
 }
 
 async function checkGame(baseURL) {
@@ -101,6 +96,12 @@ async function checkGame(baseURL) {
     }
 }
 
-const target = production ? await deploymentURL() : 'http://localhost:4173';
-delete process.env.GH_TOKEN;
-await checkGame(await publicURL(target));
+try {
+    if (production) await deploymentURL();
+    delete process.env.GH_TOKEN;
+    await checkGame(await publicURL());
+} catch (error) {
+    const reason = error.message.split('\n')[0].slice(0, 240).replaceAll('%', '%25');
+    if (production) console.error('::error title=Production verification::' + reason);
+    throw error;
+}
