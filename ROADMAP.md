@@ -10,7 +10,7 @@
 - [x] P1 · Test full story progression, both advanced story branches and late-game navigation.
 - [x] P1 · Link grapheme and sound patterns to listening and comparison in both languages.
 - [ ] P1 · Cover the word inspector in world signs, answer buttons and keyboard navigation.
-- [ ] P1 · Review older microphone exercises and accessibility after the primary release.
+- [x] P1 · Repair recordings, feedback and mobile controls in the original speech games.
 - [ ] P2 · Expand independent bilingual editorial review and learner testing.
 
 ## Playable

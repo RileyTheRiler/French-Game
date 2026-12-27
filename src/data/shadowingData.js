@@ -123,5 +123,5 @@ export const SHADOWING_PHRASES = [
 ];
 
 export const getShadowingSession = (count = 3) => {
-    return SHADOWING_PHRASES.sort(() => Math.random() - 0.5).slice(0, count);
+    return [...SHADOWING_PHRASES].sort(() => Math.random() - 0.5).slice(0, count);
 };

@@ -61,7 +61,7 @@ export function stopExample() {
     window.speechSynthesis?.cancel();
 }
 
-export async function playExample(text, lang, { rate=0.92, onStart, onError } = {}) {
+export async function playExample(text, lang, { rate=0.92, onStart, onError, onEnd } = {}) {
     stopExample();
     const take = {};
     active = take;
@@ -70,7 +70,14 @@ export async function playExample(text, lang, { rate=0.92, onStart, onError } = 
         stopExample();
         onError?.(event);
     };
-    const start = () => { if (active === take) onStart?.(); };
+    const start = () => {
+        if (active===take) onStart?.(take.audio?.duration / take.audio?.playbackRate || null);
+    };
+    const end = () => {
+        if (active!==take) return;
+        stopExample();
+        onEnd?.();
+    };
     try {
         const { clips, files } = await manifest(lang);
         const key = text.normalize('NFC').trim().toLowerCase();
@@ -84,7 +91,7 @@ export async function playExample(text, lang, { rate=0.92, onStart, onError } = 
         const player = take.audio = new Audio(take.url);
         player.playbackRate = Math.max(.5,Math.min(1.5,rate/.92));
         player.preservesPitch = true;
-        player.onended = () => { if (active===take) stopExample(); };
+        player.onended = end;
         await player.play();
         start();
     } catch {
@@ -93,7 +100,7 @@ export async function playExample(text, lang, { rate=0.92, onStart, onError } = 
         take.url = null;
         // A new word or an uncached clip can still use the device voice.
         try {
-            if (!speak(text, languages[lang].voice, { rate, onError:fail, onStart:start, explicit:true })) fail();
+            if (!speak(text, languages[lang].voice, { rate, onError:fail, onStart:start, onEnd:end, explicit:true })) fail();
         } catch { fail(); }
     }
 }

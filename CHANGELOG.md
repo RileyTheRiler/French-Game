@@ -30,3 +30,5 @@
 
 - Added a listening game for seven sound contrasts in each language. Compare spellings after listening, play each word again or make a local recording. The Sounds lookup links a selected phoneme to a matching drill.
 - Repaired the original French minimal-pair list and linked its drill to the same engine. Added model clips for the older pronunciation material. A speech-recognition service is optional and labelled separately from device-only recording.
+- Repaired the older French pronunciation coach, shadowing, prosody and rhythm modes. Replaced elapsed button time and transcript-derived accent grades with real audio playback, optional dictation and an approximate audible duration. Preserved collection rewards separately.
+- Fixed missing playback, phone control widths, repeated end rewards and a microphone remaining active after leaving a drill.

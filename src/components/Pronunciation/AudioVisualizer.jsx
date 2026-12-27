@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 const AudioVisualizer = ({ isListening, audioContext, mediaStream }) => {
     const canvasRef = useRef(null);
@@ -7,7 +7,7 @@ const AudioVisualizer = ({ isListening, audioContext, mediaStream }) => {
     const sourceRef = useRef(null);
 
     useEffect(() => {
-        if (!isListening || !audioContext || !mediaStream) {
+        if (!isListening || !mediaStream) {
             if (animationRef.current) {
                 cancelAnimationFrame(animationRef.current);
             }
@@ -23,11 +23,19 @@ const AudioVisualizer = ({ isListening, audioContext, mediaStream }) => {
         const canvas = canvasRef.current;
         const ctx = canvas.getContext('2d');
 
-        analyserRef.current = audioContext.createAnalyser();
-        analyserRef.current.fftSize = 256;
-
-        sourceRef.current = audioContext.createMediaStreamSource(mediaStream);
-        sourceRef.current.connect(analyserRef.current);
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!audioContext && !Audio) return;
+        let context;
+        try {
+            context = audioContext ?? new Audio();
+            analyserRef.current = context.createAnalyser();
+            analyserRef.current.fftSize = 256;
+            sourceRef.current = context.createMediaStreamSource(mediaStream);
+            sourceRef.current.connect(analyserRef.current);
+        } catch {
+            if (!audioContext) context?.close().catch(()=>{});
+            return;
+        }
 
         const bufferLength = analyserRef.current.frequencyBinCount;
         const dataArray = new Uint8Array(bufferLength);
@@ -63,12 +71,14 @@ const AudioVisualizer = ({ isListening, audioContext, mediaStream }) => {
         return () => {
             if (animationRef.current) cancelAnimationFrame(animationRef.current);
             if (sourceRef.current) sourceRef.current.disconnect();
-            // Note: Don't close AudioContext here as it's passed in
+            analyserRef.current?.disconnect();
+            if (!audioContext) context.close().catch(()=>{});
         };
     }, [isListening, audioContext, mediaStream]);
 
     return (
         <canvas
+            aria-hidden="true"
             ref={canvasRef}
             width={300}
             height={100}

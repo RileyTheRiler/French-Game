@@ -100,3 +100,9 @@ The A1 unlock scenarios passed again alongside two complete C1 to C2 journeys. S
 - 14/14 data tests check that each pair differs by exactly the intended phoneme or stress, retains the spelling and has one answer in the queue. All 3 speech inventory tests passed. Decoded 3,176 French and 2,853 Spanish clips including the classic 137-word list, 15 shadowing phrases, 22 rhythm words and 3 prosody lines.
 - 3/3 new Chromium cases passed. Matched the actual audio blobs against the catalog byte ranges before answering a French /s/ vs /z/ round and a Spanish stress round. Inspected a word first and verified the highlighted spelling after choosing. With audio disabled, followed /y/ from the word inspector into a comparison round. The accessibility scan of the comparison and speaking controls passed.
 - All 9 earlier pronunciation and speech browser cases passed. These tests use synthetic audio. A human should still check the clarity of individual contrasts, especially the regional distinction between /e/ and /ɛ/.
+
+### Original French coach
+
+158/158 unit and component tests passed after adding audible-span checks for quiet margins, internal pauses, silence and single clicks. The focused Chrome run passed 5/5 new coach tests and 5/5 existing speech tests. On the first run a broad canvas locator captured both the site background and the audio meter. The rerun targeted the audio meter and passed.
+
+Exercised complete coach, pair, rhythm and shadowing rounds at 360 px. Tested missing recognition, denied permission, cancellation, microphone permission granted after navigation, a live track on exit, silent MediaRecorder playback, clearing a phrase and browser dictation success and failure. A targeted axe scan passed on the prosody lab. Recordings and recognition callbacks in these checks use synthetic input. No live speech recognition service was contacted.

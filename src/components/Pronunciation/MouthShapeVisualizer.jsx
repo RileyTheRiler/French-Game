@@ -1,4 +1,4 @@
-import React from 'react';
+import { splitSounds } from '../../pronunciation/analyze';
 
 // Maps IPA vowels to approximate mouth shapes (0-1 scale for openness, roundness)
 const getMouthShape = (ipa) => {
@@ -24,7 +24,7 @@ const getMouthShape = (ipa) => {
 
     // Find first vowel in IPA string for simplicity of single-icon representation
     const vowels = ['i', 'e', 'ɛ', 'a', 'ɑ', 'ɔ', 'o', 'u', 'y', 'ø', 'œ', 'ə', 'ɛ̃', 'ɑ̃', 'ɔ̃', 'œ̃'];
-    for (let char of ipa) {
+    for (const char of splitSounds(ipa)) {
         if (vowels.includes(char)) return shapes[char];
     }
 
@@ -53,7 +53,7 @@ const MouthShapeVisualizer = ({ ipa, size = 64 }) => {
 
     return (
         <div className="flex flex-col items-center gap-2">
-            <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} className="bg-slate-800 rounded-full border border-slate-700">
+            <svg width={size} height={size} role="img" aria-label="Approximate lip shape for the first vowel" viewBox={`0 0 ${size} ${size}`} className="bg-slate-800 rounded-full border border-slate-700">
                 {/* Face outline (subtle) */}
                 <circle cx={cx} cy={cy} r={size * 0.45} stroke="rgba(255,255,255,0.1)" strokeWidth="2" fill="none" />
 

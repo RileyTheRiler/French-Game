@@ -1,467 +1,101 @@
-import Words from '../pronunciation/Words';
-import React, { useState, useEffect, useRef, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Mic, MicOff, Volume2, Check, X, Award, AlertCircle, PlaySquare, Layers, Repeat, Music, Lightbulb } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { Award, Layers, Music, Repeat } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { useVocabulary } from '../context/VocabularyContext';
 import { useProgress } from '../context/ProgressContext';
-import { playWordAudio } from '../utils/audio';
-import { scorePronunciation } from '../utils/phonetics';
+import { vocabularyList } from '../data/vocabulary';
+import { shuffle } from '../learning/model';
+import Words from '../pronunciation/Words';
 import SoundManager from '../utils/SoundManager';
-import { useNavigate } from 'react-router-dom';
+import { calculateRewards } from '../utils/rewardSystem';
 import { Button } from './ui/Button';
 import { Card } from './ui/Card';
 import { Badge } from './ui/Badge';
 import { GameLayout } from './layout/GameLayout';
-import AudioVisualizer from './Pronunciation/AudioVisualizer';
 import MouthShapeVisualizer from './Pronunciation/MouthShapeVisualizer';
 import MinimalPairDrill from './Pronunciation/MinimalPairDrill';
 import RhythmTrainer from './Pronunciation/RhythmTrainer';
 import ShadowingDrill from './Pronunciation/ShadowingDrill';
-import { analyzePronunciation, getPhonemeHints } from '../services/PronunciationAnalyzer';
-import { calculateRewards } from '../utils/rewardSystem';
+import PracticeTake from './Pronunciation/PracticeTake';
 
-const PronunciationCoach = () => {
+const drills = [
+    { id:'pairs', short:'Pairs', title:'Minimal Pairs', subtitle:'Distinguish similar sounds.', Icon:Layers, Game:MinimalPairDrill },
+    { id:'rhythm', short:'Rhythm', title:'Rhythm Training', subtitle:'Use a beat guide and compare recordings.', Icon:Music, Game:RhythmTrainer },
+    { id:'shadow', short:'Shadow', title:'Shadowing Practice', subtitle:'Listen and repeat a phrase right away.', Icon:Repeat, Game:ShadowingDrill }
+];
+
+function practiceWords(vocabulary, weak={}) {
+    const pool = vocabulary.length ? vocabulary : vocabularyList;
+    const priority = pool.filter(item=>weak[item.id]?.strength<80)
+        .sort((a,b)=>weak[a.id].strength-weak[b.id].strength).slice(0,3);
+    return [...priority, ...shuffle(pool.filter(word=>!priority.includes(word)))].slice(0,5);
+}
+
+export default function PronunciationCoach() {
     const navigate = useNavigate();
-    const onExit = () => navigate('/french');
     const { vocabulary } = useVocabulary();
-    const { addXP, addCoins, updateDailyStat, incrementStat, stats, offlineAudio, markWordStrength } = useProgress();
+    const { addXP, addCoins, incrementStat, stats } = useProgress();
+    const [words] = useState(()=>practiceWords(vocabulary,stats.weakWords));
+    const [index,setIndex] = useState(0);
+    const [matched,setMatched] = useState(0);
+    const [reward,setReward] = useState(null);
+    const [mode,setMode] = useState(null);
+    const completed = useRef(false);
+    const item = words[index];
+    const last = index===words.length-1;
+    const exit = ()=>navigate('/french');
+    const back = ()=>setMode(null);
+    const drill = drills.find(d=>d.id===mode);
 
-    // Mode state: 'practice', 'minimal-pairs', 'rhythm', 'shadowing'
-    const [mode, setMode] = useState('practice');
-
-    // Detailed analysis from PronunciationAnalyzer
-    const [detailedAnalysis, setDetailedAnalysis] = useState(null);
-
-    const [currentWordIndex, setCurrentWordIndex] = useState(0);
-    const [isListening, setIsListening] = useState(false);
-    const [transcript, setTranscript] = useState('');
-    const [status, setStatus] = useState('idle'); // 'idle', 'listening', 'checking', 'success', 'fail'
-    const [lastScore, setLastScore] = useState(0);
-    const [phonemeFeedback, setPhonemeFeedback] = useState([]);
-    const [sessionComplete, setSessionComplete] = useState(false);
-    const [totalXP, setTotalXP] = useState(0);
-    const [successCount, setSuccessCount] = useState(0);
-    const [attempts, setAttempts] = useState(0);
-    const [sessionReward, setSessionReward] = useState(null);
-
-    // Audio Context for Visualizer
-    const [audioContext, setAudioContext] = useState(null);
-    const [mediaStream, setMediaStream] = useState(null);
-
-    // Recognition
-    const recognitionRef = useRef(null);
-
-    // Practice items: Prioritize weak words
-    const [wordsToPractice] = useState(() => {
-        const weakWordIds = Object.keys(stats.weakWords || {}).filter(id => stats.weakWords[id].strength < 80);
-
-        // Get full word objects for weak words
-        const weakWordsList = vocabulary.filter(w => weakWordIds.includes(w.id));
-
-        // Sort weak words by strength (weakest first)
-        weakWordsList.sort((a, b) => (stats.weakWords[a.id]?.strength || 0) - (stats.weakWords[b.id]?.strength || 0));
-
-        // Take up to 3 weak words
-        const selectedWeak = weakWordsList.slice(0, 3);
-
-        // Fill the rest with random words
-        const remainingCount = 5 - selectedWeak.length;
-        const otherWords = vocabulary.filter(w => !selectedWeak.includes(w));
-        const randomFill = otherWords.sort(() => Math.random() - 0.5).slice(0, remainingCount);
-
-        return [...selectedWeak, ...randomFill];
-    });
-
-    const currentWord = wordsToPractice[currentWordIndex];
-
-    // Initialize Audio Context on user interaction (to respect browser policies)
-    const initAudio = async () => {
-        if (!audioContext) {
-            try {
-                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                setMediaStream(stream);
-                setAudioContext(ctx);
-                return true;
-            } catch (err) {
-                console.error("Audio init failed", err);
-                return false;
-            }
+    function advance({ matched: recognized }) {
+        if (completed.current) return;
+        const successes=matched+Number(recognized);
+        setMatched(successes);
+        if (!last) {
+            setIndex(i=>i+1);
+            return;
         }
-        return true;
-    };
-
-    function checkPronunciation(heard) {
-        setStatus('checking');
-        setAttempts(prev => prev + 1);
-
-        // Use the advanced PronunciationAnalyzer
-        const analysis = analyzePronunciation(currentWord, heard);
-        setDetailedAnalysis(analysis);
-        setLastScore(analysis.score);
-
-        // Also get simple phoneme feedback for visual fallback
-        const { feedback } = scorePronunciation(currentWord.french, heard);
-        setPhonemeFeedback(feedback);
-
-        // Update stats
-        if (markWordStrength) {
-            markWordStrength(currentWord.id, analysis.score);
-        }
-
-        setTimeout(() => {
-            if (analysis.score >= 70) {
-                setStatus('success');
-                SoundManager.playSuccess();
-                const xpGain = analysis.score >= 90 ? 20 : 10;
-                setTotalXP(prev => prev + xpGain);
-                addXP(xpGain);
-                addCoins(5);
-                setSuccessCount(prev => {
-                    const next = prev + 1;
-                    updateDailyStat('dailyStreak', next, 'max');
-                    return next;
-                });
-            } else {
-                setStatus('fail');
-                SoundManager.playMiss();
-            }
-        }, 600);
-    };
-
-    useEffect(() => {
-        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (SpeechRecognition) {
-            recognitionRef.current = new SpeechRecognition();
-            recognitionRef.current.lang = 'fr-FR';
-            recognitionRef.current.interimResults = false;
-            recognitionRef.current.maxAlternatives = 1;
-
-            recognitionRef.current.onstart = () => {
-                setIsListening(true);
-                setStatus('listening');
-            };
-
-            recognitionRef.current.onresult = (event) => {
-                const result = event.results[0][0].transcript;
-                setTranscript(result);
-                checkPronunciation(result);
-            };
-
-            recognitionRef.current.onerror = (event) => {
-                console.error('Speech recognition error', event.error);
-                setIsListening(false);
-                setStatus('idle');
-            };
-
-            recognitionRef.current.onend = () => {
-                setIsListening(false);
-            };
-        }
-
-        return () => {
-            recognitionRef.current?.abort();
-        }
-    }, [currentWord]);
-
-    useEffect(() => () => {
-        mediaStream?.getTracks().forEach(track => track.stop());
-        audioContext?.close();
-    }, [mediaStream, audioContext]);
-
-    const startListening = async () => {
-        await initAudio();
-        if (recognitionRef.current && !isListening) {
-            setTranscript('');
-            setStatus('listening');
-            try {
-                recognitionRef.current.start();
-            } catch (e) {
-                console.warn("Already started", e);
-            }
-        }
-    };
-
-    const stopListening = () => {
-        if (recognitionRef.current && isListening) {
-            recognitionRef.current.stop();
-        }
-    };
-
-    const handleNext = () => {
-        if (currentWordIndex < wordsToPractice.length - 1) {
-            setCurrentWordIndex(prev => prev + 1);
-            setStatus('idle');
-            setTranscript('');
-            setLastScore(0);
-            setDetailedAnalysis(null);
-            setPhonemeFeedback([]);
-        } else {
-            const reward = calculateRewards('pronunciation', {
-                successes: successCount,
-                total: wordsToPractice.length
-            });
-            setSessionReward(reward);
-            addXP(reward.xp);
-            addCoins(reward.coins);
-            incrementStat('pronunciationPractices', successCount);
-            setSessionComplete(true);
-            SoundManager.playLevelUp();
-        }
-    };
-
-    const playExample = () => {
-        playWordAudio(currentWord, { preferCache: true, offlineOnly: offlineAudio });
-    };
-
-    if (mode === 'minimal-pairs') {
-        return (
-            <GameLayout
-                title="Minimal Pairs"
-                subtitle="Distinguish similar sounds"
-                onBack={() => setMode('practice')}
-            >
-                <MinimalPairDrill
-                    onComplete={(xp) => {
-                        addXP(xp);
-                    }}
-                    onExit={() => setMode('practice')}
-                />
-            </GameLayout>
-        );
+        completed.current=true;
+        const result=calculateRewards('pronunciation',{successes,total:words.length});
+        setReward(result);
+        incrementStat('pronunciationPractices',words.length);
+        addXP(result.xp);
+        addCoins(result.coins);
+        SoundManager.playLevelUp();
     }
 
-    if (mode === 'rhythm') {
-        return (
-            <GameLayout
-                title="Rhythm Training"
-                subtitle="Master French speech patterns and timing"
-                onBack={() => setMode('practice')}
-            >
-                <RhythmTrainer
-                    onComplete={(xp) => {
-                        addXP(xp);
-                    }}
-                    onExit={() => setMode('practice')}
-                />
-            </GameLayout>
-        );
+    if(drill) {
+        const {title,subtitle,Game}=drill;
+        return <GameLayout title={title} subtitle={subtitle} onBack={back}>
+            <Game onComplete={xp=>{if(xp>0) addXP(xp);}} onExit={back}/>
+        </GameLayout>;
     }
 
-    if (mode === 'shadowing') {
-        return (
-            <GameLayout
-                title="Shadowing Practice"
-                subtitle="Mimic native speakers"
-                onBack={() => setMode('practice')}
-            >
-                <ShadowingDrill
-                    onComplete={(xp) => {
-                        addXP(xp);
-                    }}
-                    onExit={() => setMode('practice')}
-                />
-            </GameLayout>
-        );
-    }
+    if(reward) return <GameLayout title="Training Complete" onBack={exit}>
+        <Card className="max-w-xl mx-auto text-center space-y-6">
+            <Award size={60} className="text-indigo-300 mx-auto"/>
+            <h2 className="font-bold text-3xl">Practice complete</h2>
+            <p>Try using one of the {words.length} words in a full sentence.</p>
+            <p className="text-slate-200">Collection rewards · {reward.xp} XP · {reward.coins} coins</p>
+            <Button className="mx-auto" onClick={exit}>Return to collection</Button>
+        </Card>
+    </GameLayout>;
 
-    if (sessionComplete) {
-        return (
-            <GameLayout title="Training Complete" onBack={onExit}>
-                <div className="h-[60vh] flex flex-col items-center justify-center text-center">
-                    <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} className="mb-8 p-8 bg-indigo-500/20 rounded-full">
-                        <Award size={80} className="text-indigo-400" />
-                    </motion.div>
-                    <h2 className="text-5xl font-black mb-4 title-gradient">Fluency Boosted!</h2>
-                    <p className="text-slate-400 mb-8 max-w-md text-lg">Your pronunciation is getting sharper every day.</p>
-                    {sessionReward && (
-                        <div className="bg-white/5 border border-white/10 rounded-3xl p-6 mb-12 w-full max-w-xs flex flex-col items-center shadow-2xl">
-                            <span className="text-slate-400 uppercase tracking-widest text-xs font-bold mb-2">Rewards</span>
-                            <div className="flex gap-6">
-                                <div className="text-center">
-                                    <span className="text-3xl font-black text-indigo-400">+{sessionReward.xp}</span>
-                                    <p className="text-xs text-indigo-200">XP</p>
-                                </div>
-                                <div className="text-center">
-                                    <span className="text-3xl font-black text-amber-400">+{sessionReward.coins}</span>
-                                    <p className="text-xs text-amber-200">Coins</p>
-                                </div>
-                            </div>
-                        </div>
-                    )}
-                    <Button size="lg" onClick={onExit} className="px-12 py-4">Return to Hub</Button>
-                </div>
-            </GameLayout>
-        );
-    }
-
-    if (vocabulary.length === 0) return <div className="p-8 text-center">Loading...</div>;
-
-    return (
-        <GameLayout
-            title="Pronunciation Coach"
-            subtitle="Master French phonetics through AI feedback."
-            onBack={onExit}
-            headerRight={
-                <div className="flex gap-2">
-                    <Button variant="ghost" size="sm" onClick={() => setMode('minimal-pairs')} className="text-slate-300">
-                        <Layers size={16} className="mr-2" /> Pairs
-                    </Button>
-                    <Button variant="ghost" size="sm" onClick={() => setMode('rhythm')} className="text-slate-300">
-                        <Music size={16} className="mr-2" /> Rhythm
-                    </Button>
-                    <Button variant="ghost" size="sm" onClick={() => setMode('shadowing')} className="text-slate-300">
-                        <Repeat size={16} className="mr-2" /> Shadow
-                    </Button>
-                    <Badge variant="primary" className="text-lg py-1 px-4">{currentWordIndex + 1} / {wordsToPractice.length}</Badge>
-                </div>
-            }
-        >
-            <div className="max-w-4xl mx-auto flex flex-col items-center justify-center min-h-[calc(100vh-200px)] py-8">
-
-                <Card className="w-full max-w-2xl p-8 bg-slate-900 border-white/10 shadow-2xl flex flex-col items-center text-center relative overflow-hidden">
-
-                    {/* Background Glow */}
-                    <div className={`absolute inset-0 opacity-10 transition-colors duration-500 ${status === 'success' ? 'bg-emerald-500' :
-                        status === 'fail' ? 'bg-red-500' : 'bg-indigo-500'
-                        }`} />
-
-                    <Badge variant="outline" className="mb-6 text-slate-500 border-white/10 relative z-10">Target Word</Badge>
-
-                    <div className="relative z-10">
-                        <h2 className="text-6xl font-black text-white mb-2 lowercase tracking-wide"><Words>{currentWord.french}</Words></h2>
-
-                        {/* IPA & Mouth Shape */}
-                        <div className="flex items-center justify-center gap-4 mb-8">
-                            <span className="text-slate-400 font-mono text-xl">/{currentWord.ipa || '...'}/</span>
-                            {currentWord.ipa && <MouthShapeVisualizer ipa={currentWord.ipa} size={48} />}
-                        </div>
-
-                        <p className="text-2xl text-slate-400 mb-8 italic">{currentWord.english}</p>
-                    </div>
-
-                    <div className="flex gap-4 mb-8 relative z-10">
-                        <Button variant="secondary" size="lg" onClick={playExample} className="rounded-2xl px-6 py-4 flex items-center gap-3 bg-white/5 border-white/10 hover:bg-white/10">
-                            <Volume2 size={24} className="text-indigo-400" />
-                            Listen
-                        </Button>
-                    </div>
-
-                    {/* Visualizer Area */}
-                    <div className="w-full mb-8 relative z-10 h-32 flex flex-col justify-end">
-                        {audioContext && (
-                            <AudioVisualizer
-                                isListening={isListening}
-                                audioContext={audioContext}
-                                mediaStream={mediaStream}
-                            />
-                        )}
-                        {!audioContext && (
-                            <div className="h-full flex items-center justify-center text-slate-600 text-sm">
-                                Microphone visualization ready
-                            </div>
-                        )}
-                    </div>
-
-                    <div className="relative w-full flex flex-col items-center z-10">
-                        <Button
-                            disabled={status === 'checking'}
-                            onClick={isListening ? stopListening : startListening}
-                            className={`w-24 h-24 rounded-full shadow-2xl z-10 flex items-center justify-center transition-all ${isListening ? 'bg-red-500 hover:bg-red-600 scale-110 shadow-red-500/50' :
-                                status === 'success' ? 'bg-emerald-500 shadow-emerald-500/50' :
-                                    'bg-indigo-600 hover:bg-indigo-500 shadow-indigo-500/50'
-                                }`}
-                        >
-                            {isListening ? <MicOff size={40} /> : <Mic size={40} />}
-                        </Button>
-
-                        <div className="mt-8 min-h-[100px] flex flex-col items-center justify-center w-full">
-                            <AnimatePresence mode="wait">
-                                {status === 'idle' && (
-                                    <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-slate-500">
-                                        Tap mic to start
-                                    </motion.p>
-                                )}
-                                {status === 'listening' && (
-                                    <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-indigo-400 font-bold text-xl animate-pulse">
-                                        Listening... Parlez maintenant !
-                                    </motion.p>
-                                )}
-                                {status === 'checking' && (
-                                    <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-slate-400 font-bold text-xl">
-                                        Analyzing...
-                                    </motion.p>
-                                )}
-                                {status === 'success' && (
-                                    <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="flex flex-col items-center w-full">
-                                        <div className="flex items-center gap-3 mb-2">
-                                            <div className="px-3 py-1 bg-emerald-500/20 text-emerald-400 rounded-full text-sm font-bold border border-emerald-500/30">
-                                                {lastScore}% Match
-                                            </div>
-                                            <span className="text-white font-medium">"{transcript}"</span>
-                                        </div>
-                                        <Button className="mt-2 w-full max-w-xs" onClick={handleNext}>Next Word</Button>
-                                    </motion.div>
-                                )}
-                                {status === 'fail' && (
-                                    <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="flex flex-col items-center w-full">
-                                        <div className="flex items-center gap-3 mb-2">
-                                            <div className="px-3 py-1 bg-red-500/20 text-red-400 rounded-full text-sm font-bold border border-red-500/30">
-                                                {lastScore}% Match
-                                            </div>
-                                            <span className="text-slate-400">Heard: "{transcript}"</span>
-                                        </div>
-
-                                        {/* Phoneme Breakdown */}
-                                        {(detailedAnalysis?.phonemeBreakdown?.length > 0 || phonemeFeedback.length > 0) && (
-                                            <div className="w-full max-w-md mb-4 p-3 bg-slate-800/50 rounded-xl border border-white/5">
-                                                <div className="text-xs text-slate-400 uppercase tracking-wide mb-2 flex items-center gap-1">
-                                                    <Lightbulb size={12} /> Phoneme Analysis
-                                                </div>
-                                                <div className="flex flex-wrap gap-1 justify-center">
-                                                    {(detailedAnalysis?.phonemeBreakdown || phonemeFeedback).map((p, i) => (
-                                                        <span
-                                                            key={i}
-                                                            className={`px-2 py-1 rounded font-mono text-sm ${
-                                                                (p.accuracy === 'correct' || p.status === 'match') ? 'bg-emerald-500/20 text-emerald-400' :
-                                                                (p.accuracy === 'partial' || p.status === 'close') ? 'bg-amber-500/20 text-amber-400' :
-                                                                    'bg-red-500/20 text-red-400'
-                                                                }`}
-                                                        >
-                                                            {p.phoneme}
-                                                        </span>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        )}
-
-                                        {/* AI Feedback */}
-                                        {detailedAnalysis?.feedback?.specificTips?.length > 0 && (
-                                            <div className="w-full max-w-md mb-4 p-3 bg-indigo-900/20 rounded-xl border border-indigo-500/20">
-                                                <div className="text-xs text-indigo-400 uppercase tracking-wide mb-2">
-                                                    💡 Pronunciation Tip
-                                                </div>
-                                                <div className="text-sm text-slate-300">
-                                                    <strong className="text-white">{detailedAnalysis.feedback.specificTips[0].sound}:</strong>{' '}
-                                                    {detailedAnalysis.feedback.specificTips[0].tip}
-                                                </div>
-                                            </div>
-                                        )}
-
-                                        <div className="flex gap-2">
-                                            <Button variant="ghost" size="sm" onClick={() => setStatus('idle')}>Try Again</Button>
-                                            <Button variant="ghost" size="sm" onClick={handleNext} className="text-slate-500">Skip</Button>
-                                        </div>
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
-                        </div>
-                    </div>
-                </Card>
-
-            </div>
-        </GameLayout>
-    );
-};
-
-export default PronunciationCoach;
+    return <GameLayout title="Pronunciation Coach" onBack={exit}
+        subtitle="Listen, record and compare. Select a word for a sound guide."
+        headerRight={<div className="flex flex-wrap w-full sm:w-auto justify-center gap-2">
+            {drills.map(option=><Button key={option.id} variant="outline" size="sm"
+                className="px-2.5 min-h-11 text-sm" onClick={()=>setMode(option.id)}>
+                <option.Icon size={16} aria-hidden="true"/>{option.short}</Button>)}
+        </div>}>
+        <Card className="max-w-2xl mx-auto space-y-4 md:space-y-6 bg-slate-900 border-white/10 p-5 md:p-8 text-center text-white">
+            <Badge>Word {index+1} of {words.length}</Badge>
+            <h2 className="text-3xl md:text-5xl font-bold break-words"><Words>{item.french}</Words></h2>
+            {item.ipa && <MouthShapeVisualizer ipa={item.ipa} size={64}/>}
+            <p className="text-xl text-slate-200">{item.english}</p>
+            <p className="text-sm text-slate-300">Tap a word above to see its letters and sounds.</p>
+            <PracticeTake key={index} text={item.french} dictate onAdvance={advance}
+                nextLabel={last?'Finish practice':'Next word'}/>
+        </Card>
+    </GameLayout>;
+}

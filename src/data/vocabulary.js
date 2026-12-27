@@ -146,7 +146,7 @@ const BASE_VOCABULARY = [
     { id: 'o4', french: "l'ordinateur", english: 'the computer', category: 'objects', cefr: 'A2', pos: 'noun', gender: 'm', ipa: 'lɔʁ.di.na.tœʁ', example: { french: "L'ordinateur est portable.", english: 'The computer is portable.' } },
     { id: 'o5', french: 'la clé', english: 'the key', category: 'objects', cefr: 'A1', pos: 'noun', gender: 'f', ipa: 'la kle', example: { french: 'Où est la clé de la porte ?', english: 'Where is the door key?' } },
     { id: 'o6', french: 'le sac', english: 'the bag', category: 'objects', cefr: 'A1', pos: 'noun', gender: 'm', ipa: 'lə sak', example: { french: 'Le sac est lourd.', english: 'The bag is heavy.' } },
-    { id: 'o7', french: 'la table', english: 'the table', category: 'objects', cefr: 'A1', pos: 'noun', gender: 'f', ipa: 'la ta.bl', example: { french: 'La table est ronde.', english: 'The table is round.' } },
+    { id: 'o7', french: 'la table', english: 'the table', category: 'objects', cefr: 'A1', pos: 'noun', gender: 'f', ipa: 'la tabl', example: { french: 'La table est ronde.', english: 'The table is round.' } },
     { id: 'o8', french: 'la chaise', english: 'the chair', category: 'objects', cefr: 'A1', pos: 'noun', gender: 'f', ipa: 'la ʃɛz', example: { french: 'La chaise est confortable.', english: 'The chair is comfortable.' } },
 
     // === TIME ===
@@ -169,13 +169,13 @@ const BASE_VOCABULARY = [
     { id: 'fam7', french: 'la fille', english: 'the daughter', category: 'family', cefr: 'A1', pos: 'noun', gender: 'f', ipa: 'la fij', example: { french: 'La fille lit un livre.', english: 'The daughter reads a book.' } },
     { id: 'fam8', french: 'le grand-père', english: 'the grandfather', category: 'family', cefr: 'A2', pos: 'noun', gender: 'm', ipa: 'lə ɡʁɑ̃.pɛʁ', example: { french: 'Mon grand-père aime marcher.', english: 'My grandfather likes to walk.' } },
     { id: 'fam9', french: 'la grand-mère', english: 'the grandmother', category: 'family', cefr: 'A2', pos: 'noun', gender: 'f', ipa: 'la ɡʁɑ̃.mɛʁ', example: { french: 'Ma grand-mère fait des gâteaux.', english: 'My grandmother makes cakes.' } },
-    { id: 'fam10', french: "l'oncle", english: 'the uncle', category: 'family', cefr: 'A2', pos: 'noun', gender: 'm', ipa: 'lɔ̃.kl', example: { french: "L'oncle arrive dimanche.", english: 'The uncle arrives on Sunday.' } },
+    { id: 'fam10', french: "l'oncle", english: 'the uncle', category: 'family', cefr: 'A2', pos: 'noun', gender: 'm', ipa: 'lɔ̃kl', example: { french: "L'oncle arrive dimanche.", english: 'The uncle arrives on Sunday.' } },
     { id: 'fam11', french: 'la tante', english: 'the aunt', category: 'family', cefr: 'A2', pos: 'noun', gender: 'f', ipa: 'la tɑ̃t', example: { french: 'Ma tante habite loin.', english: 'My aunt lives far away.' } },
     { id: 'fam12', french: 'le cousin', english: 'the cousin (m)', category: 'family', cefr: 'A2', pos: 'noun', gender: 'm', ipa: 'lə ku.zɛ̃', example: { french: 'Mon cousin visite cet été.', english: 'My cousin is visiting this summer.' } },
 
     // === BODY PARTS ===
     { id: 'body1', french: 'la tête', english: 'the head', category: 'body', cefr: 'A1', pos: 'noun', gender: 'f', ipa: 'la tɛt', example: { french: 'J’ai mal à la tête.', english: 'I have a headache.' } },
-    { id: 'body2', french: 'les yeux', english: 'the eyes', category: 'body', cefr: 'A1', pos: 'noun', gender: 'm', ipa: 'le zjø', example: { french: 'Ouvre bien les yeux.', english: 'Open your eyes wide.' } },
+    { id: 'body2', french: 'les yeux', english: 'the eyes', category: 'body', cefr: 'A1', pos: 'noun', gender: 'm', ipa: 'le.z‿jø', example: { french: 'Ouvre bien les yeux.', english: 'Open your eyes wide.' } },
     { id: 'body3', french: 'le nez', english: 'the nose', category: 'body', cefr: 'A1', pos: 'noun', gender: 'm', ipa: 'lə ne', example: { french: 'Son nez est froid.', english: 'His nose is cold.' } },
     { id: 'body4', french: 'la bouche', english: 'the mouth', category: 'body', cefr: 'A1', pos: 'noun', gender: 'f', ipa: 'la buʃ', example: { french: 'Ferme la bouche, s’il te plaît.', english: 'Close your mouth, please.' } },
     { id: 'body5', french: 'les oreilles', english: 'the ears', category: 'body', cefr: 'A1', pos: 'noun', gender: 'f', ipa: 'le.z‿ɔ.ʁɛj', example: { french: 'Mes oreilles me font mal.', english: 'My ears hurt.' } },

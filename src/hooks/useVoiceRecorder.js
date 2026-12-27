@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 export function useVoiceRecorder() {
     const active = useRef(null);
     const [clip, setClip] = useState('');
+    const [stream, setStream] = useState(null);
     const [status, setStatus] = useState('idle');
     const [error, setError] = useState('');
 
@@ -17,15 +18,23 @@ export function useVoiceRecorder() {
         take.stream?.getTracks().forEach(track => track.stop());
     }, []);
 
-    useEffect(() => release, [release]);
-    useEffect(() => () => { if (clip) URL.revokeObjectURL(clip); }, [clip]);
-
-    function reset() {
+    const reset = useCallback(() => {
         release();
+        setStream(null);
         setClip('');
         setStatus('idle');
         setError('');
-    }
+    },[release]);
+
+    useEffect(() => {
+        // Browsers may keep a page alive in the back/forward cache.
+        window.addEventListener('pagehide',reset);
+        return () => {
+            window.removeEventListener('pagehide',reset);
+            release();
+        };
+    }, [release,reset]);
+    useEffect(() => () => { if (clip) URL.revokeObjectURL(clip); }, [clip]);
 
     function stop() {
         const take = active.current;
@@ -33,7 +42,9 @@ export function useVoiceRecorder() {
             clearTimeout(take.timer);
             take.recorder.stop();
             take.stream.getTracks().forEach(track => track.stop());
+            setStream(null);
             setStatus('saving');
+            take.timer = setTimeout(take.fail,4000);
         }
     }
 
@@ -50,9 +61,11 @@ export function useVoiceRecorder() {
         const fail = () => {
             if (active.current !== take) return;
             release();
+            setStream(null);
             setStatus('idle');
             setError('Could not record. Check microphone access or practise aloud without recording.');
         };
+        take.fail = fail;
         try {
             const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
             if (active.current !== take) {
@@ -69,14 +82,16 @@ export function useVoiceRecorder() {
                 if (active.current !== take) return;
                 if (!chunks.length) return fail();
                 release();
+                setStream(null);
                 setClip(URL.createObjectURL(new Blob(chunks, { type: recorder.mimeType || chunks[0].type })));
                 setStatus('ready');
             };
             recorder.start();
+            setStream(stream);
             setStatus('recording');
             take.timer = setTimeout(stop, 30000);
         } catch { fail(); }
     }
 
-    return { clip, error, status, start, stop, reset, recording: status === 'recording' };
+    return { clip, stream, error, status, start, stop, reset, recording: status === 'recording' };
 }
