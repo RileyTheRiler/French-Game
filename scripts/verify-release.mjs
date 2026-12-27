@@ -84,12 +84,17 @@ async function checkGame(baseURL) {
         await page.getByRole('button', { name: 'Listen', exact: true }).click();
         await page.locator('.ll-choice').first().waitFor();
         assert.equal(await page.locator('.ll-choice').count(), 3);
+        await page.goto('/story/A1');
+        await page.locator('.ll-choice').filter({hasText:'In the park'}).click();
+        await page.getByRole('button', { name: 'Next', exact:true }).click();
+        await page.locator('.story-fork button').filter({hasText:'Cruzar el puente'}).click();
+        await page.locator('.ll-passage').filter({hasText:'¿Te puedo ayudar?'}).waitFor();
         assert.deepEqual(errors, []);
-        console.log('Verified French object selection, language switch, deep links, IPA and Spanish course audio on', baseURL);
-        if (production) console.log('::notice title=Playable LingoLift::' + baseURL + ' passed French, Spanish, pronunciation and audio checks');
+        console.log('Verified French object selection, language switch, deep links, IPA, The Paper Bird and Spanish course audio on', baseURL);
+        if (production) console.log('::notice title=Playable LingoLift::' + baseURL + ' passed French, Spanish, story, pronunciation and audio checks');
         if (process.env.GITHUB_STEP_SUMMARY) {
             await appendFile(process.env.GITHUB_STEP_SUMMARY,
-                'Verified [LingoLift](' + baseURL + ') in mobile Chrome, including Spanish audio and direct routes.\n');
+                'Verified [LingoLift](' + baseURL + ') in mobile Chrome, including The Paper Bird, Spanish audio and direct routes.\n');
         }
     } finally {
         await browser.close();

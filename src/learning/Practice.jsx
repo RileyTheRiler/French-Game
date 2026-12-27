@@ -1,3 +1,4 @@
+import { StoryInvite } from './story/PaperBird';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, AudioLines, Blocks, BookOpenText, Bookmark, BookMarked, Boxes, ChevronRight, Clock3,
     Gamepad2, GitBranch, Headphones, LetterText, ListChecks, MessageCircleMore, Mic, PenLine, ScanText, SpellCheck, TimerReset } from 'lucide-react';
@@ -40,6 +41,7 @@ export default function Practice() {
                 </Link>;
             })}
         </div>
+        <StoryInvite level={level}/>
         <div className="ll-section-head"><h2>Everyday missions</h2><span className="ll-subtle">{stages.find(s => s.level===level).skill}</span></div>
         <div className="ll-missions">
             {course.units.filter(u => u.level === level).map(unit => <Link key={unit.id} className="ll-unit-link" to={'/mission/' + unit.id}>

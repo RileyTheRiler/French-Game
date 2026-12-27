@@ -37,3 +37,5 @@ Use the existing Vercel Git integration. A successful build on a preview branch 
 ## Narrative structure
 
 Use a recurring object and friend across six short chapters. Follow a reading problem with a free choice, a consequence, a required reply and a later use of an earlier phrase. Keep the choice and optional retelling ungraded. Full evidence, uncertainty and the proposed transfer check are in [the narrative design note](docs/NARRATIVE.md).
+
+The previous route travels with the “Next chapter” link. Choosing a chapter directly starts it without a prior path. A change of language never carries another language’s branch. In the last chapter the chosen path becomes an epilogue. Replaying both forks cannot replace the reading, construction or phrase retrieval requirement.

@@ -1,68 +1,56 @@
-# LingoLift 🇫🇷
+# LingoLift
 
-A gamified French language learning application built with React and Vite. Features multiple game modes, spaced repetition, and a virtual economy to keep you motivated.
+[Play LingoLift](https://french-game-beryl.vercel.app) · [Start The Paper Bird](https://french-game-beryl.vercel.app/story/A1) · [Find a starting stage](https://french-game-beryl.vercel.app/check-in)
 
-![LingoLift](https://img.shields.io/badge/React-18-blue) ![Vite](https://img.shields.io/badge/Vite-5-purple) ![TailwindCSS](https://img.shields.io/badge/TailwindCSS-3-teal)
+LingoLift is an illustrated French and Spanish learning game. Choose a language in the header. Each language has its own local progress, suggested practice and world. No account is required.
 
-## ✨ Features
+## Start playing
 
-- **Falling Words** - Type translations before they hit the ground
-- **Daily Mix** - Interleaved practice sessions for better retention
-- **Flashcards** - Spaced repetition study mode
-- **Sentence Builder** - Construct French sentences with drag-and-drop
-- **Conversation Simulator** - Roleplay real-world scenarios
-- **Pronunciation Coach** - Voice recognition feedback
-- **Le Quartier (Neighborhood Hub)** - Explore an interactive map
-- **Shop & Economy** - Earn coins and buy items like Streak Freeze
+- **World** opens in the playroom. Listen to the prompt and tap a picture or press 1, 2 or 3. Find five different objects to walk to the bakery. Complete practical situations to unlock more of the neighbourhood. Older characters can run errands, cycle, take the tram and travel farther.
+- **The Paper Bird** follows a clue from a bakery to a theatre. Choose a route, reply to someone, assemble a sentence and recall a useful phrase. Put the events in order and optionally record a retelling. The next chapter reflects your choice.
+- **Practice** has 14 activities and 24 missions per language. Pick a band from A1 to C2 at any time. Review due cards, retry mistakes or play a mixed round based on recent answers. Hints and models support practice without raising independent scores.
+- **Sounds** shows which letters go with each sound. Hover, tap or focus a word and press Enter. Turn on **Word sounds** to inspect words inside choices without submitting them. Escape closes the panel. The pronunciation guides use broad French and Latin American Spanish transcriptions. Estimates are labelled.
+- **Progress** distinguishes independent answers from guided practice. Stages represent a fictional character’s growing freedom. The short check and CEFR labels guide practice and do not certify a learner’s level.
+- **[Original French collection](https://french-game-beryl.vercel.app/french)** preserves the earlier games and their existing local data.
 
-## 🚀 Getting Started
+## Offline and privacy
 
-```bash
-# Install dependencies
-npm install
+Open the game online once to cache the app and starter audio. Use your browser’s install or Add to Home Screen command where supported. Visit Sounds to save the rest of a language’s audio for offline use. The bundled examples use synthesized speech. Microphone practice is optional. New recordings are kept in memory for playback and released when you leave the exercise.
 
-# Start development server
+Progress is stored on the current browser and origin. Clearing site data can remove it. The bilingual game needs no paid API or server credentials.
+
+## Run locally
+
+Use Node.js 22 or 20.19+ and npm. This is a React 19, React Router 7 and Vite 7 project.
+
+```sh
+npm ci
 npm run dev
+```
 
-# Build for production
+The development server normally opens at [localhost:5173](http://localhost:5173). A clean production build is served by `npm run build` followed by `npm run preview`.
+
+## Verify changes
+
+```sh
+npm run lint
+npm test
+npx playwright install chromium
+npm run test:e2e
 npm run build
+npm run test:offline
 ```
 
-## 🛠️ Tech Stack
+Set `CHROMIUM_PATH` to a local Chrome or Chromium executable to use an existing installation. With `npm run preview` running on port 4173, run `node scripts/verify-release.mjs` to exercise a production build. The main branch workflow verifies the Vercel deployment for the pushed revision, checks the public release marker, and plays through mobile Chrome at the permanent address.
 
-- **React 18** - UI framework
-- **Vite** - Build tool
-- **Tailwind CSS** - Styling
-- **Framer Motion** - Animations
-- **React Router** - Navigation
-- **Web Speech API** - Text-to-Speech & Voice Recognition
-- **LocalStorage** - Data persistence
+## Where to work
 
-## 📁 Project Structure
+- `src/learning` contains the shared course engine, world, placement, activities and story. Language-specific lessons and story paths live in `src/learning/data`.
+- `src/pronunciation` maps spelling to sound and provides the interactive inspector.
+- `src/App.jsx` and the original game modules serve the French collection.
+- [Narrative design and evidence](docs/NARRATIVE.md) and [audio production and credits](docs/SPEECH.md) document the content pipeline.
+- [Current work](NOW.md) · [Roadmap](ROADMAP.md) · [Change history](CHANGELOG.md) · [Decisions](DECISIONS.md) · [Test report](TEST_REPORT.md)
 
-```
-src/
-├── components/      # React components
-├── context/         # React Context providers
-├── data/            # Static data (vocabulary, scenarios)
-├── games/           # Game-specific components
-├── systems/         # Game logic systems
-└── utils/           # Utility functions
-```
+## License
 
-## 🎮 Game Modes
-
-| Mode | Description | Unlock Level |
-|------|-------------|--------------|
-| Le Quartier | Explore the neighborhood hub | 1 |
-| Falling Words | Type fast before words hit the ground | 1 |
-| Study Session | Review due flashcards | 1 |
-| Sentence Builder | Build sentences block by block | 1 |
-| Daily Mix | Interleaved practice | 2 |
-| Roleplay | Conversation scenarios | 2 |
-| Story Mode | Immersive French stories | 3 |
-| Pronunciation | Master your accent | 3 |
-
-## 📝 License
-
-MIT
+MIT. See the third-party notices for bundled pronunciation data, voices and fonts.

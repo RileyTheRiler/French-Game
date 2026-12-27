@@ -5,7 +5,7 @@
 - [x] P0 · Preserve previous collection progress, malformed saves, decks and local account data.
 - [x] P0 · Complete the original collection navigation on small screens and retest routes.
 - [x] P0 · Verify Vercel Production and repository CI, including a direct deep link.
-- [ ] P1 · Apply narrative research to linked episodes, choices, consequences and retelling.
+- [x] P1 · Apply narrative research to linked episodes, choices, consequences and retelling.
 - [ ] Deferred · Cross-device sessions, world save transfers and streak features. Local progress remains available.
 - [ ] P1 · Test full story progression, both advanced story branches and late-game navigation.
 - [ ] P1 · Review older microphone exercises and accessibility after the primary release.

@@ -1,0 +1,83 @@
+.ll-book { max-width:1088px; min-width:0 }
+.story-tools { display:flex; gap:14px; align-items:center; min-width:0 }
+.story-selector { position:relative; display:flex; align-items:center; justify-content:space-between; gap:10px; color:var(--ll-ink); font-size:.91rem; font-weight:730; background:var(--ll-paper); border:1px solid #b8ccc0; border-radius:14px; padding:10px 12px; min-height:46px; max-width:300px }
+.story-selector>span { text-overflow:ellipsis; overflow:hidden; white-space:nowrap }
+.story-selector svg { flex-shrink:0 }
+.story-selector:focus-within { outline:3px solid var(--ll-teal); outline-offset:3px }
+.story-selector select { position:absolute; inset:0; width:100%; height:100%; border-radius:inherit; opacity:0; cursor:pointer; font-size:1rem }
+.story-layout { display:grid; grid-template-columns:minmax(286px,36%) minmax(0,1fr); grid-template-rows:auto 1fr; align-items:start; gap:20px 30px }
+.story-heading h1 { margin-top:9px; font-size:clamp(1.9rem,3.4vw,2.5rem) }
+.story-scene { background:#f3f2e2; border:1px solid #d5dfce; border-radius:24px; overflow:hidden; box-shadow:var(--ll-shadow) }
+.story-sky { position:relative; overflow:hidden; isolation:isolate; aspect-ratio:400/340; background:linear-gradient(#8cccdc,#fff7db 75%) }
+.story-sky[data-chapter="3"],.story-sky[data-chapter="5"] { background:linear-gradient(#87baca,#f9d6ac 65%) }
+.story-sky[data-chapter="6"] { background:linear-gradient(#335682,#f4b088 80%) }
+.bird-landscape { width:100%; height:100%; position:absolute }
+.story-sky .ll-building { position:absolute; width:69%; height:auto; bottom:1%; left:-4%; clip-path:inset(0 0 26% 0) }
+.story-sky>.character { position:absolute; bottom:8%; right:13%; width:28% }
+.bird-flight { position:absolute; width:33%; top:6%; left:39%; transition:transform .5s }
+.bird-flight .paper-bird { width:100%; filter:drop-shadow(1px 3px 1px #2155771e); animation:bird-arrive .9s ease-out both }
+.paper-wing { transform-origin:50% 80%; animation:bird-flap 1s ease-in-out 2 }
+.story-sky[data-step="1"] .bird-flight { transform:translate(24%,12%) rotate(-7deg) }
+.story-sky[data-step="2"] .bird-flight,.story-sky[data-step="3"] .bird-flight { transform:translate(-17%,1%) rotate(-12deg) }
+.story-sky[data-step="4"] .bird-flight { transform:translate(2%,26%) rotate(10deg) }
+.story-sky[data-step="5"] .bird-flight { transform:translate(42%,-5%) rotate(-18deg) }
+@keyframes bird-arrive { from { transform:translate(-140%,-18%) rotate(-18deg); opacity:0 } to { transform:none; opacity:1 } }
+@keyframes bird-flap { 50% { transform:skewX(-8deg) scaleY(.68) } }
+.story-token { position:absolute; bottom:40%; right:12%; color:#1f5669; background:#fff9e2; box-shadow:0 5px 12px #3b322b20; border-radius:50% 50% 50% 2px; width:43px; height:43px; display:grid; place-items:center }
+.story-goal { padding:20px 23px 23px }
+.story-goal p { margin:.2em 0 1em; color:#36544a; font-weight:680 }
+.story-goal ol { display:flex; gap:6px }
+.story-goal li { flex:1; height:7px; border-radius:30px; background:#d4dace }
+.story-goal [aria-current] { background:#d79036 }
+.story-goal [data-past=true] { background:#35957b }
+.ll-session .story-page { grid-area:1/2/3/3; align-self:start; display:grid; grid-template-columns:minmax(0,1fr); gap:18px; padding:clamp(23px,3vw,35px) }
+.story-heading-row { display:flex; justify-content:space-between; align-items:center; font-size:.83rem; font-weight:780; color:var(--ll-muted) }
+.story-heading-row .ll-kicker { margin:0 }
+.story-fork { display:flex; width:100%; align-items:center; gap:12px }
+.story-fork small { display:block; font-weight:570; font-size:.89rem; color:var(--ll-muted) }
+.story-chosen { display:flex; gap:9px; color:#34604e; align-items:center; font-weight:730 }
+.story-carried .ll-passage { font-size:.97rem; padding:0; background:transparent }
+.story-end,.story-retell,.story-continue { display:flex; flex-direction:column; gap:16px; min-width:0 }
+.story-retell { margin-block:5px }
+.story-retell .ll-choice:disabled { background:var(--ll-mint); color:#295443 }
+.story-retell .ll-choice:disabled b { background:var(--ll-teal); color:white }
+.story-retell audio { max-width:100% }
+.story-model li { display:flex; justify-content:space-between; align-items:center; gap:13px; padding:7px 0; font-weight:720 }
+.story-continue { border-top:1px solid var(--ll-border); padding-top:21px; gap:11px }
+@media(max-width:840px) {
+  .story-layout { display:flex; flex-direction:column; gap:15px }
+  .story-scene,.ll-session .story-page { width:100% }
+  .story-scene { display:flex; align-items:center }
+  .story-sky { aspect-ratio:1.3; width:31%; flex-shrink:0 }
+  .story-token { width:26px; height:26px; right:9% }
+  .story-token svg { width:16px; height:16px }
+  .story-goal { flex:1; padding:14px 17px }
+  .story-heading h1 { font-size:1.9rem; margin-top:4px }
+  .story-selector { max-width:235px }
+}
+@media(max-width:590px) {
+  .ll-session.ll-book { max-width:100% }
+  .story-tools { flex:1; gap:8px; justify-content:flex-end }
+  .story-selector { padding:7px 9px; min-height:42px; font-size:1rem; gap:5px }
+  .story-selector>span>span { display:none }
+  .ll-book .ll-lens { min-height:42px; padding:7px 10px; font-size:.83rem; gap:6px }
+  .ll-book .ll-lens svg { display:none }
+  .story-layout { gap:11px }
+  .story-scene { border-radius:18px }
+  .story-sky { width:38%; aspect-ratio:auto; align-self:stretch; min-height:110px }
+  .story-sky .ll-building { bottom:6% }
+  .story-goal { padding:10px 12px; font-size:.87rem }
+  .story-goal p { margin:.2em 0 .7em }
+  .story-goal .ll-label { font-size:.65rem; letter-spacing:.08em }
+  .story-heading h1 { font-size:1.62rem }
+  .story-heading .ll-kicker { font-size:.69rem }
+  .ll-session .story-page { border-radius:19px; padding:17px; gap:14px }
+  .story-page .ll-passage { padding:13px; font-size:1rem; gap:9px; line-height:1.65 }
+  .story-page .ll-choice { font-size:.97rem; padding:10px 11px; gap:10px }
+  .story-page .ll-question,.story-page .ll-feedback,.story-page .ll-feedback>div { gap:14px }
+  .story-page .ll-bubble-line>svg { display:none }
+  .story-fork { gap:8px }
+  .story-fork .ll-choice>svg { display:none }
+  .story-page h2 { font-size:1.31rem }
+  .story-retell .ll-row .ll-btn { width:100% }
+}

@@ -49,6 +49,11 @@ test('manifest, install assets, both voices, routes and progress work offline',a
     await expect(page.locator('.ll-choice')).toHaveCount(3);
     await page.goto('/sounds');
     await expect(page.locator('.ll-lookup .sound-heading')).toContainText('chocolate');
+    await page.goto('/story/A1');
+    await expect(page.locator('.ll-passage')).toContainText('En la panadería');
+    await page.locator('.ll-choice').filter({hasText:'In the park'}).click();
+    await page.getByRole('button',{name:'Next', exact:true}).click();
+    await expect(page.locator('.story-fork')).toHaveCount(2);
     await page.goto('/mission/reviewer');
     await expect(page.getByRole('heading',{name:'Read between the lines'})).toBeVisible();
     expect(errors).toEqual([]);

@@ -1,0 +1,31 @@
+.bird-invite {
+  display:flex; align-items:center; gap:16px; position:relative; isolation:isolate;
+  background:linear-gradient(103deg,#c7e5ed,#edf5f0 66%,#faf4df);
+  border:1px solid #c6dfdc; padding:16px 22px 16px 14px;
+  border-radius:23px; overflow:hidden; box-shadow:var(--ll-shadow); min-width:0
+}
+.bird-invite:hover { box-shadow:0 4px 12px #32635816; border-color:#7fb6b7 }
+.bird-invite .ll-label { color:#235d6c; font-size:.72rem }
+.bird-invite strong { display:block; font:660 clamp(1.35rem,2.5vw,1.63rem)/1.18 Fraunces,Georgia,serif; letter-spacing:-.025em; margin:3px 0 }
+.bird-stamp { position:relative; width:108px; flex:none; display:grid; place-items:center }
+.bird-stamp .paper-bird { width:100%; transform:rotate(-9deg); transition:transform .3s }
+.bird-stamp>span { position:absolute; background:#ffe8a4; width:66%; aspect-ratio:1; border-radius:50%; z-index:-1 }
+.bird-invite:hover .paper-bird { transform:translate(3px,-6px) rotate(-3deg) }
+.bird-blurb { font-size:.91rem; color:#3d5b5a }
+.bird-play { display:flex; margin-left:auto; gap:8px; font-size:.92rem; font-weight:820; color:#185c56; align-items:center; flex:none }
+.ll-library .bird-invite { margin-top:24px }
+@media(max-width:750px) {
+  .bird-invite { gap:12px; padding:14px }
+  .bird-stamp { width:80px }
+  .bird-invite .ll-label { font-size:.66rem; letter-spacing:.09em }
+  .bird-play>span { display:none }
+}
+@media(max-width:530px) {
+  .bird-invite { display:grid; grid-template-columns:64px 1fr; grid-template-rows:auto auto; gap:4px 11px; padding:14px 12px }
+  .bird-stamp { width:68px; grid-row:span 2 }
+  .bird-blurb { display:none }
+  .bird-invite strong { font-size:1.2rem; margin:1px 0 }
+  .bird-play { margin:0; font-size:.85rem; gap:5px }
+  .bird-play>span { display:inline }
+  .bird-play svg { width:16px; height:16px }
+}

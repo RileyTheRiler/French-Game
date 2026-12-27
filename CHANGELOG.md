@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased · Recovery
+## 27 December 2026 · Recovery and bilingual release
 
 - Reconciled nine conflicted modules and two additional broken modules from an earlier successful preview.
 - Kept the npm workflow and excluded generated development service workers from version control.
@@ -19,6 +19,9 @@
 - Lead to newly unlocked locations after growth. Make all saved activities reachable.
 - Restored Vercel Production on the main branch. Updated CI to use the runner’s Chrome and test both offline play and the deployed public game.
 
-## The Paper Bird · in development
+## The Paper Bird · linked chapters
 
 - Authored a six-chapter adventure in French and Spanish with two meaningful paths per chapter. Added 30 reviewable tasks per language, 693 new speech clips and sound coverage tests.
+- Connected the playroom, street and practice library to an illustrated story. Each decision changes an exchange, consequence, retelling and the next opening or final scene.
+- Added a short phrase retrieval task, optional event ordering, local microphone replay and model retelling. A completed chapter contributes one situation to growth after four distinct independent successes.
+- Added chapter, accessibility, offline and public release checks. Replaced the outdated French-only guide.

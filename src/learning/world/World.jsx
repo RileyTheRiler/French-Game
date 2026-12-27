@@ -1,3 +1,4 @@
+import { StoryInvite } from '../story/PaperBird';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, ChevronRight, Footprints, LockKeyhole, MapPin, Milestone, Sparkles } from 'lucide-react';
@@ -99,7 +100,7 @@ export default function World() {
             <LensSwitch/>
         </div>
         <div className="ll-world">
-            {atHome || !stage ? <Nursery goOut={() => visit(stage || 1)}/> :
+            {atHome || !stage ? <div className="ll-street-wrap"><Nursery goOut={() => visit(stage || 1)}/><StoryInvite level="A1"/></div> :
                 <Street place={place} visit={visit}/>}
             <Identity stage={stage}/>
         </div>

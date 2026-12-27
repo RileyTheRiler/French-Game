@@ -1,3 +1,4 @@
+import { StoryInvite } from '../story/PaperBird';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, ChevronRight, Home, Package, PackageCheck } from 'lucide-react';
@@ -158,6 +159,7 @@ export default function Street({ place, visit }) {
             </label>}
             <p className="ll-subtle ll-walk-tip">Tap the street to move. Use the arrows to change stops.</p>
         </section>
+        <StoryInvite level={stages[place].level}/>
         <Errand place={place} key={place}/>
         <LocalMissions place={place}/>
     </div>;

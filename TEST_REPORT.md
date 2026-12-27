@@ -80,3 +80,9 @@ Vercel marked 91b8d90 ready. The remote check of the generated deployment addres
 ### Linked chapters · content
 
 142/142 tests passed after adding the story data, including both forks at every band, cue reuse, answer checking, scheduled review and the distinct-skill growth requirement. Corrected “publique” and the elision in “quelqu’un” after inspecting pronunciation coverage. All 2,990 French and 2,819 Spanish audio clips decoded with non-silent samples, totalling 62.19 and 76.83 minutes.
+
+### Linked chapters · browser play
+
+- 27/27 new Chromium tests passed. Both branches of all six chapters were played in French on desktop and Spanish at 375 px. Checked the chosen dialogue, consequence, written recall, event ordering, optional example, correct branch entering review, next opening and both C2 epilogues. Completed a chapter and a ten-task street mission to unlock the market in each language.
+- The 320 px guided route included word inspection, hints, reveals, no independent award, replay and a chapter/language switch. An axe scan of the ending found no targeted WCAG A/AA violations.
+- 142 unit/component tests passed. ESLint reported no errors and 295 warnings in older code. The production build, two offline PWA checks including an offline Spanish story route, and the updated release script against the built app on localhost passed.
