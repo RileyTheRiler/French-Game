@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { courses } from '../src/learning/course';
+import { courses, placementCards } from '../src/learning/course';
 import { initialProfile } from '../src/learning/model';
 import { button, cardId, complete, getProfile } from './helpers';
 
@@ -72,6 +72,15 @@ for (const lang of ['fr','es']) {
             }
         }
 
+        async function playMission(page,unit,path) {
+            for(let i=0;i<10;i++) {
+                const item=index[await cardId(page)];
+                expect(item.unit).toBe(unit);
+                await complete(page,item,path);
+                await button(page,i<9?'Next':'See results').click();
+            }
+        }
+
         test('a story and a street mission unlock the market together',async ({page})=>{
             await page.addInitScript(({lang,profile})=>{
                 const key='lingolift.v1.'+lang;
@@ -82,12 +91,7 @@ for (const lang of ['fr','es']) {
             await playChapter(page,book[0],1);
             await page.getByRole('link',{name:/A1 mission/}).click();
             await button(page,'Start mission').click();
-            for(let i=0;i<10;i++) {
-                const item=index[await cardId(page)];
-                expect(item.unit).toBe('directions');
-                await complete(page,item,1);
-                await button(page,i<9?'Next':'See results').click();
-            }
+            await playMission(page,'directions',1);
             await expect(page.getByRole('heading',{name:'New stage · Child'})).toBeVisible();
             await page.getByRole('link',{name:'Explore the market'}).click();
             await expect(page.locator('h1')).toContainText('The market');
@@ -95,6 +99,46 @@ for (const lang of ['fr','es']) {
             await expect(page.locator('.bird-invite')).toContainText(book[1].title);
             await expect(page.locator('.ll-who')).toContainText('Child');
         });
+
+        test('mediation then the C1 story unlock the theatre and a delivery',async ({page})=>{
+            test.setTimeout(60000);
+            await page.goto('/check-in');
+            await page.getByRole('button',{name:/C1/}).click();
+            for(const item of placementCards(lang,4)) {
+                if(item.options) await page.locator('.ll-choice').filter({hasText:item.answer}).click();
+                else {
+                    await page.locator('#response').fill(item.answer);
+                    await button(page,'Check').click();
+                }
+            }
+            await button(page,'Use this starting point').click();
+            await expect(page.locator('h1')).toHaveText('City hall');
+            await page.locator('[href="/mission/mediation"]').click();
+            await button(page,'Start mission').click();
+            await playMission(page,'mediation',lang==='fr'?0:1);
+            await page.getByRole('link',{name:'My world'}).click();
+            await page.locator('.bird-invite').click();
+            await playChapter(page,book[4],0);
+            await page.getByRole('link',{name:/New stage · Mentor/}).click();
+            await expect(page.locator('h1')).toHaveText('The theatre');
+            await expect(page.locator('.ll-walker.with-car')).toBeVisible();
+            await button(page,'Pick up').click();
+            await button(page,'Get off').click();
+            await page.keyboard.press('ArrowLeft');
+            await expect(page.locator('h1')).toHaveText('City hall');
+            await button(page,'Hand it over').click();
+            await expect(page.getByText('Delivery complete')).toBeVisible();
+            await button(page,'Explore freely').click();
+            for (const [destination,title] of [[4,'The studio'],[3,'The station'],[2,'The market'],[1,'The bakery'],[6,'The theatre'],[0,'The playroom']]) {
+                await page.locator('.ll-dest select').selectOption(String(destination));
+                await expect(page.locator('h1')).toHaveText(title);
+                await fits(page);
+            }
+            const profile=await getProfile(page,lang);
+            expect(profile.highest).toBe(6);
+            expect(profile.journeys).toEqual({invite:true});
+        });
+
     });
 }
 

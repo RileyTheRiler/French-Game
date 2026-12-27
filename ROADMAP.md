@@ -7,7 +7,7 @@
 - [x] P0 · Verify Vercel Production and repository CI, including a direct deep link.
 - [x] P1 · Apply narrative research to linked episodes, choices, consequences and retelling.
 - [ ] Deferred · Cross-device sessions, world save transfers and streak features. Local progress remains available.
-- [ ] P1 · Test full story progression, both advanced story branches and late-game navigation.
+- [x] P1 · Test full story progression, both advanced story branches and late-game navigation.
 - [ ] P1 · Review older microphone exercises and accessibility after the primary release.
 - [ ] P2 · Expand independent bilingual editorial review and learner testing.
 

@@ -86,3 +86,7 @@ Vercel marked 91b8d90 ready. The remote check of the generated deployment addres
 - 27/27 new Chromium tests passed. Both branches of all six chapters were played in French on desktop and Spanish at 375 px. Checked the chosen dialogue, consequence, written recall, event ordering, optional example, correct branch entering review, next opening and both C2 epilogues. Completed a chapter and a ten-task street mission to unlock the market in each language.
 - The 320 px guided route included word inspection, hints, reveals, no independent award, replay and a chapter/language switch. An axe scan of the ending found no targeted WCAG A/AA violations.
 - 142 unit/component tests passed. ESLint reported no errors and 295 warnings in older code. The production build, two offline PWA checks including an offline Spanish story route, and the updated release script against the built app on localhost passed.
+
+### Advanced play
+
+The A1 unlock scenarios passed again alongside two complete C1 to C2 journeys. Started with separate C1 checks, completed a ten-task mediation mission with a different path per language and played the council chapter. Confirmed the new-stage link, driving, going on foot, delivering the theatre invitation and visiting all seven locations. Inspected rendered screenshots at 320, 375, 390, 900 and 1280 px. Replaced truncated phone chapter names with the band and a labelled native picker.
