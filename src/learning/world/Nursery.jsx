@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, Hand, Map, KeyRound } from 'lucide-react';
 import { useLearner } from '../useLearner';
 import { record, shuffle } from '../model';
@@ -28,6 +28,7 @@ export default function Nursery({ goOut }) {
     const timer = useRef();
     const buttons = useRef([]);
     const next = useRef();
+    const refocus = useRef(false);
     const correct = target === picked;
 
     function choose(item, index) {
@@ -50,11 +51,18 @@ export default function Nursery({ goOut }) {
         setGrew(false);
         setPosition(50);
         setFacing(1);
-        requestAnimationFrame(() => buttons.current[0]?.focus({ preventScroll: true }));
+        refocus.current = true;
     }
 
-    useEffect(() => {
+    // Move focus with the DOM update. Waiting another frame can steal
+    // focus after a keyboard player has already picked a different toy.
+    useLayoutEffect(() => {
         if (picked) next.current?.focus({ preventScroll: true });
+        else if (refocus.current) buttons.current[0]?.focus({ preventScroll: true });
+        refocus.current = false;
+    }, [picked]);
+
+    useEffect(() => {
         function shortcut(event) {
             if (event.altKey || event.metaKey || event.ctrlKey || event.repeat ||
                 event.target.closest?.('input,select,textarea,dialog,[role="dialog"]')) return;

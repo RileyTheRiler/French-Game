@@ -63,3 +63,8 @@
 - Updated French readings for *aujourd’hui*, compounds and names. Updated Spanish sc, xc, stress boundaries and the pronunciation of *Oaxaca*.
 - Regenerated 3,880 French and 3,265 Spanish examples. The Spanish sound game presents both words in the same short phrase. Linked French examples use the same word boundaries as the pronunciation panel.
 - Added a release audit from the playroom to Mentor, including every core card for each language. Extended public smoke coverage to the starting review. Kept text legible through the original collection’s page transitions.
+
+## Keyboard and first-frame contrast
+
+- Keep the two French chat logs at full contrast while opening the scene.
+- Move keyboard focus as a new toy round is displayed so a delayed callback cannot change a learner’s choice.

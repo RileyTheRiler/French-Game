@@ -270,6 +270,7 @@ const ConversationSimulator = () => {
         >
             <div className="flex flex-col max-w-3xl mx-auto">
                 <Card
+                    initial={false}
                     role="log"
                     aria-label="Conversation"
                     className="max-h-[43dvh] overflow-y-auto mb-4 p-3 sm:p-6 space-y-4 bg-slate-950/40 border-white/10"
@@ -277,7 +278,7 @@ const ConversationSimulator = () => {
                     {history.map((msg, idx) => (
                         <motion.div
                             key={idx}
-                            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                            initial={idx ? { y: 10 } : false}
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             className={`flex ${msg.isSystem ? 'justify-center' : msg.isUser ? 'justify-end' : 'justify-start'}`}
                         >
