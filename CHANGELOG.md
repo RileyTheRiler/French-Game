@@ -17,3 +17,4 @@
 - Protected older French collection data against malformed values and stale tabs. Save results immediately, stop unnecessary local account writes, include study decks in exports and label the account demo clearly.
 - Reconnected Memory Palace, personal milestones, the neighbourhood bakery and practice shortcuts. Fixed overlapping phone controls on the French menu and Falling Words. Return to the original collection or the bilingual world from the same navigation bar.
 - Lead to newly unlocked locations after growth. Make all saved activities reachable.
+- Restored Vercel Production on the main branch. Updated CI to use the runner’s Chrome and test both offline play and the deployed public game.

@@ -1,0 +1,106 @@
+import assert from 'node:assert/strict';
+import { appendFile } from 'node:fs/promises';
+import { setTimeout as wait } from 'node:timers/promises';
+import { chromium } from '@playwright/test';
+
+const repository = 'RileyTheRiler/French-Game';
+const team = 'rileys-projects-5252c03b';
+const sha = process.env.GITHUB_SHA;
+const production = process.argv.includes('--production');
+
+async function github(path) {
+    const response = await fetch('https://api.github.com/repos/' + repository + path, {
+        headers: process.env.GH_TOKEN ? { Authorization: 'Bearer ' + process.env.GH_TOKEN } : {},
+        redirect: 'error', signal: AbortSignal.timeout(15000)
+    });
+    assert.equal(response.status, 200, 'Deployment lookup failed');
+    return response.json();
+}
+
+async function deploymentURL() {
+    assert.equal(process.env.GITHUB_REPOSITORY, repository);
+    assert.equal(process.env.GITHUB_REF, 'refs/heads/main');
+    assert.match(sha, /^[0-9a-f]{40}$/);
+    for (let index = 0; index < 24; index++) {
+        const deployments = await github('/deployments?environment=Production&sha=' + sha);
+        const deploy = deployments.find(item => item.creator?.login === 'vercel[bot]' && item.sha === sha);
+        if (deploy) {
+            const [status] = await github('/deployments/' + deploy.id + '/statuses');
+            if (status?.state === 'success') {
+                const url = new URL(status.environment_url);
+                assert.equal(url.protocol, 'https:');
+                assert.match(url.host, new RegExp('^french-game-[a-z0-9]+-' + team + '\\.vercel\\.app$'));
+                console.log('Vercel deployment', deploy.id, url.origin);
+                return url.origin;
+            }
+            if (['error', 'failure'].includes(status?.state)) throw new Error('Production deployment failed');
+        }
+        await wait(5000);
+    }
+    throw new Error('No successful production deployment for ' + sha);
+}
+
+async function publicURL(deployment) {
+    const addresses = production
+        ? [`https://french-game-${team}.vercel.app`, deployment]
+        : [deployment];
+    for (const address of addresses) {
+        try {
+            const response = await fetch(address + '/manifest.webmanifest', {
+                redirect: 'manual', signal: AbortSignal.timeout(15000)
+            });
+            console.log('Manifest', address, response.status);
+            if (!response.ok) continue;
+            const manifest = await response.json();
+            if (manifest.short_name !== 'LingoLift' || !manifest.name?.includes('Spanish')) continue;
+            if (production && address !== deployment) {
+                const release = await fetch(address + '/release.json', { redirect: 'error', signal: AbortSignal.timeout(15000) });
+                if (!release.ok || (await release.json()).commit !== sha) continue;
+                console.log('Confirmed production alias for commit', sha);
+            }
+            return address;
+        } catch {
+            console.warn('Could not read a LingoLift manifest from', address);
+        }
+    }
+    throw new Error('No publicly readable production manifest');
+}
+
+async function checkGame(baseURL) {
+    const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+    try {
+        const page = await browser.newPage({ baseURL, viewport: { width: 375, height: 812 },
+            reducedMotion: 'reduce', serviceWorkers: 'block' });
+        const errors = [];
+        page.on('pageerror', error => errors.push(error.message));
+        page.setDefaultTimeout(15000);
+        await page.addInitScript(() => Object.defineProperty(window, 'speechSynthesis', { value: undefined }));
+        await page.goto('/');
+        await page.getByRole('heading', { name: 'The playroom' }).waitFor();
+        await page.getByRole('button', { name: 'ball', exact: true }).click();
+        assert.equal(await page.getByRole('progressbar').getAttribute('aria-valuenow'), '1');
+        await page.getByLabel('Learning language').selectOption('es');
+        await page.getByText('la pelota', { exact: true }).waitFor();
+        await page.goto('/sounds');
+        await page.getByLabel('Look up a Spanish word').fill('chocolate');
+        await page.getByRole('button', { name: 'Show pronunciation' }).click();
+        await page.locator('.ll-lookup .pair').first().waitFor();
+        await page.goto('/practice/listen');
+        await page.getByRole('button', { name: 'Listen', exact: true }).click();
+        await page.locator('.ll-choice').first().waitFor();
+        assert.equal(await page.locator('.ll-choice').count(), 3);
+        assert.deepEqual(errors, []);
+        console.log('Verified French object selection, language switch, deep links, IPA and Spanish course audio on', baseURL);
+        if (production) console.log('::notice title=Playable LingoLift::' + baseURL + ' passed French, Spanish, pronunciation and audio checks');
+        if (process.env.GITHUB_STEP_SUMMARY) {
+            await appendFile(process.env.GITHUB_STEP_SUMMARY,
+                'Verified [LingoLift](' + baseURL + ') in mobile Chrome, including Spanish audio and direct routes.\n');
+        }
+    } finally {
+        await browser.close();
+    }
+}
+
+const target = production ? await deploymentURL() : 'http://localhost:4173';
+delete process.env.GH_TOKEN;
+await checkGame(await publicURL(target));

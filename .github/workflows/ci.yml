@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [ main, feature/release-checks ]
+    branches: [ main ]
   pull_request:
     branches: [ main ]
 
@@ -47,3 +47,9 @@ jobs:
 
       - name: Test the offline app
         run: npm run test:offline
+
+      - name: Play the production release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'RileyTheRiler/French-Game'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/verify-release.mjs --production

@@ -13,6 +13,16 @@ const starterPacks = ['fr', 'es'].flatMap(lang => {
 export default defineConfig({
   plugins: [
     react(),
+    {
+      name: 'lingolift-release',
+      apply: 'build',
+      generateBundle() {
+        const commit = process.env.VERCEL_GIT_COMMIT_SHA
+        if (/^[a-f0-9]{40}$/.test(commit || '')) {
+          this.emitFile({ type: 'asset', fileName: 'release.json', source: JSON.stringify({ commit }) })
+        }
+      }
+    },
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['lingolift.svg', 'apple-touch-icon.png', 'ipa-dict-LICENSE.txt', 'speech-credits.txt', ...starterPacks],

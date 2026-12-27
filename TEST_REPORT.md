@@ -66,3 +66,9 @@ Checked 1,849 unique lowercased French course forms and 1,818 Spanish forms from
 ### Collection navigation
 
 All eight smoke and collection checks passed. Scenarios included keyboard placement of an apple in Memory Palace, re-entry after recording a personal milestone, the neighbourhood baker’s chat and navigation to and from Falling Words at 360 px. An additional visual inspection caught a cut-off game header. The new layout wraps controls, keeps the input below the play area and fits the timer on one line. The first unit run after the phone adjustment exposed a missing media-query API in jsdom. The focus check now handles browsers without that API.
+
+### First production deployment and CI repair
+
+- Vercel confirmed production deployment 8881228950 for `c441dfa`, replacing the broken main branch. 136/136 unit and component tests, 59/59 Playwright tests, 2/2 offline checks, ESLint with no errors and a production build passed locally. Opened 51 French route entries at 390 px after reconnecting the missing pages. This check covers entry, not every action in every older mode.
+- GitHub run 52111284657 failed during the Playwright browser installation. Job logs were inaccessible from this workspace. Switched the workflow to the Chrome already on the Ubuntu 24.04 runner and updated the Node setup. [Run 52111503070](https://github.com/RileyTheRiler/French-Game/actions/runs/52111503070) passed all stages, including the offline tests.
+- The cloud network blocks direct requests to Vercel. Added a production smoke check to the existing build workflow. It selects the deployment by Git SHA, checks the public manifest, plays a French turn, switches language, opens a Spanish pronunciation and plays a course recording. The same script passed locally against the built app at 375 × 812.

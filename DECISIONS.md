@@ -29,3 +29,7 @@ Age is a fictional character arc, not a cognitive model or an age estimate of a 
 ### Connected speech
 
 The sound inspector uses a conservative list of common French liaison contexts, such as ‘les amis’ and ‘vous avez’, in adjacent, unpunctuated words. The linked example is played as a unit. Other words show an isolated reading and can have variants. The Spanish guide uses seseo and yeísmo, distinguishing stress and silent letters. It maps phonemes rather than every context-sensitive sound, such as a softened b between vowels.
+
+## Release verification
+
+Use the existing Vercel Git integration. A successful build on a preview branch does not by itself establish public access. Check the production deployment via GitHub for the exact commit and exercise the published app using a fresh mobile-size browser context. The production step runs only on pushes to the main repository’s main branch. The workflow token has read-only access and is removed before starting the browser. No third-party analytics or additional hosted service is needed.
