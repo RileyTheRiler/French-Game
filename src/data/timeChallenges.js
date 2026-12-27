@@ -1,3 +1,4 @@
+import { legacySlot } from '../utils/legacyStorage';
 export const TIME_LIMITED_CHALLENGES = [
     {
         id: 'sprint_words',
@@ -40,21 +41,16 @@ const pickChallenge = () => {
 };
 
 export const getActiveTimedChallenge = () => {
-    const stored = localStorage.getItem('frenchApp_timedChallenge');
+    const saved = legacySlot('frenchApp_timedChallenge', {}, { removeNull: true });
     const now = Date.now();
-    if (stored) {
-        const parsed = JSON.parse(stored);
-        if (parsed.expiresAt && parsed.expiresAt > now) {
-            return parsed;
-        }
-    }
+    if (saved.initial.expiresAt > now) return saved.initial;
 
     const challenge = pickChallenge();
     const startedAt = now;
     const expiresAt = now + challenge.durationMinutes * 60 * 1000;
     const active = { ...challenge, startedAt, expiresAt, bonusAwarded: false };
-    localStorage.setItem('frenchApp_timedChallenge', JSON.stringify(active));
+    saved.save(active);
     return active;
 };
 
-export const clearTimedChallenge = () => localStorage.removeItem('frenchApp_timedChallenge');
+export const clearTimedChallenge = () => legacySlot('frenchApp_timedChallenge', {}, { removeNull: true }).save(null);

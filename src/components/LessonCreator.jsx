@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import { useLegacyState } from '../hooks/useLegacyState';
+import React, { useState } from 'react';
 // eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -21,9 +22,8 @@ const LessonCreator = () => {
     const difficultyConfig = React.useMemo(() => getDifficultyConfig(globalDifficulty), [globalDifficulty]);
 
     const [step, setStep] = useState('list'); // list, create_deck, create_quiz, study
-    const [userLessons, setUserLessons] = useState(() => {
-        const saved = localStorage.getItem('frenchApp_userLessons');
-        return saved ? JSON.parse(saved) : [];
+    const [userLessons, setUserLessons] = useLegacyState('frenchApp_userLessons', [], {
+        validate: list => Array.isArray(list) && list.every(item => item?.id && Array.isArray(item.content))
     });
 
     const [currentLesson, setCurrentLesson] = useState({
@@ -42,10 +42,6 @@ const LessonCreator = () => {
         options: ['', '', '', ''],
         correctAnswer: ''
     });
-
-    useEffect(() => {
-        localStorage.setItem('frenchApp_userLessons', JSON.stringify(userLessons));
-    }, [userLessons]);
 
     const handleCreateNew = (type) => {
         setCurrentLesson({

@@ -47,12 +47,12 @@ export const mergeProgress = (localProgress, remoteProgress) => {
         ...winner,
         inventory: mergedInventory,
         streak: streakSafe,
-        updatedAt: Math.max(localUpdated, remoteUpdated, Date.now())
+        updatedAt: Math.max(localUpdated, remoteUpdated)
     };
 };
 
 export const mergeVocabulary = (localVocabulary = [], remoteVocabulary = []) => {
-    if (!remoteVocabulary.length) return localVocabulary;
+    if (!remoteVocabulary?.length) return localVocabulary;
     const byId = new Map();
     const handleWord = (word) => {
         const existing = byId.get(word.id);
@@ -85,11 +85,12 @@ export const mergeState = (localState, remoteState) => {
     };
 };
 
-export const exportPayload = (progress, vocabulary) => ({
+export const exportPayload = (progress, vocabulary, decks = []) => ({
     version: 1,
     createdAt: Date.now(),
     progress,
-    vocabulary
+    vocabulary,
+    decks
 });
 
 // --- Generic Action Queue for Offline Events ---

@@ -1,3 +1,4 @@
+import { legacySlot } from '../utils/legacyStorage';
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { useProgress } from './ProgressContext';
 import { WRITING_PROMPTS, SAMPLE_SUBMISSIONS, COMMUNITY_XP } from '../data/communityWritings';
@@ -11,46 +12,20 @@ export const CommunityProvider = ({ children }) => {
     const { addXP, unlockAchievement } = useProgress();
 
     // User's submitted writings
-    const [myWritings, setMyWritings] = useState(() => {
-        const stored = localStorage.getItem(COMMUNITY_STORAGE_KEY);
-        return stored ? JSON.parse(stored).myWritings || [] : [];
-    });
-
-    // Writings available to correct (from mock community)
-    const [pendingWritings, setPendingWritings] = useState(() => {
-        return SAMPLE_SUBMISSIONS.filter(s => s.status === 'pending');
-    });
-
-    // Corrections user has given
-    const [myCorrections, setMyCorrections] = useState(() => {
-        const stored = localStorage.getItem(COMMUNITY_STORAGE_KEY);
-        return stored ? JSON.parse(stored).myCorrections || [] : [];
-    });
-
-    // Stats
-    const [communityStats, setCommunityStats] = useState(() => {
-        const stored = localStorage.getItem(COMMUNITY_STORAGE_KEY);
-        return stored ? JSON.parse(stored).communityStats || {
-            writingsSubmitted: 0,
-            correctionsGiven: 0,
-            correctionsReceived: 0,
-            helpfulVotes: 0
-        } : {
-            writingsSubmitted: 0,
-            correctionsGiven: 0,
-            correctionsReceived: 0,
-            helpfulVotes: 0
-        };
-    });
+    const [store] = useState(() => legacySlot(COMMUNITY_STORAGE_KEY, {
+        myWritings: [],
+        myCorrections: [],
+        communityStats: { writingsSubmitted: 0, correctionsGiven: 0, correctionsReceived: 0, helpfulVotes: 0 }
+    }));
+    const [myWritings, setMyWritings] = useState(store.initial.myWritings);
+    const [myCorrections, setMyCorrections] = useState(store.initial.myCorrections);
+    const [communityStats, setCommunityStats] = useState(store.initial.communityStats);
+    const [pendingWritings, setPendingWritings] = useState(() => SAMPLE_SUBMISSIONS.filter(s => s.status === 'pending'));
 
     // Persist to localStorage
     useEffect(() => {
-        localStorage.setItem(COMMUNITY_STORAGE_KEY, JSON.stringify({
-            myWritings,
-            myCorrections,
-            communityStats
-        }));
-    }, [myWritings, myCorrections, communityStats]);
+        store.save({ ...store.initial, myWritings, myCorrections, communityStats });
+    }, [store, myWritings, myCorrections, communityStats]);
 
     // Simulate a native speaker correcting the user's writing
     const simulateCorrectionResponse = useCallback((writingId) => {

@@ -70,7 +70,7 @@ const SettingsModal = ({ onClose }) => {
         resetProgress();
         resetVocabulary();
         onClose();
-        window.location.reload(); // Force reload to ensure clean state
+
     };
 
     const handleAuthSubmit = async (e) => {
@@ -82,7 +82,7 @@ const SettingsModal = ({ onClose }) => {
                 await signUp({ email: form.email, password: form.password });
             }
             setForm({ email: '', password: '' });
-        } catch (err) {
+        } catch {
             // error handled by context
         }
     };
@@ -91,6 +91,7 @@ const SettingsModal = ({ onClose }) => {
         const file = event.target.files?.[0];
         if (!file) return;
         setImportError('');
+        event.target.value = '';
         try {
             await importData(file);
         } catch (err) {
@@ -216,9 +217,9 @@ const SettingsModal = ({ onClose }) => {
                                 <UserRound />
                             </div>
                             <div className="flex-1">
-                                <h3 className="font-bold">Account & Sync</h3>
+                                <h3 className="font-bold">Local profile</h3>
                                 <p className="text-xs text-slate-400">
-                                    Sign in to sync progress, vocabulary, and achievements across devices with conflict-aware merges.
+                                    Optional demo on this device. Use a unique test password. Progress stays in this browser. Use a backup to move to another device.
                                 </p>
                             </div>
                         </div>
@@ -231,7 +232,7 @@ const SettingsModal = ({ onClose }) => {
                                     </span>
                                 </div>
                                 <div className="flex items-center justify-between text-xs text-slate-500">
-                                    <span>Last sync</span>
+                                    <span>Last local copy</span>
                                     <span>{lastSyncedAt ? lastSyncedAt.toLocaleString() : 'Pending'}</span>
                                 </div>
                                 <button
@@ -265,8 +266,8 @@ const SettingsModal = ({ onClose }) => {
                                         required
                                         value={form.email}
                                         onChange={(e) => setForm(prev => ({ ...prev, email: e.target.value }))}
-                                        placeholder="Email"
-                                        className="flex-1 rounded-xl bg-slate-800 border border-white/10 px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                        aria-label="Local profile email" autoComplete="username" placeholder="Email"
+                                        className="min-w-0 flex-1 rounded-xl bg-slate-800 border border-white/10 px-3 py-2 text-sm outline-none focus:border-indigo-500"
                                     />
                                     <input
                                         type="password"
@@ -274,8 +275,8 @@ const SettingsModal = ({ onClose }) => {
                                         minLength={6}
                                         value={form.password}
                                         onChange={(e) => setForm(prev => ({ ...prev, password: e.target.value }))}
-                                        placeholder="Password"
-                                        className="flex-1 rounded-xl bg-slate-800 border border-white/10 px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                        aria-label="Local profile password" autoComplete={authMode === 'signin' ? 'current-password' : 'new-password'} placeholder="Password"
+                                        className="min-w-0 flex-1 rounded-xl bg-slate-800 border border-white/10 px-3 py-2 text-sm outline-none focus:border-indigo-500"
                                     />
                                 </div>
                                 {error && <p className="text-xs text-red-400">{error}</p>}
@@ -322,13 +323,13 @@ const SettingsModal = ({ onClose }) => {
                                 <Check />
                             </div>
                             <div>
-                                <h3 className="font-bold">Download audio once</h3>
-                                <p className="text-xs text-slate-400">Cache TTS for offline sessions.</p>
+                                <h3 className="font-bold">Prepare device speech</h3>
+                                <p className="text-xs text-slate-400">Offline playback requires a French voice installed on your device.</p>
                                 {isCachingAudio && <p className="text-[10px] text-emerald-300 mt-1">Preparing audio cache...</p>}
                             </div>
                         </div>
                         <button
-                            onClick={handleOfflineAudio}
+                            onClick={handleOfflineAudio} role="switch" aria-checked={offlineAudio} aria-label="Prepare device speech"
                             className={`w-14 h-8 rounded-full transition-colors relative ${offlineAudio ? 'bg-emerald-500' : 'bg-slate-700'}`}
                         >
                             <motion.div
@@ -345,8 +346,8 @@ const SettingsModal = ({ onClose }) => {
                                 <CloudUpload />
                             </div>
                             <div>
-                                <h3 className="font-bold">Data Portability</h3>
-                                <p className="text-xs text-slate-400">Export or import your data for privacy-first workflows.</p>
+                                <h3 className="font-bold">French collection backup</h3>
+                                <p className="text-xs text-slate-400">Includes collection progress, vocabulary and study decks. For your world and missions, use Progress in LingoLift.</p>
                             </div>
                         </div>
                         <div className="flex flex-col gap-2">
@@ -357,10 +358,10 @@ const SettingsModal = ({ onClose }) => {
                                 <CloudDownload size={16} />
                                 Export data
                             </button>
-                            <label className="w-full py-2 rounded-xl border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                            <label className="w-full py-2 rounded-xl border border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10 font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer focus-within:ring-2">
                                 <CloudUpload size={16} />
                                 Import from file
-                                <input type="file" className="hidden" accept="application/json" onChange={handleImport} />
+                                <input type="file" className="sr-only" accept="application/json" onChange={handleImport} />
                             </label>
                             {importError && <p className="text-xs text-red-400">{importError}</p>}
                             {status === 'imported' && <p className="text-xs text-emerald-300 flex items-center gap-1"><Check size={14} /> Imported successfully</p>}

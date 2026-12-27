@@ -1,3 +1,4 @@
+import { legacySlot } from './legacyStorage';
 /**
  * Text-to-Speech Helper
  */
@@ -6,18 +7,8 @@ let voices = [];
 const AUDIO_CACHE_KEY = 'frenchApp_audioCache';
 const OFFLINE_AUDIO_PREF_KEY = 'frenchApp_offlineAudio';
 
-const loadAudioCache = () => {
-    if (typeof window === 'undefined') return {};
-    try {
-        const stored = localStorage.getItem(AUDIO_CACHE_KEY);
-        return stored ? JSON.parse(stored) : {};
-    } catch (error) {
-        console.warn('Unable to parse cached audio', error);
-        return {};
-    }
-};
-
-let cachedAudio = loadAudioCache();
+const cache = legacySlot(AUDIO_CACHE_KEY, {});
+let cachedAudio = cache.initial;
 
 // Load voices asynchronously
 if (typeof window !== 'undefined' && window.speechSynthesis) {
@@ -30,7 +21,7 @@ if (typeof window !== 'undefined' && window.speechSynthesis) {
 
 const saveAudioCache = () => {
     if (typeof window === 'undefined') return;
-    localStorage.setItem(AUDIO_CACHE_KEY, JSON.stringify(cachedAudio));
+    cache.save(cachedAudio);
 };
 
 export const speak = (text, lang = 'fr-FR', options = {}) => {
@@ -166,11 +157,10 @@ export const clearAudioCache = () => {
 
 export const getOfflinePreference = () => {
     if (typeof window === 'undefined') return false;
-    const saved = localStorage.getItem(OFFLINE_AUDIO_PREF_KEY);
-    return saved ? JSON.parse(saved) : false;
+    return legacySlot(OFFLINE_AUDIO_PREF_KEY, false).initial;
 };
 
 export const setOfflinePreference = (value) => {
     if (typeof window === 'undefined') return;
-    localStorage.setItem(OFFLINE_AUDIO_PREF_KEY, JSON.stringify(value));
+    legacySlot(OFFLINE_AUDIO_PREF_KEY, false).save(value);
 };

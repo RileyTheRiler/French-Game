@@ -1,3 +1,4 @@
+import CollectionWarning from './components/CollectionWarning';
 import SoundLens from './pronunciation/SoundLens';
 import React, { createContext, useContext, useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
@@ -110,6 +111,7 @@ const AppRoutes = () => {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-50 overflow-hidden">
       <SkipLink />
+      <CollectionWarning />
       <SoundLens legacy />
       <OfflineBanner />
       <InstallPrompt />

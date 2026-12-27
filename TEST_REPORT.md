@@ -58,3 +58,7 @@ Checked 1,849 unique lowercased French course forms and 1,818 Spanish forms from
 - Five Playwright voice tests passed. Both languages played normal and slow examples without device TTS. Missing audio exposed a guided transcript. Simulated microphone denial and a local synthetic test stream covered the optional speaking path and track and object URL cleanup.
 - Both production-preview PWA checks passed in Chromium with network and device speech disabled after installation. The shell, stored progress, language switch, lesson routes, core voices and the optional French download remained usable.
 - The existing Vercel integration reported a successful bilingual preview for 7d77de2 (deployment 8880830211). Direct HTTP requests from this cloud workspace met a network-proxy 403.
+
+### Original collection saves
+
+136 unit and component checks passed. A production build and two additional browser cases passed. The browser cases exercise damaged progress, deck, vocabulary and audio keys, and a returning local account with a numeric word ID, an existing study deck and a previous score. The local account writes a stable copy once. The first run included an unrelated screen-reader alert region in the warning assertion. Scoping it to the actual collection warning fixed the test.

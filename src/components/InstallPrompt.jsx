@@ -1,3 +1,4 @@
+import { legacySlot } from '../utils/legacyStorage';
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Download, X, Smartphone } from 'lucide-react';
@@ -15,7 +16,7 @@ const InstallPrompt = () => {
         }
 
         // Check if user dismissed the prompt recently
-        const dismissed = localStorage.getItem('pwa-install-dismissed');
+        const dismissed = legacySlot('pwa-install-dismissed', 0).initial;
         if (dismissed) {
             const dismissedTime = parseInt(dismissed, 10);
             const threeDays = 3 * 24 * 60 * 60 * 1000;
@@ -61,7 +62,7 @@ const InstallPrompt = () => {
 
     const handleDismiss = () => {
         setShowPrompt(false);
-        localStorage.setItem('pwa-install-dismissed', Date.now().toString());
+        legacySlot('pwa-install-dismissed', 0).save(Date.now());
     };
 
     if (isInstalled || !showPrompt) return null;

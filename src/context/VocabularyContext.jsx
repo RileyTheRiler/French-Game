@@ -1,3 +1,4 @@
+import { legacySlot, validDecks, validVocabulary } from '../utils/legacyStorage';
 import React, { createContext, useContext, useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import { useProgress } from './ProgressContext';
 import { vocabularyList, CATEGORIES, getVocabularyByCategory, getAllCategories } from '../data/vocabulary';
@@ -48,35 +49,28 @@ export const VocabularyProvider = ({ children }) => {
     const { addXP } = useProgress();
     const audioCacheRef = useRef({});
 
-    const [vocabulary, setVocabulary] = useState(() => {
-        const saved = localStorage.getItem('frenchApp_vocab');
-        const base = saved ? JSON.parse(saved) : INITIAL_VOCABULARY;
-        return base.map(hydrateWord);
-    });
-
-    // Custom Study Decks
-    const [customDecks, setCustomDecks] = useState(() => {
-        const saved = localStorage.getItem('frenchApp_decks');
-        return saved ? JSON.parse(saved) : [];
-    });
+    const [words] = useState(() => legacySlot('frenchApp_vocab', INITIAL_VOCABULARY, {
+        validate: validVocabulary, hydrate: list => list.map(hydrateWord)
+    }));
+    const [vocabulary, setVocabulary] = useState(words.initial);
+    const [decks] = useState(() => legacySlot('frenchApp_decks', [], { validate: validDecks }));
+    const [customDecks, setCustomDecks] = useState(decks.initial);
 
     const vocabularyRef = useRef(vocabulary);
 
     useEffect(() => {
-        localStorage.setItem('frenchApp_vocab', JSON.stringify(vocabulary));
+        words.save(vocabulary);
         vocabularyRef.current = vocabulary;
-    }, [vocabulary]);
+    }, [vocabulary, words]);
 
     useEffect(() => {
-        localStorage.setItem('frenchApp_decks', JSON.stringify(customDecks));
-    }, [customDecks]);
+        decks.save(customDecks);
+    }, [customDecks, decks]);
 
     const resetVocabulary = useCallback(() => {
         const reset = INITIAL_VOCABULARY.map(word => ({ ...word, updatedAt: Date.now() }));
         setVocabulary(reset);
-        localStorage.setItem('frenchApp_vocab', JSON.stringify(reset));
         setCustomDecks([]);
-        localStorage.setItem('frenchApp_decks', JSON.stringify([]));
         audioCacheRef.current = {};
     }, []);
 
@@ -135,10 +129,7 @@ export const VocabularyProvider = ({ children }) => {
         }));
     }, []);
 
-    const isAudioEnabled = () => {
-        const saved = localStorage.getItem('frenchApp_audio');
-        return saved === null ? true : JSON.parse(saved);
-    };
+    const isAudioEnabled = () => legacySlot('frenchApp_audio', true).initial;
 
     const buildAudioElement = (word) => {
         if (!word?.audioUrl || word.audioUrl.startsWith('https://translate.google.com/')) return null;
@@ -233,8 +224,11 @@ export const VocabularyProvider = ({ children }) => {
     }, [getDueWords, preloadAudioForWords]);
 
     const hydrateVocabulary = useCallback((incomingVocabulary) => {
-        if (!incomingVocabulary) return;
-        setVocabulary(incomingVocabulary);
+        if (validVocabulary(incomingVocabulary)) setVocabulary(incomingVocabulary.map(hydrateWord));
+    }, []);
+
+    const hydrateDecks = useCallback(list => {
+        if (validDecks(list)) setCustomDecks(list);
     }, []);
 
     const downloadAudioOnce = useCallback(async () => {
@@ -415,6 +409,7 @@ export const VocabularyProvider = ({ children }) => {
         getVocabularyByCategory,
         getAllCategories,
         hydrateVocabulary,
+        hydrateDecks,
         preloadAudioForWords,
         playWordAudio,
         toggleSaveWord,
@@ -442,6 +437,7 @@ export const VocabularyProvider = ({ children }) => {
         getWeightedPracticeWords,
         resetVocabulary,
         hydrateVocabulary,
+        hydrateDecks,
         preloadAudioForWords,
         playWordAudio,
         toggleSaveWord,

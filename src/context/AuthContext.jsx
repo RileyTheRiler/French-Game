@@ -1,3 +1,4 @@
+import { legacySlot, isObject } from '../utils/legacyStorage';
 import React, { createContext, useContext, useEffect, useMemo, useState, useCallback } from 'react';
 import { nanoid } from '../utils/id';
 import { hashPassword, verifyPassword } from '../utils/crypto';
@@ -8,20 +9,14 @@ const STORAGE_KEY = 'frenchApp_user';
 const CREDENTIALS_KEY = 'frenchApp_credentials';
 
 export const AuthProvider = ({ children }) => {
-    const [user, setUser] = useState(() => {
-        const stored = localStorage.getItem(STORAGE_KEY);
-        return stored ? JSON.parse(stored) : null;
-    });
+    const [session] = useState(() => legacySlot(STORAGE_KEY, null, {
+        validate: value => isObject(value) && typeof value.id === 'string', removeNull: true
+    }));
+    const [user, setUser] = useState(session.initial);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
 
-    useEffect(() => {
-        if (user) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
-        } else {
-            localStorage.removeItem(STORAGE_KEY);
-        }
-    }, [user]);
+    useEffect(() => { session.save(user); }, [session, user]);
 
     const providers = useMemo(() => ([
         { id: 'email', label: 'Email & Password' },

@@ -1,3 +1,4 @@
+import { legacySlot } from '../../utils/legacyStorage';
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -83,7 +84,7 @@ const FallingWordsGame = () => {
     // Ghost State
     const [isGhostMode, setIsGhostMode] = useState(false);
     const [ghostScore, setGhostScore] = useState(0);
-    const [hasGhostData, setHasGhostData] = useState(() => Boolean(localStorage.getItem(GHOST_STORAGE_KEY)));
+    const [hasGhostData, setHasGhostData] = useState(() => legacySlot(GHOST_STORAGE_KEY, []).initial.length > 0);
     const frame = useRef(null);
 
     // Rivals State
@@ -240,8 +241,7 @@ const FallingWordsGame = () => {
         isPlayingRef.current = true;
 
         if (isGhostModeRef.current) {
-            const savedGhost = localStorage.getItem(GHOST_STORAGE_KEY);
-            ghostDataRef.current = savedGhost ? JSON.parse(savedGhost) : [];
+            ghostDataRef.current = legacySlot(GHOST_STORAGE_KEY, []).initial;
         } else {
             ghostDataRef.current = [];
         }
@@ -467,8 +467,7 @@ const FallingWordsGame = () => {
         SoundManager.playGameOver();
 
         if (!isZenModeRef.current && finalScore > 0) {
-            localStorage.setItem(GHOST_STORAGE_KEY, JSON.stringify(recordingRef.current));
-            setHasGhostData(true);
+            setHasGhostData(legacySlot(GHOST_STORAGE_KEY, []).save(recordingRef.current));
         }
     };
 

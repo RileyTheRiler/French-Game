@@ -1,3 +1,4 @@
+import { legacySlot } from '../utils/legacyStorage';
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { useProgress } from './ProgressContext';
 
@@ -16,25 +17,16 @@ export const SocialProvider = ({ children }) => {
     const { stats, addXP } = useProgress();
 
     // State
-    const [friends, setFriends] = useState(() => {
-        const stored = localStorage.getItem(SOCIAL_STORAGE_KEY);
-        return stored ? JSON.parse(stored).friends || [] : [];
-    });
-
-    const [coopGroup, setCoopGroup] = useState(() => {
-        const stored = localStorage.getItem(SOCIAL_STORAGE_KEY);
-        return stored ? JSON.parse(stored).coopGroup || null : null;
-    });
-
-    const [userCoopStartXp, setUserCoopStartXp] = useState(() => {
-        const stored = localStorage.getItem(SOCIAL_STORAGE_KEY);
-        return stored ? JSON.parse(stored).userCoopStartXp || 0 : 0;
-    });
-
-    const [friendsProgress, setFriendsProgress] = useState(() => {
-        const stored = localStorage.getItem(SOCIAL_STORAGE_KEY);
-        return stored ? JSON.parse(stored).friendsProgress || 5000 : 5000; // Start with some progress
-    });
+    const [store] = useState(() => legacySlot(SOCIAL_STORAGE_KEY, {
+        friends: [],
+        coopGroup: null,
+        userCoopStartXp: 0,
+        friendsProgress: 5000
+    }));
+    const [friends, setFriends] = useState(store.initial.friends);
+    const [coopGroup, setCoopGroup] = useState(store.initial.coopGroup);
+    const [userCoopStartXp, setUserCoopStartXp] = useState(store.initial.userCoopStartXp);
+    const [friendsProgress, setFriendsProgress] = useState(store.initial.friendsProgress);
 
     const [challenge, setActiveChallenge] = useState(() => ({
         id: 'chal_weekly_xp',
@@ -73,13 +65,8 @@ export const SocialProvider = ({ children }) => {
 
     // Persist to local storage
     useEffect(() => {
-        localStorage.setItem(SOCIAL_STORAGE_KEY, JSON.stringify({
-            friends,
-            coopGroup,
-            userCoopStartXp,
-            friendsProgress
-        }));
-    }, [friends, coopGroup, userCoopStartXp, friendsProgress]);
+        store.save({ ...store.initial, friends, coopGroup, userCoopStartXp, friendsProgress });
+    }, [store, friends, coopGroup, userCoopStartXp, friendsProgress]);
 
     // Simulate friend activity (XP gains)
     useEffect(() => {
@@ -149,7 +136,7 @@ export const SocialProvider = ({ children }) => {
         setCoopGroup(group);
         setUserCoopStartXp(stats.xp); // Snapshot current XP as baseline
         setFriendsProgress(Math.floor(Math.random() * 2000)); // Random starting progress from friends
-    }, [friends, stats.xp]);
+    }, [store, friends, stats.xp]);
 
     const leaveCoopGroup = useCallback(() => {
         setCoopGroup(null);

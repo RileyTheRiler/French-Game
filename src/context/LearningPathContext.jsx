@@ -1,3 +1,4 @@
+import { legacySlot } from '../utils/legacyStorage';
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 import { useProgress } from './ProgressContext';
 import { useVocabulary } from './VocabularyContext';
@@ -46,21 +47,15 @@ export const LearningPathProvider = ({ children }) => {
     const [contentQueue, setContentQueue] = useState([]);
 
     // Behavior tracking for learning style detection
-    const [behaviorData, setBehaviorData] = useState(() => {
-        const saved = localStorage.getItem('frenchApp_behavior');
-        return saved ? JSON.parse(saved) : {
-            listenButtonClicks: 0,
-            pronunciationAttempts: 0,
-            flashcardFlips: 0,
-            rhythmTrainingTime: 0,
-            visualizerEngagement: 0
-        };
-    });
-
-    // Save behavior data
-    useEffect(() => {
-        localStorage.setItem('frenchApp_behavior', JSON.stringify(behaviorData));
-    }, [behaviorData]);
+    const [behavior] = useState(() => legacySlot('frenchApp_behavior', {
+        listenButtonClicks: 0,
+        pronunciationAttempts: 0,
+        flashcardFlips: 0,
+        rhythmTrainingTime: 0,
+        visualizerEngagement: 0
+    }));
+    const [behaviorData, setBehaviorData] = useState(behavior.initial);
+    useEffect(() => { behavior.save(behaviorData); }, [behavior, behaviorData]);
 
     // Recompute skill profile when relevant data changes
     useEffect(() => {

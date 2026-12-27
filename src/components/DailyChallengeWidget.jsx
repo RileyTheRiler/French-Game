@@ -1,3 +1,4 @@
+import { legacySlot } from '../utils/legacyStorage';
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, ChevronUp, Gift, CheckCircle } from 'lucide-react';
@@ -12,21 +13,12 @@ const DailyChallengeWidget = () => {
     const [challenges] = useState(getTodaysChallenges);
     const [timedChallenge] = useState(getActiveTimedChallenge);
     const [timedClaimed, setTimedClaimed] = useState(() => {
-        const saved = localStorage.getItem('frenchApp_timedClaimed');
-        if (!saved) return false;
-        const parsed = JSON.parse(saved);
-        return parsed.date === new Date().toDateString();
+        return legacySlot('frenchApp_timedClaimed', {}).initial.date === new Date().toDateString();
     });
     const [timeRemaining, setTimeRemaining] = useState(() => Math.max(0, timedChallenge.expiresAt - Date.now()));
     const [claimedToday, setClaimedToday] = useState(() => {
-        const saved = localStorage.getItem('frenchApp_claimedChallenges');
-        if (saved) {
-            const parsed = JSON.parse(saved);
-            if (parsed.date === new Date().toDateString()) {
-                return parsed.claimed;
-            }
-        }
-        return [];
+        const parsed = legacySlot('frenchApp_claimedChallenges', { claimed: [] }).initial;
+        return parsed.date === new Date().toDateString() ? parsed.claimed : [];
     });
 
     useEffect(() => {
@@ -61,10 +53,10 @@ const DailyChallengeWidget = () => {
 
         const newClaimed = [...claimedToday, challenge.id];
         setClaimedToday(newClaimed);
-        localStorage.setItem('frenchApp_claimedChallenges', JSON.stringify({
+        legacySlot('frenchApp_claimedChallenges', { claimed: [] }).save({
             date: new Date().toDateString(),
             claimed: newClaimed
-        }));
+        });
     };
 
     const formatTime = (ms) => {
@@ -88,7 +80,7 @@ const DailyChallengeWidget = () => {
         incrementStat('timedChallengesCompleted', 1);
         setTimedClaimed(true);
         clearTimedChallenge();
-        localStorage.setItem('frenchApp_timedClaimed', JSON.stringify({ date: new Date().toDateString() }));
+        legacySlot('frenchApp_timedClaimed', {}).save({ date: new Date().toDateString() });
     };
 
     const completedCount = challenges.filter(c => isComplete(c)).length;

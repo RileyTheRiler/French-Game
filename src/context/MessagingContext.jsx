@@ -1,3 +1,4 @@
+import { legacySlot } from '../utils/legacyStorage';
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { useProgress } from './ProgressContext';
 import { NATIVE_SPEAKERS, generateResponse, detectErrors, CONVERSATION_STARTERS } from '../data/nativeSpeakers';
@@ -10,42 +11,22 @@ export const MessagingProvider = ({ children }) => {
     const { addXP, unlockAchievement } = useProgress();
 
     // All conversations
-    const [conversations, setConversations] = useState(() => {
-        const stored = localStorage.getItem(MESSAGING_STORAGE_KEY);
-        return stored ? JSON.parse(stored).conversations || {} : {};
-    });
-
-    // Connected partners (unlocked for chat)
-    const [connectedPartners, setConnectedPartners] = useState(() => {
-        const stored = localStorage.getItem(MESSAGING_STORAGE_KEY);
-        return stored ? JSON.parse(stored).connectedPartners || [] : [];
-    });
-
-    // Messaging stats
-    const [messagingStats, setMessagingStats] = useState(() => {
-        const stored = localStorage.getItem(MESSAGING_STORAGE_KEY);
-        return stored ? JSON.parse(stored).messagingStats || {
-            totalMessages: 0,
-            partnersConnected: 0,
-            conversationsStarted: 0
-        } : {
-            totalMessages: 0,
-            partnersConnected: 0,
-            conversationsStarted: 0
-        };
-    });
+    const [store] = useState(() => legacySlot(MESSAGING_STORAGE_KEY, {
+        conversations: {},
+        connectedPartners: [],
+        messagingStats: { totalMessages: 0, partnersConnected: 0, conversationsStarted: 0 }
+    }));
+    const [conversations, setConversations] = useState(store.initial.conversations);
+    const [connectedPartners, setConnectedPartners] = useState(store.initial.connectedPartners);
+    const [messagingStats, setMessagingStats] = useState(store.initial.messagingStats);
 
     // Active typing indicator
     const [typingPartner, setTypingPartner] = useState(null);
 
     // Persist to localStorage
     useEffect(() => {
-        localStorage.setItem(MESSAGING_STORAGE_KEY, JSON.stringify({
-            conversations,
-            connectedPartners,
-            messagingStats
-        }));
-    }, [conversations, connectedPartners, messagingStats]);
+        store.save({ ...store.initial, conversations, connectedPartners, messagingStats });
+    }, [store, conversations, connectedPartners, messagingStats]);
 
     // Get all available partners
     const getAvailablePartners = useCallback(() => {

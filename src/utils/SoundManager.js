@@ -1,8 +1,9 @@
+import { legacySlot } from './legacyStorage';
 // Simple Procedural Sound Manager (No external assets required)
 let audioCtx;
 function ensureAudio() {
     const Audio = window.AudioContext || window.webkitAudioContext;
-    if (!Audio || localStorage.getItem('frenchApp_audio') === 'false') return false;
+    if (!Audio || !legacySlot('frenchApp_audio', true).initial) return false;
     audioCtx ??= new Audio();
     if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
     return true;

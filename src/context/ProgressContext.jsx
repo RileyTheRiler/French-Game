@@ -1,3 +1,5 @@
+import { fillMissing, legacySlot } from '../utils/legacyStorage';
+import { useLegacyState } from '../hooks/useLegacyState';
 import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 import { calculateLevel, getLevelProgress } from '../utils/gamificationUtils';
 import { ACHIEVEMENTS } from '../data/achievements';
@@ -120,90 +122,29 @@ export const ProgressProvider = ({ children }) => {
         lastWeeklyRecap: null
     }), []);
 
-    const [stats, setStats] = useState(() => {
-        try {
-            const saved = localStorage.getItem('frenchApp_progress');
-            if (saved) {
-                const parsed = JSON.parse(saved);
-                return {
-                    ...defaultStats,
-                    ...parsed,
-                    inventory: { ...defaultStats.inventory, ...(parsed.inventory || {}) },
-                    weeklyGoal: { ...defaultStats.weeklyGoal, ...(parsed.weeklyGoal || {}) },
-                    categoryPerformance: parsed.categoryPerformance || defaultStats.categoryPerformance,
-                    difficultySettings: { ...defaultStats.difficultySettings, ...(parsed.difficultySettings || {}) },
-                    dailyStats: parsed.dailyStats || {},
-                    errorPatterns: parsed.errorPatterns || {},
-                    lastWeeklyRecap: parsed.lastWeeklyRecap || null,
-                    cognitiveStats: { ...defaultStats.cognitiveStats, ...(parsed.cognitiveStats || {}) },
-                    dreamGoals: { ...defaultStats.dreamGoals, ...(parsed.dreamGoals || {}) },
-                    memoryPalace: { ...defaultStats.memoryPalace, ...(parsed.memoryPalace || {}) }
-                };
-            }
-        } catch (e) {
-            console.error("Failed to parse saved progress", e);
-        }
-        return defaultStats;
-    });
+    const [progress] = useState(() => legacySlot('frenchApp_progress', defaultStats));
+    const [stats, setStats] = useState(progress.initial);
+    useEffect(() => { progress.save(stats); }, [progress, stats]);
+
+    const [audioEnabled, setAudioEnabled] = useLegacyState('frenchApp_audio', true);
+    const [offlineAudio, setOfflineAudio] = useLegacyState('frenchApp_offlineAudio', false);
+    const [reducedMotion, setReducedMotion] = useLegacyState('frenchApp_reducedMotion', false);
+    const [colorTheme, setColorTheme] = useLegacyState('frenchApp_colorTheme', 'midnight', { raw: true });
 
     useEffect(() => {
-        const timeoutId = setTimeout(() => {
-            localStorage.setItem('frenchApp_progress', JSON.stringify(stats));
-        }, 1000);
-        return () => clearTimeout(timeoutId);
-    }, [stats]);
-
-    // Also save on unmount/page hide to ensure data isn't lost
-    useEffect(() => {
-        const handleBeforeUnload = () => {
-            localStorage.setItem('frenchApp_progress', JSON.stringify(stats));
-        };
-        window.addEventListener('beforeunload', handleBeforeUnload);
-        return () => window.removeEventListener('beforeunload', handleBeforeUnload);
-    }, [stats]);
-
-    // Audio & Theme State
-    const [audioEnabled, setAudioEnabled] = useState(() => {
-        const saved = localStorage.getItem('frenchApp_audio');
-        return saved !== null ? JSON.parse(saved) : true;
-    });
-
-    const [offlineAudio, setOfflineAudio] = useState(() => {
-        const saved = localStorage.getItem('frenchApp_offlineAudio');
-        return saved !== null ? JSON.parse(saved) : false;
-    });
-
-    const [reducedMotion, setReducedMotion] = useState(() => {
-        const saved = localStorage.getItem('frenchApp_reducedMotion');
-        return saved !== null ? JSON.parse(saved) : false;
-    });
-
-    const [colorTheme, setColorTheme] = useState(() => {
-        return localStorage.getItem('frenchApp_colorTheme') || 'midnight';
-    });
-
-    useEffect(() => {
-        localStorage.setItem('frenchApp_audio', JSON.stringify(audioEnabled));
-    }, [audioEnabled]);
-
-    useEffect(() => {
-        localStorage.setItem('frenchApp_offlineAudio', JSON.stringify(offlineAudio));
-    }, [offlineAudio]);
-
-    useEffect(() => {
-        localStorage.setItem('frenchApp_reducedMotion', JSON.stringify(reducedMotion));
         document.body.classList.toggle('reduced-motion', reducedMotion);
+        return () => document.body.classList.remove('reduced-motion');
     }, [reducedMotion]);
 
     useEffect(() => {
-        localStorage.setItem('frenchApp_colorTheme', colorTheme);
         document.body.dataset.theme = colorTheme;
+        return () => { delete document.body.dataset.theme; };
     }, [colorTheme]);
 
-    const toggleAudio = useCallback(() => setAudioEnabled(prev => !prev), []);
-    const toggleOfflineAudio = useCallback(() => setOfflineAudio(prev => !prev), []);
-    const toggleReducedMotion = useCallback(() => setReducedMotion(prev => !prev), []);
-    const switchColorTheme = useCallback((theme) => setColorTheme(theme), []);
+    const toggleAudio = useCallback(() => setAudioEnabled(prev => !prev), [setAudioEnabled]);
+    const toggleOfflineAudio = useCallback(() => setOfflineAudio(prev => !prev), [setOfflineAudio]);
+    const toggleReducedMotion = useCallback(() => setReducedMotion(prev => !prev), [setReducedMotion]);
+    const switchColorTheme = useCallback((theme) => setColorTheme(theme), [setColorTheme]);
 
     const checkStreak = useCallback(() => {
         const today = new Date().toDateString();
@@ -535,14 +476,15 @@ export const ProgressProvider = ({ children }) => {
         });
     }, []);
 
+    const validateProgress = useCallback(incoming => fillMissing(defaultStats, incoming), [defaultStats]);
     const hydrateProgress = useCallback((incomingStats) => {
         if (!incomingStats) return;
         setStats(prev => ({
             ...prev,
-            ...incomingStats,
+            ...validateProgress(incomingStats),
             updatedAt: incomingStats.updatedAt || Date.now()
         }));
-    }, []);
+    }, [validateProgress]);
 
     const logWordAttempt = useCallback((category, isCorrect, responseTimeMs, wordId) => {
         setStats(prev => {
@@ -957,7 +899,7 @@ export const ProgressProvider = ({ children }) => {
         colorTheme, switchColorTheme, resetProgress, addCoins, spendCoins, buyItem, consumeItem,
         incrementStat, checkAchievements, activateDoubleXP,
         isDoubleXpActive: () => stats.doubleXpUntil && Date.now() < stats.doubleXpUntil,
-        updateDailyStat, achievements: stats.unlockedAchievements || [], hydrateProgress,
+        updateDailyStat, achievements: stats.unlockedAchievements || [], validateProgress, hydrateProgress,
         completeOnboarding, applyPlacementResult, setTargetCefr, setWeeklyGoal, setModeDifficulty,
         recordCategoryPerformance, logWordAttempt, updateUserGoals, userGoals: stats.userGoals,
         updateDifficultySettings, difficultySettings: stats.difficultySettings, categoryStats: stats.categoryStats,
@@ -983,7 +925,7 @@ export const ProgressProvider = ({ children }) => {
         stats, level, progressToNextLevel, addXP, incrementStreak, incrementDailyMixStreak,
         audioEnabled, toggleAudio, offlineAudio, toggleOfflineAudio, reducedMotion, toggleReducedMotion,
         colorTheme, switchColorTheme, resetProgress, addCoins, spendCoins, buyItem, consumeItem,
-        incrementStat, checkAchievements, activateDoubleXP, updateDailyStat, hydrateProgress,
+        incrementStat, checkAchievements, activateDoubleXP, updateDailyStat, validateProgress, hydrateProgress,
         completeOnboarding, applyPlacementResult, setTargetCefr, setWeeklyGoal, setModeDifficulty,
         recordCategoryPerformance, logWordAttempt, updateUserGoals, updateDifficultySettings,
         updateDailyXPGoalFn, trackConversationSession, setLearningProfile, setGlobalDifficulty,

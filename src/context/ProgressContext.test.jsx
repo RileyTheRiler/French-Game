@@ -34,6 +34,17 @@ describe('ProgressContext', () => {
         expect(result.current.stats.coins).toBe(50);
     });
 
+    it('retains new results after immediately leaving and re-entering an old collection', () => {
+        localStorage.setItem('frenchApp_progress', JSON.stringify({ xp: 35, weeklyGoal: { sessions: 7 } }));
+        const first = renderHook(() => useProgress(), { wrapper });
+        act(() => first.result.current.addXP(15));
+        first.unmount();
+        const second = renderHook(() => useProgress(), { wrapper });
+        expect(second.result.current.stats.xp).toBe(50);
+        expect(second.result.current.stats.weeklyGoal).toMatchObject({ sessions: 7, sessionsThisWeek: [] });
+        second.unmount();
+    });
+
     it('adds XP correctly', () => {
         const { result } = renderHook(() => useProgress(), { wrapper });
 
