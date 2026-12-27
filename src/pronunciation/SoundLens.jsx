@@ -135,6 +135,9 @@ export default function SoundLens({ lang = 'fr', legacy = false, enabled = false
             if (!target.closest || target.closest('.sound-popover, [data-lens-control], input, textarea, select')) return;
             const marked = target.closest('[data-pronounce]') || (active && includeButton ?
                 target.closest('button')?.querySelector('[data-pronounce]') : null);
+            // Migrated collection games mark every French word. Leave their
+            // English controls and face-down cards alone in inspection mode.
+            if (!marked && target.closest('[data-explicit-words]')) return;
             const word = marked?.dataset.pronounce ||
                 (active && (legacy || target.closest('[lang="fr"], [lang="es"]')) && textAtPointer(event));
             if (!word) return;

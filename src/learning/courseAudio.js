@@ -69,6 +69,9 @@ export async function storeSpeech(lang, progress, signal) {
     }
 }
 
+// A timed game must not charge for listening, including via the word inspector.
+export const hasActiveExample = () => Boolean(active);
+
 export function stopExample() {
     const prior = active;
     active = undefined;

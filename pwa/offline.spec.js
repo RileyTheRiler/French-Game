@@ -105,6 +105,10 @@ test('optional course packs can be saved, verified and used offline',async({page
     await expect(writing).toContainText('Tu as une sœur ?');
     await writing.getByRole('button',{name:'Listen'}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await page.goto('/survival-challenge');
+    await page.getByText('The metro strike',{exact:true}).click();
+    await page.getByRole('button',{name:'Listen to scene'}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
     await page.goto('/game/voice-call');
     await page.getByRole('button',{name:'Listen slowly'}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
