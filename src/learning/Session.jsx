@@ -35,7 +35,7 @@ function Study({ unit, start }) {
 
 function Empty({ mode, restart }) {
     const { profile, course } = useLearner();
-    const next = course.bank.map(item => profile.records[item.id]?.srs.dueDate).filter(Boolean).sort((a,b)=>a-b)[0];
+    const next = course.reviewBank.map(item => profile.records[item.id]?.srs.dueDate).filter(Boolean).sort((a,b)=>a-b)[0];
     const title = { saved:'No saved cards yet', errors:'All caught up', review:'Nothing due yet' }[mode];
     return <div className="ll-panel ll-check">
         <h1>{title || 'Activity unavailable'}</h1>
@@ -113,7 +113,7 @@ function Round({ mode, unit, restart }) {
         </div>
         <progress max={queue.length} value={step+Number(!!result)} aria-label="Session progress"/>
         <div className="ll-context">{unit || ['mixed','review','saved','errors'].includes(mode) ? modes[item.kind][0]+' · ' : ''}
-            {current?.title}{item.kind==='talk' && ' · Turn '+(item.turn+1)+' of 2'}</div>
+            {current?.title ?? item.episode}{item.turn !== undefined && ' · Turn '+(item.turn+1)+' of 2'}</div>
         {result ? <Feedback result={result} advance={next} last={step+1===queue.length}/> :
             <Exercise key={item.id} original={item} finish={finish} falling={mode==='falling'}
                 untimed={untimed} slowDown={() => setUntimed(true)}/>}

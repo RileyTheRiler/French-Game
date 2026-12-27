@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, ChevronRight, Home, Package, PackageCheck } from 'lucide-react';
 import { useLearner } from '../useLearner';
 import { Line, Listen } from '../Elements';
-import { growth, stages } from '../model';
+import { growth, situationHandled, stages } from '../model';
 import { errands } from '../data/errands';
 import { Character, Vehicle } from './Avatar';
 import Block from './Block';
@@ -54,8 +54,7 @@ function LocalMissions({ place }) {
         <div className="ll-local-title"><span className="ll-label">{level} · Local missions</span><h2>{skill}</h2></div>
         {units.map(unit => {
             const group = perUnit?.[unit.id] ?? [];
-            const done = group.length >= 4 && group.some(r => ['story','talk'].includes(r.kind)) &&
-                group.some(r => ['recall','build','everyday','verbs','fix'].includes(r.kind));
+            const done = situationHandled(group);
             return <Link key={unit.id} to={'/mission/' + unit.id} className="ll-unit-link">
                 <div><strong>{unit.title}</strong><p>{unit.goal}</p></div>
                 {done ? <span className="ll-done"><Check aria-label="Handled" size={18}/></span> : <ChevronRight/>}

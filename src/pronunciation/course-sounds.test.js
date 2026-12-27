@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { courses, placementCards } from '../learning/course';
+import { birdLines } from '../learning/data/bird';
 import { errands } from '../learning/data/errands';
 import { analyzeWord, wordPattern, soundTip } from './analyze';
 
@@ -12,7 +13,7 @@ describe('in-course sound coverage', () => {
                 ...(!card.options || card.targetOptions ? [card.answer,...(card.also??[])] : []),
                 ...(card.paths?.flatMap(path=>path.slice(0,2)) ?? [])
             ]);
-            text.push(...errands.flatMap(task=>task[lang]));
+            text.push(...birdLines(lang), ...errands.flatMap(task=>task[lang]));
             const words = new Set(text.filter(Boolean).flatMap(line=>line.normalize('NFC').match(wordPattern) ?? []));
             const issues = [];
             for (const word of words) {

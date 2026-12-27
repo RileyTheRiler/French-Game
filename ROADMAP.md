@@ -4,7 +4,7 @@
 - [x] P0 · Audit branch history and deployments, repair compilation, restore reviews, timers and routes, and separate unit and browser checks.
 - [x] P0 · Preserve previous collection progress, malformed saves, decks and local account data.
 - [x] P0 · Complete the original collection navigation on small screens and retest routes.
-- [ ] P0 · Verify Vercel Production and repository CI, including a direct deep link.
+- [x] P0 · Verify Vercel Production and repository CI, including a direct deep link.
 - [ ] P1 · Apply narrative research to linked episodes, choices, consequences and retelling.
 - [ ] Deferred · Cross-device sessions, world save transfers and streak features. Local progress remains available.
 - [ ] P1 · Test full story progression, both advanced story branches and late-game navigation.

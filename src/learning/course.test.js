@@ -28,7 +28,7 @@ it('keeps the same situation IDs but different cards across languages',()=>{
 for (const [lang,course] of Object.entries(courses)) {
     describe(lang+' course',()=>{
         it('has unique IDs, valid model answers and two distinct paths through every story',()=>{
-            expect(Object.keys(course.index).length).toBe(course.bank.length+course.first.length);
+            expect(Object.keys(course.index).length).toBe(course.bank.length+course.episodes.length+course.first.length);
             expect(course.bank).toHaveLength(course.units.length*20);
             for (const card of course.bank) {
                 expect(levels).toContain(card.level);

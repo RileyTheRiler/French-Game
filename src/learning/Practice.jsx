@@ -15,8 +15,8 @@ const icons = {
 export default function Practice() {
     const { course, profile, language, lang } = useLearner();
     const level = profile.level;
-    const due = dueItems(profile, course.bank).length;
-    const errors = needsWork(profile, course.bank).length;
+    const due = dueItems(profile, course.reviewBank).length;
+    const errors = needsWork(profile, course.reviewBank).length;
     return <div className="ll-library">
         <div className="ll-heading">
             <div><div className="ll-kicker"><Gamepad2 size={18}/> {language.name} practice</div><h1>Choose an activity</h1></div>

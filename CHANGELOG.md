@@ -18,3 +18,7 @@
 - Reconnected Memory Palace, personal milestones, the neighbourhood bakery and practice shortcuts. Fixed overlapping phone controls on the French menu and Falling Words. Return to the original collection or the bilingual world from the same navigation bar.
 - Lead to newly unlocked locations after growth. Make all saved activities reachable.
 - Restored Vercel Production on the main branch. Updated CI to use the runner’s Chrome and test both offline play and the deployed public game.
+
+## The Paper Bird · in development
+
+- Authored a six-chapter adventure in French and Spanish with two meaningful paths per chapter. Added 30 reviewable tasks per language, 693 new speech clips and sound coverage tests.

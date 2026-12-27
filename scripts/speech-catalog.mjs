@@ -5,6 +5,7 @@ import { spanish } from '../src/learning/data/es.js';
 import { firstWords } from '../src/learning/data/first.js';
 import { placement } from '../src/learning/data/placement.js';
 import { examples, soundExamples } from '../src/learning/data/patterns.js';
+import { birdLines } from '../src/learning/data/bird.js';
 import { errands } from '../src/learning/data/errands.js';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -35,16 +36,26 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     }));
     errands.forEach(task=>add(...task[lang]));
     examples[lang].forEach(row=>add(row[2]));
-    if (lang==='fr') {
-        // Short examples for the linked pronunciations used by SoundPanel.
-        for (const line of phrases) {
-            for (const link of line.matchAll(/(?<!\p{L})(?:les|mes|tes|ses|ces|des|nos|vos|aux|leurs|deux|trois|ils|elles|nous|vous|très|on|en|un|mon|ton|son)\s+[aàâæeéèêëiîïoôœuùûüh]\p{L}*/giu)) {
-                parts.add(link[0]);
+    const unique = new Map();
+    function appendBatch(extra = []) {
+        if (lang==='fr') {
+            // Add common liaison contexts as units for the pronunciation panel.
+            for (const line of phrases) {
+                for (const link of line.matchAll(/(?<!\p{L})(?:les|mes|tes|ses|ces|des|nos|vos|aux|leurs|deux|trois|ils|elles|nous|vous|très|on|en|un|mon|ton|son)\s+[aàâæeéèêëiîïoôœuùûüh]\p{L}*/giu)) {
+                    parts.add(link[0]);
+                }
             }
         }
+        for (const text of [...phrases,...parts,...extra]) {
+            if (!unique.has(text.toLowerCase())) unique.set(text.toLowerCase(),text);
+        }
+        phrases.clear();
+        parts.clear();
     }
-    const unique = new Map();
-    for (const text of [...phrases,...parts,...soundExamples[lang]]) if (!unique.has(text.toLowerCase())) unique.set(text.toLowerCase(),text);
+    appendBatch(soundExamples[lang]);
+    // Append episodes last so existing speech packs keep their content hashes.
+    add(...birdLines(lang));
+    appendBatch();
     const list = [...unique.values()];
     writeFileSync(join(process.argv[2], lang+'.json'),JSON.stringify(list,null,2));
     console.log(lang,list.length,'clips');

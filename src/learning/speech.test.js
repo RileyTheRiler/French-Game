@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import fr from './data/fr-speech.json';
 import es from './data/es-speech.json';
 import { courses } from './course';
+import { birdLines } from './data/bird';
 import { soundExamples } from './data/patterns';
 import { comparisons } from '../pronunciation/comparisons';
 import { analyzeWord } from '../pronunciation/analyze';
@@ -24,7 +25,7 @@ for (const [lang,course] of Object.entries(courses)) {
             const text=(card.text || card.answer).toLowerCase();
             expect(clips[text]?.[0], text).toBeLessThan(core);
         }
-        for (const word of soundExamples[lang]) expect(clips[word.toLowerCase()],word).toBeDefined();
+        for (const word of [...soundExamples[lang], ...birdLines(lang)]) expect(clips[word.toLowerCase()],word).toBeDefined();
     });
 }
 it('links matching sounds, placing the same spelling before other spellings',()=>{

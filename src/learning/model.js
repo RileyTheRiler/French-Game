@@ -42,6 +42,15 @@ export const initialProfile = () => ({
     journeys: {}, position: 0, highest: 0, completed: {}, sessions: 0
 });
 
+export function situationHandled(group = []) {
+    if (group.length < 4) return false;
+    const kinds = new Set(group.map(record => record.kind));
+    // A second fork must not substitute for a missing production task.
+    if (group[0].unit?.startsWith('bird-')) return ['read', 'talk', 'build', 'recall'].every(kind => kinds.has(kind));
+    return (kinds.has('talk') || kinds.has('story')) &&
+        ['build', 'verbs', 'fix', 'everyday', 'recall'].some(kind => kinds.has(kind));
+}
+
 export function growth(profile, stage = profile.highest) {
     const entries = Object.values(profile.records);
     if (!stage) {
@@ -54,10 +63,7 @@ export function growth(profile, stage = profile.highest) {
         if (record.level !== level || !record.solved || !record.unit) continue;
         (perUnit[record.unit] ??= []).push(record);
     }
-    const count = Object.values(perUnit).filter(group =>
-        group.length >= 4 && group.some(r => ['talk', 'story'].includes(r.kind)) &&
-        group.some(r => ['build', 'verbs', 'fix', 'everyday', 'recall'].includes(r.kind))
-    ).length;
+    const count = Object.values(perUnit).filter(situationHandled).length;
     const goal = stage === 6 ? 4 : 2;
     return { count, goal, label: 'situations handled', ready: count >= goal, perUnit };
 }
@@ -157,7 +163,7 @@ export function mixedQueue(profile, bank, now = Date.now(), random = Math.random
     const { level } = adapt(profile);
     const due = dueItems(profile, bank, now);
     const weak = skillEvidence(profile).find(row => row.accuracy < 0.8)?.skill;
-    const candidates = shuffle(bank.filter(item => item.level === level && item.kind !== 'speak'), random);
+    const candidates = shuffle(bank.filter(item => item.level === level && item.kind !== 'speak' && !item.episode), random);
     const fresh = candidates.filter(item => !profile.records[item.id]);
     const sorted = [...due.slice(0, 3), ...needsWork(profile, bank).slice(0, 2),
         ...fresh.filter(item => item.skill === weak).slice(0, 2), ...fresh, ...candidates];

@@ -10,11 +10,11 @@ export default function Progress() {
     const { language, profile, course, lang, installation } = useLearner();
     const evidence = skillEvidence(profile);
     const guided = Object.values(profile.records).filter(r => r.level===profile.level).reduce((n,r) => n+(r.assisted||0),0);
-    const weak = needsWork(profile, course.bank);
-    const due = dueItems(profile, course.bank).length;
+    const weak = needsWork(profile, course.reviewBank);
+    const due = dueItems(profile, course.reviewBank).length;
     const stage = stages[profile.highest];
     const progress = growth(profile);
-    const next = course.bank.map(item => profile.records[item.id]?.srs.dueDate).filter(Boolean).sort((a,b)=>a-b)[0];
+    const next = course.reviewBank.map(item => profile.records[item.id]?.srs.dueDate).filter(Boolean).sort((a,b)=>a-b)[0];
     return <>
         <div className="ll-heading">
             <div><div className="ll-kicker"><ChartNoAxesColumn size={18}/> {language.name}</div><h1>Your progress</h1></div>

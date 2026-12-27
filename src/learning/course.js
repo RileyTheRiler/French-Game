@@ -1,3 +1,4 @@
+import { birdChapters } from './data/bird';
 import { french } from './data/fr';
 import { spanish } from './data/es';
 import { firstWords } from './data/first';
@@ -50,20 +51,44 @@ export function followStory(item, path) {
     return { ...item, action, scene, prompt, answer, options: [answer, other], why, path };
 }
 
+// Only a conversation from the chosen branch enters a learner's queue.
+// Keep episode prompts separate from random practice until first encountered.
+function episode(content, i) {
+    const level = levels[i];
+    const unit = 'bird-' + level;
+    const card = (kind, skill, fields, n = 0) => ({
+        id: `${unit}-${kind}-${n}`, level, unit, kind, skill, episode: content.title, ...fields
+    });
+    const reading = card('read', 'reading', choice(content.opening));
+    const [prompt, answer, why] = content.build;
+    const build = card('build', 'structure', { prompt, answer, why });
+    const [frame, cue, phrase, hint, ...also] = content.echo;
+    const echo = card('recall', 'vocabulary', { text:frame, answer:phrase, prompt:cue, why:hint, also });
+    const routes = content.routes.map((route, n) => ({
+        ...route, reply: card('talk', 'interaction', choice(route.reply, true), n),
+        events: [content.recap[0], route.memory, content.recap[1]]
+    }));
+    return { ...content, unit, level, reading, routes, build, echo };
+}
+
 function compile(lang, units) {
     const bank = units.flatMap(expand);
     const first = firstWords(lang);
-    return { lang, first, units, bank, index: Object.fromEntries([...bank, ...first].map(item => [item.id, item])) };
+    const book = birdChapters(lang).map(episode);
+    const episodes = book.flatMap(ch => [ch.reading, ...ch.routes.map(route => route.reply), ch.build, ch.echo]);
+    const reviewBank = [...bank, ...episodes];
+    const index = Object.fromEntries([...reviewBank, ...first].map(item => [item.id, item]));
+    return { lang, first, units, bank, book, episodes, reviewBank, index };
 }
 export const courses = { fr: compile('fr', french), es: compile('es', spanish) };
 
 export function practicePlan(course, profile, mode, unitId) {
     const { bank } = course;
     const atLevel = bank.filter(item => item.level === profile.level);
-    if (mode === 'review') return dueItems(profile, bank).slice(0, 12);
-    if (mode === 'errors') return needsWork(profile, bank).slice(0, 10);
+    if (mode === 'review') return dueItems(profile, course.reviewBank).slice(0, 12);
+    if (mode === 'errors') return needsWork(profile, course.reviewBank).slice(0, 10);
     if (mode === 'saved') return profile.saved.map(id => course.index[id]).filter(item => item?.kind);
-    if (mode === 'mixed') return mixedQueue(profile, bank);
+    if (mode === 'mixed') return mixedQueue(profile, course.reviewBank);
     if (mode === 'mission') {
         const items = bank.filter(item => item.unit === unitId);
         if (!items.length) return [];
@@ -81,9 +106,9 @@ export function practicePlan(course, profile, mode, unitId) {
 }
 
 export function recommendation(course, profile) {
-    const due = dueItems(profile, course.bank).length;
+    const due = dueItems(profile, course.reviewBank).length;
     if (due) return { mode: 'review', copy: `${due} due for review. Try retrieving them before checking.` };
-    const recurring = needsWork(profile, course.bank).filter(item => profile.records[item.id].misses >= 2);
+    const recurring = needsWork(profile, course.reviewBank).filter(item => profile.records[item.id].misses >= 2);
     if (recurring.length) return { mode: 'errors', copy: 'Revisit the items you missed more than once.' };
     const weak = skillEvidence(profile).find(s => s.attempts >= 2 && s.accuracy < 0.7);
     if (weak) {

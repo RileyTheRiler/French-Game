@@ -18,13 +18,14 @@ const reasonLabels = {
 export function Feedback({ result, advance, last }) {
     const { item, input, match, assisted, correct, reason } = result;
     const target = !item.options || item.targetOptions;
-    const model = (item.kind==='verbs' || item.kind==='grammar') && item.text.includes('___') ?
+    const model = item.text?.includes('___') ?
         item.text.replace('___',item.answer) : item.answer;
     const button = useRef();
     const label = assisted ? reasonLabels[reason] : correct ? 'That’s right' :
         match==='accent' ? 'Check the accents' : 'One to revisit';
     useEffect(() => {
         button.current?.focus({ preventScroll:true });
+        button.current?.scrollIntoView?.({ block: 'nearest' });
     }, []);
     return <div className="ll-feedback" data-result={assisted ? 'guided' : correct ? 'correct' : 'missed'}>
         <div role="status">

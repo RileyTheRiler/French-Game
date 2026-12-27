@@ -72,3 +72,11 @@ All eight smoke and collection checks passed. Scenarios included keyboard placem
 - Vercel confirmed production deployment 8881228950 for `c441dfa`, replacing the broken main branch. 136/136 unit and component tests, 59/59 Playwright tests, 2/2 offline checks, ESLint with no errors and a production build passed locally. Opened 51 French route entries at 390 px after reconnecting the missing pages. This check covers entry, not every action in every older mode.
 - GitHub run 52111284657 failed during the Playwright browser installation. Job logs were inaccessible from this workspace. Switched the workflow to the Chrome already on the Ubuntu 24.04 runner and updated the Node setup. [Run 52111503070](https://github.com/RileyTheRiler/French-Game/actions/runs/52111503070) passed all stages, including the offline tests.
 - The cloud network blocks direct requests to Vercel. Added a production smoke check to the existing build workflow. It selects the deployment by Git SHA, checks the public manifest, plays a French turn, switches language, opens a Spanish pronunciation and plays a course recording. The same script passed locally against the built app at 375 × 812.
+
+### Production address
+
+Vercel marked 91b8d90 ready. The remote check of the generated deployment addresses failed. Once Vercel populated the GitHub homepage field, the check was pointed at the permanent project address instead. [Run 52112281140](https://github.com/RileyTheRiler/French-Game/actions/runs/52112281140) passed. Chrome confirmed the public [production game](https://french-game-beryl.vercel.app), commit marker for 83cf5bb, French first answer, switching to Spanish, pronunciation and the listening deep link with device speech disabled. Production deployment 8881346243.
+
+### Linked chapters · content
+
+142/142 tests passed after adding the story data, including both forks at every band, cue reuse, answer checking, scheduled review and the distinct-skill growth requirement. Corrected “publique” and the elision in “quelqu’un” after inspecting pronunciation coverage. All 2,990 French and 2,819 Spanish audio clips decoded with non-silent samples, totalling 62.19 and 76.83 minutes.

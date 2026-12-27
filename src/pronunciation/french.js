@@ -36,7 +36,7 @@ const preferred = {
     antérieures:'ɑ̃teʁjœʁ', clara:'klaʁa', contredisent:'kɔ̃tʁədiz', dépourvue:'depuʁvy', emma:'ɛma',
     fassent:'fas', fassiez:'fasje', fassions:'fasjɔ̃', financeur:'finɑ̃sœʁ', inclut:'ɛ̃kly', incomplète:'ɛ̃kɔ̃plɛt',
     internet:'ɛ̃tɛʁnɛt', lina:'lina', lou:'lu', lyon:'ljɔ̃', léa:'lea', autonomie:'otɔnɔmi', autrice:'otʁis',
-    nette:'nɛt', nina:'nina', noé:'nɔe', pablo:'pablo', parce:'paʁs', plateforme:'platfɔʁm', publiques:'pyblik',
+    nette:'nɛt', nina:'nina', noé:'nɔe', pablo:'pablo', parce:'paʁs', plateforme:'platfɔʁm', publique:'pyblik', publiques:'pyblik', quelqu:'kɛlk',
     ranger:'ʁɑ̃ʒe', rejoignent:'ʁəʒwaɲ', réexamen:'ʁeɛgzamɛ̃', sam:'sam', suffit:'syfi', surtitrage:'syʁtitʁaʒ',
     sûre:'syʁ', sœurs:'sœʁ', tait:'tɛ', vaut:'vo', zoé:'zoe', divergent:'divɛʁʒ', souviennent:'suvjɛn',
     viennent:'vjɛn', tiennent:'tjɛn', reviennent:'ʁəvjɛn', vis:'vi', faisons:'fəzɔ̃', faisait:'fəzɛ',
