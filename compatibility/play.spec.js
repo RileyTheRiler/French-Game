@@ -6,7 +6,17 @@ function press(locator) {
 const button=(page,name)=>page.getByRole('button',{name,exact:true});
 async function fits(page) {
     await page.evaluate(()=>document.fonts.ready);
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+    const {width,viewport,overhang} = await page.evaluate(()=>{
+        const viewport=window.innerWidth;
+        const width=document.documentElement.scrollWidth;
+        const overhang=width>viewport+1 ? [...document.querySelectorAll('body *')].flatMap(node=>{
+            const rect=node.getBoundingClientRect();
+            if (rect.right<=viewport+1 || node.closest('svg') || node.closest('.ll-blocks')) return [];
+            return [[node.tagName,node.className,Math.round(rect.left),Math.round(rect.right)]];
+        }).slice(0,15) : [];
+        return {width,viewport,overhang};
+    });
+    expect(width,JSON.stringify({width,viewport,overhang})).toBeLessThanOrEqual(viewport+1);
 }
 
 test.beforeEach(async({page})=>{

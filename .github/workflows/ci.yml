@@ -40,7 +40,7 @@ jobs:
       - name: E2E Tests
         env:
           PLAYWRIGHT_HTML_OPEN: never
-        run: npm run test:e2e -- --reporter=list
+        run: npm run test:e2e -- --reporter=list,github
 
       - name: Build
         run: npm run build

@@ -1,10 +1,10 @@
 .ll-book { max-width:1088px; min-width:0 }
 .story-tools { display:flex; gap:14px; align-items:center; min-width:0 }
-.story-selector { position:relative; display:flex; align-items:center; justify-content:space-between; gap:10px; color:var(--ll-ink); font-size:.91rem; font-weight:730; background:var(--ll-paper); border:1px solid #b8ccc0; border-radius:14px; padding:10px 12px; min-height:46px; max-width:300px }
+.story-selector { position:relative; overflow:hidden; min-width:0; display:flex; align-items:center; justify-content:space-between; gap:10px; color:var(--ll-ink); font-size:.91rem; font-weight:730; background:var(--ll-paper); border:1px solid #b8ccc0; border-radius:14px; padding:10px 12px; min-height:46px; max-width:300px }
 .story-selector>span { text-overflow:ellipsis; overflow:hidden; white-space:nowrap }
 .story-selector svg { flex-shrink:0 }
 .story-selector:focus-within { outline:3px solid var(--ll-teal); outline-offset:3px }
-.story-selector select { position:absolute; inset:0; width:100%; height:100%; border-radius:inherit; opacity:0; cursor:pointer; font-size:1rem }
+.story-selector select { position:absolute; appearance:none; min-width:0; max-width:100%; inset:0; width:100%; height:100%; border-radius:inherit; opacity:0; cursor:pointer; font-size:1rem }
 .story-layout { display:grid; grid-template-columns:minmax(286px,36%) minmax(0,1fr); grid-template-rows:auto 1fr; align-items:start; gap:20px 30px }
 .story-heading h1 { margin-top:9px; font-size:clamp(1.9rem,3.4vw,2.5rem) }
 .story-scene { background:#f3f2e2; border:1px solid #d5dfce; border-radius:24px; overflow:hidden; box-shadow:var(--ll-shadow) }
@@ -33,7 +33,9 @@
 .ll-session .story-page { grid-area:1/2/3/3; align-self:start; display:grid; grid-template-columns:minmax(0,1fr); gap:18px; padding:clamp(23px,3vw,35px) }
 .story-heading-row { display:flex; justify-content:space-between; align-items:center; font-size:.83rem; font-weight:780; color:var(--ll-muted) }
 .story-heading-row .ll-kicker { margin:0 }
-.story-fork { display:flex; width:100%; align-items:center; gap:12px }
+.story-fork { display:grid; width:100%; min-width:0; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px }
+.story-fork .ll-choice,.story-fork .ll-choice>span { min-width:0; white-space:normal; overflow-wrap:anywhere }
+.story-page .ll-question>* { max-width:100% }
 .story-fork small { display:block; font-weight:570; font-size:.89rem; color:var(--ll-muted) }
 .story-chosen { display:flex; gap:9px; color:#34604e; align-items:center; font-weight:730 }
 .story-carried .ll-passage { font-size:.97rem; padding:0; background:transparent }
