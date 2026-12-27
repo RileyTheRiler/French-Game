@@ -11,7 +11,6 @@ const selectCard=(page,title)=>page.getByText(title,{exact:true}).click();
 const log=page=>page.getByRole('log');
 const freeInput=page=>page.getByLabel('Write a reply in French');
 const input=page=>page.getByLabel('Reply in French',{exact:true});
-const back=page=>button(page,'Go back to previous page').click();
 
 test.beforeEach(async({page})=>{
     await page.addInitScript(()=>{
@@ -54,6 +53,7 @@ for(const scene of SCENARIOS) {
 }
 
 test('the classic bakery keeps corrections editable and cancels an old reply on exit',async({page})=>{
+    await page.clock.install();
     await page.setViewportSize({width:320,height:710});
     await page.goto('/game/conversation');
     await selectCard(page,'At the Bakery');
@@ -77,9 +77,16 @@ test('the classic bakery keeps corrections editable and cancels an old reply on 
     await button(page,'Send reply').click();
     await expect(log(page)).toContainText('Un euro vingt');
     await input(page).fill('Voilà. Merci beaucoup !');
-    await button(page,'Send reply').evaluate(b=>{b.click(); b.click();});
-    await back(page);
+    // Quit in the same browser task as submission. A separate Playwright
+    // command can arrive after the 400 ms reply on a busy test machine.
+    const leave=await button(page,'Go back to previous page').elementHandle();
+    await button(page,'Send reply').evaluate((send,exit)=>{
+        send.click();
+        send.click();
+        exit.click();
+    },leave);
     await selectCard(page,'Ordering a Coffee');
+    await page.clock.fastForward(500);
     await expect(page.getByRole('button',{name:/Show Options/})).toBeVisible();
     await expect(log(page)).not.toContainText('Bonne journée');
     expect((await saved(page)).conversationsCompleted).toBe(0);
