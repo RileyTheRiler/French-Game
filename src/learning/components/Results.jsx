@@ -1,3 +1,4 @@
+import SpellingNote from './SpellingNote';
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Compass, Info, RefreshCw } from 'lucide-react';
@@ -22,7 +23,7 @@ export function Feedback({ result, advance, last }) {
         item.text.replace('___',item.answer) : item.answer;
     const button = useRef();
     const label = assisted ? reasonLabels[reason] : correct ? 'That’s right' :
-        match==='accent' ? 'Check the accents' : 'One to revisit';
+        match==='accent' ? 'Check the spelling' : 'One to revisit';
     useEffect(() => {
         button.current?.focus({ preventScroll:true });
         button.current?.scrollIntoView?.({ block: 'nearest' });
@@ -33,10 +34,11 @@ export function Feedback({ result, advance, last }) {
                 {correct && !assisted ? <Check size={25}/> : <Info size={23}/>}
                 <h2>{label}</h2>
             </div>
-            {input && !correct && <p className="ll-reply"><strong>Your answer</strong> {input}</p>}
+            {input && !correct && <p className="ll-reply"><strong>Your answer</strong> {target ? <Line>{input}</Line> : input}</p>}
             {item.kind==='listen' && <p className="ll-heard"><Line>{item.text}</Line> <Listen text={item.text} compact/></p>}
             {item.kind==='story' && <p><Line>{item.scene}</Line></p>}
             <div className="ll-solution">{target ? <><p><Line>{model}</Line></p><Listen text={model} compact/></> : <p>{model}</p>}</div>
+            {target && <SpellingNote response={result}/>}
             {item.meaning && <p>{item.meaning}</p>}
             {item.why && <p>{item.why}</p>}
             {assisted && <p className="ll-subtle">{reason==='compare' ?

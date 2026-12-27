@@ -1,5 +1,5 @@
 import { it, expect, beforeEach } from 'vitest';
-import { initialProfile, record, adapt, growth, mixedQueue, DAY, dueItems, needsWork, checkAnswer, place, levels } from './model';
+import { initialProfile, record, adapt, growth, mixedQueue, DAY, dueItems, needsWork, checkAnswer, spellingChanges, place, levels } from './model';
 import { loadProfile, profileKey, validProfile } from './storage';
 
 let profile;
@@ -84,4 +84,18 @@ it('preserves meaningful accents while accepting punctuation, contractions and v
     expect(checkAnswer({ answer: 'año' }, 'ano')).toBe('accent');
     expect(checkAnswer({ answer: 'Quisiera', also: ['Me gustaría'] }, 'Me gustaría.')).toBe('correct');
     expect(checkAnswer({ answer: 'pain' }, 'train')).toBe('different');
+});
+
+it('locates a changed letter in the corresponding accepted wording',()=>{
+    const request = { answer:'Quisiera un café.', also:['Me gustaría un café.'] };
+    expect(spellingChanges(request, 'Me gustaria un cafe!')).toEqual([
+        {word:'gustaría', from:'i', to:'í'}, {word:'café', from:'e', to:'é'}
+    ]);
+    expect(spellingChanges({answer:'Où est le parc ?'},'ou est le parc')).toEqual([
+        {word:'où',from:'u',to:'ù'}
+    ]);
+    expect(spellingChanges({answer:'Año'},'ANO')).toEqual([{word:'año',from:'n',to:'ñ'}]);
+    expect(spellingChanges({answer:'Año'},'An\u0303o')).toEqual([]);
+    expect(spellingChanges({answer:'Año'},'pan')).toEqual([]);
+    expect(spellingChanges({answer:'sí',also:['si']},'si')).toEqual([]);
 });

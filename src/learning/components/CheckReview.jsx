@@ -1,3 +1,4 @@
+import SpellingNote from './SpellingNote';
 import { Check, ChevronDown, Info } from 'lucide-react';
 import { Line, Listen, Prompt } from '../Elements';
 import { stopExample } from '../courseAudio';
@@ -46,6 +47,7 @@ function Correction({ response, index }) {
                 </>
             )}
             {!correct && input && <p>Your answer · {item.targetOptions ? <Line>{input}</Line> : input}</p>}
+            <SpellingNote response={response} />
             <p className="ll-subtle">{item.why}</p>
         </li>
     );

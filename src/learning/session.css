@@ -132,3 +132,8 @@
   .ll-question .ll-help { gap:6px }
   .ll-check-list .ll-choice>svg { display:none }
 }
+
+.ll-spelling { font-size:.96rem; line-height:1.7; display:grid; gap:6px; color:#664318 }
+.ll-spelling b { background:#ffebc8; color:#653810; border-radius:6px; display:inline-block; text-align:center; min-width:1.6em; font-size:1.07em }
+.ll-spelling .sound-word { text-decoration:underline dotted; text-underline-offset:3px }
+.ll-reply, .ll-check-reviews li>p { max-width:100%; overflow-wrap:anywhere }

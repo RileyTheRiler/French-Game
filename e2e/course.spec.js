@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { courses } from '../src/learning/course';
-import { modes } from '../src/learning/model';
+import { initialProfile, modes } from '../src/learning/model';
 
 import { button, cardId, complete, getProfile } from './helpers';
 
@@ -68,5 +68,37 @@ for (const lang of ['fr','es']) {
             expect(profile.records[id].misses).toBe(1);
             expect(profile.records[id].srs.dueDate).toBe(Date.parse('2026-05-02T10:11:00Z'));
         });
+    });
+}
+
+for (const [lang, id, attempt, change, word, ipa] of [
+    ['fr','bakery-recall-2','le cafe','change e to é','café','/kafe/'],
+    ['es','time-recall-1','manana','change n to ñ','mañana','/maˈɲana/']
+]) {
+    test('compare '+lang+' spelling and pronunciation before retrying a miss', async ({page})=>{
+        await page.setViewportSize({width:320,height:704});
+        const profile = {...initialProfile(), saved:[id]};
+        await page.addInitScript(({lang,profile})=>{
+            localStorage.setItem('lingolift.language',lang);
+            localStorage.setItem('lingolift.v1.'+lang,JSON.stringify(profile));
+        },{lang,profile});
+        await page.goto('/practice/saved');
+        await page.locator('#response').fill(attempt);
+        await button(page,'Check').click();
+        await expect(page.locator('.ll-feedback')).toHaveAttribute('data-result','missed');
+        await expect(page.locator('.ll-spelling')).toContainText(change);
+        await page.locator('.ll-reply .sound-word').last().click();
+        await expect(page.getByRole('dialog')).toBeVisible();
+        await page.keyboard.press('Escape');
+        await page.locator('.ll-spelling').getByRole('button',{name:word}).click();
+        await expect(page.getByRole('dialog').locator('.sound-heading')).toContainText(ipa);
+        await page.keyboard.press('Escape');
+        await button(page,'See results').click();
+        await button(page,'Retry 1').click();
+        await complete(page,courses[lang].index[id]);
+        const record = (await getProfile(page,lang)).records[id];
+        expect(record).toMatchObject({misses:1,correct:1,attempts:2});
+        expect(JSON.stringify(record)).not.toContain(attempt);
+        expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
     });
 }
