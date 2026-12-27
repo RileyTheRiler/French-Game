@@ -13,7 +13,8 @@ const examples = {
         ['eau', '/o/', 'Le bateau glisse sur l’eau.'],
         ['on', '/ɔ̃/', 'Le garçon joue au ballon.'],
         ['oi', '/wa/', 'Je vois trois voitures.'],
-        ['gn', '/ɲ/', 'La montagne est magnifique.']
+        ['gn', '/ɲ/', 'La montagne est magnifique.'],
+        ['s', '/z/', 'Les amis arrivent.'],
     ],
     es: [
         ['ch', '/t͡ʃ/', 'La chica toma leche.'],

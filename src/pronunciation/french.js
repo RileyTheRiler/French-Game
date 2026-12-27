@@ -15,7 +15,7 @@ const matches = {
     ch: 'ʃ|k|tʃ', sch: 'ʃ', gn: 'ɲ|gn', ph: 'f', th: 't', qu: 'k|kw', gu: 'g', ge: 'ʒ',
     cc: 'k|ks', zz: 'z|dz', oo: 'u', j: 'ʒ|dʒ', ll: 'l|j', il: 'j', ss: 's', sc: 's|sk', ck: 'k', sh: 'ʃ', ng: 'ŋ',
     er: 'e', ez: 'e', et: 'ɛ|e', ed: 'e', ent: '', es: '', aient: 'ɛ', ti: 'sj',
-    ueil: 'œj',
+    ueil: 'œj', oê: 'wa', oë: 'ɔɛ',
     oeu: 'œ|ø',
 };
 for (const letter of 'bdfgmnprtz') matches[letter + letter] = matches[letter];
@@ -30,6 +30,17 @@ const preferred = {
     hui: 'ɥi', aujourd: 'oʒuʁ', yeux: 'jø', oignon: 'ɔɲɔ̃', accueil: 'akœj', mille: 'mil', eux: 'ø',
     veut: 'vø', voulons: 'vulɔ̃', peuvent: 'pœv', as: 'a', ont: 'ɔ̃',
     suis: 'sɥi', où: 'u', que: 'kə', qui: 'ki', leur: 'lœʁ', heures: 'œʁ', eau: 'o',
+    // Frequent inflected forms, names, and contextual defaults missing
+    // or ambiguous in the compiled lexicon.
+    ces:'se', chemin:'ʃəmɛ̃', quelques:'kɛlk', convient:'kɔ̃vjɛ̃',
+    antérieures:'ɑ̃teʁjœʁ', clara:'klaʁa', contredisent:'kɔ̃tʁədiz', dépourvue:'depuʁvy', emma:'ɛma',
+    fassent:'fas', fassiez:'fasje', fassions:'fasjɔ̃', financeur:'finɑ̃sœʁ', inclut:'ɛ̃kly', incomplète:'ɛ̃kɔ̃plɛt',
+    internet:'ɛ̃tɛʁnɛt', lina:'lina', lou:'lu', lyon:'ljɔ̃', léa:'lea', autonomie:'otɔnɔmi', autrice:'otʁis',
+    nette:'nɛt', nina:'nina', noé:'nɔe', pablo:'pablo', parce:'paʁs', plateforme:'platfɔʁm', publiques:'pyblik',
+    ranger:'ʁɑ̃ʒe', rejoignent:'ʁəʒwaɲ', réexamen:'ʁeɛgzamɛ̃', sam:'sam', suffit:'syfi', surtitrage:'syʁtitʁaʒ',
+    sûre:'syʁ', sœurs:'sœʁ', tait:'tɛ', vaut:'vo', zoé:'zoe', divergent:'divɛʁʒ', souviennent:'suvjɛn',
+    viennent:'vjɛn', tiennent:'tjɛn', reviennent:'ʁəvjɛn', vis:'vi', faisons:'fəzɔ̃', faisait:'fəzɛ',
+    faisais:'fəzɛ', faisiez:'fəzje', faisions:'fəzjɔ̃', faisaient:'fəzɛ', faisant:'fəzɑ̃',
     j: 'ʒ', l: 'l', m: 'm', n: 'n', t: 't', s: 's', d: 'd', c: 's', qu: 'k',
     jusqu: 'ʒysk', lorsqu: 'lɔʁsk', puisqu: 'pɥisk', presqu: 'pʁɛsk',
 };
@@ -88,11 +99,54 @@ function estimate(word) {
     return parts;
 }
 
-export function french(word) {
+// Within a hyphenated form, the usual isolated word can lose a
+// schwa or gain a linking consonant. Preserve the letter that supplies it.
+function compoundForm(word, before, after, base) {
+    if (after && /^(?:il|ils|elle|elles|on|être)$/.test(after) && /t$/.test(word)) {
+        if (base && !base.endsWith('t')) return base + 't';
+    }
+    if (word === 'sous' && after === 'entendu') return 'suz';
+    if (word === 'puis' && after === 'je') return 'pɥi';
+    if (word === 'je' && before === 'puis') return 'ʒ';
+    if (word === 'ce' && ['est','fût'].includes(before)) return 's';
+    if (word === 'vingt' && after) return 'vɛ̃t';
+    if (word === 'dix' && after === 'neuf') return 'diz';
+    if (word === 'dix' && after === 'sept') return 'di';
+}
+
+const invalidVariants = new Set(['fassent','fassiez','fassions','souviennent','rejoignent','faisons','faisait','faisais','faisiez','faisions','faisaient','faisant']);
+
+export function french(word, before, after) {
     const variants = Object.hasOwn(readings, word) ? readings[word].split('|').map(s => s.replaceAll('ʼ', '')) : [];
-    const override = Object.hasOwn(preferred, word) ? preferred[word] : '';
+    const preferredForm = Object.hasOwn(preferred, word) ? preferred[word] : '';
+    const compound = compoundForm(word, before, after, preferredForm || variants[0]);
+    const override = compound || preferredForm;
     const ipa = (override || variants[0])?.replaceAll('ʼ', '');
     const parts = ipa && word.length <= 50 ? align(word, ipa) : null;
     if (!parts) return { parts: estimate(word), source: 'Spelling estimate', approximate: true };
-    return { parts, source: override ? 'French word form' : 'French dictionary', variants: variants.filter(v => v !== ipa) };
+    return { parts, source: override ? 'French word form' : 'French dictionary', variants: compound || invalidVariants.has(word) ? [] : variants.filter(v => v !== ipa) };
+}
+
+// A short whitelist avoids guessing in optional liaisons, across punctuation,
+// or before words with aspirated h. Multi-letter nasal vowels stay intact.
+export function liaison(word, next, parts) {
+    if (!next) return;
+    const neighbour = next.toLowerCase();
+    if (!/^[aàâæeéèêëiîïoôœuùûü]/.test(neighbour) &&
+        !/^h(abit|eure|omm|ôt|ôp|iver|orair|istoire|ier|umain|onnêt)/.test(neighbour)) return;
+    if (/^(oui|onze|huit|ouistiti)/.test(neighbour)) return;
+    const lower = word.toLowerCase();
+    const sound = /^(les|mes|tes|ses|ces|des|nos|vos|aux|leurs|deux|trois|ils|elles|nous|vous|très)$/.test(lower)
+        ? 'z' : /^(on|en|un|mon|ton|son)$/.test(lower) ? 'n' : null;
+    if (!sound) return;
+    const last = parts.at(-1);
+    if (last.letters.toLowerCase() === 'es' && !last.sound) {
+        last.letters = last.letters[0];
+        parts.push({ letters:word.at(-1), sound, sounds:[sound], link:true });
+    } else {
+        last.sound += sound;
+        last.sounds = [...last.sounds, sound];
+        last.link = true;
+    }
+    return { sound, next };
 }

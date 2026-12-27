@@ -42,3 +42,7 @@ All 11 initial course checks passed for A1 and A2. These cover both story branch
 
 - 19/19 course tests passed. Per language, 24 situations × 20 activities yield 480 IDs. A set of 24 separate starting tasks and eight illustrated objects supplements these.
 - Reviewed French and Spanish situations side by side, clarifying ambiguous corrections, alternatives, verb tenses, and regional terms. Upper bands include inference, qualified statements, mediation and literary language. This is internal editorial review only.
+
+### Pronunciation coverage
+
+Checked 1,849 unique lowercased French course forms and 1,818 Spanish forms from cards, starting tasks and errands. Added 35 French form corrections and fixed Spanish final y and -mente stress. A round-trip test checks contiguous spelling, a non-empty transcription and a tip for every mapped sound. 48 unit checks and four browser checks passed, including French liaison, Escape focus return and selecting a Spanish answer only after word inspection. These are broad teaching transcriptions, not an acoustic analysis.

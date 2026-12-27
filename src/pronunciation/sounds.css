@@ -36,3 +36,5 @@
 .sound-actions button+button { background: #edf2ee; color: #184e46; }
 .legacy-lens { position: fixed; z-index: 150; bottom: max(14px, env(safe-area-inset-bottom)); right: 12px; font-size: .8rem; border: 1px solid #bfe4db; box-shadow: 0 2px 12px #0002; }
 .legacy-lens[aria-pressed=true] { background: #f8c972; color: #163235; }
+.sound-parts .pair[data-liaison=true]:not([aria-pressed=true]) { background:#ffefbf; border-color:#d9a652; color:#5a3715 }
+.sound-example { color:#6c5018; font-size:.85rem; background:#fff5d6; border-radius:13px; padding:8px 12px }

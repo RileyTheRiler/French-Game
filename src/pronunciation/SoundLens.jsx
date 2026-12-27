@@ -26,7 +26,7 @@ function textAtPointer(event) {
 
 function Popover({ entry, close, hold, leave }) {
     const box = useRef(null);
-    const { target, word, lang, pinned } = entry;
+    const { target, word, lang, next, pinned } = entry;
     useEffect(() => {
         const element = box.current;
         function place() {
@@ -57,7 +57,7 @@ function Popover({ entry, close, hold, leave }) {
             if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
         }}>
         <button className="sound-close" type="button" aria-label="Close pronunciation" onClick={() => close(true)}><X /></button>
-        <SoundPanel key={word + lang} word={word} lang={lang} />
+        <SoundPanel key={word + lang + next} word={word} lang={lang} next={next} />
     </aside>, document.body);
 }
 
@@ -87,7 +87,7 @@ export default function SoundLens({ lang = 'fr', legacy = false, enabled = false
                 (active && (legacy || target.closest('[lang="fr"], [lang="es"]')) && textAtPointer(event));
             if (!word) return;
             const language = target.closest('[lang]')?.lang?.slice(0, 2);
-            return { target: marked || target, word, lang: ['es', 'fr'].includes(language) ? language : lang };
+            return { target: marked || target, word, next:marked?.dataset.next, lang: ['es', 'fr'].includes(language) ? language : lang };
         }
         function hover(event) {
             if (event.pointerType !== 'mouse' || entry?.pinned) return;

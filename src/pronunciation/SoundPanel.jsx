@@ -3,17 +3,19 @@ import { Volume2, Turtle } from 'lucide-react';
 import { analyzeWord, soundTip } from './analyze';
 import { speak } from '../utils/audio';
 
-export default function SoundPanel({ word, lang }) {
-    const reading = analyzeWord(word, lang);
+export default function SoundPanel({ word, lang, next }) {
+    const reading = analyzeWord(word, lang, next);
     const [active, setActive] = useState(null);
     const [notice, setNotice] = useState('');
     if (!reading) return <p>Choose a word to see its sounds.</p>;
-    const { parts, ipa, notes, source } = reading;
+    const { parts, ipa, link, notes, source } = reading;
     const selected = parts[active];
     function listen(rate) {
         setNotice('');
-        const onError = () => setNotice('Audio unavailable. Enable sound and install a voice for this language.');
-        if (!speak(word, lang === 'es' ? 'es-MX' : 'fr-FR', { rate, onError })) onError();
+        const onError = event => {
+            if (!['canceled','interrupted'].includes(event?.error)) setNotice('Audio unavailable. Enable sound and install a voice for this language.');
+        };
+        if (!speak(link ? word + ' ' + next : word, lang === 'es' ? 'es-MX' : 'fr-FR', { rate, onError })) onError();
     }
     return <div className="sound-panel">
         <div className="sound-heading">
@@ -24,7 +26,7 @@ export default function SoundPanel({ word, lang }) {
             {parts.map((part, i) => part.separator ?
                 <span key={i} aria-hidden="true">{part.letters}</span> :
                 <button key={i} type="button" className={part.sound ? 'pair' : 'pair quiet'}
-                    data-stress={part.stress} aria-pressed={i === active}
+                    data-stress={part.stress} data-liaison={part.link} aria-pressed={i === active}
                     onPointerEnter={e => { if (e.pointerType === 'mouse') setActive(i); }}
                     onFocus={() => setActive(i)} onClick={() => setActive(i)}>
                     <b lang={lang}>{part.letters}</b>
@@ -40,12 +42,13 @@ export default function SoundPanel({ word, lang }) {
                     ? 'The underline marks the stressed vowel. The ˈ sign comes before the stressed syllable.'
                     : 'Letters in the same box work together.'}</p>}
         </div>
+        {link && <p className="sound-example">In <strong lang="fr">{word} {next}</strong>, a liaison joins the words with <span className="ipa">/{link.sound}/</span>. Listen for the link.</p>}
         <div className="sound-actions">
             <button type="button" onClick={() => listen(0.92)}><Volume2 size={17} /> Listen</button>
             <button type="button" onClick={() => listen(0.6)}><Turtle size={17} /> Slowly</button>
         </div>
         {notice && <p role="status">{notice}</p>}
         {notes.map(note => <p key={note}>{note}</p>)}
-        <small>{source} · {lang === 'es' ? 'Latin American Spanish' : 'France, spoken alone'} · IPA</small>
+        <small>{source} · {lang === 'es' ? 'Latin American Spanish' : link ? 'France, linked pronunciation' : 'France, spoken alone'} · IPA</small>
     </div>;
 }

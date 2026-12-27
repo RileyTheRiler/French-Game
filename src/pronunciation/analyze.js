@@ -1,4 +1,4 @@
-import { french } from './french';
+import { french, liaison } from './french';
 import { spanish } from './spanish';
 
 export const wordPattern = /\p{L}+(?:[’'‐‑-]\p{L}+)*/gu;
@@ -31,7 +31,7 @@ export function soundTip(sound) {
     return sounds[sound] ?? 'Listen to the word and compare this sound with its neighbours.';
 }
 
-export function analyzeWord(input, lang) {
+export function analyzeWord(input, lang, next) {
     const word = input.normalize('NFC').match(wordPattern)?.[0];
     if (!word || word.length > 80) return null;
     const parts = [];
@@ -40,32 +40,34 @@ export function analyzeWord(input, lang) {
     let source;
     let approximate = false;
     let offset = 0;
-    for (const piece of segments) {
+    for (const [i, piece] of segments.entries()) {
         const lower = piece.toLowerCase();
         if (!/\p{L}/u.test(lower)) {
             parts.push({ letters: piece, separator: true, sound: '' });
             offset += piece.length;
             continue;
         }
-        const reading = lang === 'es' ? spanish(lower) : french(lower);
-        source = reading.source;
+        const reading = lang === 'es' ? spanish(lower) : french(lower, segments[i-2]?.toLowerCase(), segments[i+2]?.toLowerCase());
+        if (source !== 'French word form') source = reading.source;
         approximate ||= Boolean(reading.approximate);
         for (const part of reading.parts) {
             const letters = word.slice(offset, offset + part.letters.length);
             offset += letters.length;
             parts.push({ ...part, letters, sounds: splitSounds(part.sound) });
         }
-        if (lang === 'fr' && lower === 'est') notes.push('As a verb, est is /ɛ/. The compass direction east is /ɛst/.');
+        if (lang === 'fr' && lower === 'est' && segments.length===1) notes.push('As a verb, est is /ɛ/. The compass direction east is /ɛst/.');
         else if (lang === 'fr' && lower === 'plus') notes.push('Plus may also be /plys/ or /plyz/ depending on meaning and the next sound.');
-        else if (reading.variants?.length && !['chat', 'un'].includes(lower)) {
+        else if (reading.variants?.length && !['chat', 'un', 'convient', 'fait', 'suis'].includes(lower)) {
             notes.push('Other readings in context include ' + reading.variants.map(v => '/' + v + '/').join(', ') + '.');
         }
     }
+    const link = lang === 'fr' && liaison(word, next, parts);
     if (lang === 'es') {
+        if (parts.some(p=>p.secondary)) notes.push('An adverb in -mente can carry two stresses. The mark ˌ indicates secondary stress.');
         if (parts.some(p => ['qu', 'gu'].includes(p.letters.toLowerCase()))) notes.push('In qu and gu before e or i, the u is silent. A diaeresis in gü makes it audible.');
         if (parts.some(p => p.sound === 's' && /[cz]/i.test(p.letters))) notes.push('Most of Spain uses /θ/ for this spelling. Here it sounds like /s/.');
         if (/ll/i.test(word)) notes.push('This model uses the same sound for ll and consonant y. Regional accents vary.');
-    } else if (parts.at(-1)?.sound === '') notes.push('A final letter can be silent here but heard before a vowel in a liaison.');
-    const ipa = parts.map(part => (part.accent ? 'ˈ' : '') + part.sound).join('');
-    return { word, parts, ipa, notes, source: approximate ? 'Spelling estimate' : source, approximate };
+    } else if (parts.at(-1)?.sound === '') notes.push('The grey ending is silent in this reading.');
+    const ipa = parts.map(part => (part.secondary ? 'ˌ' : part.accent ? 'ˈ' : '') + part.sound).join('');
+    return { word, parts, ipa, link, notes, source: approximate ? 'Spelling estimate' : source, approximate };
 }

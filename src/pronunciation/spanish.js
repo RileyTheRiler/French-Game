@@ -7,7 +7,7 @@ const sounds = {
     j: 'x', l: 'l', m: 'm', n: 'n', ñ: 'ɲ', p: 'p', r: 'ɾ', s: 's', t: 't',
     w: 'w', x: 'ks', y: 'ʝ', z: 's', ch: 't͡ʃ', ll: 'ʝ', rr: 'r', qu: 'k', gu: 'g',
 };
-const weak = letter => /^[iuü]$/.test(letter);
+const weak = letter => /^[iuüy]$/.test(letter);
 const accent = letter => /^[áéíóú]$/.test(letter);
 const vowel = part => /^[aeiou]$/.test(part.sound);
 
@@ -69,6 +69,14 @@ export function spanish(word) {
         parts.push({ letters, sound });
         i += letters.length;
     }
-    markStress(parts, word);
+    // The adjectival base of an adverb in -mente keeps its stress.
+    if (/(?:a|e|l|r|z|s)mente$/.test(word) && word.length>7) {
+        const base = parts.slice(0,-5);
+        const suffix = parts.slice(-5);
+        markStress(base, word.slice(0,-5));
+        markStress(suffix, 'mente');
+        const start = base.find(p=>p.accent) ?? base[0];
+        start.secondary = true;
+    } else markStress(parts, word);
     return { parts, source: 'Spanish spelling rules' };
 }

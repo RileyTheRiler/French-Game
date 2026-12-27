@@ -25,3 +25,7 @@ A placement check samples each band in order with different tasks from the lesso
 ## Growth and movement
 
 Age is a fictional character arc, not a cognitive model or an age estimate of a learner. Early pointing precedes requests, then everyday routines, plans, negotiation, register, and implied meaning. The street limits travel by the furthest unlocked stage. Free practice exposes all bands. Five distinct first words open the door. Later stages count situations with four different independent successes, including both a productive task and a conversation or story. Unlocks never regress. The starting check is an informal entry decision, not a CEFR certification. No real age or location is collected.
+
+### Connected speech
+
+The sound inspector uses a conservative list of common French liaison contexts, such as ‘les amis’ and ‘vous avez’, in adjacent, unpunctuated words. The linked example is played as a unit. Other words show an isolated reading and can have variants. The Spanish guide uses seseo and yeísmo, distinguishing stress and silent letters. It maps phonemes rather than every context-sensitive sound, such as a softened b between vowels.

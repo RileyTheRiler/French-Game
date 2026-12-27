@@ -1,0 +1,51 @@
+import { describe, expect, it } from 'vitest';
+import { courses, placementCards } from '../learning/course';
+import { errands } from '../learning/data/errands';
+import { analyzeWord, wordPattern, soundTip } from './analyze';
+
+describe('in-course sound coverage', () => {
+    for (const [lang, course] of Object.entries(courses)) {
+        it(lang + ' retains every spelling and maps every course word',()=>{
+            const checks = Array.from({length:6},(_,i)=>placementCards(lang,i)).flat();
+            const text = [...course.first,...course.bank,...checks].flatMap(card=>[
+                card.text, ...((card.targetOptions ? card.options : []) ?? []),
+                ...(!card.options || card.targetOptions ? [card.answer,...(card.also??[])] : []),
+                ...(card.paths?.flatMap(path=>path.slice(0,2)) ?? [])
+            ]);
+            text.push(...errands.flatMap(task=>task[lang]));
+            const words = new Set(text.filter(Boolean).flatMap(line=>line.normalize('NFC').match(wordPattern) ?? []));
+            const issues = [];
+            for (const word of words) {
+                const { ipa, parts, approximate } = analyzeWord(word,lang);
+                if (approximate || !ipa || parts.map(p=>p.letters).join('')!==word ||
+                    parts.some(p=>p.sounds?.some(s=>soundTip(s).startsWith('Listen to the word')))) issues.push(word);
+            }
+            expect(words.size).toBeGreaterThan(1700);
+            expect(issues).toEqual([]);
+        });
+    }
+    it.each([
+        ['fr','s’est-il','sɛtil'], ['fr','est-ce','ɛs'], ['fr','faut-il','fotil'],
+        ['fr','dix-neuf','diznœf'], ['fr','peut-être','pøtɛtʁ'], ['fr','faisons','fəzɔ̃'],
+        ['fr','fassent','fas'], ['fr','souviennent','suvjɛn'], ['fr','Lyon','ljɔ̃'],
+        ['es','estoy','esˈtoi'], ['es','voy','boi'], ['es','hoy','oi'], ['es','hay','ai'],
+        ['es','prácticamente','ˌpɾaktikaˈmente']
+    ])('%s · %s → /%s/',(lang,word,ipa)=>{
+        expect(analyzeWord(word,lang).ipa).toBe(ipa);
+    });
+    it.each([
+        ['les','amis','lez','z'],['elles','ont','ɛlz','z'],['vous','aimez','vuz','z'],
+        ['deux','heures','døz','z'],['un','ami','œ̃n','n'],['son','école','sɔ̃n','n']
+    ])('marks common obligatory liaison in %s %s',(word,next,ipa,sound)=>{
+        const result=analyzeWord(word,'fr',next);
+        expect(result.ipa).toBe(ipa);
+        expect(result.link.sound).toBe(sound);
+        expect(result.parts.map(p=>p.letters).join('')).toBe(word);
+        expect(analyzeWord(word,'fr').link).toBeFalsy();
+    });
+    it('leaves aspirated h, protected vowels and optional liaisons alone',()=>{
+        for (const [word,next] of [['les','héros'],['les','onze'],['et','elle'],['enfants','adorables']]) {
+            expect(analyzeWord(word,'fr',next).link).toBeFalsy();
+        }
+    });
+});

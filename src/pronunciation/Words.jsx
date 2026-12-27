@@ -9,12 +9,15 @@ export default function Words({ children, lang = 'fr', interactive = true }) {
     const Tag = interactive ? 'button' : 'span';
     const tokens = [];
     let end = 0;
-    for (const match of children.matchAll(wordPattern)) {
+    const matches = [...children.matchAll(wordPattern)];
+    for (const [i, match] of matches.entries()) {
+        const next = matches[i+1];
+        const neighbour = next && /^\s+$/u.test(children.slice(match.index + match[0].length, next.index)) ? next[0] : undefined;
         const word = match[0];
         tokens.push(<Fragment key={match.index}>
             {children.slice(end, match.index)}
             <Tag type={interactive ? 'button' : undefined} className="sound-word" lang={lang}
-                data-pronounce={word} aria-haspopup={interactive ? 'dialog' : undefined}>{word}</Tag>
+                data-pronounce={word} data-next={neighbour} aria-haspopup={interactive ? 'dialog' : undefined}>{word}</Tag>
         </Fragment>);
         end = match.index + word.length;
     }
