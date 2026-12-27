@@ -1,0 +1,37 @@
+import { initialProfile, levels, languages } from './model';
+
+export const profileKey = lang => 'lingolift.v1.' + lang;
+export const activeKey = 'lingolift.language';
+
+export function validProfile(value) {
+    const object = obj => obj && typeof obj === 'object' && !Array.isArray(obj);
+    const finite = n => Number.isFinite(n) && n >= 0;
+    return object(value) && value.version === 1 && levels.includes(value.level) &&
+        Number.isInteger(value.highest) && value.highest >= 0 && value.highest <= 6 &&
+        finite(value.position) && object(value.records) && Object.values(value.records).every(entry =>
+            object(entry) && finite(entry.srs?.dueDate) && finite(entry.attempts) && finite(entry.misses) &&
+            finite(entry.correct) && finite(entry.streak)) &&
+        Array.isArray(value.recent) && value.recent.every(entry => object(entry) && levels.includes(entry.level) ||
+            object(entry) && entry.level === 'First words') &&
+        Array.isArray(value.saved) && object(value.completed) && object(value.journeys) && object(value.visits);
+}
+
+export function loadProfile(lang) {
+    try {
+        const raw = localStorage.getItem(profileKey(lang));
+        if (raw === null) return { profile: initialProfile() };
+        const profile = JSON.parse(raw);
+        if (validProfile(profile)) return { profile };
+        throw new Error('Invalid save');
+    } catch {
+        return { profile: initialProfile(), blocked: true, error: 'Your previous save could not be read. It has been preserved. New progress is temporary.' };
+    }
+}
+
+export function activeLanguage() {
+    try {
+        const lang = localStorage.getItem(activeKey);
+        if (Object.hasOwn(languages, lang)) return lang;
+    } catch { /* The session remains usable without persistent storage. */ }
+    return 'fr';
+}

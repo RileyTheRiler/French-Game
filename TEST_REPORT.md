@@ -23,3 +23,7 @@ The French generator tests pass across all 30 templates (86 variants), three-way
 
 GitHub deployment 8880097345 reports a successful Vercel preview of recovery commit 5fa6296. The environment proxy returned CONNECT 403 for direct Vercel requests. The local production build passed. All 75 unit and component tests passed including 25 pronunciation tests. A keyboard test caught the old review card intercepting Enter and prompted an event handling correction.
 Playwright then verified hover, click, Escape dismissal and Enter without flipping the active card.
+
+## Learning model
+
+Seven model tests passed for separate browser keys, preservation of old progress, placement, unique evidence, intervals and retries, mixed difficulty, and accent-aware feedback.

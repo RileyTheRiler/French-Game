@@ -133,7 +133,7 @@ export const calculateNextReview = (previousState, grade, options = {}) => {
         interval,
         repetition,
         ef,
-        dueDate: Date.now() + interval * DAY_MS
+        dueDate: (options.now ?? Date.now()) + interval * DAY_MS
     };
 };
 
