@@ -3,10 +3,10 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { button } from './helpers';
-import { contrasts } from '../src/learning/data/contrasts';
+import { contrasts, contrastPrompt } from '../src/learning/data/contrasts';
 
-for (const [lang,focus] of [['fr','s_z'],['es','stress']]) {
-    test('identify '+lang+' model audio, compare spellings and finish the round', async ({page})=>{
+for (const [lang,focus] of [['fr','s_z'],['es','stress'],['es','k_g']]) {
+    test('identify '+lang+' '+focus+' model audio, compare spellings and finish the round', async ({page})=>{
         const catalog=JSON.parse(readFileSync('src/learning/data/'+lang+'-speech.json','utf8'));
         const group=contrasts[lang].find(g=>g.id===focus);
         if(lang==='es') await page.setViewportSize({width:350,height:730});
@@ -21,6 +21,7 @@ for (const [lang,focus] of [['fr','s_z'],['es','stress']]) {
         },lang);
         await page.goto('/sounds/practice?focus='+focus);
         await expect(page.getByLabel('Sound pattern')).toHaveValue(focus);
+        if (group.cue) await expect(page.locator('.contrast-round')).toContainText(group.cue);
         const words=page.locator('.contrast-option .sound-word');
         for(let i=0;i<group.pairs.length;i++) {
             await expect(page.locator('.contrast-option').first()).toBeDisabled();
@@ -29,7 +30,7 @@ for (const [lang,focus] of [['fr','s_z'],['es','stress']]) {
             const heard=Buffer.from(await page.evaluate(()=>window.heard));
             const options=await words.allTextContents();
             const answer=options.find(word=>{
-                const [file,start,length]=catalog.clips[word];
+                const [file,start,length]=catalog.clips[contrastPrompt(group,word).toLowerCase()];
                 const data=readFileSync('public/speech/'+catalog.files[file]);
                 return data.subarray(start,start+length).equals(heard);
             });
@@ -43,7 +44,7 @@ for (const [lang,focus] of [['fr','s_z'],['es','stress']]) {
             }
             await page.locator('.contrast-option').nth(options.indexOf(answer)).click();
             await expect(page.locator('.contrast-answer')).toContainText('You got it');
-            const focusLetters = lang==='fr' ? answer.match(/ss?/)[0] :
+            const focusLetters = lang==='fr' ? answer.match(/ss?/)[0] : focus==='k_g' ? answer[0] :
                 (answer.match(/[áéíóú]/)??answer.match(/[aeiou]/))[0];
             await expect(page.locator('.contrast-example[data-target=true] mark')).toHaveText(focusLetters);
             await expect(page.locator('.contrast-example .sound-word')).toHaveText(options);

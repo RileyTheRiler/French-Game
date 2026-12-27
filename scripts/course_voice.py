@@ -1,0 +1,136 @@
+"""Generate French and Spanish teaching examples entirely offline. See docs/SPEECH.md."""
+import json
+import re
+from pathlib import Path
+
+import numpy as np
+import onnx
+import onnxruntime as ort
+from piper.config import PiperConfig
+from piper.voice import PiperVoice
+
+
+class CourseVoice:
+    """Synthesize a teaching clip with the language and pace used in the course."""
+
+    def __init__(self, model_path: Path, lang: str):
+        ort.disable_telemetry_events()
+        config = PiperConfig.from_dict(json.loads(Path(str(model_path) + ".json").read_text()))
+        self.lang = lang
+        config.espeak_voice = "es-419" if lang == "es" else "fr"
+        self.length_scale = 1.12 if lang == "es" else 1.09
+        self.lead = 0.026 if lang == "es" else 0.036
+        self.rate = config.sample_rate
+
+        # Very short utterances can lose their first sound at a cold start.
+        # Give the speaker a short lead-in, then remove it. Expose the Piper
+        # duration prediction in memory so the cut follows the actual pause
+        # in each take. Model weights and files are left untouched.
+        model = onnx.load(model_path)
+        duration, = [n.output[0] for n in model.graph.node if n.op_type == "Ceil"]
+        model.graph.output.append(
+            onnx.helper.make_tensor_value_info(duration, onnx.TensorProto.FLOAT, [1, 1, None])
+        )
+        opts = ort.SessionOptions()
+        opts.intra_op_num_threads = 1
+        opts.inter_op_num_threads = 1
+        session = ort.InferenceSession(
+            model.SerializeToString(), sess_options=opts, providers=["CPUExecutionProvider"]
+        )
+        self.voice = PiperVoice(session=session, config=config)
+        self.prefix = list("sˈi. " if lang == "es" else "wˈi. ")
+        self.vowel_prefix = list("ˈɛsto ˈes. " if lang == "es" else "lə- mˈo. ")
+
+    def _sentence(self, phonemes, short_vowel):
+        # A longer carrier stabilises very short, vowel-initial utterances.
+        prefix = self.vowel_prefix if short_vowel else self.prefix
+        pace = self.length_scale
+        if short_vowel:
+            pace = 1.23 if self.lang == "es" and len(phonemes) <= 3 else 1.12
+        # Exclude the end-of-utterance symbol, absent between cue and word.
+        boundary = len(self.voice.phonemes_to_ids(prefix)) - 1
+        unknown = set(phonemes).difference(self.voice.config.phoneme_id_map)
+        if unknown:
+            raise ValueError(f"Unknown {self.lang} phonemes: {unknown}")
+        ids = self.voice.phonemes_to_ids(prefix + phonemes)
+        audio, durations = self.voice.session.run(None, {
+            "input": np.array([ids], dtype=np.int64),
+            "input_lengths": np.array([len(ids)], dtype=np.int64),
+            "scales": np.array([0.4, pace, 0.32], dtype=np.float32),
+        })
+        audio = audio.reshape(-1)
+        frames = durations.reshape(-1).astype(int)
+        if len(frames) != len(ids) or len(audio) != frames.sum() * 256:
+            raise ValueError("Unexpected alignment in the speech model")
+        first = max(0, int(frames[:boundary].sum() * 256 - self.rate * self.lead))
+        samples = audio[first:].copy()
+        ramp = min(len(samples), int(self.rate * 0.004))
+        samples[:ramp] *= np.linspace(0, 1, ramp)
+        return samples
+
+    def verify_links(self, pairs):
+        """Check phoneme input at every linked boundary in the French catalog."""
+        for text, sound in pairs:
+            first_sentence, = self.voice.phonemize(text)
+            groups = "".join(french_reading(text, first_sentence)).split()
+            if len(groups) < 2 or not (groups[0].endswith(sound) or groups[1].startswith(sound)):
+                raise ValueError(f"Missing linking /{sound}/ in {text!r}: {groups}")
+
+    def render(self, text):
+        parts = []
+        for sentence in self.voice.phonemize(text):
+            if parts:
+                parts.append(np.zeros(int(self.rate * 0.17), dtype=np.float32))
+            if self.lang == "fr":
+                sentence = french_reading(text, sentence)
+            else:
+                # The x of Oaxaca is /x/, as in México. The foreign spelling
+                # marketing does not follow the usual written stress rule.
+                value = "".join(sentence).replace("ˌoaksˈaka", "ˌoaxˈaka").replace("maɾkˈetiŋ", "mˈaɾketiŋ")
+                sentence = list(value)
+            parts.append(self._sentence(sentence, short_vowel_word(self.lang, text)))
+        if not parts:
+            raise ValueError(f"No audio for {text}")
+        return np.concatenate(parts), self.rate
+
+
+def short_vowel_word(lang, text):
+    if not text.isalpha() or len(text) > 6:
+        return False
+    word = text.lower()
+    if lang == "fr":
+        return word[0] in "aàâæeéèêëiîïoôœuùûüyh" or word in {"rythme", "la"}
+    return word[0] in "aeiouáéíóúh" or word == "y"
+
+
+# The bundled French lexicon can switch to English for a French homograph
+# (dos, rythme) or choose a different sense of a word. Correct the phoneme
+# sequence, leaving the model's phrase breaks and surrounding words intact.
+FR_SOUNDS = {
+    "ɹˈɪθm": "ʁˈitm", "dˈɒs": "dˈo", "mˈɑːkɪtɪŋ": "maʁkətˈiŋ", "dʒˈʊəɹi": "ʒyʁˈi",
+    "stˈeɪkfʁˈit": "stˈɛkfʁˈit", "ˈiːmeɪl": "imˈɛl", "stɹˈɛs": "stʁˈɛs",
+    "nunˈuʁ": "nunˈuʁs", "kɔ̃tʁəzˈɛn": "kɔ̃tʁəsˈɑ̃s", "kɔ̃vˈɛ̃k": "kɔ̃vˈɛ̃",
+    "emanˈɑ̃": "emˈan", "divɛʁʒˈɑ̃": "divˈɛʁʒ", "kɔmˌɑ̃ alˈe": "kɔmˌɑ̃t alˈe",
+}
+FR_SINGLE = {
+    "on y": "ɔ̃n ˈi",
+    "au": "ˈo", "aux": "ˈo", "ou": "ˈu", "rythme": "ʁˈitmə", "la": "lˈa",
+    "as": "ˈa", "vis": "vˈi", "y": "ˈi", "fils": "fˈis", "pays": "peˈi",
+    "quai": "kˈɛ", "ces": "sˈe", "mon": "mˈɔ̃", "tous": "tˈus",
+    "peuvent": "pˈœv", "jeune": "ʒˈœn", "euh": "ˈø", "votre": "vˈɔtʁ",
+    "rose": "ʁˈoz", "chose": "ʃˈoz", "notre": "nˈɔtʁ", "plaisir": "plezˈiʁ",
+    "bol": "bˈɔl", "vol": "vˈɔl", "dessert": "desˈɛʁ", "presque": "pʁˈɛsk",
+    "expérimentions": "ɛkspeʁimɑ̃tjˈɔ̃",
+}
+
+
+def french_reading(text, phonemes):
+    if text.lower() in FR_SINGLE:
+        return list(FR_SINGLE[text.lower()])
+    value = "".join(phonemes)
+    for source, target in FR_SOUNDS.items():
+        value = value.replace(source, target)
+    # A sentence-final plus can be affirmative or negative in this course.
+    if re.search(r"(en plus|un peu plus|éclaire plus|dites-m'en plus)\b", text, flags=re.I):
+        value = re.sub(r"plˈy(?=[.,!])", "plˈys", value)
+    return list(value)

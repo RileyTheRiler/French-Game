@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Check, Ear, Headphones, Mic, RotateCcw, Turtle, Volume2 } from 'lucide-react';
-import { contrasts } from '../learning/data/contrasts';
+import { contrasts, contrastPrompt } from '../learning/data/contrasts';
 import { normalize, shuffle } from '../learning/model';
 import { playExample, stopExample } from '../learning/courseAudio';
 import { useTranscript } from '../hooks/useTranscript';
@@ -77,13 +77,14 @@ function Pair({ lang, group, question, advance, last, index }) {
 
     function play(word,slow=false) {
         setError(false);
-        playExample(word,lang,{
+        playExample(contrastPrompt(group,word),lang,{
             rate:slow ? .62 : .92, onStart:()=>setPlayed(true), onError:()=>setError(true)
         });
     }
 
     return <>
         <h2 ref={heading} tabIndex={-1}>Which word do you hear?</h2>
+        {group.cue && <p className="ll-subtle">Listen for the word after <Words lang={lang}>{group.cue}</Words> (“{group.cueMeaning}”).</p>}
         <div className="contrast-players ll-row">
             <button type="button" className="ll-btn" onClick={()=>play(target.word)}>
                 <Headphones size={20}/>{played?'Hear again':'Hear the word'}

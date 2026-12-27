@@ -1,24 +1,25 @@
 LingoLift speech credits
 
-The lesson text is original. Audio was synthesised offline with the medium
-Piper voices fr_FR-siwis and es_MX-ald, via sherpa-onnx. The supplied clips
-are synthetic readings of the lessons. The application does not distribute
-the model weights, original recordings or training data.
+The clips are synthetic readings of original lessons. We used the Piper
+fr_FR-siwis-medium and es_ES-davefx-medium voices locally with ONNX Runtime.
+The app does not distribute the model weights, source recordings or training
+data. We adjusted the phonetic readings, timing, silence, peak level and
+encoding for practice. No endorsement is implied.
 
-French (France)
+French
 SIWIS French Speech Synthesis Database, University of Edinburgh DataShare.
 https://datashare.is.ed.ac.uk/handle/10283/2353
 The model card lists Creative Commons Attribution 4.0 International.
 https://creativecommons.org/licenses/by/4.0/
-The voice is used to generate new readings. Timing, silence, peak level and
-encoding were adjusted for practice. No endorsement is implied.
 
-Spanish (Mexico)
-Ald Mexican Spanish Speech Dataset, rmcpantoja.
-https://huggingface.co/datasets/rmcpantoja/Ald_Mexican_Spanish_speech_dataset
-The model card lists the Unlicense.
-https://unlicense.org/
+Spanish
+davefx, Spanish voice dataset, Nabu Casa voice datasets.
+https://github.com/NabuCasa/voice-datasets
+The model card lists CC0.
+https://creativecommons.org/publicdomain/zero/1.0/
+The base voice was trained in Spain. We supplied Latin American Spanish
+phonemes for these lessons. Regional pronunciations vary.
 
 Model cards accompanied the releases at
 https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models
-The two model archives are listed in the project documentation.
+The two archive identifiers are listed in the project documentation.

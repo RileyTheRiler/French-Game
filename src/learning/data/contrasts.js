@@ -35,7 +35,7 @@ export const contrasts = {
         },
         {
             id:'k_g', sounds:['k','g'], title:'C and g',
-            description:'Start both sounds with the back of your tongue raised. Turn on your voice for /g/. The c before a, o or u sounds like /k/.',
+            description:'Listen for the last word. The c before a, o or u sounds like /k/. For /g/, turn on your voice. In connected speech the g may sound softer.',
             pairs:[
                 ['casa','house','gasa','gauze'],
                 ['cama','bed','gama','range'],
@@ -71,7 +71,19 @@ export const contrasts = {
                 ['canto','I sing','cantó','he sang']
             ]
         }
-    ]
+    ].map(group => ({
+        // Keep both words in the same carrier phrase. The extra context
+        // makes very short vowels and voiced consonants easier to hear.
+        ...group, cue:'La palabra es', cueMeaning:'The word is'
+    }))
 };
 
 export const contrastWords = lang => contrasts[lang].flatMap(group => group.pairs.flatMap(([a,,b]) => [a,b]));
+
+export const contrastPrompt = (group, word) => group.cue ? group.cue + ' ' + word + '.' : word;
+export function contrastPhrases(lang) {
+    return contrasts[lang].filter(group=>group.cue).flatMap(group=>[
+        group.cue,
+        ...group.pairs.flatMap(([a,,b])=>[contrastPrompt(group,a), contrastPrompt(group,b)])
+    ]);
+}

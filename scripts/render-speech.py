@@ -6,7 +6,6 @@ import time
 from pathlib import Path
 import numpy as np
 import lameenc
-import sherpa_onnx
 
 parser = argparse.ArgumentParser()
 parser.add_argument("path", type=Path, help="Local directory with the extracted models and catalogs")
@@ -15,44 +14,32 @@ parser.add_argument("--limit", type=int)
 parser.add_argument("--pack", action="store_true")
 args = parser.parse_args()
 root, lang = args.path, args.language
-cache = root / "clips" / lang
+cache = root / "clips" / ("es-davefx-latam-2" if lang == "es" else "fr-siwis-3")
 cache.mkdir(exist_ok=True, parents=True)
 lines = json.loads((root / (lang + ".json")).read_text())[:args.limit]
-model_name = {"fr": "fr_FR-siwis-medium", "es": "es_MX-ald-medium"}[lang]
-
-# Standalone spellings have several possible dictionary readings.
-# A homophone disambiguates a few very short words without giving the
-# synthesizer punctuation or pronunciation instructions to read out.
-homophones = {"fr": {"est": "ait", "as": "a", "vis": "vie", "ai": "é", "es": "ait",
-                     "suis": "suis", "fait": "fais", "ces": "ses", "et": "é", "un": "un"},
-              "es": {"a": "ah", "y": "i", "o": "oh"}}
-
-
-def spoken(text):
-    return homophones[lang].get(text.lower(), text)
+model_name = {"fr": "fr_FR-siwis-medium", "es": "es_ES-davefx-medium"}[lang]
 
 
 def cache_path(text):
-    return cache / (hashlib.sha256(spoken(text).encode()).hexdigest() + ".mp3")
+    return cache / (hashlib.sha256(text.encode()).hexdigest() + ".mp3")
+
+
+def make_voice(model_dir):
+    from course_voice import CourseVoice
+    voice = CourseVoice(model_dir / (model_name + ".onnx"), lang)
+    if lang == "fr":
+        voice.verify_links(json.loads((root / "fr-links.json").read_text()))
+    return voice.render
 
 
 def render():
-    model_dir = root / ("vits-piper-" + model_name)
-    vits = sherpa_onnx.OfflineTtsVitsModelConfig(
-        model=str(model_dir / (model_name + ".onnx")), tokens=str(model_dir / "tokens.txt"),
-        data_dir=str(model_dir / "espeak-ng-data"), noise_scale=0.45, noise_scale_w=0.5)
-    config = sherpa_onnx.OfflineTtsConfig(
-        model=sherpa_onnx.OfflineTtsModelConfig(vits=vits, num_threads=1), max_num_sentences=1)
-    engine = sherpa_onnx.OfflineTts(config)
+    generate = make_voice(root / ("vits-piper-" + model_name))
     start = time.time()
     for index, text in enumerate(lines):
         target = cache_path(text)
         if target.exists():
             continue
-        value = spoken(text)
-        result = engine.generate(value, sid=0, speed=0.96 if lang=="fr" else 0.94)
-        samples = np.array(result.samples, dtype=np.float32)
-        rate = result.sample_rate
+        samples, rate = generate(text)
         if not samples.size or not np.all(np.isfinite(samples)) or np.max(np.abs(samples)) < 0.01:
             print("Skipped empty clip",text,flush=True)
             continue
