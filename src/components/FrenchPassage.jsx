@@ -59,7 +59,7 @@ export function FrenchPassage({ content, speaker }) {
     );
 }
 
-export function FrenchQuestion({ quiz, questionInFrench = true, onContinue, nextLabel = 'Continue' }) {
+export function FrenchQuestion({ quiz, questionInFrench = true, evidence, onContinue, nextLabel = 'Continue' }) {
     const [selected, setSelected] = useState(null);
     const [retried, setRetried] = useState(false);
     const feedback = useRef(null);
@@ -127,6 +127,24 @@ export function FrenchQuestion({ quiz, questionInFrench = true, onContinue, next
                         <p className="text-slate-200">
                             {quiz.feedback ? quiz.feedback[correct ? 'correct' : 'incorrect'] : quiz.clue}
                         </p>
+                        {evidence && (
+                            <div className="mt-3 rounded-xl p-3 bg-slate-900 flex items-center gap-3 justify-between">
+                                <div>
+                                    <span className="text-xs font-bold text-cyan-200">
+                                        Listen again · line {evidence.id}
+                                    </span>
+                                    {correct && (
+                                        <>
+                                            <p className="font-semibold">
+                                                <Words>{evidence.french}</Words>
+                                            </p>
+                                            <p className="text-sm text-slate-300">{evidence.english}</p>
+                                        </>
+                                    )}
+                                </div>
+                                <FrenchAudioButton text={evidence.french} label="Replay evidence" />
+                            </div>
+                        )}
                     </div>
                     {correct ? (
                         <Button className="w-full" onClick={() => onContinue(!retried)}>

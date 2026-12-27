@@ -36,6 +36,10 @@ function Popover({ entry, close, hold, leave, move }) {
     const { target, word, lang, next, pinned } = entry;
     const line = neighbours(target);
     useEffect(() => {
+        // A moving caption must stay in place while the learner inspects it.
+        target.dispatchEvent(new Event('lingolift:inspect', { bubbles: true }));
+    }, [target]);
+    useEffect(() => {
         const element = box.current;
         function place() {
             if (!target.isConnected) return close();

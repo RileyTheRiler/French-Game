@@ -413,7 +413,7 @@ const MainMenu = () => {
         {
             id: 'videoImmersion',
             title: 'Video Immersion',
-            description: 'Watch authentic content with dual subtitles',
+            description: 'Watch illustrated conversations with bilingual captions',
             icon: Play,
             color: 'text-rose-400',
             borderColor: 'border-l-rose-500',
@@ -503,7 +503,7 @@ const MainMenu = () => {
         {
             id: 'mediaCenter',
             title: 'Media Center',
-            description: 'Native clips & comprehension quizzes',
+            description: 'Listen to short scenes and check your understanding',
             icon: Play,
             color: 'text-amber-400',
             borderColor: 'border-l-amber-500',

@@ -1,186 +1,179 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Play, Pause, RotateCcw, Volume2, Settings, Subtitles, Zap } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { Pause, Play, RotateCcw, SkipBack, SkipForward, Repeat1, ArrowRight, AudioLines } from 'lucide-react';
+import Words from '../../pronunciation/Words';
+import { clockTime } from '../../learning/sceneAudio';
+import FrenchAudioButton from '../FrenchAudioButton';
 import { Button } from '../ui/Button';
-import { Card } from '../ui/Card';
-import { Badge } from '../ui/Badge';
+import SubtitleOverlay from '../VideoImmersion/SubtitleOverlay';
+import useScenePlayer from '../VideoImmersion/useScenePlayer';
+import Stage from '../VideoImmersion/Stage';
+import '../VideoImmersion/scenes.css';
 
-const MediaPlayer = ({ clip, onQuizStart }) => {
-    const [isPlaying, setIsPlaying] = useState(false);
-    const [currentTime, setCurrentTime] = useState(0);
-    const [playbackSpeed, setPlaybackSpeed] = useState(1.0);
-    const [showSubtitles, setShowSubtitles] = useState(true);
-    const [subMode, setSubMode] = useState('bilingual'); // french, english, bilingual
-
-    const containerRef = useRef(null);
-    const timerRef = useRef(null);
-
-    // Mock video playback
+export default function MediaPlayer({ clip, onQuizStart, retry }) {
+    const {
+        audio,
+        ready,
+        problem,
+        line,
+        playing,
+        speed,
+        seconds,
+        duration,
+        seek,
+        changeSpeed,
+        goTo,
+        play,
+        toggle
+    } = useScenePlayer(clip);
+    const [captions, setCaptions] = useState('both');
+    const title = useRef(null);
     useEffect(() => {
-        if (isPlaying) {
-            timerRef.current = setInterval(() => {
-                setCurrentTime(prev => {
-                    if (prev >= clip.duration) {
-                        setIsPlaying(false);
-                        return clip.duration;
-                    }
-                    return prev + (0.1 * playbackSpeed);
-                });
-            }, 100);
-        } else {
-            clearInterval(timerRef.current);
-        }
-        return () => clearInterval(timerRef.current);
-    }, [isPlaying, clip.duration, playbackSpeed]);
-
-    const currentSub = clip.transcript.findLast(t => t.time <= currentTime) || clip.transcript[0];
-
-    const formatTime = (time) => {
-        const mins = Math.floor(time / 60);
-        const secs = Math.floor(time % 60);
-        return `${mins}:${secs.toString().padStart(2, '0')}`;
-    };
-
+        title.current.focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+    }, []);
+    const turn = clip.transcript[line];
+    const controls = [
+        ['Start over', RotateCcw, () => goTo(0), false],
+        ['Previous line', SkipBack, () => goTo(line - 1), line === 0],
+        [playing ? 'Pause scene' : 'Play scene', playing ? Pause : Play, toggle, !ready],
+        ['Next line', SkipForward, () => goTo(line + 1), line === clip.transcript.length - 1],
+        ['Replay this line', Repeat1, () => play(line), !ready]
+    ];
     return (
-        <div className="space-y-6" ref={containerRef}>
-            {/* Video Area (Mock) */}
-            <Card className="relative aspect-video overflow-hidden bg-black border-slate-700 shadow-2xl">
-                {/* Mock Visuals */}
-                <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-indigo-900/20 to-slate-900">
-                    <motion.div
-                        animate={{
-                            scale: isPlaying ? [1, 1.02, 1] : 1,
-                            opacity: isPlaying ? 0.8 : 0.4
-                        }}
-                        transition={{ duration: 2, repeat: Infinity }}
-                    >
-                        <Zap size={120} className="text-indigo-500/30" />
-                    </motion.div>
-                </div>
-
-                {/* Subtitle Overlay */}
-                {showSubtitles && (
-                    <div className="absolute bottom-16 left-0 right-0 p-6 flex flex-col items-center justify-center text-center">
-                        <motion.div
-                            key={currentSub?.time}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="space-y-2"
-                        >
-                            {(subMode === 'french' || subMode === 'bilingual') && (
-                                <p className="text-2xl md:text-3xl font-bold text-white drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)] bg-black/40 px-4 py-1 rounded-lg">
-                                    {currentSub?.french}
-                                </p>
-                            )}
-                            {(subMode === 'english' || subMode === 'bilingual') && (
-                                <p className="text-lg md:text-xl text-slate-300 drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)] bg-black/40 px-4 py-1 rounded-lg inline-block">
-                                    {currentSub?.english}
-                                </p>
-                            )}
-                        </motion.div>
-                    </div>
-                )}
-
-                {/* Video Controls Overlay */}
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4">
-                    {/* Progress Bar */}
-                    <div className="w-full h-1 bg-slate-700 rounded-full mb-4 cursor-pointer relative">
-                        <div
-                            className="absolute top-0 left-0 h-full bg-indigo-500"
-                            style={{ width: `${(currentTime / clip.duration) * 100}%` }}
-                        />
-                    </div>
-
-                    <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-4">
-                            <Button
-                                variant="ghost"
-                                size="sm"
-                                onClick={() => setIsPlaying(!isPlaying)}
-                                className="text-white hover:bg-white/10"
-                            >
-                                {isPlaying ? <Pause size={20} /> : <Play size={20} />}
-                            </Button>
-                            <Button
-                                variant="ghost"
-                                size="sm"
-                                onClick={() => setCurrentTime(0)}
-                                className="text-white hover:bg-white/10"
-                            >
-                                <RotateCcw size={18} />
-                            </Button>
-                            <span className="text-xs text-slate-300 font-mono">
-                                {formatTime(currentTime)} / {formatTime(clip.duration)}
-                            </span>
-                        </div>
-
-                        <div className="flex items-center gap-2">
-                            <Button
-                                variant="ghost"
-                                size="sm"
-                                onClick={() => setPlaybackSpeed(s => s === 1 ? 0.75 : s === 0.75 ? 1.25 : 1)}
-                                className="text-xs font-bold text-white hover:bg-white/10"
-                            >
-                                {playbackSpeed}x
-                            </Button>
-                            <Button
-                                variant="ghost"
-                                size="sm"
-                                onClick={() => setShowSubtitles(!showSubtitles)}
-                                className={`text-white hover:bg-white/10 ${!showSubtitles ? 'opacity-50' : ''}`}
-                            >
-                                <Subtitles size={20} />
-                            </Button>
-                        </div>
-                    </div>
-                </div>
-            </Card>
-
-            {/* Info and Actions */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div className="lg:col-span-2 space-y-4">
-                    <div className="flex items-center gap-2">
-                        <Badge variant="primary">{clip.difficulty}</Badge>
-                        <Badge variant="outline">{clip.category}</Badge>
-                    </div>
-                    <h2 className="text-2xl font-bold text-white">{clip.title}</h2>
-                    <p className="text-slate-400">{clip.titleEn}</p>
-
-                    <div className="flex flex-wrap gap-2 mt-4">
-                        {clip.vocabularyHighlights.map(word => (
-                            <Badge
-                                key={word}
-                                variant="ghost"
-                                className="bg-indigo-500/10 text-indigo-300 hover:bg-indigo-500/20 cursor-pointer"
-                            >
-                                <Volume2 size={12} className="mr-1" />
-                                {word}
-                            </Badge>
-                        ))}
-                    </div>
-                </div>
-
+        <div data-explicit-words className="scene-player">
+            <h2 tabIndex={-1} ref={title} className="scene-title">
+                <Words>{clip.titleFr}</Words>
+            </h2>
+            <p className="scene-goal">{clip.goal}</p>
+            <div className="scene-layout">
                 <div>
-                    <Card className="p-6 bg-slate-800/60 border-indigo-500/30">
-                        <h3 className="font-bold text-white mb-2">Comprehension Quiz</h3>
-                        <p className="text-sm text-slate-400 mb-6">
-                            Test your listening skills and earn <b>{clip.xpReward} XP</b>.
-                        </p>
-                        <Button
-                            className="w-full bg-indigo-600 hover:bg-indigo-500"
-                            onClick={onQuizStart}
-                            disabled={currentTime < clip.duration * 0.5} // Must watch half
-                        >
-                            Start Quiz
-                            {currentTime < clip.duration * 0.5 && (
-                                <span className="block text-[10px] opacity-70">Watch 50% to unlock</span>
-                            )}
-                        </Button>
-                    </Card>
+                    <section className="scene-window" aria-label="Illustrated listening scene">
+                        <audio preload="auto" ref={audio} />
+                        <Stage clip={clip} line={line} playing={playing} />
+                        <SubtitleOverlay turn={turn} name={clip.cast[turn.speaker][0]} captions={captions} />
+                        <div className="scene-controls">
+                            <div className="scene-time">
+                                <span>{clockTime(seconds)}</span>
+                                <input
+                                    type="range"
+                                    min={0}
+                                    max={duration}
+                                    step={0.01}
+                                    value={Math.min(duration, seconds)}
+                                    aria-label="Scene position"
+                                    aria-valuetext={clockTime(seconds) + ' of ' + clockTime(duration)}
+                                    disabled={!ready}
+                                    onChange={(e) => seek(Number(e.target.value))}
+                                />
+                                <span>{clockTime(duration)}</span>
+                            </div>
+                            <div className="scene-buttons">
+                                {controls.map(([name, Icon, action, disabled], index) => (
+                                    <button
+                                        type="button"
+                                        title={name}
+                                        aria-label={name}
+                                        key={index}
+                                        disabled={disabled}
+                                        onClick={action}
+                                    >
+                                        <Icon
+                                            size={index === 2 ? 24 : 19}
+                                            fill={index === 2 ? 'currentColor' : 'none'}
+                                        />
+                                    </button>
+                                ))}
+                            </div>
+                            <div className="scene-prefs">
+                                <label>
+                                    Speed
+                                    <select value={speed} onChange={(e) => changeSpeed(Number(e.target.value))}>
+                                        {[0.6, 0.75, 1, 1.25, 1.5].map((rate) => (
+                                            <option key={rate} value={rate}>
+                                                {rate}×
+                                            </option>
+                                        ))}
+                                    </select>
+                                </label>
+                                <label>
+                                    Captions
+                                    <select value={captions} onChange={(e) => setCaptions(e.target.value)}>
+                                        <option value="both">Bilingual</option>
+                                        <option value="french">French</option>
+                                        <option value="english">English</option>
+                                        <option value="off">Off</option>
+                                    </select>
+                                </label>
+                            </div>
+                        </div>
+                    </section>
+                    {!ready &&
+                        (problem ? (
+                            <div role="status" className="scene-warning">
+                                Audio unavailable. Use the arrows to read each line, or try again when connected.
+                                <Button variant="outline" onClick={retry}>
+                                    Retry audio
+                                </Button>
+                            </div>
+                        ) : (
+                            <p role="status" className="my-3">
+                                Getting the recording ready…
+                            </p>
+                        ))}
+                    <p className="scene-helper">
+                        One synthetic voice reads the parts. Choose a French word to pause and inspect the sounds.
+                    </p>
+                    <Button className="w-full" onClick={onQuizStart}>
+                        Check understanding <ArrowRight size={17} />
+                    </Button>
                 </div>
+                <aside className="scene-notes" aria-label="Listening notes">
+                    <details>
+                        <summary>
+                            Transcript · {line + 1} of {clip.transcript.length}
+                        </summary>
+                        <ol>
+                            {clip.transcript.map((part, i) => (
+                                <li key={part.id} aria-current={i === line ? 'step' : undefined}>
+                                    <button
+                                        type="button"
+                                        className="scene-replay"
+                                        disabled={!ready}
+                                        onClick={() => play(i)}
+                                        aria-label={'Play line ' + (i + 1)}
+                                    >
+                                        <AudioLines size={17} /> {i + 1} · {clip.cast[part.speaker][0]}
+                                    </button>
+                                    <div className="scene-text">
+                                        <Words>{part.french}</Words>
+                                    </div>
+                                    <p>{part.english}</p>
+                                </li>
+                            ))}
+                        </ol>
+                    </details>
+                    <details>
+                        <summary>Useful phrases</summary>
+                        {clip.vocabulary.map((item) => (
+                            <div key={item.french} className="scene-term">
+                                <div>
+                                    <strong>
+                                        <Words>{item.french}</Words>
+                                    </strong>
+                                    <p>{item.english}</p>
+                                </div>
+                                <span onClickCapture={() => audio.current.pause()}>
+                                    <FrenchAudioButton text={item.french} label={'Hear ' + item.french} />
+                                </span>
+                            </div>
+                        ))}
+                    </details>
+                    <div className="scene-retell">
+                        <h3>Try it aloud</h3>
+                        <p>{clip.retell}</p>
+                    </div>
+                </aside>
             </div>
         </div>
     );
-};
-
-export default MediaPlayer;
+}
