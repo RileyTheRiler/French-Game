@@ -33,3 +33,7 @@ The sound inspector uses a conservative list of common French liaison contexts, 
 ## Release verification
 
 Use the existing Vercel Git integration. A successful build on a preview branch does not by itself establish public access. Check the production deployment via GitHub for the exact commit and exercise the published app using a fresh mobile-size browser context. The production step runs only on pushes to the main repository’s main branch. The workflow token has read-only access and is removed before starting the browser. No third-party analytics or additional hosted service is needed.
+
+## Narrative structure
+
+Use a recurring object and friend across six short chapters. Follow a reading problem with a free choice, a consequence, a required reply and a later use of an earlier phrase. Keep the choice and optional retelling ungraded. Full evidence, uncertainty and the proposed transfer check are in [the narrative design note](docs/NARRATIVE.md).

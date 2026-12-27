@@ -1,0 +1,29 @@
+# What a story contributes to LingoLift
+
+**Design question** · What can a learner do with a phrase after the sentence that introduced it is gone?
+
+A story gives the phrase a speaker, a purpose and a consequence. In *The Paper Bird*, a friend leaves a clue inside an origami bird. The learner reads it at a bakery, chooses how to reach the friend, has to ask someone for help, then recalls the clue to send a message. The final retelling asks what happened because of that choice. An optional model and audio support another attempt.
+
+## Research and limits
+
+| Evidence | Design decision | Limit |
+| --- | --- | --- |
+| [Mar, Li, Nguyen & Ta, 2021](https://doi.org/10.3758/s13423-020-01853-1) report an average advantage for narratives in memory and comprehension compared with expository texts. | Give each chapter a concrete goal, obstacle, response and resolution. Keep the paper bird and Lina recognizable through the years. | Remembering the plot and producing the language are different outcomes. The review spans general reading research. |
+| [Xu et al., 2022](https://aclanthology.org/2022.acl-long.34/) collected expert-authored questions about 278 stories. The [published breakdown](https://github.com/uci-soe/FairytaleQAData/blob/main/img/breakdown_stats.png) distinguishes character, setting, action, feeling, cause, prediction and resolution, with both explicit and implicit questions. | Ask where, why, what is implied, and what might happen next. Require the learner to connect a route choice to its consequence. | This is a framework for designing questions about stories for children. It cannot establish a proficiency level or the effectiveness of a game. |
+| [Brown, Waring & Donkaewbua, 2008](https://nflrc.hawaii.edu/rfl/October2008/brown/brown.html) studied incidental vocabulary learning from reading, reading while listening and listening to stories in a foreign language. They found limited acquisition of individual words, especially on recall measures. | Replay the whole passage, inspect a word, then retrieve a useful expression from the opening in a later scene. Bring attempted tasks back through review. | A correct plot question provides little evidence about independent vocabulary recall. |
+| [Santhi Ponnusamy & Meurers, 2021](https://aclanthology.org/2021.bea-1.3/) organize vocabulary practice around a particular reading goal. [Pine et al., 2023](https://aclanthology.org/2023.bea-1.14/) describe an interactive read-along with individual word playback. | Connect chapters to local missions. Provide pronunciation help on the actual words a character uses. | These papers describe systems. They do not prove a gain for LingoLift. |
+| [Karpicke & Roediger, 2008](https://doi.org/10.1126/science.1152408) studied retrieval of foreign-language word pairs. [Cepeda et al., 2006](https://doi.org/10.1037/0033-2909.132.3.354) synthesized distributed practice research. | Remove the original clue during retrieval. Keep guided answers separate from independent evidence. Revisit the expression after a delay. | The app’s particular intervals and stage requirements are design choices. |
+| [de Jong & Perfetti, 2011](https://doi.org/10.1111/j.1467-9922.2010.00620.x) studied repeated speaking in a second language. | Ask learners to retell events aloud, listen to a model and try again. | A brief self-check does not establish spontaneous speaking ability. |
+
+I inspected the ACL Anthology abstracts and the authors’ FairytaleQA repository and category table. The other journal links identify published background literature. Direct access to journal sites was unavailable in the build environment. This is a focused design review. No study here tested this particular game. All story text and artwork in the game are original.
+
+## What players control
+
+- The early world asks for pointing and movement. As the character grows, the same paper bird becomes a clue, a map, a travel problem, a design, a civic proposal and a piece of theatre.
+- At a fork both actions are legitimate. The action changes who answers and what language is needed. Choosing a favourite route has no right answer.
+- A useful response, a sentence built from parts and a phrase retrieved without the original clue provide different evidence. Taking a hint keeps the story moving. Retelling is optional.
+- A chapter is self-contained so a returning learner can start at an appropriate stage. The same route is available through free practice. Real age, time spent and streaks play no role.
+
+## How to evaluate it
+
+In a future learner study, compare the same target phrases in connected and standalone tasks. Keep exposure count, audio access, support and response format similar. Counterbalance the order and separate French and Spanish results. Check immediate understanding, unaided production after a delay, and transfer to a new situation. Ask for a short explanation of how the choice changed the outcome. Collect feedback with consent. Completion and time-on-task alone would not settle the question.
