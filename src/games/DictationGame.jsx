@@ -1,262 +1,273 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Volume2, Volume1, ArrowRight, RefreshCw, Check, X, AlertCircle } from 'lucide-react';
+import { useReducedMotion } from 'framer-motion';
+import { Volume2, Turtle, Square, ArrowRight } from 'lucide-react';
+import confetti from 'canvas-confetti';
 import { useProgress } from '../context/ProgressContext';
 import { GameLayout } from '../components/layout/GameLayout';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 import SoundManager from '../utils/SoundManager';
 import { DICTATION_SENTENCES } from '../data/dictationSentences';
-import confetti from 'canvas-confetti';
+import { checkAnswer, spellingChanges, shuffle } from '../learning/model';
+import { playExample, stopExample } from '../learning/courseAudio';
+import Words from '../pronunciation/Words';
 
-const DictationGame = () => {
-    const navigate = useNavigate();
-    const { addXP } = useProgress();
+const accents = 'éèêëàâçîïôùûüœ’';
+const levels = [...new Set(DICTATION_SENTENCES.map((item) => item.level)), 'Mixed'];
 
-    const [currentSentence, setCurrentSentence] = useState(null);
-    const [userInput, setUserInput] = useState('');
-    const [status, setStatus] = useState('playing'); // playing, checking, success, error
-    const [diff, setDiff] = useState(null);
-    const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+function makeSet(level, previous) {
+    const queue = shuffle(DICTATION_SENTENCES.filter((item) => level === 'Mixed' || item.level === level));
+    if (queue[0] === previous && queue.length > 1) queue.push(queue.shift());
+    return { level, queue, index: 0 };
+}
 
-    // Filter useful accents for the toolbar
-    const ACCENTS = ['é', 'è', 'ê', 'ë', 'à', 'â', 'ç', 'î', 'ï', 'ô', 'ù', 'û'];
-
-    const loadNewSentence = () => {
-        // Simple random selection for now
-        const randomSentence = DICTATION_SENTENCES[Math.floor(Math.random() * DICTATION_SENTENCES.length)];
-        setCurrentSentence(randomSentence);
-        setUserInput('');
-        setStatus('playing');
-        setDiff(null);
-        // Clean speech synthesis queue
-        window.speechSynthesis.cancel();
-    };
-
-    useEffect(() => {
-        // Wrap in setTimeout to prevent synchronous setState update in effect
-        setTimeout(() => {
-            loadNewSentence();
-        }, 0);
-    }, []);
-
-    const playAudio = (rate = 1.0) => {
-        if (!currentSentence || isPlayingAudio) return;
-
-        setIsPlayingAudio(true);
-        const utterance = new SpeechSynthesisUtterance(currentSentence.text);
-        utterance.lang = 'fr-FR';
-        utterance.rate = rate; // 1.0 is normal, 0.7 is slow
-
-        // Try to get a decent french voice
-        const voices = window.speechSynthesis.getVoices();
-        const frenchVoice = voices.find(v => v.lang.includes('fr')) || voices[0];
-        if (frenchVoice) utterance.voice = frenchVoice;
-
-        utterance.onend = () => setIsPlayingAudio(false);
-        utterance.onerror = () => setIsPlayingAudio(false);
-
-        window.speechSynthesis.speak(utterance);
-    };
-
-    // Ensure voices are loaded (chrome weirdness)
-    useEffect(() => {
-        window.speechSynthesis.getVoices();
-    }, []);
-
-    const checkAnswer = () => {
-        if (!userInput.trim()) return;
-
-        const normalizedInput = userInput.trim(); // Keep case sensitivity for strict dictation? Or lenient?
-        // Let's go with strict on accents/spelling, maybe lenient on end punctuation if we want to be nice.
-        // For "Dictation", strict is usually better.
-
-        if (normalizedInput === currentSentence.text) {
-            handleSuccess();
-        } else {
-            handleError(normalizedInput);
-        }
-    };
-
-    const handleSuccess = () => {
-        setStatus('success');
-        SoundManager.playSuccess();
-        addXP(15);
-        confetti({
-            particleCount: 80,
-            spread: 70,
-            origin: { y: 0.6 }
+function AudioControls({ text }) {
+    const [playing, setPlaying] = useState('');
+    const [failed, setFailed] = useState(false);
+    useEffect(() => () => stopExample(), []);
+    function listen(mode) {
+        if (playing === mode) return stopExample();
+        setFailed(false);
+        playExample(text, 'fr', {
+            rate: mode === 'Listen' ? 0.92 : 0.61,
+            onStop: () => setPlaying(''),
+            onError: () => setFailed(true)
         });
-    };
+        setPlaying(mode);
+    }
+    return (
+        <div>
+            <div className="flex flex-wrap gap-2">
+                {['Listen', 'Listen slowly'].map((mode) => {
+                    const reading = playing === mode;
+                    const Icon = reading ? Square : mode === 'Listen' ? Volume2 : Turtle;
+                    return (
+                        <Button
+                            type="button"
+                            key={mode}
+                            data-lens-control
+                            onClick={() => listen(mode)}
+                            className="px-3 min-h-11 text-sm"
+                            variant={mode === 'Listen' ? 'primary' : 'outline'}
+                        >
+                            <Icon size={18} />
+                            {reading ? 'Stop audio' : mode}
+                        </Button>
+                    );
+                })}
+            </div>
+            {failed && (
+                <p role="status" className="text-amber-200 mt-3">
+                    Audio unavailable. Check your connection or reveal the sentence to practise reading.
+                </p>
+            )}
+        </div>
+    );
+}
 
-    const handleError = (input) => {
-        setStatus('error');
-        SoundManager.playMiss();
+function DictationRound({ sentence, advance, last }) {
+    const { addXP, reducedMotion } = useProgress();
+    const reduceMotion = useReducedMotion() || reducedMotion;
+    const [input, setInput] = useState('');
+    const [result, setResult] = useState(null);
+    const [assisted, setAssisted] = useState(false);
+    const field = useRef(null);
+    const title = useRef(null);
+    const retry = useRef(false);
+    const item = { answer: sentence.text };
 
-        // Simple word-by-word diff calculation for display
-        const targetWords = currentSentence.text.split(' ');
-        const inputWords = input.split(' ');
+    useLayoutEffect(() => {
+        if (result) title.current?.focus();
+        else if (retry.current) field.current?.focus();
+        retry.current = false;
+    }, [result]);
 
-        // This is a naive visual diff, but helpful enough
-        // Ideally we'd use a diff library, but let's build a simple visualizer
-        setDiff({ target: targetWords, input: inputWords });
-    };
-
-    const insertAccent = (char) => {
-        setUserInput(prev => prev + char);
-        // Focus back on input (optional, might need ref)
-    };
+    function insert(char) {
+        const element = field.current;
+        element.focus();
+        element.setRangeText(char, element.selectionStart, element.selectionEnd, 'end');
+        setInput(element.value);
+    }
+    function submit() {
+        if (!input.trim() || result) return;
+        const outcome = checkAnswer(item, input);
+        setResult(outcome);
+        if (outcome === 'correct') {
+            SoundManager.playSuccess();
+            if (!assisted) addXP(15);
+            if (!reduceMotion) confetti({ particleCount: 60, spread: 65, disableForReducedMotion: true });
+        } else {
+            SoundManager.playMiss();
+        }
+    }
+    function revise() {
+        retry.current = true;
+        setAssisted(true);
+        setResult(null);
+    }
 
     return (
-        <GameLayout
-            title="La Dictée"
-            subtitle="Listen carefully and write exactly what you hear."
-            onBack={() => navigate('/french')}
-        >
-            <div className="max-w-2xl mx-auto flex flex-col items-center gap-8 min-h-[60vh]">
-
-                {/* Audio Controls */}
-                <Card className="w-full p-8 flex flex-col items-center justify-center gap-6 bg-slate-800/50 backdrop-blur">
-                    <div className="flex gap-4">
-                        <Button
-                            onClick={() => playAudio(1.0)}
-                            disabled={isPlayingAudio}
-                            className="h-24 w-24 rounded-full flex items-center justify-center bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-500/25 transition-all hover:scale-105 active:scale-95"
-                        >
-                            <Volume2 size={40} className={isPlayingAudio ? "animate-pulse" : ""} />
+        <div className="grid gap-4">
+            <AudioControls text={sentence.text} />
+            {!result ? (
+                <form
+                    onSubmit={(event) => {
+                        event.preventDefault();
+                        submit();
+                    }}
+                    className="grid gap-3"
+                >
+                    <label htmlFor="dictation" className="font-bold">
+                        Write what you hear in French
+                    </label>
+                    <textarea
+                        id="dictation"
+                        ref={field}
+                        value={input}
+                        onChange={(event) => setInput(event.target.value)}
+                        lang="fr"
+                        autoCorrect="off"
+                        spellCheck={false}
+                        autoCapitalize="off"
+                        autoComplete="off"
+                        enterKeyHint="done"
+                        aria-describedby="dictation-rule"
+                        rows={3}
+                        maxLength={320}
+                        className="w-full p-3 bg-slate-950 border-2 border-slate-500 rounded-2xl text-xl text-white focus:border-indigo-300"
+                        onKeyDown={(event) => {
+                            if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+                                event.preventDefault();
+                                submit();
+                            }
+                        }}
+                    />
+                    <div
+                        className="flex flex-wrap gap-1"
+                        role="group"
+                        aria-label="Accented characters"
+                        data-lens-control
+                    >
+                        {[...accents].map((letter) => (
+                            <button
+                                type="button"
+                                key={letter}
+                                lang="fr"
+                                className="bg-slate-800 border border-slate-500 hover:bg-slate-700 rounded-lg w-9 min-h-10"
+                                onPointerDown={(event) => event.preventDefault()}
+                                onClick={() => insert(letter)}
+                            >
+                                {letter}
+                            </button>
+                        ))}
+                    </div>
+                    <p id="dictation-rule" className="text-sm text-slate-300">
+                        Check the spelling and accents. Capitals and sentence punctuation are optional.
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                        <Button type="submit" disabled={!input.trim()}>
+                            Check answer
                         </Button>
-
-                        <Button
-                            onClick={() => playAudio(0.6)}
-                            disabled={isPlayingAudio}
-                            variant="secondary"
-                            className="h-24 w-24 rounded-full flex flex-col items-center justify-center gap-1 bg-slate-700 hover:bg-slate-600 border-2 border-slate-600"
-                        >
-                            <Volume1 size={32} />
-                            <span className="text-xs font-bold uppercase tracking-wider">Slow</span>
+                        <Button type="button" variant="ghost" onClick={() => setResult('shown')}>
+                            Reveal sentence
                         </Button>
                     </div>
-                    <p className="text-slate-400 text-sm">Click the large button for normal speed, small for slow.</p>
-                </Card>
-
-                {/* Input Area */}
-                <div className="w-full space-y-4">
-                    <div className="relative">
-                        <textarea
-                            value={userInput}
-                            onChange={(e) => setUserInput(e.target.value)}
-                            placeholder="Type what you hear..."
-                            disabled={status === 'success'}
-                            className={`
-                                w-full p-6 text-2xl bg-slate-900/80 border-2 rounded-2xl outline-none transition-all resize-none min-h-[160px] font-medium
-                                ${status === 'error' ? 'border-red-500/50 shadow-[0_0_20px_rgba(239,68,68,0.2)]' : 'border-slate-700 focus:border-indigo-500 focus:shadow-[0_0_20px_rgba(99,102,241,0.2)]'}
-                                ${status === 'success' ? 'border-green-500/50 text-green-400' : 'text-white'}
-                            `}
-                            onKeyDown={(e) => {
-                                if (e.key === 'Enter' && !e.shiftKey) {
-                                    e.preventDefault();
-                                    checkAnswer();
-                                }
-                            }}
-                        />
-
-                        {/* Status Icon Overlay */}
-                        <AnimatePresence>
-                            {status === 'success' && (
-                                <motion.div
-                                    initial={{ scale: 0, opacity: 0 }}
-                                    animate={{ scale: 1, opacity: 1 }}
-                                    className="absolute top-4 right-4 bg-green-500 rounded-full p-2 text-white shadow-lg"
-                                >
-                                    <Check size={24} strokeWidth={3} />
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
-                    </div>
-
-                    {/* Accent Toolbar */}
-                    {status !== 'success' && (
-                        <div className="flex flex-wrap gap-2 justify-center">
-                            {ACCENTS.map(char => (
-                                <button
-                                    key={char}
-                                    onClick={() => insertAccent(char)}
-                                    className="h-10 w-10 bg-slate-700 hover:bg-slate-600 active:bg-slate-800 rounded-lg text-lg font-medium text-white transition-colors"
-                                >
-                                    {char}
-                                </button>
-                            ))}
+                </form>
+            ) : (
+                <div className="space-y-4 [overflow-wrap:anywhere]">
+                    <h2 tabIndex={-1} ref={title} className="font-bold text-xl">
+                        {result === 'correct'
+                            ? assisted
+                                ? 'Correct after practice'
+                                : 'Correct!'
+                            : result === 'accent'
+                              ? 'Check the accents'
+                              : result === 'shown'
+                                ? 'Guided practice'
+                                : 'Compare the two sentences'}
+                    </h2>
+                    {result !== 'shown' && result !== 'correct' && (
+                        <div>
+                            <p className="text-sm text-slate-300">You wrote</p>
+                            <p>
+                                <Words>{input.trim()}</Words>
+                            </p>
                         </div>
                     )}
-                </div>
-
-                {/* Feedback Area */}
-                <AnimatePresence mode="wait">
-                    {status === 'error' && diff && (
-                        <motion.div
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -10 }}
-                            className="w-full"
-                        >
-                            <Card className="bg-red-500/10 border-red-500/20 p-6 flex items-start gap-4">
-                                <AlertCircle className="text-red-400 shrink-0 mt-1" />
-                                <div className="space-y-2">
-                                    <p className="text-red-200 font-medium">Not quite right. Compare your answer:</p>
-                                    <div className="text-lg">
-                                        <div className="text-slate-400 mb-1 text-sm uppercase tracking-wide">Target:</div>
-                                        <p className="text-green-400 font-medium">{currentSentence.text}</p>
-                                    </div>
-                                    <div className="text-lg">
-                                        <div className="text-slate-400 mb-1 text-sm uppercase tracking-wide">Your Input:</div>
-                                        <p className="text-red-400 line-through decoration-red-500/50 decoration-2">{userInput}</p>
-                                    </div>
-                                </div>
-                            </Card>
-                        </motion.div>
+                    <div className="rounded-2xl bg-slate-800/80 p-4">
+                        <p className="text-teal-200 text-sm mb-2">Model sentence · {sentence.level}</p>
+                        <p className="text-xl font-medium mb-1">
+                            <Words>{sentence.text}</Words>
+                        </p>
+                        <p className="text-slate-200">{sentence.translation}</p>
+                    </div>
+                    {result === 'accent' && (
+                        <ul className="text-amber-200">
+                            {spellingChanges(item, input).map(({ word, from, to }, index) => (
+                                <li key={index}>
+                                    Write <strong lang="fr">{to}</strong> in <Words>{word}</Words> in place of{' '}
+                                    <span lang="fr">{from}</span>.
+                                </li>
+                            ))}
+                        </ul>
                     )}
-
-                    {status === 'success' && (
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            className="w-full"
-                        >
-                            <Card className="bg-green-500/10 border-green-500/20 p-6 text-center">
-                                <h3 className="text-2xl font-bold text-green-400 mb-2">Parfait!</h3>
-                                <p className="text-green-200/80">{currentSentence.translation}</p>
-                                <div className="mt-4 pt-4 border-t border-green-500/20 text-sm text-green-300/60 font-mono">
-                                    Grammar Focus: {currentSentence.grammar}
-                                </div>
-                            </Card>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-
-                {/* Actions */}
-                <div className="w-full flex justify-end">
-                    {status === 'playing' ? (
-                        <Button onClick={checkAnswer} className="w-full md:w-auto text-lg px-8 py-6">
-                            Check Answer
-                        </Button>
-                    ) : (
+                    <p className="text-slate-300 text-sm">{sentence.grammar}</p>
+                    <div className="flex flex-wrap gap-2">
+                        {result !== 'correct' && (
+                            <Button type="button" onClick={revise}>
+                                Try again
+                            </Button>
+                        )}
                         <Button
-                            onClick={loadNewSentence}
-                            className={`w-full md:w-auto text-lg px-8 py-6 ${status === 'success' ? 'bg-green-600 hover:bg-green-500' : 'bg-slate-700 hover:bg-slate-600'}`}
+                            type="button"
+                            variant={result === 'correct' ? 'primary' : 'outline'}
+                            onClick={advance}
                         >
-                            {status === 'success' ? (
-                                <>Next Sentence <ArrowRight className="ml-2" /></>
-                            ) : (
-                                <>Try Another <RefreshCw className="ml-2" /></>
-                            )}
+                            {last ? 'New set' : 'Next sentence'} <ArrowRight size={18} />
                         </Button>
-                    )}
+                    </div>
                 </div>
+            )}
+        </div>
+    );
+}
 
+export default function DictationGame() {
+    const navigate = useNavigate();
+    const [{ level, queue, index }, setRound] = useState(() => makeSet('A1'));
+    const sentence = queue[index];
+    const top = useRef(null);
+    const last = index === queue.length - 1;
+    function advance() {
+        setRound(last ? makeSet(level, sentence) : { level, queue, index: index + 1 });
+        top.current.focus();
+        window.scrollTo(0, 0);
+    }
+    return (
+        <GameLayout title="La Dictée" subtitle="Listen and write in French" onBack={() => navigate('/french')}>
+            <div className="max-w-xl mx-auto pb-6" data-explicit-words>
+                <Card className="p-4 sm:p-6" initial={false}>
+                    <div className="flex justify-between items-center gap-2 mb-4 flex-wrap">
+                        <h2 className="font-bold" ref={top} tabIndex={-1}>
+                            Sentence {index + 1} of {queue.length}
+                        </h2>
+                        <select
+                            value={level}
+                            aria-label="Dictation level"
+                            className="p-2 min-h-11 rounded-lg border border-slate-500 bg-slate-950 text-white"
+                            onChange={(event) => {
+                                if (event.target.value !== level) setRound(makeSet(event.target.value, sentence));
+                            }}
+                        >
+                            {levels.map((option) => (
+                                <option key={option}>{option}</option>
+                            ))}
+                        </select>
+                    </div>
+                    <DictationRound key={level + sentence.id} sentence={sentence} last={last} advance={advance} />
+                </Card>
             </div>
         </GameLayout>
     );
-};
-
-export default DictationGame;
+}
