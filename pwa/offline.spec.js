@@ -17,6 +17,17 @@ async function install(page) {
     await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
 }
 
+async function playSavedScene(page,id,opening) {
+    await page.goto('/scenes/'+id);
+    const caption=page.getByRole('region',{name:'Current caption'});
+    await expect(caption).toContainText(opening);
+    await page.getByRole('button',{name:'Play scene',exact:true}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started[0] || 0)).toBeGreaterThan(8);
+    await page.getByRole('button',{name:'Start over'}).click();
+    await page.getByRole('button',{name:'Next line'}).click();
+    await expect(caption).not.toContainText(opening);
+}
+
 test('manifest, install assets, both voices, routes and progress work offline',async({page,context})=>{
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
@@ -136,6 +147,7 @@ test('optional course packs can be saved, verified and used offline',async({page
     await page.getByRole('button',{name:'Shadow',exact:true}).click();
     await page.getByRole('button',{name:'Listen',exact:true}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await playSavedScene(page,'cafe_order','Je peux vous aider');
 });
 
 test('Spanish audio resumes after a network interruption, including consonant comparisons offline',async({page,context})=>{
@@ -162,6 +174,7 @@ test('Spanish audio resumes after a network interruption, including consonant co
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
     await page.locator('.contrast-option').first().click();
     await expect(page.locator('.contrast-example[data-target=true] mark')).toBeVisible();
+    await playSavedScene(page,'directions','Disculpe, señora');
 });
 
 test('save just one French review topic, play words, examples and tapped sounds offline, then remove it',async({page,context})=>{

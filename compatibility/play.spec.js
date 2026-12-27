@@ -169,3 +169,30 @@ test('read a French passage, inspect a translation, answer a question and flip a
     await press(button(page,'Good'));
     await expect(page.locator('header')).toContainText('2 / 10');
 });
+
+test('play an illustrated scene, seek, inspect a word and follow the clue',async({page})=>{
+    await page.goto('/scenes/cafe_order');
+    await page.getByLabel('Learning language').selectOption('es');
+    const caption=page.getByRole('region',{name:'Current caption'});
+    const track=page.locator('.scene-window audio');
+    await expect(caption).toContainText('¡Buenos días!');
+    await expect(button(page,'Play scene')).toBeEnabled({timeout:12000});
+    await press(button(page,'Play scene'));
+    await expect.poll(()=>track.evaluate(audio=>audio.currentTime)).toBeGreaterThan(0);
+    await press(button(page,'Start over'));
+    await expect.poll(()=>track.evaluate(audio=>audio.paused)).toBe(true);
+    await press(button(page,'Next line'));
+    await expect(caption).toContainText('Un café, por favor.');
+    await press(caption.locator('[data-pronounce=café]'));
+    await expect(page.getByRole('dialog',{name:'Pronunciation of café'})).toBeVisible();
+    await press(button(page,'Close pronunciation'));
+    await fits(page);
+    await press(button(page,'Check understanding'));
+    await press(page.locator('.ll-choice').filter({hasText:'Con leche'}));
+    await expect(page.locator('main')).toContainText('With milk, please.');
+    await fits(page);
+    await press(button(page,'Next question'));
+    await expect(page.locator('.ll-choice')).toHaveCount(3);
+    await page.getByLabel('Learning language').selectOption('fr');
+    await expect(caption).toContainText('Bonjour ! Je peux vous aider ?');
+});

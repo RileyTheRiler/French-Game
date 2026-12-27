@@ -59,14 +59,27 @@ for (const { clip, path } of library) {
         test.setTimeout(80000);
         await page.goto(path);
         await open(page, clip).click();
-        await expect(caption(page)).toContainText(clip.transcript[0].french);
+        await expect(caption(page)).toContainText(clip.transcript[0].text);
+        // Some lines last under a second. Observe the actual rendered captions
+        // without relying on how often the test process samples the browser.
+        await caption(page).evaluate((section) => {
+            window.captions = [];
+            const observer = new MutationObserver(() => window.captions.push(section.textContent));
+            observer.observe(section, { subtree: true, childList: true, characterData: true });
+        });
+        await page.getByRole('combobox', { name: 'Speed', exact: true }).selectOption('0.6');
         await click(page, 'Play scene');
         await expect.poll(() => page.evaluate(() => window.played[0]?.duration || 0)).toBeGreaterThan(8);
-        await expect(caption(page)).toContainText(clip.transcript[1].english, { timeout: 12000 });
+        await expect
+            .poll(() => page.evaluate(() => window.captions.join(' ')), { timeout: 14000 })
+            .toContain(clip.transcript[1].english);
         await click(page, 'Pause scene');
         await fits(page);
+        await click(page, 'Start over');
         await click(page, 'Next line');
-        await expect(caption(page)).toContainText(clip.transcript[2].french);
+        await expect(caption(page)).toContainText(clip.transcript[1].text);
+        await click(page, 'Next line');
+        await expect(caption(page)).toContainText(clip.transcript[2].text);
         await click(page, 'Check understanding');
         await expect.poll(() => page.evaluate(() => window.played[0].audio.paused)).toBe(true);
         for (const [i, question] of clip.comprehensionQuestions.entries()) {
@@ -95,15 +108,15 @@ test('balance subtitle help with listening, pause to inspect a word and seek to 
     await page.setViewportSize({ width: 1280, height: 850 });
     await page.goto('/video-immersion');
     await open(page, clip).click();
-    await page.getByLabel('Speed', { exact: true }).selectOption('0.6');
+    await page.getByRole('combobox', { name: 'Speed', exact: true }).selectOption('0.6');
     await click(page, 'Play scene');
     await expect.poll(() => page.evaluate(() => window.played[0]?.rate)).toBe(0.6);
     await caption(page).locator('[data-pronounce=Bonjour]').click();
     await expect(page.getByRole('dialog', { name: 'Pronunciation of Bonjour' })).toBeVisible();
     await expect.poll(() => audio(page).evaluate((a) => a.paused)).toBe(true);
     await page.keyboard.press('Escape');
-    const captions = page.getByLabel('Captions', { exact: true });
-    await captions.selectOption('french');
+    const captions = page.getByRole('combobox', { name: 'Captions', exact: true });
+    await captions.selectOption('fr');
     await expect(caption(page)).not.toContainText('Hello!');
     await captions.selectOption('english');
     await expect(caption(page)).not.toContainText('Bonjour');
@@ -112,18 +125,18 @@ test('balance subtitle help with listening, pause to inspect a word and seek to 
     await captions.selectOption('both');
     await page.locator('summary').filter({ hasText: 'Transcript' }).click();
     await click(page, 'Play line 5');
-    await expect(caption(page)).toContainText(clip.transcript[4].french);
+    await expect(caption(page)).toContainText(clip.transcript[4].text);
     await expect.poll(() => page.evaluate(() => window.played.length)).toBe(2);
     await expect.poll(() => audio(page).evaluate((a) => a.paused), { timeout: 9500 }).toBe(true);
-    await expect(caption(page)).toContainText(clip.transcript[4].french);
+    await expect(caption(page)).toContainText(clip.transcript[4].text);
     await click(page, 'Previous line');
-    await expect(caption(page)).toContainText(clip.transcript[3].french);
+    await expect(caption(page)).toContainText(clip.transcript[3].text);
     await click(page, 'Start over');
-    await expect(caption(page)).toContainText(clip.transcript[0].french);
+    await expect(caption(page)).toContainText(clip.transcript[0].text);
     await page.getByRole('slider', { name: 'Scene position' }).press('End');
-    await expect(caption(page)).toContainText(clip.transcript.at(-1).french);
+    await expect(caption(page)).toContainText(clip.transcript.at(-1).text);
     await click(page, 'Play scene');
-    await expect(caption(page)).toContainText(clip.transcript[0].french);
+    await expect(caption(page)).toContainText(clip.transcript[0].text);
     await click(page, 'Go back to previous page');
     await expect(open(page, clip)).toBeVisible();
     expect(await page.evaluate(() => window.played.every(({ audio }) => audio.paused))).toBe(true);

@@ -61,6 +61,14 @@ async function publicURL() {
     return address;
 }
 
+async function playScene(page) {
+    await page.getByRole('button', { name:'Play scene', exact:true }).click();
+    await page.waitForFunction(() => {
+        const track = document.querySelector('.scene-window audio');
+        return track?.duration > 10 && track.currentTime > 0.05;
+    });
+}
+
 async function checkGame(baseURL) {
     const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
     try {
@@ -91,6 +99,12 @@ async function checkGame(baseURL) {
         await page.getByRole('button', { name: 'Listen', exact: true }).click();
         await page.locator('.ll-choice').first().waitFor();
         assert.equal(await page.locator('.ll-choice').count(), 3);
+        await page.goto('/scenes/cafe_order');
+        await page.locator('.scene-title').filter({hasText:'Un desayuno en la plaza'}).waitFor();
+        await playScene(page);
+        await page.getByRole('button', { name:'Check understanding' }).click();
+        await page.locator('.ll-choice').filter({hasText:'Con leche'}).click();
+        await page.getByRole('button', { name:'Next question' }).waitFor();
         await page.goto('/story/A1');
         await page.locator('.ll-choice').filter({hasText:'In the park'}).click();
         await page.getByRole('button', { name: 'Next', exact:true }).click();
@@ -175,12 +189,15 @@ async function checkGame(baseURL) {
         await page.locator('main button').filter({hasText:'Au marché de Provence'}).click();
         await page.getByRole('group',{name:'Story choices'}).getByRole('button').first().click();
         await page.locator('[data-passage]').filter({hasText:'fromage de chèvre'}).waitFor();
+        await page.goto('/media-center');
+        await page.getByRole('button', { name:'Open Today’s weather' }).click();
+        await playScene(page);
         assert.deepEqual(errors, []);
-        console.log('Verified French object selection, language switch, town map, deep links, IPA, The Paper Bird, a starting check, a bakery conversation, French text chat, a narrated French reader, a branching story, four classic games and Spanish course audio on', baseURL);
-        if (production) console.log('::notice title=Playable LingoLift::' + baseURL + ' passed French, Spanish, map, story, starting check, town conversation, French chat, regional map, Survival Mode, dictation, Memory Match, a narrated reader, a branching story, sound comparisons and audio checks');
+        console.log('Verified French object selection, language switch, town map, deep links, IPA, The Paper Bird, a starting check, a bakery conversation, French text chat, a narrated French reader, a branching story, four classic games, French and Spanish scenes and Spanish course audio on', baseURL);
+        if (production) console.log('::notice title=Playable LingoLift::' + baseURL + ' passed French, Spanish, map, story, starting check, town conversation, French chat, regional map, Survival Mode, dictation, Memory Match, a narrated reader, a branching story, sound comparisons and bilingual scene playback');
         if (process.env.GITHUB_STEP_SUMMARY) {
             await appendFile(process.env.GITHUB_STEP_SUMMARY,
-                'Verified [LingoLift](' + baseURL + ') in mobile Chrome, including the town map, The Paper Bird, starting check review, word navigation, a bakery conversation, French chat, the French challenges, reading, a spoken word with its meaning, a branching choice, Spanish sound contrasts and direct routes.\n');
+                'Verified [LingoLift](' + baseURL + ') in mobile Chrome, including the town map, The Paper Bird, starting check review, word navigation, a bakery conversation, French chat, the French challenges, reading, a spoken word with its meaning, a branching choice, two illustrated listening scenes, Spanish sound contrasts and direct routes.\n');
         }
     } finally {
         await browser.close();
