@@ -247,3 +247,15 @@ Vercel marked preview 8882368482 and Production 8882384479 successful for `1983d
 - The original free-form preference referenced a missing property. The page also started delayed redirects, used repeated clock intervals as elapsed time and split a question mark into a separate hint. Some article suggestions missed elision.
 - All 19 targeted tests passed. The simulated clock covers the boundary on the last millisecond, a delayed callback, reloading the deck during Speed Run and replay. Checked all 86 sentences against the grammar checker and typing rules, plus *l’homme*, *l’école*, *l’hôtel* and singular *un an*.
 - All four Chromium tests passed at 320 px. Finished a five-sentence round, preserved two drafts, played a model, corrected an article, switched back after three attempts and entered an accent. Checked the hint balance, pause during word inspection, resumption, expiry, reward and replay. Inspected screenshots of the tile and typing layouts. Axe scans on both passed.
+
+### French practice build
+
+- At `4743ed1` lint found 111 warnings and no errors. All 336 tests in 28 suites passed. The service worker precached 175 entries. All four offline tests, nine Chromium phone flows and the local release checks passed. Vercel preview 8886162560 built successfully.
+- A separate code review found that SRS Review still tried to render an example object directly, and the shared completion screen omitted the supplied results. Held publication for the original review fixes below.
+
+### Original spaced review and Daily Mix
+
+- The old index associated 126 vocabulary entries with 2,187 sentence pairs through fragment matches. Exercising each pair produced a blank in only 133 pairs across 32 words. Replaced those guesses with 177 checked examples across all 137 entries. Verified that each extra line occurs in the original story or an accepted conversation turn.
+- All 70 focused speech and context tests and 30 focused review and scheduling tests passed. The suites overlap on three context tests. The audio audit decoded 5,894 French and 3,612 Spanish clips, about 204 minutes.
+- The first browser run caught an insufficient hover contrast ratio of 3.65 and a test depending on the insertion order of two due cards. Darkened the return control and gave each test card a distinct due date. Fixed the new-card sentinel that sorted unstudied words ahead of overdue ones.
+- All four 320 px browser tests passed on rerun. The tests cover old string examples, bilingual examples, the miss path, a shorter interval after repeated errors, a revealed listening card, real audio, the optional clock, word inspection and completion. A round with one guided answer earned 110 XP. An independent round with one bonus match earned 135 XP. Both totals matched saved base rewards.

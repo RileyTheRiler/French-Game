@@ -92,7 +92,7 @@ export const VocabularyProvider = ({ children }) => {
         return dueWeight + historyScore + struggleScore + streakModifier;
     }, []);
 
-    const updateWordProgress = useCallback((wordId, gradeInput) => {
+    const updateWordProgress = useCallback((wordId, gradeInput, {adaptiveRate}={}) => {
         const grade = normalizeGrade(gradeInput);
         const passed = isPassingGrade(grade);
         const reviewedAt = Date.now();
@@ -101,7 +101,7 @@ export const VocabularyProvider = ({ children }) => {
             if (word.id !== wordId) return word;
 
             const currentSrs = ensureSrsState(word.srs);
-            const nextSrs = calculateNextReview(currentSrs, grade);
+            const nextSrs = calculateNextReview(currentSrs, grade, {adaptiveRate, now: reviewedAt});
             const historyEntry = { timestamp: reviewedAt, grade, correct: passed };
 
             return {

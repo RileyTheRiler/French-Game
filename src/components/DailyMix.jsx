@@ -1,492 +1,362 @@
-import { makeSpeedQuestion } from '../utils/practiceQueue';
-import React, { useEffect, useMemo, useState, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Award, Check, Lightbulb, Volume2, X, Timer, Zap, RotateCcw, Calendar } from 'lucide-react';
+import { ArrowRight, Pause, Play, Timer, Zap } from 'lucide-react';
 import { useVocabulary } from '../context/VocabularyContext';
 import { useProgress } from '../context/ProgressContext';
 import { GameLayout } from './layout/GameLayout';
 import { Button } from './ui/Button';
-import { Badge } from './ui/Badge';
 import { Card } from './ui/Card';
-import { LoadingState } from './ui/LoadingState';
 import { SuccessState } from './ui/SuccessState';
-import { triggerShake, triggerConfetti } from '../utils/InteractionEffects';
+import { triggerConfetti } from '../utils/InteractionEffects';
 import SoundManager from '../utils/SoundManager';
-import { GRAMMAR_DRILLS } from '../data/grammar';
-import { generateContextCloze } from '../data/contextClozeData';
-import { calculateRetentionProbability } from '../utils/srs';
-import { getDifficultyConfig } from './ui/DifficultyDial';
+import { makeSpeedQuestion } from '../utils/practiceQueue';
+import { makeDailyMix, startingTotals, tally } from '../utils/dailyMix';
+import { grammarExamples } from '../data/grammar';
+import { stopExample } from '../learning/courseAudio';
+import Words from '../pronunciation/Words';
+import { FrenchTerms, GrammarPrompt, SpokenForm } from './FrenchForm';
+import { ContextPrompt, ReviewChoices, ReviewNote, ReviewWord } from './FrenchReview';
+import ExampleAudio from './FrenchAudioButton';
 
-const CHALLENGE_TYPES = {
-    MULTIPLE_CHOICE: 'multiple-choice',
-    LISTENING: 'listening',
-    REVERSE_FLASHCARD: 'reverse-flashcard',
-    GRAMMAR_CHECK: 'grammar-check',
-    SPEED_ROUND: 'speed-round',
-    CONTEXT_CLOZE: 'context-cloze'
-};
-
-const SpeedRound = ({ vocabulary, onComplete }) => {
-    const [timeLeft, setTimeLeft] = useState(30);
+function SpeedRound({ vocabulary, onComplete }) {
+    const [phase, setPhase] = useState('ready');
     const [score, setScore] = useState(0);
-    const [isActive, setIsActive] = useState(false);
-    const [gameOver, setGameOver] = useState(false);
-    useEffect(() => {
-        if (!isActive || gameOver) return;
-        const timer = setTimeout(() => {
-            if (timeLeft <= 1) setGameOver(true);
-            else setTimeLeft(timeLeft - 1);
-        }, 1000);
-        return () => clearTimeout(timer);
-    }, [isActive, gameOver, timeLeft]);
-
+    const [time, setTime] = useState(30000);
+    const [message, setMessage] = useState('');
+    const deadline = useRef(0);
     const [{ currentWord, options }, setQuestion] = useState(() => makeSpeedQuestion(vocabulary));
-    const nextQuestion = () => setQuestion(makeSpeedQuestion(vocabulary));
 
-    const handleAnswer = (answer) => {
-        if (gameOver) return;
-        if (answer === currentWord.english) {
-            setScore(s => s + 1);
-            SoundManager.playMatch();
-            nextQuestion();
-        } else {
-            SoundManager.playMiss();
+    useEffect(() => {
+        if (phase !== 'playing') return;
+        function tick(pause = false) {
+            const remaining = Math.max(0, deadline.current - performance.now());
+            if (remaining === 0) setPhase('end');
+            else if (pause) setPhase('paused');
+            setTime((t) => (pause || Math.ceil(t / 1000) !== Math.ceil(remaining / 1000) ? remaining : t));
         }
-    };
+        function inspect() {
+            tick(true);
+        }
+        function hidden() {
+            if (document.hidden) inspect();
+        }
+        const timer = setInterval(() => tick(), 200);
+        document.addEventListener('lingolift:inspect', inspect);
+        document.addEventListener('visibilitychange', hidden);
+        return () => {
+            clearInterval(timer);
+            document.removeEventListener('lingolift:inspect', inspect);
+            document.removeEventListener('visibilitychange', hidden);
+        };
+    }, [phase]);
 
-    if (!isActive && !gameOver) {
+    function resume() {
+        deadline.current = performance.now() + time;
+        setPhase('playing');
+    }
+    function choose(choice) {
+        if (phase !== 'playing') return;
+        if (performance.now() >= deadline.current) {
+            setPhase('end');
+            return;
+        }
+        if (choice !== currentWord.english) {
+            SoundManager.playMiss();
+            setMessage('Try another meaning.');
+            return;
+        }
+        SoundManager.playMatch();
+        setScore((n) => n + 1);
+        setMessage('');
+        setQuestion(makeSpeedQuestion(vocabulary));
+    }
+
+    if (phase === 'ready')
         return (
-            <div className="flex flex-col items-center justify-center space-y-8 animate-in fade-in zoom-in duration-500">
-                <div className="p-6 bg-amber-500/20 rounded-full mb-4">
-                    <Zap size={64} className="text-amber-400" />
-                </div>
-                <h2 className="text-4xl font-black title-gradient">Speed Round!</h2>
-                <p className="text-slate-400 text-lg max-w-md text-center">
-                    30 seconds on the clock. How many words can you match?
+            <Card initial={false} className="text-center space-y-4">
+                <Zap size={38} aria-hidden="true" className="mx-auto text-amber-200" />
+                <h2 className="text-2xl font-bold">Speed Round</h2>
+                <p>Match French words to their meanings for 30 seconds. You can inspect a word to pause.</p>
+                <Button className="w-full" onClick={resume}>
+                    Start speed round
+                </Button>
+                <Button className="w-full" variant="outline" onClick={() => onComplete({ matches: 0 })}>
+                    Finish without the timer
+                </Button>
+            </Card>
+        );
+    if (phase === 'end')
+        return (
+            <ReviewNote>
+                <h2 className="text-2xl font-bold">Time’s up</h2>
+                <p>
+                    {score} {score === 1 ? 'match' : 'matches'} · {score * 5} bonus XP
                 </p>
-                <Button size="lg" className="px-12 py-6 text-2xl" onClick={() => setIsActive(true)}>
-                    Start!
+                <Button onClick={() => onComplete({ matches: score })}>Finish round</Button>
+            </ReviewNote>
+        );
+    const paused = phase === 'paused';
+    return (
+        <Card initial={false} className="space-y-5" data-speed={currentWord.id}>
+            <div className="flex flex-wrap gap-2 justify-between items-center">
+                <span className="inline-flex items-center gap-2" role="timer">
+                    <Timer size={18} aria-hidden="true" />
+                    {Math.ceil(time / 1000)}s
+                </span>
+                <span>
+                    {score} {score === 1 ? 'match' : 'matches'}
+                </span>
+                <Button
+                    variant="outline"
+                    onClick={() => {
+                        if (paused) {
+                            resume();
+                            return;
+                        }
+                        const remaining = deadline.current - performance.now();
+                        setTime(Math.max(0, remaining));
+                        setPhase(remaining > 0 ? 'paused' : 'end');
+                    }}
+                >
+                    {paused ? (
+                        <>
+                            <Play size={16} aria-hidden="true" />
+                            Resume
+                        </>
+                    ) : (
+                        <>
+                            <Pause size={16} aria-hidden="true" />
+                            Pause
+                        </>
+                    )}
                 </Button>
             </div>
-        );
-    }
-
-    if (gameOver) {
-        return (
-            <div className="flex flex-col items-center justify-center space-y-8 animate-in fade-in zoom-in duration-500">
-                <h2 className="text-4xl font-black text-white">Time's Up!</h2>
-                <div className="text-6xl font-black text-amber-400">{score} Matches</div>
-                <p className="text-slate-400">Awesome speed! +{score * 5} Bonus XP</p>
-                <Button size="lg" onClick={() => onComplete(score * 5)}>Finish Round</Button>
-            </div>
-        );
-    }
-
-    return (
-        <div className="w-full max-w-2xl mx-auto flex flex-col items-center">
-            <div className="w-full flex justify-between items-center mb-8 px-4">
-                <div className="flex items-center gap-2">
-                    <Timer className="text-amber-400" />
-                    <span className={`text-2xl font-bold font-mono ${timeLeft < 5 ? 'text-red-500 animate-pulse' : 'text-white'}`}>
-                        {timeLeft}s
-                    </span>
-                </div>
-                <div className="text-2xl font-black text-indigo-400">Score: {score}</div>
-            </div>
-            <div className="mb-12">
-                <h2 className="text-5xl font-black text-white">{currentWord?.french}</h2>
-            </div>
-            <div className="grid grid-cols-2 gap-4 w-full">
-                {options.map((opt, i) => (
-                    <Button
-                        key={i}
-                        variant="outline"
-                        className="h-20 text-xl border-white/10 hover:bg-white/10"
-                        onClick={() => handleAnswer(opt)}
-                    >
-                        {opt}
-                    </Button>
-                ))}
-            </div>
-        </div>
+            <h2 className="text-2xl font-bold text-white break-words">
+                <Words>{currentWord.french}</Words>
+            </h2>
+            {paused ? <p>Clock paused. Resume to answer.</p> : <ReviewChoices options={options} choose={choose} />}
+            <p role="status" className="text-amber-100">
+                {message}
+            </p>
+        </Card>
     );
-};
+}
 
-const DailyMix = () => {
+function Question({ turn, advance, position }) {
+    const [selected, setSelected] = useState(null);
+    const [revealed, setRevealed] = useState(false);
+    const [guided, setGuided] = useState(false);
+    const { type, word, drill, exercise, options, answer } = turn;
+    const { updateWordProgress } = useVocabulary();
+    const title = useRef(null);
+    const answered = selected !== null;
+    const correct = selected === answer;
+    useLayoutEffect(() => {
+        if (position > 1) title.current.focus();
+    }, [position]);
+
+    function check(choice) {
+        if (answered) return;
+        stopExample();
+        setSelected(choice);
+        const right = choice === answer;
+        if (right) SoundManager.playMatch();
+        else SoundManager.playMiss();
+        if (word && !guided) updateWordProgress(word.id, right ? 'good' : 'again');
+    }
+    function selfCheck(gotIt) {
+        updateWordProgress(word.id, gotIt ? 'good' : 'again');
+        if (gotIt) SoundManager.playMatch();
+        else SoundManager.playMiss();
+        advance({ correct: gotIt });
+    }
+    const [model, translation, why] = drill ? grammarExamples[drill.id] : [];
+    const labels = {
+        listen: 'Listen for the meaning',
+        translate: 'Choose the meaning',
+        recall: 'Recall the French',
+        cloze: 'In context',
+        grammar: 'Grammar'
+    };
+    return (
+        <Card
+            initial={false}
+            className="p-4 sm:p-6 space-y-4 break-words"
+            data-turn={type}
+            data-word={word?.id}
+            data-question={drill?.id}
+        >
+            <p ref={title} tabIndex={-1} className="text-teal-200 font-semibold outline-none">
+                {labels[type]}
+            </p>
+            {type === 'recall' ? (
+                <>
+                    <h2 className="font-bold text-2xl">{word.english}</h2>
+                    {revealed ? (
+                        <>
+                            <ReviewNote>
+                                <ReviewWord word={word} />
+                            </ReviewNote>
+                            <p>Did you remember it before looking?</p>
+                            <div className="flex flex-wrap gap-2">
+                                <Button className="flex-1" variant="outline" onClick={() => selfCheck(false)}>
+                                    Forgot
+                                </Button>
+                                <Button className="flex-1" onClick={() => selfCheck(true)}>
+                                    Got it
+                                </Button>
+                            </div>
+                        </>
+                    ) : (
+                        <Button onClick={() => setRevealed(true)}>Reveal French</Button>
+                    )}
+                </>
+            ) : type === 'cloze' ? (
+                <ContextPrompt exercise={exercise} selected={selected} onAnswer={check} />
+            ) : (
+                <>
+                    {drill && <GrammarPrompt drill={drill} />}
+                    {!answered && (
+                        <>
+                            {type === 'translate' && (
+                                <h2 className="text-2xl font-bold">
+                                    <SpokenForm text={word.french} />
+                                </h2>
+                            )}
+                            {type === 'listen' && (
+                                <>
+                                    <div className="flex gap-3 items-center">
+                                        <ExampleAudio label="Listen to the word" text={word.french} />
+                                        <h2 className="text-xl font-bold">Which word do you hear?</h2>
+                                    </div>
+                                    {guided ? (
+                                        <p className="text-amber-100">
+                                            Guided practice · <Words>{word.french}</Words>
+                                        </p>
+                                    ) : (
+                                        <Button variant="outline" onClick={() => setGuided(true)}>
+                                            Show word · guided
+                                        </Button>
+                                    )}
+                                </>
+                            )}
+                            <ReviewChoices options={options} choose={check} french={!!drill} />
+                        </>
+                    )}
+                    {answered && (
+                        <ReviewNote>
+                            <h3 className={correct ? 'font-bold text-teal-100' : 'font-bold text-amber-100'}>
+                                {correct ? (
+                                    guided ? (
+                                        'Correct with help'
+                                    ) : (
+                                        'Correct'
+                                    )
+                                ) : drill ? (
+                                    <>
+                                        Use <Words>{answer}</Words> here
+                                    </>
+                                ) : (
+                                    'Check the meaning'
+                                )}
+                            </h3>
+                            {drill ? (
+                                <>
+                                    <SpokenForm text={model} />
+                                    <p>{translation}</p>
+                                    <p>
+                                        <FrenchTerms text={why} />
+                                    </p>
+                                </>
+                            ) : (
+                                <ReviewWord word={word} />
+                            )}
+                        </ReviewNote>
+                    )}
+                </>
+            )}
+            {answered && (
+                <Button className="w-full" onClick={() => advance({ correct, guided })}>
+                    Continue
+                    <ArrowRight size={16} aria-hidden="true" />
+                </Button>
+            )}
+        </Card>
+    );
+}
+
+export default function DailyMix() {
     const navigate = useNavigate();
     const onExit = () => navigate('/french');
-    const { vocabulary, getWeightedPracticeWords, updateWordProgress, playWordAudio, preloadAudioForWords } = useVocabulary();
-    const { addXP, addCoins, incrementDailyMixStreak, dailyMixStreak, stats, globalDifficulty } = useProgress();
-
-    const difficultyConfig = useMemo(() => getDifficultyConfig(globalDifficulty), [globalDifficulty]);
-
-
+    const { vocabulary, getWeightedPracticeWords, preloadAudioForWords } = useVocabulary();
+    const { addXP, addCoins, stats } = useProgress();
+    const [sessionQueue] = useState(() =>
+        makeDailyMix(vocabulary, getWeightedPracticeWords(10), stats.speedRoundEnabled)
+    );
     const [currentIndex, setCurrentIndex] = useState(0);
-    const [isAnswered, setIsAnswered] = useState(false);
-    const [isCorrect, setIsCorrect] = useState(false);
-    const [selectedOption, setSelectedOption] = useState(null);
-    const [isRevealed, setIsRevealed] = useState(false);
-    const [sessionComplete, setSessionComplete] = useState(false);
-    const [totalXP, setTotalXP] = useState(0);
-    const [bonusXP, setBonusXP] = useState(0);
-    const [combo, setCombo] = useState(0);
-
-    const [sessionQueue] = useState(() => {
-        const weightedWords = getWeightedPracticeWords(10);
-        let queue = [];
-
-        weightedWords.slice(0, 5).forEach(word => {
-            const retention = calculateRetentionProbability(word.srs);
-            if (retention < 0.7) {
-                const clozeExercise = generateContextCloze(word, 2);
-                if (clozeExercise) {
-                    queue.push({
-                        word,
-                        type: CHALLENGE_TYPES.CONTEXT_CLOZE,
-                        clozeData: clozeExercise,
-                        retention
-                    });
-                    return;
-                }
-            }
-
-            const types = [CHALLENGE_TYPES.MULTIPLE_CHOICE, CHALLENGE_TYPES.LISTENING, CHALLENGE_TYPES.REVERSE_FLASHCARD];
-            const type = types[Math.floor(Math.random() * types.length)];
-            let options = [];
-            if (type !== CHALLENGE_TYPES.REVERSE_FLASHCARD) {
-                const distractors = vocabulary.filter(w => w.id !== word.id).sort(() => Math.random() - 0.5).slice(0, 3);
-                options = [word.english, ...distractors.map(d => d.english)].sort(() => Math.random() - 0.5);
-            }
-            queue.push({ word, type, options });
-        });
-
-        if (GRAMMAR_DRILLS.length > 0) {
-            const drill = GRAMMAR_DRILLS[Math.floor(Math.random() * GRAMMAR_DRILLS.length)];
-            queue.splice(2, 0, { type: CHALLENGE_TYPES.GRAMMAR_CHECK, drill });
-        }
-
-        if (stats.speedRoundEnabled) {
-            queue.push({ type: CHALLENGE_TYPES.SPEED_ROUND });
-        }
-
-        return queue;
-    });
-
+    const [totals, setTotals] = useState(startingTotals);
+    const submitted = useRef(-1);
+    const [openingXP] = useState(stats.xp);
+    const [openingCoins] = useState(stats.coins || 0);
+    const current = sessionQueue[currentIndex];
     useEffect(() => {
-        preloadAudioForWords(sessionQueue.map(item => item.word).filter(Boolean));
+        preloadAudioForWords(sessionQueue.map((turn) => turn.word).filter(Boolean));
+        return () => stopExample();
     }, [sessionQueue, preloadAudioForWords]);
 
-    const currentChallenge = sessionQueue[currentIndex];
-
-    const handleAnswer = (answer) => {
-        if (isAnswered || !currentChallenge) return;
-        const isRight = answer === currentChallenge.word.english;
-        setIsCorrect(isRight);
-        setIsAnswered(true);
-        setSelectedOption(answer);
-
-        if (isRight) {
-            SoundManager.playMatch();
-            setTotalXP(prev => prev + 10);
-            setCombo(c => c + 1);
-            updateWordProgress(currentChallenge.word.id, 'good');
-        } else {
-            SoundManager.playMiss();
-            triggerShake('daily-mix-container');
-            setCombo(0);
-            updateWordProgress(currentChallenge.word.id, 'again');
-        }
-    };
-
-    const handleGrammarAnswer = (option) => {
-        if (isAnswered) return;
-        const isRight = option === currentChallenge.drill.answer;
-        setIsCorrect(isRight);
-        setIsAnswered(true);
-        setSelectedOption(option);
-
-        if (isRight) {
-            SoundManager.playMatch();
-            setTotalXP(prev => prev + 15);
-            setCombo(c => c + 1);
-        } else {
-            SoundManager.playMiss();
-            triggerShake('daily-mix-container');
-            setCombo(0);
-        }
-    };
-
-    const handleContextClozeAnswer = (option) => {
-        if (isAnswered || !currentChallenge.clozeData) return;
-        const isRight = option === currentChallenge.clozeData.answer;
-        setIsCorrect(isRight);
-        setIsAnswered(true);
-        setSelectedOption(option);
-
-        if (isRight) {
-            SoundManager.playMatch();
-            setTotalXP(prev => prev + 15);
-            setCombo(c => c + 1);
-            updateWordProgress(currentChallenge.word.id, 'good');
-        } else {
-            SoundManager.playMiss();
-            triggerShake('daily-mix-container');
-            setCombo(0);
-            updateWordProgress(currentChallenge.word.id, 'again');
-        }
-    };
-
-    const handleFlashcardGrade = (grade) => {
-        updateWordProgress(currentChallenge.word.id, grade);
-        if (grade !== 'again') {
-            SoundManager.playMatch();
-            setTotalXP(prev => prev + 15);
-        } else {
-            SoundManager.playMiss();
-            triggerShake('daily-mix-container');
-        }
-        handleNext();
-    };
-
-    const handleSpeedRoundComplete = (xpEarned) => {
-        setBonusXP(xpEarned);
-        handleNext();
-    };
-
-    const handleNext = () => {
-        if (currentIndex < sessionQueue.length - 1) {
-            setCurrentIndex(prev => prev + 1);
-            setIsAnswered(false);
-            setIsCorrect(false);
-            setSelectedOption(null);
-            setIsRevealed(false);
-        } else {
-            finishSession();
-        }
-    };
-
-    const finishSession = () => {
-        SoundManager.playLevelUp();
-        triggerConfetti();
-        addXP(totalXP + bonusXP);
+    function advance(response) {
+        if (!current || submitted.current === currentIndex) return;
+        submitted.current = currentIndex;
+        stopExample();
+        const next = tally(totals, current, response);
+        setTotals(next);
+        setCurrentIndex(currentIndex + 1);
+        if (currentIndex + 1 !== sessionQueue.length) return;
+        // Include the final turn immediately. React will commit the updated
+        // state after this handler returns.
+        addXP(next.bonus);
         addCoins(25);
-        incrementDailyMixStreak();
-        setSessionComplete(true);
-    };
-
-    if (!sessionQueue.length) return <LoadingState message="Preparing your Daily Mix..." />;
-    if (!currentChallenge) return null;
-
-    if (sessionComplete) {
-        return (
-            <GameLayout title="Daily Mix Complete" onBack={onExit}>
-                <div className="flex flex-col items-center justify-center h-[calc(100vh-100px)]">
-                    <SuccessState
-                        title="Daily Mix Complete!"
-                        description="Excellent work keeping your streak alive."
-                        actionLabel="Return Home"
-                        onAction={onExit}
-                        playSound={false}
-                    >
-                        <div className="grid grid-cols-2 gap-4 w-full max-w-sm mx-auto">
-                            <div className="bg-white/5 p-4 rounded-2xl text-center">
-                                <div className="text-3xl font-black text-indigo-400">+{totalXP + bonusXP}</div>
-                                <div className="text-xs text-slate-400 uppercase font-bold">Total XP</div>
-                            </div>
-                            <div className="bg-white/5 p-4 rounded-2xl text-center">
-                                <div className="text-3xl font-black text-amber-400">+25</div>
-                                <div className="text-xs text-slate-400 uppercase font-bold">Coins</div>
-                            </div>
-                        </div>
-                    </SuccessState>
-                </div>
-            </GameLayout>
-        );
-    }
-
-    if (currentChallenge.type === CHALLENGE_TYPES.SPEED_ROUND) {
-        return (
-            <GameLayout title="Daily Mix" subtitle="Speed Round" onBack={onExit}>
-                <div className="flex-1 flex flex-col justify-center">
-                    <SpeedRound vocabulary={vocabulary} onComplete={handleSpeedRoundComplete} />
-                </div>
-            </GameLayout>
-        );
+        SoundManager.playLevelUp();
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) triggerConfetti();
     }
 
     return (
-        <GameLayout
-            title="Daily Mix"
-            subtitle={`Streak: ${dailyMixStreak || 0} days`}
-            onBack={onExit}
-            headerRight={
-                <Badge variant="outline" className="border-indigo-500/30 text-indigo-300">
-                    {currentIndex + 1} / {sessionQueue.length}
-                </Badge>
-            }
-        >
-            <div id="daily-mix-container" className="max-w-2xl mx-auto w-full flex-1 flex flex-col justify-center p-4">
-                {currentChallenge.type === CHALLENGE_TYPES.GRAMMAR_CHECK && (
-                    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-                        <div className="mb-8 text-center">
-                            <Badge className="mb-4 bg-purple-500/20 text-purple-300 border-purple-500/30">Grammar Drill</Badge>
-                            <h2 className="text-3xl font-bold text-white mb-2 leading-snug">
-                                {currentChallenge.drill.prompt.split('___').map((part, i, arr) => (
-                                    <React.Fragment key={i}>
-                                        {part}
-                                        {i < arr.length - 1 && (
-                                            <span className="inline-block border-b-2 border-dashed border-purple-400 w-16 mx-1"></span>
-                                        )}
-                                    </React.Fragment>
-                                ))}
-                            </h2>
-                        </div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {currentChallenge.drill.options.map((opt, i) => (
-                                <Button
-                                    key={i}
-                                    variant={isAnswered ? (opt === currentChallenge.drill.answer ? "success" : (opt === selectedOption ? "danger" : "ghost")) : "outline"}
-                                    className="h-16 text-lg border-white/10"
-                                    onClick={() => handleGrammarAnswer(opt)}
-                                    disabled={isAnswered}
-                                >
-                                    {opt}
-                                </Button>
-                            ))}
-                        </div>
-                    </div>
-                )}
-
-                {currentChallenge.type === CHALLENGE_TYPES.CONTEXT_CLOZE && currentChallenge.clozeData && (
-                    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-                        <div className="mb-6 text-center">
-                            <Badge className="bg-purple-500/20 text-purple-300 border-purple-500/30">Context Cloze</Badge>
-                            <h2 className="text-2xl md:text-3xl font-bold text-white mb-2 leading-relaxed">
-                                {currentChallenge.clozeData.question.split('_____').map((part, i, arr) => (
-                                    <React.Fragment key={i}>
-                                        {part}
-                                        {i < arr.length - 1 && (
-                                            <span className={`inline-block px-3 py-1 mx-1 rounded-lg border-b-2 min-w-[80px] ${isAnswered && isCorrect ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300' : ''} ${isAnswered && !isCorrect ? 'bg-red-500/20 border-red-500 text-red-300' : ''} ${!isAnswered ? 'bg-white/10 border-white/30 text-transparent' : ''}`}>
-                                                {isAnswered ? currentChallenge.clozeData.answer : '?'}
-                                            </span>
-                                        )}
-                                    </React.Fragment>
-                                ))}
-                            </h2>
-                        </div>
-                        {!isAnswered && (
-                            <div className="grid grid-cols-2 gap-3">
-                                {currentChallenge.clozeData.options.map((opt, i) => (
-                                    <Button
-                                        key={i}
-                                        variant="outline"
-                                        className="h-14 text-lg border-white/10 hover:bg-white/5"
-                                        onClick={() => handleContextClozeAnswer(opt)}
-                                    >
-                                        {opt}
-                                    </Button>
-                                ))}
-                            </div>
+        <GameLayout title="Daily Mix" onBack={onExit}>
+            <div id="daily-mix-container" data-explicit-words="" className="max-w-xl mx-auto space-y-4">
+                {current ? (
+                    <>
+                        <p className="text-slate-300 font-bold">
+                            Challenge {currentIndex + 1} of {sessionQueue.length}
+                        </p>
+                        {current.type === 'speed' ? (
+                            <SpeedRound vocabulary={vocabulary} onComplete={advance} />
+                        ) : (
+                            <Question
+                                key={currentIndex}
+                                turn={current}
+                                position={currentIndex + 1}
+                                advance={advance}
+                            />
                         )}
-                        {isAnswered && !isCorrect && (
-                            <p className="text-center text-red-400 mt-4">
-                                Correct answer: <span className="font-bold">{currentChallenge.clozeData.answer}</span>
+                    </>
+                ) : (
+                    <SuccessState
+                        title="Daily Mix complete"
+                        actionLabel="Return to French collection"
+                        onAction={onExit}
+                        playSound={false}
+                        description={`${totals.correct} of ${totals.checked} correct without help.`}
+                    >
+                        {totals.practised > 0 && (
+                            <p className="text-slate-300">
+                                {totals.practised} guided or self-checked. {totals.recalled} recalled before
+                                revealing the answer.
                             </p>
                         )}
-                    </div>
-                )}
-
-                {(currentChallenge.type === CHALLENGE_TYPES.MULTIPLE_CHOICE || currentChallenge.type === CHALLENGE_TYPES.LISTENING) && (
-                    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-                        <div className="mb-12 text-center flex flex-col items-center">
-                            {currentChallenge.type === CHALLENGE_TYPES.LISTENING ? (
-                                <Button
-                                    className="w-32 h-32 rounded-full bg-indigo-600 shadow-xl hover:scale-105 transition-transform"
-                                    onClick={() => playWordAudio(currentChallenge.word)}
-                                >
-                                    <Volume2 size={48} className="text-white" />
-                                </Button>
-                            ) : (
-                                <h2 className="text-5xl font-black text-white">{currentChallenge.word.french}</h2>
-                            )}
-                        </div>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {currentChallenge.options.map((opt, i) => (
-                                <Button
-                                    key={i}
-                                    variant={isAnswered ? (opt === currentChallenge.word.english ? "success" : (opt === selectedOption ? "danger" : "ghost")) : "outline"}
-                                    className="h-16 text-lg border-white/10 hover:bg-white/5"
-                                    onClick={() => handleAnswer(opt)}
-                                    disabled={isAnswered}
-                                >
-                                    {opt}
-                                </Button>
-                            ))}
-                        </div>
-                    </div>
-                )}
-
-                {currentChallenge.type === CHALLENGE_TYPES.REVERSE_FLASHCARD && (
-                    <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-                        <div className="mb-6 text-center">
-                            <Badge variant="outline" className="mx-auto mb-4 border-amber-500/30 text-amber-300">Memory Recall</Badge>
-                            <h2 className="text-5xl font-black text-white mb-8">{currentChallenge.word.english}</h2>
-                        </div>
-                        {!isRevealed ? (
-                            <Button
-                                variant="ghost"
-                                className="w-full h-64 border-2 border-dashed border-white/20 rounded-3xl flex flex-col gap-4 text-slate-400 hover:text-white hover:border-white/40 hover:bg-white/5"
-                                onClick={() => setIsRevealed(true)}
-                            >
-                                <Lightbulb size={32} />
-                                <span className="text-xl">Tap to Reveal French</span>
-                            </Button>
-                        ) : (
-                            <div className="w-full bg-indigo-900/20 border border-indigo-500/30 rounded-3xl p-8 text-center animate-in zoom-in-95 duration-200">
-                                <h3 className="text-4xl font-black text-indigo-300 mb-2">{currentChallenge.word.french}</h3>
-                                <div className="flex gap-3 mt-8">
-                                    <Button className="flex-1 bg-red-500/20 text-red-400 hover:bg-red-500/30 border-red-500/20" onClick={() => handleFlashcardGrade('again')}>Forgot</Button>
-                                    <Button className="flex-1 bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 border-emerald-500/20" onClick={() => handleFlashcardGrade('good')}>Got it</Button>
-                                </div>
-                            </div>
-                        )}
-                    </div>
-                )}
-
-                {isAnswered && !isRevealed && currentChallenge.type !== CHALLENGE_TYPES.REVERSE_FLASHCARD && (
-                    <motion.div
-                        initial={{ y: 100 }}
-                        animate={{ y: 0 }}
-                        className={`fixed bottom-0 left-0 right-0 p-6 ${isCorrect ? 'bg-emerald-950/90 border-t border-emerald-500' : 'bg-red-950/90 border-t border-red-500'} backdrop-blur-lg flex items-center justify-between z-50`}
-                    >
-                        <div className="flex items-center gap-4">
-                            <div className={`w-12 h-12 rounded-full flex items-center justify-center ${isCorrect ? 'bg-emerald-500' : 'bg-red-500'}`}>
-                                {isCorrect ? <Check className="text-white" /> : <X className="text-white" />}
-                            </div>
-                            <div className="text-white">
-                                <div className="font-black text-xl">{isCorrect ? 'Correct!' : 'Incorrect'}</div>
-                                {!isCorrect && (
-                                    <div className="text-white/70 text-sm">
-                                        Answer: <span className="font-bold">
-                                            {currentChallenge.type === CHALLENGE_TYPES.GRAMMAR_CHECK
-                                                ? currentChallenge.drill.answer
-                                                : currentChallenge.type === CHALLENGE_TYPES.CONTEXT_CLOZE
-                                                    ? currentChallenge.clozeData?.answer
-                                                    : currentChallenge.word?.english}
-                                        </span>
-                                    </div>
-                                )}
-                            </div>
-                        </div>
-                        <Button onClick={handleNext} size="lg" className={isCorrect ? "bg-white text-emerald-900 hover:bg-emerald-50" : "bg-white text-red-900 hover:bg-red-50"}>
-                            Continue
-                        </Button>
-                    </motion.div>
+                        <p className="font-bold text-teal-100">{stats.xp - openingXP} XP · {stats.coins - openingCoins} coins</p>
+                    </SuccessState>
                 )}
             </div>
         </GameLayout>
     );
-};
-
-export default DailyMix;
+}

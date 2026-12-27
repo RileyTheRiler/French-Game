@@ -13,29 +13,10 @@ import { GameLayout } from './layout/GameLayout';
 import GrammarInsightCard from './ui/GrammarInsightCard';
 import DifficultySlider from './ui/DifficultySlider';
 
-import { FrenchTerms, Gap, SpokenForm } from './FrenchForm';
+import { FrenchTerms, GrammarPrompt, SpokenForm } from './FrenchForm';
 import Words from '../pronunciation/Words';
 import { stopExample } from '../learning/courseAudio';
 import { shuffle } from '../learning/model';
-
-function Prompt({ drill }) {
-    const { prompt } = drill;
-    const parts = prompt.match(/^(.+___.*) \((.+)\)$/);
-    if (parts)
-        return (
-            <div className="space-y-3 mb-4">
-                <h2 className="text-xl font-bold text-white">{parts[2]}</h2>
-                <Gap text={parts[1]} />
-            </div>
-        );
-    return (
-        <h2 className="text-xl font-bold text-white mb-4">
-            {prompt
-                .split(/(aller|passé composé)/)
-                .map((term, i) => (i % 2 ? <Words key={i}>{term}</Words> : term))}
-        </h2>
-    );
-}
 
 function selectDrills(difficulty) {
     const bands = {
@@ -293,7 +274,7 @@ const GrammarDrill = () => {
                     )}
 
                     {/* Prompt */}
-                    <Prompt drill={currentDrill} />
+                    <GrammarPrompt drill={currentDrill} />
 
                     {relatedTip && allowInstantTip && !showResult && !showTip && (
                         <Button variant="ghost" onClick={() => setShowTip(true)} className="mb-4 gap-2">

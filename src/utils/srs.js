@@ -183,22 +183,16 @@ export const isPassingGrade = (grade) => normalizeGrade(grade) >= 3;
 export const sortByReviewPriority = (words) => {
     const now = Date.now();
 
-    return [...words].sort((a, b) => {
-        const aState = a.srs || getInitialState();
-        const bState = b.srs || getInitialState();
-
-        const aRetention = calculateRetentionProbability(aState);
-        const bRetention = calculateRetentionProbability(bState);
-
-        const aOverdue = (now - aState.dueDate) / DAY_MS;
-        const bOverdue = (now - bState.dueDate) / DAY_MS;
-
-        // Priority score: low retention + overdue = high priority
-        const aPriority = (1 - aRetention) + Math.max(0, aOverdue * 0.1);
-        const bPriority = (1 - bRetention) + Math.max(0, bOverdue * 0.1);
-
-        return bPriority - aPriority;
-    });
+    const priority = word => {
+        const state=word.srs;
+        // A zero due date is a new card, not decades of overdue practice.
+        // Preserve the incoming order for ties, e.g. a recurring error.
+        if(!state?.dueDate)return 0;
+        if(state.dueDate>now)return -1;
+        const overdue=(now-state.dueDate)/DAY_MS;
+        return 1 + (1 - calculateRetentionProbability(state)) + overdue*0.1;
+    };
+    return [...words].sort((a,b)=>priority(b)-priority(a));
 };
 
 // =============================================================================

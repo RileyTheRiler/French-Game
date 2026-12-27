@@ -184,6 +184,15 @@ describe('SRS Logic', () => {
             expect(sorted[0].id).toBe('overdue');
         });
 
+        it('reviews studied items before brand new cards, preserving priority among new words',()=>{
+            const fresh = { id:'new', srs:{ dueDate:0 } };
+            const stale = { id:'late', srs:{ dueDate:Date.now()-60000, interval:6, ef:2.4 } };
+            const later = { id:'later', srs:{ dueDate:Date.now()+60000 } };
+            const deck=[fresh,later,stale,{id:'new too'}];
+            expect(sortByReviewPriority(deck).map(w=>w.id)).toEqual(['late','new','new too','later']);
+            expect(deck[0]).toBe(fresh);
+        });
+
         it('handles words without SRS state', () => {
             const words = [
                 { id: 'no-srs' },

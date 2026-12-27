@@ -21,7 +21,7 @@ export const SuccessState = ({
     }, [playSound]);
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-[400px] p-8 text-center max-w-md mx-auto">
+        <div className="flex flex-col items-center justify-center min-h-[400px] p-3 sm:p-8 text-center max-w-md mx-auto">
             <motion.div
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
@@ -32,7 +32,7 @@ export const SuccessState = ({
             </motion.div>
 
             <motion.h2
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
                 className="text-3xl font-black text-white mb-4"
@@ -42,7 +42,7 @@ export const SuccessState = ({
 
             {description && (
                 <motion.p
-                    initial={{ opacity: 0 }}
+                    initial={false}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.3 }}
                     className="text-slate-300 text-lg mb-8"
@@ -52,14 +52,16 @@ export const SuccessState = ({
             )}
 
             <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
                 className="flex flex-col gap-3 w-full"
             >
+                {children}
                 <Button
+                    variant="success"
                     onClick={onAction}
-                    className="w-full py-4 text-lg font-bold bg-white text-emerald-900 hover:bg-emerald-50"
+                    className="w-full py-3 font-bold"
                 >
                     {actionLabel}
                 </Button>

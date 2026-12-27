@@ -32,7 +32,10 @@
 - [x] P1 · Repair the Enter key in Conjugation Blitz, restore the examples in Pattern Drills, remove duplicate answer choices and verify French elision.
 - [x] P1 · Verify the restored grammar hints, cloze and error spotting exercises, including guided answers, speech, keyboard input and replay.
 - [x] P1 · Restore typing in Sentence Builder and check its hints, tiles, word inspector, timed rounds and replay.
-- [ ] P0 · Check the updated French exercises on the production build and verify the public release.
+- [x] P0 · Verify the updated French exercises on the production build.
+- [x] P0 · Repair the review card reveal, answer totals, new-card scheduling and context matching.
+- [ ] P1 · Check the original Falling Words round for readable translations, pausing, keyboard navigation and feedback after missed words.
+- [ ] P0 · Verify the combined French updates on the public release.
 - [ ] P2 · Check install, audio permissions and real microphone playback on physical iOS and Android phones.
 - [ ] P2 · Expand independent bilingual editorial review and learner testing.
 

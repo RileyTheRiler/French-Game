@@ -117,3 +117,22 @@ export function SentenceLevel({ level, setLevel }) {
         </label>
     );
 }
+
+export function GrammarPrompt({ drill }) {
+    const { prompt } = drill;
+    const parts = prompt.match(/^(.+___.*) \((.+)\)$/);
+    if (parts)
+        return (
+            <div className="space-y-3 mb-4">
+                <h2 className="text-xl font-bold text-white">{parts[2]}</h2>
+                <Gap text={parts[1]} />
+            </div>
+        );
+    return (
+        <h2 className="text-xl font-bold text-white mb-4">
+            {prompt
+                .split(/(aller|passé composé)/)
+                .map((term, i) => (i % 2 ? <Words key={i}>{term}</Words> : term))}
+        </h2>
+    );
+}
