@@ -101,7 +101,21 @@ async function checkGame(baseURL) {
         await dialog.getByRole('button', { name: 'Next word' }).click();
         await dialog.locator('.pair').first().waitFor();
         await page.keyboard.press('Escape');
-        await page.goto('/sounds/practice?focus=r_rr');
+        await page.goto('/check-in');
+        await page.locator('.ll-check-list .ll-choice').first().click();
+        await page.locator('.ll-choice').filter({hasText:'At six'}).click();
+        await page.locator('.ll-choice').filter({hasText:'Me llamo Luz.'}).click();
+        await page.locator('.ll-choice').filter({hasText:'vivimos'}).click();
+        await page.getByRole('button',{name:'I’m not sure'}).click();
+        await page.getByRole('heading',{name:'A1 · 3 of 4 correct'}).waitFor();
+        await page.locator('.ll-check-reviews summary').click();
+        const correction=page.locator('.ll-check-reviews li').last();
+        await correction.getByText('Skipped').waitFor();
+        await correction.locator('[data-pronounce=tienes]').click();
+        await dialog.locator('.pair').first().waitFor();
+        await page.keyboard.press('Escape');
+        await page.goto('/sounds/practice?focus=k_g');
+        await page.locator('.contrast-round').filter({hasText:'La palabra es'}).waitFor();
         await page.getByRole('button', { name: 'Hear the word' }).click();
         await page.locator('.contrast-option:enabled').first().click();
         await page.locator('.contrast-example[data-target=true] mark').waitFor();
@@ -123,11 +137,11 @@ async function checkGame(baseURL) {
         await page.getByRole('button',{name:'Review conversation'}).click();
         await page.getByRole('heading',{name:'Topics spotted'}).waitFor();
         assert.deepEqual(errors, []);
-        console.log('Verified French object selection, language switch, town map, deep links, IPA, The Paper Bird, a bakery conversation, French text chat and Spanish course audio on', baseURL);
-        if (production) console.log('::notice title=Playable LingoLift::' + baseURL + ' passed French, Spanish, map, story, town conversation, French chat, sound comparisons and audio checks');
+        console.log('Verified French object selection, language switch, town map, deep links, IPA, The Paper Bird, a starting check, a bakery conversation, French text chat and Spanish course audio on', baseURL);
+        if (production) console.log('::notice title=Playable LingoLift::' + baseURL + ' passed French, Spanish, map, story, starting check, town conversation, French chat, sound comparisons and audio checks');
         if (process.env.GITHUB_STEP_SUMMARY) {
             await appendFile(process.env.GITHUB_STEP_SUMMARY,
-                'Verified [LingoLift](' + baseURL + ') in mobile Chrome, including the town map, The Paper Bird, word navigation, a bakery conversation, French chat, Spanish sound contrasts and direct routes.\n');
+                'Verified [LingoLift](' + baseURL + ') in mobile Chrome, including the town map, The Paper Bird, starting check review, word navigation, a bakery conversation, French chat, Spanish sound contrasts and direct routes.\n');
         }
     } finally {
         await browser.close();

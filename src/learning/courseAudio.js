@@ -40,12 +40,32 @@ export async function offlineInfo(lang) {
     return { megabytes:(bytes/1e6).toFixed(1), ready:available.every(Boolean) };
 }
 
+// Only retire earlier downloads for this language once the replacement
+// has finished. An interrupted download can still be resumed. Leave the
+// service worker, other courses and all learner data alone.
+async function retirePreviousAudio(lang, files, signal) {
+    const current = new Set(files);
+    const cache = await caches.open(CACHE);
+    for (const request of await cache.keys()) {
+        if (signal.aborted) return;
+        const url = new URL(request.url);
+        if (url.origin !== location.origin || url.search) continue;
+        const match = url.pathname.match(/^\/speech\/((fr|es)-[a-f0-9]{12}\.bin)$/);
+        if (match?.[2] === lang && !current.has(match[1])) await cache.delete(request);
+    }
+}
+
 export async function storeSpeech(lang, progress, signal) {
     const { files } = await manifest(lang);
     for (const [index, name] of files.entries()) {
         if (signal.aborted) return;
         await obtain(name, true);
         progress(Math.round(100*(index+1)/files.length));
+    }
+    if (!signal.aborted) {
+        // Storage cleanup is optional. Do not report a failed download if
+        // this browser blocks cache enumeration.
+        await retirePreviousAudio(lang, files, signal).catch(() => {});
     }
 }
 

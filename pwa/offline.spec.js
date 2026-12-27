@@ -70,8 +70,19 @@ test('manifest, install assets, both voices, routes and progress work offline',a
 test('optional course packs can be saved, verified and used offline',async({page,context})=>{
     await install(page);
     await page.goto('/sounds');
+    await page.evaluate(async()=>{
+        const cache=await caches.open('lingolift-speech-v1');
+        for (const path of ['/speech/fr-000000000000.bin','/speech/es-000000000000.bin','/speech/fr-custom.bin']) {
+            await cache.put(path, new Response('old'));
+        }
+    });
     await page.getByRole('button',{name:/Save audio/}).click();
     await expect(page.getByText('Audio saved',{exact:true})).toBeVisible({timeout:30000});
+    expect(await page.evaluate(async()=>{
+        const cache=await caches.open('lingolift-speech-v1');
+        return Promise.all(['/speech/fr-000000000000.bin','/speech/es-000000000000.bin','/speech/fr-custom.bin']
+            .map(async path=>!!(await cache.match(path))));
+    })).toEqual([false,true,true]);
     await context.setOffline(true);
     await page.reload();
     await expect(page.getByText('Audio saved',{exact:true})).toBeVisible();
@@ -85,6 +96,14 @@ test('optional course packs can be saved, verified and used offline',async({page
     await expect(page.locator('.contrast-option:enabled')).toHaveCount(2);
     await page.goto('/meet/curtain');
     await page.getByRole('button',{name:'Listen',exact:true}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await page.goto('/check-in');
+    await page.locator('.ll-check-list .ll-choice').first().click();
+    for(let i=0;i<4;i++) await page.getByRole('button',{name:'I’m not sure'}).click();
+    await page.locator('.ll-check-reviews summary').click();
+    const writing=page.locator('.ll-check-reviews li').last();
+    await expect(writing).toContainText('Tu as une sœur ?');
+    await writing.getByRole('button',{name:'Listen'}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
     await page.goto('/game/voice-call');
     await page.getByRole('button',{name:'Listen slowly'}).click();
@@ -102,4 +121,30 @@ test('optional course packs can be saved, verified and used offline',async({page
     await page.getByRole('button',{name:'Shadow',exact:true}).click();
     await page.getByRole('button',{name:'Listen',exact:true}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+});
+
+test('Spanish audio resumes after a network interruption, including consonant comparisons offline',async({page,context})=>{
+    await install(page);
+    await page.goto('/sounds');
+    await page.getByLabel('Learning language').selectOption('es');
+    await expect(page.getByRole('heading',{name:'Offline Spanish audio'})).toBeVisible();
+    let blocked = false;
+    await page.route('**/speech/es-*.bin',async route=>{
+        blocked = true;
+        await route.abort();
+    });
+    await page.getByRole('button',{name:/Save audio/}).click();
+    await expect(page.locator('#offline-audio').getByRole('status')).toContainText('Download interrupted');
+    expect(blocked).toBe(true);
+    await page.unroute('**/speech/es-*.bin');
+    await page.getByRole('button',{name:/Resume/}).click();
+    await expect(page.getByText('Audio saved',{exact:true})).toBeVisible({timeout:30000});
+    await context.setOffline(true);
+    await page.goto('/sounds/practice?focus=k_g');
+    await expect(page.locator('.contrast-round')).toContainText('La palabra es');
+    await page.getByRole('button',{name:'Hear the word'}).click();
+    await expect(page.locator('.contrast-option:enabled')).toHaveCount(2);
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await page.locator('.contrast-option').first().click();
+    await expect(page.locator('.contrast-example[data-target=true] mark')).toBeVisible();
 });
