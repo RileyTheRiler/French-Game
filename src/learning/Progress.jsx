@@ -1,3 +1,4 @@
+import { MixPlan } from './components/MixPlan';
 import PatternList from './spelling/PatternList';
 import { Link } from 'react-router-dom';
 import { ChartNoAxesColumn, ChevronRight, MapPin, Milestone, TimerReset } from 'lucide-react';
@@ -6,7 +7,7 @@ import { readingBreakdown, readingLabels } from './reading';
 import { messageStats } from './messages/drafts';
 import { laterReviews, responseFormats } from './practiceEvidence';
 import { useLearner } from './useLearner';
-import { LevelSelector, Line, Suggestion } from './Elements';
+import { LevelSelector, Line } from './Elements';
 import { characterAt } from './growth/steps';
 import { Character } from './world/Avatar';
 import './library.css';
@@ -97,7 +98,7 @@ export default function Progress() {
                 </section>
             </div>
             <div className="ll-stack">
-                <Suggestion/>
+                <MixPlan/>
                 <section className="ll-panel ll-drafts" aria-labelledby="drafts-title">
                     <h2 id="drafts-title">Festival messages</h2>
                     <p className="ll-subtle">Your first try on each {profile.level} writing task. Revising a draft leaves the first result in place.</p>

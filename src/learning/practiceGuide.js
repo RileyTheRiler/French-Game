@@ -103,7 +103,7 @@ export const practiceGuide = [
         id:'progress', title:'Know what your results mean',
         lead:'Your character grows as you play. Your practice band is yours to choose.',
         finding:'The Council of Europe describes language ability through things people can do. A person might follow a news story yet still struggle to book an appointment by phone.',
-        practice:'The starting check suggests a place to begin. Daily mix can offer easier or harder cards based on recent answers across different tasks. You can change bands at any time.',
+        practice:'Your next mix checks each activity separately. A simpler writing task and a listening challenge can appear together. Open “Why this card?” in the round or choose one level for all eight cards.',
         limit:'The character’s age belongs to the story. It says nothing about your developmental age. The check and the game can’t certify a CEFR level.',
         modes:['mixed'],
         link:'/progress', action:'Review my results',

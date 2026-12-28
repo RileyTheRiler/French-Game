@@ -1,13 +1,14 @@
 import { stopExample } from './courseAudio';
 import { useEffect, useRef, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Bookmark, ChevronLeft, MapPin, RotateCcw } from 'lucide-react';
 import { useLearner } from './useLearner';
 import { readingFocus, readingLabels } from './reading';
-import { modes, record } from './model';
+import { modes, planMix, record } from './model';
 import { practicePlan } from './course';
 import { LensSwitch, Line, Listen } from './Elements';
 import Exercise from './components/Exercise';
+import { CardReason } from './components/MixPlan';
 import { Feedback, Summary } from './components/Results';
 import './session.css';
 
@@ -49,9 +50,10 @@ function Empty({ mode, restart }) {
     </div>;
 }
 
-function Round({ mode, unit, restart }) {
+function Round({ mode, unit, restart, fixed }) {
     const { course, profile, update, language } = useLearner();
-    const [queue, setQueue] = useState(() => practicePlan(course, profile, mode, unit?.id));
+    const [mix, setMix] = useState(() => mode==='mixed' ? planMix(profile,course.reviewBank,{fixed}) : null);
+    const [queue, setQueue] = useState(() => mix ? mix.steps.map(s=>s.item) : practicePlan(course, profile, mode, unit?.id));
     const [intro, setIntro] = useState(Boolean(unit));
     const [results, setResults] = useState([]);
     const [result, setResult] = useState(null);
@@ -91,6 +93,7 @@ function Round({ mode, unit, restart }) {
     }
 
     function retry(items) {
+        setMix(null);
         setStartStage(profile.highest);
         setQueue(items.map(r => course.index[r.item.id]));
         setResults([]);
@@ -118,6 +121,7 @@ function Round({ mode, unit, restart }) {
         <div className="ll-context">{unit || ['mixed','review','saved','errors'].includes(mode) ? modes[item.kind][0]+' · ' : ''}
             {situation}{focus && readingLabels[focus]!==situation && ' · '+readingLabels[focus]}
             {item.turn !== undefined && ' · Turn '+(item.turn+1)+' of 2'}</div>
+        {mix && !result && <CardReason key={'reason-'+item.id} mix={mix} step={step}/>}
         {result ? <Feedback result={result} advance={next} last={step+1===queue.length}/> :
             <Exercise key={item.id} original={item} finish={finish} falling={mode==='falling'}
                 untimed={untimed} slowDown={() => setUntimed(true)}/>}
@@ -127,6 +131,8 @@ function Round({ mode, unit, restart }) {
 export default function Session() {
     const { course } = useLearner();
     const { unitId, mode } = useParams();
+    const [params] = useSearchParams();
+    const fixed = mode==='mixed' && params.get('range')==='selected';
     const [round, setRound] = useState(0);
     const unit = course.units.find(u => u.id===unitId);
     return <div className="ll-session">
@@ -134,6 +140,6 @@ export default function Session() {
             <Link to={unit ? '/' : '/practice'} className="ll-link"><ChevronLeft size={18}/>{unit ? 'World' : 'Activities'}</Link>
             <LensSwitch/>
         </div>
-        <Round key={round} unit={unit} mode={unit ? 'mission' : mode} restart={() => setRound(r => r+1)}/>
+        <Round key={round+'-'+fixed} fixed={fixed} unit={unit} mode={unit ? 'mission' : mode} restart={() => setRound(r => r+1)}/>
     </div>;
 }

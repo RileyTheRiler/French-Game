@@ -1,0 +1,70 @@
+.ll-practice-plan { display:grid; grid-template-rows:minmax(min-content,1fr) auto; gap:15px; min-width:0 }
+.ll-practice-plan .ll-suggest { padding-block:21px }
+.ll-practice-plan .ll-suggest h2 { margin:4px 0 }
+.mix-plan { padding:20px 26px 22px; border:1px solid var(--ll-border); border-radius:22px; background:var(--ll-paper); box-shadow:var(--ll-shadow); min-width:0 }
+.mix-title,.mix-adjustment,.mix-plan summary,.mix-actions,.mix-reason summary { display:flex; align-items:center; gap:10px }
+.mix-title { justify-content:space-between; margin-bottom:10px }
+.ll-app .mix-title h2 { font-size:1.58rem }
+.mix-title>span,.mix-reason summary>span { font-weight:760; color:#48625a; font-size:.85rem }
+.mix-plan p,.mix-reason p { color:#425f56; font-size:.91rem; max-width:62ch }
+.mix-plan p+p,.mix-reason p+p { margin-top:6px }
+.mix-plan ul { list-style:none; padding:0; margin:0 }
+.mix-adjustment { padding:11px 0; gap:13px }
+.mix-adjustment+.mix-adjustment { border-top:1px solid var(--ll-border) }
+.mix-symbol,.mix-band { display:grid; align-items:center; justify-items:center; flex:none; background:#e5f3e6; color:#1a5a41 }
+.mix-symbol { height:42px; width:42px; border-radius:14px }
+.mix-band { font-weight:800; font-size:.85rem; margin-left:auto; border-radius:13px; padding:7px 13px }
+.mix-adjustment[data-change=stretch] :is(.mix-symbol,.mix-band) { background:#ffedc3; color:#7e410f }
+.mix-adjustment strong { font-size:.97rem; display:block }
+.mix-adjustment div span { color:#46645a; display:block; font-size:.86rem }
+.mix-plan summary,.mix-reason summary { cursor:pointer; min-height:44px; color:var(--ll-teal); font-size:.9rem; font-weight:780; list-style:none }
+.mix-plan summary::-webkit-details-marker,.mix-reason summary::-webkit-details-marker { display:none }
+.mix-plan summary:hover,.mix-reason summary:hover { text-decoration:underline }
+.mix-plan details[open] summary svg,.mix-reason[open] summary svg:nth-of-type(2) { transform:rotate(180deg) }
+.mix-actions { margin-top:9px; flex-wrap:wrap }
+.mix-actions a { font-size:.92rem; padding:9px 16px }
+.mix-reason { border-top:1px solid var(--ll-border); margin:-9px 0 15px }
+.mix-reason summary>span { margin-left:auto }
+.mix-reason>div { padding:13px 17px; background:#edf4ec; border-radius:12px }
+.mix-reason strong { color:var(--ll-ink) }
+@media(max-width:800px) {
+  .mix-plan { padding:20px }
+  .mix-reason { margin-top:0 }
+  .mix-actions a { flex:1 0 auto }
+}
+@media(max-width:460px) {
+  .mix-plan { padding:17px }
+  .mix-adjustment { gap:9px }
+  .mix-symbol { width:34px; height:36px; border-radius:12px }
+  .mix-band { font-size:.79rem; padding:6px 8px }
+  .mix-adjustment strong { font-size:.9rem }
+  .mix-adjustment div span { font-size:.78rem }
+  .mix-actions a { padding-inline:10px }
+  .mix-reason summary { gap:6px; font-size:.85rem }
+}
+@media(max-width:365px) {
+  .mix-symbol { display:none }
+  .mix-title>span { font-size:.78rem }
+  .mix-plan { padding-inline:13px }
+}
+
+.ll-practice-plan[data-primary=true] { grid-template-rows:1fr }
+.ll-practice-plan[data-primary=true] .mix-plan {
+  background:#194f48; color:#fffef7; border-color:#194f48; display:flex; flex-direction:column; justify-content:center;
+}
+.ll-practice-plan[data-primary=true] :is(.mix-plan p,.mix-plan summary,.mix-title>span,.mix-adjustment div span) { color:#e1f5ee }
+.ll-practice-plan[data-primary=true] .mix-adjustment+.mix-adjustment { border-color:#56817b }
+.ll-practice-plan[data-primary=true] .mix-actions a:first-child { background:#ffcf70; color:#163d38 }
+.ll-practice-plan[data-primary=true] .mix-actions a:first-child:hover { background:#ffdc91 }
+.ll-practice-plan[data-primary=true] :focus-visible { outline-color:#ffcf70 }
+.mix-intro { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:12px }
+.mix-intro .ll-label { color:#f9d890 }
+.mix-art { width:clamp(112px,34%,194px); max-height:104px; flex-shrink:0 }
+@media(max-width:365px) {
+  .ll-practice-plan .ll-suggest { padding:13px 15px; gap:7px }
+  .ll-practice-plan { gap:10px }
+  .mix-title { margin-bottom:6px }
+  .mix-plan .mix-adjustment { padding-block:7px }
+  .mix-plan .mix-actions { margin-top:4px }
+  .mix-plan { padding-block:14px }
+}

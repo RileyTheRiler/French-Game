@@ -1,10 +1,8 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, AudioLines, Volume2, Turtle } from 'lucide-react';
+import { AudioLines, Volume2, Turtle } from 'lucide-react';
 import { playExample } from './courseAudio';
 import { useLearner } from './useLearner';
-import { levels, modes } from './model';
-import { recommendation } from './course';
+import { levels } from './model';
 import Words from '../pronunciation/Words';
 
 export function Line({ children, interactive }) {
@@ -57,13 +55,4 @@ export function LevelSelector() {
         {levels.map(level => <button type="button" key={level} aria-pressed={profile.level === level}
             onClick={() => update(p => ({ ...p, level, keepLevel:true }))}>{level}</button>)}
     </div>;
-}
-
-export function Suggestion() {
-    const { course, profile } = useLearner();
-    const { mode, copy } = recommendation(course, profile);
-    return <Link className="ll-suggest" to={'/practice/' + mode}>
-        <div><span className="ll-label">Suggested practice</span><h2>{modes[mode][0]}</h2><p>{copy}</p></div>
-        <span className="ll-icon"><ArrowRight /></span>
-    </Link>;
 }

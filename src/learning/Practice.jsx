@@ -1,3 +1,4 @@
+import { MixPlan } from './components/MixPlan';
 import { People } from './town/People';
 import { StoryInvite } from './story/PaperBird';
 import { Link } from 'react-router-dom';
@@ -5,7 +6,7 @@ import { BriefcaseBusiness, ArrowUpRight, AudioLines, Clapperboard, Blocks, Book
     Gamepad2, GitBranch, Headphones, LetterText, ListChecks, Mails, MessagesSquare, MessageCircleMore, Mic, PenLine, ScanText, SpellCheck, TimerReset } from 'lucide-react';
 import { useLearner } from './useLearner';
 import { modes, stages, dueItems, needsWork } from './model';
-import { LevelSelector, Suggestion } from './Elements';
+import { LevelSelector } from './Elements';
 import './library.css';
 
 const icons = {
@@ -25,7 +26,7 @@ export default function Practice() {
             <LevelSelector/>
         </div>
         <div className="ll-practice-row">
-            <Suggestion/>
+            <MixPlan/>
             <div className="ll-panel ll-shortcuts">
                 <Link to="/practice/review"><Clock3/> Due now <b>{due}</b></Link>
                 <Link to="/practice/errors"><BookMarked/> Revisit mistakes <b>{errors}</b></Link>
