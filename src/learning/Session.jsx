@@ -63,6 +63,7 @@ function Round({ mode, unit, restart }) {
     const saved = profile.saved.includes(item?.id);
     const header = useRef(null);
     const focus = item?.kind==='read' && readingFocus(item);
+    const situation = current?.title ?? item?.episode;
     const modeTitle = unit?.title ?? extra[mode] ?? modes[mode]?.[0];
 
     useEffect(() => {
@@ -115,7 +116,8 @@ function Round({ mode, unit, restart }) {
         </div>
         <progress max={queue.length} value={step+Number(!!result)} aria-label="Session progress"/>
         <div className="ll-context">{unit || ['mixed','review','saved','errors'].includes(mode) ? modes[item.kind][0]+' · ' : ''}
-            {current?.title ?? item.episode}{focus && ' · '+readingLabels[focus]}{item.turn !== undefined && ' · Turn '+(item.turn+1)+' of 2'}</div>
+            {situation}{focus && readingLabels[focus]!==situation && ' · '+readingLabels[focus]}
+            {item.turn !== undefined && ' · Turn '+(item.turn+1)+' of 2'}</div>
         {result ? <Feedback result={result} advance={next} last={step+1===queue.length}/> :
             <Exercise key={item.id} original={item} finish={finish} falling={mode==='falling'}
                 untimed={untimed} slowDown={() => setUntimed(true)}/>}

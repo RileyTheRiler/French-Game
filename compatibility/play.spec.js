@@ -513,3 +513,25 @@ test('use the touch keyboard to revise a spelling and inspect a linking consonan
     await press(button(dialog,'Listen'));
     await fits(page);
 });
+
+test('use a physical key or touch to inspect a word anywhere in a longer passage',async({page})=>{
+    await page.goto('/practice/read');
+    const group=page.locator('.ll-passage').getByRole('toolbar');
+    const words=group.locator('button[data-pronounce]');
+    await expect(group.locator('button[tabindex="0"]')).toHaveCount(1);
+    await words.first().focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(words.nth(1)).toBeFocused();
+    await page.keyboard.press('End');
+    await expect(words.last()).toBeFocused();
+    await page.keyboard.press('Enter');
+    const dialog=page.getByRole('dialog');
+    await expect(dialog.locator('.sound-heading strong')).toHaveText(await words.last().textContent());
+    await page.keyboard.press('Escape');
+    await expect(words.last()).toBeFocused();
+    await press(words.first());
+    await expect(dialog.locator('.sound-heading strong')).toHaveText(await words.first().textContent());
+    await press(button(dialog,'Close pronunciation'));
+    await expect(dialog).toHaveCount(0);
+    await fits(page);
+});

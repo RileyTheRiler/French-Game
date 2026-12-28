@@ -29,7 +29,9 @@ for (const [lang,course] of Object.entries(courses)) {
                 const item = course.index[await cardId(page)];
                 const task = reread[item.unit];
                 visited.add(item.id);
-                await expect(page.locator('.ll-context')).toContainText(readingLabels[task.primary]);
+                const context=page.locator('.ll-context');
+                await expect(context).toContainText(readingLabels[task.primary]);
+                expect((await context.textContent()).split(readingLabels[task.primary])).toHaveLength(2);
                 const answer = i===0 ? item.options[1] : item.answer;
                 await button(page.locator('.ll-options'),answer).click();
                 const panel = page.locator('.ll-reread');

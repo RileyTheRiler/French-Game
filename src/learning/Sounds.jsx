@@ -30,7 +30,7 @@ export default function Sounds() {
         <div className="ll-heading">
             <div><div className="ll-kicker"><AudioLines size={17}/> {language.name} pronunciation</div>
                 <h1>Letters & sounds</h1>
-                <p>Hover, tap or focus a word and press Enter to see how its spelling maps to sounds. Turn on Word sounds to inspect an answer before you select it.</p>
+                <p>Hover or tap a word to see its sounds. On a keyboard, Tab to a phrase, use the left and right arrows to pick a word and press Enter. Turn on Word sounds to inspect an answer before you select it.</p>
             </div>
         </div>
         <div className="ll-sounds-grid">

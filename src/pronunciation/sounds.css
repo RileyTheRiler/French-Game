@@ -49,3 +49,20 @@
 .sound-navigate { display:flex; align-items:center; justify-content:space-between; padding-top:10px; margin-top:13px; border-top:1px solid #dbe7e1; font-size:.83rem; font-weight:730; color:#405f57 }
 .sound-navigate button { display:flex; align-items:center; gap:5px; min-height:42px; padding:6px 9px; border-radius:12px; color:#185749; cursor:pointer; background:#edf4ec }
 .sound-navigate button:disabled { background:transparent; color:#66716d; cursor:default }
+
+/* A passage is one tab stop. Keep the keyboard legend in the normal flow
+   and out of short inline examples such as a verb inside an instruction. */
+button.sound-word { scroll-margin-block-start:14px }
+.sound-keys { display:none }
+:is(.ll-passage,.ll-solution,.ll-dialogue-history,.town-line) [role=toolbar]:is([data-word-keys],:has(button:focus-visible)) > .sound-keys {
+  display:flex; flex-wrap:wrap; align-items:center; gap:4px 11px; margin-bottom:12px;
+  color:#1e4b46; font:700 .77rem/1.5 Manrope, system-ui, sans-serif;
+  letter-spacing:normal; text-transform:none;
+}
+.sound-keys>span { white-space:nowrap; display:inline-flex; gap:3px; align-items:center }
+.sound-keys kbd {
+  display:inline-block; padding:1px 5px; background:#fffefa; border:1px solid #9dbbb4;
+  border-bottom-width:2px; border-radius:5px; color:#143e3c; font:700 .75rem/1.4 Manrope, system-ui, sans-serif;
+}
+.sound-keys kbd::before { content:attr(data-key) }
+.sound-keys>span::after { content:attr(data-label) }
