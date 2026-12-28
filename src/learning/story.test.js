@@ -1,3 +1,5 @@
+import { stageScenes, turnsPerScene } from './growth/steps';
+import { recordScene } from './model';
 import { describe, it, expect } from 'vitest';
 import { courses, practicePlan } from './course';
 import { levels, initialProfile, place, record, normalize, growth, checkAnswer } from './model';
@@ -57,6 +59,11 @@ for (const [lang, course] of Object.entries(courses)) {
                 expect(growth(profile).count).toBe(1);
                 expect(profile.highest).toBe(index+1);
                 for (const item of practicePlan(course,profile,'mission',chapter.mission)) attempt(item);
+                expect(growth(profile).count).toBe(2);
+                expect(profile.highest).toBe(index+1);
+                for(const {id} of stageScenes[index+1]) {
+                    for(let i=0;i<turnsPerScene;i++) profile=recordScene(profile,id,i,true);
+                }
                 if (index < 5) {
                     expect(profile.highest).toBe(index+2);
                     expect(profile.position).toBe(index+2);

@@ -52,6 +52,10 @@ In [The Paper Bird](https://french-game-beryl.vercel.app/story/A1), try the brid
 
 Open [How practice works](https://french-game-beryl.vercel.app/evidence) from Progress or Practice. Pick a level, try a mission and adapt it in a message. Expand a question to see the research, the limits and an activity to try. The [full review](docs/LEARNING_EVIDENCE.md) includes a proposed comparison with independent, delayed communication tasks. No controlled learning study has been run on this game. The [validation guide](docs/VALIDATION.md) describes how to prepare the offline listening review and check future claims.
 
+## In development
+
+The growth update introduces 18 scenes within the existing neighbourhoods. Each character keeps access to previously unlocked places. The early scenes draw on parent reports for French and Mexican Spanish. The ages are a fictional timeline, and a learner can choose any course band in Practice.
+
 ## Release status
 
 The live-site check runs against the public address and verifies the revision in `/release.json`. The [latest main run](https://github.com/RileyTheRiler/French-Game/actions/workflows/ci.yml?query=branch%3Amain) also checks the production build with Chromium and WebKit phone settings and desktop Firefox. The [test report](TEST_REPORT.md) records local results, browser issues and previous public releases.

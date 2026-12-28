@@ -279,3 +279,8 @@
 - Added **A day by the river** to Spanish [Letters & sounds](https://french-game-beryl.vercel.app/sounds). Tap the word or its syllables to compare *vía* with *viaje*, *río* with *barrio* and *día* with *diez*. Listen for directions and check the meaning at each stop.
 - Revised 311 Spanish synthetic recordings and included six new dialogue lines and one new individual word. Save the updated Spanish audio again before a trip offline.
 - Added separate word and dialogue forms to the [listening review](docs/VALIDATION.md). The release test compares the exact audio played for the six words and three replies with the packaged recordings.
+
+## 28 December · Character milestones
+
+- Added 18 four-turn scenes to the progression model. Town situations and a character’s own story have separate requirements. Future-band practice cannot trigger several promotions in a row.
+- Kept previous unlocks intact and separated the record of support during a scene from independent practice results.

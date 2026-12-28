@@ -1,3 +1,4 @@
+import { validGrowing } from './growth/steps';
 import { initialProfile, levels, languages } from './model';
 import { firstLabels } from './messages/drafts';
 import { responseFormats } from './practiceEvidence';
@@ -22,6 +23,7 @@ export function validProfile(value) {
         (value.reviewChecks === undefined || (Array.isArray(value.reviewChecks) &&
             value.reviewChecks.every(entry => object(entry) && levels.includes(entry.level) &&
                 Object.hasOwn(responseFormats, entry.format) && ['correct','missed','guided','compare'].includes(entry.outcome)))) &&
+        validGrowing(value.growing) &&
         Array.isArray(value.saved) && object(value.completed) && object(value.journeys) && object(value.visits);
 }
 

@@ -1,3 +1,5 @@
+import { stageScenes, turnsPerScene } from './growth/steps';
+import { recordScene } from './model';
 import { it, expect, beforeEach } from 'vitest';
 import { initialProfile, record, adapt, growth, mixedQueue, DAY, dueItems, needsWork, checkAnswer, spellingChanges, place, levels } from './model';
 import { loadProfile, profileKey, validProfile } from './storage';
@@ -32,6 +34,11 @@ it('checks unique first words, then interaction and production across situations
     for (let n = 0; n < 8; n++) attempt(item(n));
     expect(growth(profile).count).toBe(0);
     for (const n of [1, 5]) attempt({ ...item(n, 'talk'), id: 'turn-' + n });
+    expect(profile.highest).toBe(1);
+    expect(growth(profile).count).toBe(2);
+    for(const {id} of stageScenes[1]) {
+        for(let i=0;i<turnsPerScene;i++) profile=recordScene(profile,id,i,true);
+    }
     expect(profile.highest).toBe(2);
     expect(profile.level).toBe('A2');
     expect(validProfile(profile)).toBe(true);

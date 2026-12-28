@@ -1,3 +1,5 @@
+import { stageScenes, turnsPerScene } from './growth/steps';
+import { recordScene } from './model';
 import { describe, expect, it, vi } from 'vitest';
 import { courses, followStory, placementCards, practicePlan, recommendation, sentenceWords } from './course';
 import { initialProfile, checkAnswer, normalize, levels, record, growth, modes, place, DAY } from './model';
@@ -74,9 +76,13 @@ for (const [lang,course] of Object.entries(courses)) {
             }
         });
         for (const level of new Set(course.units.map(u=>u.level))) {
-            it(level+' offers each activity and missions can achieve the stage goal',()=>{
+            it(level+' offers each activity and missions can finish a stage after its scenes',()=>{
                 let p = place(initialProfile(),level,[]);
                 const start = p.highest;
+                for(const {id} of stageScenes[start]) {
+                    for(let i=0;i<turnsPerScene;i++) p=recordScene(p,id,i,true);
+                }
+                expect(p.highest).toBe(start);
                 for (const mode of Object.keys(modes)) {
                     if (mode==='review') continue;
                     const set = practicePlan(course,p,mode);

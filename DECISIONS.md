@@ -319,3 +319,9 @@ Preserve prior attempts when updating the list. A record that identifies a miss 
 Treat the written word, broad IPA, synthesiser input and recording as four separate things to check. The Spanish recording of *desafío* could suggest a consonant between the final vowels even with the desired IPA in the inspector. Use a voice-specific input adjustment and a fresh cache version. Keep full words, spoken turns, glosses and the syllable examples together in [one data file](src/learning/data/spanishVowels.js).
 
 In [A day by the river](docs/SPEECH.md#spanish-vowels-on-a-day-trip) the learner has a practical reason to listen at each stop. The short route, colours and illustration are design choices. Keep written support, word inspection and the English check available. Any of them could supply the answer, so the trip gives no listening grade, growth, XP or scheduled reviews. An independent listening review uses different forms for the isolated words and the contextual examples. The previous version’s local audio can be replaced with **Save audio** while preserving both learner records.
+
+## Character development and town practice
+
+Keep the existing seven district indices so earlier profiles, delivery routes and the optional starting check still work. Add a sequence of four-turn scenes within each district after the playroom. A character can revisit a younger chapter without losing mobility. Record only the completed prefix and which turns used support. Opening a later area through placement leaves earlier scenes unmarked.
+
+Handle both the current character’s own story and the district’s independent town challenges to move on. Neither vocabulary drills at later course levels nor more time in the app can skip a sequence. Each update can open at most one district during play. The explicit starting check remains available. Age labels give the character a place in a story. They cannot diagnose development or convert a CEFR level into an age.

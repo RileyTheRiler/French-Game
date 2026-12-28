@@ -1,5 +1,12 @@
 # Prioritized backlog
 
+## Gradual growth · 28 December
+- [x] P1 · Separate the character’s age from the selected practice level. Preserve earlier unlocks and count one turn at a time.
+- [ ] P1 · Give each stage its own French and Mexican Spanish tasks. Distinguish understanding, choosing a reply and composing a new one.
+- [ ] P1 · Show changes in posture, movement, vocabulary and grammar in the playroom, street, map and growth journal.
+- [ ] P1 · Check every scene and recording, old profiles, first-time journeys, phone controls, offline play and the public release.
+- [ ] P2 · Have educators and speakers check the age fit and register of each exchange, including regional variation.
+
 ## Release
 - [x] P0 · Audit branch history and deployments, repair compilation, restore reviews, timers and routes, and separate unit and browser checks.
 - [x] P0 · Preserve previous collection progress, malformed saves, decks and local account data.

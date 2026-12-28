@@ -1,3 +1,4 @@
+import { sceneTrail, visitTurn } from './growth/steps.js';
 import { spellingChanges } from './spelling/forms.js';
 export { normalize, checkAnswer, spellingChanges } from './spelling/forms.js';
 import { distinctEvidence, responseFormat, reviewSchedule, timingOf, unresolved } from './practiceEvidence.js';
@@ -67,20 +68,27 @@ export function growth(profile, stage = profile.highest) {
     }
     const count = Object.values(perUnit).filter(situationHandled).length;
     const goal = stage === 6 ? 4 : 2;
-    return { count, goal, label: 'situations handled', ready: count >= goal, perUnit };
+    const trail = sceneTrail(profile,stage);
+    const ready = count >= goal && trail.actions === trail.goal;
+    return { count, goal, label: 'situations handled', ready, perUnit, trail };
 }
 
 function advance(profile) {
-    let highest = profile.highest;
-    while (highest < stages.length - 1 && growth(profile, highest).ready) highest++;
-    if (highest === profile.highest) return profile;
+    // Practising future bands early must not skip several years at once.
+    if (profile.highest >= stages.length - 1 || !growth(profile).ready) return profile;
+    const highest = profile.highest + 1;
     return { ...profile, highest, position: highest, level: stages[highest].level };
+}
+
+export function recordScene(profile,id,index,correct,usedHelp=false) {
+    const next = visitTurn(profile,id,index,correct,usedHelp);
+    return next === profile || !correct ? next : advance(next);
 }
 
 export function place(profile, level, details, now = Date.now()) {
     const stage = Math.max(0, stages.findIndex(s => s.level === level));
-    return advance({ ...profile, placement: { level: stages[stage].level, details, date: now },
-        highest: Math.max(profile.highest, stage), level: stage ? level : 'A1' });
+    return { ...profile, placement: { level: stages[stage].level, details, date: now },
+        highest: Math.max(profile.highest, stage), level: stage ? level : 'A1' };
 }
 
 // Only independently checked answers update the evidence window. A hint,
@@ -131,7 +139,7 @@ export function record(profile, item, result, now = Date.now()) {
         const outcome = result.reason === 'compare' ? 'compare' : latest;
         updated.reviewChecks = [{ level, format, outcome }, ...(profile.reviewChecks ?? [])].slice(0, 100);
     }
-    return advance(updated);
+    return success ? advance(updated) : updated;
 }
 
 export function skillEvidence(profile, level = profile.level) {

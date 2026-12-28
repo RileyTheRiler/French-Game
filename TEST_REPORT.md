@@ -539,3 +539,11 @@ A local run of all 454 cases passed without retries. Both full courses passed on
 - All four offline tests passed, including a failed download followed by a resume and playback of *barrio* and *¿Cómo llego al río?*. Upgraded an installed service worker from `33bd3b2` to `d1cf101` after a real answer in each language and a full Spanish download. Checked the MP3 bytes for *desafío* and a starter prompt before and after, online and offline. After saving the new audio, the cache had all 58 optional files and zero obsolete Spanish packs. It played the new town reply offline and the same two learner records reopened without a byte changing.
 - All 23 Chromium phone compatibility cases passed, including the immediate reload and the new touch controls. Two unseeded journeys passed in 4.6 minutes. Each completed the 24 missions and the festival replies, grew the character to Mentor, travelled, delivered and practised every course card across A1–C2. The Vercel preview for `d1cf101` completed in deployment `8895483759`.
 - In separate 320 px touch and 1,280 px pointer runs on the production build, opened all 44 word and syllable controls across three stops. For each run, 162 spelling groups matched the written forms, including the silent h of *hasta*. Verified the inspector, individual tips, exact MP3 digests and complete English support. No uncaught errors or learner entries were created.
+
+## 28 December · Public release before the growth revision
+
+Vercel shipped `acf025c` as `8895568743`. All 456 local browser tests passed without retries. The [hosted workflow](https://github.com/RileyTheRiler/French-Game/actions/runs/52232704422) passed 456 browser checks, 69 compatibility checks including the earlier WebKit reload, the offline tests and the mobile production verification. Local layout checks passed 165 entry points at four sizes and 330 automated accessibility scans.
+
+## 28 December · Gradual development model
+
+The first 41 targeted checks passed across growth, profiles, courses and The Paper Bird. They cover early recognition, the order of the 24 turns before school, practice in higher bands, repeated and assisted replies, malformed records and retention of older unlocks. The browser journey still needs to exercise the new scenes.
