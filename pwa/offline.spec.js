@@ -120,6 +120,12 @@ test('optional course packs can be saved, verified and used offline',async({page
     await page.goto('/lessons?topic=questions');
     await page.locator('.gl-model').last().getByRole('button',{name:'Listen',exact:true}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await page.goto('/relay/curtain');
+    await page.getByRole('button',{name:'Play solo'}).click();
+    await page.getByRole('button',{name:'Listen',exact:true}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await expect(page.locator('.relay-question')).toHaveCount(2);
+    await expect(page.locator('.relay-transcript')).toHaveCount(0);
     await page.goto('/french?studio=writing');
     const studio=page.locator('.studio-scroll');
     await studio.locator('.st-pick').filter({hasText:'Introduce Yourself'}).click();

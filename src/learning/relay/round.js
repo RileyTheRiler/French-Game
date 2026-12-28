@@ -33,6 +33,11 @@ export function step(round, event) {
             if (screen==='toSpeaker') return go('speaker');
             if (screen==='toListener') return go(asked===null?'ask':'reply');
             break;
+        case 'hide':
+            if (screen==='listen' && round.shown[index]) {
+                return {...round,shown:round.shown.map((visible,i)=>i===index?false:visible)};
+            }
+            break;
         case 'heard':
         case 'read': {
             if (screen!=='listen' || (index!==first && index!==asked) || ![0,1].includes(index)) break;

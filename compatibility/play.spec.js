@@ -416,3 +416,23 @@ test('revise a French sentence after a prompt without saving a draft',async({pag
     await expect(studio).toContainText('No patterns matched');
     expect(await studio.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
 });
+
+test('ask a follow-up question and deliver a Spanish picnic order',async({page})=>{
+    await page.goto('/relay/picnic');
+    await page.getByLabel('Learning language').selectOption('es');
+    await press(button(page,'Play solo'));
+    await press(button(page,'Show text'));
+    const first=await page.locator('.relay-transcript').textContent();
+    const ask=/sándwich/i.test(first)?'¿Y para tomar?':'¿Cuántos sándwiches quiere?';
+    await press(button(page.locator('.relay-question').filter({hasText:ask}),'Ask'));
+    await press(button(page,'Show text'));
+    const message=(await page.locator('.relay-transcript').allTextContents()).join(' ');
+    await press(button(page,'Pack a tray'));
+    await fits(page);
+    const count=/dos sándwiches/i.test(message)?'Dos sándwiches':'Un sándwich';
+    const drink=/agua/i.test(message)?'Agua':'Jugo de manzana';
+    await press(page.locator('.relay-action').filter({hasText:count}).filter({hasText:drink}));
+    await expect(page.locator('.relay-success')).toContainText('Both details match');
+    await press(button(page,'New request'));
+    await expect(page.locator('.relay-transcript')).toHaveCount(0);
+});

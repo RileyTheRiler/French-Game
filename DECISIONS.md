@@ -209,3 +209,11 @@ Saving writing, sample annotations or a character reply is explicit. Newly check
 ## 2026-12-28 · Reduced motion and time-based games
 
 The 0.01 ms transition duration applied to every element under reduced motion created transitions even for properties normally changed immediately. During a delayed frame, computed top and translate could belong to different points in time. Word cards overlapped despite correct spacing in the game loop. Use `transition-property: none` for this preference, preserving the existing animation handling and the game’s timer and speed rules. Check actual positions at different heights as well as the game’s calculations.
+
+## 28 December 2026 · A question that changes what you can do
+
+In Festival relay, two details identify one of four actions. The opening message deliberately gives just one detail. Solo players can confirm it or ask about the missing one. Players sitting together use a cover screen to pass the device. They can ask their own question, repeat the order back or swap roles for a new request. There is no remote connection or record of who said what.
+
+The [interaction research](docs/LEARNING_EVIDENCE.md) documents clarification in collaborative tasks and language-learning dialogues. The two-detail structure, cover screen and artwork are game design choices. A correct action is a shared outcome. It cannot provide an individual placement or speaking grade. The optional recording is for the follow-up task only.
+
+The same challenge works with sound, text or both. Hiding text does not erase the fact that the detail was available. All six chapters stay open and a language switch clears the private card. We use authored illustrations to distinguish actions and provide the same options in written words for each language.

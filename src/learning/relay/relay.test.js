@@ -77,7 +77,10 @@ it('asks for missing information before unlocking the board, whichever detail co
         expect(send(question,'choices')).toBe(question);
         const reply=send(question,'read',1-i);
         expect(reply.shown[1-i]).toBe(true);
-        const board=send(reply,'choices');
+        const concealed=send(reply,'hide',1-i);
+        expect(concealed.shown[1-i]).toBe(false);
+        expect(concealed.received[1-i]).toBe(true);
+        const board=send(concealed,'choices');
         expect(board.screen).toBe('choices');
         expect(send(board,'check').screen).toBe('listen');
         for(const [index,action] of board.actions.entries()) {

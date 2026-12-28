@@ -56,6 +56,7 @@ export function Inbox({ messages }) {
         </details>
         <div className="ll-row ll-spread">
             <Link to="/practice" className="ll-link">All activities <ChevronRight size={18}/></Link>
+            <Link to="/relay" className="ll-link">Play Festival relay <ArrowRight size={18}/></Link>
             <Link to="/progress" className="ll-link">Your progress <ChevronRight size={18}/></Link>
         </div>
     </>;

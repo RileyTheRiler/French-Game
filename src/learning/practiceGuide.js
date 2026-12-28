@@ -33,12 +33,26 @@ export const practiceGuide = [
         finding:'Classroom research supports corrective feedback. In a separate chatbot study, some learners preferred help that let them repair an answer themselves.',
         practice:'In Grammar lessons, type a form before opening the choices. If it differs from the example, use the cue and try again. Finish by writing a message to someone.',
         limit:'The gap has one target form. A message may have many valid replies. Compare what you meant with what someone reading it could do.',
-        modes:['grammar','verbs','fix','talk'],
+        modes:['grammar','verbs','fix'],
         link:'/lessons', action:'Try a grammar lesson',
         sources:[
             ['Lyster & Saito, 2010','https://doi.org/10.1017/S0272263109990520'],
             ['Liang and colleagues, 2023','https://aclanthology.org/2023.bea-1.7/'],
             ['Norris & Ortega, 2000','https://doi.org/10.1111/0023-8333.00136']
+        ]
+    },
+    {
+        id:'relay', title:'Ask about the missing detail',
+        lead:'A good follow-up question helps someone decide what to do next.',
+        finding:'In a cooperative drawing game, people asked for clarification when instructions left room for different actions. Language researchers have also studied how learners clear up misunderstandings in spoken tasks.',
+        practice:'Try Festival relay. If two trays have the right number of sandwiches, ask what the customer wants to drink. With a partner, listen and repeat the order back before choosing a tray.',
+        limit:'A matching tray tells you the request was fulfilled. Either player could have helped. A new task with a different partner is a better check of what you can say on your own.',
+        modes:['talk'],
+        link:'/relay', action:'Play Festival relay',
+        sources:[
+            ['Madureira & Schlangen, 2023','https://aclanthology.org/2023.eacl-main.169/'],
+            ['Zhang and colleagues, 2023','https://aclanthology.org/2023.bea-1.26/'],
+            ['Coulange and colleagues, 2024','https://aclanthology.org/2024.lrec-main.27/']
         ]
     },
     {

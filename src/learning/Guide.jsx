@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, ChartNoAxesColumn, ChevronDown, Ear, ExternalLink, LibraryBig, MessagesSquare,
+import { ArrowRight, BookOpen, ChartNoAxesColumn, ChevronDown, Ear, ExternalLink, LibraryBig, MessagesSquare, Users,
     PenLine, TimerReset } from 'lucide-react';
 import { useLearner } from './useLearner';
 import { LevelSelector } from './Elements';
@@ -8,7 +8,7 @@ import { festival } from './messages/festival';
 import './library.css';
 import './guide.css';
 
-const icons = { retrieve:PenLine, spacing:TimerReset, feedback:MessagesSquare, reading:BookOpen, voice:Ear, progress:ChartNoAxesColumn };
+const icons = { retrieve:PenLine, spacing:TimerReset, feedback:MessagesSquare, relay:Users, reading:BookOpen, voice:Ear, progress:ChartNoAxesColumn };
 
 function Notebook() {
     return <svg viewBox="0 0 300 226" className="ll-guide-art" aria-hidden="true">

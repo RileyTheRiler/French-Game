@@ -194,3 +194,9 @@
 ## 28 December 2026 · Phone play
 
 - Fixed overlapping Falling Words prompts with reduced motion enabled. Added a screen resize test that checks each displayed position against its intended position.
+
+## 28 December 2026 · Festival relay
+
+- Added six illustrated situations in French and Spanish. Listen to a request and ask about a missing detail, or sit together and take turns with the speaker card. Choose a tray, set a table, send the van, book a room, publish a notice or cue the ending of The Paper Bird.
+- Added a check for each part of the decision, a chance to clarify the request, an optional recorded follow-up and a link to a related written task. No speaking grade or session history is added.
+- Extended the [practice guide](https://french-game-beryl.vercel.app/evidence) with research on clarification. Added 232 recordings and linked readings in French, including *grand écran* and *bien accordé*.
