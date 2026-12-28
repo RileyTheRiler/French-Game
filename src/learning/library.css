@@ -10,7 +10,7 @@
 .ll-suggest p { max-width:40ch; font-size:.95rem; color:#e1f5ee }
 .ll-suggest .ll-icon { background:#ffcf70; color:#24453b }
 .ll-suggest:hover { background:#123f39; transform:translateY(-2px) }
-.ll-panel.ll-shortcuts { padding:8px 23px; display:grid; grid-template-rows:repeat(4,1fr) }
+.ll-panel.ll-shortcuts { padding:8px 23px; display:grid; grid-auto-rows:1fr }
 .ll-shortcuts a { display:flex; align-items:center; gap:12px; font-weight:730; min-height:53px; color:#274840; font-size:.95rem }
 .ll-shortcuts a:hover { color:var(--ll-teal); text-decoration:underline }
 .ll-shortcuts svg { color:#26715d; width:21px }

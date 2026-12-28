@@ -332,3 +332,30 @@ test('open a topic from the French practice plan and inspect vocabulary activity
     await expect(page.locator('main')).toContainText('Self-rated cards');
     await fits(page);
 });
+
+test('inspect a linked French verb and revise a Spanish question without changing languages mid-answer',async({page})=>{
+    await page.goto('/lessons?topic=subjunctive');
+    await press(button(page,'Next section'));
+    await press(button(page,'Next section'));
+    const last=page.locator('.gl-model').last();
+    await press(button(last,'qu’ils').last());
+    const panel=page.getByRole('dialog',{name:'Pronunciation of qu’ils'});
+    await expect(panel.locator('.sound-heading')).toContainText('/kilz/');
+    await press(button(panel,'Close pronunciation'));
+    await page.getByLabel('Learning language').selectOption('es');
+    await expect(page.getByRole('heading',{name:'Whose action is it?'})).toBeVisible();
+    await press(page.getByRole('link',{name:'Grammar lessons'}));
+    await press(page.getByRole('link',{name:'Asking questions'}));
+    await press(button(page,'Next section'));
+    await press(button(page,'Next section'));
+    await press(button(page,'Practise the forms'));
+    await page.locator('#response').fill('Donde');
+    await press(button(page,'Check'));
+    await expect(page.locator('.gl-tip')).toContainText('Check the accents');
+    await fits(page);
+    await page.locator('#response').fill('Dónde');
+    await press(button(page,'Check'));
+    await expect(page.getByRole('heading',{name:'You revised it'})).toBeVisible();
+    await expect(page.locator('.gl-model')).toHaveText('¿Dónde está la panadería?');
+    await fits(page);
+});

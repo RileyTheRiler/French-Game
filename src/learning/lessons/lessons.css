@@ -1,0 +1,102 @@
+.gl-collection.ll-app { min-height:calc(100dvh - 57px) }
+.gl-index { max-width:980px; margin:auto }
+.gl-book :where(h1,h2):focus,.gl-collection:focus { outline:none }
+.gl-heading {
+  margin:12px 0 24px; padding:24px clamp(23px,3.8vw,42px); min-height:185px; display:flex;
+  align-items:center; justify-content:space-between; overflow:hidden; color:#fffefa;
+  background:#154f45; border-radius:26px; gap:24px
+}
+.gl-heading .ll-kicker { color:#ffdf91 }
+.gl-heading p:last-child { color:#d5ede3; margin-top:10px; max-width:52ch }
+.gl-sticker {
+  position:relative; flex:none; width:126px; height:126px; border-radius:50%;
+  color:#183e36; display:grid; place-items:center; background:#ffcb6b;
+  border:5px solid #ffe6ab; box-shadow:-7px 8px #0e3c36; transform:rotate(8deg); margin-right:12px
+}
+.gl-sticker span { position:absolute; width:55px; height:24px; background:#fffcdd; opacity:.72; transform:rotate(-25deg) }
+.gl-sticker span:first-child { top:-6px; left:3px }
+.gl-sticker span:nth-child(2) { bottom:-5px; right:1px }
+.gl-topics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px }
+.gl-topic { display:flex; align-items:center; gap:16px }
+.gl-topic:hover { border-color:var(--ll-teal); transform:translateY(-2px) }
+.gl-topic:hover strong { text-decoration:underline; text-underline-offset:.2em }
+.gl-symbol {
+  width:51px; height:51px; background:#e2f1e4; color:#165b48; border-radius:17px;
+  flex:none; display:grid; place-items:center
+}
+.gl-topic:nth-child(4n+2) .gl-symbol { background:#ffedc8; color:#905208 }
+.gl-topic:nth-child(4n+3) .gl-symbol { background:#ffdfce; color:#903b24 }
+.gl-topic:nth-child(4n) .gl-symbol { background:#e3e7fb; color:#414e87 }
+.gl-copy { display:grid; gap:5px; flex:1 }
+.gl-copy .ll-label { font-size:.68rem }
+.gl-copy strong { font:650 1.47rem/1.2 Fraunces,Georgia,serif; letter-spacing:-.03em }
+.gl-chevron { color:#477569 }
+.gl-links,.gl-top,.gl-actions,.gl-lesson h1 {
+  display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap
+}
+.gl-links,.gl-actions { margin-top:10px }
+.gl-lesson { width:min(770px,100%); margin:auto }
+.gl-lesson h1 { justify-content:flex-start; margin:18px 0; font-size:clamp(1.9rem,4vw,2.4rem); flex-wrap:nowrap }
+.gl-route { display:flex; gap:7px; margin:0 0 18px; font-size:.81rem; font-weight:800; color:var(--ll-muted) }
+.gl-route li { border-top:5px solid #dfe7de; padding-top:6px; flex:1; text-align:center }
+.gl-route [aria-current] { color:var(--ll-teal); border-color:var(--ll-teal) }
+.gl-page { display:grid; gap:16px; padding:clamp(21px,3.7vw,34px); line-height:1.6 }
+.gl-page h2 { margin-top:-9px }
+.gl-page>*,.gl-model>* { min-width:0 }
+.gl-page>p .sound-word,.gl-tip .sound-word { font-weight:800; color:var(--ll-teal) }
+.gl-models { background:#f0f5ec; border-radius:17px; padding:0 17px }
+.gl-model { display:flex; gap:15px; align-items:center; justify-content:space-between; padding:12px 0 }
+.gl-model+.gl-model { border-top:1px solid #d5e0d0 }
+.gl-model p:first-child { font-size:1.1rem; font-weight:800; line-height:1.55 }
+.gl-model .ll-play { flex:none }
+.gl-model .ll-icon { background:#fffefa; color:var(--ll-teal); border:1.5px solid #bfd2c4 }
+.gl-model .ll-icon:hover:not(:disabled) { background:#d2e6d7 }
+.gl-page>.gl-model,.gl-answer {
+  padding:15px 19px; background:#f0f5ec; border-radius:17px
+}
+.gl-page .gl-answer { background:#f1f0fa; color:#343958; white-space:pre-wrap }
+.gl-answer b { margin-left:.5em; overflow-wrap:anywhere }
+.gl-tip { background:#fff1cf; color:#674612; display:flex; align-items:flex-start; gap:12px; padding:15px 17px; border-radius:15px; font-size:.94rem }
+.gl-tip>svg { flex:none; margin-top:2px }
+.gl-tip .sound-word { color:#664311 }
+.gl-gap { font-size:clamp(1.12rem,2vw,1.32rem); background:#f0f5ec; padding:16px 21px; border-radius:15px; font-weight:800 }
+.gl-gap>span:not([data-phrase]) { color:#145d50; padding:0 .23em; letter-spacing:.14em }
+.gl-page textarea { width:100%; min-width:0; border:1.5px solid #9db5a5; border-radius:14px; padding:12px 15px; background:white; font-size:1.07rem; resize:vertical }
+.gl-page .ll-response { gap:13px }
+.gl-page .ll-link { min-height:44px }
+.gl-page :disabled { opacity:1; background:#e4e9e3; color:#49635b }
+.gl-results { background:#edf4ec; border-radius:18px; padding:20px; display:grid; gap:10px }
+.gl-results p { font-size:.94rem }
+.gl-results dl>div { display:flex; justify-content:space-between; align-items:center; gap:12px; border-top:1px solid #c7d6ca; padding:9px 0 }
+.gl-results dd { white-space:nowrap; font-weight:800; color:var(--ll-teal) }
+@media(max-width:820px) {
+  .gl-topic { padding:18px; gap:11px }
+  .gl-symbol { width:42px; height:42px; border-radius:14px }
+  .gl-copy strong { font-size:1.27rem }
+}
+@media(max-width:680px) {
+  .gl-topics { grid-template-columns:1fr; gap:12px }
+  .gl-heading { border-radius:20px; padding:21px 19px; min-height:0; margin:8px 0 16px }
+  .gl-heading h1 { font-size:1.87rem }
+  .gl-sticker { display:none }
+  .gl-topic { align-items:flex-start; padding:17px 14px }
+  .gl-chevron { align-self:center }
+  .gl-lesson h1 { font-size:1.66rem; gap:12px; margin:12px 0 }
+  .gl-page { padding:18px 15px; gap:15px }
+  .gl-top { gap:6px }
+  .gl-models { padding:0 12px }
+  .gl-model { gap:8px; padding:10px 0 }
+  .gl-model p:first-child { font-size:1rem }
+  .gl-actions { margin-top:2px; gap:6px 12px }
+  .gl-actions .ll-btn { padding:11px 15px }
+  .gl-page .ll-answer-line { flex-direction:column }
+  .gl-page .ll-answer-line input { min-height:46px; width:100% }
+  .gl-tip,.gl-answer,.gl-page>.gl-model { padding:12px }
+}
+@media(max-width:425px) {
+  .gl-actions { display:grid; grid-template-columns:100% }
+  .gl-actions .ll-btn { grid-row:1 }
+  .gl-lesson .gl-top .ll-link,.gl-lesson .gl-top .ll-lens { font-size:.86rem }
+  .gl-route { font-size:.74rem; margin-bottom:13px }
+  .gl-tip svg { display:none }
+}

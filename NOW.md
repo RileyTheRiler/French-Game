@@ -1,4 +1,4 @@
-# LingoLift · 27 December 2026
+# LingoLift · 28 December 2026
 
 [Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
 
@@ -15,6 +15,8 @@
 10. Try [Festival messages](https://french-game-beryl.vercel.app/messages). In Spanish, open [the pharmacy follow-up](https://french-game-beryl.vercel.app/messages/pharmacy). Try a reply about sore feet before opening the earlier phrase about a headache. Compare *me duele* with *me duelen* and listen to both forms.
 
 11. Try [Reading](https://french-game-beryl.vercel.app/practice/read). Answer once and open **Read again**. Look for the exact part of the text that supports the new answer. In Progress, open **What did I read for?** to see how the first questions differed.
+
+12. Open [Grammar lessons](https://french-game-beryl.vercel.app/lessons) and choose [Asking questions](https://french-game-beryl.vercel.app/lessons?topic=questions). In Spanish, try *Donde* first. Use the spelling cue to revise to *Dónde*, then try an original message. Compare what you asked with what the reader would need to know.
 
 ## Why these activities?
 

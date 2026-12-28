@@ -165,3 +165,10 @@
 - Learners can inspect the French and Spanish examples inside explanations, including in the original French conversation dialog. English instructions stay in English.
 - Added 23 recordings to the offline voice catalog. Existing recordings and the plain wording of the lesson notes are unchanged.
 - Tested keyboard, pointer and touch-sized controls, a return to the correction with Escape and the distinction between guided and independent answers.
+
+## 28 December 2026 · Grammar lessons in both languages
+
+- Recovered the four introductory and two advanced French topics. Added six Spanish counterparts in [Grammar lessons](https://french-game-beryl.vercel.app/lessons). Switching languages opens the corresponding topic.
+- Added 161 spoken examples, 38 questions with feedback and 12 open-ended messages. Previously displayed answers now require a response or a deliberate reveal.
+- Repaired ambiguous questions, spelling guidance, regular verb exceptions, and the French link in *qu’ils aient*. Added 267 audio clips and preserved all previous recordings.
+- The original French lesson URLs keep their rewards. The new in-lesson summary separates first answers typed before choices, attempts with choices and reveals.

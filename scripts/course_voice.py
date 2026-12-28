@@ -137,10 +137,27 @@ FR_SINGLE = {
 }
 
 
+# Avoid inserted consonants after verbs in the conversational grammar
+# examples. Limit these readings to their actual context. The same sound
+# sequences can represent required links in other phrases.
+GRAMMAR_READINGS = {
+    "je prends une pomme.": [("pʁˈɑ̃z yn", "pʁˈɑ̃ yn")],
+    "je voudrais une pomme. la pomme est pour ma sœur.": [("vudʁˈɛz yn", "vudʁˈɛ yn")],
+    "nous mangeons ici.": [("mɑ̃ʒˈɔ̃z", "mɑ̃ʒˈɔ̃")],
+    "nous travaillons ensemble.": [("tʁavajˈɔ̃z", "tʁavajˈɔ̃")],
+    "nous mangeons ensemble.": [("mɑ̃ʒˈɔ̃z", "mɑ̃ʒˈɔ̃")],
+    "ils mangent ici.": [("mˈɑ̃ʒt", "mˈɑ̃ʒ")],
+    "nous mangeons à huit heures. tu manges ici aussi ?": [("mɑ̃ʒˈɔ̃z", "mɑ̃ʒˈɔ̃"), ("mˈɑ̃ʒz", "mˈɑ̃ʒ")],
+    "avez-vous un billet ?": [("avˈevuz œ̃", "avˈevu œ̃")],
+}
+
+
 def french_reading(text, phonemes):
     if text.lower() in FR_SINGLE:
         return list(FR_SINGLE[text.lower()])
     value = "".join(phonemes)
+    for source, target in GRAMMAR_READINGS.get(text.lower(), ()):
+        value = value.replace(source, target)
     for source, target in FR_SOUNDS.items():
         value = value.replace(source, target)
     # A sentence-final plus can be affirmative or negative in this course.

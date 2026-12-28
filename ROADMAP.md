@@ -51,6 +51,9 @@
 - [x] P1 · Separate reading for detail, applying information and making an inference.
 - [x] P1 · Stop comparing XP with CEFR targets. Show actual counts from Falling Words and repair the goal controls.
 - [x] P1 · Use recorded attempts and due dates instead of an assumed recall probability. Keep new words separate from scheduled reviews.
+- [x] P1 · Replace exposed grammar answers with a playable sequence for French and Spanish. Separate typing, choices and revisions. Repair ambiguous prompts and keep the original French lesson links.
+- [ ] P1 · Recover the original professional scenarios. The medical and legal inboxes currently reuse a general business request. Three sectors share the wrong meeting.
+- [ ] P1 · Review the original regional and informal French exercises for accessibility, voice coverage, register and unsupported generalisations.
 - [ ] P2 · Check retention and transfer on an unseen task with consenting learners.
 
 ## Playable

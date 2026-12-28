@@ -175,3 +175,11 @@ A published learning principle, a plausible adaptation and a tested outcome are 
 Identify complete examples when authoring a mixed-language note. The reader can then pronounce the French *on* in “Use *on* on its own” without guessing a language for the second occurrence. Extract the example boundary before looking for a linked sound. Preserve the wording of prompts, transcripts and screen reader labels. Keep fragments such as endings in plain text where a sound in isolation would be misleading.
 
 The sound panel shares the native dialog containing the correction. A modal dialog makes elements outside it inert. Escape returns focus to the selected word, leaving the correction in place. Opening Hint still makes the attempt guided. Looking up an example in the feedback cannot add another answer. This is an access and usability change. Its learning effect has not been measured.
+
+## 2026-12-28 · Grammar as a communication tool
+
+The original French lesson page printed Markdown tables as plain text, used badges as choices and displayed the answer on every item. The two advanced topics had working quizzes, but the topic cards required a mouse. The question *Penses-tu qu’il … ?* could take more than one defensible answer. Preserve that contrast as an explanation and score a wish with *Je veux qu’il …* instead. Restrict the regular -er pattern to appropriate verbs and show the exceptions.
+
+Share the lesson reader, response field, options, spelling feedback, sound inspector and recordings across both languages. Keep both French collection routes and their reward schedules, with French as their display language regardless of the active bilingual profile. The six topics per language cover selected forms. They are not a complete grammar syllabus or CEFR assessment.
+
+Show the model after an attempt, a choice or a deliberate reveal. Allow a revision after a typed mismatch. Count first submissions by response mode within this lesson only. Leave the final contextual reply open for comparison and keep the draft in memory. [The evidence review](docs/LEARNING_EVIDENCE.md) distinguishes research on focused instruction from our choice of sequence and number of attempts.

@@ -22,6 +22,7 @@ const matches = {
 for (const letter of 'bdfgmnprtz') matches[letter + letter] = matches[letter];
 const groups = Object.fromEntries(Object.entries(matches).map(([key, value]) => [key, value.split('|')]));
 const preferred = {
+    hier: 'jɛʁ',
     alex: 'alɛks', sandwiches: 'sɑ̃dwitʃ',
     est: 'ɛ', bateau: 'bato', beau: 'bo', bonjour: 'bɔ̃ʒuʁ', fais: 'fɛ', fait: 'fɛ', fasse: 'fas', fasses: 'fas',
     peut: 'pø', veux: 'vø', peux: 'pø', ai: 'e', tu: 'ty', dans: 'dɑ̃', prix: 'pʁi', chez: 'ʃe',
@@ -167,6 +168,8 @@ const invalidVariants = new Set(['euro','euros','texte','fera','ferai','feras','
 const specialSpellings = {
     steward: [['s','s'],['t','t'],['e','i'],['w','w'],['a','a'],['r','ʁ'],['d','t']],
     payez: [['p','p'],['a','e'],['y','j'],['ez','e']],
+    ayons: [['a','ɛ'],['y','j'],['ons','ɔ̃']],
+    ayez: [['a','ɛ'],['y','j'],['ez','e']],
     alcool: [['a','a'],['l','l'],['c','k'],['oo','ɔ'],['l','l']],
     moelle: [['m','m'],['oe','wa'],['ll','l'],['e','']],
     winstub: [['w','v'],['i','i'],['n','n'],['s','ʃ'],['t','t'],['u','u'],['b','b']],

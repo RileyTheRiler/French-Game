@@ -31,13 +31,14 @@ export const practiceGuide = [
         id:'feedback', title:'Use a clue to revise',
         lead:'An explanation can help you decide what to change in your next reply.',
         finding:'Classroom research supports corrective feedback. In a separate chatbot study, some learners preferred help that let them repair an answer themselves.',
-        practice:'After a grammar question, look at the explanation. Try the same pattern with a different subject or a different number of things in a festival reply.',
-        limit:'The game checks a list of example replies. Other wording can be valid. Compare what you meant, what a listener would understand and the tone you used.',
+        practice:'In Grammar lessons, type a form before opening the choices. If it differs from the example, use the cue and try again. Finish by writing a message to someone.',
+        limit:'The gap has one target form. A message may have many valid replies. Compare what you meant with what someone reading it could do.',
         modes:['grammar','verbs','fix','talk'],
-        link:'/messages', action:'Write a message',
+        link:'/lessons', action:'Try a grammar lesson',
         sources:[
             ['Lyster & Saito, 2010','https://doi.org/10.1017/S0272263109990520'],
-            ['Liang and colleagues, 2023','https://aclanthology.org/2023.bea-1.7/']
+            ['Liang and colleagues, 2023','https://aclanthology.org/2023.bea-1.7/'],
+            ['Norris & Ortega, 2000','https://doi.org/10.1111/0023-8333.00136']
         ]
     },
     {

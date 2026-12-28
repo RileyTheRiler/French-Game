@@ -42,6 +42,7 @@ export function liaisonSound(word, next) {
     if (lower === 'quand' || (lower === 'comment' && /^allez(?:[-‐‑]vous)?$/.test(neighbour))) return 't';
     if (lower === 'grand' && neighbour === 'homme') return 't';
     if (lower === 'neuf' && /^(heures?|ans?)$/.test(neighbour)) return 'v';
+    if (/^qu[’'](?:ils|elles)$/.test(lower)) return 'z';
     if (/^(les|mes|tes|ses|ces|des|nos|vos|aux|leurs|deux|trois|ils|elles|nous|vous|très)$/.test(lower)) return 'z';
     if (/^(on|en|un|mon|ton|son)$/.test(lower)) return 'n';
 }

@@ -1,6 +1,8 @@
 // Generate a list of public course strings only. User input, private decks,
 // microphone recordings and language records do not enter the speech pack.
 import { phraseTokens, contextualEnding, liaisonSound, wordPattern } from '../src/pronunciation/tokenize.js';
+import { lessonBooks } from '../src/learning/lessons/library.js';
+import { speechMaterials } from '../src/learning/lessons/content.js';
 import { reviewLines } from '../src/data/reviewExamples.js';
 import { agreementLines } from '../src/data/patternDrillsData.js';
 import { verbLines } from '../src/data/verbData.js';
@@ -158,7 +160,7 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     // Only the annotated words and their linked forms have a play button.
     // Avoid synthesizing English instructional text or unused fragments.
     const notes = notePhrases([units, birdChapters(lang), lang==='fr' ? townFrench : townSpanish]);
-    for (const phrase of notes) {
+    function indexWords(phrase) {
         for (const {word,next} of phraseTokens(phrase)) {
             parts.add(word);
             if (lang==='fr' && (contextualEnding(word,next) || liaisonSound(word,next))) {
@@ -166,7 +168,16 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
             }
         }
     }
+    notes.forEach(indexWords);
     appendBatch();
+    const lessons = speechMaterials(lessonBooks[lang]);
+    add(...lessons.lines);
+    lessons.terms.forEach(indexWords);
+    appendBatch();
+    if (lang==='fr') {
+        add(...endings);
+        appendBatch();
+    }
     const list = [...unique.values()];
     if (lang==='fr') {
         const links = [];
