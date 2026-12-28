@@ -66,11 +66,13 @@ function Details({plan}) {
     </div>;
 }
 
-function ReplyBank({add,space}) {
+function ReplyBank({add,space,replace}) {
     const {lang}=useLearner();
     return <details className="pc-bank">
         <summary><PencilLine size={17}/> Build with phrases <ChevronDown size={16}/></summary>
-        <p className="ll-subtle">Add a phrase, edit it if you like, then send. Either order works.</p>
+        <p className="ll-subtle">{replace?
+            'Choose a phrase to replace your last try, or edit the message above.':
+            'Add a phrase, edit it if you like, then send. Either order works.'}</p>
         {['library','market','four','five'].map(id=>{
             const [text,meaning]=lines[lang][id];
             return <div className="pc-piece" key={id}>
@@ -86,6 +88,11 @@ function ReplyBank({add,space}) {
 export function WriteMessage({round,act,english}) {
     const {lang,language}=useLearner();
     const [draft,setDraft]=useState('');
+    const [replace,setReplace]=useState(false);
+    function edit(value) {
+        setReplace(false);
+        setDraft(value);
+    }
     const {phase,reply,plan}=round;
     const repair=phase==='repair';
     const name=repair?'Sam':'Lina';
@@ -93,14 +100,15 @@ export function WriteMessage({round,act,english}) {
     const known=!repair && Boolean(plan.time || plan.place);
     function add(text) {
         const part=text.replace(/\.$/u,'');
-        const current=draft.trim();
-        setDraft(current?current+' '+part.charAt(0).toLowerCase()+part.slice(1):part);
+        const current=replace?'':draft.trim();
+        edit(current?current+' '+part.charAt(0).toLowerCase()+part.slice(1):part);
     }
     function send(event) {
         event.preventDefault();
         if(!draft.trim()) return;
         const result=act({type:'send',draft,lang});
-        if(!['clarify','check'].includes(result.reply)) setDraft('');
+        if(['clarify','check'].includes(result.reply)) setReplace(true);
+        else edit('');
     }
     const prompt=repair?time?'Correct the time for Sam.':'Correct the place for Sam.':
         reply==='mismatch'?'Check the two available slots. Change one detail or send a new plan.':
@@ -115,16 +123,16 @@ export function WriteMessage({round,act,english}) {
             <p id="pc-prompt">{prompt}</p>
             <label htmlFor="pc-message">Your message in {language.name}</label>
             <input id="pc-message" type="text" lang={lang} value={draft} maxLength={180} spellCheck={false}
-                aria-describedby="pc-prompt" onChange={event=>setDraft(event.target.value)}/>
+                aria-describedby="pc-prompt" onChange={event=>edit(event.target.value)}/>
             <div className="pc-send">
                 <button type="submit" className="ll-btn" disabled={!draft.trim() || draft.length>180}>
                     <Send size={16}/> Send to {name}
                 </button>
-                {known && <button type="button" className="ll-link" onClick={()=>{setDraft('');act({type:'reset'});}}>
+                {known && <button type="button" className="ll-link" onClick={()=>{edit('');act({type:'reset'});}}>
                     <RotateCcw size={15}/> Clear plan</button>}
             </div>
         </form>
-        <ReplyBank add={add} space={180-draft.trim().length}/>
+        <ReplyBank add={add} replace={replace} space={replace ? 180 : 180-draft.trim().length}/>
     </>;
 }
 

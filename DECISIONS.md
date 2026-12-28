@@ -349,3 +349,7 @@ Keep the cost of the experiment small. Use authored dialogue, two viable plans, 
 Ages group scenes in this character’s life. Even within an age and inventory the grammar reports vary considerably. [The sample checks](docs/GROWTH.md) led us to keep concrete examples of language in context instead of assigning a word count or sentence score to an age.
 
 The journal looks up the original picture name or turn only after a learner has encountered it. It compares two or more examples of a familiar word. Hearing, choosing, building and reusing a phrase have separate labels. A player can try to recall a line before revealing it. No typed replies, recordings or extra achievement flags are needed.
+
+## Keep the learner in control after a misunderstanding
+
+When a message cannot be interpreted, leave it available to edit. Tell the learner that the next phrase button can replace the whole attempt. If they edit first, respect the change and append future phrases. Choosing a phrase on a full input must still work. Editing and guided replies share one confirmation step. The game saves neither version of the draft.

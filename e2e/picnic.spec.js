@@ -113,9 +113,14 @@ test.describe('A rainy afternoon on a phone',()=>{
         await start(page,'es','/picnic','.pc-chat');
         await choose('guests');
         await button(page,'Write to Lina').tap();
+        const draft=page.locator('#pc-message');
+        await send(page,'?'.repeat(180));
+        await expect(draft).toHaveValue('?'.repeat(180));
         await page.locator('.pc-bank summary').tap();
+        await expect(page.locator('.pc-bank')).toContainText('replace your last try');
         await hear(page,page.locator('.pc-piece').first());
         await piece('market');
+        await expect(draft).toHaveValue('En el mercado');
         await piece('five');
         await expect(page.locator('#pc-message')).toHaveValue('En el mercado a las cinco');
         await audit(page);
@@ -133,8 +138,12 @@ test.describe('A rainy afternoon on a phone',()=>{
         await phase(page,'meet');
         await expect(page.locator('.pc-description h2')).toContainText('Covered market');
         await button(page,'Read Sam’s message').tap();
+        await send(page,'En la biblioteca');
         await page.locator('.pc-bank summary').tap();
+        await expect(page.locator('.pc-bank')).toContainText('replace your last try');
+        await draft.fill('Nos vemos');
         await piece('market');
+        await expect(draft).toHaveValue('Nos vemos en el mercado');
         await button(page,'Send to Sam').tap();
         await phase(page,'done');
         expect((await getProfile(page,'fr')).picnic).toEqual({place:'library',settled:false});
