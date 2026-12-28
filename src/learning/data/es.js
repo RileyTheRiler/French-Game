@@ -36,7 +36,7 @@ export const spanish = [
 },
 {
     id: 'directions', level: 'A1', title: 'Find the park', goal: 'Ask where something is and follow a short route.',
-    words: [['el parque', 'park'], ['la plaza', 'square'], ['a la derecha', 'to the right'], ['a la izquierda', 'to the left'], ['todo recto', 'straight ahead', 'todo derecho'], ['el puente', 'bridge']],
+    words: [['el parque', 'park'], ['la plaza', 'square'], ['a la derecha', 'to the right'], ['a la izquierda', 'to the left'], ['todo recto', 'straight ahead', 'todo derecho', 'recto', 'derecho'], ['el puente', 'bridge']],
     lines: [['¿Dónde está el parque?', 'Where is the park?', '¿Dónde queda el parque?'], ['Gire a la izquierda.', 'Turn left. (formal)', 'Dé vuelta a la izquierda.']],
     verb: ['Yo ___ al parque.', 'ir (present)', 'voy', 'The form of ‹ir› with ‹yo› is ‹voy›.'],
     grammar: ['El parque está cerca ___ puente.', 'Say “near the bridge”.', 'del', 'de el', 'de la', '‹De› and ‹el› contract to ‹del›.'],

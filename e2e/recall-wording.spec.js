@@ -105,10 +105,38 @@ test('the Spanish accent changes which vowel is stressed in two accepted spellin
     await expect(feedback).toHaveAttribute('data-result','correct');
     await feedback.locator('summary').click();
     for(const [word,vowel] of [['litote','o'],['lítote','í']]) {
-        await feedback.locator('[data-pronounce="'+word+'"]').click();
+        const form=feedback.locator(word==='litote'?'.ll-solution':'.ll-other-answers');
+        await form.locator('[data-pronounce="'+word+'"]').click();
         const dialog=page.getByRole('dialog');
         await expect(dialog.locator('[data-stress=true] b')).toHaveText(vowel);
         await hear(page,dialog);
         await page.keyboard.press('Escape');
     }
 });
+
+for(const lang of ['fr','es']) {
+    test(lang+' · learn straight and right after answering, then inspect the difference', async({page})=>{
+        await openReview(page,lang,['directions-recall-4','directions-recall-2']);
+        const field=page.getByRole('textbox');
+        const straight=lang==='fr'?'tout droit':'derecho';
+        await expect(page.locator('.ll-word-note')).toHaveCount(0);
+        await field.fill(straight);
+        await button(page,'Check').click();
+        const feedback=page.locator('.ll-feedback');
+        await expect(feedback).toHaveAttribute('data-result','correct');
+        const note=feedback.locator('.ll-word-note');
+        await expect(note).toContainText(lang==='fr'?'à droite':'a la derecha');
+        await expect(note).toContainText(straight);
+        await note.locator('[data-pronounce="'+(lang==='fr'?'droite':'derecha')+'"]').first().click();
+        const dialog=page.getByRole('dialog');
+        await expect(dialog.locator('.sound-heading')).toContainText(lang==='fr'?'/dʁwat/':'/deˈɾet͡ʃa/');
+        await hear(page,dialog);
+        await page.keyboard.press('Escape');
+        await button(page,'Next').click();
+        await field.fill(straight);
+        await field.press('Enter');
+        await expect(feedback).toHaveAttribute('data-result','missed');
+        await expect(note).toBeVisible();
+        await audit(page);
+    });
+}

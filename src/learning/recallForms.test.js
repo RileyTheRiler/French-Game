@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { recallNotes } from './data/recallNotes';
+import { notePhrases } from './lessonNotes';
 import { courses } from './course';
 import { normalize, checkAnswer, record, initialProfile, DAY } from './model';
 import { analyzeWord } from '../pronunciation/analyze';
@@ -63,3 +65,31 @@ it('keeps stress variants specific to the Spanish rhetoric term',()=>{
     const cafe=courses.es.bank.find(card=>card.answer==='el café');
     expect(checkAnswer(cafe,'el cafe')).toBe('accent');
 });
+
+for(const lang of ['fr','es']) {
+    it(lang+' comparisons belong to the right card and contain recorded examples',async()=>{
+        const {clips}=await manifest(lang);
+        const vocabulary=courses[lang].bank.filter(card=>card.kind==='recall');
+        for(const [term,note] of Object.entries(recallNotes[lang])) {
+            expect(vocabulary.filter(item=>item.answer===term),term).toHaveLength(1);
+            const phrases=notePhrases(note);
+            expect(phrases.length).toBeGreaterThanOrEqual(2);
+            for(const phrase of phrases) {
+                expect(Object.hasOwn(clips,phrase.toLowerCase()),phrase).toBe(true);
+                for(const {word} of phraseTokens(phrase)) {
+                    expect(Object.hasOwn(clips,word.toLowerCase()),word).toBe(true);
+                }
+            }
+        }
+    });
+    it(lang+' distinguishes a right turn and continuing straight ahead',()=>{
+        const right=courses[lang].index['directions-recall-2'];
+        const ahead=courses[lang].index['directions-recall-4'];
+        const words=lang==='fr'?['tout droit']:['todo recto','todo derecho','recto','derecho'];
+        for(const word of words) {
+            expect(checkAnswer(right,word)).toBe('different');
+            expect(checkAnswer(ahead,word)).toBe('correct');
+        }
+        expect(checkAnswer(ahead,right.answer)).toBe('different');
+    });
+}

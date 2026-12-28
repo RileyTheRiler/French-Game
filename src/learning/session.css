@@ -192,3 +192,11 @@
 }
 .ll-other-answers p { flex:1; min-width:0; line-height:1.7; font-weight:650 }
 .ll-other-answers .ll-audio-note { right:0; left:auto }
+
+.ll-word-note {
+    font-size: .94rem;
+    line-height: 1.75;
+    border-left: 3px solid #78b49d;
+    padding: 2px 0 2px 14px;
+    color: var(--ll-ink);
+}

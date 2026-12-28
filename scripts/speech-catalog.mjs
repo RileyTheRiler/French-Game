@@ -25,6 +25,7 @@ import { spanish } from '../src/learning/data/es.js';
 import { firstWords } from '../src/learning/data/first.js';
 import { placement } from '../src/learning/data/placement.js';
 import { examples, soundExamples } from '../src/learning/data/patterns.js';
+import { recallNotes } from '../src/learning/data/recallNotes.js';
 import { notePhrases } from '../src/learning/lessonNotes.js';
 import { townFrench } from '../src/learning/data/town-fr.js';
 import { townSpanish } from '../src/learning/data/town-es.js';
@@ -237,6 +238,8 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     for (const unit of units) {
         unit.words.forEach(([, , ...alternatives])=>add(...alternatives));
     }
+    appendBatch();
+    add(...notePhrases(recallNotes[lang]));
     appendBatch();
     const list = [...unique.values()];
     if (lang==='fr') {

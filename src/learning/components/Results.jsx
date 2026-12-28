@@ -1,3 +1,5 @@
+import { recallNotes } from '../data/recallNotes';
+import { withExamples } from '../lessonNotes';
 import Reread from './Reread';
 import SpellingNote from './SpellingNote';
 import { useEffect, useRef } from 'react';
@@ -37,6 +39,7 @@ export function Feedback({ result, advance, last }) {
     const model = item.text?.includes('___') ?
         item.text.replace('___',item.answer) : selected ?? item.answer;
     const alternatives = forms.filter(form=>form!==model);
+    const usage = vocabulary && recallNotes[lang][item.answer];
     const button = useRef();
     const label = assisted ? reasonLabels[reason] : correct ? 'That’s right' :
         match==='accent' ? 'Check the spelling' : 'One to revisit';
@@ -56,6 +59,7 @@ export function Feedback({ result, advance, last }) {
             <div className="ll-solution">{target ? <><p><Line>{model}</Line></p><Listen text={model} compact/></> : <p>{model}</p>}</div>
             {target && <SpellingNote response={result}/>}
             {item.meaning && <p>{item.meaning}</p>}
+            {usage && <p className="ll-word-note"><Explanation item={withExamples({why:usage})} lang={lang}/></p>}
             {vocabulary && input && !assisted && match==='different' && <p className="ll-subtle">
                 This wording isn’t on the card’s list. Other translations may work in context.
             </p>}

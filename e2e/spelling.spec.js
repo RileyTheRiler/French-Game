@@ -177,7 +177,8 @@ test('accept the rectified French spellings and let the learner hear them',async
         await write(page,text);
         await expect(page.locator('.ll-feedback')).toHaveAttribute('data-result','correct');
         await expect(page.locator('.ll-feedback')).toContainText('1990 spelling recommendations');
-        await page.locator('[data-pronounce='+word+']').click();
+        const spelling=page.locator('.ll-feedback p').filter({hasText:'1990 spelling recommendations'});
+        await spelling.locator('[data-pronounce='+word+']').click();
         const dialog=page.getByRole('dialog');
         await expect(dialog.locator('.sound-heading')).toContainText(word==='coute'?'kut':'syʁ');
         await button(dialog,'Listen').click();
