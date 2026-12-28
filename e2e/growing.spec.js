@@ -122,9 +122,11 @@ test('practice-only starting check leaves childhood intact',async({page})=>{
     await page.locator('.kite-about summary').press('Enter');
     await expect(page.locator('.kite-about')).toContainText('one fictional character');
     await page.getByRole('link',{name:'Play first words'}).click();
+    const playroom=page.getByRole('region',{name:'First words game'});
+    await expect(playroom).toBeVisible();
     for(const [i,item] of courses.fr.first.slice(0,5).entries()) {
-        await button(page,item.meaning).click();
-        await button(page,i===4?'Go outside':'Next').click();
+        await button(playroom,item.meaning).click();
+        await button(playroom,i===4?'Go outside':'Next').click();
     }
     await expect(page.locator('.ll-other-role')).toContainText('Take another role');
     expect(await getProfile(page,'fr')).toMatchObject({highest:1,level:'B1'});

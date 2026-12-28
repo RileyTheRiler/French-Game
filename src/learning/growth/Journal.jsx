@@ -8,6 +8,7 @@ import { canVisitScene, characterAt, sceneCount, sceneTrail, stageScenes, turnsP
 import { growthScene } from './content';
 import { wordHistory } from './wordHistory';
 import Postcard from './Postcard';
+import FirstReports from './FirstReports';
 
 export function Example({text,meaning,slow=false,disabled=false}) {
     return <div className="kite-example">
@@ -175,7 +176,8 @@ export default function Journal({missing=false}) {
             <p>Listen or read, reply, put words together, then use them again. You can revise each turn. The journal remembers completed turns for {language.name}.</p>
             <details>
                 <summary>What do the ages mean? <ChevronDown size={16}/></summary>
-                <p>The ages follow one fictional character. Early scenes draw on reports of words children understand and say in France and Mexico. Children vary widely, and multilingual children use different words in different settings.</p>
+                <p>The ages follow one fictional character. Children vary widely. Multilingual children may use different words in different settings.</p>
+                <FirstReports/>
                 <p>Older chapters add school, friends, work and mentoring. These are story choices. Practising an adult role tells us nothing about your age. Choose any difficulty in <Link to="/practice">Practice</Link>.</p>
                 <p>Local missions test another side of learning. Solve four different tasks in a situation without hints, including a reply and one where you produce language. Story scenes and movement don’t count toward skill estimates.</p>
                 <Link to="/evidence" className="ll-link">How practice works <ArrowRight size={16}/></Link>

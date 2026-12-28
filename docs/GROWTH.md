@@ -8,7 +8,8 @@ A child spots a cat outside the bakery. Several years later, the same child can 
 
 - In the playroom, match spoken or written words to familiar objects. Reaching, crawling and pulling up are illustrations. A picture match is evidence of recognition on that task. It cannot establish that the learner can say the word.
 - Try [Play in the park](https://french-game-beryl.vercel.app/grow/moves). Reach for the ball when an adult says *Tu vois le ballon ?* or *¿Ves la pelota?* Later, kick it with *À moi !* or *¡Me toca!* A friend, a market stall and a busier town give the character more to talk about. All 21 movements can be replayed as they become available. **Listen and choose** opens with the third action. You can try again or read along. The park awards no scores.
-- Open the [growth journal](https://french-game-beryl.vercel.app/grow). The current chapter shows the next task. Look back at words and lines from completed turns. One person can have different story ages in the two languages.
+- Open the [growth journal](https://french-game-beryl.vercel.app/grow). Under **What do the ages mean?**, pick a picture to compare the numbers of caregivers who marked a word as understood or spoken. Compare the book and the apple within a language. Press the speaker to hear the game’s model, then select a word to inspect the sounds. These are sample counts. Browsing them leaves the learner’s record alone.
+- The current chapter shows the next task. Look back at words and lines from completed turns. One person can have different story ages in the two languages.
 - **How familiar words grow** opens after two encounters with the same word in the examples below. Try saying the line before revealing the example and listening to it. Click, tap or hover over a word to inspect its sounds. These are models from the game, including any you met with support.
 - In each scene, listen or read, choose a reply to fulfil an intention, assemble a line, then use a similar pattern with a changed detail. The last turn begins with an empty text box. Tiles, accent buttons, a clue, retries and optional personal recording are available. An adult sometimes replies with a fuller version of a child’s idea.
 - Each completed turn moves the scene along. A wrong answer, a transcript, a clue or opening tiles on the final turn marks that turn as supported. A retry can finish it. This is a story, so support stays available throughout. The journal stores the completed prefix and support indices. It shows the authored models. It keeps no copy of a learner’s text or voice.
@@ -41,6 +42,23 @@ The table shows the number of reports marking the item as understood and as prod
 | Sun | soleil | 11 / 5 | sol | 14 / 2 |
 
 Of these eight familiar things, we put the five with more reports of understanding first in each language. The first five include the book in French and the apple in Spanish. We retained the ball and milk as the two shared opening prompts. The French drink is item 115, distinct from the separate outdoor item with the same spelling. A child need never have seen a particular toy. The choice of five is a game rule.
+
+### One word on two checklists
+
+Look at the ball. Among the 99 French reports at 12 months, 23 marked understanding without saying the word and 10 marked both. The corresponding Mexican Spanish counts were 57 and eight among 89 reports. We checked the two flags together on each item. For all 16 picture items in these two samples, the reports marking production also marked understanding. Adding the two columns would count some reports twice.
+
+The **Words and Sentences** form asks about production. It uses different item numbers for the same nouns. Here is what each set of reports marks, keeping the denominators visible.
+
+| Language and noun | Words and Gestures at 12 months | Words and Sentences at 18 months | At 24 months | At 30 months |
+| --- | --- | --- | --- | --- |
+| French *ballon* | Item 141 · 10/99 said it | Item 98 · 26/64 | 162/193 | 77/82 |
+| Mexican Spanish *pelota* | Item 133 · 8/89 said it | Item 200 · 43/75 | 100/126 | 224/297 |
+
+The later samples do not trace one child’s progress. For instance, 100/126 Mexican Spanish reports at 24 months is a slightly higher share than 224/297 at 30 months. It would be a mistake to conclude that children forgot the word. The mix of reports changes. The counts also cannot tell us whether the speaker can use a possessive, make a request or find the ball by asking a question.
+
+In the story the player first finds the ball. Later, the child asks for it and ultimately asks **where** it is. This gives a familiar noun three different jobs. The particular requests and ages are our writing choices. Opening the evidence example does not unlock a scene or count as answering it.
+
+### Early requests
 
 On the **Words and Sentences** form, the following production counts guided what a child says and what a partner can model. The same label can refer to several forms a child uses. These counts describe the samples and are unsuitable for comparing ability between languages.
 
@@ -116,7 +134,7 @@ Run `python3 scripts/check-development.py --github` in a research environment wi
 
 - [Wordbank page data at 66c669c](https://github.com/langcog/wordbank-datapage/tree/66c669c520122d4947093f366d1cef1c0f3949cd/slices/responses) supplies `french_french_wg.parquet`, `french_french_ws.parquet`, `spanish_mexican_wg.parquet` and `spanish_mexican_ws.parquet`.
 - [Wordbank book at 859392a](https://github.com/langcog/wordbank-book/blob/859392a25660f7253c5f4b9ec1f1efc3eb4409b7/data/grammar/grammar_summary.feather) supplies `grammar_summary.feather`. Frank, Braginsky, Marchman and Yurovsky (2021), *Variability and consistency in early language learning*.
-- [Frank, Braginsky, Yurovsky and Marchman, 2017](https://doi.org/10.1017/S0305000916000209). *Wordbank. An open repository for developmental vocabulary data*, Journal of Child Language. We selected items and months, counted reported flags and interpreted their order. See [contributors](https://langcog.github.io/wordbank-datapage/contributors.html), the [dataset register](https://github.com/langcog/wordbank/blob/7f397f0f776aa3efe2cc2ab5b87bf83b29bc2e84/wordbank/static/json/datasets.json) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Frank, Braginsky, Yurovsky and Marchman, 2017](https://doi.org/10.1017/S0305000916000209). *Wordbank. An open repository for developmental vocabulary data*, Journal of Child Language. We selected items and months, counted reported flags and interpreted their order. The [in-game aggregates](../src/learning/growth/firstReports.json) are derived from those reports. The source check verifies the 16 item IDs, labels, counts and overlap, plus the later snapshots on a separate form. See [contributors](https://langcog.github.io/wordbank-datapage/contributors.html), the [dataset register](https://github.com/langcog/wordbank/blob/7f397f0f776aa3efe2cc2ab5b87bf83b29bc2e84/wordbank/static/json/datasets.json) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 The register credits the following contributors and studies for the language forms examined.
 

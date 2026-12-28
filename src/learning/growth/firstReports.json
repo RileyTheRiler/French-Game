@@ -1,0 +1,28 @@
+{
+    "fr": {
+        "reports": 99,
+        "items": {
+            "ball": {"id": 141, "word": "ballon", "understood": 33, "said": 10},
+            "milk": {"id": 121, "word": "lait", "understood": 26, "said": 6},
+            "water": {"id": 115, "word": "eau", "understood": 54, "said": 22},
+            "book": {"id": 145, "word": "livre", "understood": 56, "said": 22},
+            "cat": {"id": 77, "word": "chat", "understood": 50, "said": 21},
+            "bear": {"id": 91, "word": "nounours", "understood": 12, "said": 3},
+            "apple": {"id": 131, "word": "pomme", "understood": 12, "said": 6},
+            "sun": {"id": 311, "word": "soleil", "understood": 11, "said": 5}
+        }
+    },
+    "es": {
+        "reports": 89,
+        "items": {
+            "ball": {"id": 133, "word": "pelota", "understood": 65, "said": 8},
+            "milk": {"id": 73, "word": "leche", "understood": 72, "said": 12},
+            "water": {"id": 58, "word": "agua", "understood": 83, "said": 35},
+            "apple": {"id": 74, "word": "manzana", "understood": 44, "said": 1},
+            "cat": {"id": 25, "word": "gato", "understood": 38, "said": 8},
+            "bear": {"id": 132, "word": "osito", "understood": 31, "said": 4},
+            "book": {"id": 130, "word": "libro", "understood": 17, "said": 1},
+            "sun": {"id": 217, "word": "sol", "understood": 14, "said": 2}
+        }
+    }
+}

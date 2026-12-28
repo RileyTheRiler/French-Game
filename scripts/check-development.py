@@ -23,19 +23,15 @@ SOURCE = {
     'spanish_mexican_ws.parquet': '337de464f67a8a83ff2c4a33db3ce904ce1ebf43',
     'grammar_summary.feather': 'f0d626c3631c3228f010003690e8c37b7308ffda'
 }
-# Item IDs are specific to form and language. The counts in the last
-# two columns are flags for understanding and for production respectively.
-PICTURES = {
-    'french_french': (99, {
-        141: ('ballon', 33, 10), 121: ('lait', 26, 6), 115: ('eau', 54, 22),
-        145: ('livre', 56, 22), 77: ('chat', 50, 21), 91: ('nounours', 12, 3),
-        131: ('pomme', 12, 6), 311: ('soleil', 11, 5)
-    }),
-    'spanish_mexican': (89, {
-        133: ('pelota', 65, 8), 73: ('leche', 72, 12), 58: ('agua', 83, 35),
-        74: ('manzana', 44, 1), 25: ('gato', 38, 8), 132: ('osito', 31, 4),
-        130: ('libro', 17, 1), 217: ('sol', 14, 2)
-    })
+# Verify the numbers shown in the journal directly against the source forms.
+# Item IDs and the questions asked differ between the two inventories.
+DATA = Path(__file__).resolve().parents[1] / 'src/learning/growth/firstReports.json'
+PICTURES = json.loads(DATA.read_text(encoding='utf-8'))
+# Ball on the Words and Sentences form. The last three fields are separate
+# production snapshots at 18, 24 and 30 months. Never interpolate a curve.
+BALL = {
+    'french_french': (98, 'ballon', (26, 64), (162, 193), (77, 82)),
+    'spanish_mexican': (200, 'pelota', (43, 75), (100, 126), (224, 297))
 }
 # The two production counts here correspond to 18 and 24 months.
 EARLY = {
@@ -90,14 +86,21 @@ def tally(rows, key):
 def words(path, lang):
     cols = ['age', 'item_id', 'item_definition', 'produces']
     wg = pq.read_table(source(path, lang + '_wg.parquet'), columns=cols + ['understands'])
-    denominator, pictures = PICTURES[lang]
-    for item, (name, understands, says) in pictures.items():
-        rows = item_at(wg, item, name, 12)
-        check(f'{lang} WG 12 mo · {name} · understands, produces',
-              (tally(rows, 'understands'), tally(rows, 'produces')),
-              ((understands, denominator), (says, denominator)))
+    sample = PICTURES['fr' if lang == 'french_french' else 'es']
+    n = sample['reports']
+    for entry in sample['items'].values():
+        name = entry['word']
+        rows = item_at(wg, entry['id'], name, 12)
+        both = selected(rows, understands=True, produces=True)
+        check(f'{lang} WG 12 mo · {name} · understands, produces, both',
+              (tally(rows, 'understands'), tally(rows, 'produces'), len(both)),
+              ((entry['understood'], n), (entry['said'], n), entry['said']))
     del wg
     ws = pq.read_table(source(path, lang + '_ws.parquet'), columns=cols)
+    item, name, *snapshots = BALL[lang]
+    for age, expected in zip((18, 24, 30), snapshots, strict=True):
+        check(f'{lang} WS · {name} · produces at {age} mo',
+              tally(item_at(ws, item, name, age), 'produces'), expected)
     (n18, n24), items = EARLY[lang]
     for item, (name, says18, says24) in items.items():
         counts = tuple(tally(item_at(ws, item, name, age), 'produces') for age in (18, 24))
@@ -135,7 +138,7 @@ if __name__ == '__main__':
     mode.add_argument('--files', type=Path, help='Local directory containing the five reference files')
     mode.add_argument('--github', action='store_true', help='Read the public files in memory with gh')
     args = parser.parse_args()
-    for language in PICTURES:
+    for language in EARLY:
         words(args.files, language)
     combinations(args.files)
     print('All checks refer to samples, not developmental deadlines.')
