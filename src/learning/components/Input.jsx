@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { ArrowRight, RotateCcw, Undo2 } from 'lucide-react';
 import { shuffle } from '../model';
+import { articleCue } from '../recallCue';
 import { sentenceWords } from '../course';
 import { useLearner } from '../useLearner';
 import { Line } from '../Elements';
@@ -24,8 +25,7 @@ export function ResponseField({ item, submit }) {
     const field = useRef(null);
     const long = item.kind==='fix' || item.kind==='everyday';
     const vocabulary = item.kind==='recall' && !!item.meaning;
-    const article = /^(l[’']|le |la |les |el |los |las )/i.test(item.answer) ? 'the' :
-        /^(un |une |una )/i.test(item.answer) ? 'a/an' : null;
+    const article = vocabulary && articleCue(item.answer);
     function insert(char) {
         const element = field.current;
         const start = element.selectionStart;
@@ -35,7 +35,7 @@ export function ResponseField({ item, submit }) {
         requestAnimationFrame(() => element.setSelectionRange(start+1, start+1));
     }
     return <form className="ll-response" onSubmit={event => { event.preventDefault(); if (input.trim()) submit(input); }}>
-        <label htmlFor="response">{long ? 'Write the sentence' : 'Your answer'} in {language.name}{vocabulary && article ? ' · Include the article for “'+article+'”' : ''}</label>
+        <label htmlFor="response">{long ? 'Write the sentence' : 'Your answer'} in {language.name}{article ? ' · Include the article for “'+article+'”' : ''}</label>
         <div className="ll-answer-line">
             <input id="response" ref={field} maxLength={320} autoComplete="off" autoCapitalize="off" autoCorrect="off"
                 spellCheck={false} lang={lang} enterKeyHint="done" value={input} onChange={e => setInput(e.target.value)} />

@@ -11,6 +11,7 @@
     "check:french": "node scripts/check-french.mjs",
     "check:spanish": "node scripts/check-spanish.mjs",
     "review:voices": "node scripts/listening-review.mjs",
+    "review:vocabulary": "node scripts/vocabulary-review.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
