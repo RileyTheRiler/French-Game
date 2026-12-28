@@ -7,6 +7,7 @@ import { messageStats } from './messages/drafts';
 import { laterReviews, responseFormats } from './practiceEvidence';
 import { useLearner } from './useLearner';
 import { LevelSelector, Line, Suggestion } from './Elements';
+import { characterAt } from './growth/steps';
 import { Character } from './world/Avatar';
 import './library.css';
 
@@ -51,6 +52,7 @@ export default function Progress() {
     const drafts = messageStats(profile,course.units.filter(unit=>unit.level===profile.level));
     const stage = stages[profile.highest];
     const progress = growth(profile);
+    const hero=characterAt(profile);
     const next = course.reviewBank.map(item => profile.records[item.id]?.srs.dueDate).filter(Boolean).sort((a,b)=>a-b)[0];
     return <>
         <div className="ll-heading">
@@ -111,13 +113,15 @@ export default function Progress() {
                 </section>
                 <section className="ll-panel ll-current">
                     <div className="ll-row">
-                        <div className="ll-portrait"><Character stage={profile.highest} portrait/></div>
-                        <div><div className="ll-kicker"><MapPin size={14}/>{language.city}</div><h2>{stage.name}</h2></div>
+                        <div className="ll-portrait"><Character stage={profile.highest} fraction={hero.fraction} portrait/></div>
+                        <div><div className="ll-kicker"><MapPin size={14}/>{language.city}</div><h2>{hero.name}</h2></div>
                     </div>
                     <p>{progress.count} {progress.label} · {Object.keys(profile.journeys).length} deliveries</p>
-                    <p className="ll-subtle">{stage.freedom}</p>
+                    <p className="ll-subtle">{hero.age} · {hero.action}</p>
+                    {progress.trail && <p>{progress.trail.finished} of {progress.trail.list.length} kite scenes at {stage.place.toLowerCase()}</p>}
+                    <Link to="/grow" className="ll-link">Growth journal <ChevronRight size={17}/></Link>
                     <p className="ll-subtle">{profile.placement ? `Last starting check · ${profile.placement.level} (${new Date(profile.placement.date).toLocaleDateString()}).` :
-                        'Find a starting stage with a short check.'} World stages are game milestones. A check-in gives a practice suggestion, not a certificate.</p>
+                        'Find a starting stage with a short check.'} Story ages are fictional. A check-in suggests a practice level.</p>
                     <Link to="/check-in" className="ll-btn secondary"><Milestone size={18}/> Check my level</Link>
                 </section>
                 <section className="ll-panel ll-current">

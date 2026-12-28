@@ -3,7 +3,9 @@
 ## Gradual growth · 28 December
 - [x] P1 · Separate the character’s age from the selected practice level. Preserve earlier unlocks and count one turn at a time.
 - [x] P1 · Give each stage its own French and Mexican Spanish tasks. Distinguish understanding, choosing a reply and composing a new one.
-- [ ] P1 · Show changes in posture, movement, vocabulary and grammar in the playroom, street, map and growth journal.
+- [x] P1 · Review early scene pacing, add a separate practice choice at check-in and show recognised words and constructed models in a journal.
+- [x] P1 · Show changes in posture, movement, vocabulary and grammar in the playroom, street, map and growth journal.
+- [ ] P1 · Fine-tune early vocabulary against item-level reports. Distinguish the character’s speech from broader practice in town.
 - [ ] P1 · Check every scene and recording, old profiles, first-time journeys, phone controls, offline play and the public release.
 - [ ] P2 · Have educators and speakers check the age fit and register of each exchange, including regional variation.
 

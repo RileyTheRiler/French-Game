@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { courses, placementCards } from '../src/learning/course';
 import { initialProfile } from '../src/learning/model';
+import { playChapterScenes } from './kite';
 import { button, cardId, complete, getProfile } from './helpers';
 
 const next = page => button(page,'Next').click();
@@ -81,12 +82,14 @@ for (const lang of ['fr','es']) {
             }
         }
 
-        test('a story and a street mission unlock the market together',async ({page})=>{
+        test('early scenes, a story and a street mission unlock the market together',async ({page})=>{
+            test.setTimeout(120000);
             await page.addInitScript(({lang,profile})=>{
                 const key='lingolift.v1.'+lang;
                 if (!localStorage.getItem(key)) localStorage.setItem(key,JSON.stringify(profile));
             },{lang,profile:{...initialProfile(),highest:1,position:1}});
             await page.goto('/');
+            await playChapterScenes(page,lang,1);
             await page.locator('.bird-invite').click();
             await playChapter(page,book[0],1);
             await page.getByRole('link',{name:/A1 mission/}).click();
@@ -100,8 +103,8 @@ for (const lang of ['fr','es']) {
             await expect(page.locator('.ll-who')).toContainText('Child');
         });
 
-        test('mediation then the C1 story unlock the theatre and a delivery',async ({page})=>{
-            test.setTimeout(60000);
+        test('the agreement, mediation and the C1 story unlock the theatre and a delivery',async ({page})=>{
+            test.setTimeout(110000);
             await page.goto('/check-in');
             await page.getByRole('button',{name:/C1/}).click();
             for(const item of placementCards(lang,4)) {
@@ -113,6 +116,7 @@ for (const lang of ['fr','es']) {
             }
             await button(page,'Use this starting point').click();
             await expect(page.locator('h1')).toHaveText('City hall');
+            await playChapterScenes(page,lang,5);
             await page.locator('[href="/mission/mediation"]').click();
             await button(page,'Start mission').click();
             await playMission(page,'mediation',lang==='fr'?0:1);

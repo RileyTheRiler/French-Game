@@ -3,6 +3,7 @@ import { ArrowRight, Check, Hand, Map, KeyRound } from 'lucide-react';
 import { useLearner } from '../useLearner';
 import { record, shuffle } from '../model';
 import { Line, Listen } from '../Elements';
+import { characterAt } from '../growth/steps';
 import { Character } from './Avatar';
 import { Prop } from './Props';
 import Room from './Room';
@@ -30,6 +31,7 @@ export default function Nursery({ goOut }) {
     const next = useRef();
     const refocus = useRef(false);
     const correct = target === picked;
+    const {fraction,action}=characterAt(profile);
 
     function choose(item, index) {
         if (picked) return;
@@ -90,11 +92,11 @@ export default function Nursery({ goOut }) {
                 </button>)}
             </div>
             <div className="ll-crawler" data-stage={profile.highest} style={{ left: position + '%' }}>
-                <Character stage={profile.highest} facing={facing} moving={moving}/>
+                <Character stage={profile.highest} fraction={fraction} facing={facing} moving={moving}/>
             </div>
         </div>
         <div className={'ll-room-feedback' + (picked ? ' picked' : '')}>
-            {!picked ? <><Hand size={19}/><span>{profile.highest?'Tap the matching picture':'Tap a picture to crawl to it'}<span className="ll-keys"> or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span>.</span></> : <>
+            {!picked ? <><Hand size={19}/><span>{profile.highest?'Tap the matching picture':action==='Crawl'?'Tap a picture to crawl to it':'Tap the matching picture'}<span className="ll-keys"> or press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span>.</span></> : <>
                 <div role="status">
                     {grew ? <><strong>First steps!</strong> You can walk to the bakery.</> :
                         <><strong>{correct ? <Line>{lang === 'fr' ? 'Bravo!' : '¡Muy bien!'}</Line> : 'Look again.'}</strong>{' '}

@@ -18,6 +18,7 @@ import { growth, stages } from '../model';
 import { signs } from '../data/signs';
 import { residentsAt } from '../data/residents';
 import { errands } from '../data/errands';
+import { characterAt } from '../growth/steps';
 import { Character } from './Avatar';
 import { Townscape } from './Townscape';
 import Landmark from './Landmark';
@@ -36,7 +37,7 @@ function Details({ selected, current, go, busy }) {
     const sign = signs[lang][selected];
     const locals = selected ? residentsAt(lang, selected) : [];
     const chapter = course.book[selected - 1];
-    const { count, goal } = growth(profile);
+    const { count, goal, trail } = growth(profile);
     const Move = wheels[highest];
     const remaining = Math.max(0, goal - count);
     const taskName = highest ? 'situation' : 'word';
@@ -49,7 +50,7 @@ function Details({ selected, current, go, busy }) {
             <div aria-live="polite" aria-atomic="true">
                 <div className="ll-kicker">
                     {locked ? <LockKeyhole size={15} /> : <MapPin size={15} />}
-                    {here ? 'You’re here' : locked ? 'Opens at ' + stage.level : stage.level} · {stage.place}
+                    {here ? 'You’re here' : locked ? 'Opens at the ' + stage.name + ' stage' : stage.level} · {stage.place}
                 </div>
                 <div className="ll-row ll-spread map-name">
                     <h2>
@@ -71,10 +72,13 @@ function Details({ selected, current, go, busy }) {
                     </div>
                     <p>{stage.freedom}</p>
                     <p>Next stop · {next.place}</p>
-                    <span>
+                    {remaining>0 && <span>
                         {remaining} more {taskName}
                         {remaining === 1 ? '' : 's'} {where}
-                    </span>
+                    </span>}
+                    {trail?.current && <Link className="ll-link" to={'/grow/'+trail.current.id}>
+                        Next kite scene · {trail.current.title}
+                    </Link>}
                     <button type="button" className="ll-btn" onClick={() => go(highest)} disabled={busy}>
                         Continue growing <ArrowRight size={17} />
                     </button>
@@ -88,6 +92,7 @@ function Details({ selected, current, go, busy }) {
                     {busy ? 'On the way…' : title} <ArrowRight size={18} />
                 </button>
             )}
+            {!locked && <Link className="ll-link" to="/grow">{characterAt(profile).name} · Growth journal <ArrowRight size={17}/></Link>}
             {task && (
                 <div className="map-cargo">
                     <div className="ll-row">
@@ -240,7 +245,7 @@ export default function TownMap() {
                             style={onMap(x, y + 56)}
                             data-moving={busy}
                         >
-                            <Character stage={profile.highest} portrait />
+                            <Character stage={profile.highest} fraction={characterAt(profile).fraction} portrait />
                         </div>
                     </div>
                     <div className="map-caption" role="status">

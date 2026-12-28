@@ -1,3 +1,5 @@
+import { characterAt } from '../growth/steps';
+import Invitation from '../growth/Invitation';
 import { Neighbour, People } from '../town/People';
 import { StoryInvite } from '../story/PaperBird';
 import { useEffect, useRef, useState } from 'react';
@@ -52,7 +54,7 @@ function LocalMissions({ place }) {
     const { level, skill } = stages[place];
     const units = course.units.filter(u => u.level === level);
     const { perUnit } = growth(profile, place);
-    return <div className="ll-local">
+    return <div className="ll-local" id="local-missions" tabIndex={-1}>
         <div className="ll-local-title"><span className="ll-label">{level} · Local missions</span><h2>{skill}</h2></div>
         {units.map(unit => {
             const group = perUnit?.[unit.id] ?? [];
@@ -69,6 +71,7 @@ export default function Street({ place, visit }) {
     const { profile, lang } = useLearner();
     const stage = profile.highest;
     const { move } = stages[stage];
+    const hero=characterAt(profile);
     const [journey, setJourney] = useState(null);
     const [facing, setFacing] = useState(1);
     const [onFoot, setOnFoot] = useState(false);
@@ -86,7 +89,8 @@ export default function Street({ place, visit }) {
     function travel(to) {
         const distance = Math.abs(to-place);
         if (to<0 || to>stage || !distance || distance>maxHop || journey) return;
-        const time = [0, 1300, 860, 650, 530, 450, 420][onFoot ? 2 : stage] * Math.sqrt(distance);
+        const pace = [0, 1300-400*hero.fraction, 880-185*hero.fraction, 650, 530, 450, 420];
+        const time = (onFoot?860:pace[stage]) * Math.sqrt(distance);
         const duration = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : time;
         setFacing(to<place ? -1 : 1);
         setOffset(0);
@@ -134,7 +138,7 @@ export default function Street({ place, visit }) {
                 </div>
                 <div className="ll-road" onPointerDown={moveOnStreet} aria-hidden="true">
                     <div className={'ll-walker' + (vehicle ? ' with-' + vehicleType : '')} style={{ left:(50+offset)+'%' }}>
-                        <Character stage={stage} facing={facing} moving={Boolean(steps || journey) && !vehicle}/>
+                        <Character stage={stage} fraction={hero.fraction} facing={facing} moving={Boolean(steps || journey) && !vehicle}/>
                         {vehicle && <div style={{transform:'scaleX('+facing+')'}}><Vehicle stage={stage}/></div>}
                         {profile.carrying && <span><Package size={19}/></span>}
                     </div>
@@ -163,6 +167,7 @@ export default function Street({ place, visit }) {
             </label>}
             <p className="ll-subtle ll-walk-tip">Tap the street to move. Use the arrows to change stops.</p>
         </section>
+        <Invitation/>
         <StoryInvite level={stages[place].level}/>
         <Errand place={place} key={place}/>
         <People place={place} lang={lang}/>

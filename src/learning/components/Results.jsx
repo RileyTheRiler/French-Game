@@ -9,6 +9,7 @@ import Explanation from '../../pronunciation/Explanation';
 import { useLearner } from '../useLearner';
 import { Line, Listen } from '../Elements';
 import { stages, normalize } from '../model';
+import { characterAt, sceneTrail } from '../growth/steps';
 import { Character } from '../world/Avatar';
 
 const reasonLabels = {
@@ -84,8 +85,9 @@ export function Summary({ unit, results, startStage, retry, restart }) {
     const repeats = results.filter(r => r.reason!=='self' && (r.assisted || !r.correct));
     const stage = stages[profile.highest];
     const grew = profile.highest>startStage;
+    const {current}=sceneTrail(profile);
     return <div className="ll-panel ll-summary">
-        <div className="ll-portrait"><Character portrait stage={profile.highest}/></div>
+        <div className="ll-portrait"><Character portrait stage={profile.highest} fraction={characterAt(profile).fraction}/></div>
         <span className="ll-kicker">{language.name} · Session complete</span>
         <h1>{grew ? 'New stage · '+stage.name : 'Practice complete'}</h1>
         {grew && <p>{stage.freedom}</p>}
@@ -98,6 +100,7 @@ export function Summary({ unit, results, startStage, retry, restart }) {
             <Link className={'ll-btn'+(grew ? '' : ' secondary')} to="/"><Compass size={18}/> {grew ? 'Explore '+stage.place.toLowerCase() : 'My world'}</Link>
             <button className="ll-btn secondary" type="button" onClick={restart}>Another round</button>
         </div>
+        {unit && !grew && current && <Link className="ll-link" to={'/grow/'+current.id}>Continue growing · {current.title} <ArrowRight size={17}/></Link>}
         {unit && <Link className="ll-link" to={'/messages/'+unit.id}>Use it in a festival message <ArrowRight size={17}/></Link>}
         <Link className="ll-link" to="/progress">Review progress <ArrowRight size={17}/></Link>
     </div>;

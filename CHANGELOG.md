@@ -286,3 +286,5 @@
 - Kept previous unlocks intact and separated the record of support during a scene from independent practice results.
 
 - Added the red kite story in France French and Mexican Spanish, with 72 turns in each language and 578 new speech clips. Reviewed the mappings for *club*, *conclu* and *pèse*.
+
+- Added the growth journal and interactive life story. Return to earlier scenes, inspect spoken models and try a fresh line with typing or tiles. A player can keep the current character when accepting a practice recommendation. The character reaches, crawls and stands before walking, then changes a little after each turn.

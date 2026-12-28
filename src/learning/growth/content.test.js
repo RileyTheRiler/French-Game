@@ -1,3 +1,4 @@
+import { describe, expect, it } from 'vitest';
 import { firstWords } from '../data/first';
 import { checkAnswer, normalize } from '../spelling/forms';
 import { growthLines, growthScene } from './content';

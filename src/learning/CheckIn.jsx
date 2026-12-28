@@ -5,6 +5,7 @@ import { levels, place, stages } from './model';
 import { placementCards } from './course';
 import { useLearner } from './useLearner';
 import { LensSwitch } from './Elements';
+import { characterAt } from './growth/steps';
 import { Character } from './world/Avatar';
 import Exercise from './components/Exercise';
 import CheckReview from './components/CheckReview';
@@ -46,12 +47,13 @@ export default function CheckIn() {
         setBand(null);
     }
 
-    function start() {
+    function start(keepAge=false) {
         update((p) => {
             const after = place(p, info.level, details);
+            if (keepAge) return {...p, level:after.level, placement:after.placement};
             return { ...after, position: after.highest };
         });
-        navigate('/');
+        navigate(keepAge?'/practice':'/');
     }
 
     return (
@@ -97,7 +99,7 @@ export default function CheckIn() {
                         </div>
                         <p className="ll-subtle">
                             New to {language.name}? <Link to="/">Start with first words</Link>. This short sample
-                            helps choose a game stage. It can’t measure every aspect of proficiency.
+                            suggests a practice level. You choose whether to start further along in the story.
                         </p>
                     </>
                 ) : (
@@ -106,7 +108,7 @@ export default function CheckIn() {
                             {levels[result.band]} · {result.score} of 4 correct
                         </h1>
                         <p>
-                            Three correct answers, including the written answer, open this stage.{' '}
+                            Three correct answers, including the written answer, let you choose this starting point.{' '}
                             {result.passed
                                 ? 'You met both conditions.'
                                 : !result.production
@@ -122,7 +124,7 @@ export default function CheckIn() {
                         {(!more || stage > 0) && (
                             <div className="ll-placement">
                                 <div className="ll-portrait">
-                                    <Character portrait stage={Math.max(stage, profile.highest)} />
+                                    <Character portrait stage={Math.max(stage, profile.highest)} fraction={stage>profile.highest?0:characterAt(profile).fraction}/>
                                 </div>
                                 <div>
                                     <span className="ll-label">Suggested practice</span>
@@ -130,15 +132,23 @@ export default function CheckIn() {
                                     <p>
                                         {profile.highest > stage
                                             ? 'Your character keeps every unlocked place.'
-                                            : info.name + ' · ' + info.freedom}
+                                            : 'Story option · ' + (profile.highest===stage?characterAt(profile).name:info.name) + ' · ' + info.freedom}
                                     </p>
                                 </div>
                             </div>
                         )}
                         {(!more || stage > 0) && (
-                            <button type="button" className="ll-btn secondary" onClick={start}>
+                            <>
+                            {stage>profile.highest && <>
+                                <p className="ll-subtle">Story ages are fictional. Jumping ahead opens places and leaves earlier scenes available to play.</p>
+                                <button type="button" className="ll-btn secondary" onClick={()=>start(true)}>
+                                    Keep my age and practise {info.level} <ArrowRight size={18}/>
+                                </button>
+                            </>}
+                            <button type="button" className="ll-btn secondary" onClick={()=>start()}>
                                 Use this starting point <ArrowRight size={18} />
                             </button>
+                            </>
                         )}
                         <Link className="ll-link" to="/">
                             Leave without changing my profile

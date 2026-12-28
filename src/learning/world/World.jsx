@@ -1,3 +1,5 @@
+import { characterAt } from '../growth/steps';
+import Invitation from '../growth/Invitation';
 import { visitPlace } from './travel';
 import { StoryInvite } from '../story/PaperBird';
 import { useState } from 'react';
@@ -15,15 +17,19 @@ function Identity({ stage }) {
     const { profile, language } = useLearner();
     const current = stages[stage];
     const next = stages[stage+1];
-    const { count, goal, label, ready } = growth(profile);
+    const { count, goal, label, ready, trail } = growth(profile);
+    const hero=characterAt(profile);
     return <aside className="ll-identity">
         <div className="ll-panel ll-grow">
             <div className="ll-who">
-                <div className="ll-portrait"><Character stage={stage} portrait /></div>
+                <div className="ll-portrait"><Character stage={stage} fraction={hero.fraction} portrait /></div>
                 <div><span className="ll-label">Your character</span>
-                    <h2>{current.name}</h2><p>{current.level} <span>·</span> {current.move}</p></div>
+                    <h2>{hero.name}</h2><p>{hero.age===hero.name ? hero.action : <>{hero.age} <span>·</span> {hero.action}</>}</p></div>
             </div>
             <div>
+                {trail && <div className="ll-goal-name ll-story-count">
+                    <strong>The red kite</strong><span>{trail.finished} / {trail.list.length} scenes</span>
+                </div>}
                 <div className="ll-goal-name"><strong>{stage ? 'Local missions' : 'First words'}</strong>
                     <span>{Math.min(goal, count)} / {goal}</span></div>
                 <div className="ll-meter" role="progressbar" aria-label={label} aria-valuenow={Math.min(count, goal)}
@@ -33,13 +39,15 @@ function Identity({ stage }) {
                 <p className="ll-subtle">
                     {!stage ? 'Find five different objects to take your first steps.' :
                         ready ? 'You’ve completed the growth trail. Keep exploring at any level.' :
-                            `Handle ${goal} situations at ${current.level}. Practise four tasks in each, including a response and a production task.`}
+                            count>=goal ? 'Your missions are done. Finish the kite scenes to grow.' :
+                                `Finish the kite scenes and handle ${goal} local situations at ${current.level}. Each takes four tasks, including a reply and a task where you make your own line.`}
                 </p>
             </div>
-            {next && <div className="ll-next-up">
+            <Link to="/grow" className="ll-next-up">
                 <div><Footprints size={21}/></div>
-                <p><span>Up next · {next.name}</span>{next.move} · {next.place}</p>
-            </div>}
+                <p><span>Growth journal</span>{trail?.current?.title ?? (next ? 'Up next · '+next.name : 'Revisit your story')}</p>
+                <ChevronRight size={18}/>
+            </Link>
         </div>
         <Link to="/check-in" className="ll-check-link">
             <Milestone size={25}/><div>
@@ -50,7 +58,10 @@ function Identity({ stage }) {
     </aside>;
 }
 
+const ages=['8–12 mo','1–6 yrs','6–12 yrs','12–18 yrs','Tram','Drive','Guide'];
+
 function Trail({ stage, visit }) {
+    const {profile}=useLearner();
     const [selected, setSelected] = useState(null);
     const active = selected ?? stage;
     const info = stages[active];
@@ -63,19 +74,19 @@ function Trail({ stage, visit }) {
             <div className="ll-trail-items">
                 {stages.map((s, i) => <button key={s.name} type="button" data-unlocked={i<=stage} aria-pressed={i===active}
                     aria-current={i===stage ? 'step' : undefined} onClick={() => setSelected(i)}>
-                    <div className="ll-stage-figure"><Character stage={i}/></div>
+                    <div className="ll-stage-figure"><Character stage={i} fraction={i===stage?characterAt(profile).fraction:0}/></div>
                     <span className="ll-stage-state">{i===stage ? <Sparkles size={15}/> : i<stage ?
                         <Check size={14}/> : <LockKeyhole size={13}/>}</span>
-                    <strong>{s.name}</strong><span>{s.level}</span>
+                    <strong>{i===stage && i===1 && characterAt(profile).name==='Preschooler'?'Preschool':s.name}</strong><span>{ages[i]}</span>
                 </button>)}
             </div>
             <div className="ll-stage-info" aria-live="polite">
-                <span><strong>{info.place}</strong> · {info.freedom}</span>
+                <span><strong>{info.place}</strong> · {active===stage && !stage?characterAt(profile).action+'. Find familiar things together.':info.freedom}</span>
                 {selected !== null && active<=stage && <button className="ll-link" type="button" onClick={() => visit(active)}>Visit <ArrowRight size={17}/></button>}
-                {active>stage && <span>Unlock at {info.level} in the world</span>}
+                {active>stage && <Link to="/grow" className="ll-link">See the steps <ChevronRight size={17}/></Link>}
             </div>
         </div>
-        <p className="ll-subtle ll-footnote">Each stage is part of your character’s story. Choose any level in <Link to="/practice">Practice</Link> whenever you like.</p>
+        <p className="ll-subtle ll-footnote">Ages belong to the story. You can choose any level in <Link to="/practice">Practice</Link> whenever you like.</p>
     </section>;
 }
 
@@ -102,7 +113,7 @@ export default function World() {
             <LensSwitch/>
         </div>
         <div className="ll-world">
-            {atHome || !stage ? <div className="ll-street-wrap"><Nursery goOut={() => visit(stage || 1)}/><StoryInvite level="A1"/></div> :
+            {atHome || !stage ? <div className="ll-street-wrap"><Nursery goOut={() => visit(stage || 1)}/><Invitation/><StoryInvite level="A1"/></div> :
                 <Street place={place} visit={visit}/>}
             <Identity stage={stage}/>
         </div>

@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { button, cardId, complete, getProfile } from '../e2e/helpers';
+import { playChapterScenes } from '../e2e/kite';
 import { courses } from '../src/learning/course';
 import { messagesFor } from '../src/learning/messages/content';
 import { growth, stages } from '../src/learning/model';
@@ -66,6 +67,11 @@ for (const [lang, course] of Object.entries(courses)) {
                 const units = course.units.filter((u) => u.level === level);
                 await test.step(level + ' · ' + name, async () => {
                     await expect(page.locator('.ll-who h2')).toHaveText(name);
+                    await playChapterScenes(page,lang,stage);
+                    const beforeMissions=await getProfile(page,lang);
+                    expect(beforeMissions.highest).toBe(stage);
+                    expect(growth(beforeMissions).trail.current).toBeUndefined();
+                    expect(growth(beforeMissions).ready).toBe(false);
                     for (const [n, unit] of units.entries()) {
                         await travel(page, stage);
                         await page.locator('.ll-local a[href="/mission/' + unit.id + '"]').click();

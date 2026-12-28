@@ -86,7 +86,7 @@ export function characterAt(profile,stage=profile.highest) {
     if (!stage) {
         const words=Object.values(profile.records).filter(row=>row.kind==='point'&&row.solved).length;
         const index=Math.min(babyActions.length-1,words);
-        return {stage,age:'Around 1 year',name:'Baby',action:babyActions[index],fraction:index/babyActions.length};
+        return {stage,age:'8–12 months',name:'Baby',action:babyActions[index],fraction:index/babyActions.length};
     }
     const {list,current,actions,goal}=sceneTrail(profile,stage);
     const {age,action,index}=current??list.at(-1);
