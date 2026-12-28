@@ -7,7 +7,7 @@ export const profileKey = lang => 'lingolift.v1.' + lang;
 export const activeKey = 'lingolift.language';
 
 export function validProfile(value) {
-    const object = obj => obj && typeof obj === 'object' && !Array.isArray(obj);
+    const object = obj => obj !== null && typeof obj === 'object' && !Array.isArray(obj);
     const finite = n => Number.isFinite(n) && n >= 0;
     return object(value) && value.version === 1 && levels.includes(value.level) &&
         (value.keepLevel===undefined || typeof value.keepLevel==='boolean') &&
@@ -25,6 +25,8 @@ export function validProfile(value) {
             value.reviewChecks.every(entry => object(entry) && levels.includes(entry.level) &&
                 Object.hasOwn(responseFormats, entry.format) && ['correct','missed','guided','compare'].includes(entry.outcome)))) &&
         validGrowing(value.growing) &&
+        (value.picnic===undefined || (object(value.picnic) &&
+            ['library','market'].includes(value.picnic.place) && typeof value.picnic.settled==='boolean')) &&
         Array.isArray(value.saved) && object(value.completed) && object(value.journeys) && object(value.visits);
 }
 

@@ -1,3 +1,4 @@
+import { picnicLines } from './picnic/lines';
 import { moveLines } from './growth/moves';
 import { growthLines } from './growth/content';
 import { messageLines } from './messages/content';
@@ -64,7 +65,7 @@ for (const [lang,course] of Object.entries(courses)) {
             expect(clips[text]?.[0], text).toBeLessThan(core);
         }
         const required = [...soundExamples[lang], ...birdLines(lang),...contrastWords(lang),...contrastPhrases(lang),...signs[lang],...townLines(lang)];
-        required.push(...replyLines(lang),...messageLines(lang),...growthLines(lang),...moveLines(lang));
+        required.push(...replyLines(lang),...messageLines(lang),...growthLines(lang),...moveLines(lang),...picnicLines(lang));
         if (lang==="es") required.push(...sceneLines(escenas));
         if (lang==='fr') required.push(...verbLines(), ...agreementLines(), ...sentenceLines(), ...reviewLines(), ...collectionLines(),...tracingLines(),...immersionLines(),...DICTATION_SENTENCES.map(item=>item.text),...regionalLines(),...survivalLines(),...freeChatLines(),...[...vocabularyList,...SHADOWING_PHRASES,...rhythmWords].map(w=>w.french),
             ...prosodyDrills.map(drill=>drill.text));
