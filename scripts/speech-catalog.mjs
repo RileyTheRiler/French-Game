@@ -232,6 +232,12 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
         add(...endings,...compoundNumbers,...plusLinks,...verbLinks,...relayLinks,...estLinks, 'coute', 'sure');
         appendBatch();
     }
+    // Vocabulary feedback can show the accepted wording alongside the
+    // taught form. Add these last so earlier packs keep the same offsets.
+    for (const unit of units) {
+        unit.words.forEach(([, , ...alternatives])=>add(...alternatives));
+    }
+    appendBatch();
     const list = [...unique.values()];
     if (lang==='fr') {
         const links = [];

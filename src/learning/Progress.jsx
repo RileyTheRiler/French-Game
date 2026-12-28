@@ -36,7 +36,7 @@ function DelayedChecks({ profile }) {
         <details className="ll-counts">
             <summary>How we count reviews</summary>
             <p>These are results on familiar cards. The words can appear in other activities, and a story can take a different path.</p>
-            <p>Hints, transcripts and revealed answers count as help. Writing we can’t match is left for you to compare. Neither counts as correct or missed.</p>
+            <p>Hints, transcripts and reveals count as help. Vocabulary checks score the listed forms. A comparison or an unrecognised everyday translation stays unscored.</p>
             <p>We keep the last 100 qualifying reviews for this language. The one-day gap is a reporting rule. Older saves without review details don’t add results here.</p>
         </details>
     </section>;

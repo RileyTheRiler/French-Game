@@ -72,7 +72,6 @@
   .fm-card form .ll-row .ll-btn { width:100% }
   .fm-card form .ll-row .ll-link { margin:0 auto }
   .fm-card .ll-accents button { min-width:0; min-height:42px }
-  .fm-card textarea[lang=es]+.ll-accents { grid-template-columns:repeat(9,minmax(0,1fr)) }
   .fm-support>.ll-row { justify-content:space-between; gap:4px }
   .fm-support>.ll-row .ll-link { font-size:.86rem }
   .fm-card .fm-answer .town-portrait { display:none }

@@ -12,8 +12,8 @@ const accents = {
 
 export function AccentButtons({ insert }) {
     const { lang } = useLearner();
-    return <div className="ll-accents" role="group" aria-label="Accented characters">
-        {[...accents[lang]].map(letter => <button type="button" key={letter}
+    return <div className="ll-accents" data-language={lang} role="group" aria-label="Accented characters">
+        {[...accents[lang]].map(letter => <button type="button" lang={lang} key={letter}
             onPointerDown={e => e.preventDefault()} onClick={() => insert(letter)}>{letter}</button>)}
     </div>;
 }
@@ -23,7 +23,9 @@ export function ResponseField({ item, submit }) {
     const [input, setInput] = useState('');
     const field = useRef(null);
     const long = item.kind==='fix' || item.kind==='everyday';
-    const article = item.kind==='recall' && /^(l[’']|le |la |les |el |los |las |un |une |una )/i.test(item.answer);
+    const vocabulary = item.kind==='recall' && !!item.meaning;
+    const article = /^(l[’']|le |la |les |el |los |las )/i.test(item.answer) ? 'the' :
+        /^(un |une |una )/i.test(item.answer) ? 'a/an' : null;
     function insert(char) {
         const element = field.current;
         const start = element.selectionStart;
@@ -33,13 +35,19 @@ export function ResponseField({ item, submit }) {
         requestAnimationFrame(() => element.setSelectionRange(start+1, start+1));
     }
     return <form className="ll-response" onSubmit={event => { event.preventDefault(); if (input.trim()) submit(input); }}>
-        <label htmlFor="response">{long ? 'Write the sentence' : 'Your answer'} in {language.name}{article ? ' · Include the article' : ''}</label>
+        <label htmlFor="response">{long ? 'Write the sentence' : 'Your answer'} in {language.name}{vocabulary && article ? ' · Include the article for “'+article+'”' : ''}</label>
         <div className="ll-answer-line">
             <input id="response" ref={field} maxLength={320} autoComplete="off" autoCapitalize="off" autoCorrect="off"
                 spellCheck={false} lang={lang} enterKeyHint="done" value={input} onChange={e => setInput(e.target.value)} />
             <button type="submit" className="ll-btn" disabled={!input.trim()}>Check <ArrowRight size={18}/></button>
         </div>
         <AccentButtons insert={insert}/>
+        {vocabulary && <div className="ll-compare-word">
+            <span>Trying a different translation?</span>
+            <button type="button" className="ll-link" disabled={!input.trim()} onClick={()=>submit(input,'compare')}>
+                Compare without scoring
+            </button>
+        </div>}
     </form>;
 }
 

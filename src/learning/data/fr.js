@@ -87,7 +87,7 @@ export const french = [
 },
 {
     id: 'pharmacy', level: 'A2', title: 'Find a pharmacy', goal: 'Describe a problem and ask about opening hours.',
-    words: [['la pharmacie', 'pharmacy'], ['la tête', 'head'], ['la gorge', 'throat'], ['la fièvre', 'fever'], ['un rendez-vous', 'an appointment'], ['le médecin', 'doctor', 'la médecin']],
+    words: [['la pharmacie', 'pharmacy'], ['la tête', 'head'], ['la gorge', 'throat'], ['la fièvre', 'fever'], ['un rendez-vous', 'an appointment'], ['le médecin', 'doctor', 'la médecin', 'le docteur', 'la docteure']],
     lines: [['J’ai mal à la tête.', 'I have a headache.'], ['La pharmacie est encore ouverte ?', 'Is the pharmacy still open?', 'Est-ce que la pharmacie est encore ouverte ?', 'La pharmacie est-elle encore ouverte ?']],
     verb: ['Mes yeux me ___ mal.', 'faire (present)', 'font', 'The plural subject ‹mes yeux› takes ‹font›.'],
     grammar: ['J’ai mal ___ dos.', 'Say your back hurts.', 'au', 'à le', 'aux', 'Use ‹au› with the masculine singular ‹dos›.'],
@@ -138,7 +138,7 @@ export const french = [
 },
 {
     id: 'train', level: 'B1', title: 'Missed connection', goal: 'Explain a delay, request an alternative and confirm a change.',
-    words: [['le quai', 'train platform'], ['la correspondance', 'connection (train)'], ['le retard', 'delay'], ['le guichet', 'ticket counter'], ['le billet', 'train ticket'], ['annuler', 'to cancel']],
+    words: [['le quai', 'train platform'], ['la correspondance', 'connection (train)'], ['le retard', 'delay'], ['le guichet', 'ticket counter'], ['le billet', 'train ticket', 'le billet de train'], ['annuler', 'to cancel']],
     lines: [['J’ai raté ma correspondance.', 'I missed my connection.', 'J’ai manqué ma correspondance.'], ['À quelle heure part le prochain train ?', 'What time does the next train leave?', 'Le prochain train part à quelle heure ?']],
     verb: ['Quand je suis arrivé, le train ___.', 'partir (pluperfect)', 'était parti', 'The earlier past action needs the pluperfect with ‹être›.'],
     grammar: ['Si le train arrive à l’heure, nous ___ la correspondance.', 'Predict the result with a future form.', 'aurons', 'aurions', 'avons eu', 'The condition uses the present. The prediction can use the future.'],
@@ -206,7 +206,7 @@ export const french = [
 },
 {
     id: 'project', level: 'B2', title: 'A project under pressure', goal: 'Negotiate a deadline and make a conditional commitment.',
-    words: [['l’échéance', 'deadline'], ['le devis', 'cost estimate'], ['la maquette', 'mock-up'], ['le livrable', 'deliverable'], ['tenir compte de', 'to take into account'], ['répartir', 'to distribute']],
+    words: [['l’échéance', 'deadline'], ['le devis', 'cost estimate'], ['la maquette', 'mock-up'], ['le livrable', 'deliverable'], ['tenir compte de', 'to take into account', 'prendre en compte'], ['répartir', 'to distribute']],
     lines: [['Il faudrait revoir le calendrier.', 'We should review the schedule.', 'Il faudrait réviser le calendrier.'], ['Pourvu que le budget soit approuvé.', 'Provided the budget is approved.', 'À condition que le budget soit approuvé.']],
     verb: ['Il est essentiel que nous ___ prêts vendredi.', 'être (present subjunctive)', 'soyons', 'A judgement of necessity triggers the subjunctive.'],
     grammar: ['Nous respecterons le délai ___ vous validiez la maquette ce soir.', 'Set an explicit condition using “provided that”.', 'à condition que', 'parce que', 'même si', '‹À condition que› selects the subjunctive.'],
@@ -223,7 +223,7 @@ export const french = [
 },
 {
     id: 'debate', level: 'B2', title: 'Rethink the commute', goal: 'Compare competing proposals and qualify an argument.',
-    words: [['le trajet', 'commute or journey'], ['la piste cyclable', 'cycle lane'], ['les embouteillages', 'traffic jams'], ['la banlieue', 'suburbs'], ['réduire', 'to reduce'], ['en revanche', 'on the other hand']],
+    words: [['le trajet', 'commute or journey'], ['la piste cyclable', 'cycle lane'], ['les embouteillages', 'traffic jams'], ['la banlieue', 'suburbs'], ['réduire', 'to reduce', 'diminuer'], ['en revanche', 'on the other hand', 'par contre']],
     lines: [['Je comprends votre point de vue.', 'I understand your point of view. (formal)', 'Je comprends votre position.'], ['Il reste à mesurer les effets.', 'The effects still need to be measured.', 'Il reste à en mesurer les effets.']],
     verb: ['Si la ville investissait davantage, les trajets ___ plus courts.', 'devenir (conditional)', 'deviendraient', 'The hypothetical result takes the future stem deviendr- with an imperfect ending.'],
     grammar: ['___ les bus soient plus fréquents, les trajets restent longs.', 'Concede an improvement before stating a drawback.', 'Bien que', 'Parce que', 'Afin que', '‹Bien que› introduces a concession in the subjunctive.'],
@@ -257,7 +257,7 @@ export const french = [
 },
 {
     id: 'interview', level: 'B2', title: 'Interview for a role', goal: 'Describe a setback and discuss working conditions.',
-    words: [['le poste', 'job position'], ['la candidature', 'application for a position'], ['l’entretien', 'job interview'], ['la compétence', 'skill or competency'], ['un échec', 'a failure'], ['faire face à', 'to face a challenge']],
+    words: [['le poste', 'job position'], ['la candidature', 'application for a position'], ['l’entretien', 'job interview'], ['la compétence', 'skill or competency'], ['un échec', 'a failure'], ['faire face à', 'to face (a challenge)', 'faire face à un défi', 'affronter', 'affronter un défi']],
     lines: [['J’ai appris à déléguer.', 'I learned to delegate.', 'J’ai appris à déléguer des tâches.'], ['Le poste implique-t-il des déplacements ?', 'Does the role involve travel?', 'Est-ce que le poste implique des déplacements ?']],
     verb: ['D’ici décembre, nous ___ le projet pilote.', 'terminer (future perfect)', 'aurons terminé', 'The future perfect presents an action as completed by a later point.'],
     grammar: ['Je cherche un poste ___ me permette de progresser.', 'Choose the relative subject of the second verb.', 'qui', 'que', 'dont', '‹Qui› is the subject of ‹permette›.'],
@@ -274,7 +274,7 @@ export const french = [
 },
 {
     id: 'council', level: 'C1', title: 'Speak at a public hearing', goal: 'Distinguish consultation from consent and propose a safeguard.',
-    words: [['la concertation', 'stakeholder consultation'], ['une réserve', 'a reservation or caveat'], ['le riverain', 'local resident (man)'], ['à l’issue de', 'at the end of'], ['préconiser', 'to recommend a course of action'], ['à titre provisoire', 'on a provisional basis']],
+    words: [['la concertation', 'stakeholder consultation'], ['une réserve', 'a reservation or caveat'], ['le riverain', 'local resident (man)'], ['à l’issue de', 'at the end of'], ['préconiser', 'to recommend (an action)', 'recommander'], ['à titre provisoire', 'on a provisional basis']],
     lines: [['Je souhaiterais émettre une réserve.', 'I would like to voice a reservation.', 'J’aimerais émettre une réserve.', 'Je voudrais exprimer une réserve.'], ['Encore faut-il que chacun puisse s’exprimer.', 'Even so, everyone must be able to speak.', 'Encore faut-il que tout le monde puisse s’exprimer.']],
     verb: ['Pour peu que la mairie nous ___ le dossier, nous pourrons nous prononcer.', 'transmettre (present subjunctive)', 'transmette', '‹Pour peu que› introduces a sufficient condition and takes the subjunctive.'],
     grammar: ['___ de consultation préalable, certains habitants contestent la procédure.', 'Attribute the dispute to the absence of consultation.', 'Faute', 'En dépit', 'À force', '‹Faute de› attributes a consequence to a lack.'],
@@ -291,7 +291,7 @@ export const french = [
 },
 {
     id: 'press', level: 'C1', title: 'Correct a public statement', goal: 'Report claims cautiously and issue a precise correction.',
-    words: [['le rectificatif', 'published correction'], ['la portée', 'scope'], ['le démenti', 'official denial'], ['nuancer', 'to qualify a statement'], ['selon toute vraisemblance', 'in all likelihood'], ['de source sûre', 'from a reliable source', 'de source sure']],
+    words: [['le rectificatif', 'published correction'], ['la portée', 'scope'], ['le démenti', 'official denial'], ['nuancer', 'to qualify (a statement)', 'nuancer une affirmation'], ['selon toute vraisemblance', 'in all likelihood'], ['de source sûre', 'from a reliable source', 'de source sure']],
     lines: [['Ces chiffres restent à confirmer.', 'These figures still need confirmation.', 'Ces chiffres doivent encore être confirmés.'], ['Il convient de nuancer cette affirmation.', 'This statement should be qualified.', 'Il y a lieu de nuancer cette affirmation.']],
     verb: ['D’après des sources non confirmées, le comité ___ sa décision.', 'prendre (past conditional, unconfirmed report)', 'aurait pris', 'The reporting conditional distances the writer from the unverified claim.'],
     grammar: ['Le communiqué sera publié ___ les chiffres auront été vérifiés.', 'Make publication follow completion of verification.', 'une fois que', 'avant que', 'à moins que', 'The future perfect places verification before publication.'],
@@ -325,7 +325,7 @@ export const french = [
 },
 {
     id: 'grant', level: 'C1', title: 'Review a funding decision', goal: 'Separate eligibility, priority and an enforceable commitment.',
-    words: [['la subvention', 'grant or subsidy'], ['le recours', 'appeal (administrative)'], ['la pièce justificative', 'supporting document'], ['le dossier', 'file of documents'], ['à défaut de', 'in the absence of'], ['se prévaloir de', 'to invoke or rely on a right']],
+    words: [['la subvention', 'grant or subsidy'], ['le recours', 'appeal (administrative)'], ['la pièce justificative', 'supporting document'], ['le dossier', 'file of documents'], ['à défaut de', 'in the absence of'], ['se prévaloir de', 'to invoke or rely on (a right)', 'invoquer', 'se prévaloir d’un droit', 'invoquer un droit']],
     lines: [['Cette décision ne préjuge pas de l’issue du recours.', 'This decision does not prejudge the outcome of the appeal.', 'Cette décision ne préjuge en rien de l’issue du recours.'], ['Nous vous saurions gré de préciser les critères.', 'We would appreciate it if you could clarify the criteria.', 'Nous vous serions reconnaissants de préciser les critères.']],
     verb: ['Nous vous ___ gré de joindre les justificatifs.', 'savoir (conditional)', 'saurions', 'The formal idiom uses ‹savoir gré›. The conditional stem is saur-.'],
     grammar: ['Les critères ___ le comité s’est fondé figurent en annexe.', 'Supply the preposition and relative pronoun used by the verb.', 'sur lesquels', 'auxquels', 'dont', '‹Se fonder sur› retains ‹sur› in the relative construction.'],

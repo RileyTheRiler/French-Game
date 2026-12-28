@@ -6,7 +6,7 @@ import { ArrowRight, Check, Compass, Info, RefreshCw } from 'lucide-react';
 import Explanation from '../../pronunciation/Explanation';
 import { useLearner } from '../useLearner';
 import { Line, Listen } from '../Elements';
-import { stages } from '../model';
+import { stages, normalize } from '../model';
 import { Character } from '../world/Avatar';
 
 const reasonLabels = {
@@ -18,12 +18,25 @@ const reasonLabels = {
     reveal: 'Read the model'
 };
 
+function guidedNote(reason,vocabulary,correct) {
+    if (reason!=='compare') return 'Guided practice is saved separately from independent answers.';
+    if (!vocabulary) return 'Other translations may be valid. Compare your message with the model, then try it again later.';
+    if (correct) return 'This answer is on the card. You chose to compare it without scoring.';
+    return 'Other translations may work. Compare your answer with the lesson, then try it again. No score was recorded.';
+}
+
 export function Feedback({ result, advance, last }) {
     const { lang } = useLearner();
     const { item, input, match, assisted, correct, reason } = result;
     const target = !item.options || item.targetOptions;
+    // Use the accepted form from the lesson, not text supplied by a learner,
+    // for the model and the corresponding recording.
+    const vocabulary = item.kind==='recall' && !!item.meaning;
+    const forms = vocabulary ? [item.answer, ...(item.also ?? [])] : [];
+    const selected = correct && vocabulary ? forms.find(form=>normalize(form)===normalize(input)) : null;
     const model = item.text?.includes('___') ?
-        item.text.replace('___',item.answer) : item.answer;
+        item.text.replace('___',item.answer) : selected ?? item.answer;
+    const alternatives = forms.filter(form=>form!==model);
     const button = useRef();
     const label = assisted ? reasonLabels[reason] : correct ? 'That’s right' :
         match==='accent' ? 'Check the spelling' : 'One to revisit';
@@ -43,10 +56,17 @@ export function Feedback({ result, advance, last }) {
             <div className="ll-solution">{target ? <><p><Line>{model}</Line></p><Listen text={model} compact/></> : <p>{model}</p>}</div>
             {target && <SpellingNote response={result}/>}
             {item.meaning && <p>{item.meaning}</p>}
+            {vocabulary && input && !assisted && match==='different' && <p className="ll-subtle">
+                This wording isn’t on the card’s list. Other translations may work in context.
+            </p>}
+            {alternatives.length>0 && <details className="ll-other-answers">
+                <summary>Also accepted ({alternatives.length})</summary>
+                {alternatives.map(form=><div key={form} role="group" aria-label={form}>
+                    <p><Line>{form}</Line></p><Listen text={form} compact/>
+                </div>)}
+            </details>}
             {item.why && <p><Explanation item={item} lang={lang}/></p>}
-            {assisted && <p className="ll-subtle">{reason==='compare' ?
-                'Other translations may be valid. Compare your message with the model, then try it again later.' :
-                'Guided practice is saved separately from independent answers.'}</p>}
+            {assisted && <p className="ll-subtle">{guidedNote(reason,vocabulary,correct)}</p>}
         </div>
         {item.kind==='read' && <Reread key={item.id} item={item}/>}
         <button type="button" ref={button} className="ll-btn" onClick={advance}>{last ? 'See results' : 'Next'} <ArrowRight size={18}/></button>

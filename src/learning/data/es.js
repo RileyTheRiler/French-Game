@@ -36,7 +36,7 @@ export const spanish = [
 },
 {
     id: 'directions', level: 'A1', title: 'Find the park', goal: 'Ask where something is and follow a short route.',
-    words: [['el parque', 'park'], ['la plaza', 'square'], ['a la derecha', 'to the right'], ['a la izquierda', 'to the left'], ['todo recto', 'straight ahead'], ['el puente', 'bridge']],
+    words: [['el parque', 'park'], ['la plaza', 'square'], ['a la derecha', 'to the right'], ['a la izquierda', 'to the left'], ['todo recto', 'straight ahead', 'todo derecho'], ['el puente', 'bridge']],
     lines: [['¿Dónde está el parque?', 'Where is the park?', '¿Dónde queda el parque?'], ['Gire a la izquierda.', 'Turn left. (formal)', 'Dé vuelta a la izquierda.']],
     verb: ['Yo ___ al parque.', 'ir (present)', 'voy', 'The form of ‹ir› with ‹yo› is ‹voy›.'],
     grammar: ['El parque está cerca ___ puente.', 'Say “near the bridge”.', 'del', 'de el', 'de la', '‹De› and ‹el› contract to ‹del›.'],
@@ -70,7 +70,7 @@ export const spanish = [
 },
 {
     id: 'market', level: 'A2', title: 'At the market', goal: 'Ask for quantities, compare prices and pay.',
-    words: [['la fresa', 'strawberry'], ['la pera', 'pear'], ['la canasta', 'basket'], ['medio kilo', 'half a kilo'], ['el cambio', 'change (money)'], ['el vendedor', 'seller (man)']],
+    words: [['la fresa', 'strawberry'], ['la pera', 'pear'], ['la canasta', 'basket', 'la cesta'], ['medio kilo', 'half a kilo'], ['el cambio', 'change (money)'], ['el vendedor', 'seller (man)']],
     lines: [['Me llevo un kilo de peras.', 'I’ll take a kilo of pears.', 'Voy a llevarme un kilo de peras.'], ['¿Puedo pagar con tarjeta?', 'Can I pay by card?', '¿Se puede pagar con tarjeta?']],
     verb: ['Ayer ustedes ___ tres kilos de manzanas.', 'comprar (preterite)', 'compraron', 'Regular -ar verbs take -aron with ‹ustedes› in the preterite.'],
     grammar: ['Quiero un kilo ___ fresas.', 'Complete the quantity.', 'de', 'del', 'las', 'Use ‹de› to link a measure and the product.'],
@@ -104,7 +104,7 @@ export const spanish = [
 },
 {
     id: 'hotel', level: 'A2', title: 'Check in at a hotel', goal: 'Confirm a booking and ask for a different room.',
-    words: [['la habitación', 'room (hotel)', 'el cuarto'], ['la llave', 'key'], ['el ascensor', 'lift (elevator)', 'el elevador'], ['la cama', 'bed'], ['el piso', 'floor (level)'], ['la noche', 'night']],
+    words: [['la habitación', 'room (hotel)', 'el cuarto'], ['la llave', 'key'], ['el ascensor', 'lift (elevator)', 'el elevador'], ['la cama', 'bed'], ['el piso', 'floor (level)', 'la planta'], ['la noche', 'night']],
     lines: [['Tengo una reserva para dos noches.', 'I have a reservation for two nights.', 'Tengo una reservación para dos noches.', 'Tengo una reserva de dos noches.'], ['¿Está incluido el desayuno?', 'Is breakfast included?', '¿El desayuno está incluido?', '¿Incluye el desayuno?']],
     verb: ['Anoche Clara ___ al hotel.', 'llegar (preterite)', 'llegó', 'Third-person singular preterite of ‹llegar› is ‹llegó›.'],
     grammar: ['Es una habitación ___ da a la calle.', 'Link the room to what it overlooks.', 'que', 'quien', 'cuya', '‹Que› is the subject of ‹da› in this relative clause.'],
@@ -121,7 +121,7 @@ export const spanish = [
 },
 {
     id: 'return', level: 'A2', title: 'Return a purchase', goal: 'Describe a fault and ask for an exchange.',
-    words: [['el recibo', 'receipt'], ['la talla', 'clothing size'], ['la camisa', 'shirt'], ['el botón', 'button'], ['cambiar', 'to exchange'], ['demasiado pequeño', 'too small (masculine)']],
+    words: [['el recibo', 'receipt'], ['la talla', 'clothing size'], ['la camisa', 'shirt'], ['el botón', 'button'], ['cambiar', 'to exchange', 'intercambiar'], ['demasiado pequeño', 'too small (masculine)']],
     lines: [['Quisiera cambiar esta camisa.', 'I would like to exchange this shirt.', 'Me gustaría cambiar esta camisa.'], ['¿Tiene una talla más grande?', 'Do you have a larger size?', '¿Tiene una talla mayor?']],
     verb: ['Yo ___ esta camisa ayer.', 'comprar (preterite)', 'compré', 'The accent distinguishes ‹compré› from ‹compre›.'],
     grammar: ['Voy a devolver___ a la tienda.', 'Replace “the shirt” with a direct object pronoun.', 'la', 'lo', 'las', 'Attach ‹la› to the infinitive ‹devolver› to form ‹devolverla›.'],
@@ -138,7 +138,7 @@ export const spanish = [
 },
 {
     id: 'train', level: 'B1', title: 'Missed connection', goal: 'Explain a delay, request an alternative and confirm a change.',
-    words: [['el andén', 'train platform'], ['la conexión', 'connection (train)'], ['el retraso', 'delay'], ['la taquilla', 'ticket counter'], ['el boleto', 'train ticket', 'el billete'], ['cancelar', 'to cancel']],
+    words: [['el andén', 'train platform'], ['la conexión', 'connection (train)'], ['el retraso', 'delay'], ['la taquilla', 'ticket counter', 'la ventanilla', 'la boletería'], ['el boleto', 'train ticket', 'el billete', 'el boleto de tren', 'el billete de tren', 'el pasaje', 'el pasaje de tren'], ['cancelar', 'to cancel']],
     lines: [['Perdí mi conexión.', 'I missed my connection.', 'Perdí la conexión.'], ['¿A qué hora sale el próximo tren?', 'What time does the next train leave?', '¿A qué hora sale el siguiente tren?']],
     verb: ['Cuando llegué, el tren ya ___.', 'salir (pluperfect)', 'había salido', 'Use imperfect ‹haber› with the participle to locate the departure before arrival.'],
     grammar: ['Si el tren llega a tiempo, ___ la conexión.', 'Predict the result with a future form.', 'alcanzaremos', 'alcanzaríamos', 'alcanzamos', 'The condition uses the present. The prediction can use the future.'],
@@ -155,7 +155,7 @@ export const spanish = [
 },
 {
     id: 'plans', level: 'B1', title: 'Reschedule an outing', goal: 'Decline an invitation tactfully and suggest another plan.',
-    words: [['posponer', 'to postpone', 'aplazar'], ['impedir', 'to prevent'], ['disponible', 'available'], ['una salida', 'an outing'], ['la función', 'screening (film)'], ['avisar', 'to let someone know in advance']],
+    words: [['posponer', 'to postpone', 'aplazar'], ['impedir', 'to prevent', 'evitar'], ['disponible', 'available'], ['una salida', 'an outing'], ['la función', 'screening (film)'], ['avisar', 'to let someone know in advance']],
     lines: [['No podré ir esta noche.', 'I won’t be able to come tonight.', 'No voy a poder ir esta noche.', 'Esta noche no podré ir.'], ['¿Y si vamos mañana?', 'What if we went tomorrow?', '¿Qué tal si vamos mañana?']],
     verb: ['Mañana ustedes ___ venir más temprano.', 'poder (simple future)', 'podrán', 'Use the irregular future stem podr- with -án.'],
     grammar: ['___ pudiera elegir, iría a la función de las ocho.', 'Introduce a hypothetical condition.', 'Si', 'Cuando', 'Por eso', '‹Si› plus an imperfect subjunctive sets up the hypothetical choice.'],
@@ -172,7 +172,7 @@ export const spanish = [
 },
 {
     id: 'lost', level: 'B1', title: 'Lost and found', goal: 'Give an identifying description and arrange collection.',
-    words: [['los objetos perdidos', 'lost and found'], ['el cierre', 'zipper', 'la cremallera'], ['la cartera', 'wallet'], ['de cuero', 'made of leather', 'de piel'], ['el bolsillo', 'pocket'], ['recoger', 'to collect or get back', 'recuperar']],
+    words: [['los objetos perdidos', 'lost and found'], ['el cierre', 'zipper', 'la cremallera'], ['la cartera', 'wallet', 'la billetera'], ['de cuero', 'made of leather', 'de piel'], ['el bolsillo', 'pocket'], ['recoger', 'to collect or get back', 'recuperar']],
     lines: [['Dejé mi bolsa en el autobús.', 'I left my bag on the bus.', 'Olvidé mi bolsa en el autobús.', 'Dejé mi bolso en el autobús.'], ['¿Cuándo puedo pasar a recogerla?', 'When can I come and collect it? (the bag)', '¿Cuándo puedo venir a recogerla?', '¿Cuándo puedo pasar a recogerlo?']],
     verb: ['De pequeño, yo ___ las llaves a menudo.', 'perder (imperfect)', 'perdía', 'The regular imperfect of ‹perder› uses -ía with ‹yo›.'],
     grammar: ['La bolsa ___ olvidé es azul.', 'Use a relative pronoun for the object.', 'que', 'quien', 'donde', '‹Que› refers to the bag, the direct object of ‹olvidé›.'],
@@ -206,7 +206,7 @@ export const spanish = [
 },
 {
     id: 'project', level: 'B2', title: 'A project under pressure', goal: 'Negotiate a deadline and make a conditional commitment.',
-    words: [['el plazo', 'deadline'], ['el presupuesto', 'cost estimate', 'la cotización'], ['la maqueta', 'mock-up'], ['el entregable', 'deliverable'], ['tener en cuenta', 'to take into account'], ['repartir', 'to distribute', 'distribuir']],
+    words: [['el plazo', 'deadline'], ['el presupuesto', 'cost estimate', 'la cotización'], ['la maqueta', 'mock-up'], ['el entregable', 'deliverable'], ['tener en cuenta', 'to take into account', 'tomar en cuenta'], ['repartir', 'to distribute', 'distribuir']],
     lines: [['Habría que revisar el calendario.', 'We should review the schedule.', 'Habría que revisar el cronograma.'], ['Siempre que se apruebe el presupuesto.', 'Provided the budget is approved.', 'A condición de que se apruebe el presupuesto.', 'Siempre que el presupuesto sea aprobado.']],
     verb: ['Es fundamental que ___ listos el viernes.', 'estar (present subjunctive, nosotros)', 'estemos', 'The impersonal judgement triggers the subjunctive and ‹nosotros› takes ‹estemos›.'],
     grammar: ['Cumpliremos el plazo ___ aprueben la maqueta esta noche.', 'Set an explicit condition using “provided that”.', 'siempre que', 'porque', 'puesto que', '‹Siempre que› introduces a condition here and takes a subjunctive.'],
@@ -223,7 +223,7 @@ export const spanish = [
 },
 {
     id: 'debate', level: 'B2', title: 'Rethink the commute', goal: 'Compare competing proposals and qualify an argument.',
-    words: [['el trayecto', 'commute or journey'], ['la ciclovía', 'cycle lane', 'el carril bici'], ['los embotellamientos', 'traffic jams', 'los atascos'], ['las afueras', 'suburbs'], ['reducir', 'to reduce'], ['en cambio', 'on the other hand', 'por otro lado']],
+    words: [['el trayecto', 'commute or journey'], ['la ciclovía', 'cycle lane', 'el carril bici'], ['los embotellamientos', 'traffic jams', 'los atascos'], ['las afueras', 'suburbs'], ['reducir', 'to reduce', 'disminuir'], ['en cambio', 'on the other hand', 'por otro lado', 'por otra parte']],
     lines: [['Entiendo su punto de vista.', 'I understand your point of view. (formal)', 'Comprendo su punto de vista.'], ['Quedan por medir los efectos.', 'The effects still need to be measured.', 'Falta medir los efectos.']],
     verb: ['Si la ciudad invirtiera más, los trayectos ___ más cortos.', 'ser (conditional)', 'serían', 'The unreal present condition invites a conditional result.'],
     grammar: ['___ los autobuses sean más frecuentes, los trayectos siguen siendo largos.', 'Concede an improvement before stating a drawback.', 'Aunque', 'Ya que', 'Para que', '‹Aunque› with the subjunctive presents the improvement as insufficient to change the conclusion.'],
@@ -257,7 +257,7 @@ export const spanish = [
 },
 {
     id: 'interview', level: 'B2', title: 'Interview for a role', goal: 'Describe a setback and discuss working conditions.',
-    words: [['el puesto', 'job position'], ['la candidatura', 'application for a position', 'la postulación'], ['la entrevista', 'job interview'], ['la competencia', 'skill or competency', 'la habilidad'], ['un fracaso', 'a failure'], ['hacer frente a', 'to face a challenge', 'enfrentarse a']],
+    words: [['el puesto', 'job position'], ['la candidatura', 'application for a position', 'la postulación'], ['la entrevista', 'job interview'], ['la competencia', 'skill or competency', 'la habilidad'], ['un fracaso', 'a failure'], ['hacer frente a', 'to face (a challenge)', 'enfrentarse a', 'enfrentar', 'hacer frente a un reto', 'hacer frente a un desafío', 'enfrentarse a un reto', 'enfrentarse a un desafío', 'enfrentar un reto', 'enfrentar un desafío']],
     lines: [['Aprendí a delegar.', 'I learned to delegate.', 'He aprendido a delegar.'], ['¿El puesto implica viajar?', 'Does the role involve travel?', '¿El puesto requiere viajar?', '¿El puesto implica viajes?']],
     verb: ['Para diciembre, ya ___ el proyecto piloto.', 'terminar (future perfect, nosotros)', 'habremos terminado', 'The future perfect presents an action as completed by a later point.'],
     grammar: ['Busco un puesto ___ me permita crecer.', 'Choose the relative subject of the second verb.', 'que', 'cual', 'cuyo', '‹Que› links the desired position to the quality it should have.'],
@@ -274,7 +274,7 @@ export const spanish = [
 },
 {
     id: 'council', level: 'C1', title: 'Speak at a public hearing', goal: 'Distinguish consultation from consent and propose a safeguard.',
-    words: [['la consulta pública', 'public consultation'], ['una salvedad', 'a reservation or caveat'], ['el vecino', 'local resident (man)', 'el residente'], ['al término de', 'at the end of', 'al final de'], ['recomendar', 'to recommend a course of action', 'propugnar'], ['con carácter provisional', 'on a provisional basis', 'de manera provisional']],
+    words: [['la consulta pública', 'public consultation'], ['una salvedad', 'a reservation or caveat'], ['el vecino', 'local resident (man)', 'el residente'], ['al término de', 'at the end of', 'al final de'], ['recomendar', 'to recommend (an action)', 'propugnar'], ['con carácter provisional', 'on a provisional basis', 'de manera provisional']],
     lines: [['Quisiera hacer una salvedad.', 'I would like to voice a reservation.', 'Me gustaría hacer una salvedad.', 'Quisiera expresar una reserva.'], ['Eso sí, es preciso que todos puedan expresarse.', 'Even so, everyone must be able to speak.', 'Ahora bien, es necesario que todos puedan expresarse.']],
     verb: ['Con tal de que el ayuntamiento nos ___ el expediente, podremos pronunciarnos.', 'remitir (present subjunctive)', 'remita', '‹Con tal de que› introduces a condition and takes the subjunctive.'],
     grammar: ['___ una consulta previa, algunos vecinos cuestionan el procedimiento.', 'Attribute the dispute to the absence of consultation.', 'A falta de', 'Pese a', 'Gracias a', '‹A falta de› signals a missing condition.'],
@@ -291,7 +291,7 @@ export const spanish = [
 },
 {
     id: 'press', level: 'C1', title: 'Correct a public statement', goal: 'Report claims cautiously and issue a precise correction.',
-    words: [['la rectificación', 'published correction'], ['el alcance', 'scope'], ['el desmentido', 'official denial'], ['matizar', 'to qualify a statement'], ['con toda probabilidad', 'in all likelihood', 'con toda verosimilitud'], ['de buena fuente', 'from a reliable source', 'de fuente fiable']],
+    words: [['la rectificación', 'published correction'], ['el alcance', 'scope'], ['el desmentido', 'official denial'], ['matizar', 'to qualify (a statement)', 'matizar una afirmación'], ['con toda probabilidad', 'in all likelihood', 'con toda verosimilitud'], ['de buena fuente', 'from a reliable source', 'de fuente fiable', 'de una fuente fiable', 'de fuente confiable', 'de una fuente confiable']],
     lines: [['Estas cifras están por confirmar.', 'These figures still need confirmation.', 'Estas cifras aún deben confirmarse.', 'Falta confirmar estas cifras.'], ['Conviene matizar esta afirmación.', 'This statement should be qualified.', 'Es preciso matizar esta afirmación.']],
     verb: ['Según fuentes sin confirmar, el comité ya ___ su decisión.', 'tomar (conditional perfect, unconfirmed report)', 'habría tomado', 'The reporting conditional distances the writer from the unverified claim.'],
     grammar: ['El comunicado se publicará ___ se hayan verificado las cifras.', 'Make publication follow completion of verification.', 'una vez que', 'antes de que', 'a menos que', 'The future time reference prompts the perfect subjunctive in the subordinate clause.'],
@@ -325,7 +325,7 @@ export const spanish = [
 },
 {
     id: 'grant', level: 'C1', title: 'Review a funding decision', goal: 'Separate eligibility, priority and an enforceable commitment.',
-    words: [['la subvención', 'grant or subsidy'], ['el recurso', 'appeal (administrative)'], ['el justificante', 'supporting document', 'el comprobante'], ['el expediente', 'file of documents'], ['a falta de', 'in the absence of', 'en ausencia de'], ['acogerse a', 'to invoke or rely on a right', 'invocar']],
+    words: [['la subvención', 'grant or subsidy'], ['el recurso', 'appeal (administrative)'], ['el justificante', 'supporting document', 'el comprobante'], ['el expediente', 'file of documents'], ['a falta de', 'in the absence of', 'en ausencia de'], ['acogerse a', 'to invoke or rely on (a right)', 'invocar', 'acogerse a un derecho', 'invocar un derecho']],
     lines: [['Esta decisión no prejuzga el resultado del recurso.', 'This decision does not prejudge the outcome of the appeal.', 'Esta decisión no anticipa el resultado del recurso.'], ['Le agradeceríamos que precisara los criterios.', 'We would appreciate it if you could clarify the criteria.', 'Le agradeceríamos que precisase los criterios.', 'Le agradeceríamos que aclarara los criterios.']],
     verb: ['Le ___ que adjuntara los justificantes.', 'agradecer (conditional, nosotros)', 'agradeceríamos', 'The conditional makes the request courteous and is followed here by ‹adjuntara›.'],
     grammar: ['Los criterios ___ se basó el comité figuran en el anexo.', 'Supply the preposition and relative pronoun used by the verb.', 'en los que', 'a quienes', 'cuyos', '‹Basarse en› retains ‹en› in the relative construction.'],
@@ -342,7 +342,7 @@ export const spanish = [
 },
 {
     id: 'reviewer', level: 'C2', title: 'Read between the lines', goal: 'Interpret faint praise and preserve a critic’s implied judgement.',
-    words: [['una lítote', 'an understatement by negation', 'una litotes'], ['la réplica', 'stage line or retort'], ['la apuesta estética', 'deliberate artistic stance'], ['el intermedio', 'interval in a show'], ['a medias palabras', 'by implication', 'de manera velada'], ['dejar que desear', 'to leave much to be desired']],
+    words: [['una lítote', 'an understatement by negation', 'una litotes', 'una lítotes', 'una litote'], ['la réplica', 'stage line or retort'], ['la apuesta estética', 'deliberate artistic stance'], ['el intermedio', 'interval in a show'], ['a medias palabras', 'by implication', 'de manera velada'], ['dejar que desear', 'to leave much to be desired']],
     lines: [['Lo menos que se puede decir es que el público estaba dividido.', 'The least one can say is that the audience was divided.', 'Lo menos que puede decirse es que el público estaba dividido.'], ['La puesta en escena no carece de mérito.', 'The staging is not without merit.', 'La puesta en escena no está exenta de mérito.']],
     verb: ['De haber sido deliberado el silencio, otra cosa ___.', 'ser (conditional perfect)', 'habría sido', 'An infinitive with ‹de› can introduce a counterfactual condition. The result takes the conditional perfect.'],
     grammar: ['___ lo que se diga, la última escena debe mucho al azar.', 'Concede whatever may be said about it.', 'Dígase', 'Diciendo', 'Diría', 'Repeating the verb in the subjunctive creates a free-choice concessive expression.'],
