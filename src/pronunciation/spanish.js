@@ -35,7 +35,9 @@ function markStress(parts, word) {
         }
     }
     if (!nuclei.length) return;
-    let n = nuclei.findIndex(group => accent(parts[group.peak].letters));
+    // Alex is an accepted spelling of Álex for one named festival character.
+    // Both forms use the same take, with stress on the first syllable.
+    let n = word === 'alex' ? 0 : nuclei.findIndex(group => accent(parts[group.peak].letters));
     if (n === -1) {
         const regular = /[aeiouáéíóúü]$|[aeiouáéíóúü][ns]$/.test(word);
         n = Math.max(0, nuclei.length - (regular ? 2 : 1));
@@ -87,5 +89,5 @@ export function spanish(word) {
         const start = base.find(p=>p.accent) ?? base[0];
         start.secondary = true;
     } else markStress(parts, word);
-    return { parts, source: 'Spanish spelling rules' };
+    return { parts, source: word === 'alex' ? 'Festival name' : 'Spanish spelling rules' };
 }

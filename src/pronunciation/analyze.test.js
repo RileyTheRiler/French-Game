@@ -15,6 +15,9 @@ describe('sound-to-letter maps', () => {
         ['fr', 'est', 'ɛ', 'e s t'],
         ['fr', 'aujourd’hui', 'oʒuʁdɥi', 'au j ou r d ’ h u i'],
         ['fr', 'oignon', 'ɔɲɔ̃', 'oi gn on'],
+        ['es', 'pícnic', 'ˈpiknik', 'p í c n i c'],
+        ['es', 'Álex', 'ˈaleks', 'Á l e x'],
+        ['es', 'Alex', 'ˈaleks', 'A l e x'],
         ['es', 'guitarra', 'giˈtara', 'gu i t a rr a'],
         ['es', 'chico', 'ˈt͡ʃiko', 'ch i c o'],
         ['es', 'pingüino', 'pinˈgwino', 'p i n g ü i n o'],
@@ -31,6 +34,11 @@ describe('sound-to-letter maps', () => {
         expect(result.ipa).toBe(ipa);
         expect(result.parts.map(p => p.letters).join(' ')).toBe(letters);
         expect(result.approximate).toBe(false);
+    });
+    it('marks the first vowel of the picnic and the festival character, preserving each spelling', () => {
+        for (const [word, vowel] of [['pícnic','í'], ['Álex','Á'], ['Alex','A'], ['hotel','e']]) {
+            expect(analyzeWord(word,'es').parts.filter(p=>p.stress).map(p=>p.letters)).toEqual([vowel]);
+        }
     });
     it('retains nasal sounds and affricates, but splits two sounds for oi', () => {
         expect(splitSounds('ɛ̃t͡ʃwa')).toEqual(['ɛ̃', 't͡ʃ', 'w', 'a']);

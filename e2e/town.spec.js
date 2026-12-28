@@ -196,3 +196,23 @@ test('changing language terminates dictation and Spanish uses the correct locale
     await expect.poll(()=>page.evaluate(()=>window.plays.length)).toBe(1);
     await expect(sceneLine(page)).toHaveText(towns.es[6].nodes.start.line);
 });
+
+test('weekend plans keep the old Spanish reply and model first-syllable stress',async({page})=>{
+    await page.setViewportSize({width:320,height:710});
+    await page.addInitScript(()=>localStorage.setItem('lingolift.language','es'));
+    await page.goto('/meet/making_plans');
+    const reply=page.getByLabel('Reply in Spanish');
+    await reply.fill('Todavía no sé. ¿Tienes algún plan?');
+    await reply.press('Enter');
+    await sceneLine(page).locator('[data-pronounce="pícnic"]').click();
+    const inspector=page.getByRole('dialog');
+    await expect(inspector.locator('.sound-heading .ipa')).toHaveText('/ˈpiknik/');
+    await expect(inspector.locator('[data-stress=true] b')).toHaveText('í');
+    await expect(inspector).toContainText('first i');
+    await page.keyboard.press('Escape');
+    await reply.fill('¡Un picnic! ¿Dónde nos vemos?');
+    await reply.press('Enter');
+    await expect(sceneLine(page)).toContainText('junto al lago');
+    await expect(page.locator('.town-previous')).toContainText('¡Un pícnic!');
+    await fits(page);
+});

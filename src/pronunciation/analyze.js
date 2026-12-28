@@ -1,5 +1,6 @@
 import { french, liaison } from './french';
 import { spanish } from './spanish';
+import { formatIPA } from './ipa';
 
 import { contextualEnding, wordPattern } from './tokenize';
 export { wordPattern };
@@ -79,14 +80,11 @@ export function analyzeWord(input, lang, next, phrase) {
         if (parts.some(p => ['qu', 'gu'].includes(p.letters.toLowerCase()))) notes.push('In qu and gu before e or i, the u is silent. A diaeresis in gü makes it audible.');
         if (parts.some(p => p.sound === 's' && /[cz]/i.test(p.letters))) notes.push('Most of Spain uses /θ/ for this spelling. Here it sounds like /s/.');
         if (parts.some(p => ['sc', 'xc'].includes(p.letters.toLowerCase()))) notes.push('In this accent the two s sounds merge before e and i. Listen for a single /s/.');
+        if (/^pícnic$/i.test(word)) notes.push('The accent puts the stress on the first i. A word ending in c would usually stress the last syllable.');
+        if (/^[áa]lex$/i.test(word)) notes.push('In the festival, Álex and Alex refer to the same person. Both use a stressed first vowel here.');
         if (/^oaxaca$/i.test(word)) notes.push('The x sounds like Spanish j. The first two vowels can blend to /wa/ in speech.');
         if (/ll/i.test(word)) notes.push('This model uses the same sound for ll and consonant y. Regional accents vary.');
     } else if (!muted && parts.at(-1)?.sound === '') notes.push('The grey ending is silent in this reading.');
-    const ipa = parts.map(part => {
-        const stress = part.secondary ? 'ˌ' : part.accent ? 'ˈ' : '';
-        // The x stays on one spelling tile even when its /k/ and /s/
-        // belong to different syllables, as in conexión.
-        return stress && part.sound === 'ks' ? 'k' + stress + 's' : stress + part.sound;
-    }).join('');
+    const ipa = formatIPA(parts);
     return { word, parts, ipa, link, muted, notes, source: approximate ? 'Spelling estimate' : source, approximate };
 }

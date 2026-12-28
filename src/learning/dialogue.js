@@ -24,6 +24,8 @@ const variants = {
         'market_bag/start':[[0,'Un kilo, por favor.','Quisiera un kilo de manzanas.']],
         'restaurant_dinner/start':[[0,'Somos dos.','Para dos, por favor.','Una mesa para dos, por favor.']],
         'train_station/start':[[0,'Un boleto a Puebla, por favor.','Quiero un boleto a Puebla.']],
+        // Retain the former spelling for replies. The displayed model is pícnic.
+        'making_plans/idea':[[0,'¡Un picnic! ¿Dónde nos vemos?']],
         'train_station/seat':[[0,'Ventanilla.','Prefiero ventanilla.'],[1,'Pasillo.','Prefiero pasillo.']]
     }
 };

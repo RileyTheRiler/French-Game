@@ -188,3 +188,22 @@ for(const lang of ['fr','es']){
         });
     }
 }
+
+test('the festival accepts two spellings for one name and keeps the stressed vowel',async({page})=>{
+    await load(page,'es',320);
+    await page.goto('/messages/meet');
+    await field(page).fill('Me llamo Alex y vivo aquí.');
+    await button(page,'Check draft').click();
+    await expect(panel(page)).toContainText('You matched an example');
+    for (const [word,letter] of [['Alex','A'],['Álex','Á']]) {
+        await page.locator('[data-pronounce="'+word+'"]').first().click();
+        const dialog=page.getByRole('dialog');
+        await expect(dialog.locator('.sound-heading .ipa')).toHaveText('/ˈaleks/');
+        await expect(dialog.locator('[data-stress=true] b')).toHaveText(letter);
+        const count=await page.evaluate(()=>window.clips.length);
+        await dialog.getByRole('button',{name:'Listen',exact:true}).click();
+        await expect.poll(()=>page.evaluate(()=>window.clips.length)).toBe(count+1);
+        await page.keyboard.press('Escape');
+    }
+    await fits(page);
+});

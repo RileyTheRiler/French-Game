@@ -27,7 +27,16 @@ catalog = lang + ("-contrasts" if args.contrasts else "") + ".json"
 lines = json.loads((root / catalog).read_text())[:args.limit]
 
 
+def spoken_text(text):
+    # The festival accepts both spellings of the same character's name.
+    # Use one take so that eSpeak doesn't move the stress to the final e.
+    if lang == "es" and text in {"Alex", "Me llamo Alex y vivo aquí."}:
+        return text.replace("Alex", "Álex")
+    return text
+
+
 def cache_path(text):
+    text = spoken_text(text)
     return cache / (hashlib.sha256(text.encode()).hexdigest() + ".mp3")
 
 
@@ -54,7 +63,7 @@ def render():
         target = cache_path(text)
         if target.exists():
             continue
-        samples, rate = generate(text)
+        samples, rate = generate(spoken_text(text))
         if not samples.size or not np.all(np.isfinite(samples)) or np.max(np.abs(samples)) < 0.01:
             print("Skipped empty clip",text,flush=True)
             continue
