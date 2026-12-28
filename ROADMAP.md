@@ -38,6 +38,8 @@
 - [x] P1 · Read the completed French and Spanish verb and grammar models and the corrected sentences. Check that an apostrophe joins the feedback and the spoken model.
 - [x] P0 · Exercise the combined French updates and B1 correction on the production build. The [main workflow](https://github.com/RileyTheRiler/French-Game/actions/workflows/ci.yml?query=branch%3Amain) repeats the check on Vercel and verifies the public revision.
 - [x] P1 · Recheck route entry across four screen sizes, including axe at the smallest and largest. Record the results and publish a repeatable command.
+- [x] P1 · Let a keyboard player pass a long reading in one Tab, navigate each word, keep the full heading and switch to pointer input without moving a button.
+- [ ] P2 · Check reading and word inspection with actual screen readers, including the language change between instructions and example words.
 - [ ] P2 · Check install, audio permissions and real microphone playback on physical iOS and Android phones.
 - [ ] P2 · Expand independent bilingual editorial review and learner testing.
 

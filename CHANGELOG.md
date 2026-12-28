@@ -244,3 +244,9 @@
 - The production check now plays a Spanish sentence and the word *pícnic* from its sound panel. It verifies both audio files and checks which vowel is underlined.
 - The [review kit](docs/VALIDATION.md) asks listeners to locate stress in six Spanish words before hearing any full sentences. The separate key records the intended syllables.
 - Added a test command for bilingual page layouts and accessibility at phone, tablet and desktop widths.
+
+## 28 December 2026 · Keyboard reading
+
+- Reach an entire phrase with one Tab stop in both languages and the French collection. Use the left and right arrows or Home and End to focus words. Enter opens pronunciation. Escape returns to the selected word, including one reached inside the panel.
+- Passage controls show a shortcut guide after keyboard focus. The guide stays in place for that phrase when switching from keys to a mouse or touch. The reading focus appears once when it matches the mission title.
+- Speech headings retain the complete target phrase in the browser accessibility tree. Answer choices are still single controls.

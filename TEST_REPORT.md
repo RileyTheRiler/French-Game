@@ -458,3 +458,30 @@ Both new collection report paths passed local Chromium and axe tests, including 
 - The updated production check passed locally at 375 × 812 without device speech. It compared the MP3 bytes for the town recording and isolated noun with the Spanish course packs. A separate assertion checks /ˈpiknik/ and the underlined í.
 - The six listening forms now contain 291 recordings. Both offline browser runs started every MP3 at a 320 px viewport. Also served the new Spanish form alone on loopback, played an MP3 offline and opened the local credits. The written key has three initial and three final stress targets among the six isolated Spanish words. No listener data were collected.
 - All 491 tests in 52 files passed with the revised listening protocol. ESLint reported 51 existing warnings and no errors.
+
+## 2026-12-28 · Delivery and upgrade checks
+
+- [Spelling release run 52214064569](https://github.com/RileyTheRiler/French-Game/actions/runs/52214064569) passed 438 Chromium cases, four offline scenarios, 63 compatibility cases and the public-site checks. The next release, `d589bc0`, reached Vercel preview 8893768556 and production 8893780029. An independent archive installed 596 packages, reproduced all built files except the intended release marker and passed the updated unit suite.
+- Tested the service worker change from `970c6b5` to `d589bc0` on one local origin. Started with empty storage, made one real response in each language and primed the original town conversation. The earlier word panel showed /pikˈnik/ both online and offline. After updating and using the revised packs, it showed /ˈpiknik/ online and offline. All eight played MP3s matched the expected sentence or isolated noun for their revision. Both language profiles were byte-for-byte unchanged and each resumed at the next object without a network connection.
+
+## 2026-12-28 · Keyboard access to word sounds
+
+- Counted Tab presses from the focused reading heading to the first response at 375 × 720, using all eight C2 items in the original order presented by each build. Matched by item ID, passage text and word count. This checks navigation cost, with no learner performance inference.
+
+| Language | Item | Words | Previous Tab presses | New Tab presses |
+| --- | --- | ---: | ---: | ---: |
+| French | voice | 44 | 47 | 4 |
+| French | translate | 50 | 53 | 4 |
+| French | reviewer | 53 | 56 | 4 |
+| French | mentor | 54 | 57 | 4 |
+| Spanish | voice | 44 | 47 | 4 |
+| Spanish | translate | 53 | 56 | 4 |
+| Spanish | reviewer | 43 | 46 | 4 |
+| Spanish | mentor | 54 | 57 | 4 |
+
+- A floating guide obstructed text and controls on small screens. In the first inline version, pressing Next after leaving the word panel could move the control from y=576 to y=516 while the pointer was down. A phone tap after a keyboard action also missed its target. The legend now remains in flow for the same phrase. Five successive restaurant rounds advanced on the first click and five mixed keyboard/touch tests passed on a fresh production build.
+- Confirmed in Chromium’s accessibility tree that a generic toolbar name replaced the visible model as the French shadowing heading. The updated heading and toolbar both expose the text. A browser regression now checks the accessible name. This is separate from testing with a physical screen reader.
+- Six Chromium checks passed three times each. These include navigating all the words at 320, 568 and 1280 px, returning from the sound panel to the exact word, pointer hover, the control moving on blur and the accessible heading. A focused passage also passed the selected axe checks.
+- The 92 targeted browser cases and both unseeded journeys passed. A clean archive of `6c551df` installed with `npm ci`, passed 494 tests in 52 suites and built the same assets as the working copy apart from the configured revision marker. Lint reported 51 warnings and no errors. The local release check, four offline tests and all 22 Chromium phone cases passed.
+- The production build passed 165 route cases across four viewports, including 330 automated accessibility scans. A service worker update from `970c6b5` to `6c551df` retained both language profiles and delivered the expected audio bytes online and offline. An initial local reload exceeded the time limit while other suites were running. The repeat completed.
+- The preceding live release `d589bc0` passed the [hosted](https://github.com/RileyTheRiler/French-Game/actions/runs/52216938299) production check, unit tests, 440 Chromium cases and four offline cases. One of 63 compatibility cases failed twice. WebKit phone closed while locating the answer word right after selecting the slower playback rate. No native crash trace was available. Verification of this transition is a release priority.

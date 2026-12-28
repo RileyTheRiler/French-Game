@@ -271,3 +271,11 @@ Use [a pinned Spanish list](docs/SPEECH.md#checking-spanish-word-stress) to find
 A successful audio event cannot identify what played. The production check now compares the bytes delivered to the player with the checked-in sentence and word. Recognition of their sounds requires people. The Spanish review form presents six two-syllable words before sentences with contextual clues. The target pronunciation is kept out of the participant folder. A correct transcription can coexist with a misheard stress.
 
 Run the wider layout checks as an optional release suite against the built site. Keep activity-specific keyboard and interaction tests alongside them. Automated scans only cover some barriers.
+
+## 2026-12-28 · Give the passage one keyboard entry point
+
+A learner answering an advanced reading needed to tab past every word of the question text. An automated accessibility scan did not flag this. We counted actual Tab presses on the same passages and followed focus with the arrow keys. This is a measure of interaction cost. It tells us nothing about comprehension gains.
+
+Use a [toolbar with a single tab stop](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/) for a series of independently inspectable words. Every button keeps its spelling and can be focused programmatically. The toolbar’s name is the spoken sentence, since a generic label can also become the accessible name of a surrounding heading. Use ordinary buttons for single words. Within an existing choice, word spans cannot steal focus or submit an answer. The separate inspection switch remains available.
+
+An early floating shortcut reminder obscured parts of a passage. The in-flow version collapsed on blur and shifted a button 60 pixels between mouse press and release on a narrow phone layout. Keep the guide visible once keyboard focus has entered that phrase. It disappears when the phrase changes. Its labels are outside the copied passage text.
