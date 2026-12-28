@@ -11,7 +11,7 @@ test('unlabelled listening packets play without a server or device voice',async(
         await page.setViewportSize({width:320,height:710});
         const external=[];
         page.on('request',req=>{if(/^https?:/.test(req.url()))external.push(req.url());});
-        for(const id of ['es-1','es-2','es-3','fr-1','fr-2','fr-3']) {
+        for(const id of ['es-1','es-2','es-3','fr-1','fr-2','fr-3','fr-4','fr-5']) {
             // Use each complete HTML file in a blank document. This also
             // works in managed browsers that restrict file:// navigation.
             await page.setContent(readFileSync(join(folder,id,'listen.html'),'utf8'));

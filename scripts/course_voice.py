@@ -154,9 +154,12 @@ FR_SOUNDS = {
     "ˈokoəniɡzbˈuʁ": "ˈo kœniɡsbˈuʁ", "kɛ̃pˈe": "kɛ̃pˈɛʁ",
     "ʃˈɑ̃elizˈe": "ʃˈɑ̃z elizˈe", "sˈɛ̃emiljˈɔ̃": "sˈɛ̃t emiljˈɔ̃",
     "deɡˈœ̃n isˈi": "deɡˈœ̃ isˈi", "kanlˈez a la- bulɑ̃ʒʁˈi": "kanlˈe a la- bulɑ̃ʒʁˈi",
-    "ɹˈɪθm": "ʁˈitm", "dˈɒs": "dˈo", "mˈɑːkɪtɪŋ": "maʁkətˈiŋ", "dʒˈʊəɹi": "ʒyʁˈi",
+    "ɹˈɪθm": "ʁˈitm", "dˈɒs": "dˈo", "mˈɑːkɪtɪŋ": "maʁketˈiŋ", "dʒˈʊəɹi": "ʒyʁˈi",
     "stˈeɪkfʁˈit": "stˈɛkfʁˈit", "ˈiːmeɪl": "imˈɛl", "stɹˈɛs": "stʁˈɛs",
-    "nunˈuʁ": "nunˈuʁs", "kɔ̃tʁəzˈɛn": "kɔ̃tʁəsˈɑ̃s", "kɔ̃vˈɛ̃k": "kɔ̃vˈɛ̃",
+    "nunˈuʁ": "nunˈuʁs", "kɔ̃tʁəzˈɛn": "kɔ̃tʁəsˈɑ̃s",
+    # Read the two food nouns as in the word guide. Keep the unlinked
+    # everyday pronunciation of je prends un in each shopping example.
+    "fʁˈom": "fʁɔmˈɑ̃", "pˈɔʁk": "pˈɔʁ", "pʁˈɑ̃z œ̃": "pʁˈɑ̃ œ̃",
     "emanˈɑ̃": "emˈan", "divɛʁʒˈɑ̃": "divˈɛʁʒ", "kɔmˌɑ̃ alˈe": "kɔmˌɑ̃t alˈe",
 }
 FR_SINGLE = {
@@ -171,7 +174,7 @@ FR_SINGLE = {
     "dites-m’en plus": "dit mɑ̃ plˈys", "éclaire plus": "eklˈɛʁ plˈys",
     "plus être": "plyz ˈɛtʁ", "plus en": "plyz ˈɑ̃", "plus utile": "plyz ytˈil",
     "échouent": "eʃˈu",
-    "steward": "stiwˈaʁt", "quignon": "kiɲˈɔ̃",
+    "steward": "stiwˈaʁd", "répétions": "ʁepetjˈɔ̃", "quignon": "kiɲˈɔ̃",
     "vitæ": "vitˈe", "curriculum vitæ": "kyʁikylˈɔm vitˈe", "révolution": "ʁevɔlysjˈɔ̃",
     "on y": "ɔ̃n ˈi", "vous y": "vuz ˈi",
     "au": "ˈo", "aux": "ˈo", "ou": "ˈu", "rythme": "ʁˈitmə", "la": "lˈa",
@@ -211,6 +214,9 @@ def french_reading(text, phonemes):
         value = value.replace(source, target)
     for source, target in FR_SOUNDS.items():
         value = value.replace(source, target)
+    # The final c of convainc is silent. The infinitive convaincre
+    # keeps both consonants in /kʁ/.
+    value = re.sub(r"kɔ̃vˈɛ̃k(?=$|[ .,!?])", "kɔ̃vˈɛ̃", value)
     # A sentence-final plus can be affirmative or negative in this course.
     if text.lower().endswith("raz"):
         value = value.replace("ʁˈaz", "ʁˈa")

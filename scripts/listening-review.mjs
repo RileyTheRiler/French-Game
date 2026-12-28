@@ -43,6 +43,17 @@ export function reviewLists(lang) {
         messages.push(townSpanish.making_plans.idea[0],spanishMessages.meet.answer);
     }
     sets.push(messages.map(text=>({text,voice:'A'})));
+    if(lang==='fr') {
+        // Keep isolated words and their contexts on separate forms. A sentence
+        // or article can give away what the listener is trying to identify.
+        const words='gourmet marketing convainc convaincre steward porc froment bretzel répétions enverra enverrai enverront s m l'.split(' ');
+        const targets=new Set(words.filter(word=>word.length>1));
+        const contexts=Object.keys(index.A.clips).filter(line=>line.includes(' ') && (
+            line.startsWith('je prends un ') || line.includes('s, m et l') ||
+            phraseTokens(line).some(({word})=>targets.has(word))
+        ));
+        for(const list of [words,contexts]) sets.push(list.map(text=>({text,voice:'A'})));
+    }
     const packs=new Map();
     return sets.map((set,n)=>{
         const id=lang+'-'+(n+1);
@@ -120,5 +131,5 @@ export function makeReview(directory) {
 if(process.argv[1] && fileURLToPath(import.meta.url)===resolve(process.argv[1])) {
     const directory=makeReview(process.cwd());
     console.log('Offline listening review created at',directory);
-    console.log('Keep coordinator-key.tsv separate from the six review folders. See docs/VALIDATION.md.');
+    console.log('Keep coordinator-key.tsv separate from the review folders. See docs/VALIDATION.md.');
 }

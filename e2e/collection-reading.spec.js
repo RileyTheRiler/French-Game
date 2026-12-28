@@ -310,3 +310,32 @@ test('silent, pronounced and linking s in plus each play the displayed form', as
         await page.keyboard.press('Escape');
     }
 });
+
+test('French endings and clothing labels keep their own sounds at phone width', async ({page})=>{
+    await page.setViewportSize({width:320,height:704});
+    await page.goto('/sounds');
+    await expect(page.getByRole('heading',{name:'Listen for the second c'})).toBeVisible();
+    const dialog=page.getByRole('dialog');
+    for(const [word,sound,ipa] of [['convainc','silent','kɔ̃vɛ̃'],['convaincre','/k/','kɔ̃vɛ̃kʁ']]) {
+        await page.locator('.ll-examples [data-pronounce="'+word+'"]').click();
+        await expect(dialog.locator('.sound-heading')).toContainText('/'+ipa+'/');
+        await expect(dialog.locator('.pair').nth(4)).toContainText(sound);
+        const prior=await page.evaluate(()=>window.played.length);
+        await button(dialog,'Listen').click();
+        await expect.poll(()=>page.evaluate(()=>window.played.length)).toBe(prior+1);
+        await fits(page);
+        await page.keyboard.press('Escape');
+    }
+    const input=page.getByRole('textbox',{name:'Look up a French word'});
+    for(const [word,ipa] of [['gourmet','guʁmɛ'],['S','ɛs'],['s’il','sil'],['M','ɛm'],['L','ɛl']]) {
+        await input.fill(word);
+        await input.press('Enter');
+        await expect(page.locator('.ll-lookup .sound-heading')).toContainText('/'+ipa+'/');
+        await expect(page.locator('.ll-lookup').getByText(/On clothing labels/)).toHaveCount(word.length===1?1:0);
+        const prior=await page.evaluate(()=>window.played.length);
+        await button(page.locator('.ll-lookup'),'Listen').click();
+        await expect.poll(()=>page.evaluate(()=>window.played.length)).toBe(prior+1);
+    }
+    await accessible(page);
+    await fits(page);
+});

@@ -1,8 +1,8 @@
-import { french, liaison } from './french';
-import { spanish } from './spanish';
-import { formatIPA } from './ipa';
+import { french, liaison } from './french.js';
+import { spanish } from './spanish.js';
+import { formatIPA } from './ipa.js';
 
-import { contextualEnding, wordPattern } from './tokenize';
+import { contextualEnding, wordPattern } from './tokenize.js';
 export { wordPattern };
 const sounds = {
     a: 'Open your mouth. Keep the vowel steady.', b: 'Bring the lips together. In Spanish, b and v share this sound.',
@@ -62,6 +62,12 @@ export function analyzeWord(input, lang, next, phrase) {
         else if (reading.variants?.length && !['chat', 'un', 'convient', 'fait', 'suis'].includes(lower)) {
             notes.push('Other readings in context include ' + reading.variants.map(v => '/' + v + '/').join(', ') + '.');
         }
+    }
+    if (lang === 'fr' && /^[lms]$/i.test(word)) notes.push('On clothing labels, say the letter name. The vowel at the start is part of that name.');
+    if (lang === 'fr' && /^convainc(re)?$/i.test(word)) {
+        notes.push(word.toLowerCase().endsWith('re')
+            ? 'The second c sounds like /k/ just before the r. Say the two sounds together, /kʁ/.'
+            : 'Only the first c makes a sound. The verb ends with the nasal vowel in ain.');
     }
     if (lang === 'fr' && word.toLowerCase() === 'plus' && phrase) {
         const ending = parts.at(-1);

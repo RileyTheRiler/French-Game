@@ -113,14 +113,7 @@ async function playRestaurantModel(page) {
     await page.getByRole('heading',{name:'Practice complete'}).waitFor();
 }
 
-async function checkSpanishStress(page) {
-    await page.goto('/meet/making_plans');
-    const reply = page.getByLabel('Reply in Spanish');
-    await reply.fill('Todavía no sé. ¿Tienes algún plan?');
-    await reply.press('Enter');
-    const line = page.locator('.town-line');
-    const noun = line.locator('[data-pronounce="pícnic"]');
-    await noun.waitFor();
+async function recordingCheck(page,lang) {
     // Check exactly which sound arrived, even when both takes would play.
     await page.evaluate(()=>{
         const play = HTMLMediaElement.prototype.play;
@@ -132,15 +125,38 @@ async function checkSpanishStress(page) {
             window.heard.push(Array.from(sum,n=>n.toString(16).padStart(2,'0')).join(''));
         };
     });
-    const data = JSON.parse(await readFile(new URL('../src/learning/data/es-speech.json',import.meta.url),'utf8'));
-    async function listen(scope,text) {
+    const data = JSON.parse(await readFile(new URL('../src/learning/data/'+lang+'-speech.json',import.meta.url),'utf8'));
+    return async function listen(scope,text) {
         const [file,start,size] = data.clips[text.toLowerCase()];
         const pack = await readFile(new URL('../public/speech/'+data.files[file],import.meta.url));
         const digest = createHash('sha256').update(pack.subarray(start,start+size)).digest('hex');
         await scope.getByRole('button',{name:'Listen',exact:true}).click();
         await page.waitForFunction(()=>window.heard.length>0);
         assert.equal(await page.evaluate(()=>window.heard.shift()),digest,'Unexpected recording for '+text);
+    };
+}
+
+async function checkFrenchEndings(page) {
+    await page.goto('/sounds');
+    const listen=await recordingCheck(page,'fr');
+    for (const [word,ipa] of [['convainc','/kɔ̃vɛ̃/'],['convaincre','/kɔ̃vɛ̃kʁ/']]) {
+        await page.locator('.ll-examples [data-pronounce="'+word+'"]').click();
+        const dialog=page.getByRole('dialog');
+        await dialog.locator('.sound-heading .ipa').filter({hasText:ipa}).waitFor();
+        await listen(dialog,word);
+        await page.keyboard.press('Escape');
     }
+}
+
+async function checkSpanishStress(page) {
+    await page.goto('/meet/making_plans');
+    const reply = page.getByLabel('Reply in Spanish');
+    await reply.fill('Todavía no sé. ¿Tienes algún plan?');
+    await reply.press('Enter');
+    const line = page.locator('.town-line');
+    const noun = line.locator('[data-pronounce="pícnic"]');
+    await noun.waitFor();
+    const listen = await recordingCheck(page,'es');
     await listen(page,await line.textContent());
     await noun.click();
     const dialog = page.getByRole('dialog');
@@ -241,6 +257,8 @@ async function checkGame(baseURL) {
         await page.getByRole('heading', { name: 'The playroom' }).waitFor();
         await page.getByRole('button', { name: 'ball', exact: true }).click();
         assert.equal(await page.getByRole('progressbar').getAttribute('aria-valuenow'), '1');
+        await checkFrenchEndings(page);
+        await page.goto('/');
         await page.getByLabel('Learning language').selectOption('es');
         await page.getByText('la pelota', { exact: true }).waitFor();
         await page.locator('.ll-map-link').click();
@@ -432,7 +450,7 @@ async function checkGame(baseURL) {
         await playRestaurantModel(page);
         assert.deepEqual(errors, []);
         const checks = 'French and Spanish practice, world travel, story choices, word inspection, ' +
-            'audio including the exact Spanish picnic recording, draft revision, messages, relay, ' +
+            'audio including exact recordings for French verb endings and the Spanish picnic, draft revision, messages, relay, ' +
             'grammar, workplace tasks, progress, the evidence guide and the original French collection';
         console.log('Verified '+checks+' on '+baseURL);
         if (production) console.log('::notice title=Playable LingoLift::'+baseURL+' passed the mobile production checks');

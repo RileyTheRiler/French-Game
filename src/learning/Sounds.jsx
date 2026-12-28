@@ -65,6 +65,15 @@ export default function Sounds() {
                         <p><Line>{line}</Line></p>
                         <Listen compact text={line}/>
                     </div>)}
+                    <h3>Listen for the second c</h3>
+                    {[
+                        ['convainc','silent','convinces'],
+                        ['convaincre','/k/','to convince']
+                    ].map(([line,sound,meaning]) => <div key={line}>
+                        <span><strong>c</strong><span className="ipa">{sound}</span></span>
+                        <p><Line>{line}</Line><br/><small>{meaning}</small></p>
+                        <Listen compact text={line}/>
+                    </div>)}
                 </>}
             </section>
         </div>

@@ -46,7 +46,7 @@ it('keeps target labels in a separate key and includes credits, blank sheets and
             return [code,{stamp,voice,text,sha}];
         }));
         expect(codes.size).toBe(key.length);
-        for(const id of ['fr-1','fr-2','fr-3','es-1','es-2','es-3']) {
+        for(const id of ['fr-1','fr-2','fr-3','fr-4','fr-5','es-1','es-2','es-3']) {
             const html=read(id,'listen.html');
             const view=new DOMParser().parseFromString(html,'text/html');
             expect(view.querySelectorAll('script,form,input,[src^="http"]')).toHaveLength(0);
@@ -76,4 +76,18 @@ it('keeps target labels in a separate key and includes credits, blank sheets and
     } finally {
         rmSync(root,{recursive:true});
     }
+});
+
+it('separates the French single words from the context prompts after the lexical review',()=>{
+    const [,,,isolated,context]=reviewLists('fr');
+    const words=isolated.rows.map(({text})=>text);
+    expect(words).toEqual(expect.arrayContaining(['convainc','convaincre','froment','porc','marketing','bretzel','steward','répétions','s','m','l']));
+    expect(words.some(text=>text.includes(' '))).toBe(false);
+    const lines=context.rows.map(({text})=>text);
+    expect(lines.every(text=>text.includes(' '))).toBe(true);
+    expect(lines.filter(text=>text.startsWith('je prends un '))).toHaveLength(3);
+    for(const text of ['le gourmet','convainc ','convaincre','marketing','le froment','le porc','répétions','s, m et l']) {
+        expect(lines.some(line=>line.includes(text)),text).toBe(true);
+    }
+    expect(new Set(lines).size).toBe(lines.length);
 });

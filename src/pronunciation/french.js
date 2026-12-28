@@ -1,5 +1,5 @@
-import readings from './fr.json';
-import { liaisonSound } from './tokenize';
+import readings from './fr.json' with { type: 'json' };
+import { liaisonSound } from './tokenize.js';
 
 // Spelling correspondences, in preference order. A multi-letter cluster
 // may encode several phonemes (oi), or a silent grammatical suffix (ent).
@@ -78,7 +78,8 @@ const preferred = {
     relis:'ʁəli', brisée:'bʁize', événement:'evɛnmɑ̃', bris:'bʁi', sonnerie:'sɔnəʁi', reconstitué:'ʁəkɔ̃stitɥe',
     chronologie:'kʁɔnɔlɔʒi',
     france:'fʁɑ̃s', euro:'øʁo', euros:'øʁo', texte:'tɛkst', fera:'fəʁa', ferai:'fəʁe', feront:'fəʁɔ̃',
-    enverra:'ɑ̃vɛʁa', rappellerai:'ʁapɛlʁe', tous:'tus', marc:'maʁk', semaines:'səmɛn',
+    enverra:'ɑ̃vɛʁa', enverrai:'ɑ̃vɛʁe', enverront:'ɑ̃vɛʁɔ̃', gourmet:'guʁmɛ', marketing:'maʁketiŋ',
+    rappellerai:'ʁapɛlʁe', tous:'tus', marc:'maʁk', semaines:'səmɛn',
     adam:'adɑ̃', aline:'alin', bienvenue:'bjɛ̃vəny', buttes:'byt', chaumont:'ʃomɔ̃',
     frites:'fʁit', hugo:'ygo', inès:'inɛs', luc:'lyk', nora:'nɔʁa', paul:'pɔl', recadrer:'ʁəkadʁe',
     naît:'nɛ', nait:'nɛ', ces:'se', chemin:'ʃəmɛ̃', quelques:'kɛlk', convient:'kɔ̃vjɛ̃',
@@ -169,7 +170,7 @@ function compoundForm(word, before, after, base) {
     if (word === 'dix' && after === 'sept') return 'di';
 }
 
-const invalidVariants = new Set(['euro','euros','texte','fera','ferai','feras','ferez','feront','enverra','rappellerai','marc','fassent','fassiez','fassions','souviennent','rejoignent','faisons','faisait','faisais','faisiez','faisions','faisaient','faisant']);
+const invalidVariants = new Set(['euro','euros','texte','fera','ferai','feras','ferez','feront','enverra','enverrai','enverront','gourmet','marketing','rappellerai','marc','fassent','fassiez','fassions','souviennent','rejoignent','faisons','faisait','faisais','faisiez','faisions','faisaient','faisant']);
 
 // In loanwords and initialisms a spelling may have a unique correspondence.
 // Keep these localized to the word, without changing the general aligner.
@@ -177,7 +178,8 @@ const specialSpellings = {
     hans: [['h',''],['a','a'],['n','n'],['s','s']],
     football: [['f','f'],['oo','u'],['t','t'],['b','b'],['a','o'],['ll','l']],
     hey: [['h',''],['ey','ɛ']],
-    steward: [['s','s'],['t','t'],['e','i'],['w','w'],['a','a'],['r','ʁ'],['d','t']],
+    steward: [['s','s'],['t','t'],['e','i'],['w','w'],['a','a'],['r','ʁ'],['d','d']],
+    bretzel: [['b','b'],['r','ʁ'],['e','ɛ'],['t','t'],['z','s'],['e','ɛ'],['l','l']],
     payez: [['p','p'],['a','e'],['y','j'],['ez','e']],
     ayons: [['a','ɛ'],['y','j'],['ons','ɔ̃']],
     ayez: [['a','ɛ'],['y','j'],['ez','e']],
@@ -195,6 +197,11 @@ const specialSpellings = {
 };
 
 export function french(word, before, after) {
+    // Standalone clothing sizes are the letter names. The same letters
+    // before an apostrophe are consonants, as in l’ami, m’aide and s’il.
+    if (!before && !after && /^[lms]$/.test(word)) {
+        return {parts:[{letters:word,sound:'ɛ'+word}],source:'French word form'};
+    }
     if (Object.hasOwn(specialSpellings,word)) {
         return { parts:specialSpellings[word].map(([letters,sound])=>({letters,sound})), source:'French word form' };
     }
