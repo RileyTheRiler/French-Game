@@ -238,3 +238,9 @@
 - The friend in Weekend plans now suggests a *pícnic* with the same spelling, recording stress and underlined first vowel as the festival order. Returning players can still use the old spelling in a reply.
 - The neighbours in the festival accept *Alex* and *Álex*. Both play the same character’s name with a stressed first syllable. The word panel explains why.
 - Added a reproducible [Spanish pronunciation check](docs/SPEECH.md#checking-spanish-word-stress) for course editors. It reports missing entries, sound differences and stress differences separately.
+
+## 28 December 2026 · Repeatable release checks
+
+- The production check now plays a Spanish sentence and the word *pícnic* from its sound panel. It verifies both audio files and checks which vowel is underlined.
+- The [review kit](docs/VALIDATION.md) asks listeners to locate stress in six Spanish words before hearing any full sentences. The separate key records the intended syllables.
+- Added a test command for bilingual page layouts and accessibility at phone, tablet and desktop widths.

@@ -13,7 +13,7 @@ Run `npm run review:voices` from the repository root with Node 20 or newer. The 
 | `fr-1` and `fr-2` | 56 short French prompts per form | One recording per word, with the other voice on the parallel form |
 | `es-1` and `es-2` | 49 Spanish prompts per form | Same procedure, with the common “La palabra es…” lead-in |
 | `fr-3` | 57 French recordings | 20 complete messages, 33 short phrases with *est*, three single-word controls and *s’épuise* |
-| `es-3` | 16 Spanish recordings | Complete festival messages |
+| `es-3` | 24 Spanish recordings | Six words in isolation, 16 festival messages and two sentences containing a word from the first six |
 
 Open `listen.html` with a browser that allows local pages. If the browser restricts local files, serve only that single review folder. For example, within the folder run `python3 -m http.server 4181 --bind 127.0.0.1` and open [the local page](http://127.0.0.1:4181/listen.html). Stop the server after review. The page has no scripts, embedded answer key or remote resources. The audio plays from the page itself. Each version code identifies a specific ordered set of clips. Use the corresponding blank `responses.tsv` in a spreadsheet or take paper notes.
 
@@ -24,6 +24,8 @@ Open `listen.html` with a browser that allows local pages. If the browser restri
 3. For each clip, write what was heard, marking ambiguity or an inaudible response. Record that first judgment before replay. A second hearing can help identify clipping or an unexpected sound. Log any replay separately. Leave skipped items blank. Allow breaks.
 4. Only after the judgments are fixed, compare with the coordinator key using both form version and item code. For Spanish contrast clips, check the last word. A homophone can give multiple defensible spellings. Accept equivalent sound forms and retain genuine ambiguity as its own category. For French *est*, listen for /t/ in the selected take. Other speakers may omit a link. For *pré / prêt* and similar regional mergers, distinguish a dialect difference from a corrupt recording.
 5. Tabulate intended sound, competing sound, ambiguous, unclear and skipped counts for each item and speaker. Retain the denominators. A plausible competing reading warrants a second independent review. Remove a disputed example from scored prompts until the ambiguity is resolved. Check whether a fixed recording reinstates the intended opposition with new listeners. Avoid using pitch or file duration as a proxy for intelligibility.
+
+For the first six items in `es-3`, collect the stronger syllable on first hearing in `first_stress`. The key has three initial and three final targets, in a fixed mixed order. Keep uncertain judgments separate from skipped items. Record what the listener heard even when the transcription is correct. Two of the words occur again in sentences. Those later responses include prior exposure and context. Count them separately. This small, selected set can identify specific clips to recheck. It cannot estimate a general stress recognition rate.
 
 ## 2. Check teaching content
 

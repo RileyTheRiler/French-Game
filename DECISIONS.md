@@ -265,3 +265,9 @@ Generate listening forms locally from checked-in clips. Each person can hear one
 The word panel and the synthetic voice each apply stress rules. Both put the stress on the final syllable of unaccented *picnic*. That conflicted with *pícnic* in the bakery message. The town now models the same adapted spelling and accepts the old typed response. Two spellings in an introduction name the same character, so the renderer reuses the accented take for both. The exception applies to this character. We cannot infer a new user’s preferred pronunciation from a name.
 
 Use [a pinned Spanish list](docs/SPEECH.md#checking-spanish-word-stress) to find candidates for review. Keep its narrow and regional transcriptions outside the app. Many entries have no stress mark, and both forms of the character’s name and both versions of the loanword were absent. Even complete agreement on the remaining words could not establish recording quality.
+
+## 2026-12-28 · Check which file plays, then ask what the listener heard
+
+A successful audio event cannot identify what played. The production check now compares the bytes delivered to the player with the checked-in sentence and word. Recognition of their sounds requires people. The Spanish review form presents six two-syllable words before sentences with contextual clues. The target pronunciation is kept out of the participant folder. A correct transcription can coexist with a misheard stress.
+
+Run the wider layout checks as an optional release suite against the built site. Keep activity-specific keyboard and interaction tests alongside them. Automated scans only cover some barriers.

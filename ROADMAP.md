@@ -37,6 +37,7 @@
 - [x] P1 · Check the original Falling Words round for readable translations, pausing, keyboard navigation and feedback after missed words.
 - [x] P1 · Read the completed French and Spanish verb and grammar models and the corrected sentences. Check that an apostrophe joins the feedback and the spoken model.
 - [x] P0 · Exercise the combined French updates and B1 correction on the production build. The [main workflow](https://github.com/RileyTheRiler/French-Game/actions/workflows/ci.yml?query=branch%3Amain) repeats the check on Vercel and verifies the public revision.
+- [x] P1 · Recheck route entry across four screen sizes, including axe at the smallest and largest. Record the results and publish a repeatable command.
 - [ ] P2 · Check install, audio permissions and real microphone playback on physical iOS and Android phones.
 - [ ] P2 · Expand independent bilingual editorial review and learner testing.
 
@@ -67,6 +68,7 @@
 - [ ] P2 · Check whether the prompts flag genuine difficulties, input-device problems or alternate spellings. Include the French spelling variants and Spanish direct and indirect questions in bilingual review.
 - [x] P1 · Supply answer-hidden listening forms, separate keys and a reproducible procedure for independent review.
 - [x] P1 · Compare the Spanish word panel with a pinned external lexicon. Correct the picnic and the festival character’s stress in speech and on screen.
+- [x] P1 · Verify exact playback of the corrected Spanish sentence and stressed word at release. Add a separate, answer-hidden stress task to the review kit.
 - [ ] P2 · Ask Spanish-speaking editors to review the 75 forms missing from the reference, starting with personal names, place names and borrowed words.
 - [ ] P2 · Have independent French and Spanish listeners identify the second-voice prompts blind. Check for ambiguous clips, including close vowels, and test generalization to unfamiliar speakers.
 - [ ] P2 · Have speakers from the featured communities rate the 39 situations for naturalness, plausible alternative replies and regional variation.

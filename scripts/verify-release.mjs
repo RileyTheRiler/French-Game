@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { appendFile } from 'node:fs/promises';
+import { appendFile, readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { setTimeout as wait } from 'node:timers/promises';
 import { chromium } from '@playwright/test';
 import { GRAMMAR_DRILLS, grammarExamples } from '../src/data/grammar.js';
@@ -110,6 +111,43 @@ async function playRestaurantModel(page) {
         await page.getByRole('button',{name:remaining.size ? 'Next' : 'See results',exact:true}).click();
     }
     await page.getByRole('heading',{name:'Practice complete'}).waitFor();
+}
+
+async function checkSpanishStress(page) {
+    await page.goto('/meet/making_plans');
+    const reply = page.getByLabel('Reply in Spanish');
+    await reply.fill('Todavía no sé. ¿Tienes algún plan?');
+    await reply.press('Enter');
+    const line = page.locator('.town-line');
+    const noun = line.locator('[data-pronounce="pícnic"]');
+    await noun.waitFor();
+    // Check exactly which sound arrived, even when both takes would play.
+    await page.evaluate(()=>{
+        const play = HTMLMediaElement.prototype.play;
+        window.heard = [];
+        HTMLMediaElement.prototype.play = async function(){
+            const bytes = await (await fetch(this.src)).arrayBuffer();
+            const sum = new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+            await play.call(this);
+            window.heard.push(Array.from(sum,n=>n.toString(16).padStart(2,'0')).join(''));
+        };
+    });
+    const data = JSON.parse(await readFile(new URL('../src/learning/data/es-speech.json',import.meta.url),'utf8'));
+    async function listen(scope,text) {
+        const [file,start,size] = data.clips[text.toLowerCase()];
+        const pack = await readFile(new URL('../public/speech/'+data.files[file],import.meta.url));
+        const digest = createHash('sha256').update(pack.subarray(start,start+size)).digest('hex');
+        await scope.getByRole('button',{name:'Listen',exact:true}).click();
+        await page.waitForFunction(()=>window.heard.length>0);
+        assert.equal(await page.evaluate(()=>window.heard.shift()),digest,'Unexpected recording for '+text);
+    }
+    await listen(page,await line.textContent());
+    await noun.click();
+    const dialog = page.getByRole('dialog');
+    await dialog.locator('.sound-heading .ipa').filter({hasText:'/ˈpiknik/'}).waitFor();
+    assert.equal(await dialog.locator('[data-stress=true] b').textContent(),'í');
+    await listen(dialog,'pícnic');
+    await page.keyboard.press('Escape');
 }
 
 async function tryFestivalMessage(page) {
@@ -290,6 +328,7 @@ async function checkGame(baseURL) {
         await page.locator('.sp-line [data-pronounce="Dónde"]').click();
         await dialog.locator('.pair').first().waitFor();
         await page.keyboard.press('Escape');
+        await checkSpanishStress(page);
         await page.goto('/meet/bakery');
         await page.getByRole('button',{name:'Listen',exact:true}).click();
         await page.locator('.town-person.speaking').first().waitFor({state:'attached'});
@@ -392,11 +431,14 @@ async function checkGame(baseURL) {
         await playScene(page);
         await playRestaurantModel(page);
         assert.deepEqual(errors, []);
-        console.log('Verified French object selection, language switch, town map, deep links, IPA, festival writing and audio, a two-part picnic request, progress reports, evidence guide, grammar lessons, draft revision, a French paraphrase, a clinic meeting, a second reading, The Paper Bird, a starting check, a French vocabulary sample, Listening Lab, a bakery conversation, French text chat, a narrated French reader, a branching story, the regional map, Survival Mode, Memory Match, dictation, grammar hints, Sentence Builder, spaced review, pausing Falling Words, a B1 restaurant request, French and Spanish scenes and Spanish course audio on', baseURL);
-        if (production) console.log('::notice title=Playable LingoLift::' + baseURL + ' passed French, Spanish, festival writing and audio, a two-part picnic request, progress reports, evidence guide, grammar lessons, draft revision, a French paraphrase, a clinic meeting, a second reading, map, story, starting check, a vocabulary sample, Listening Lab, town conversation, French chat, regional map, Survival Mode, dictation, Memory Match, grammar hints, Sentence Builder, spaced review, Falling Words, B1 restaurant audio, a narrated reader, a branching story, sound comparisons and bilingual scene playback');
+        const checks = 'French and Spanish practice, world travel, story choices, word inspection, ' +
+            'audio including the exact Spanish picnic recording, draft revision, messages, relay, ' +
+            'grammar, workplace tasks, progress, the evidence guide and the original French collection';
+        console.log('Verified '+checks+' on '+baseURL);
+        if (production) console.log('::notice title=Playable LingoLift::'+baseURL+' passed the mobile production checks');
         if (process.env.GITHUB_STEP_SUMMARY) {
             await appendFile(process.env.GITHUB_STEP_SUMMARY,
-                'Verified [LingoLift](' + baseURL + ') in mobile Chrome, including festival writing and audio, a two-part picnic request, progress reports, the evidence guide, a second reading, the town map, The Paper Bird, starting check review, a French vocabulary sample, Listening Lab, word navigation, a bakery conversation, French chat, local draft revision, the French challenges, guided grammar, a French sentence submitted by keyboard, a word reviewed in context, pausing and resuming Falling Words, a B1 restaurant request with sound and pronunciation help, reading, a spoken word with its meaning, a branching choice, two illustrated listening scenes, Spanish sound contrasts and direct routes.\n');
+                'Verified [LingoLift]('+baseURL+') in mobile Chrome, including '+checks+'.\n');
         }
     } finally {
         await browser.close();

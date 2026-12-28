@@ -48,6 +48,8 @@ Open [How practice works](https://french-game-beryl.vercel.app/evidence) from Pr
 
 The live-site check runs against the public address and verifies the revision in `/release.json`. The [latest main run](https://github.com/RileyTheRiler/French-Game/actions/workflows/ci.yml?query=branch%3Amain) also checks the production build with Chromium and WebKit phone settings and desktop Firefox. The [test report](TEST_REPORT.md) records local results, browser issues and previous public releases.
 
+For the optional review, see [how to check Spanish word stress](docs/VALIDATION.md#listening-protocol) and [how to repeat the screen checks](README.md#verify-changes).
+
 ## Next
 
 Check speech, installation, recording and interrupted playback on physical iOS and Android devices. Arrange independent review of both languages, including dialect choices and the leap from guided listening to unscripted speech. Streaks and cross-device sessions are deferred. Learners can play without signing up.

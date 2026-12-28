@@ -26,6 +26,16 @@ for(const lang of ['fr','es']) {
     });
 }
 
+it('puts a balanced stress check before any Spanish sentence can reveal the word',()=>{
+    const {rows}=reviewLists('es')[2];
+    const words=rows.slice(0,6);
+    expect(words.filter(row=>row.stress===1).map(row=>row.text).sort()).toEqual(['mesa','pícnic','Álex']);
+    expect(words.filter(row=>row.stress===2).map(row=>row.text).sort()).toEqual(['café','hotel','menú']);
+    expect(rows.slice(6).every(row=>!row.stress&&row.text.includes(' '))).toBe(true);
+    expect(rows.slice(6).some(row=>row.text.includes('pícnic'))).toBe(true);
+    expect(rows.slice(6).some(row=>row.text.includes('Álex'))).toBe(true);
+});
+
 it('keeps target labels in a separate key and includes credits, blank sheets and the exact offline clips',()=>{
     const root=makeReview(tmpdir());
     try {
@@ -42,7 +52,10 @@ it('keeps target labels in a separate key and includes credits, blank sheets and
             expect(view.querySelectorAll('script,form,input,[src^="http"]')).toHaveLength(0);
             expect(view.body.textContent).not.toMatch(/Voice [AB]|La palabra es|coordinator-key|intended_text/);
             expect(read(id,'credits.txt')).toBe(readFileSync('public/speech-credits.txt','utf8'));
-            const blank=read(id,'responses.tsv').trimEnd().split('\n').slice(1);
+            const [columns,...blank]=read(id,'responses.tsv').trimEnd().split('\n');
+            expect(columns.includes('first_stress')).toBe(id==='es-3');
+            expect(view.body.textContent).not.toMatch(/pícnic|Álex|intended_stress/);
+            expect(view.body.textContent.includes('stronger on first hearing')).toBe(id==='es-3');
             const clips=[...view.querySelectorAll('section')];
             expect(clips.length).toBe(blank.length);
             for(const [i,section] of clips.entries()) {
