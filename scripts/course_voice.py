@@ -107,6 +107,12 @@ def short_vowel_word(lang, text):
 # (dos, rythme) or choose a different sense of a word. Correct the phoneme
 # sequence, leaving the model's phrase breaks and surrounding words intact.
 FR_SOUNDS = {
+    # In the regional collection the phonemizer switches language for
+    # thiéboudiène, reads cimer as a verb and over-links plural nouns.
+    "θˌɪʲeɪbuːdˈaɪiːn": "tjebudjˈɛn", "simˈe puʁ lə- kad": "simˈɛʁ puʁ lə- kad",
+    "pɛʁsˈɔnz ɛ̃skʁˈit": "pɛʁsˈɔn ɛ̃skʁˈit", "deɡˈœ̃n a la- fˈɛt": "deɡˈœ̃ a la- fˈɛt",
+    "kˈatʁvˈɛ̃tnˈœ": "kˈatʁvˈɛ̃nˈœ", "nonˈɑ̃t": "nɔnˈɑ̃t", "esɑ̃sʁˈi": "ɛsɑ̃sʁˈi",
+    "libiskˈy": "libiskˈys", "vudʁˈɛz yn bwasˈɔ̃": "vudʁˈɛ yn bwasˈɔ̃",
     # Match the word readings in the professional scenarios. The engine
     # sometimes inserts a link before et or between a subject and verb.
     "ʃˈifʁz o komitˈe": "ʃˈifʁ o komitˈe", "ˈœʁz e yn ˈotʁ": "ˈœʁ e yn ˈotʁ",
@@ -131,6 +137,7 @@ FR_SOUNDS = {
     "emanˈɑ̃": "emˈan", "divɛʁʒˈɑ̃": "divˈɛʁʒ", "kɔmˌɑ̃ alˈe": "kɔmˌɑ̃t alˈe",
 }
 FR_SINGLE = {
+    "cimer": "simˈɛʁ",
     "à plus !": "a plˈys!", "en plus": "ɑ̃ plˈys", "un peu plus": "œ̃ pø plˈys",
     "dites-m’en plus": "dit mɑ̃ plˈys", "éclaire plus": "eklˈɛʁ plˈys",
     "plus être": "plyz ˈɛtʁ", "plus en": "plyz ˈɑ̃", "plus utile": "plyz ytˈil",

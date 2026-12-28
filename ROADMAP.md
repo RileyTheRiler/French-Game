@@ -53,7 +53,9 @@
 - [x] P1 · Use recorded attempts and due dates instead of an assumed recall probability. Keep new words separate from scheduled reviews.
 - [x] P1 · Replace exposed grammar answers with a playable sequence for French and Spanish. Separate typing, choices and revisions. Repair ambiguous prompts and keep the original French lesson links.
 - [x] P1 · Give the four workplaces their own correspondence and meetings in both languages. Repair the technology email, use the speaker’s brief for feedback and keep the original French route.
-- [ ] P1 · Review the original regional and informal French exercises for accessibility, voice coverage, register and unsupported generalisations.
+- [x] P1 · Recover the regional and informal French exercises. Check dictionary senses, state the voice and register limits, support keyboard and touch, and let learners retry at their own pace.
+- [ ] P1 · Repair the original French social exercises. Remove promises of human review, check the feedback rules, distinguish simulated activity and verify that private drafts stay local.
+- [ ] P2 · Have speakers from the featured communities rate the 39 situations for naturalness, plausible alternative replies and regional variation.
 - [ ] P2 · Check retention and transfer on an unseen task with consenting learners.
 
 ## Playable

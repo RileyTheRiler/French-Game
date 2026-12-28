@@ -1,6 +1,7 @@
 // Generate a list of public course strings only. User input, private decks,
 // microphone recordings and language records do not enter the speech pack.
 import { soundedPlus, phraseTokens, contextualEnding, liaisonSound, wordPattern } from '../src/pronunciation/tokenize.js';
+import { usageSpeech } from '../src/learning/usage/collections.js';
 import { workplaceLines } from '../src/learning/work/content.js';
 import { lessonBooks } from '../src/learning/lessons/library.js';
 import { speechMaterials } from '../src/learning/lessons/content.js';
@@ -40,6 +41,7 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     const parts = new Set();
     const endings = new Set();
     const plusLinks = new Set();
+    const compoundNumbers = new Set();
     const add = (...items) => items.forEach(line => {
         if (!line) return;
         line = line.normalize('NFC').trim();
@@ -72,6 +74,7 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
                     // Append the newer contextual readings at the end to
                     // avoid invalidating previously downloaded packs.
                     if (word.toLowerCase()==='plus' && liaisonSound(word, next)) plusLinks.add(word+' '+next);
+                    else if (word.includes('-') && contextualEnding(word,next)) compoundNumbers.add(word+' '+next);
                     else if (contextualEnding(word, next)) endings.add(word+' '+next);
                     else if (liaisonSound(word, next)) parts.add(word + ' ' + next);
                 }
@@ -191,6 +194,12 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
         // New /z/ pairs come last even when their original sentence
         // belongs to an earlier batch. Preserve its offline pack address.
         add(...plusLinks, ...soundedPlus, 'plus tôt','plus utile');
+        appendBatch();
+        const usage = usageSpeech();
+        add(...usage.lines);
+        usage.fragments.forEach(indexWords);
+        appendBatch();
+        add(...endings,...compoundNumbers);
         appendBatch();
     }
     const list = [...unique.values()];

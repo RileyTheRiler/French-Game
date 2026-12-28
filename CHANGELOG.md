@@ -178,3 +178,9 @@
 - Added [four workplaces](https://french-game-beryl.vercel.app/work) in French and Spanish. Find the missing detail in an email or reply to a colleague. Record and compare a response privately or skip recording altogether.
 - Repaired the original French technology email and replaced the repeated meeting with separate business, technology, healthcare and legal exchanges. Removed automatic advancement and negative rewards.
 - Added 359 speech clips across both languages. In French [Sounds](https://french-game-beryl.vercel.app/sounds), hear how *plus* changes in *plus tôt*, *À plus !* and *plus utile*.
+
+## 2026-12-28 · French in context
+
+- Restored [Dialect tours](https://french-game-beryl.vercel.app/real-world/dialects) and [Slang & verlan](https://french-game-beryl.vercel.app/real-world/slang). Search by meaning or word, explore 39 situations in nine groups and pass a message on in other words. Use the same options on a retry and decide when to move on.
+- Clarified regional and register notes. Added the [dictionary checks](docs/FRENCH_USAGE.md). Text messages show the abbreviation and offer an expanded version with speech and interactive words.
+- Added 294 French clips. Inspect the final consonants in *quatre-vingt-dix ans*, *quatre-vingt-dix personnes* and *quatre-vingt-neuf ans*. Corrected the synthetic readings of *thiéboudiène*, *cimer* and *hibiscus*.

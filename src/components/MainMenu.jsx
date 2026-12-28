@@ -531,7 +531,7 @@ const MainMenu = () => {
         {
             id: 'slangExplorer',
             title: 'Slang & Verlan',
-            description: 'Master street French & texting lingo',
+            description: 'Decode casual speech and text messages',
             icon: MessageCircle,
             color: 'text-fuchsia-400',
             borderColor: 'border-l-fuchsia-500',
@@ -551,7 +551,7 @@ const MainMenu = () => {
         {
             id: 'dialectTours',
             title: 'Dialect Tours',
-            description: 'Quebec, Marseille, Belgium & more',
+            description: 'Explore words from Québec to Dakar',
             icon: Globe,
             color: 'text-amber-400',
             borderColor: 'border-l-amber-500',

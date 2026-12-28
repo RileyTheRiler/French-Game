@@ -383,3 +383,17 @@ test('build a workplace draft and retry a meeting response in Spanish',async({pa
     await expect(page.locator('.wk-prompt')).toContainText('la fecha sigue mal');
     await fits(page);
 });
+
+test('use a French texting hint and keep the result separate from unassisted choices',async({page})=>{
+    await page.goto('/real-world/slang?group=texting');
+    await page.getByRole('searchbox').fill('Tkt');
+    await press(button(page,'Play 1 message'));
+    await press(button(page,'Expand Tkt for a hint'));
+    await expect(page.locator('.fu-message')).toContainText('T’inquiète pas, je gère.');
+    await press(button(page,'Show choices'));
+    await fits(page);
+    await press(button(page,'Ne t’inquiète pas, je m’en occupe.'));
+    await press(button(page,'See results'));
+    await expect(page.locator('.fu-round')).toContainText('With a hint or model');
+    await fits(page);
+});

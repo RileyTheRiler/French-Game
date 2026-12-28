@@ -22,6 +22,8 @@ LingoLift is an illustrated French and Spanish learning game. Choose a language 
 - **Progress** distinguishes independent answers from guided practice. Stages represent a fictional character’s growing freedom. The short check and CEFR labels guide practice and do not certify a learner’s level.
 - **[Original French collection](https://french-game-beryl.vercel.app/french)** preserves the earlier games and their existing local data. [Explore France](https://french-game-beryl.vercel.app/culture-map) includes six destinations with local words, food and practical exchanges. Try [Survival Mode](https://french-game-beryl.vercel.app/survival-challenge) untimed to study each response. [La Dictée](https://french-game-beryl.vercel.app/game/dictation) offers 15 spoken sentences. [Memory Match](https://french-game-beryl.vercel.app/game/memory-match) lets you compare six or eight pairs.
 
+[Dialect tours](https://french-game-beryl.vercel.app/real-world/dialects) and [Slang & verlan](https://french-game-beryl.vercel.app/real-world/slang) ask you to pass on a message in other words. The [source notes](docs/FRENCH_USAGE.md) explain the intended meanings and the limits of a single synthetic voice.
+
 For shorter French rounds, [build a sentence](https://french-game-beryl.vercel.app/game/sentence-builder) from word tiles or type a draft. [Grammar Drill](https://french-game-beryl.vercel.app/game/grammar) includes a hint and a full spoken example. [Spaced Review](https://french-game-beryl.vercel.app/game/srs-review) alternates word review with gaps in sentences. Pause [Falling Words](https://french-game-beryl.vercel.app/game/falling-words) to hear the words you missed and study how their letters sound.
 
 ## Offline and privacy

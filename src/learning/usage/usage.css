@@ -1,0 +1,73 @@
+.fu-art { width:188px; flex:none; margin-right:12px }
+.fu-toolbar { display:grid; grid-template-columns:1fr max-content; gap:15px; margin-bottom:16px }
+.fu-toolbar label { min-width:0; display:flex; align-items:center; gap:12px; border:1.5px solid #94b5a1; padding-inline:17px; border-radius:15px; color:var(--ll-teal); background:var(--ll-paper) }
+.fu-toolbar label:focus-within { outline:3px solid #ad4800; outline-offset:3px }
+.fu-toolbar input { min-width:0; width:100%; min-height:49px; background:transparent; color:var(--ll-ink); outline:none }
+.fu-toolbar input::placeholder { color:var(--ll-muted); opacity:1 }
+.fu-toolbar button:disabled { background:#e2eae4; color:#415b56 }
+.fu-chips { display:flex; gap:8px; flex-wrap:wrap }
+.fu-chips button {
+  padding:7px 17px; min-height:44px; border:1px solid #becfc2; background:var(--ll-paper); border-radius:999px;
+  font-size:.94rem; font-weight:750
+}
+.fu-chips button:hover { background:#edf6ed; border-color:#518476 }
+.fu-chips button[aria-pressed=true] { color:white; background:var(--ll-teal); border-color:var(--ll-teal) }
+.fu-caption { font-weight:750; font-size:.97rem; margin:19px 0 3px }
+.fu-sources { margin:2px 0 12px; font-size:.92rem; max-width:76ch }
+.fu-sources summary { width:fit-content; color:var(--ll-teal); font-weight:750; cursor:pointer; padding:10px 0; min-height:44px }
+.fu-sources summary:focus-visible { outline:3px solid #ad4800; outline-offset:2px }
+.fu-sources>p { margin:5px 0 10px }
+.fu-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; margin-bottom:18px; align-items:start }
+.fu-card { display:grid; gap:3px; padding:20px; border-radius:20px }
+.fu-card h3 { font-size:1.36rem }
+.fu-card .ll-kicker { font-size:.71rem; margin:0 }
+.fu-title { min-height:51px; display:flex; justify-content:space-between; align-items:center; gap:6px }
+.fu-title .ll-play,.fu-choice .ll-play { flex:none }
+.fu-title .ll-icon,.fu-choice .ll-icon { background:#e5f2e7; color:#165c50; border:1px solid #c5ddca }
+.fu-title .ll-icon:hover:not(:disabled),.fu-choice .ll-icon:hover:not(:disabled) { background:#cee8d9 }
+.fu-card>.ll-link { justify-self:start; font-size:.91rem; margin-top:5px; min-height:44px }
+.fu-card>.ll-link[aria-expanded=true] svg { transform:rotate(180deg) }
+.fu-card [id] { font-size:.96rem }
+.fu-card .gl-models { margin:12px 0 19px; padding:0 12px }
+.fu-card .gl-model p:first-child { font-size:1rem }
+.fu-card .gl-model { gap:8px }
+.fu-card [id] .ll-label { font-size:.7rem }
+.fu-round { max-width:725px }
+.fu-round .ll-session-nav { justify-content:space-between }
+.fu-round .ll-link { justify-self:start }
+.fu-round .ll-btn { justify-self:start }
+.fu-round .ll-kicker { margin:0 }
+.fu-voice { margin:15px 3px }
+.fu-choice { display:flex; gap:12px; align-items:center }
+.fu-choice .ll-choice:disabled { text-decoration:line-through }
+.fu-choice .ll-choice { min-width:0 }
+.fu-feedback { display:grid; gap:9px; scroll-margin-block:22px; background:#e2f4e7; padding:19px; border-radius:16px }
+.fu-feedback[data-state=missed] { background:#ffedd5 }
+.fu-feedback[data-state=missed] .ll-kicker { color:#8d431a }
+.fu-feedback[data-state=shown] { background:#edf0fb }
+.fu-feedback .gl-model { padding:2px 0 }
+.fu-feedback .ll-btn { margin-top:9px }
+.fu-message { padding:14px 0 6px }
+.fu-message .ll-kicker { font-size:.71rem; margin-bottom:1px }
+.fu-chat { display:block; width:fit-content; padding:11px 16px; border-radius:18px 18px 18px 2px; margin:9px 0 12px; background:#fffefa; color:#213c37; font-weight:800 }
+.fu-chat :is(strong,.fu-code) { background:#ffe3a2; color:#68411b; border-radius:6px; padding:4px 6px }
+.fu-chat .fu-code { text-underline-offset:3px; text-decoration:underline; min-height:44px }
+@media (max-width:930px) {
+  .fu-cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .fu-art { width:149px; margin:0 }
+}
+@media (max-width:630px) {
+  .fu-toolbar,.fu-cards { grid-template-columns:minmax(0,1fr); gap:12px }
+  .fu-toolbar label { padding-inline:12px; gap:7px }
+  .fu-art { display:none }
+  .fu .gl-heading { min-height:0; padding:20px; margin:7px auto 16px }
+  .fu-chips { gap:6px }
+  .fu-chips button { padding:6px 12px; font-size:.88rem }
+  .fu-choice { gap:6px }
+  .fu-choice .ll-choice { padding:10px; gap:8px }
+  .fu-choice .ll-choice>b { display:none }
+  .fu-card { padding:16px }
+  .fu-feedback { padding:15px }
+  .fu-round .ll-btn { width:100% }
+  .fu-caption { margin-top:14px }
+}

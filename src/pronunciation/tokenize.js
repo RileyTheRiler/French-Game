@@ -31,8 +31,13 @@ export function phraseTokens(text) {
 // can be silent or supply /z/. Keep optional readings out of this list.
 export function contextualEnding(word, next) {
     if (!next) return;
-    const number=word.toLowerCase();
+    // Use the last part of the number in quatre-vingt-dix ans,
+    // quatre-vingt-neuf ans or dix-huit personnes.
+    const form=word.toLowerCase().replace(/[‐‑]/g,'-');
+    const number=form.split('-').at(-1);
     const noun=next.toLowerCase();
+    if (number==='neuf' && form.includes('-') && /^(heures?|ans?)$/.test(noun)) return 'v';
+    if (form==='quatre-vingts' && /^(heures?|ans?|euros?|enfants?|amis?|élèves?|étudiants?)$/.test(noun)) return 'z';
     if (/^(six|dix|huit)$/.test(number) &&
         /^(jours?|kilos?|minutes?|semaines?|pommes?|premières?|cents?|mois|personnes?|livres?|francs?|fois|mètres?)$/.test(noun)) return 'silent';
     if (/^(six|dix|vingt)$/.test(number) && /^(heures?|ans?|enfants?|euros?|amis?|élèves?|étudiants?)$/.test(noun)) {

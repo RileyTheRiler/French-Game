@@ -1,37 +1,9 @@
 import { test, expect } from '@playwright/test';
-import AxeBuilder from '@axe-core/playwright';
+import { start, hear, audit } from './recordedExamples';
 import { button, getProfile } from './helpers';
 import { cases } from '../src/learning/work/content';
 
 const link = (page,name) => page.getByRole('link',{name,exact:true});
-
-async function start(page,lang,url='/work') {
-    await page.addInitScript(lang=>{
-        localStorage.setItem('lingolift.language',lang);
-        Object.defineProperty(window,'speechSynthesis',{value:undefined});
-        window.played=[];
-        const play=HTMLMediaElement.prototype.play;
-        HTMLMediaElement.prototype.play=async function(){
-            await play.call(this);
-            if (this.src.startsWith('blob:') && this.duration > 0) window.played.push(this.duration);
-        };
-    },lang);
-    await page.goto(url);
-    await expect(page.locator('.gl-book')).toBeVisible();
-}
-
-async function hear(page,location,slow=false) {
-    const before = await page.evaluate(()=>window.played.length);
-    await button(location,slow?'Listen slowly':'Listen').first().click();
-    await expect.poll(()=>page.evaluate(()=>window.played.length)).toBe(before+1);
-}
-
-async function audit(page) {
-    await page.evaluate(()=>document.fonts.ready);
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    const {violations} = await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
-    expect(violations.map(v=>[v.id,v.nodes[0].target,v.nodes[0].failureSummary])).toEqual([]);
-}
 
 async function decide(page,turn,advance,retry=false) {
     const area = page.locator('.wk-options');
@@ -54,7 +26,7 @@ async function decide(page,turn,advance,retry=false) {
 for(const [lang,jobs] of Object.entries(cases)) for(const job of jobs) {
     test(lang+' · '+job.title+' · recall terms, revise a letter and resolve both turns at work',async({page})=>{
         await page.setViewportSize({width:lang==='fr'?1220:380,height:803});
-        await start(page,lang);
+        await start(page,lang,'/work');
         const before = await getProfile(page,lang);
         await link(page,job.title).press('Enter');
         await expect(page.locator('h1')).toHaveText(job.name);
@@ -106,7 +78,7 @@ test('keyboard and small-screen use, including a denied microphone and spelling 
     await page.addInitScript(()=>Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:async()=>{
         throw new DOMException('Denied','NotAllowedError');
     }}));
-    await start(page,'es');
+    await start(page,'es','/work');
     await audit(page);
     await link(page,'Legal services').press('Enter');
     await link(page,'Meeting simulator').click();

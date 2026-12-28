@@ -191,3 +191,9 @@ The original technology email asked for more than one line from a group with roo
 Use a shared brief and independently worded French and Spanish examples. Judge a reply against the details supplied, such as a deadline, the recipient or whether a forecast is certain. An answer can be good French or Spanish and still fail to do what a colleague asked. Give that reason and time to try again. A learner may rehearse an answer before opening the alternatives. Recording is optional and temporary.
 
 The result counts first selections in that exercise. Keep the French collection reward for finishing a correct email and for first choices matching the meeting brief, once per attempt. These rewards and any comparison with a model do not determine the bilingual profile, stage or practice level.
+
+## 2026-12-28 · Check meaning in a particular situation
+
+The previous quiz could reshuffle its distractors while displaying feedback. It also offered an etymological form as the meaning of *chanmé* in a compliment. Keep the two collection routes, regional groups, first-choice rewards and informal word list. Each new question gives a short scene, one example and three plausible paraphrases. Deal the filtered list without replacement and keep the text and options fixed until the learner moves on. Give a learner time to propose a reply before viewing the choices. Respect an explicit hint or reveal in the first-choice count.
+
+[The lexical audit](docs/FRENCH_USAGE.md) ties the readings to two dictionary snapshots and explains their shared origin and limits. Keep *durer* as a comparison outside the scored questions. A dictionary entry supports a possible reading in French. Claims about frequency or a whole community need different evidence. Keep the synthetic voice label visible. For texting show the actual code and a playable expansion. Teach a spoken phrase separately from the writing convention.

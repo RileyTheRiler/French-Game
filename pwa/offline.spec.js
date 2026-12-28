@@ -120,6 +120,11 @@ test('optional course packs can be saved, verified and used offline',async({page
     await page.goto('/lessons?topic=questions');
     await page.locator('.gl-model').last().getByRole('button',{name:'Listen',exact:true}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await page.goto('/real-world/dialects?group=senegal');
+    await page.getByRole('searchbox').fill('fish');
+    await page.getByRole('button',{name:'Play 1 message',exact:true}).click();
+    await page.locator('.fu-round .gl-models').getByRole('button',{name:'Listen',exact:true}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
     await page.goto('/work?case=legal&task=meeting');
     await page.locator('.wk-prompt').getByRole('button',{name:'Listen slowly',exact:true}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);

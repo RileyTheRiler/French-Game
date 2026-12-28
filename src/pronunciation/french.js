@@ -34,6 +34,11 @@ const preferred = {
     hui: 'ɥi', aujourd: 'oʒuʁd', yeux: 'jø', oignon: 'ɔɲɔ̃', accueil: 'akœj', mille: 'mil', eux: 'ø',
     veut: 'vø', voulons: 'vulɔ̃', peuvent: 'pœv', as: 'a', ont: 'ɔ̃',
     suis: 'sɥi', où: 'u', que: 'kə', qui: 'ki', leur: 'lœʁ', heures: 'œʁ', eau: 'o',
+    // Context in the regional and informal exchanges, including the
+    // thank-you interjection cimer rather than the homographic verb.
+    tiguidou:'tigidu', natel:'natɛl', essencerie:'ɛsɑ̃sʁi', thiéboudiène:'tjebudjɛn',
+    bissap:'bisap', cimer:'simɛʁ', keuf:'kœf', keufs:'kœf', relou:'ʁəlu', chanmé:'ʃɑ̃me',
+    chelou:'ʃəlu', kiffer:'kife', kiffe:'kif', seum:'sœm',
     // Frequent inflected forms, names, and contextual defaults missing
     // or ambiguous in the compiled lexicon.
     sophie:'sɔfi', jacques:'ʒak', camille:'kamij', dupont:'dypɔ̃', antoine:'ɑ̃twan', moreau:'mɔʁo',
@@ -203,7 +208,7 @@ export function liaison(word, next, parts) {
     const sound = liaisonSound(word, next);
     if (!sound) return;
     const last = parts.at(-1);
-    if (sound === 'v' || /^(six|dix)$/i.test(word)) {
+    if (sound === 'v' || /(?:^|[-‐‑])(?:six|dix)$/i.test(word)) {
         last.sound = sound;
         last.sounds = [sound];
         last.link = true;
