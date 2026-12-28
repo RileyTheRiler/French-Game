@@ -320,3 +320,27 @@ test('save just one French review topic, play words, examples and tapped sounds 
     expect(await page.evaluate(()=>caches.has('lingolift-topic-fr-numbers'))).toBe(false);
     expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('frenchApp_vocab')).filter(w=>w.reviewHistory?.length).length)).toBe(9);
 });
+
+test('playroom samples and all 16 picture labels work offline with the starter audio',async({page,context})=>{
+    await install(page);
+    await context.setOffline(true);
+    await page.goto('/grow');
+    for (const lang of ['fr','es']) {
+        await page.getByLabel('Learning language').selectOption(lang);
+        await expect(page.locator('.kite-journal .ll-kicker')).toContainText(lang==='fr'?'French':'Spanish');
+        await page.locator('.kite-about summary').press('Enter');
+        const panel=page.locator('.kite-reports');
+        const pictures=panel.getByRole('group',{name:'Choose a playroom word'}).getByRole('button');
+        await expect(pictures).toHaveCount(8);
+        for (const picture of await pictures.all()) {
+            await picture.click();
+            const count=await page.evaluate(()=>window.started.length);
+            await panel.getByRole('button',{name:'Listen',exact:true}).click();
+            await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(count+1);
+            expect(await page.evaluate(()=>window.started.at(-1))).toBeGreaterThan(0);
+        }
+    }
+    await expect(page.locator('.kite-word-history')).toHaveCount(0);
+    expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
+    expect(await page.pageErrors()).toEqual([]);
+});

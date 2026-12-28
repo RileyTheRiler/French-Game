@@ -359,3 +359,9 @@ When a message cannot be interpreted, leave it available to edit. Tell the learn
 A written message can name a wrong place and a right one. Choosing either the first or the last place would send Sam to the wrong place for some perfectly clear corrections. In a follow-up, require two complete clauses, one negative and one positive, about two distinct alternatives of the same kind. A denial on its own does not indicate a destination. Mixed details, duplicate values, unanswered questions and other dates still need clarification. A new booking always requires the player’s confirmation.
 
 Keep the interpreter local and narrow. Treat greetings and arrangements as whole phrases so a stray word cannot hide an unknown part of the message. New reply patterns change what the program understands. The story’s spoken text and saved data formats stay the same. The extra examples are development checks. A coverage estimate needs independent writers.
+
+## Show how a word was chosen
+
+A caregiver may mark a word as understood, spoken or both. The [checks on the 12-month samples](docs/GROWTH.md#one-word-on-two-checklists) show that for every picture item here the reports of speaking are a subset of the reports of understanding. Using separate bars on the same scale lets readers see that overlap. Both counts include denominators. A picture opens the sample for one language at a time because the two checklists and groups of respondents differ.
+
+Keep this in the journal’s optional explanation of ages. Reuse the playroom images, speech and word inspector without calling the answer or progress functions. Later checklists report production for the noun. They cannot establish an age for asking a particular question. Leave those cross-sectional snapshots in the research notes. A line through the points would suggest we followed the same child.

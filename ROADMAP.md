@@ -23,8 +23,11 @@
 - [x] P1 · Exercise all 21 actions in both languages and both new routes offline. Check both courses from empty profiles.
 - [x] P1 · Review the new takes, especially Spanish words ending in *i* before a vowel. Verify audio upgrades on an older install.
 - [x] P1 · Check the scenes, recording integrity, older saves and first-time journeys in both languages.
-- [ ] P1 · Compare the changing use of one word across childhood and document the limits of each inventory.
-- [ ] P1 · Verify phone controls, installed updates and the final public release with the new conversation.
+- [x] P1 · Compare the changing use of one word across childhood and document the limits of each inventory.
+- [x] P1 · Let players explore the 16 first-word counts in the journal and hear the pictures without filling in a learner history.
+- [ ] P2 · In the opening playtest, ask what a bar counts, why the same word appears twice and whether players read a birthday as a score.
+- [x] P1 · Verify phone controls, installed updates and the final public release with the new conversation.
+- [x] P1 · Rehearse changing languages in the guide, preserving unfinished stories and playing every picture label after the installation updates offline.
 - [ ] P2 · Have educators and speakers check the age fit and register of each exchange, including regional variation.
 
 ## Release

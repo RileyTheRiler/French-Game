@@ -638,3 +638,25 @@ test('plan an afternoon in French by touch or keyboard, then correct a friend',a
     await page.getByLabel('Learning language').selectOption('es');
     await expect(page.locator('.pc-grid')).toHaveAttribute('data-phase','ask');
 });
+
+test('compare a playroom word in both samples without completing a match',async({page})=>{
+    await page.goto('/grow');
+    const chart=page.locator('.kite-reports');
+    const journal=page.locator('.kite-about');
+    for (const [lang,word,counts] of [['fr','livre',['56 of 99','22 of 99']],['es','libro',['17 of 89','1 of 89']]]) {
+        await page.getByLabel('Learning language').selectOption(lang);
+        await expect(page.locator('.kite-journal .ll-kicker')).toContainText(lang==='fr'?'French':'Spanish');
+        await press(journal.locator('summary'));
+        await press(button(chart,'Reports for book'));
+        await expect(chart.locator('dd')).toHaveText(counts);
+        await press(chart.locator('[data-pronounce="'+word+'"]'));
+        const dialog=page.getByRole('dialog');
+        await expect(dialog.locator('.pair').first()).toBeVisible();
+        await press(button(dialog,'Close pronunciation'));
+        await expect(button(chart,'Reports for book')).toHaveAttribute('aria-pressed','true');
+        await fits(page);
+    }
+    await press(page.getByRole('link',{name:'Play first words'}));
+    await expect(page.locator('.ll-bubble')).toContainText('la pelota');
+    await expect(page.locator('.ll-crawler .character')).toHaveAttribute('data-pose','reach');
+});

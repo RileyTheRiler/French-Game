@@ -354,6 +354,24 @@ async function tryGrowingUp(page) {
     await listen(page.locator('.kite-example').last(),'¿Quieres agua? ¡Toma!');
     await page.reload();
     await page.getByRole('link',{name:'Growth journal',exact:true}).click();
+    const journal=page.locator('.kite-journal');
+    const chart=journal.locator('.kite-reports');
+    await journal.locator('.kite-about summary').click();
+    await click('Reports for apple');
+    await chart.getByText('44 of 89',{exact:true}).waitFor();
+    await chart.getByText('1 of 89',{exact:true}).waitFor();
+    const apple=await recordingCheck(page,'es');
+    await apple(chart,'la manzana');
+    await page.getByLabel('Learning language').selectOption('fr');
+    await journal.locator('.ll-kicker').filter({hasText:'French'}).waitFor();
+    await journal.locator('.kite-about summary').click();
+    await click('Reports for book');
+    await chart.getByText('56 of 99',{exact:true}).waitFor();
+    await chart.getByText('22 of 99',{exact:true}).waitFor();
+    const book=await recordingCheck(page,'fr');
+    await book(chart,'le livre');
+    await page.getByLabel('Learning language').selectOption('es');
+    await journal.locator('.ll-kicker').filter({hasText:'Spanish'}).waitFor();
     await page.getByRole('link',{name:'Play in the park'}).click();
     await page.locator('.mp-park[data-move="more"]').waitFor();
     const replay=await recordingCheck(page,'es');
@@ -576,7 +594,7 @@ async function checkGame(baseURL) {
         await playScene(page);
         await playRestaurantModel(page);
         assert.deepEqual(errors, []);
-        const checks = 'French and Spanish practice, gradual growth, park moves, Lina’s picnic, world travel, story choices, word inspection, ' +
+        const checks = 'French and Spanish practice, gradual growth, caregiver reports, park moves, Lina’s picnic, world travel, story choices, word inspection, ' +
             'audio including exact recordings for French verb endings, Spanish vowels, the picnic and accepted vocabulary variants, draft revision, messages, relay, ' +
             'grammar, workplace tasks, progress, the evidence guide and the original French collection';
         console.log('Verified '+checks+' on '+baseURL);

@@ -6,6 +6,8 @@ To start with a conversation at any age, open [Lina’s picnic](https://french-g
 
 To try a correction, send *Je t’attends à la bibliothèque à quatre heures.* After confirming, Sam asks whether to come at five. Try *Non, pas à cinq heures, à quatre heures !* In Spanish, try *Nos juntamos en el mercado a las cinco.* When Sam offers a ride, correct the pickup place with *En el mercado, no en la biblioteca.* An unrecognised message may be valid. Rephrasing and phrase help remain available.
 
+Curious about the ages? Open **What do the ages mean?** in the [growth journal](https://french-game-beryl.vercel.app/grow). Pick the ball, listen and select a word. Then compare the book with the apple. The bars show what caregivers reported at 12 months in the selected language. These are sample counts. You can explore all eight pictures without completing a match.
+
 Try the [growth journal](https://french-game-beryl.vercel.app/grow) to see how this character grows. In [Play in the park](https://french-game-beryl.vercel.app/grow/moves), start by reaching for the ball. Find five different objects in the playroom. Choose **Go outside** and start **First words**. Make four short replies to open **Two words together**. Use **Look back** in the journal to hear them again. As familiar words return, open **How familiar words grow** in the journal. Recall a line from the cue, reveal it and compare the sounds. Try water in Spanish, calling Mum in French or the ball and kite in either language.
 
 1. Pick French or Spanish at the top of the screen. Find five objects in the playroom or choose a starting stage with the short check. Open **Review answers** to hear the corrections before deciding where to start.
@@ -70,7 +72,7 @@ For the optional review, see [how to compare an independent translation with the
 
 ## Next
 
-Check speech, installation, recording and interrupted playback on physical iOS and Android devices. Arrange independent review of both languages, including dialect choices and the leap from guided listening to unscripted speech. Streaks and cross-device sessions are deferred. Learners can play without signing up.
+First, see whether new players can explain the character’s age and use their own words with Lina. Check speech, installation, recording and interrupted playback on physical iOS and Android devices. Arrange independent review of both languages, including dialect choices and the leap from guided listening to unscripted speech. Streaks and cross-device sessions are deferred. Learners can play without signing up.
 
 [Backlog](ROADMAP.md) · [Narrative research](docs/NARRATIVE.md) · [Change log](CHANGELOG.md) · [Decisions](DECISIONS.md)
 

@@ -303,3 +303,5 @@
 - Fixed guided replies after a misunderstanding in the picnic. A suggested phrase replaces the last unsuccessful wording. Editing it by hand first keeps the edit and adds the new phrase after it.
 
 - Extended the picnic conversation to understand alternative wording such as *Retrouve-moi*, *Je t’attends*, *Nos juntamos* and *Podemos vernos*. Sam can now hear which detail you reject and which one you mean. Unresolved replies offer a more specific suggestion.
+
+- Added a picture guide under **What do the ages mean?** in the growth journal. Hear each playroom word and see how many caregivers reported understanding and saying it. The guide keeps the character and the learner record unchanged. [Follow the ball across the two checklists](docs/GROWTH.md#one-word-on-two-checklists).
