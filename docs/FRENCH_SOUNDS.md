@@ -6,17 +6,17 @@ Open [Letters & sounds](https://french-game-beryl.vercel.app/sounds) in French. 
 
 The app starts with [IPA Dict](https://github.com/open-dict-data/ipa-dict) and uses a set of course readings and spelling correspondences. We compared the [same analysis that appears on screen](../src/pronunciation/analyze.js) against the spelling and phonological transcription columns of [Lexique 3.83](http://www.lexique.org/), obtained from [pylexique 1.5.1](https://pypi.org/project/pylexique/1.5.1/). [New, Pallier, Brysbaert & Ferrand, 2004](https://doi.org/10.3758/BF03195598) describe an earlier edition of the database. We checked selected headwords in [Verbarium’s French dictionary](https://github.com/verbarium/french-dictionary/tree/97d24b8d0dfe415a401a36054a2170724c8ade12) as well. Dictionaries can share underlying sources, including Wiktionary.
 
-The comparison uses unique lowercase forms from the 7,093 French voice A clip keys. A repeated word contributes once. We keep apostrophes and hyphens inside words, normalize equivalent spellings for lookup and accept any of the reference readings for an exact match. A match can still be wrong for a particular meaning. For example, a dictionary can contain both the verb and compass direction *est*. The script checks neither connected speech nor recorded voices.
+The comparison uses unique lowercase forms from the French voice A clip keys. The first two columns compare the original 7,093 clips. The last includes 21 additional clips for [vocabulary alternatives](VOCABULARY.md). A repeated word contributes once. We keep apostrophes and hyphens inside words, normalize equivalent spellings for lookup and accept any of the reference readings for an exact match. A match can still be wrong for a particular meaning. For example, a dictionary can contain both the verb and compass direction *est*. The script checks neither connected speech nor recorded voices.
 
-| Isolated forms | Before review | After review |
-| --- | ---: | ---: |
-| Exact match to at least one transcription | 2,750 | 2,752 |
-| Review differences grouped by the vowel rules below | 351 | 352 |
-| Review other differences | 22 | 19 |
-| No usable whole-form entry | 506 | 506 |
-| **Total** | **3,629** | **3,629** |
+| Isolated forms | Before review | After review | With vocabulary alternatives |
+| --- | ---: | ---: | ---: |
+| Exact match to at least one transcription | 2,750 | 2,752 | 2,757 |
+| Review differences grouped by the vowel rules below | 351 | 352 | 354 |
+| Review other differences | 22 | 19 | 19 |
+| No usable whole-form entry | 506 | 506 | 507 |
+| **Total** | **3,629** | **3,629** | **3,637** |
 
-The second row groups variants for review by ignoring schwa, grouping /e/ with /ɛ/, /o/ with /ɔ/, /ø/ with /œ/, /a/ with /ɑ/ and /ɛ̃/ with /œ̃/. These differences can change meaning. The procedure keeps oral and nasal vowels apart. A corrupt entry containing a date is excluded. Of the 506 unlisted entries, 413 contain apostrophes or hyphens, including *l’addition*. None of the counts measures accuracy.
+The second row groups variants for review by ignoring schwa, grouping /e/ with /ɛ/, /o/ with /ɔ/, /ø/ with /œ/, /a/ with /ɑ/ and /ɛ̃/ with /œ̃/. These differences can change meaning. The procedure keeps oral and nasal vowels apart. A corrupt entry containing a date is excluded. Of the 507 unlisted entries in the latest check, 413 contain apostrophes or hyphens, including *l’addition*. None of the counts measures accuracy.
 
 ## Decisions after listening and checking the context
 

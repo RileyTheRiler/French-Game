@@ -261,3 +261,10 @@
 - Compare the second c in *convainc* and *convaincre* on the Sounds page. Hear both forms and inspect the letters in each. Letter names used for clothing sizes now have their own readings.
 - Corrected mappings for *gourmet*, *enverrai*, *enverront* and three loanwords. Regenerated thirteen French recordings including the verb pair’s infinitive, *froment*, *porc*, *répétions* and three shopping prompts.
 - Added a reproducible [French dictionary comparison](docs/FRENCH_SOUNDS.md), two separate listening forms and a release check for the exact French verb recordings.
+
+## 28 December 2026 · More ways to answer
+
+- Added 46 accepted vocabulary replies across 25 cards. The game now recognises 95 alternatives alongside the 288 taught terms. Prompts make the article requirement clearer. You can compare your own translation without scoring it.
+- After answering, listen to the wording you used and expand **Also accepted** to hear another option. Thirteen cards explain a distinction, including the difference between a right turn and going straight. Tap the examples to compare their sounds.
+- Added 132 recordings, arranged the Spanish accent keys in two rows on narrow screens and published the [word choices and dictionary checks](docs/VOCABULARY.md).
+- Updated playback tests to check that a slower replay rewinds and only one recording plays, including when a browser reuses a player.

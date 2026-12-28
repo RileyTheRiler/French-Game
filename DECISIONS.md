@@ -293,3 +293,15 @@ A transcription can be true of a different sense or a regional variety. Use [Lex
 Look up whole forms before drawing conclusions. A clothing size, an elided consonant, a name and a common noun may share letters but require different sounds. Limit an audio rewrite to the intended word boundary. One previous correction for *convainc* dropped /k/ inside *convaincre*.
 
 Keep isolated and contextual examples on separate French review forms. Hearing an article or sentence first can supply a clue to the word. Each recording remains linked to its exact digest in the private key, even when two spellings are homophones.
+
+## 2026-12-28 · Check the requested meaning
+
+Translation prompts can have several good answers. The course tests a finite set for each prompt. Keep a taught form and explicitly list alternatives on that same card. Base them on the meaning, grammar and situation. A general synonym replacement would accept *derecho* for a right turn. The [lexical review](docs/VOCABULARY.md) gives examples of the decision in each language.
+
+Identify whether the noun requires the article before the learner answers. Keep comparisons and usage examples hidden until after an attempt. A matching answer should play the matching model. Use the course text for recordings and word inspection so a private response cannot become a recording request. Keep unmatched drafts in the active exercise only.
+
+Offer an explicit ungraded comparison while typing. A learner may want to check a regional expression, a circumlocution or the wording of a full phrase. Count the comparison as guided practice, including if it happens to match. An unlisted reply submitted for scoring can reappear for review. Avoid declaring all unlisted texts ungrammatical.
+
+## 2026-12-28 · Verify the sound a learner requests
+
+A test of slower listening assumed each call to play had a separate paused predecessor. Rewinding an active recording reuses the same player. Check the starting position, requested rate, playback progress, number of audible sources and cleanup on navigation. Check the pronunciation panel within the spelling note when the same spelling also appears in the answer.

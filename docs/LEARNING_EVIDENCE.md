@@ -40,7 +40,7 @@ The instructional models also need checking. We compared [French word forms](FRE
 | Activity | What the learner actually does | What to try next |
 | --- | --- | --- |
 | First words, map and deliveries | Hears a word and chooses a picture, or follows a written clue to a destination. Getting there also uses visual and spatial cues. | Ask for the same object or destination with the picture removed. |
-| Word recall and Falling Words | Types a word from a meaning. The optional time limit adds motor and attention demands. A dropped word can reflect timing. | Use untimed retrieval before concluding a word is weak. Try it in a sentence. |
+| [Word recall](VOCABULARY.md) and Falling Words | Types one of the listed forms for a meaning. Other wording can be valid. A dropped word can reflect timing. | Try untimed recall. Use **Compare without scoring** to explore a different translation. Try it in a sentence. |
 | Spaced review, saved cards and mistakes | Revisits a particular card. Early corrections and explicitly assisted turns are useful practice. | Check the same prompt after a gap, then change the situation. |
 | Sentence builder | Orders provided words. The available pieces constrain the answer. | Try expressing the same intention without tiles in Everyday writing. |
 | Verb workshop, Grammar and Spot & repair | Supplies a verb, recognises a matching form or repairs a supplied phrase. A correction can draw on the wording already on screen. | Change the subject, number or social relationship in a new message. |
