@@ -14,6 +14,7 @@
 - [x] P1 · Give each stage its own French and Mexican Spanish tasks. Distinguish understanding, choosing a reply and composing a new one.
 - [x] P1 · Review early scene pacing, add a separate practice choice at check-in and show recognised words and constructed models in a journal.
 - [x] P1 · Show changes in posture, movement, vocabulary and grammar in the playroom, street, map and growth journal.
+- [x] P1 · Check variation in grammar reports within the same sample and age. Follow a word across earlier and later uses in the journal without creating extra learner records.
 - [x] P1 · Fine-tune early vocabulary against item-level reports. Distinguish the character’s speech from broader practice in town.
 - [x] P1 · Let players try current moves and revisit earlier abilities with a spoken cue for each part of the story.
 - [x] P1 · Exercise all 21 actions in both languages and both new routes offline. Check both courses from empty profiles.

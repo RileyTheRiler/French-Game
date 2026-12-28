@@ -6,6 +6,7 @@ import { useLearner } from '../useLearner';
 import { Character } from '../world/Avatar';
 import { canVisitScene, characterAt, sceneCount, sceneTrail, stageScenes, turnsPerScene } from './steps';
 import { growthScene } from './content';
+import { wordHistory } from './wordHistory';
 import Postcard from './Postcard';
 
 export function Example({text,meaning,slow=false,disabled=false}) {
@@ -90,6 +91,37 @@ function Chapter({stage}) {
     </details>;
 }
 
+function GrowingWords() {
+    const {lang,profile}=useLearner();
+    const groups=wordHistory(lang,profile);
+    if(!groups.length) return null;
+    return <details className="ll-panel kite-word-history">
+        <summary><BookOpen size={22}/> How familiar words grow <ChevronDown size={18}/></summary>
+        <p>Try saying each line before you open it. Compare the examples you met at different ages in the story.</p>
+        {groups.map(group=><section key={group.id}>
+            <h2>{group.name}</h2>
+            <ol>
+                {group.examples.map(example=><li key={example.key}>
+                    <div className="kite-word-age">
+                        <Character stage={example.stage} fraction={example.fraction}/>
+                        <div><span className="ll-label">{example.age}</span>
+                            <p className="ll-subtle">{example.kind}</p></div>
+                    </div>
+                    <p>{example.prompt}</p>
+                    <details>
+                        <summary>
+                            <span className="kite-show">Show model</span><span className="kite-hide">Hide model</span>
+                            <span className="kite-sr"> · {example.prompt}</span><ChevronDown size={16}/>
+                        </summary>
+                        <Example text={example.text} meaning={example.meaning}/>
+                    </details>
+                </li>)}
+            </ol>
+            {group.note && <p>{group.note}</p>}
+        </section>)}
+    </details>;
+}
+
 function FirstWords() {
     const {profile,course}=useLearner();
     const first=course.first.filter(item=>profile.records[item.id]?.solved);
@@ -149,6 +181,7 @@ export default function Journal({missing=false}) {
                 <Link to="/evidence" className="ll-link">How practice works <ArrowRight size={16}/></Link>
             </details>
         </div>
+        <GrowingWords/>
         <FirstWords/>
         {stageScenes.map((_,stage)=>stage>0 && <Chapter key={stage} stage={stage}/>)}
     </div>;

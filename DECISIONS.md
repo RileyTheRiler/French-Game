@@ -343,3 +343,9 @@ On listening to *¡Mi osito!* we heard an extra consonant at the join. The same 
 An independent AI read the [pitch](docs/CONCEPT.md) without seeing our earlier reasoning or testing the software. Its most useful objection was that adults with beginner language skills can still be ready to organise something. Keep the user's gradual childhood. Make one independent role available from the start. In the proposed picnic, a player chooses a meeting point by communicating with Lina. Which detail a second speaker needs should depend on that message.
 
 Keep the cost of the experiment small. Use authored dialogue, two viable plans, inspectable examples and a confirmation step. If an interpretation is uncertain, ask again without recording an error. Store only a confirmed choice and whether the follow-up is settled. Treat the critique as a product hypothesis. People still need to check the language, welcome, accessibility and learning outcome.
+
+## Compare familiar words across ages
+
+Ages group scenes in this character’s life. Even within an age and inventory the grammar reports vary considerably. [The sample checks](docs/GROWTH.md) led us to keep concrete examples of language in context instead of assigning a word count or sentence score to an age.
+
+The journal looks up the original picture name or turn only after a learner has encountered it. It compares two or more examples of a familiar word. Hearing, choosing, building and reusing a phrase have separate labels. A player can try to recall a line before revealing it. No typed replies, recordings or extra achievement flags are needed.

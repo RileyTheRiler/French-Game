@@ -9,10 +9,19 @@ A child spots a cat outside the bakery. Several years later, the same child can 
 - In the playroom, match spoken or written words to familiar objects. Reaching, crawling and pulling up are illustrations. A picture match is evidence of recognition on that task. It cannot establish that the learner can say the word.
 - Try [Play in the park](https://french-game-beryl.vercel.app/grow/moves). Reach for the ball when an adult says *Tu vois le ballon ?* or *¿Ves la pelota?* Later, kick it with *À moi !* or *¡Me toca!* A friend, a market stall and a busier town give the character more to talk about. All 21 movements can be replayed as they become available. **Listen and choose** opens with the third action. You can try again or read along. The park awards no scores.
 - Open the [growth journal](https://french-game-beryl.vercel.app/grow). The current chapter shows the next task. Look back at words and lines from completed turns. One person can have different story ages in the two languages.
+- **How familiar words grow** opens after two encounters with the same word in the examples below. Try saying the line before revealing the example and listening to it. Click, tap or hover over a word to inspect its sounds. These are models from the game, including any you met with support.
 - In each scene, listen or read, choose a reply to fulfil an intention, assemble a line, then use a similar pattern with a changed detail. The last turn begins with an empty text box. Tiles, accent buttons, a clue, retries and optional personal recording are available. An adult sometimes replies with a fuller version of a child’s idea.
 - Each completed turn moves the scene along. A wrong answer, a transcript, a clue or opening tiles on the final turn marks that turn as supported. A retry can finish it. This is a story, so support stays available throughout. The journal stores the completed prefix and support indices. It shows the authored models. It keeps no copy of a learner’s text or voice.
 - The separate town tasks let players try other roles. Local missions and The Paper Bird still require a range of unassisted answers. The world opens the next place when the current story scenes and local requirements are complete. A starting check can open an older role by choice. Earlier scenes remain playable without pretending they were solved.
 - Story turns, avatar size, activities, deliveries, elapsed time and birthdays never enter the course’s skill estimates. A player can keep a chosen practice level as the character grows. The age labels disappear in adulthood. Work, transport and mentoring are roles in the plot.
+
+### A word can do a different job
+
+In French, the child calls *Maman !* and later points something out to her with *Là, maman !* In Spanish, the drink in a picture match, *el agua*, becomes *¡Agua!*, *Más agua.* and *Quiero agua.* The first-person verb expresses who wants it. Understanding a label, putting two words together and saying a full request are different tasks.
+
+Both stories follow the ball from a picture through a request to a question. Listen for *le ballon* becoming *mon ballon* in *Il est où, mon ballon ?* Compare *la pelota* and *mi pelota* in *¿Dónde está mi pelota?* Later the kite comes back when Lina promises to mend it. Report what she said to another person. Listen for *réparerai* and *réparerait* in context, or compare *voy a arreglar* and *arreglaría*. In many varieties of French the two verb endings can sound alike.
+
+The journal uses completed turns and recognised objects to assemble these examples. An advanced starting point never fills in a backstory. The first examples can appear without the later ones. Their comparison note stays hidden until the player meets each example. Replaying a model provides another chance to compare and remember. It adds no points or evidence to a skill estimate.
 
 ## What the observations support
 
@@ -49,6 +58,25 @@ On the **Words and Sentences** form, the following production counts guided what
 The [Wordbank book’s grammar analysis](https://github.com/langcog/wordbank-book/blob/859392a25660f7253c5f4b9ec1f1efc3eb4409b7/013-grammar.Rmd) uses a separate data snapshot. For Spanish (Mexican), 24/63 responses at 18 months, 79/89 at 24 months and 60/62 at 30 months were positive on the combining-words item. The summary contains **no matching combining-words row for French (French)**. The early French pairings are editorial examples. A word checked on an inventory does not show that the full phrase was observed.
 
 Some sources include longitudinal and bilingual samples. Observations across ages may concern the same child. Country, language exposure, reporting practices and inventory design affect the counts. Reports are neither a census nor individual developmental targets. We drew on the relative ordering for particular tasks and wrote new dialogue. No raw child records are distributed with the game.
+
+### How much grammar can the same age include?
+
+The grammar chapter also reports the number of items on which a caregiver selected the more complex of two forms. Even among children of exactly the same age in months, counts varied considerably. The two language inventories use different items and different scales. Here “over half” is just a way to show the spread within an inventory.
+
+| Inventory | Month | Reports | Zero complex options marked | Over half marked |
+| --- | ---: | ---: | ---: | ---: |
+| French, 16 pairs | 16 | 41 | 40 | 1 |
+| French, 16 pairs | 23 | 33 | 25 | 2 |
+| French, 16 pairs | 24 | 36 | 18 | 5 |
+| Mexican Spanish, 37 pairs | 18 | 63 | 53 | 1 |
+| Mexican Spanish, 37 pairs | 24 | 89 | 28 | 21 |
+| Mexican Spanish, 37 pairs | 30 | 62 | 7 | 27 |
+
+For example, at 24 months 18 of 36 French reports had zero of the 16 more complex options marked. Five had at least nine. Both appear at the same age. A zero is a value in this dataset. It cannot show that the child has no grammar. The summary cannot tell us whether this particular child would say *Je veux le ballon.* Production of a familiar phrase can also precede flexible use of its parts.
+
+The French summary includes just one complexity report at 18 months, so we have left that month out of this table. The other rows are descriptive snapshots. Reports may repeat across ages. The instruments, caregivers and samples differ and the item sets tap different constructions. Comparing French and Spanish percentages would not tell us which language is acquired faster.
+
+In the game, the bakery chapter includes pointing, adding a word and making a full request. The player can use help throughout the story. Five picture matches open the bakery. They measure task completion only. We avoid inferring a vocabulary size or requiring a sentence length or number of inflections for a birthday.
 
 ## From short phrases to a community story
 

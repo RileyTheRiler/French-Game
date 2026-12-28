@@ -297,3 +297,5 @@
 - Wrote the [game concept](docs/CONCEPT.md) for the movement build and requested an independent AI critique. Prioritised an early, age-independent conversation with consequences.
 
 - Added [Lina’s picnic](https://french-game-beryl.vercel.app/picnic). Choose an indoor meeting by writing to a friend, confirm what she understood, then help Sam pick up food or a passenger. Both plans work from the first screen in French or Spanish. The outcome can be revisited without keeping the learner’s drafts.
+
+- Added **How familiar words grow** in the growth journal. Follow water, a parent, the ball and the kite in examples the player has met. Listen again, inspect sounds and compare grammar. Documented six samples of variation in caregiver reports at the same age.

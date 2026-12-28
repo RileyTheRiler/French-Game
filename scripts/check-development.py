@@ -106,12 +106,27 @@ def words(path, lang):
 
 def combinations(path):
     grammar = feather.read_table(source(path, 'grammar_summary.feather'),
-                                 columns=['language', 'coded_type', 'age', 'positive'])
+                                 columns=['language', 'coded_type', 'age', 'positive', 'num_items'])
     grouped = selected(grammar, coded_type='combine')
     check('French (French) · combine rows available', len(selected(grouped, language='French (French)')), 0)
     for age, expected in [(18, (24, 63)), (24, (79, 89)), (30, (60, 62))]:
         sample = selected(grouped, age=age, language='Spanish (Mexican)')
         check(f'Spanish (Mexican) · positive combining report at {age} mo', tally(sample, 'positive'), expected)
+
+    # A complexity row aggregates a set of paired constructions. Check the
+    # published aggregates per inventory, never map a player's score to age.
+    complexity = selected(grammar, coded_type='complexity')
+    for lang, size, rows in [
+        ('French (French)', 16, [(16, 41, 40, 1), (23, 33, 25, 2), (24, 36, 18, 5)]),
+        ('Spanish (Mexican)', 37, [(18, 63, 53, 1), (24, 89, 28, 21), (30, 62, 7, 27)])
+    ]:
+        for age, n, zero, majority in rows:
+            sample = selected(complexity, language=lang, age=age)
+            check(f'{lang} · items at {age} mo', pc.unique(sample['num_items']).to_pylist(), [size])
+            counts = sample['positive']
+            check(f'{lang} · reports / none / over half at {age} mo',
+                  (len(counts), pc.sum(pc.equal(counts, 0)).as_py(),
+                   pc.sum(pc.greater(counts, size // 2)).as_py()), (n, zero, majority))
 
 
 if __name__ == '__main__':

@@ -153,3 +153,19 @@
 }
 .kite-walker.rides>.bike { bottom:-10% }
 .kite-walker.rides>.vehicle,.mp-park .vehicle { overflow:visible }
+
+.kite-word-history { padding:14px clamp(14px,2vw,22px); margin:18px 0; background:#fff9eb }
+.kite-word-history>summary { font-size:1.24rem; line-height:1.25 }
+.kite-word-history>summary svg { flex:none }
+.kite-word-history>summary svg:last-child { margin-left:auto }
+.kite-word-history>p { margin:8px 0 0 }
+.kite-word-history section { margin:22px 0 8px }
+.kite-word-history h2 { font-size:1.35rem }
+.kite-word-history ol { padding:0; margin:9px 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr)); gap:12px }
+.kite-word-history li { list-style:none; padding:14px; background:white; border:1px solid var(--ll-border); border-radius:17px }
+.kite-word-age { display:flex; align-items:center; gap:9px; margin-bottom:8px }
+.kite-word-age .character { width:52px; height:68px; flex:none }
+.kite-word-age .ll-label { color:#92451d }
+.kite-word-history .ll-subtle { font-size:.92rem }
+.kite-word-history details[open] .kite-show,.kite-word-history details:not([open]) .kite-hide { display:none }
+.kite-word-history .kite-example { display:flex; align-items:flex-start; flex-direction:column; gap:8px; padding-top:7px; border-top:1px solid var(--ll-border) }

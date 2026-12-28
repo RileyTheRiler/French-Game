@@ -566,3 +566,9 @@ The first 41 targeted checks passed across growth, profiles, courses and The Pap
 - First picnic pass. Two tests exposed a rejected *5pm* and an invalid nullable profile returning null rather than a boolean. Updated recognition and validation. All 91 focused profile, message, course sound and pronunciation checks passed. Verified 7,437 French and 4,745 Spanish main recordings unchanged, then spot-checked the 59 additions by ear and decoded the full 12,346 clips. Candidate use of an unauthored reply never updates the practice history.
 
 - With the picnic interface, 614 tests across 64 files passed, including both paths, changes to a plan and second-speaker repairs. Lint retained the earlier 51 warnings and zero errors. All 14 focused browser tests passed. They included both French and both Spanish endings, retries, keyboard, touch, word inspection, power to change a plan and verification of the full saved object. The revised mobile release check passed locally, including three exact Spanish picnic takes. Four installed-app tests passed with both languages’ follow-ups offline.
+
+## 28 December · One word across the story
+
+- The isolated `d1c42f1` archive passed 466/466 Chromium checks without retries. The first picnic preview at `fca7eb0` succeeded on Vercel as `8910050975`.
+- Reproduced the five pinned Wordbank inputs and caregiver-report summary checks with `scripts/check-development.py --github`. Checked each checklist size and the reports with zero or over half marked for six language and age combinations. The samples cannot establish age equivalence.
+- All 59 targeted growth checks passed. The journal waits for two encounters, distinguishes different activities, hides the later note and preserves a profile after replay. A check-in alone provides no fictional answer history. All 12 initial Chromium checks of the journal, earlier growth scenes and the picnic passed. Inspected full and partial histories at 1,350, 370 and 320 CSS pixels.
