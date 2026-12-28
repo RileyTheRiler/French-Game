@@ -547,3 +547,5 @@ Vercel shipped `acf025c` as `8895568743`. All 456 local browser tests passed wit
 ## 28 December · Gradual development model
 
 The first 41 targeted checks passed across growth, profiles, courses and The Paper Bird. They cover early recognition, the order of the 24 turns before school, practice in higher bands, repeated and assisted replies, malformed records and retention of older unlocks. The browser journey still needs to exercise the new scenes.
+
+- The four focused scene and sound suites passed 119 checks. The new dialogue includes 18 scenes and 72 prompts in each language. All 12,220 clips decoded. Compared every pre-existing main voice entry against its prior MP3 bytes. All 7,114 French and 4,423 Spanish entries matched. Spot-listened to early scenes, the kite questions and selected French words. This is a technical and editorial check, with external speaker review still open.

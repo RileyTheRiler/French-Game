@@ -5,7 +5,7 @@ import { liaisonSound } from './tokenize.js';
 // may encode several phonemes (oi), or a silent grammatical suffix (ent).
 const matches = {
     a: 'a|ɑ|ə', à: 'a', â: 'ɑ|a', e: 'ə|ɛ|e|a|', é: 'e|ɛ', è: 'ɛ|e', ê: 'ɛ|e', ë: 'ɛ|ə|e',
-    i: 'i|j|ij', î: 'i', ï: 'i|j', y: 'i|j|ij', o: 'ɔ|o|ə', ô: 'o|ɔ', u: 'y|ɥ|u|', û: 'y', ù: 'y', ü: 'y|ɥ',
+    i: 'i|j|ij', î: 'i', ï: 'i|j', y: 'i|j|ij', o: 'ɔ|o|ə', ô: 'o|ɔ', u: 'y|ɥ|u|œ|', û: 'y', ù: 'y', ü: 'y|ɥ',
     b: 'b|p|', c: 'k|s|g|', ç: 's', d: 'd|t|', f: 'f|', g: 'g|ʒ|', h: '', k: 'k', l: 'l|j|',
     m: 'm|', n: 'n|', p: 'p|', q: 'k', r: 'ʁ|', s: 's|z|', t: 't|s|', v: 'v', w: 'w|v',
     x: 'ks|gz|s|z|', z: 'z|', œ: 'œ|e|ɛ', æ: 'e',
@@ -22,6 +22,7 @@ const matches = {
 for (const letter of 'bdfgmnprtz') matches[letter + letter] = matches[letter];
 const groups = Object.fromEntries(Object.entries(matches).map(([key, value]) => [key, value.split('|')]));
 const preferred = {
+    conclu:'kɔ̃kly', pèse:'pɛz',
     docteure:'dɔktœʁ', suffirait:'syfiʁɛ',
     hier: 'jɛʁ',
     augmentation:'ogmɑ̃tasjɔ̃', incorrecte:'ɛ̃kɔʁɛkt', recevrez:'ʁəsəvʁe', prévoyons:'pʁevwajɔ̃',

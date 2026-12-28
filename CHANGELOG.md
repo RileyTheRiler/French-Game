@@ -284,3 +284,5 @@
 
 - Added 18 four-turn scenes to the progression model. Town situations and a character’s own story have separate requirements. Future-band practice cannot trigger several promotions in a row.
 - Kept previous unlocks intact and separated the record of support during a scene from independent practice results.
+
+- Added the red kite story in France French and Mexican Spanish, with 72 turns in each language and 578 new speech clips. Reviewed the mappings for *club*, *conclu* and *pèse*.
