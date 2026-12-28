@@ -33,6 +33,8 @@ The evidence below comes from different kinds of work. A synthesis of controlled
 
 **Source audit, 28 December 2026.** This is a focused design review. We inspected the Settles and Meeder author manuscript and the ACL Anthology abstracts for Liang, Ribeiro-Flucht, Vajjala, Park, Shimabukuro, Soliar, Madureira, Zhang, Coulange, Gao, Skidmore, Paddags, Robertson, Bexte, Cahill and their coauthors. We read Schaech’s report in full. Its reference list identifies the Uchihara and Nagle papers. We have not independently reviewed their full texts. The [narrative review](NARRATIVE.md) identifies its own source checks. Journal and Council links are background references. Full journal and Council pages were unavailable from this build environment. No claim here depends on a precise effect size or specific optimal interval. This is not a systematic literature review.
 
+The instructional models also need checking. We compared [French word forms](FRENCH_SOUNDS.md) and [Spanish stress](SPEECH.md#checking-spanish-word-stress) with reference dictionaries. That found particular errors. Whether independent listeners can identify the intended sound, and whether learners can hear it in an unfamiliar word, are [separate questions](VALIDATION.md).
+
 ## How to read an activity result
 
 | Activity | What the learner actually does | What to try next |

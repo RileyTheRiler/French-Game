@@ -1,0 +1,53 @@
+# Checking the French sound guide
+
+Open [Letters & sounds](https://french-game-beryl.vercel.app/sounds) in French. Under **Listen for the second c**, play *convainc* and *convaincre*. Inspect the second c in each word. It is silent in *convainc* and makes /k/ before the r of *convaincre*. Look up *gourmet* to see that **ou** makes one sound, /u/.
+
+## What was compared
+
+The app starts with [IPA Dict](https://github.com/open-dict-data/ipa-dict) and uses a set of course readings and spelling correspondences. We compared the [same analysis that appears on screen](../src/pronunciation/analyze.js) against the spelling and phonological transcription columns of [Lexique 3.83](http://www.lexique.org/), obtained from [pylexique 1.5.1](https://pypi.org/project/pylexique/1.5.1/). [New, Pallier, Brysbaert & Ferrand, 2004](https://doi.org/10.3758/BF03195598) describe an earlier edition of the database. We checked selected headwords in [Verbarium’s French dictionary](https://github.com/verbarium/french-dictionary/tree/97d24b8d0dfe415a401a36054a2170724c8ade12) as well. Dictionaries can share underlying sources, including Wiktionary.
+
+The comparison uses unique lowercase forms from the 7,093 French voice A clip keys. A repeated word contributes once. We keep apostrophes and hyphens inside words, normalize equivalent spellings for lookup and accept any of the reference readings for an exact match. A match can still be wrong for a particular meaning. For example, a dictionary can contain both the verb and compass direction *est*. The script checks neither connected speech nor recorded voices.
+
+| Isolated forms | Before review | After review |
+| --- | ---: | ---: |
+| Exact match to at least one transcription | 2,750 | 2,752 |
+| Review differences grouped by the vowel rules below | 351 | 352 |
+| Review other differences | 22 | 19 |
+| No usable whole-form entry | 506 | 506 |
+| **Total** | **3,629** | **3,629** |
+
+The second row groups variants for review by ignoring schwa, grouping /e/ with /ɛ/, /o/ with /ɔ/, /ø/ with /œ/, /a/ with /ɑ/ and /ɛ̃/ with /œ̃/. These differences can change meaning. The procedure keeps oral and nasal vowels apart. A corrupt entry containing a date is excluded. Of the 506 unlisted entries, 413 contain apostrophes or hyphens, including *l’addition*. None of the counts measures accuracy.
+
+## Decisions after listening and checking the context
+
+| Example | What the learner sees or hears | Reason |
+| --- | --- | --- |
+| *gourmet* | /guʁmɛ/ with one group for **ou** | Lexique, both Verbarium headwords and the existing recording agreed. The old display had an extra /o/. |
+| *enverrai*, *enverront* | /ɑ̃vɛʁe/, /ɑ̃vɛʁɔ̃/ | Both now use the same stem as *enverra* and the recorded models. The reference gives an open final vowel for *enverrai* and a doubled rhotic for *enverront*. Keep those differences visible for review. |
+| *bretzel* | /bʁɛtsɛl/ | The Alsace recording and the Verbarium entry agree on /ts/. The Lexique entry has a voiced sequence. Regional judgments are still needed. |
+| *marketing*, *steward* | /maʁketiŋ/, /stiwaʁd/ | Use the vowel /e/ and the final /d/ supported by both dictionaries. The first syllable of *steward* varies. Both recordings use the existing French voice with revised phonetic input. |
+| *S*, *M*, *L* | /ɛs/, /ɛm/, /ɛl/ | The shop assistant lists clothing sizes. The reference includes single-consonant readings for *m* and *l*. The guide keeps those consonants inside *m’aide* and *l’ami*. |
+| *Jean*, *Marc*, *Quimper* | The name or place used in the scene | The common noun *jean* refers to denim or jeans. *Jean Valjean* is a person. A person named Marc and the noun *marc* also require separate readings. |
+| *convainc*, *convaincre* | /kɔ̃vɛ̃/, /kɔ̃vɛ̃kʁ/ | A correction meant for the verb form also removed /k/ from the infinitive in the voice generator. It now applies only at a word boundary. |
+| *froment*, *porc*, *répétions* | /fʁɔmɑ̃/, /pɔʁ/, /ʁepetjɔ̃/ | The guide and reference supported the missing nasal vowel, silent final c and /t/ in the imperfect. The isolated takes were corrected along with the two article phrases. |
+| *Je prends un…* | The everyday examples use no /z/ between the verb and article | The three shopping prompts now match the unlinked form in the panel. This is a choice of register for the recording. |
+
+A synthetic voice can miss a sound even with the desired input. All thirteen new clips are included in [the listening protocol](VALIDATION.md). Isolated words and longer prompts are on separate forms. A blind listener can transcribe *porc* as *port* even when the audio is appropriate. Keep the listener’s answer and judge the sound separately from the spelling.
+
+## Reproduce the comparison
+
+Use an external working directory. The script reads two columns and keeps the reference out of the web app. It verifies the SHA-256 digest of the pinned data file. Downloading the wheel does not install or run the wrapper.
+
+```sh
+reference=$(mktemp -d)
+python3 -m pip download --only-binary=:all: --no-deps pylexique==1.5.1 --dest "$reference"
+python3 -m zipfile -e "$reference/pylexique-1.5.1-py3-none-any.whl" "$reference"
+npm run check:french -- "$reference/pylexique/Lexique383/Lexique383.txt" --details
+```
+
+| File | SHA-256 |
+| --- | --- |
+| Wheel | `41ae25154858101b376106d2bf24c21ff33df98623fe69e7d09256e7d4d8eebc` |
+| Lexique383.txt | `fe2cb931f774d4c44abb92fa785a8425b74f668373012ad22e3980fb1bfea0de` |
+
+For the Spanish comparison, see [Checking Spanish word stress](SPEECH.md#checking-spanish-word-stress). For what practice results can tell a learner, see [Learning evidence](LEARNING_EVIDENCE.md).

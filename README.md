@@ -66,7 +66,7 @@ Set `CHROMIUM_PATH` to a local Chrome or Chromium executable to use an existing 
 
 For a broader screen and accessibility check, run `npm run test:layouts` after building. Chromium opens each entry on a fresh profile in French and Spanish. It checks for overflow, visible controls, unnamed buttons and loading errors at 320, 568, 768 and 1440 pixels. It also runs axe on the smallest and largest layouts. Interaction flows and assistive technology still need separate testing.
 
-Course editors can [compare Spanish readings with a pinned dictionary](docs/SPEECH.md#checking-spanish-word-stress) or [prepare a blind listening review](docs/VALIDATION.md). Both checks run outside the learning app.
+Course editors can compare [French](docs/FRENCH_SOUNDS.md) and [Spanish](docs/SPEECH.md#checking-spanish-word-stress) readings with pinned dictionaries or [prepare a blind listening review](docs/VALIDATION.md). These checks run outside the learning app.
 
 The main branch workflow verifies the Vercel deployment for the pushed revision, checks the public release marker, and plays through mobile Chrome at the permanent address.
 

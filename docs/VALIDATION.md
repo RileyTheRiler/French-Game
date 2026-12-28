@@ -6,16 +6,20 @@ No participant evaluations have been run for this release. The following materia
 
 ## 1. Listen without seeing the intended word
 
-Run `npm run review:voices` from the repository root with Node 20 or newer. The utility builds six local review folders under a new `listening-review-` directory and prints the path. It reads the same MP3 bytes the game uses. The command needs no service, API key, downloads or learner data. Keep the parent directory and `coordinator-key.tsv` with the coordinator. Distribute only the individual review folder with its credits after agreement to take part. Each rerun creates a fresh directory, so an earlier response sheet is left alone.
+Run `npm run review:voices` from the repository root with Node 20 or newer. The utility builds eight local review folders under a new `listening-review-` directory and prints the path. It reads the same MP3 bytes the game uses. The command needs no service, API key, downloads or learner data. Keep the parent directory and `coordinator-key.tsv` with the coordinator. Distribute only the individual review folder with its credits after agreement to take part. Each rerun creates a fresh directory, so an earlier response sheet is left alone.
 
 | Folder | Listening material | Role |
 | --- | --- | --- |
 | `fr-1` and `fr-2` | 56 short French prompts per form | One recording per word, with the other voice on the parallel form |
 | `es-1` and `es-2` | 49 Spanish prompts per form | Same procedure, with the common “La palabra es…” lead-in |
 | `fr-3` | 57 French recordings | 20 complete messages, 33 short phrases with *est*, three single-word controls and *s’épuise* |
+| `fr-4` | 15 French words or letters | Isolated forms including the sizes and the second c in the two verb forms |
+| `fr-5` | 16 French prompts | Longer prompts and phrases from the same lexical review |
 | `es-3` | 24 Spanish recordings | Six words in isolation, 16 festival messages and two sentences containing a word from the first six |
 
 Open `listen.html` with a browser that allows local pages. If the browser restricts local files, serve only that single review folder. For example, within the folder run `python3 -m http.server 4181 --bind 127.0.0.1` and open [the local page](http://127.0.0.1:4181/listen.html). Stop the server after review. The page has no scripts, embedded answer key or remote resources. The audio plays from the page itself. Each version code identifies a specific ordered set of clips. Use the corresponding blank `responses.tsv` in a spreadsheet or take paper notes.
+
+For [the French lexical review](FRENCH_SOUNDS.md), assign forms `fr-4` and `fr-5` to different listeners. A sentence may suggest an answer that would be hard to identify on its own. Several prompts on the longer form reuse the same expression. Account for that exposure when reviewing responses. Keep the lists private while recruiting listeners.
 
 ### Listening protocol
 

@@ -255,3 +255,9 @@
 
 - Selecting **Slowly** while a recording plays restarts it from the beginning without reloading the same clip. A different word, speaker, language or cache requirement gets a fresh player.
 - The compatibility check now waits for slow playback to finish and confirms that the next voice actually starts at normal speed.
+
+## 28 December 2026 · French pronunciation review
+
+- Compare the second c in *convainc* and *convaincre* on the Sounds page. Hear both forms and inspect the letters in each. Letter names used for clothing sizes now have their own readings.
+- Corrected mappings for *gourmet*, *enverrai*, *enverront* and three loanwords. Regenerated thirteen French recordings including the verb pair’s infinitive, *froment*, *porc*, *répétions* and three shopping prompts.
+- Added a reproducible [French dictionary comparison](docs/FRENCH_SOUNDS.md), two separate listening forms and a release check for the exact French verb recordings.

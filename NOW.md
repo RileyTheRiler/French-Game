@@ -40,7 +40,9 @@ In [The Paper Bird](https://french-game-beryl.vercel.app/story/A1), try the brid
 
 22. In Spanish, open [Weekend plans](https://french-game-beryl.vercel.app/meet/making_plans), choose **Choose a reply** and ask your friend about the weekend. Tap *pícnic* in the suggestion. Listen for the stressed first i and find the same spelling in [the bakery message](https://french-game-beryl.vercel.app/messages/bakery).
 
-23. To try [Reading](https://french-game-beryl.vercel.app/practice/read) without a mouse, press Tab twice from the question heading. Use the left and right arrows to choose a word or End to jump to the last word. Enter opens pronunciation. Press Escape, then Tab past Listen to the first answer.
+23. In French [Letters & sounds](https://french-game-beryl.vercel.app/sounds), hear *convainc*, then *convaincre*. Inspect the second c in each. Look up *gourmet* to find the vowel spelled **ou**. Compare *S* as a shirt size with *s’il*. The [French reference comparison](docs/FRENCH_SOUNDS.md) explains the changes.
+
+24. To try [Reading](https://french-game-beryl.vercel.app/practice/read) without a mouse, press Tab twice from the question heading. Use the left and right arrows to choose a word or End to jump to the last word. Enter opens pronunciation. Press Escape, then Tab past Listen to the first answer.
 
 ## Why these activities?
 

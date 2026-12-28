@@ -72,6 +72,8 @@
 - [x] P1 · Supply answer-hidden listening forms, separate keys and a reproducible procedure for independent review.
 - [x] P1 · Compare the Spanish word panel with a pinned external lexicon. Correct the picnic and the festival character’s stress in speech and on screen.
 - [x] P1 · Verify exact playback of the corrected Spanish sentence and stressed word at release. Add a separate, answer-hidden stress task to the review kit.
+- [x] P1 · Compare the French sound guide to Lexique 3.83, distinguish names from common nouns, correct the recordings and provide separate listening lists for isolated and contextual examples.
+- [ ] P2 · Independently review French vowel contrasts, regional variants and forms missing from the dictionary. Start with the 19 other differences and 93 unlisted forms without punctuation.
 - [ ] P2 · Ask Spanish-speaking editors to review the 75 forms missing from the reference, starting with personal names, place names and borrowed words.
 - [ ] P2 · Have independent French and Spanish listeners identify the second-voice prompts blind. Check for ambiguous clips, including close vowels, and test generalization to unfamiliar speakers.
 - [ ] P2 · Have speakers from the featured communities rate the 39 situations for naturalness, plausible alternative replies and regional variation.

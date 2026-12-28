@@ -70,6 +70,10 @@ The French renderer supplies `fr` phonemes. Curated corrections cover loanwords 
 
 For both voices the renderer adds a short spoken lead-in to reduce clipped initial consonants. It reads the model’s predicted phoneme durations to remove that lead-in, leaves a small margin, and applies a short fade at the cut. The in-memory graph exposes the durations for these two models. Model weights and files stay unchanged.
 
+## Checking French word forms
+
+The [French reference comparison](FRENCH_SOUNDS.md) includes the data source, reproducible diagnostic and decisions on loanwords, names, verb forms and clothing sizes. To hear the effect of one correction, listen for /k/ in *convaincre* on [Letters & sounds](https://french-game-beryl.vercel.app/sounds). The isolated form and the story recording now keep the consonant. The c at the end of *convainc* is silent.
+
 ## Checking Spanish word stress
 
 Open [Weekend plans](https://french-game-beryl.vercel.app/meet/making_plans) in Spanish and ask about a plan. Select *pícnic* in the suggestion. The first i is stressed, as in the [festival order](https://french-game-beryl.vercel.app/messages/bakery). Both i's sound like /i/, so checking vowel quality alone would miss a stress error. The old unaccented reply still advances the scene. The two accepted spellings for [the new neighbour](https://french-game-beryl.vercel.app/messages/meet), *Álex* and *Alex*, now point to one performance of the character's name. Other people can pronounce their names differently.

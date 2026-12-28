@@ -285,3 +285,11 @@ An early floating shortcut reminder obscured parts of a passage. The in-flow ver
 An intermittent WebKit failure occurred during the transition from **Slowly** to the sound panel. The browser closed before a second tap could complete. The hosted trace did not identify a native cause. The local browser download was blocked by the cloud network. Our Chromium trace showed one unnecessary teardown and a second load of the same word and speaker on every immediate speed change.
 
 Transfer a started recording to the next request only when its parameters match. Rewind, update speed and replace its completion handler. Older callbacks must not advance a turn. Release detached players without issuing another load. Continue testing interruptions as well as an uninterrupted slow recording. A passing run on a hosted engine cannot establish reliability on every iPhone.
+
+## French dictionary differences and spoken examples
+
+A transcription can be true of a different sense or a regional variety. Use [Lexique 3.83](docs/FRENCH_SOUNDS.md) to prioritize words for review. Keep an exact-match count separate from missing entries and from differences grouped by vowels. Do not rank learners or estimate recording accuracy from dictionary agreement.
+
+Look up whole forms before drawing conclusions. A clothing size, an elided consonant, a name and a common noun may share letters but require different sounds. Limit an audio rewrite to the intended word boundary. One previous correction for *convainc* dropped /k/ inside *convaincre*.
+
+Keep isolated and contextual examples on separate French review forms. Hearing an article or sentence first can supply a clue to the word. Each recording remains linked to its exact digest in the private key, even when two spellings are homophones.
