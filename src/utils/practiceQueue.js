@@ -1,3 +1,6 @@
+import { meaningChoices } from '../data/meaningChoices';
+import { shuffle } from '../learning/model';
+
 const DEFAULT_LIMIT = 12;
 const LAPSE_WINDOW_MS = 3 * 24 * 60 * 60 * 1000;
 
@@ -7,10 +10,6 @@ const PRACTICE_WEIGHTS = {
     study: { due: 0.6, lapses: 0.25, new: 0.15 },
     fallingWords: { due: 0.4, lapses: 0.35, new: 0.25 },
     default: { due: 0.5, lapses: 0.25, new: 0.25 }
-};
-
-const shuffle = (array) => {
-    return [...array].sort(() => Math.random() - 0.5);
 };
 
 const pickWords = (pool, count, usedIds) => {
@@ -73,8 +72,11 @@ export const buildPracticeQueue = (vocabulary, mode = 'default', limit = DEFAULT
     return queue.slice(0, limit);
 };
 
-export const makeSpeedQuestion = vocabulary => {
-    const [currentWord, ...rest] = shuffle(vocabulary);
-    const alternatives = [...new Set(rest.map(w => w.english))].filter(t => t !== currentWord.english);
-    return { currentWord, options: shuffle([currentWord.english, ...alternatives.slice(0, 3)]) };
-};
+export function makeSpeedQuestion(vocabulary, previousId, random = Math.random) {
+    const fresh = vocabulary.filter(word => word.id !== previousId);
+    const pool = fresh.length ? fresh : vocabulary;
+    const currentWord = pool[Math.floor(random() * pool.length)];
+    if (!currentWord) return null;
+    const options = meaningChoices(currentWord, vocabulary, 4, random);
+    return options.length > 1 ? { currentWord, options } : null;
+}

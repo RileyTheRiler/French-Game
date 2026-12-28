@@ -154,7 +154,8 @@ export const getDifficultyConfig = (globalDifficulty) => {
 
         // Response options
         showAllOptions: d < 25,
-        numOptions: d < 50 ? 4 : d < 75 ? 3 : 2,
+        // A harder setting should not make a blind guess more likely to succeed.
+        numOptions: d < 25 ? 2 : d < 50 ? 3 : 4,
 
         // Scaffolding
         showGrammarTips: d < 75,

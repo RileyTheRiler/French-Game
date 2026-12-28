@@ -1,5 +1,6 @@
 import { wordReviewStatus } from './srs';
 import { shuffle } from '../learning/model';
+import { meaningChoices, distinctMeanings } from '../data/meaningChoices';
 import { GRAMMAR_DRILLS } from '../data/grammar';
 import { generateContextCloze } from '../data/contextClozeData';
 
@@ -7,7 +8,7 @@ import { generateContextCloze } from '../data/contextClozeData';
 // crowd out listening and retrieval just because all five words are new.
 export function makeDailyMix(vocabulary, priority, speed, random = Math.random) {
     const words = priority.slice(0, 5);
-    const pool = new Set(vocabulary.map((word) => word.english));
+    const canMatch = distinctMeanings(vocabulary).length > 1;
     const types = shuffle(['translate', 'listen', 'recall'], random);
     let contexts = 0;
     const queue = words.map((word) => {
@@ -19,16 +20,13 @@ export function makeDailyMix(vocabulary, priority, speed, random = Math.random) 
                 return { type: 'cloze', word, exercise, answer: exercise.answer };
             }
         }
-        const type = pool.size > 1 ? (types.shift() ?? 'recall') : 'recall';
-        const distractors = shuffle(
-            [...pool].filter((name) => name !== word.english),
-            random
-        ).slice(0, 3);
-        return { type, word, answer: word.english, options: shuffle([word.english, ...distractors], random) };
+        const options = meaningChoices(word, vocabulary, 4, random);
+        const type = options.length > 1 ? (types.shift() ?? 'recall') : 'recall';
+        return { type, word, answer: word.english, options };
     });
     const drill = GRAMMAR_DRILLS[Math.floor(random() * GRAMMAR_DRILLS.length)];
     queue.splice(2, 0, { type: 'grammar', drill, options: shuffle(drill.options, random), answer: drill.answer });
-    if (speed && pool.size > 1) queue.push({ type: 'speed' });
+    if (speed && canMatch) queue.push({ type: 'speed' });
     return queue;
 }
 

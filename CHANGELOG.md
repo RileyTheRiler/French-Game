@@ -208,3 +208,9 @@
 - Repaired the results screen after the ninth word. Added **I’m not sure**, examples with audio, a review of every answer and an optional written try for three words.
 - Kept the original first reward and existing saves. Replays no longer change the record. The summary describes this sample without assigning a level.
 - Shortcuts chosen in [practice preferences](https://french-game-beryl.vercel.app/profile-quiz) now open real exercises in [the French plan](https://french-game-beryl.vercel.app/learn). Weekly changes are optional. Both the preferences and [French word check](https://french-game-beryl.vercel.app/placement) can be reopened.
+
+## 28 December 2026 · French Focus Training
+
+- Repaired the three [Focus activities](https://french-game-beryl.vercel.app/focus). Review grammar with a spoken model or choose the meaning of a French recording. Ask for the spelling to continue if audio is unavailable.
+- Added the untimed sprint, pausing for pronunciation help and a chance to revisit the missed words. Preserved original rewards and gave incomplete decks a link to another activity.
+- Reused the correction and timing controls from Daily Mix. Corrected the order of the listening difficulty settings, separated spelling support from independent answers and made sentences starting with a blank work with the word inspector.

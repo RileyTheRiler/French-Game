@@ -120,7 +120,7 @@ export function SentenceLevel({ level, setLevel }) {
 
 export function GrammarPrompt({ drill }) {
     const { prompt } = drill;
-    const parts = prompt.match(/^(.+___.*) \((.+)\)$/);
+    const parts = prompt.match(/^(.*___.*) \((.+)\)$/);
     if (parts)
         return (
             <div className="space-y-3 mb-4">

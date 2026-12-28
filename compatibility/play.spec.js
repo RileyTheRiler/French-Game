@@ -454,3 +454,25 @@ test('pass a French word, review the example and continue at your own pace',asyn
     await expect(group.getByRole('button').first()).toBeEnabled();
     await fits(page);
 });
+
+test('use a spelling cue in Focus and try the untimed vocabulary round',async({page})=>{
+    await page.goto('/focus/listeningLab');
+    const choices=page.getByRole('group',{name:'Answer choices'});
+    await expect(button(page,'Listen to the word')).toBeVisible();
+    await expect(choices).toHaveCount(0);
+    await press(button(page,'Show word · guided'));
+    await expect(page.locator('main')).toContainText('Guided practice');
+    await press(choices.getByRole('button').first());
+    await press(button(page,'Continue'));
+    await expect(page.locator('main')).toContainText('Question 2 of');
+    await fits(page);
+    await press(page.getByRole('link',{name:'Focus Training',exact:true}));
+    await press(page.getByRole('link',{name:/Vocab Sprint/}));
+    await press(button(page,'12 prompts without a timer'));
+    await expect(page.locator('[data-speed]')).toContainText('Word 1 of 12');
+    await press(choices.getByRole('button').first());
+    await press(button(page,'Finish early'));
+    await press(button(page,'Finish round'));
+    await expect(page.locator('main')).toContainText('Untimed practice');
+    await fits(page);
+});

@@ -137,12 +137,12 @@ const MainMenu = () => {
             };
         }
 
-        // Focus Mode Suggestion (if none completed today)
-        const focusCompletedToday = Object.values(stats.focusModeStats || {}).some(s => s.lastCompletedToday);
-        if (!focusCompletedToday) {
+        // A round count is available here, but there is no daily focus log.
+        const triedFocus = Object.values(stats.focusModeStats || {}).some(s => s.completed > 0);
+        if (!triedFocus) {
             return {
                 title: "Focus Training",
-                description: "Deep dive into a specific skill today.",
+                description: "Choose grammar, listening or word matching.",
                 icon: <Target className="text-indigo-400" size={24} />,
                 action: () => navigate('/focus'),
                 btnText: "Focus Now",
@@ -279,7 +279,7 @@ const MainMenu = () => {
         {
             id: 'focusTraining',
             title: 'Focus Training',
-            description: 'Dedicated practice for Grammar, Listening, or Speed',
+            description: 'Grammar, listening and timed or untimed word matching',
             icon: Target,
             color: 'text-indigo-400',
             borderColor: 'border-l-indigo-500',
