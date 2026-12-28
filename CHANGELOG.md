@@ -293,3 +293,5 @@
 
 - Added [Play in the park](https://french-game-beryl.vercel.app/grow/moves) with 21 actions and an optional listening game per language. Return to previous movements and compare what a caregiver and the growing character say. The park supports reduced motion, word inspection and downloaded speech.
 - Recorded 68 additional clips for the park. Reworked 68 Spanish lines where the primary voice could insert a stop between words, including 60 earlier prompts, and clarified the /p/ in one French park line. Added tests for those Spanish boundaries, phone play, offline resumption and the exact speech played on the live site.
+
+- Wrote the [game concept](docs/CONCEPT.md) for the movement build and requested an independent AI critique. Prioritised an early, age-independent conversation with consequences.

@@ -4,6 +4,8 @@
 
 LingoLift is an illustrated French and Spanish learning game. Choose a language in the header. Each language has its own local progress, suggested practice and world. No account is required.
 
+Read [the game concept](docs/CONCEPT.md) for a walk through the first day, the character’s life, the research behind the design and a proposal for a learner study.
+
 ## Start playing
 
 - **World** opens in the playroom. Listen to the prompt and tap a picture or press 1, 2 or 3. Find five different objects to walk to the bakery. Follow the story and handle practical situations to unlock more of the neighbourhood. Older characters can run errands, cycle, take the tram and travel farther.

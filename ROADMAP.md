@@ -1,5 +1,13 @@
 # Prioritized backlog
 
+## A first conversation · 28 December
+
+- [x] P1 · Write a [standalone brief](docs/CONCEPT.md), ask a separate AI to challenge it and record our response.
+- [ ] P1 · Offer a conversation with Lina from the first screen. Keep the childhood route and starting check available.
+- [ ] P1 · Let a message determine the picnic place and time in both languages. Support fragments, clarification and a change of plans. Give a second person a question that depends on the plan.
+- [ ] P1 · Check every reply, inspectable word, model recording, offline route, selected plan and repeated language switch. Keep uncertainty about the software out of learning scores.
+- [ ] P2 · Have people play the two paths and compare a delayed transfer task with a simpler version before adding further branching.
+
 ## Gradual growth · 28 December
 - [x] P1 · Separate the character’s age from the selected practice level. Preserve earlier unlocks and count one turn at a time.
 - [x] P1 · Give each stage its own French and Mexican Spanish tasks. Distinguish understanding, choosing a reply and composing a new one.

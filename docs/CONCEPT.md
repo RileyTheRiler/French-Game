@@ -1,0 +1,148 @@
+# LingoLift
+
+## A life you can play in another language
+
+Imagine looking up at a parent and hearing *¿Ves la pelota?* You reach for the ball. Later, you can ask for it, explain where it went and negotiate whose turn it is. Years later, a child is looking up at you. Can you explain how to fly a kite in words they’ll understand?
+
+LingoLift is a French and Spanish learning game about growing up in a small town. The first thing you can do is recognise something someone names. Eventually you can bring friends together, handle a misunderstanding and speak for your community. Your world grows as the range of things you can do with language grows.
+
+**The design question** is whether people who can recognise words in an exercise can learn to use them when someone needs an answer. The game makes that need visible. An order reaches the right table, a friend knows where to meet you, a newcomer understands a joke. The longer-term test is what a player can say later to a different person.
+
+### Who it’s for
+
+An English-speaking beginner can start with sound and pictures. Someone returning after school French or Spanish can start further into the story. A stronger learner can go straight to interpreting tone, defending a position or repairing a misunderstanding. The intended audience includes adults and teenagers. A baby is a playable character, never a diagnosis of the player.
+
+French and Spanish have separate starting checks, worlds, practice histories and recommendations. Someone might run a festival in Bellevue while learning how to ask for a drink in Villa Sol. Switching languages keeps those two lives separate.
+
+### How to read this brief
+
+The playable scope describes the development build **d1c42f1**, dated 28 December 2026. Sections marked **Proposal** describe the larger game we would like to test. The age windows belong to the fiction. Published studies inform particular design choices. The app’s educational effect has yet to be measured with learners.
+
+## A first visit
+
+### The playroom
+
+Choose French or Spanish. A familiar object is named and three pictures appear. Listen again, look at the written word or point. A mistake is an invitation to try again. As the first objects become familiar, the child reaches, crawls and pulls up. Five different matches open the trip to the bakery with family.
+
+In French, a book is among the first five prompts. In Mexican Spanish, an apple fills that place. Those choices reflect different patterns in parent reports for the two languages. They also give players different material for the next conversations.
+
+### The bakery
+
+In the first Spanish story scene your mother asks *¿Ves el gato?* Pick out the cat. When she waves, greet her with *¡Hola!* Call her with *¡Mamá!* Then the game takes away the answer pieces. A glass is in front of you. Ask for a drink with one word.
+
+If you try *¡Agua!* she answers *¿Quieres agua? ¡Toma!* An adult has turned the child’s short request into a fuller model. You can listen, inspect the letters and sounds or try the scene again. If you get stuck, bring back the pieces. Using help still lets the story continue.
+
+In a later scene it becomes *Más agua.* Then you learn *Quiero la pelota* and use the same verb for *Quiero agua.* The French path gives the child a different job. Point something out with *Là, maman !*, then make a request with *Je veux le ballon.* French supplies a subject pronoun here. Spanish can convey the speaker through the verb ending.
+
+### The next decision
+
+Play the next scene, look back through the growth journal, try an action in the park, meet a neighbour or leave the story for a particular skill. The game should always give a player who wants guidance one obvious thing to do next. Someone with an exam or trip coming up can pick a practical situation directly.
+
+## Growing up
+
+The game uses seven neighbourhood stages, with more frequent changes during early childhood. The child’s body changes gradually across the turns. Physical actions also change. In the park there are 21 moments to try, from reaching for a toy to travelling with a group. A player can revisit an earlier movement, hear its line or choose what a spoken cue means. Reduced motion shows the outcome directly.
+
+| Character in the story | A growing world | What language is for |
+| --- | --- | --- |
+| Baby, 8–12 months | Reach, crawl and pull up at home | Recognise a familiar thing when a caregiver names it |
+| 12–18 months | Walk with family | Greet, call or ask with a single word |
+| 18–24 months | Carry a favourite toy | Combine two words to point or ask for more |
+| 2–3 years | Kick a ball | Ask for a turn, refuse or use a short verb phrase |
+| 3–6 years | Climb steps, hop and pack a bag | Ask where, give a reason and connect past events in three successive scenes |
+| 6–12 years | Run errands and guide a friend | Order a quantity, give directions and report a promise |
+| 12–18 years | Cycle and arrange a trip with friends | Offer another plan, disagree tactfully and change register for an official |
+| Young adult | Cross town by tram | Negotiate a space and pitch a festival |
+| Adult | Coordinate travel and deliveries | Represent concerns and settle conditions |
+| Mentor | Return to the community | Read between the lines, adapt a metaphor and guide someone new |
+
+### How the next area opens
+
+After the playroom, complete the local scenes in order and handle two situations at the neighbourhood’s practice band. A typical situation requires four different independently answered tasks, including a conversational or story response and at least one construction or recall task. At the final stage the goal is four situations. Optional help stays available. A guided story turn can advance the plot while a guided practice answer still needs an independent attempt for the local goal.
+
+A starting check can recommend a later stage. The player can also keep their current age and choose a different practice band. Free practice is open across A1–C2. The story’s pairing of neighbourhoods and bands is a pacing decision. It supplies no conversion between a child’s age and a learner’s CEFR level.
+
+
+## A town worth returning to
+
+### Two connected ways to tell a story
+
+**The red kite** follows one life. Its 18 scenes each give the player four turns. First, understand a person. Choose a response, put a line together and use the pattern again with a different object, situation or audience. The last prompt starts with the pieces hidden. A familiar place gives the words a history. A family outing becomes a friendship, the friends organise a festival and the player eventually hands the string to someone else.
+
+**The Paper Bird** is a branching mystery. A clue at a bakery becomes a map, a travel problem, a design, a civic proposal and a piece of theatre. Two sensible choices can lead to different speakers and different tasks. A preference has no correct answer. The game can ask what happened, why it happened and how the player would retell it.
+
+The two stories have different jobs. The kite gives the character a life. The bird lets the player make consequential choices. Each needs to earn its place by helping players recall or use language when the original scene is gone.
+
+### Life between chapters
+
+Bellevue and Villa Sol each have seven locations, twelve conversation partners and six delivery errands. Follow a clue to a destination, speak to a resident, arrange a purchase or join in planning the festival. In the relay, one person knows part of an order. The other needs to ask a question to pick the right tray. Two people can play next to each other or one can work through both sides.
+
+Today the world is a navigable map and a set of illustrated streets and scenes. Dialogue follows authored branches. Players can choose, type or, where supported, dictate and edit an answer. The game recognises a limited set of formulations. An unrecognised sentence can still be good French or Spanish. The useful response is a clarification, a model or another way through.
+
+### Proposal · Let the town remember
+
+When you first meet Lina she helps you find the ball. Years later, you are arranging a picnic. A train delay changes the plan. Telling Lina about it lets her bring the food to the new meeting point. Forget the time and she asks a follow-up question. Find another way to get there and you meet a different resident. The result should turn on the information you conveyed. The route and the relationship should survive a grammatical slip.
+
+## How practice feeds the story
+
+### Fourteen ways to practise
+
+Each language has 24 core missions across six CEFR bands, with 480 core cards per language. The bands arrange content by intended difficulty. They offer samples of particular situations, especially at the advanced end. They do not form a complete C2 education.
+
+- **Remember.** Word recall, Falling Words and spaced review bring useful forms back. Untimed play keeps speed optional.
+- **Construct.** Sentence builder, verb workshop, grammar and Spot & repair let the player assemble, inflect and revise a message.
+- **Understand.** Listen closely and reading ask about details, intentions, implications and decisions. Replay the relevant line or find support in the text.
+- **Communicate.** Speak aloud, conversation, interactive stories and everyday writing ask for a response someone could use. A model helps the player compare and revise it.
+- **Mix.** Daily mix draws on upcoming reviews, recent difficulties, weaker skills and fresh material. Return whenever you like.
+
+Longer activities include listening scenes, spelling in connected messages, grammar lessons, writing festival replies and handling workplace conversations. The original French collection remains available alongside the bilingual course.
+
+### A pronunciation microscope
+
+Hover, tap or use the keyboard on a target-language word. A panel pairs groups of letters with sounds in the International Phonetic Alphabet. It identifies silent letters and marks stress when relevant. Listen at normal or slower speed. Inspect a word inside an answer without accidentally submitting that answer.
+
+In French, hear *dix*, *dix minutes* and *dix heures*. The final spelling can correspond to /s/, silence or /z/ in those examples. In Spanish, compare the separate vowels in *vía* with the glide in *viaje*. A spelling pattern is most useful when you can hear it again in a real line.
+
+The primary models are synthetic adult voices. A second voice is available for selected contrasts. The Spanish material draws on Mexican usage and uses Latin American pronunciation settings with voices trained in Spain. French centres on usage in France. Models can contain errors or differ from the variety a player hears at home. Record and compare your own pronunciation if you wish. The game does not assign an accent score.
+
+## What counts as progress
+
+A player may recognise a word, understand it in a sentence and still be unable to say it when needed. The progress view should make those differences legible.
+
+### Three different questions
+
+1. **What happened in the story?** The journal records completed turns and which ones used support. Revisit spoken examples, replay scenes or try earlier movements. A growing avatar is a memory of the journey.
+2. **What could I answer independently?** Practice records distinguish independent responses from help, transcript use and self-comparison. Choosing from options and writing from memory provide different evidence. A missed item can remain due for another try even after a quick success.
+3. **What can I do later?** The game distinguishes repeats within a day from attempts at least 24 hours after the last practice. A delayed answer on a familiar item is useful evidence about that item. Transfer to an unfamiliar situation needs a different check.
+
+### Personalisation with limits
+
+A short starting check is available separately in each language, with four tasks per band. Look at the answers and choose a starting point. In mixed practice, the game considers up to twelve distinct recent items. Below half correct after five or more observations can prompt support. At least 85% after nine or more across three skills can introduce a harder band. These thresholds are adjustable design choices. A learner can pick a band directly.
+
+The game also tracks due items, errors that need another try and spelling patterns recurring across different words. For example, missing an accent on several forms can lead to a connected spelling scene. A suggestion should explain why it appeared. Points, time spent, speed and daily attendance cannot stand in for proficiency.
+
+### Where it runs
+
+Play in a browser on desktop or mobile. Install the web app where supported. The first audio pack works offline after installation. Download a language’s additional speech for wider offline use. The main course keeps progress on the device for each language. Clearing browser data can remove it. There is no account requirement, cross-device continuity promise or need to maintain a streak. Microphone and dictation features depend on browser support and permission. The growth journal stores no recordings or typed replies.
+
+
+## Why this might work
+
+### What research can tell us
+
+- **Try before looking.** [Karpicke and Roediger](https://doi.org/10.1126/science.1152408) found a delayed recall benefit from repeated retrieval of foreign-language word pairs. In a scene the player gets a chance to produce a line before revealing the model.
+- **Return to an idea.** [Kim and Webb](https://doi.org/10.1111/lang.12479) synthesised research on spaced practice in second-language learning. The same kind of request should return after a gap. The ideal gap for this game remains an empirical question.
+- **Give a reason to remember.** [Mar and colleagues](https://doi.org/10.3758/s13423-020-01853-1) found an average memory and comprehension advantage for narrative over expository texts. That motivates using goals, causes and consequences. It does not show that either story will improve spontaneous conversation.
+- **Make feedback usable.** [Lyster and Saito](https://doi.org/10.1017/S0272263109990520) examined oral feedback in classrooms. The design borrows the opportunity to notice a difference and try again. A scripted response lacks much of what a teacher can do.
+- **Listen to how children use language.** [Wordbank](https://doi.org/10.1017/S0305000916000209) distinguishes early understanding from production. In the 12-month samples used here, 33 of 99 French reports recorded understanding *ballon* and ten recorded production. In Mexican Spanish the figures for *pelota* were 65 and eight out of 89. These samples have different instruments and populations. These are counts of reports, never a vocabulary quota for a particular age.
+
+The early objects and emerging phrases draw on language-specific observations. The later ages and activities are narrative choices about family, school, friends and adult roles. Children vary enormously. Additional-language learning at any age follows different paths. Research has yet to validate the game's sequence, the number of tasks per scene or a link between character growth and learning gains.
+
+### Proposal · The first test that matters
+
+Give learners a practical problem such as arranging a meeting. Compare a connected story with equivalent independent exercises. Keep the vocabulary, opportunities to answer, audio, feedback and time available comparable. Balance starting skill and separate the languages. A week later, give everyone a different setting and speaker. Ask for the essential information without answer choices. Have independent speakers who do not know the practice condition judge whether the plan could actually work.
+
+Collect the breakdowns too. Which instructions confused people? Did help teach a pattern or supply an answer? Did the age metaphor invite curiosity, or did people feel judged? Could players with different access needs succeed? Agree in advance what result would justify keeping, simplifying or dropping a feature.
+
+**The ambition** is for players to leave a scene with something they can say to a real person. The strongest evidence would be a successful exchange after the pictures, hints and familiar characters are gone.
+
+[Play the current release](https://french-game-beryl.vercel.app) · [Growth observations](GROWTH.md) · [Learning evidence](LEARNING_EVIDENCE.md) · [Narrative research](NARRATIVE.md) · [Review methods](VALIDATION.md)

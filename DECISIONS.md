@@ -337,3 +337,9 @@ Movement, reading support, listening comparisons and repeated attempts in the pa
 ## Keep the word boundary in the Spanish voice
 
 On listening to *¡Mi osito!* we heard an extra consonant at the join. The same issue was audible in older *aquí está* recordings. Remove the model's palatalisation marker after a word-final *i* while keeping both vowels, their space and stress. Scope this to the main voice. Preserve the course transcription and second speaker. Use a longer carrier for *Una manzana y un bolillo, por favor.* and extend the /p/ in the French park line *Je saute parce qu’il y a de l’eau.* The adjustments affect synthesis input alone.
+
+## Keep childhood and offer an early responsibility
+
+An independent AI read the [pitch](docs/CONCEPT.md) without seeing our earlier reasoning or testing the software. Its most useful objection was that adults with beginner language skills can still be ready to organise something. Keep the user's gradual childhood. Make one independent role available from the start. In the proposed picnic, a player chooses a meeting point by communicating with Lina. Which detail a second speaker needs should depend on that message.
+
+Keep the cost of the experiment small. Use authored dialogue, two viable plans, inspectable examples and a confirmation step. If an interpretation is uncertain, ask again without recording an error. Store only a confirmed choice and whether the follow-up is settled. Treat the critique as a product hypothesis. People still need to check the language, welcome, accessibility and learning outcome.
