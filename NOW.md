@@ -2,6 +2,8 @@
 
 [Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
 
+To start with a conversation at any age, open [Lina’s picnic](https://french-game-beryl.vercel.app/picnic). Ask what time the bus leaves. In Spanish, try *En el mercado.* Wait for the question, then give a time. In French, try *À quatre heures.* Give the place when Lina asks. Both endings lead to another person who needs your help.
+
 Try the [growth journal](https://french-game-beryl.vercel.app/grow) to see how this character grows. In [Play in the park](https://french-game-beryl.vercel.app/grow/moves), start by reaching for the ball. Find five different objects in the playroom. Choose **Go outside** and start **First words**. Make four short replies to open **Two words together**. Use **Look back** in the journal to hear them again.
 
 1. Pick French or Spanish at the top of the screen. Find five objects in the playroom or choose a starting stage with the short check. Open **Review answers** to hear the corrections before deciding where to start.
@@ -54,9 +56,9 @@ In [The Paper Bird](https://french-game-beryl.vercel.app/story/A1), try the brid
 
 Open [How practice works](https://french-game-beryl.vercel.app/evidence) from Progress or Practice. Pick a level, try a mission and adapt it in a message. Expand a question to see the research, the limits and an activity to try. The [full review](docs/LEARNING_EVIDENCE.md) includes a proposed comparison with independent, delayed communication tasks. No controlled learning study has been run on this game. The [validation guide](docs/VALIDATION.md) describes how to prepare the offline listening review and check future claims.
 
-## In development
+## About the ages
 
-The growth update introduces [18 scenes within the existing neighbourhoods](docs/GROWTH.md). Each character keeps access to previously unlocked places. The early scenes draw on parent reports for French and Mexican Spanish. The ages are a fictional timeline, and a learner can choose any course band in Practice.
+The red kite connects [18 scenes within the existing neighbourhoods](docs/GROWTH.md). Each character keeps access to previously unlocked places. The early scenes draw on parent reports for French and Mexican Spanish. The ages are a fictional timeline, and a learner can choose any course band in Practice.
 
 ## Release status
 

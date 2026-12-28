@@ -43,3 +43,11 @@ A second plot runs from the family bakery to a neighbourhood festival. Pointing,
 Each chapter has four short turns. The final prompt changes the object, situation or audience and initially hides the response pieces. The [growth journal](/src/learning/growth/Journal.jsx) keeps examples available for retelling. The [research notes](GROWTH.md) distinguish age-linked observations from the fictional dating of the scenes. Earlier locations and the independent branches of The Paper Bird stay accessible.
 
 The park lets the player connect an action to what they hear. A caregiver calls the baby over. A child makes a claim to the ball. A group decides which tram to take. Listen before choosing the meaning or read along. The actions are optional. A replay returns to an earlier moment without changing the present. The effect of acting out the story on later recall remains an open question.
+
+## Lina’s picnic
+
+The [concept brief](CONCEPT.md) proposes letting a message change who turns up. A separate AI reviewer suggested testing that mechanic early. That is a design suggestion. The first playable version is [Lina’s picnic](https://french-game-beryl.vercel.app/picnic). The player can enter at any age. They have the two bookings. Lina knows who’s coming and when a friend needs to leave. Both the four-seat library and the covered market are viable. One plan creates a food pickup and the other creates a lift home. What Sam misheard depends on the plan.
+
+The [interpreter](../src/learning/picnic/plans.js) covers short time and place messages, either order, some introductions and a few regional alternatives. It must recognise the whole message before advancing. An unsupported response can be perfectly good French or Spanish. The player can try a short phrase, use pieces or change the booking before anyone travels. The program stores only the accepted place and whether the follow-up was settled. Neither a supported response nor an unrecognised one affects practice recommendations.
+
+A successful exchange in this story can still draw on the cards, previous messages or answer pieces. An independent test would introduce another person and a different place and time, hide support, wait for a later day and judge whether both details got through. See [the study outline](CONCEPT.md#proposal--the-first-test-that-matters).

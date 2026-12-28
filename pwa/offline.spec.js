@@ -49,6 +49,20 @@ async function playOfflineKite(page,lang) {
     await expect(page.locator('.mp-park')).toHaveAttribute('data-move','hello');
     await page.locator('.mp-caption button').click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await page.goto('/picnic');
+    await page.locator('.pc-choice .ll-btn').first().click();
+    await choose('Write to Lina');
+    await page.locator('#pc-message').fill(lang==='fr'?'16h à la bibliothèque':'En el mercado a las cinco');
+    await choose('Send to Lina');
+    await page.locator('.pc-choice .ll-btn').first().click();
+    await expect(page.locator('.pc-grid')).toHaveAttribute('data-phase','meet');
+    await page.reload();
+    await choose('Read Sam’s message');
+    await page.locator('.pc-chat .pc-speech').getByRole('button',{name:'Listen',exact:true}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await page.locator('#pc-message').fill(lang==='fr'?'À quatre heures':'En el mercado');
+    await choose('Send to Sam');
+    await expect(page.locator('.pc-grid')).toHaveAttribute('data-phase','done');
 }
 
 test('manifest, install assets, both voices, routes and progress work offline',async({page,context})=>{

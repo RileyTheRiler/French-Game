@@ -613,3 +613,28 @@ test('from first words to a new move with a separate French childhood',async({pa
     await page.getByLabel('Learning language').selectOption('es');
     await expect(picture).toHaveAttribute('data-move','more');
 });
+
+test('plan an afternoon in French by touch or keyboard, then correct a friend',async({page})=>{
+    await page.goto('/');
+    await press(page.locator('.ll-picnic-call'));
+    const reply=phrase=>press(page.locator('.pc-choice .ll-btn').filter({hasText:phrase}));
+    await reply('On sera combien');
+    await press(button(page,'Write to Lina'));
+    await press(page.locator('.pc-bank summary'));
+    await press(page.locator('.pc-piece .ll-btn').filter({hasText:'À la bibliothèque.'}));
+    await press(button(page,'Send to Lina'));
+    await expect(page.locator('.pc-chat .pc-speech')).toContainText('À quelle heure');
+    await page.locator('#pc-message').fill('16h');
+    await press(button(page,'Send to Lina'));
+    await fits(page);
+    await reply('Oui, c’est ça.');
+    await expect(page.locator('.pc-grid')).toHaveAttribute('data-phase','meet');
+    await page.reload();
+    await press(button(page,'Read Sam’s message'));
+    await page.locator('#pc-message').fill('À quatre heures');
+    await press(button(page,'Send to Sam'));
+    await expect(page.locator('.pc-grid')).toHaveAttribute('data-phase','done');
+    await fits(page);
+    await page.getByLabel('Learning language').selectOption('es');
+    await expect(page.locator('.pc-grid')).toHaveAttribute('data-phase','ask');
+});

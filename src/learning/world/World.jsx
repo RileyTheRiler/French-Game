@@ -4,7 +4,7 @@ import { visitPlace } from './travel';
 import { StoryInvite } from '../story/PaperBird';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, ChevronRight, Footprints, LockKeyhole, Map, Milestone, Sparkles } from 'lucide-react';
+import { ArrowRight, Check, ChevronRight, Footprints, MailOpen, LockKeyhole, Map, Milestone, Sparkles } from 'lucide-react';
 import { growth, stages } from '../model';
 import { useLearner } from '../useLearner';
 import { LensSwitch } from '../Elements';
@@ -112,6 +112,11 @@ export default function World() {
                     <svg aria-hidden="true" viewBox="0 0 34 34"><path d="M6 14L9 4M14 18L25 8M18 26L30 24" stroke="#ed9136" strokeWidth="4.5" strokeLinecap="round"/></svg>
                 </h1>
             </div>
+            <Link to="/picnic" className="ll-picnic-call">
+                <MailOpen size={21}/><span>{profile.picnic && !profile.picnic.settled ?
+                    'Sam needs your help' : profile.picnic ? 'Revisit Lina’s picnic' : 'Help Lina save the picnic'}</span>
+                <ChevronRight size={17}/>
+            </Link>
             <LensSwitch/>
         </div>
         <div className="ll-world" data-baby={!stage}>

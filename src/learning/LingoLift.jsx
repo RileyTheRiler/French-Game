@@ -25,6 +25,7 @@ const Guide = lazy(() => import('./Guide'));
 const Progress = lazy(() => import('./Progress'));
 const SoundPractice = lazy(() => import('./SoundPractice'));
 const Sounds = lazy(() => import('./Sounds'));
+const Picnic = lazy(() => import('./picnic/Picnic'));
 const GrowingUp = lazy(() => import('./growth/GrowingUp'));
 const CheckIn = lazy(() => import('./CheckIn'));
 
@@ -84,6 +85,7 @@ export default function LingoLift() {
         <Routes>
             <Route element={<Layout/>}>
                 <Route index element={<World/>}/>
+                <Route path="picnic" element={<Picnic/>}/>
                 <Route path="grow/:id?" element={<GrowingUp/>}/>
                 <Route path="map" element={<TownMap/>}/>
                 <Route path="meet/:id?" element={<Meet/>}/>

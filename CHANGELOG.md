@@ -295,3 +295,5 @@
 - Recorded 68 additional clips for the park. Reworked 68 Spanish lines where the primary voice could insert a stop between words, including 60 earlier prompts, and clarified the /p/ in one French park line. Added tests for those Spanish boundaries, phone play, offline resumption and the exact speech played on the live site.
 
 - Wrote the [game concept](docs/CONCEPT.md) for the movement build and requested an independent AI critique. Prioritised an early, age-independent conversation with consequences.
+
+- Added [Lina’s picnic](https://french-game-beryl.vercel.app/picnic). Choose an indoor meeting by writing to a friend, confirm what she understood, then help Sam pick up food or a passenger. Both plans work from the first screen in French or Spanish. The outcome can be revisited without keeping the learner’s drafts.

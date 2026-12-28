@@ -3,10 +3,10 @@
 ## A first conversation · 28 December
 
 - [x] P1 · Write a [standalone brief](docs/CONCEPT.md), ask a separate AI to challenge it and record our response.
-- [ ] P1 · Offer a conversation with Lina from the first screen. Keep the childhood route and starting check available.
+- [x] P1 · Offer a conversation with Lina from the first screen. Keep the childhood route and starting check available.
 - [x] P1 · Interpret time and place in either order. Test the coverage limits and record 59 new clips.
-- [ ] P1 · Let a message determine the picnic place and time in both languages. Support fragments, clarification and a change of plans. Give a second person a question that depends on the plan.
-- [ ] P1 · Check every reply, inspectable word, model recording, offline route, selected plan and repeated language switch. Keep uncertainty about the software out of learning scores.
+- [x] P1 · Let a message determine the picnic place and time in both languages. Support fragments, clarification and a change of plans. Give a second person a question that depends on the plan.
+- [x] P1 · Check both endings, word inspection, spoken models, offline use, selected plans and repeated language switches. Keep uncertainty about the software out of learning scores.
 - [ ] P2 · Have people play the two paths and compare a delayed transfer task with a simpler version before adding further branching.
 
 ## Gradual growth · 28 December
@@ -18,7 +18,9 @@
 - [x] P1 · Let players try current moves and revisit earlier abilities with a spoken cue for each part of the story.
 - [x] P1 · Exercise all 21 actions in both languages and both new routes offline. Check both courses from empty profiles.
 - [x] P1 · Review the new takes, especially Spanish words ending in *i* before a vowel. Verify audio upgrades on an older install.
-- [ ] P1 · Check every scene and recording, old profiles, first-time journeys, phone controls, offline play and the public release.
+- [x] P1 · Check the scenes, recording integrity, older saves and first-time journeys in both languages.
+- [ ] P1 · Compare the changing use of one word across childhood and document the limits of each inventory.
+- [ ] P1 · Verify phone controls, installed updates and the final public release with the new conversation.
 - [ ] P2 · Have educators and speakers check the age fit and register of each exchange, including regional variation.
 
 ## Release

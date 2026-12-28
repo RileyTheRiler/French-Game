@@ -1,0 +1,142 @@
+.pc-page { max-width:1100px; margin:auto }
+.pc-head,.pc-tools,.pc-foot,.pc-controls,.pc-send,.pc-status {
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px
+}
+.pc-head,.pc-foot,.pc-status { justify-content:space-between }
+.pc-head { margin:-12px 0 23px }
+.pc-head h1 { margin-top:1px }
+.pc-head .ll-link { gap:3px; margin-left:-6px }
+.pc-tools .ll-btn { font-size:.86rem; padding:8px 13px; border-radius:24px; min-height:44px }
+.pc-tools .ll-btn[aria-pressed=true] { border-color:#4b856c; background:#e2f5e8 }
+.pc-grid { display:grid; grid-template-columns:minmax(0, .92fr) minmax(0, 1fr); align-items:start; gap:24px }
+.pc-info { overflow:hidden; background:#fff3dc; border:1px solid #e6d5aa; border-radius:24px; box-shadow:var(--ll-shadow) }
+.pc-scene { display:block; width:100%; overflow:hidden }
+.pc-description { padding:clamp(20px,2.4vw,27px); display:grid; gap:12px }
+.pc-description > p,.pc-compose > p { line-height:1.55; font-weight:580 }
+.pc-slots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:6px }
+.pc-slots > div {
+  padding:12px; border-radius:14px; color:#684829; background:#fffdfa; border:1px solid #f1d9b2;
+  display:flex; flex-direction:column; gap:7px; align-items:start
+}
+.pc-slots strong,.pc-slots span { display:block; letter-spacing:-.02em; line-height:1.34 }
+.pc-slots strong { font-size:1.01rem; color:var(--ll-ink); margin-bottom:4px; font-weight:800 }
+.pc-slots span { font-size:.91rem; font-weight:680 }
+.pc-slots svg { color:#b44620 }
+.pc-chat { display:grid; gap:16px; padding:clamp(20px,2.5vw,32px) }
+.pc-chat > * { min-width:0 }
+.pc-chat h2 { font-size:clamp(1.46rem,2.5vw,1.96rem); scroll-margin-top:74px }
+.pc-chat h2:focus { outline:none }
+.pc-status .ll-label,.pc-recall .ll-label { display:flex; align-items:center; gap:6px }
+.pc-status > div { display:flex; gap:4px; flex:none }
+.pc-status i { background:#e1ebe4; height:7px; width:33px; border-radius:8px }
+.pc-status i.active { background:#19816d }
+.pc-speech { border-radius:17px; padding:16px 18px; background:#eef4e9; display:grid; gap:7px; min-width:0 }
+.pc-byline { display:flex; align-items:center; gap:9px; color:var(--ll-teal); font-weight:800; font-size:.9rem }
+.pc-byline > svg { width:42px; height:42px; border-radius:50%; overflow:hidden; background:#ffe0a2 }
+.pc-speech p:first-of-type { font-size:1.2rem; font-weight:770; line-height:1.44; letter-spacing:-.015em }
+.pc-gloss { font-size:.94rem; color:#395752 }
+.pc-controls { gap:9px; margin-top:3px }
+.pc-controls .ll-play { display:flex; align-items:center; gap:6px; flex-wrap:wrap }
+.pc-controls .ll-play .ll-icon,.pc-piece .ll-icon,.pc-choice .ll-icon {
+  color:var(--ll-teal); border:1px solid #b1cfc3; background:var(--ll-paper);
+}
+.pc-page .ll-icon:not(:disabled):hover { background:#d6eee0 }
+.pc-responses { display:grid; gap:10px }
+.pc-choice,.pc-piece { display:grid; align-items:center; gap:10px; grid-template-columns:minmax(0,1fr) auto }
+.pc-choice .ll-btn,.pc-piece .ll-btn { justify-content:space-between; text-align:left; font-size:1rem; line-height:1.5; padding:11px 15px }
+.pc-choice small,.pc-piece small { font-size:.86rem; color:var(--ll-muted); font-weight:600; display:block; margin-top:3px }
+.pc-choice svg { flex:none }
+.pc-choice .ll-play,.pc-piece .ll-play { position:relative }
+.pc-choice .ll-play:has(.ll-audio-note),.pc-piece .ll-play:has(.ll-audio-note) { grid-column:1/-1 }
+.pc-heard { display:flex; flex-wrap:wrap; align-items:center; gap:9px; font-size:.91rem }
+.pc-heard span { background:#e9f4f3; color:#165e5a; border-radius:9px; padding:4px 10px; font-weight:760 }
+.pc-compose { display:grid; gap:9px }
+.pc-compose label { font-size:.9rem; font-weight:770; margin-top:5px }
+.pc-compose input {
+  width:100%; min-width:0; border-radius:12px; border:1.5px solid #799a8e; padding:12px; color:var(--ll-ink);
+  background:white; font-size:1.12rem; font-weight:660; min-height:52px; scroll-margin-block:86px
+}
+.pc-send { margin-top:4px; justify-content:space-between; gap:8px }
+.pc-compose .ll-btn:disabled { background:#567770; opacity:1 }
+.pc-clarify { font-weight:620; color:#793416; font-size:.97rem }
+.pc-chat .pc-privacy { font-size:.81rem; line-height:1.45; color:#536b66 }
+.pc-page summary {
+  display:flex; align-items:center; gap:8px; min-height:44px; cursor:pointer; font-weight:780; font-size:.93rem;
+  color:var(--ll-teal)
+}
+.pc-page summary::-webkit-details-marker { display:none }
+.pc-page summary svg:last-child { margin-left:auto }
+.pc-page details[open] summary svg:last-child { transform:rotate(180deg) }
+.pc-bank,.pc-recall { border-top:1px solid var(--ll-border); padding-top:6px }
+.pc-bank[open] > * + *,.pc-memory[open] > * + *,.pc-recall .ll-subtle { margin-top:10px }
+.pc-memory summary { display:list-item; color:#783519; list-style:revert; line-height:44px }
+.pc-recall .ll-label { margin:12px 0 8px }
+.pc-foot { gap:8px 18px; margin-top:16px }
+.pc-foot .ll-link { font-size:.91rem }
+@media(prefers-reduced-motion:no-preference) {
+  .pc-rain { animation:pc-shower 1.15s ease-out 2 }
+  @keyframes pc-shower { from { opacity:.15; transform:translate(6px,-23px) } 60% {opacity:.85} to {opacity:.77; transform:translate(0,0)} }
+}
+@media(max-width:850px) {
+  .pc-grid { grid-template-columns:minmax(0,1fr); gap:15px }
+  .pc-page { max-width:615px }
+  .pc-scene { max-height:218px; background:#83b9cc; object-fit:cover }
+  .pc-grid:is([data-phase=write],[data-phase=confirm],[data-phase=repair]) .pc-scene { display:none }
+  .pc-grid:is([data-phase=write],[data-phase=confirm]) .pc-description > h2,
+  .pc-grid:is([data-phase=write],[data-phase=confirm]) .pc-description > p { display:none }
+  .pc-description { padding:16px 18px; gap:8px }
+  .pc-description > h2 { font-size:1.36rem }
+  .pc-description > p { font-size:.94rem }
+  .pc-slots { margin-top:0; gap:6px }
+  .pc-slots > div { padding:10px }
+  .pc-slots > div > svg { display:none }
+  .pc-slots strong { font-size:.89rem }
+  .pc-slots span { font-size:.83rem }
+  .pc-head { margin:-12px 0 14px; gap:11px }
+  .pc-chat h2 { scroll-margin-top:16px }
+}
+@media(max-width:560px) {
+  .pc-chat { padding:17px; gap:13px }
+  .pc-tools { gap:8px }
+  .pc-tools .ll-btn,.pc-tools .ll-lens { font-size:.8rem; padding:8px 12px }
+  .pc-status .ll-label { letter-spacing:.075em; font-size:.7rem }
+  .pc-status i { width:21px }
+  .pc-choice,.pc-piece { gap:7px }
+  .pc-choice .ll-btn,.pc-piece .ll-btn { padding:10px 12px; font-size:.95rem; min-height:48px }
+  .pc-speech { padding:13px 15px; gap:5px }
+  .pc-speech p:first-of-type { font-size:1.08rem }
+  .pc-speech .pc-controls { margin-top:5px }
+  .pc-send .ll-btn { flex:1 0 auto }
+  .pc-send .ll-link { margin:0 auto }
+}
+@media(max-width:365px) {
+  .pc-description,.pc-chat { padding:14px }
+  .pc-tools .ll-btn,.pc-tools .ll-lens { padding:8px 9px }
+  .pc-status i { width:15px }
+  .pc-slots strong,.pc-slots span { font-size:.79rem; letter-spacing:-.02em }
+  .pc-foot { justify-content:center }
+}
+
+.pc-grid { scroll-margin-block-start:18px }
+@media(max-width:850px) {
+  .pc-grid[data-phase=ask] .pc-slots { display:none }
+  .pc-scene { max-height:none }
+}
+@media(max-width:560px) {
+  .pc-head { gap:6px; margin-bottom:12px }
+  .pc-title { display:flex; gap:4px; align-items:center }
+  .pc-title h1 { font-size:1.75rem }
+  .pc-title .ll-link { width:42px; margin-left:-10px }
+  .pc-title .ll-link span { display:none }
+  .pc-grid[data-phase=ask] .pc-description { padding-block:12px }
+  .pc-grid[data-phase=ask] .pc-description > h2 { display:none }
+  .pc-grid[data-phase=ask] .pc-byline { float:left; margin-right:12px }
+  .pc-grid .pc-byline > svg { width:32px; height:32px }
+  .pc-grid[data-phase=ask] .pc-speech { grid-template-columns:1fr auto; align-items:center; gap:6px }
+  .pc-grid[data-phase=ask] .pc-speech p { grid-column:1/-1 }
+  .pc-grid[data-phase=ask] .pc-speech .pc-controls { grid-column:2; grid-row:1; margin:0 }
+  .pc-grid[data-phase=ask] .pc-speech .pc-controls:has(.ll-audio-note) { grid-row:auto; grid-column:1/-1 }
+  .pc-grid[data-phase=ask] .pc-speech:not(:has(.pc-byline)) .pc-controls { grid-column:1/-1; grid-row:auto }
+  .pc-grid[data-phase=ask] .pc-chat { gap:10px }
+  .pc-grid .pc-controls .ll-icon { min-width:40px; min-height:40px; padding:7px }
+}

@@ -298,6 +298,35 @@ async function tryGrammarLesson(page) {
     await page.locator('.sound-heading').filter({hasText:'/kilz/'}).waitFor();
 }
 
+async function tryPicnic(page) {
+    await page.goto('/');
+    await page.locator('.ll-picnic-call').click();
+    const listen=await recordingCheck(page,'es');
+    const chat=page.locator('.pc-chat');
+    const say=async(text,name)=>{
+        await page.locator('#pc-message').fill(text);
+        await chat.getByRole('button',{name,exact:true}).click();
+    };
+    await listen(chat.locator('.pc-speech'),'¡Está lloviendo! Yo llevo la comida. ¿Dónde nos vemos?');
+    await chat.locator('.pc-choice .ll-btn').first().click();
+    await chat.getByRole('button',{name:'Write to Lina'}).click();
+    await say('En el mercado','Send to Lina');
+    await listen(chat.locator('.pc-speech'),'¿A qué hora?');
+    await say('A las cinco','Send to Lina');
+    await chat.locator('.pc-choice .ll-btn').filter({hasText:'Sí, así es.'}).click();
+    await chat.getByRole('button',{name:'Read Sam’s message'}).waitFor();
+    await page.reload();
+    await chat.getByRole('button',{name:'Read Sam’s message'}).click();
+    await say('En el mercado','Send to Sam');
+    await page.locator('.pc-grid[data-phase="done"]').waitFor();
+    const final=await recordingCheck(page,'es');
+    await final(chat.locator('.pc-speech').first(),'¡Gracias! Leo ya llegó a casa.');
+    await page.getByLabel('Learning language').selectOption('fr');
+    await page.locator('.pc-grid[data-phase="ask"]').waitFor();
+    await page.getByLabel('Learning language').selectOption('es');
+    await page.locator('.pc-grid[data-phase="done"]').waitFor();
+}
+
 async function tryGrowingUp(page) {
     const click=name=>page.getByRole('button',{name,exact:true}).click();
     // Start from the Spanish playroom. No seeded learner state.
@@ -363,6 +392,7 @@ async function checkGame(baseURL) {
         await page.getByRole('button', {name:'Continue growing'}).click();
         await page.getByRole('heading', {name:'The playroom'}).waitFor();
         await tryGrowingUp(page);
+        await tryPicnic(page);
         await page.goto('/sounds');
         await page.getByLabel('Look up a Spanish word').fill('chocolate');
         await page.getByRole('button', { name: 'Show pronunciation' }).click();
@@ -546,7 +576,7 @@ async function checkGame(baseURL) {
         await playScene(page);
         await playRestaurantModel(page);
         assert.deepEqual(errors, []);
-        const checks = 'French and Spanish practice, gradual growth, park moves, world travel, story choices, word inspection, ' +
+        const checks = 'French and Spanish practice, gradual growth, park moves, Lina’s picnic, world travel, story choices, word inspection, ' +
             'audio including exact recordings for French verb endings, Spanish vowels, the picnic and accepted vocabulary variants, draft revision, messages, relay, ' +
             'grammar, workplace tasks, progress, the evidence guide and the original French collection';
         console.log('Verified '+checks+' on '+baseURL);

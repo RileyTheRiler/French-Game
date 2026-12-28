@@ -205,3 +205,20 @@
   .ll-world .ll-identity { grid-row:3 }
   .ll-world[data-baby=true] .ll-identity { grid-row:2 }
 }
+
+.ll-world-title > div:first-child { margin-right:auto }
+.ll-picnic-call {
+  display:flex; align-items:center; gap:9px; color:#793416; font-weight:800;
+  border-radius:14px; padding:11px 15px; background:#fff0d3; border:1px solid #f4d097;
+  letter-spacing:-.02em; font-size:.94rem; line-height:1.28; min-height:46px;
+}
+.ll-picnic-call:hover { background:#ffe5b1 }
+.ll-picnic-call svg { flex:none }
+@media(max-width:850px) {
+  .ll-app .ll-world-title { flex-wrap:wrap; gap:12px }
+  .ll-picnic-call { order:3; width:100%; font-size:.93rem; padding:10px 13px }
+  .ll-picnic-call svg:last-child { margin-left:auto }
+}
+@media(max-width:360px) {
+  .ll-app .ll-world-title { column-gap:3px }
+}
