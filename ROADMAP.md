@@ -65,6 +65,7 @@
 - [x] P1 · Offer two synthetic readings for French and Spanish sound contrasts, with explicit support for missing audio and separate counts for ungraded comparisons.
 - [x] P1 · Show recurring spelling patterns on distinct typed words and offer contextual practice, with no draft storage or inferred cause.
 - [ ] P2 · Check whether the prompts flag genuine difficulties, input-device problems or alternate spellings. Include the French spelling variants and Spanish direct and indirect questions in bilingual review.
+- [x] P1 · Supply answer-hidden listening forms, separate keys and a reproducible procedure for independent review.
 - [ ] P2 · Have independent French and Spanish listeners identify the second-voice prompts blind. Check for ambiguous clips, including close vowels, and test generalization to unfamiliar speakers.
 - [ ] P2 · Have speakers from the featured communities rate the 39 situations for naturalness, plausible alternative replies and regional variation.
 - [ ] P2 · Independently check precision and missed errors in the 13 French writing rules on held-out examples with consent.

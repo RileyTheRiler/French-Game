@@ -228,3 +228,7 @@
 - Added five French and four Spanish scenes. Try the word before a letter clue, repair it and pass on the four-message exchange orally. A recording is optional.
 - Progress can suggest a scene for recurring spelling differences across distinct words. Older results stay intact. The optional card information contains only model words and expected letters.
 - Accepted French *coute* and *de source sure* in their course contexts, added 32 more linked readings of *est* and corrected the voice in the two recordings of *s’épuise*.
+
+## 28 December 2026 · Independent review materials
+
+- Added six offline listening forms and a separate coordinator key. Run `npm run review:voices` to generate a fresh set. Added item review guidance, calibration examples and a proposed study of delayed communication.

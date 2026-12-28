@@ -1,0 +1,55 @@
+# Checking the speech and the learning claims
+
+Three questions need different evidence. Software checks show whether the intended recording plays. Listeners can say whether they hear the intended word. A delayed task with a comparison group can test whether a practice activity helps learners communicate later. See the [software results](../TEST_REPORT.md), [recording decisions](SPEECH.md) and [research review](LEARNING_EVIDENCE.md).
+
+No participant evaluations have been run for this release. The following materials support a future review. They use no hosted data collection.
+
+## 1. Listen without seeing the intended word
+
+Run `npm run review:voices` from the repository root with Node 20 or newer. The utility builds six local review folders under a new `listening-review-` directory and prints the path. It reads the same MP3 bytes the game uses. The command needs no service, API key, downloads or learner data. Keep the parent directory and `coordinator-key.tsv` with the coordinator. Distribute only the individual review folder with its credits after agreement to take part. Each rerun creates a fresh directory, so an earlier response sheet is left alone.
+
+| Folder | Listening material | Role |
+| --- | --- | --- |
+| `fr-1` and `fr-2` | 56 short French prompts per form | One recording per word, with the other voice on the parallel form |
+| `es-1` and `es-2` | 49 Spanish prompts per form | Same procedure, with the common “La palabra es…” lead-in |
+| `fr-3` | 57 French recordings | 20 complete messages, 33 short phrases with *est*, three single-word controls and *s’épuise* |
+| `es-3` | 16 Spanish recordings | Complete festival messages |
+
+Open `listen.html` with a browser that allows local pages. If the browser restricts local files, serve only that single review folder. For example, within the folder run `python3 -m http.server 4181 --bind 127.0.0.1` and open [the local page](http://127.0.0.1:4181/listen.html). Stop the server after review. The page has no scripts, embedded answer key or remote resources. The audio plays from the page itself. Each version code identifies a specific ordered set of clips. Use the corresponding blank `responses.tsv` in a spreadsheet or take paper notes.
+
+### Listening protocol
+
+1. Ask independent proficient listeners familiar with the intended language variety to use a quiet setting and a comfortable, fixed volume. Note the listening device and broad language variety where relevant, without collecting names. Keep reviewers unaware of the expected spelling, comparison word, model label and earlier reviews. They may hear that the speakers differ.
+2. Assign one contrast form per person. Balance form assignments within each language variety where feasible. Collect multiple independent judgments for each form. A person who has heard both voices say the same words no longer supplies an independent first hearing. For context review use separate listeners or present those clips last.
+3. For each clip, write what was heard, marking ambiguity or an inaudible response. Record that first judgment before replay. A second hearing can help identify clipping or an unexpected sound. Log any replay separately. Leave skipped items blank. Allow breaks.
+4. Only after the judgments are fixed, compare with the coordinator key using both form version and item code. For Spanish contrast clips, check the last word. A homophone can give multiple defensible spellings. Accept equivalent sound forms and retain genuine ambiguity as its own category. For French *est*, listen for /t/ in the selected take. Other speakers may omit a link. For *pré / prêt* and similar regional mergers, distinguish a dialect difference from a corrupt recording.
+5. Tabulate intended sound, competing sound, ambiguous, unclear and skipped counts for each item and speaker. Retain the denominators. A plausible competing reading warrants a second independent review. Remove a disputed example from scored prompts until the ambiguity is resolved. Check whether a fixed recording reinstates the intended opposition with new listeners. Avoid using pitch or file duration as a proxy for intelligibility.
+
+## 2. Check teaching content
+
+A proficient reviewer in each language should see the situation, goal and register before the model. Ask them to supply a natural response, identify other plausible answers, and then compare the prompt, distractors, accepted forms, feedback, word breakdown and audio. For regional French, use a reviewer from the relevant community. A dictionary occurrence alone cannot show local frequency or social appropriateness.
+
+For an item that is meant to have one correct choice, record a competing answer and the reading that makes it possible. If two choices work, change the situation or accept both. If the intent cannot be constrained fairly, keep the exercise for comparison. Sample unflagged and flagged writing. A review of flagged cases alone cannot measure missed problems. Log equivalent spellings separately from genuine errors and input-device problems.
+
+Use the following examples to align reviewers before looking at unfamiliar items. These are calibration cases and cannot also be held-out assessments.
+
+| Case | Expected decision | What would go wrong |
+| --- | --- | --- |
+| “Where is Lina?” in French | Accept *Où est Lina ?* | A listening clip alone cannot distinguish the spellings *où* and *ou*. |
+| A French source described as reliable | Accept *de source sûre* and *de source sure* | Stripping accents everywhere also makes *sur* interchangeable with *sûr*. |
+| “Your ticket” in Spanish | Accept *tu boleto* or *tu entrada* in an open request | An exact phrase list can miss a good synonym. A one-word gap with the noun already given has a narrower goal. |
+| A question about when a show begins | Accept *Quisiera saber cuándo empieza la función.* | The indirect question keeps an accent despite the absence of question marks. |
+
+## 3. Test a learning claim
+
+Start with **one** question. Does adapting a familiar request in a new message help a person make a different request a week later? The game currently records a form match and whether the activity was finished. Neither provides that answer.
+
+- **Design.** After a common mission, randomly assign consenting learners to a new festival request or a repeat of the original request. Match production format, number of attempts, access to feedback, vocabulary exposure and available practice time. Balance baseline experience and language across groups. Prepare multiple item sets and counterbalance which situations are used in each condition. Keep assignment separate from grading.
+- **Outcome.** Write new, private assessment prompts with educators. Give the same delayed communication task to both groups without hints. The recipient should have to act on a request containing an action and two specific details. Do not copy the existing answer bank. For example, a recipient who receives a quantity and a pickup place can choose between four plausible deliveries. Allow a response in the learner’s own words.
+- **Scoring.** Two independent raters who do not know group assignment judge whether the action and both details can be recovered. Use 2 for an actionable request, 1 for a repairable ambiguity and 0 for an unmet goal. An omitted or withdrawn observation is missing. Report separate judgments and agreement before resolving disagreements. Keep grammar, register, spelling and recipient success distinct.
+- **Timing.** A possible primary outcome is the fraction of delayed requests rated actionable at seven days. Predefine the allowed window, missing-data policy, smallest useful difference and sample-size rationale. Use separate items for any same-day or one-day checks to prevent the earlier check from rehearsing the primary test. Record incidental exposure if participants choose to disclose it.
+- **Analysis.** Report unit counts, learner counts, raw proportions, the between-group difference, an uncertainty interval and attrition by group. Account for repeated observations per learner and per item. Report French and Spanish separately. Treat subgroup findings as exploratory unless the study was designed for them. A small pilot may support a usability change while leaving learning effects uncertain.
+
+For narrative, compare a coherent sequence with the same vocabulary and production tasks presented in independent situations. For listening, compare matched practice with one or two speakers and test different words with unfamiliar speakers. Run one comparison at a time. Avoid changing story, exposure and feedback in a single contrast.
+
+Before work with people, agree on consent, access, compensation where applicable, what will be kept, deletion dates and withdrawal. Use the appropriate ethics review for the setting. Do not collect names, raw drafts, voice recordings or details of minors through the game for this procedure. Keep any research data outside this repository. Publish aggregate findings, including inconclusive or null results, only with permission.

@@ -31,3 +31,6 @@ coverage/
 
 # Local speech generation
 __pycache__/
+
+# Generated review material and any local reviewer notes
+/listening-review-*/

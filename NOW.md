@@ -40,7 +40,7 @@ In [The Paper Bird](https://french-game-beryl.vercel.app/story/A1), try the brid
 
 ## Why these activities?
 
-Open [How practice works](https://french-game-beryl.vercel.app/evidence) from Progress or Practice. Pick a level, try a mission and adapt it in a message. Expand a question to see the research, the limits and an activity to try. The [full review](docs/LEARNING_EVIDENCE.md) includes a proposed comparison with independent, delayed communication tasks. No controlled learning study has been run on this game.
+Open [How practice works](https://french-game-beryl.vercel.app/evidence) from Progress or Practice. Pick a level, try a mission and adapt it in a message. Expand a question to see the research, the limits and an activity to try. The [full review](docs/LEARNING_EVIDENCE.md) includes a proposed comparison with independent, delayed communication tasks. No controlled learning study has been run on this game. The [validation guide](docs/VALIDATION.md) describes how to prepare the offline listening review and check future claims.
 
 ## Release status
 

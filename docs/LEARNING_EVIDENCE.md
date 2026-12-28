@@ -81,7 +81,7 @@ The evidence below comes from different kinds of work. A synthesis of controlled
 
 ## How we would find out whether it works
 
-The following study is proposed. No participants have been recruited, and the game adds no analytics or research uploads.
+The following study is proposed. No participants have been recruited, and the game adds no analytics or research uploads. The [validation guide](VALIDATION.md) includes the offline listening materials, calibration examples and a comparison protocol.
 
 1. **Choose one claim.** For example, after the same introductory mission, does adapting a phrase in a festival message improve use of that phrase in a new situation one week later, compared with writing the original phrase again? Pre-register the primary outcome, smallest useful difference, sample size rationale, exclusions, handling of missing responses and decision rule. Use a separate comparison for the effect of narrative continuity.
 2. **Prepare independent tasks.** Have French and Spanish educators check the goals, regional alternatives and difficulty. Keep the assessment prompts out of the game. Match starting knowledge, response mode, vocabulary familiarity, exposure count, feedback, opportunity for hints and approximate practice time. Counterbalance which language items get each condition. Keep outcome raters unaware of the condition.

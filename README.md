@@ -72,6 +72,7 @@ The main branch workflow verifies the Vercel deployment for the pushed revision,
 - `src/data/videoContent.js`, `mediaClips.js` and `scenesEs.js` hold the scene scripts. The player and both captioned collections use the same transcript and question format.
 - `src/pronunciation` maps spelling to sound and provides the interactive inspector.
 - `src/App.jsx` and the original game modules serve the French collection.
+- [Independent review](docs/VALIDATION.md) describes the local listening kit, bilingual calibration examples and a proposed delayed communication study. Run `npm run review:voices` to prepare six offline listening sheets without answer labels.
 - [Narrative design and evidence](docs/NARRATIVE.md) and [audio production and credits](docs/SPEECH.md) document the content pipeline.
 - [Current work](NOW.md) · [Roadmap](ROADMAP.md) · [Change history](CHANGELOG.md) · [Decisions](DECISIONS.md) · [Test report](TEST_REPORT.md)
 

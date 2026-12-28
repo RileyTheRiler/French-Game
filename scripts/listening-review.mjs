@@ -1,0 +1,110 @@
+// Make local reviewer materials from the same clips the player hears.
+// No network, participant records, speech recognition or auto-grading.
+import { createHash } from 'node:crypto';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { contrastRecordings } from '../src/learning/data/contrasts.js';
+import { notes } from '../src/learning/spelling/notes.js';
+import { estLink, phraseTokens } from '../src/pronunciation/tokenize.js';
+
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const read=file=>readFileSync(join(root,file));
+const digest=value=>createHash('sha256').update(value).digest('hex');
+const name={fr:'French',es:'Spanish'};
+
+// Content-based ordering makes it possible to rebuild a form from the
+// same revision. The two forms use different orders and speakers.
+function ordered(items,label) {
+    return items.map(item=>({item,order:digest(label+' '+item.text)}))
+        .sort((a,b)=>a.order.localeCompare(b.order)).map(row=>row.item);
+}
+
+export function reviewLists(lang) {
+    if (!name[lang]) throw new Error('Review language must be fr or es');
+    const index={};
+    for(const [voice,pack] of [['A','speech'],['B','contrasts']]) {
+        index[voice]=JSON.parse(read('src/learning/data/'+lang+'-'+pack+'.json'));
+    }
+    const contrasts=ordered(contrastRecordings(lang).map(text=>({text})),'assignment');
+    const sets=[0,1].map(n=>contrasts.map((row,i)=>({...row,voice:(i+n)%2?'A':'B'})));
+    const messages=notes[lang].flatMap(note=>note.turns.map(turn=>turn.text));
+    if(lang==='fr') {
+        // Add both connected and word-final consonants. Keep the intended
+        // readings out of the participant files.
+        for(const text of Object.keys(index.A.clips)) {
+            const words=phraseTokens(text);
+            if(words.length===2&&estLink(words[0].word,words[0].next)) messages.push(text);
+        }
+        messages.push('est','ouvert','ouverte','s’épuise');
+    }
+    sets.push(messages.map(text=>({text,voice:'A'})));
+    const packs=new Map();
+    return sets.map((set,n)=>{
+        const id=lang+'-'+(n+1);
+        return {id,lang,rows:ordered(set,id).map(({text,voice},i)=>{
+            const catalog=index[voice];
+            const key=text.normalize('NFC').trim().toLowerCase();
+            if(!Object.hasOwn(catalog.clips,key)) throw new Error('Missing recording for '+key);
+            const [file,offset,size]=catalog.clips[key];
+            const filename=catalog.files[file];
+            if(!packs.has(filename)) packs.set(filename,read('public/speech/'+filename));
+            const clip=packs.get(filename).subarray(offset,offset+size);
+            if(!size||clip.length!==size) throw new Error('Incomplete clip in '+filename);
+            return {code:id+'-'+String(i+1).padStart(3,'0'),text,voice,clip,sha256:digest(clip)};
+        })};
+    });
+}
+
+function reviewerHTML({id,lang,rows},stamp) {
+    // All dynamic values here are codes, static language names and
+    // base64-encoded audio. Target text goes in the separate key only.
+    return `<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src data:; style-src 'unsafe-inline'; form-action 'none'">
+<title>LingoLift · ${name[lang]} · ${id}</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:52rem;background:#fbfaf4;color:#163d34;font:1rem/1.5 system-ui,sans-serif;padding:1rem}
+h1{font:700 2rem/1.1 Georgia,serif;margin:.5rem 0} header{padding-bottom:.7rem}
+small{font-weight:700;letter-spacing:.04em}
+section{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap;border-top:1px solid #acbbae;padding:.75rem 0;break-inside:avoid}
+audio{max-width:100%;width:min(100%,30rem)} b{font-variant-numeric:tabular-nums}a{color:#065548}
+@media print{section{height:14mm}audio{display:none}header p{font-size:.83rem}body{background:white}}
+</style>
+<header><small>LINGOLIFT · FORM ${id} · ${stamp}</small>
+<h1>${name[lang]} listening review</h1>
+<p>Play each recording once. Write exactly what you heard on paper or in the separate response sheet. If more than one spelling fits, give both. Mark uncertainty before replaying. Note any clipping, unexpected sounds or unclear words after a second listen. You may pause or skip any item.</p>
+<p>The voices are synthetic. This page sends nothing and saves no responses. Omit names and personal information. See the accompanying <a href="credits.txt">speech credits</a>.</p></header>
+<main>${rows.map(({code,clip})=>`<section><b>${code}</b><audio controls preload="none" aria-label="Recording ${code}" src="data:audio/mpeg;base64,${clip.toString('base64')}"></audio></section>`).join('\n')}</main>
+</html>\n`;
+}
+
+export function makeReview(directory) {
+    const lists=['fr','es'].flatMap(reviewLists);
+    const folder=mkdtempSync(join(directory,'listening-review-'));
+    const key=['form_version\tcode\tvoice\tintended_text\tclip_sha256'];
+    for(const list of lists) {
+        const {id,rows}=list;
+        const stamp=digest(rows.map(row=>row.sha256).join(' ')).slice(0,12);
+        const dir=join(folder,id);
+        mkdirSync(dir);
+        writeFileSync(join(dir,'listen.html'),reviewerHTML(list,stamp));
+        writeFileSync(join(dir,'credits.txt'),read('public/speech-credits.txt'));
+        const sheet=['form_version\tcode\tfirst_hearing\tuncertain\tafter_replay\taudio_issue'];
+        for(const row of rows) {
+            key.push([stamp,row.code,row.voice,row.text,row.sha256].join('\t'));
+            sheet.push([stamp,row.code,'','','',''].join('\t'));
+        }
+        writeFileSync(join(dir,'responses.tsv'),sheet.join('\n')+'\n');
+    }
+    writeFileSync(join(folder,'coordinator-key.tsv'),key.join('\n')+'\n');
+    return folder;
+}
+
+if(process.argv[1] && fileURLToPath(import.meta.url)===resolve(process.argv[1])) {
+    const directory=makeReview(process.cwd());
+    console.log('Offline listening review created at',directory);
+    console.log('Keep coordinator-key.tsv separate from the six review folders. See docs/VALIDATION.md.');
+}

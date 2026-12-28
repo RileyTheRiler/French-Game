@@ -255,3 +255,7 @@ A difference like *ou* for *où* is visible in an answer. Its cause could be a k
 Progress groups the most recent mark differences on unresolved cards across levels within one language. Show a group only when it involves at least two words on at least two cards. The threshold limits single-card noise and has no diagnostic significance. Clear the card with the existing delayed-success rule. Do not infer errors from old saves. An optional four-message scene practises that contrast in another context. A clue, revision and comparison are visible to the player. None changes the review schedule or adds a proficiency claim.
 
 We verified the speaker’s /t/ in additional phrases with *est*. The model sometimes drops a consonant or adds a hiss in a very short render. We listened to variants and used an explicit phrase boundary for four prompt clips. [Speech notes](docs/SPEECH.md) include the distinction between synthesis input and the IPA presented to a learner.
+
+## 2026-12-28 · Review materials stay outside the app
+
+Generate listening forms locally from checked-in clips. Each person can hear one version per word, with the opposite voice on the parallel form. Keep answer labels in a separate key and credit the recordings with each form. File order is reproducible. The HTML has no scripts or response collection. A restricted browser can serve one form on loopback. Keep the directory out of version control and the web build. Human judgments and learner data remain separate from software checks.

@@ -1,0 +1,66 @@
+import { Buffer } from 'node:buffer';
+import { createHash } from 'node:crypto';
+import { readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { expect, it } from 'vitest';
+import { makeReview, reviewLists } from '../scripts/listening-review.mjs';
+import { contrastRecordings } from '../src/learning/data/contrasts';
+
+for(const lang of ['fr','es']) {
+    it(lang+' review forms cover each prompt once per speaker without giving the same order',()=>{
+        const [first,second,context]=reviewLists(lang);
+        expect(first.rows.map(row=>row.text)).not.toEqual(second.rows.map(row=>row.text));
+        for(const form of [first,second]) {
+            expect(form.rows.map(row=>row.text).sort()).toEqual(contrastRecordings(lang).sort());
+            const count=form.rows.filter(row=>row.voice==='A').length;
+            expect(Math.abs(form.rows.length-2*count)).toBeLessThanOrEqual(1);
+        }
+        for(const trial of first.rows) {
+            const other=second.rows.find(row=>row.text===trial.text);
+            expect(other.voice).not.toBe(trial.voice);
+            expect(other.sha256).not.toBe(trial.sha256);
+        }
+        expect(context.rows.length).toBeGreaterThanOrEqual(16);
+        expect(new Set(context.rows.map(row=>row.text)).size).toBe(context.rows.length);
+    });
+}
+
+it('keeps target labels in a separate key and includes credits, blank sheets and the exact offline clips',()=>{
+    const root=makeReview(tmpdir());
+    try {
+        const read=(...path)=>readFileSync(join(root,...path),'utf8');
+        const key=read('coordinator-key.tsv').trim().split('\n').slice(1);
+        const codes=new Map(key.map(line=>{
+            const [stamp,code,voice,text,sha]=line.split('\t');
+            return [code,{stamp,voice,text,sha}];
+        }));
+        expect(codes.size).toBe(key.length);
+        for(const id of ['fr-1','fr-2','fr-3','es-1','es-2','es-3']) {
+            const html=read(id,'listen.html');
+            const view=new DOMParser().parseFromString(html,'text/html');
+            expect(view.querySelectorAll('script,form,input,[src^="http"]')).toHaveLength(0);
+            expect(view.body.textContent).not.toMatch(/Voice [AB]|La palabra es|coordinator-key|intended_text/);
+            expect(read(id,'credits.txt')).toBe(readFileSync('public/speech-credits.txt','utf8'));
+            const blank=read(id,'responses.tsv').trimEnd().split('\n').slice(1);
+            const clips=[...view.querySelectorAll('section')];
+            expect(clips.length).toBe(blank.length);
+            for(const [i,section] of clips.entries()) {
+                const code=section.querySelector('b').textContent;
+                const target=codes.get(code);
+                expect(blank[i].trimEnd()).toBe(target.stamp+'\t'+code);
+                expect(section.textContent).toBe(code);
+                const audio=section.querySelector('audio');
+                expect(audio.getAttribute('aria-label')).toBe('Recording '+code);
+                const [type,data]=audio.getAttribute('src').split(',');
+                expect(type).toBe('data:audio/mpeg;base64');
+                const sha=createHash('sha256').update(Buffer.from(data,'base64')).digest('hex');
+                expect(sha).toBe(target.sha);
+                codes.delete(code);
+            }
+        }
+        expect(codes.size).toBe(0);
+    } finally {
+        rmSync(root,{recursive:true});
+    }
+});
