@@ -239,3 +239,11 @@ Require playback to start before taking a listening answer or let the player cho
 ## 2026-12-28 · The pause belongs to the clock
 
 A paused display is not enough to prevent a queued timer callback. Clear the deadline synchronously on inspection, tab hiding or pause. Keep the remaining time until the player resumes. Send the inspection event before the sound dialog paints so that a timer or moving caption can stop in the same frame.
+
+## 2026-12-28 · Variation in pronunciation practice
+
+We chose a second voice for short contrast prompts as a modest way to practise hearing the same word from two speakers. A choice between two printed words can also be helped by spelling, inspection, a replay or a guess. Keep results within each round. Leave the adaptive queue, stage and language profile untouched. A learner may decline to answer. Reveal both sounds, then allow either voice. Do not rank the two speakers or call an answer a pronunciation assessment.
+
+For ordinary four-pair sets, give each voice examples of both sounds. Shuffle button positions separately. Shuffle whole turns after assigning voices. Give mixed mode a second-voice example first on eligible sets. In French keep the closest-sounding B recordings for comparison, based on a listening check pending independent review. This is a product choice. The [evidence review](docs/LEARNING_EVIDENCE.md) and [recording notes](docs/SPEECH.md) explain the limits.
+
+Keep the new audio in separate licensed, content-addressed packs. B never falls back to the device because the learner explicitly requested a different model. An unavailable A clip may use a labelled device voice. Identify the source when playback starts even when the browser has no duration yet.

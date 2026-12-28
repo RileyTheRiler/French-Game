@@ -108,7 +108,8 @@ test('optional course packs can be saved, verified and used offline',async({page
     await page.locator('[data-pronounce=Les]').click();
     await page.getByRole('dialog').getByRole('button',{name:'Slowly',exact:true}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(2);
-    await page.goto('/sounds/practice?focus=s_z');
+    await page.goto('/sounds/practice?focus=s_z&voices=mixed');
+    await expect(page.locator('.contrast-speakers')).toContainText('Voice B');
     await page.getByRole('button',{name:'Hear the word'}).click();
     await expect(page.locator('.contrast-option:enabled')).toHaveCount(2);
     await page.goto('/messages/bakery');
@@ -208,7 +209,8 @@ test('Spanish audio resumes after a network interruption, including consonant co
     await page.getByRole('button',{name:/Resume/}).click();
     await expect(page.getByText('Audio saved',{exact:true})).toBeVisible({timeout:30000});
     await context.setOffline(true);
-    await page.goto('/sounds/practice?focus=k_g');
+    await page.goto('/sounds/practice?focus=k_g&voices=mixed');
+    await expect(page.locator('.contrast-speakers')).toContainText('Voice B');
     await expect(page.locator('.contrast-round')).toContainText('La palabra es');
     await page.getByRole('button',{name:'Hear the word'}).click();
     await expect(page.locator('.contrast-option:enabled')).toHaveCount(2);

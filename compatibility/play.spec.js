@@ -476,3 +476,21 @@ test('use a spelling cue in Focus and try the untimed vocabulary round',async({p
     await expect(page.locator('main')).toContainText('Untimed practice');
     await fits(page);
 });
+
+test('compare two voices, inspect a word and repeat it slowly',async({page})=>{
+    await page.goto('/sounds/practice?focus=s_z&voices=mixed');
+    await expect(page.locator('.contrast-speakers')).toContainText('Voice B');
+    await press(button(page,'Hear the word'));
+    const option=page.locator('.contrast-option').first();
+    await expect(option).toBeEnabled();
+    await press(option);
+    await expect(button(page,'Voice B')).toHaveAttribute('aria-pressed','true');
+    await press(button(page,'Voice A'));
+    await expect(button(page,'Voice A')).toHaveAttribute('aria-pressed','true');
+    await press(button(page,'Slowly'));
+    await press(page.locator('.contrast-answer [data-pronounce]'));
+    const panel=page.getByRole('dialog');
+    await press(button(panel,'Second voice'));
+    await expect(panel.locator('.sound-heading strong')).toBeVisible();
+    await fits(page);
+});

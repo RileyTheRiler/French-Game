@@ -5,7 +5,7 @@ import { normalize, shuffle } from '../learning/model';
 import { playExample, stopExample } from '../learning/courseAudio';
 import { useTranscript } from '../hooks/useTranscript';
 import { useVoiceRecorder } from '../hooks/useVoiceRecorder';
-import { contrastReading, makePairs } from './pairs';
+import { contrastReading, makePairs, comparisonOnly, pairPrompts, pairResults } from './pairs';
 import Words from './Words';
 import './pairs.css';
 
@@ -56,15 +56,20 @@ function ComparedWord({ item, target, group, lang, play }) {
     </div>;
 }
 
-function Pair({ lang, group, question, advance, last, index }) {
+function Pair({ lang, group, question, advance, last, index, voice, mixed, toggle, available }) {
     const { target, choices } = question;
     const [picked,setPicked] = useState(null);
-    const [played,setPlayed] = useState(false);
-    const [error,setError] = useState(false);
+    const [heard,setHeard] = useState(null);
+    const [comparison,setComparison] = useState(null);
+    const [error,setError] = useState(null);
     const [speak,setSpeak] = useState(false);
     const heading = useRef(null);
     const answer = useRef(null);
     const chosen = picked !== null;
+    const prompt = heard?.model || (mixed ? voice : 'A');
+    const active = comparison?.model ?? prompt;
+    const currentVoice = comparison?.voice ?? heard?.voice;
+    const practiceOnly = comparisonOnly({group,question});
 
     useEffect(()=>{
         if(index) heading.current?.focus();
@@ -75,76 +80,113 @@ function Pair({ lang, group, question, advance, last, index }) {
         if (chosen) answer.current?.focus();
     },[chosen]);
 
-    function play(word,slow=false) {
-        setError(false);
+    function play(word,slow=false,model=active) {
+        setError(null);
         playExample(contrastPrompt(group,word),lang,{
-            rate:slow ? .62 : .92, onStart:()=>setPlayed(true), onError:()=>setError(true)
+            secondVoice:model==='B', rate:slow ? .62 : .92,
+            onStart:(_,voice)=>{
+                if(chosen) setComparison({model,voice});
+                else setHeard({model,voice});
+            },
+            onError:()=>setError(model)
         });
     }
 
     return <>
+        {!chosen && <div className="contrast-speakers">
+            <span className="ll-kicker">{heard?.voice==='device'?'Device voice':'Voice '+prompt}</span>
+            {available && <label>
+                <input type="checkbox" checked={mixed} disabled={!!heard} onChange={()=>{stopExample();setError(null);toggle();}}/>
+                Mix voices
+            </label>}
+        </div>}
         <h2 ref={heading} tabIndex={-1}>Which word do you hear?</h2>
         {group.cue && <p className="ll-subtle">Listen for the word after <Words lang={lang}>{group.cue}</Words> (“{group.cueMeaning}”).</p>}
         <div className="contrast-players ll-row">
             <button type="button" className="ll-btn" onClick={()=>play(target.word)}>
-                <Headphones size={20}/>{played?'Hear again':'Hear the word'}
+                <Headphones size={20}/>{heard||chosen?'Hear again':'Hear the word'}
             </button>
             <button type="button" className="ll-btn secondary" onClick={()=>play(target.word,true)}>
                 <Turtle size={20}/> Slowly
             </button>
         </div>
-        {error && <p className="ll-warning" role="status">Audio is unavailable. Check your sound settings, or compare the spellings below.</p>}
+        {error && <div className="ll-warning" role="status">
+            {error==='B'?<>
+                The second voice is unavailable.{' '}
+                <button type="button" className="ll-link" onClick={()=>play(target.word,false,'A')}>Use voice A</button>
+            </>:'Audio is unavailable. Check your sound settings, or compare the spellings below.'}
+        </div>}
         {!chosen ? <>
             <div className="contrast-choices">
-                {choices.map(item=><button key={item.word} type="button" disabled={!played} className="contrast-option"
+                {choices.map(item=><button key={item.word} type="button" disabled={!heard} className="contrast-option"
                     onClick={()=>{stopExample();setPicked(item);}}>
                     <strong><Words lang={lang} interactive={false}>{item.word}</Words></strong>
                     <span>{item.meaning}</span>
                 </button>)}
             </div>
-            <button type="button" className="ll-link" onClick={()=>setPicked(false)}>Compare without answering</button>
+            <button type="button" className="ll-link" onClick={()=>{stopExample();setError(null);setPicked(false);}}>Compare without answering</button>
         </> : <>
             <p className="contrast-answer" role="status" tabIndex={-1} ref={answer}>
                 {picked===false?'Listen to both words.':picked===target?'You got it!':'Listen for the difference.'}
                 {' '}The model was <Words lang={lang}>{target.word}</Words>.
             </p>
+            <div className="contrast-switch" role="group" aria-label="Compare the model voices">
+                {['A','B'].map(model=><button type="button" key={model}
+                    aria-pressed={model===active} onClick={()=>play(target.word,false,model)}>
+                    <Volume2 size={17}/> Voice {model}
+                </button>)}
+            </div>
+            {currentVoice==='device'&&<p role="status">Your device is reading the word in place of voice A.</p>}
             <div className="contrast-choices">
                 {choices.map(item=><ComparedWord key={item.word} item={item} target={item===target} lang={lang}
                     play={play} group={group}/>)}
             </div>
-            <p className="contrast-tip">{group.description}</p>
+            <p className="contrast-tip">{group.description}
+                {practiceOnly && ' These vowels can sound very close in voice B, so the question uses voice A.'}
+            </p>
             {speak ? <OralCheck lang={lang} target={target.word}/> :
                 <button type="button" className="ll-link" onClick={()=>setSpeak(true)}><Mic size={17}/> Practise saying it</button>}
-            <button type="button" className="ll-btn" onClick={()=>advance(picked===target)}>
+            <button type="button" className="ll-btn" onClick={()=>advance({correct:picked===false?null:picked===target,voice:heard?.voice})}>
                 {last?'Finish round':'Next pair'} <ArrowRight size={18}/>
             </button>
         </>}
     </>;
 }
 
-function Round({ lang, group, restart, onComplete }) {
-    const [items] = useState(()=>group?makePairs(group).map(question=>({group,question})):
-        shuffle(contrasts[lang]).slice(0,5).map(g=>({group:g,question:makePairs(g)[0]})));
+function Round({ lang, group, restart, onComplete, mixed, toggle }) {
+    const [items] = useState(()=>pairPrompts(group?makePairs(group).map(question=>({group,question})):
+        shuffle(contrasts[lang]).slice(0,5).map(g=>({group:g,question:makePairs(g)[0]}))));
+    const hasAlternate=items.some(item=>item.voice==='B');
     const [results,setResults] = useState([]);
+    const summaryData=pairResults(results);
     const i=results.length;
     const finished=i===items.length;
     const locked = useRef(false);
     const summary = useRef(null);
     useEffect(()=>{if(finished) summary.current?.focus();},[finished]);
 
-    function advance(correct) {
+    function advance(response) {
         if(locked.current) return;
-        const updated=[...results,correct];
+        const updated=[...results,response];
         if(updated.length===items.length) {
             locked.current=true;
-            onComplete?.(updated.filter(Boolean).length);
+            onComplete?.(pairResults(updated).matched);
         }
         setResults(updated);
     }
     return <div className="contrast-round">
         {finished ? <>
             <h2 ref={summary} tabIndex={-1}>Round complete</h2>
-            <p>You identified {results.filter(Boolean).length} of {items.length} model words. Try the sounds in a new order.</p>
+            {summaryData.answered>0&&<p>You identified {summaryData.matched} of {summaryData.answered} model words. Try the sounds in a new order.</p>}
+            {summaryData.compared>0&&<p>Compared without answering · {summaryData.compared}</p>}
+            {summaryData.byVoice.length>1&&<div className="contrast-breakdown">
+                {summaryData.byVoice.map(row=><p key={row.voice}>
+                    {row.voice==='device'?'Device voice':'Voice '+row.voice} · {row.matched} of {row.answered}
+                </p>)}
+            </div>}
+            <p className="ll-subtle">These results describe this set of recordings. Try the same sounds in a new word or with another speaker.</p>
+            {hasAlternate&&!mixed&&<button type="button" className="ll-btn secondary"
+                onClick={()=>{toggle();restart();}}>Try both voices</button>}
             <button type="button" className="ll-btn" onClick={restart}><RotateCcw size={18}/> Play again</button>
         </> : <>
             <div className="ll-row ll-spread">
@@ -152,12 +194,14 @@ function Round({ lang, group, restart, onComplete }) {
                 <strong>{i+1} / {items.length}</strong>
             </div>
             <progress aria-label="Pairs explored" max={items.length} value={i}/>
-            <Pair key={i} lang={lang} group={items[i].group} index={i} question={items[i].question} advance={advance} last={i===items.length-1}/>
+            <Pair key={i} lang={lang} group={items[i].group} index={i} question={items[i].question} advance={advance} last={i===items.length-1}
+                voice={items[i].voice} mixed={mixed} toggle={toggle} available={hasAlternate}/>
         </>}
     </div>;
 }
 
-export default function ContrastGame({ lang, initial='', onComplete }) {
+export default function ContrastGame({ lang, initial='', onComplete, mix=false }) {
+    const [mixed,setMixed]=useState(mix);
     const [selection,select] = useState(initial);
     const [version,restart] = useState(0);
     const group=contrasts[lang].find(item=>item.id===selection);
@@ -171,6 +215,14 @@ export default function ContrastGame({ lang, initial='', onComplete }) {
             </select>
         </label>
         <Round key={lang+selection+version} group={group} lang={lang} onComplete={onComplete}
-            restart={()=>restart(v=>v+1)}/>
+            mixed={mixed} toggle={()=>setMixed(value=>!value)} restart={()=>restart(v=>v+1)}/>
+        <details className="contrast-about">
+            <summary>About these voices</summary>
+            <p>These are synthetic recordings. Mix voices changes the speaker between questions. After a choice, tap Voice A or Voice B to hear the same word and compare both spellings.</p>
+            <p>{lang==='fr'?<>Some speakers pronounce the last vowel of <Words lang="fr">pré</Words> and <Words lang="fr">prêt</Words> alike. The second voice is for comparison on the closest pairs.</>:
+                'Both speakers were trained on Spanish from Spain. The recordings use Latin American sound settings. You may hear differences from local speakers.'}</p>
+            <p>Voice A is the course voice. If its clip is unavailable, you may hear your device voice instead. Voice B requires the second recording.</p>
+            <a className="ll-link" href="/speech-credits.txt">Speech credits</a>
+        </details>
     </section>;
 }

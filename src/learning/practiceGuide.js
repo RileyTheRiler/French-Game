@@ -71,14 +71,16 @@ export const practiceGuide = [
     {
         id:'voice', title:'Listen, then take a turn',
         lead:'Compare what you heard, what you read and how you would say it.',
-        finding:'Studies of captioned video suggest that text can help learners follow speech. Separate pronunciation research supports focused practice with sounds.',
-        practice:'Try a scene without captions if you can. Turn them on to check a detail. Tap a word to see which letters make each sound, then record your own version and listen back.',
-        limit:'A speech recogniser can guess the intended word despite a sound difference. Your own recording is for comparison. An unfamiliar listener is a better check of whether your message came across.',
+        finding:'Studies of captioned video suggest that text can help learners follow speech. Pronunciation studies also examine practice with sound differences across words and speakers.',
+        practice:'Try a scene without captions if you can. Turn them on to check a detail. Tap a word to see how its letters map to sounds. In sound practice, choose Mix voices to hear the contrast from two speakers. Record your own version and listen back.',
+        limit:'A speech recogniser can guess the intended word despite a sound difference. Two synthetic voices give you a small sample. An unfamiliar listener is a better check of whether your message came across.',
         modes:['listen','speak'],
         link:'/scenes', action:'Choose a listening scene',
         sources:[
             ['Montero Perez and colleagues, 2013','https://doi.org/10.1016/j.system.2013.07.013'],
             ['Lee and colleagues, 2015','https://doi.org/10.1093/applin/amu040'],
+            ['Uchihara and colleagues, 2025','https://doi.org/10.1017/S0272263125100879'],
+            ['Robertson and colleagues, 2020','https://aclanthology.org/2020.lrec-1.815/'],
             ['Park, 2026','https://aclanthology.org/2026.bea-1.23/']
         ]
     },

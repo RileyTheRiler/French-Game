@@ -271,11 +271,15 @@ async function checkGame(baseURL) {
         await correction.locator('[data-pronounce=tienes]').click();
         await dialog.locator('.pair').first().waitFor();
         await page.keyboard.press('Escape');
-        await page.goto('/sounds/practice?focus=k_g');
+        await page.goto('/sounds/practice?focus=k_g&voices=mixed');
+        await page.locator('.contrast-speakers').filter({hasText:'Voice B'}).waitFor();
         await page.locator('.contrast-round').filter({hasText:'La palabra es'}).waitFor();
         await page.getByRole('button', { name: 'Hear the word' }).click();
         await page.locator('.contrast-option:enabled').first().click();
         await page.locator('.contrast-example[data-target=true] mark').waitFor();
+        await page.locator('.contrast-switch [aria-pressed=true]').filter({hasText:'Voice B'}).waitFor();
+        await page.getByRole('button',{name:'Voice A',exact:true}).click();
+        await page.locator('.contrast-switch [aria-pressed=true]').filter({hasText:'Voice A'}).waitFor();
         await page.goto('/meet/bakery');
         await page.getByRole('button',{name:'Listen',exact:true}).click();
         await page.locator('.town-person.speaking').first().waitFor({state:'attached'});

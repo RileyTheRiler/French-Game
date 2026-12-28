@@ -20,6 +20,6 @@ export default function SoundPractice() {
                     'Listen to one word, choose what you heard and compare the two spellings.'}</p>
             </div>
         </div>
-        <ContrastGame lang={lang} initial={params.get('focus')||''}/>
+        <ContrastGame lang={lang} initial={params.get('focus')||''} mix={params.get('voices')==='mixed'}/>
     </div>;
 }

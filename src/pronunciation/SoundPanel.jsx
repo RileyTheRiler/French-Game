@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { contrasts } from '../learning/data/contrasts';
+import { contrastClip, contrasts } from '../learning/data/contrasts';
 import { comparisons } from './comparisons';
 import { useState } from 'react';
 import { Volume2, Turtle } from 'lucide-react';
@@ -16,12 +16,15 @@ export default function SoundPanel({ word, lang, next, phrase, practice, gloss }
     const selected = parts[active];
     const group = practice && selected && contrasts[lang].find(item=>item.sounds.includes(selected.sound));
     const similar = comparisons(selected,word,lang);
-    function listen(rate, example) {
+    const alternate = !contextual && contrastClip(lang,word);
+    function listen(rate, example, secondVoice=false) {
         setNotice('');
         const onError = event => {
-            if (!['canceled','interrupted'].includes(event?.error)) setNotice('Audio unavailable. Enable sound and install a voice for this language.');
+            if (['canceled','interrupted'].includes(event?.error)) return;
+            setNotice(secondVoice?'The second voice is unavailable. Try Listen or download the full audio in Sounds.':
+                'Audio unavailable. Enable sound and install a voice for this language.');
         };
-        playExample(example ?? phrase ?? (contextual ? word + ' ' + next : word), lang, { rate, onError });
+        playExample(example ?? phrase ?? (contextual ? word + ' ' + next : word), lang, { rate, onError, secondVoice });
     }
     return <div className="sound-panel">
         <div className="sound-heading">
@@ -64,9 +67,12 @@ export default function SoundPanel({ word, lang, next, phrase, practice, gloss }
         <div className="sound-actions">
             <button type="button" onClick={() => listen(0.92)}><Volume2 size={17} /> Listen</button>
             <button type="button" onClick={() => listen(0.6)}><Turtle size={17} /> Slowly</button>
+            {alternate && <button type="button" onClick={()=>listen(.92,alternate,true)}>
+                <Volume2 size={17}/> Second voice</button>}
             {contextual && <button type="button" onClick={() => listen(0.92, phrase ? 'plus tôt' : word)}>
                 {phrase ? <span lang="fr">plus tôt</span> : 'Word alone'}</button>}
         </div>
+        {alternate && lang==='es' && <p>The second voice says <span lang="es">«{alternate}»</span> Listen for the last word.</p>}
         {notice && <p role="status">{notice}</p>}
         {notes.map(note => <p key={note}>{note}</p>)}
         <small>{source} · {lang === 'es' ? 'Latin American Spanish' : contextual ? 'France, in this phrase' : 'France, spoken alone'} · IPA</small>

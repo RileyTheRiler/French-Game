@@ -216,3 +216,9 @@
 - Reused the correction and timing controls from Daily Mix. Corrected the order of the listening difficulty settings, separated spelling support from independent answers and made sentences starting with a blank work with the word inspector.
 
 - Fixed a race in Daily Mix and Focus where the clock could run out after opening pronunciation help on a busy screen.
+
+## 28 December 2026 · Compare two speakers
+
+- Added 56 French and 49 Spanish clips in a second synthetic voice. Compare the same word after a turn, from the word inspector or in a mixed listening round.
+- Added separate counts for questions answered and words compared. A missing recording offers an explicit alternative. The course downloads include the new audio, while the starter audio is unchanged.
+- Listed the recording credits and documented the limits of comparing two speakers.
