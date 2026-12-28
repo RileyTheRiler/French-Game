@@ -16,7 +16,7 @@ The comparison uses unique lowercase forms from the French voice A clip keys. Th
 | No usable whole-form entry | 506 | 506 | 507 |
 | **Total** | **3,629** | **3,629** | **3,637** |
 
-The second row groups variants for review by ignoring schwa, grouping /e/ with /ɛ/, /o/ with /ɔ/, /ø/ with /œ/, /a/ with /ɑ/ and /ɛ̃/ with /œ̃/. These differences can change meaning. The procedure keeps oral and nasal vowels apart. A corrupt entry containing a date is excluded. Of the 507 unlisted entries in the latest check, 413 contain apostrophes or hyphens, including *l’addition*. None of the counts measures accuracy.
+The second row groups variants for review by ignoring schwa, grouping /e/ with /ɛ/, /o/ with /ɔ/, /ø/ with /œ/, /a/ with /ɑ/ and /ɛ̃/ with /œ̃/. These differences can change meaning. The procedure keeps oral and nasal vowels apart. A corrupt entry containing a date is excluded. Of the 507 unlisted entries in the vocabulary check, 413 contain apostrophes or hyphens, including *l’addition*. None of the counts measures accuracy.
 
 ## Decisions after listening and checking the context
 
@@ -34,6 +34,29 @@ The second row groups variants for review by ignoring schwa, grouping /e/ with /
 
 A synthetic voice can miss a sound even with the desired input. All thirteen new clips are included in [the listening protocol](VALIDATION.md). Isolated words and longer prompts are on separate forms. A blind listener can transcribe *porc* as *port* even when the audio is appropriate. Keep the listener’s answer and judge the sound separately from the spelling.
 
+## Why soleil ends in /j/
+
+The first-word guide included *soleil*. The audio ended in /ɛj/ but the old inspector assigned /ɛ/ to **ei** and /j/ to **l**. This suggested a misleading rule for learners. Separate **e** /ɛ/ from **il** /j/. In *bouteille* the corresponding groups are **e** /ɛ/, **ill** /j/ and silent **e**. The spelling alone does not settle every case.
+
+| What to compare | What to listen for |
+| --- | --- |
+| *travail*, *travaille* | **il** and **ill** both make /j/. The noun and this verb form sound alike. |
+| *fille*, *ville* | The **i** makes /i/ in both. The **ll** makes /j/ in the first, /l/ in the second. |
+| *feuille*, *accueil* | **eu** and **ue** spell /œ/ here. Both are followed by /j/. Keep **ue** local to this pattern after c or g. |
+| *ail*, *aile*, *fil*, *outil* | The first ends in /j/, the next two in /l/. The final l in *outil* is silent. |
+
+We compared [the previous inspector](https://github.com/RileyTheRiler/French-Game/tree/480480f/src/pronunciation) and this one on the 3,735 distinct forms in the French recordings. All whole-word IPA strings and source classifications stayed the same. We inspected 38 changes in the groups and added notes on 60 forms. Against Lexique there were 2,830 identical strings, 363 vowel or schwa differences as defined above, 19 other differences and 523 forms without a usable entry.
+
+We also checked the broader spelling family, including words someone might type. The [diagnostic](../scripts/check-french-glides.mjs) selects alphabetic forms with a, e, eu, ue, oe or ou followed by ill, or by word-final il or ils. The reference normalises œ to oe. We count each spelling once, accepting any listed reading. The 2,504 forms include many inflections of the same stems.
+
+| Diagnostic on the same 2,504 forms | 480480f | Updated inspector |
+| --- | ---: | ---: |
+| Whole-word IPA matched | 38 | 1,693 |
+| Labelled as estimates | 2,455 | 2,388 |
+| Disagreed on whether /j/ occurs anywhere in the word | 2,299 | 0 |
+
+We used these examples while developing the rule. They include exceptions such as *cocktail*. This is a regression check. It cannot locate /j/ in a word with multiple glides, verify the letter boundaries, assess other sounds, or tell us how a new speaker will pronounce a word. There are still 811 whole-word differences. The app marks estimates, keeps vocabulary lookups separate from scores and ships no Lexique records. Dictionary entries for additional lookups come from the licensed IPA Dict package. A dictionary entry does not guarantee a recorded model.
+
 ## Reproduce the comparison
 
 Use an external working directory. The script reads two columns and keeps the reference out of the web app. It verifies the SHA-256 digest of the pinned data file. Downloading the wheel does not install or run the wrapper.
@@ -43,6 +66,7 @@ reference=$(mktemp -d)
 python3 -m pip download --only-binary=:all: --no-deps pylexique==1.5.1 --dest "$reference"
 python3 -m zipfile -e "$reference/pylexique-1.5.1-py3-none-any.whl" "$reference"
 npm run check:french -- "$reference/pylexique/Lexique383/Lexique383.txt" --details
+node scripts/check-french-glides.mjs "$reference/pylexique/Lexique383/Lexique383.txt"
 ```
 
 | File | SHA-256 |

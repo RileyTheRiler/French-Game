@@ -59,8 +59,20 @@ export function analyzeWord(input, lang, next, phrase) {
         }
         if (lang === 'fr' && lower === 'est' && segments.length===1) notes.push('As a verb, est is /ɛ/. The compass direction east is /ɛst/.');
         else if (lang === 'fr' && lower === 'plus') notes.push('Plus may also be /plys/ or /plyz/ depending on meaning and the next sound.');
+        else if (lang==='fr' && /^mails?$/.test(lower) && segments.length===1) {
+            notes.push('For email, you may hear /mel/. The reading /maj/ can mean a promenade.');
+        }
         else if (reading.variants?.length && !['chat', 'un', 'convient', 'fait', 'suis'].includes(lower)) {
             notes.push('Other readings in context include ' + reading.variants.map(v => '/' + v + '/').join(', ') + '.');
+        }
+    }
+    if (lang === 'fr') {
+        const glide = parts.find(p=>p.sound==='j' && /^ill?$/iu.test(p.letters));
+        if (glide) notes.push(`The letters ${glide.letters} together make /j/, the glide at the start of “yes”.`);
+        else if (parts.some((p,i)=>p.sound==='j' && p.letters.toLowerCase()==='ll' && parts[i-1]?.letters.toLowerCase()==='i')) {
+            notes.push('The i makes its own vowel here. The two l’s together make /j/, like the y in “yes”.');
+        } else if (parts.some((p,i)=>p.sound==='l' && p.letters.toLowerCase()==='ll' && parts[i-1]?.letters.toLowerCase()==='i' && parts[i-1].sound==='i')) {
+            notes.push('Here the i and the double l make /il/. In other words the same spelling can make /ij/.');
         }
     }
     if (lang === 'fr' && /^[lms]$/i.test(word)) notes.push('On clothing labels, say the letter name. The vowel at the start is part of that name.');

@@ -6,7 +6,7 @@ import { liaisonSound } from './tokenize.js';
 const matches = {
     a: 'a|ɑ|ə', à: 'a', â: 'ɑ|a', e: 'ə|ɛ|e|a|', é: 'e|ɛ', è: 'ɛ|e', ê: 'ɛ|e', ë: 'ɛ|ə|e',
     i: 'i|j|ij', î: 'i', ï: 'i|j', y: 'i|j|ij', o: 'ɔ|o|ə', ô: 'o|ɔ', u: 'y|ɥ|u|œ|', û: 'y', ù: 'y', ü: 'y|ɥ',
-    b: 'b|p|', c: 'k|s|g|', ç: 's', d: 'd|t|', f: 'f|', g: 'g|ʒ|', h: '', k: 'k', l: 'l|j|',
+    b: 'b|p|', c: 'k|s|g|', ç: 's', d: 'd|t|', f: 'f|', g: 'g|ʒ|', h: '', k: 'k', l: 'l|',
     m: 'm|', n: 'n|', p: 'p|', q: 'k', r: 'ʁ|', s: 's|z|', t: 't|s|', v: 'v', w: 'w|v',
     x: 'ks|gz|s|z|', z: 'z|', œ: 'œ|e|ɛ', æ: 'e',
     eau: 'o', au: 'o|ɔ', eu: 'ø|œ|y', eû: 'ø|y', œu: 'œ|ø', ou: 'u|w', où: 'u', oû: 'u',
@@ -14,14 +14,16 @@ const matches = {
     ain: 'ɛ̃', aim: 'ɛ̃', ein: 'ɛ̃', an: 'ɑ̃', am: 'ɑ̃', en: 'ɑ̃|ɛ̃',
     em: 'ɑ̃', in: 'ɛ̃', im: 'ɛ̃', on: 'ɔ̃', om: 'ɔ̃', un: 'œ̃|ɛ̃', um: 'œ̃|ɛ̃|ɔm', yn: 'ɛ̃', ym: 'ɛ̃',
     ch: 'ʃ|k|tʃ', sch: 'ʃ', gn: 'ɲ|gn', ph: 'f', th: 't', qu: 'k|kw', gu: 'g', ge: 'ʒ',
-    cc: 'k|ks', cqu: 'k', zz: 'z|dz', oo: 'u', j: 'ʒ|dʒ', ll: 'l|j', il: 'j', ss: 's', sc: 's|sk', ck: 'k', sh: 'ʃ', ng: 'ŋ',
+    cc: 'k|ks', cqu: 'k', zz: 'z|dz', oo: 'u', j: 'ʒ|dʒ', ll: 'l|j', il: 'j', ill: 'j', ss: 's', sc: 's|sk', ck: 'k', sh: 'ʃ', ng: 'ŋ',
     er: 'e', ez: 'e', et: 'ɛ|e', ed: 'e', ent: '', es: '', aient: 'ɛ', ti: 'sj',
-    ueil: 'œj', oê: 'wa', oë: 'ɔɛ',
+    ue: 'œ', oe: 'œ', oê: 'wa', oë: 'ɔɛ',
     oeu: 'œ|ø',
 };
 for (const letter of 'bdfgmnprtz') matches[letter + letter] = matches[letter];
 const groups = Object.fromEntries(Object.entries(matches).map(([key, value]) => [key, value.split('|')]));
 const preferred = {
+    // Common keyboard spelling without the œ ligature.
+    oeil:'œj', oeillet:'œjɛ', pareille:'paʁɛj', pareilles:'paʁɛj',
     conclu:'kɔ̃kly', pèse:'pɛz',
     docteure:'dɔktœʁ', suffirait:'syfiʁɛ',
     hier: 'jɛʁ',
@@ -110,6 +112,10 @@ function align(word, ipa) {
         let best = null;
         for (let length = Math.min(5, word.length - i); length; length--) {
             const letters = word.slice(i, i + length);
+            // In accueil and orgueil, ue spells /œ/ before the glide.
+            // Don't generalise that unusual reading to other sequences.
+            if (letters==='ue' && (!/[cg]/u.test(word[i-1]??'') || !word.startsWith('il',i+2))) continue;
+            if (letters==='oe' && !word.startsWith('il',i+2)) continue;
             const candidates = groups[letters];
             if (!candidates) continue;
             for (const [index, sound] of candidates.entries()) {
@@ -117,6 +123,9 @@ function align(word, ipa) {
                 const tail = solve(i + length, j + sound.length);
                 if (!tail) continue;
                 let cost = 1 + index * 0.08 + tail.cost;
+                // Prefer e + ill in bouteille. After a consonant, fille
+                // needs both i /i/ and ll /j/, while ville ends in /il/.
+                if (letters==='ll' && sound==='j' && /[ae]i$/u.test(word.slice(0,i))) cost += 1;
                 if (!sound && i + length < word.length && !['h', 'e'].includes(letters)) cost += 4;
                 if (!best || cost < best.cost) best = { cost, parts: [{ letters, sound }, ...tail.parts] };
             }
@@ -128,14 +137,24 @@ function align(word, ipa) {
 }
 
 const vowel = /[aàâeéèêëiïîoôœuùûüy]/;
+const beforeGlide = { a:'a', e:'ɛ', eu:'œ', ue:'œ', œ:'œ', oe:'œ', ou:'u' };
 function estimate(word) {
     const parts = [];
     for (let i = 0; i < word.length;) {
         const rest = word.slice(i);
         const next = rest[1] ?? '';
+        // A final il or an intervocalic ill can form a glide with
+        // the preceding vowel. The l in aile and poil is separate.
+        const glide = rest.match(/^(ou|eu|ue|oe|œ|a|e)(ill|il(?=s?$))/u);
+        // Leave the name Gail as a spelling estimate with /ɛl/.
+        if (glide && word!=='gail' && (glide[1]!=='ue' || /[cg]/u.test(word[i-1]??''))) {
+            parts.push({letters:glide[1],sound:beforeGlide[glide[1]]},{letters:glide[2],sound:'j'});
+            i+=glide[0].length;
+            continue;
+        }
         let letters = rest[0];
         let sound = groups[letters]?.[0] ?? letters;
-        const cluster = rest.match(/^(eau|œu|ou|au|ai[nm](?![aeiouy])|ein(?![aeiouy])|oin(?![aeiouy])|ai|ei|oi|qu|gu(?=[eiéèê])|ch|gn|ph|th|ss|ll|[aeiou][nm](?![aeiouyéèêœnm])|(?:ez|er|ent|es)$)/u)?.[0];
+        const cluster = rest.match(/^(eau|œu|ou|au|ai[nm](?![aeiouy])|ein(?![aeiouy])|oin(?![aeiouy])|ai|ei|oi|qu|gu(?!eil)(?=[eiéèê])|ch|gn|ph|th|ss|ll|[aeiou][nm](?![aeiouyéèêœnm])|(?:ez|er|ent|es)$)/u)?.[0];
         if (cluster && groups[cluster]) {
             letters = cluster;
             sound = groups[cluster][0];
@@ -159,6 +178,7 @@ function compoundForm(word, before, after, base) {
     if (after && /^(?:il|ils|elle|elles|on|être)$/.test(after) && /(?:t|.d)$/.test(word)) {
         if (base && !base.endsWith('t')) return base + 't';
     }
+    if (before === 'e' && /^mails?$/.test(word)) return 'mɛl';
     if (word === 'champs' && after === 'élysées') return 'ʃɑ̃z';
     if (word === 'saint' && after === 'émilion') return 'sɛ̃t';
     if (word === 'sous' && after === 'entendu') return 'suz';
@@ -175,6 +195,7 @@ const invalidVariants = new Set(['euro','euros','texte','fera','ferai','feras','
 
 // In loanwords and initialisms a spelling may have a unique correspondence.
 // Keep these localized to the word, without changing the general aligner.
+const email = [['e','i'],['m','m'],['ai','ɛ'],['l','l']];
 const specialSpellings = {
     hans: [['h',''],['a','a'],['n','n'],['s','s']],
     football: [['f','f'],['oo','u'],['t','t'],['b','b'],['a','o'],['ll','l']],
@@ -191,7 +212,7 @@ const specialSpellings = {
     baeckeoffe: [['b','b'],['ae','ɛ'],['ck','k'],['e','ə'],['o','ɔ'],['ff','f'],['e','']],
     kougelhopf: [['k','k'],['ou','u'],['g','g'],['e','ə'],['l','l'],['h',''],['o','ɔ'],['p','p'],['f','f']],
     tgv: [['t','te'],['g','ʒe'],['v','ve']],
-    email: [['e','i'],['m','m'],['ai','ɛ'],['l','l']],
+    email, emails: [...email,['s','']],
     steak: [['s','s'],['t','t'],['ea','ɛ'],['k','k']],
     week: [['w','w'],['ee','i'],['k','k']],
     end: [['e','ɛ'],['n','n'],['d','d']]
@@ -202,6 +223,9 @@ export function french(word, before, after) {
     // before an apostrophe are consonants, as in l’ami, m’aide and s’il.
     if (!before && !after && /^[lms]$/.test(word)) {
         return {parts:[{letters:word,sound:'ɛ'+word}],source:'French word form'};
+    }
+    if (word === 'e' && /^mails?$/.test(after)) {
+        return {parts:[{letters:'e',sound:'i'}],source:'French word form'};
     }
     if (Object.hasOwn(specialSpellings,word)) {
         return { parts:specialSpellings[word].map(([letters,sound])=>({letters,sound})), source:'French word form' };
