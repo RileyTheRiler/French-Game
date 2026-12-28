@@ -20,19 +20,40 @@ const times = {
     es: /^(?:a |para )?(?:las )?(cuatro|cinco|dieciseis|diecisiete|[45]|1[67])(?: ?(?:h|horas?|:00))?(?: de la tarde| ?p ?m| en punto)?(?= |$)/
 };
 
-const supports = {
-    fr: /^(?:salut|bonjour|coucou|lina|sam|merci|s il te plait|ok|oui|d accord|rdv|rendez vous|on se retrouve|on se voit|retrouvons nous|viens|ce sera|c est|plutot|finalement|donc|aujourd hui|alors)(?= |$)/,
-    es: /^(?:hola|lina|sam|gracias|por favor|sale|ok|si|de acuerdo|nos vemos|nos reunimos|nos encontramos|quedamos|te espero|te veo|la cita es|sera|es|mejor|entonces|hoy)(?= |$)/
-};
-
 function clean(value) {
     return value.normalize('NFKC').toLowerCase().normalize('NFD')
         .replace(/\p{M}/gu,'').replace(/p\.\s*m\./g,'pm')
-        .replace(/[’'–-]/g,' ').replace(/[¡!,;.]/g,' ')
+        .replace(/[’'‐‑‒–—-]/g,' ').replace(/[¡!,;.]/g,' ')
         .replace(/\s+/g,' ').trim();
 }
 
-function readPrefix(lang, rest) {
+// Keep rendezvous phrases intact. "Je t’attends" can frame a plan, but
+// accepting the words separately would allow unintended messages too.
+const framingPhrases={
+    fr:[
+        'salut','bonjour','coucou','Lina','Sam','merci','s’il te plaît','s’il vous plaît',
+        'OK','oui','d’accord','plutôt','finalement','donc','aujourd’hui','alors','cet après-midi',
+        'à tout à l’heure','à plus tard','à tout de suite','à tout','ça marche','ça marche pour moi',
+        'c’est bon pour moi','c’est bon','ça me va','RDV','rendez-vous','le rendez-vous est',
+        'on se donne rendez-vous','on se donne RDV','on se retrouve','on peut se retrouver',
+        'on se voit','on peut se voir','on se rejoint','retrouvons-nous','retrouve-moi',
+        'rejoins-moi','attends-moi','viens','viens me rejoindre','je t’attends','je te retrouve',
+        'je te rejoins','je serai','j’y serai','on sera','on va','ce sera','c’est'
+    ],
+    es:[
+        'hola','Lina','Sam','gracias','por favor','sale','OK','sí','de acuerdo','mejor',
+        'entonces','hoy','esta tarde','hasta luego','hasta al rato','al rato','me parece bien',
+        'nos vemos','nos reunimos','nos juntamos','nos encontramos','nos podemos ver',
+        'podemos vernos','nos podemos juntar','podemos juntarnos','vamos a vernos',
+        'nos vamos a ver','quedamos','quedamos de vernos','te espero','te veo','te encuentro',
+        'espérame','encuéntrame','reúnete conmigo','voy a estar','estaré','la cita es','será','es'
+    ]
+};
+const supports=Object.fromEntries(Object.entries(framingPhrases).map(([lang,phrases])=>[
+    lang,phrases.map(clean).sort((a,b)=>b.length-a.length)
+]));
+
+function readDetail(lang, rest) {
     for(const [place,pattern] of Object.entries(locations[lang])) {
         const part=rest.match(pattern);
         if(part) return {n:part[0].length, place};
@@ -42,23 +63,63 @@ function readPrefix(lang, rest) {
         const four=['quatre','seize','4','16','cuatro','dieciseis'].includes(hour[1]);
         return {n:hour[0].length,time:four?'four':'five'};
     }
-    const part=rest.match(supports[lang]);
-    return part ? {n:part[0].length} : null;
+    return null;
+}
+
+// During a repair, allow a positive and a negative version of one detail.
+// Each side must parse on its own. "Not at five" alone supplies no time.
+const contrasts={
+    fr:{
+        split:/\s*(?:[,;]\s*(?:mais\b)?|\bmais\b|\bet\s+(?=non\b))\s*/iu,
+        negative:/^(?:(?:ce n est |non )?pas |non )/,
+        positive:/^(?:c est |ce sera |plutot )/
+    },
+    es:{
+        split:/\s*(?:[,;]\s*(?:sino\b)?|\bsino\b|\by\s+(?=no\b))\s*/iu,
+        negative:/^no (?:es |sera )?/,
+        positive:/^(?:es |sera |mejor )/
+    }
+};
+
+function contrast(lang,text) {
+    const {split,negative,positive}=contrasts[lang];
+    const sides=text.split(split).map(clean);
+    if(sides.length!==2 || negative.test(sides[0])===negative.test(sides[1])) return null;
+    const rejected=negative.test(sides[0]) ? 0 : 1;
+    const details=sides.map((side,i)=>{
+        const value=side.replace(i===rejected ? negative : positive,'');
+        const detail=readDetail(lang,value);
+        return detail?.n===value.length ? detail : null;
+    });
+    const wanted=details[1-rejected];
+    const other=details[rejected];
+    if(!wanted || !other) return null;
+    const key=wanted.place?'place':'time';
+    return other[key] && other[key]!==wanted[key] ? {[key]:wanted[key]} : null;
 }
 
 // Keep this pure. No draft or list of unmatched phrases enters the profile.
 export function readMessage(lang,text,repair=false) {
     if(typeof text!=='string' || text.length>180 || (lang!=='fr' && lang!=='es')) return null;
     // A minus sign or range must not disappear as an ordinary hyphen.
-    if (/[-–]\s*\d/u.test(text)) return null;
-    let rest=clean(text);
-    if(repair && /^¡?(?:no|non)\s*[,!.]/i.test(text.trimStart())) {
-        rest=rest.replace(lang==='fr'?/^non /:/^no /,'');
+    if (/[-‐‑‒–—−]\s*\d/u.test(text)) return null;
+    let message=text.trimStart();
+    if(repair) {
+        const interjection=lang==='fr'?/^non[,!.]+\s*/i:/^¡?no[,!.]+\s*/i;
+        message=message.replace(interjection,'');
+        const correction=contrast(lang,message);
+        if(correction) return correction;
     }
+    let rest=clean(message);
     const found={};
     while(rest) {
-        const part=readPrefix(lang,rest);
-        if(!part) return null;
+        const part=readDetail(lang,rest);
+        if(!part) {
+            const phrase=supports[lang].find(s=>rest===s || rest.startsWith(s+' '));
+            if(!phrase) return null;
+            rest=rest.slice(phrase.length).trimStart();
+            continue;
+        }
         for(const key of ['place','time']) if(part[key]) {
             if(found[key]) return null;
             found[key]=part[key];

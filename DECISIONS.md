@@ -353,3 +353,9 @@ The journal looks up the original picture name or turn only after a learner has 
 ## Keep the learner in control after a misunderstanding
 
 When a message cannot be interpreted, leave it available to edit. Tell the learner that the next phrase button can replace the whole attempt. If they edit first, respect the change and append future phrases. Choosing a phrase on a full input must still work. Editing and guided replies share one confirmation step. The game saves neither version of the draft.
+
+## Understand a correction as a pair
+
+A written message can name a wrong place and a right one. Choosing either the first or the last place would send Sam to the wrong place for some perfectly clear corrections. In a follow-up, require two complete clauses, one negative and one positive, about two distinct alternatives of the same kind. A denial on its own does not indicate a destination. Mixed details, duplicate values, unanswered questions and other dates still need clarification. A new booking always requires the player’s confirmation.
+
+Keep the interpreter local and narrow. Treat greetings and arrangements as whole phrases so a stray word cannot hide an unknown part of the message. New reply patterns change what the program understands. The story’s spoken text and saved data formats stay the same. The extra examples are development checks. A coverage estimate needs independent writers.
