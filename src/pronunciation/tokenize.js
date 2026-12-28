@@ -55,6 +55,15 @@ export function verbLink(word,next) {
     if (/^c[’']était$/i.test(word) && /^agréable$/i.test(next)) return 't';
 }
 
+// These neighbours of est were checked against this course speaker.
+// Other speakers may omit the /t/. Avoid guessing across an unknown word.
+const connected = new Set(('à ouverte encore au impossible une en essentiel absurde indispensable unanime exclu exigée '+
+    'intraduisible admirable acquis annoncé amendé excellente annulé entré un orange étudiante inscrit inscrite écrite '+
+    'ouvert allé où incroyable ennuyeux au-dessus').split(' '));
+export function estLink(word,next) {
+    if (next && /^est$/i.test(word) && connected.has(next.toLowerCase())) return 't';
+}
+
 // Additional links in the festival dialogue. The chosen speaker uses
 // the optional link in prêts à. Other speakers may leave it out.
 export function relayLink(word,next) {
@@ -74,7 +83,7 @@ export function liaisonSound(word, next) {
     if (!/^[aàâæeéèêëiîïoôœuùûü]/.test(neighbour) &&
         !/^(y|yeux)$/.test(neighbour) && !/^h(abit|eure|omm|ôt|ôp|iver|orair|istoire|ier|umain|onnêt)/.test(neighbour)) return;
     if (/^(oui|onze|huit|ouistiti)/.test(neighbour)) return;
-    const contextual=contextualEnding(word,next) || verbLink(word,next) || relayLink(word,next);
+    const contextual=contextualEnding(word,next) || verbLink(word,next) || relayLink(word,next) || estLink(word,next);
     if (contextual && contextual!=='silent') return contextual;
     const lower = word.toLowerCase();
     // In “vous et Marie” or “chez vous avec …”, vous is a stressed pronoun.

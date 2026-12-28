@@ -4,6 +4,15 @@ import { useLearner } from '../useLearner';
 
 export default function SpellingNote({ response }) {
     const { lang } = useLearner();
+    if (lang==='fr' && response.match==='correct') {
+        const word=typeof response.input==='string' && response.input.toLowerCase().match(/\b(coute|sure)\b/u)?.[1];
+        if ((word==='coute' && response.item.id==='bakery-everyday-1') ||
+            (word==='sure' && response.item.id==='press-recall-5')) {
+            return <p className="ll-subtle">
+                The 1990 spelling recommendations also allow <Line>{word}</Line> in this expression.
+            </p>;
+        }
+    }
     if (response.match !== 'accent') return null;
     const changes = spellingChanges(response.item, response.input);
     if (!changes.length) return null;

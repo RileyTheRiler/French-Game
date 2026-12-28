@@ -1,6 +1,7 @@
 // Generate a list of public course strings only. User input, private decks,
 // microphone recordings and language records do not enter the speech pack.
-import { soundedPlus, verbLink, relayLink, phraseTokens, contextualEnding, liaisonSound, wordPattern } from '../src/pronunciation/tokenize.js';
+import { soundedPlus, verbLink, relayLink, estLink, phraseTokens, contextualEnding, liaisonSound, wordPattern } from '../src/pronunciation/tokenize.js';
+import { spellingLines } from '../src/learning/spelling/notes.js';
 import { relayLines } from '../src/learning/relay/content.js';
 import { writingSpeech } from '../src/data/writingSpeech.js';
 import { usageSpeech } from '../src/learning/usage/collections.js';
@@ -46,6 +47,7 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     const compoundNumbers = new Set();
     const verbLinks = new Set();
     const relayLinks = new Set();
+    const estLinks = new Set();
     const add = (...items) => items.forEach(line => {
         if (!line) return;
         line = line.normalize('NFC').trim();
@@ -77,7 +79,8 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
                 for (const {word, next} of phraseTokens(line)) {
                     // Append the newer contextual readings at the end to
                     // avoid invalidating previously downloaded packs.
-                    if (relayLink(word,next)) relayLinks.add(word+' '+next);
+                    if (estLink(word,next)) estLinks.add(word+' '+next);
+                    else if (relayLink(word,next)) relayLinks.add(word+' '+next);
                     else if (verbLink(word,next)) verbLinks.add(word+' '+next);
                     else if (word.toLowerCase()==='plus' && liaisonSound(word, next)) plusLinks.add(word+' '+next);
                     else if (word.includes('-') && contextualEnding(word,next)) compoundNumbers.add(word+' '+next);
@@ -176,7 +179,8 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
         for (const {word,next} of phraseTokens(phrase)) {
             parts.add(word);
             if (lang==='fr' && (contextualEnding(word,next) || liaisonSound(word,next))) {
-                if (relayLink(word,next)) relayLinks.add(word+' '+next);
+                if (estLink(word,next)) estLinks.add(word+' '+next);
+                else if (relayLink(word,next)) relayLinks.add(word+' '+next);
                 else if (verbLink(word,next)) verbLinks.add(word+' '+next);
                 else parts.add(word+' '+next);
             }
@@ -220,6 +224,12 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     appendBatch();
     if (lang==='fr') {
         add(...endings,...compoundNumbers,...plusLinks,...verbLinks,...relayLinks);
+        appendBatch();
+    }
+    add(...spellingLines(lang));
+    appendBatch();
+    if (lang==='fr') {
+        add(...endings,...compoundNumbers,...plusLinks,...verbLinks,...relayLinks,...estLinks, 'coute', 'sure');
         appendBatch();
     }
     const list = [...unique.values()];

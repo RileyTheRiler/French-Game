@@ -87,7 +87,7 @@ const preferred = {
     internet:'ɛ̃tɛʁnɛt', lina:'lina', lou:'lu', lyon:'ljɔ̃', léa:'lea', autonomie:'otɔnɔmi', autrice:'otʁis',
     nette:'nɛt', nina:'nina', noé:'nɔe', pablo:'pablo', parce:'paʁs', plateforme:'platfɔʁm', publique:'pyblik', publiques:'pyblik', quelqu:'kɛlk',
     ranger:'ʁɑ̃ʒe', rejoignent:'ʁəʒwaɲ', réexamen:'ʁeɛgzamɛ̃', sam:'sam', suffit:'syfi', surtitrage:'syʁtitʁaʒ',
-    sûre:'syʁ', sœurs:'sœʁ', tait:'tɛ', vaut:'vo', zoé:'zoe', divergent:'divɛʁʒ', souviennent:'suvjɛn',
+    coute:'kut', sure:'syʁ', sûre:'syʁ', sœurs:'sœʁ', tait:'tɛ', vaut:'vo', zoé:'zoe', divergent:'divɛʁʒ', souviennent:'suvjɛn',
     viennent:'vjɛn', tiennent:'tjɛn', reviennent:'ʁəvjɛn', vis:'vi', faisons:'fəzɔ̃', faisait:'fəzɛ',
     faisais:'fəzɛ', faisiez:'fəzje', faisions:'fəzjɔ̃', faisaient:'fəzɛ', faisant:'fəzɑ̃',
     françaises:'fʁɑ̃sɛz', tutoie:'tytwa',

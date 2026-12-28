@@ -3,7 +3,7 @@ export const french = [
 {
     id: 'bakery', level: 'A1', title: 'At the bakery', goal: 'Order breakfast and ask the price.',
     words: [['le pain', 'bread'], ['le lait', 'milk'], ['le café', 'coffee'], ['la baguette', 'baguette'], ['le beurre', 'butter'], ['la pomme', 'apple']],
-    lines: [['Je voudrais une baguette.', 'I would like a baguette.', 'Je souhaite une baguette.'], ['Combien coûte ce pain ?', 'How much does this bread cost?', 'Ce pain coûte combien ?']],
+    lines: [['Je voudrais une baguette.', 'I would like a baguette.', 'Je souhaite une baguette.'], ['Combien coûte ce pain ?', 'How much does this bread cost?', 'Ce pain coûte combien ?', 'Combien coute ce pain ?', 'Ce pain coute combien ?']],
     verb: ['Nous ___ deux cafés.', 'prendre (present)', 'prenons', 'With ‹nous›, ‹prendre› drops the d and adds -ons.'],
     grammar: ['Une baguette et ___ croissant, merci.', 'Complete the order.', 'un', 'une', 'des', '‹Croissant› is masculine and singular.'],
     fix: ['Je voudrais un baguette.', 'Je voudrais une baguette.', '‹Baguette› is feminine. Use ‹une›.'],
@@ -291,7 +291,7 @@ export const french = [
 },
 {
     id: 'press', level: 'C1', title: 'Correct a public statement', goal: 'Report claims cautiously and issue a precise correction.',
-    words: [['le rectificatif', 'published correction'], ['la portée', 'scope'], ['le démenti', 'official denial'], ['nuancer', 'to qualify a statement'], ['selon toute vraisemblance', 'in all likelihood'], ['de source sûre', 'from a reliable source']],
+    words: [['le rectificatif', 'published correction'], ['la portée', 'scope'], ['le démenti', 'official denial'], ['nuancer', 'to qualify a statement'], ['selon toute vraisemblance', 'in all likelihood'], ['de source sûre', 'from a reliable source', 'de source sure']],
     lines: [['Ces chiffres restent à confirmer.', 'These figures still need confirmation.', 'Ces chiffres doivent encore être confirmés.'], ['Il convient de nuancer cette affirmation.', 'This statement should be qualified.', 'Il y a lieu de nuancer cette affirmation.']],
     verb: ['D’après des sources non confirmées, le comité ___ sa décision.', 'prendre (past conditional, unconfirmed report)', 'aurait pris', 'The reporting conditional distances the writer from the unverified claim.'],
     grammar: ['Le communiqué sera publié ___ les chiffres auront été vérifiés.', 'Make publication follow completion of verification.', 'une fois que', 'avant que', 'à moins que', 'The future perfect places verification before publication.'],

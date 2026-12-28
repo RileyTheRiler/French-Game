@@ -103,6 +103,8 @@ class CourseVoice:
 
 
 def short_vowel_word(lang, text):
+    if lang == "fr" and text.lower() in {"est ouverte", "est au-dessus", "est exclu", "est exigée"}:
+        return True
     if not text.isalpha() or len(text) > 6:
         return False
     word = text.lower()
@@ -120,7 +122,8 @@ FR_SOUNDS = {
     "vudʁˈɛz œ̃ sɑ̃dw": "vudʁˈɛ œ̃ sɑ̃dw", "ʃˈɛzz ɑ̃ sˈɛʁkl": "ʃˈɛz ɑ̃ sˈɛʁkl",
     "pʁevwajˈez œ̃ ɡʁ": "pʁevwajˈe œ̃ ɡʁ",
     "ʃˈifʁz ɑ̃ pʁesiz": "ʃˈifʁ ɑ̃ pʁesiz", "pʁovizwˈaʁz imedjˈa": "pʁovizwˈaʁ imedjˈa",
-    "sepyˈiz": "sepɥˈiz",
+    # The SIWIS voice learned the phonemizer's y+i input for ui.
+    # An explicit glide here can make the u inaudible, as in s’épuise.
     # The writing studio uses French readings of football and the name
     # Hans. Avoid false links at clause breaks and before et.
     "mapˈɛl ˈɑ̃z e": "mapˈɛl ˈans e", "fˈʊtbɔːl": "futbˈol",
@@ -157,6 +160,11 @@ FR_SOUNDS = {
     "emanˈɑ̃": "emˈan", "divɛʁʒˈɑ̃": "divˈɛʁʒ", "kɔmˌɑ̃ alˈe": "kɔmˌɑ̃t alˈe",
 }
 FR_SINGLE = {
+    # The short clips need an explicit end boundary. Without this cue
+    # the voice may add a final hiss or drop the /t/ in ouverte.
+    "est ouverte": "ɛt uvˈɛʁt.", "est au-dessus": "ɛt odəsˈy.",
+    "est exclu": "ɛt ɛksklˈy.", "est exigée": "ɛt ɛɡziʒˈe.",
+    "coute": "kˈut", "sure": "sˈyʁ",
     "hans": "ˈans",
     "cimer": "simˈɛʁ",
     "à plus !": "a plˈys!", "en plus": "ɑ̃ plˈys", "un peu plus": "œ̃ pø plˈys",
