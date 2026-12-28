@@ -1,0 +1,52 @@
+"""Regression cases for the Spanish renderer. No audio model is required."""
+import unittest
+
+from scripts.spanish_reading import spanish_reading
+
+
+class SpanishReading(unittest.TestCase):
+    def assertReading(self, text, source, expected, long=False):
+        actual, carrier = spanish_reading(text, list(source), primary=True)
+        self.assertEqual("".join(actual), expected)
+        self.assertEqual(carrier, long)
+
+    def test_two_vowels_after_stressed_i(self):
+        for text, source, expected in [
+            ("día", "dˈiʲa", "dˈia."),
+            ("Desafío", "dˌesafˈiʲo", "dˌesafˈio."),
+            ("sonríe", "sonrˈiʲe", "sonrˈie."),
+            ("policía", "pˌolisˈiʲa", "pˌolisˈia."),
+        ]:
+            with self.subTest(word=text):
+                self.assertReading(text, source, expected, True)
+
+    def test_a_glide_has_different_timing(self):
+        for text, source, expected in [
+            ("barrio", "bˈariʲo", "bˈaɾrjo."),
+            ("cliente", "kliʲˈɛnte", "klljˈɛnte."),
+            ("riesgo", "riʲˈesɣo", "ɾrjˈesɣo."),
+            ("vidrio", "bˈiðɾiʲo", "bˈiðɾio."),
+            ("abrieron", "ˌaβɾiʲˈeɾon", "ˌaβɾjˈeɾon."),
+        ]:
+            with self.subTest(word=text):
+                self.assertReading(text, source, expected, True)
+
+    def test_connected_speech_keeps_word_boundaries_and_sentence_endings(self):
+        self.assertReading("mi amiga", "miʲ amˈiɣa", "miʲ amˈiɣa")
+        self.assertReading("Aprendí a delegar.", "ˌapɾendˈiʲ a ðˌeleɣˈaɾ.", "ˌapɾendˈiʲ a ðˌeleɣˈaɾ.")
+        self.assertReading("el barrio y el río", "el βˈariʲo iʲ el rˈiʲo", "el βˈaɾrjo iʲ el rˈio")
+        self.assertReading("¡Buenos días!", "bwˈenos dˈiʲas!", "bwˈenos dˈias!")
+        self.assertReading("Todavía es de día.", "tˌoðaβˈiʲa es ðe ðˈiʲa.", "tˌoðaβˈia es ðe ðˈia.")
+
+    def test_timing_adjustments_are_local_to_the_word_and_speaker(self):
+        self.assertReading("doctor", "doktˈoɾ", "dokktˈoɾ.", True)
+        self.assertReading("la doctora", "la ðoktˈoɾa", "la ðoktˈoɾa")
+        self.assertReading("una litote", "ˈuna litˈote", "ˈuna litˈote")
+        self.assertReading("río", "rˈiʲo", "ɾrˈio.", True)
+        for word, source in [("río", "rˈiʲo"), ("doctor", "doktˈoɾ"), ("barrio", "bˈariʲo")]:
+            self.assertEqual(spanish_reading(word, list(source), primary=False), (list(source), False))
+
+    def test_existing_readings_are_unchanged(self):
+        self.assertReading("viaje", "bjˈaxe", "bjˈaxe")
+        self.assertReading("Oaxaca", "ˌoaksˈaka", "ˌoaxˈaka")
+        self.assertReading("marketing", "maɾkˈetiŋ", "mˈaɾketiŋ")

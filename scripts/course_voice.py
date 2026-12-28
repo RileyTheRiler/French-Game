@@ -9,6 +9,11 @@ import onnxruntime as ort
 from piper.config import PiperConfig
 from piper.voice import PiperVoice
 
+if __package__:
+    from .spanish_reading import spanish_reading
+else:
+    from spanish_reading import spanish_reading
+
 
 class CourseVoice:
     """Synthesize a teaching clip with the language and pace used in the course."""
@@ -89,14 +94,13 @@ class CourseVoice:
         for sentence in self.voice.phonemize(text):
             if parts:
                 parts.append(np.zeros(int(self.rate * 0.17), dtype=np.float32))
+            long_cue = short_vowel_word(self.lang, text)
             if self.lang == "fr":
                 sentence = french_reading(text, sentence)
             else:
-                # The x of Oaxaca is /x/, as in México. The foreign spelling
-                # marketing does not follow the usual written stress rule.
-                value = "".join(sentence).replace("ˌoaksˈaka", "ˌoaxˈaka").replace("maɾkˈetiŋ", "mˈaɾketiŋ")
-                sentence = list(value)
-            parts.append(self._sentence(sentence, short_vowel_word(self.lang, text)))
+                sentence, extend = spanish_reading(text, sentence, primary=self.speaker is None)
+                long_cue = long_cue or extend
+            parts.append(self._sentence(sentence, long_cue))
         if not parts:
             raise ValueError(f"No audio for {text}")
         return np.concatenate(parts), self.rate

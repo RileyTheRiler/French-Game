@@ -20,7 +20,7 @@ if args.contrasts:
     voice_cache = "es-sharvard-f-1" if lang == "es" else "fr-upmc-pierre-2"
 else:
     model_name = {"fr": "fr_FR-siwis-medium", "es": "es_ES-davefx-medium"}[lang]
-    voice_cache = "es-davefx-latam-2" if lang == "es" else "fr-siwis-3"
+    voice_cache = "es-davefx-latam-3" if lang == "es" else "fr-siwis-3"
 cache = root / "clips" / voice_cache
 cache.mkdir(exist_ok=True, parents=True)
 catalog = lang + ("-contrasts" if args.contrasts else "") + ".json"
