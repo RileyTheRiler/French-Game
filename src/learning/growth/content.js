@@ -47,6 +47,11 @@ const variants = {
     }
 };
 
+// Append these after the existing lessons to preserve downloaded clip offsets.
+export function wordingLines(lang) {
+    return Object.values(variants[lang]).flat();
+}
+
 function assemble(lang, label, [prompt, pattern, meaning, ...extra]) {
     const answer=pattern.replaceAll('|',' ');
     // Leave accents and apostrophes in place but remove punctuation and case

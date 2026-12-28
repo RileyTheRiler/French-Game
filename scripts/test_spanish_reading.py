@@ -10,6 +10,16 @@ class SpanishReading(unittest.TestCase):
         self.assertEqual("".join(actual), expected)
         self.assertEqual(carrier, long)
 
+    def test_a_tap_and_a_trill(self):
+        self.assertReading("coro", "kˈoɾo", "kˈoɾo.", True)
+        self.assertReading("corro", "kˈoro", "kˈorro.", True)
+        self.assertReading("La palabra es corro.", "la palˈaβɾa ˈes kˈoro.", "la palˈaβɾa ˈes kˈorro.")
+        self.assertReading("Corro porque llueve.", "kˈoro pˌoɾke ʝuˈeβe.", "kˈorro pˌoɾke ʝuˈeβe.")
+        self.assertReading("gira", "xˈiɾa", "xxˈiɾa.", True)
+        self.assertReading("Gira a la izquierda.", "xˈiɾa a la iskjˈeɾða.", "xˈiɾa a la iskjˈeɾða.")
+        for text, source in [("corro", "kˈoro"), ("gira", "xˈiɾa")]:
+            self.assertEqual(spanish_reading(text, list(source), primary=False), (list(source), False))
+
     def test_two_vowels_after_stressed_i(self):
         for text, source, expected in [
             ("día", "dˈiʲa", "dˈia."),

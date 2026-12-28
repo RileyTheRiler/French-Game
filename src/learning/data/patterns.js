@@ -20,7 +20,14 @@ export const examples = {
 
 // Short and concrete comparison words for the phoneme tiles. Kept separate
 // from assessment content so exploring an example never changes a score.
-export const soundExamples = {
-    fr: 'bonjour bon ballon maison chat chien chercher chaise chaud rouge jour jouer gâteau bateau beau jaune autre eau pont garçon monde chanson enfant temps chambre pain main train matin bien lundi brun un peur sœur fleur cœur feu deux peu bleu pluie huit rue lune du tout loup vous cou livre vite fille ville famille travail école café parler aimer fenêtre lait neige mère air soir noix trois voir oiseau moi jardin joli gare devant manger montagne ligne poisson classe petit grand tapis prix amis nez français soleil pomme livre lait eau chocolat boulangerie baguette croissant merci fromage salut ami hôtel avec beaucoup bouteille monsieur bonsoir oignon accueil conseil sommeil feuille travaille détail tranquille réveille ratatouille'.split(' '),
+export const starterExamples = {
+    fr: 'bonjour bon ballon maison chat chien chercher chaise chaud rouge jour jouer gâteau bateau beau jaune autre eau pont garçon monde chanson enfant temps chambre pain main train matin bien lundi brun un peur sœur fleur cœur feu deux peu bleu pluie huit rue lune du tout loup vous cou livre vite fille ville famille travail école café parler aimer fenêtre lait neige mère air soir noix trois voir oiseau moi jardin joli gare devant manger montagne ligne poisson classe petit grand tapis prix amis nez français soleil pomme livre lait eau chocolat boulangerie baguette croissant merci fromage salut ami hôtel avec beaucoup bouteille monsieur bonsoir oignon accueil'.split(' '),
     es: 'hola hoy hay hablar hora huevo helado chocolate chico noche leche coche lluvia calle llave llamar playa yo ayer guitarra guerra queso quiero aquí pequeño pingüino vergüenza año mañana niño sueño España español casa cine cielo corazón zapato cinco cena brazo barco vaca beber vivir amigo naranja gente giro México trabajo gato grande ahora agua sol libro perro pero rápido correr río carro caro rosa verde rojo escuela estrella madre padre pan gracias día dos bien tienda cuerpo fuego mundo ocho tres mesa amor café también acción tiempo muy autobús hombre mujer ciudad historia cuento feliz luz quieto escuela buenos tortilla arroz estoy comida familia manzana bocadillo pelota'.split(' ')
+};
+
+// These newer examples already had recordings later in the French course.
+// Keep their original catalog positions when adding more sound tiles.
+export const soundExamples = {
+    ...starterExamples,
+    fr: [...starterExamples.fr, 'conseil', 'sommeil', 'feuille', 'travaille', 'détail', 'tranquille', 'réveille', 'ratatouille']
 };

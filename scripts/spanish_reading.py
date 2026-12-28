@@ -12,6 +12,7 @@ BEFORE_GLIDE = {"r": "ɾrj", "l": "llj", "ɾ": "ɾj"}
 # consonants clear on short, isolated recordings. Repeated phone symbols
 # adjust the duration in this voice model only.
 ISOLATED = {
+    "gira": ("xˈiɾa", "xxˈiɾa"),
     "litote": ("litˈote", "llitˈote"),
     "litotes": ("litˈotes", "llitˈotes"),
     "río": ("rˈio", "ɾrˈio"),
@@ -25,7 +26,7 @@ ISOLATED = {
     "intercambiar": ("ˌinteɾkambjˈaɾ", "ˌinteɾɾkambjˈaɾ"),
 }
 # In the bakery order a longer carrier also keeps Una clear at the onset.
-LONG_CUE = {"criterio", "habilidad", "una manzana y un bolillo, por favor."} | ISOLATED.keys()
+LONG_CUE = {"coro", "corro", "criterio", "habilidad", "una manzana y un bolillo, por favor."} | ISOLATED.keys()
 
 
 def spanish_reading(text, phonemes, primary):
@@ -55,6 +56,10 @@ def spanish_reading(text, phonemes, primary):
         value = value.replace("ðɾiʲo", "ðɾio")  # vidrio
         value = GLIDE.sub(lambda m: BEFORE_GLIDE[m[1]], value)
     word = text.lower()
+    # This voice can shorten the trill in corro to a tap or a stop.
+    # Hold the trill for longer, preserving the single tap in coro.
+    if re.search(r"\bcorro\b", word):
+        value = value.replace("kˈoro", "kˈorro")
     long_cue = word in LONG_CUE or bool(word.isalpha() and (glide or WRITTEN_HIATUS.search(word)))
     if word in ISOLATED:
         original, adjusted = ISOLATED[word]

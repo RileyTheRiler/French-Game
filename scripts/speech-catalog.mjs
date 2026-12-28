@@ -3,7 +3,7 @@
 import { soundedPlus, verbLink, relayLink, estLink, phraseTokens, contextualEnding, liaisonSound, wordPattern } from '../src/pronunciation/tokenize.js';
 import { picnicLines } from '../src/learning/picnic/lines.js';
 import { moveLines } from '../src/learning/growth/moves.js';
-import { growthLines } from '../src/learning/growth/content.js';
+import { growthLines, wordingLines } from '../src/learning/growth/content.js';
 import { riverStops } from '../src/learning/data/spanishVowels.js';
 import { spellingLines } from '../src/learning/spelling/notes.js';
 import { relayLines } from '../src/learning/relay/content.js';
@@ -28,7 +28,7 @@ import { french } from '../src/learning/data/fr.js';
 import { spanish } from '../src/learning/data/es.js';
 import { firstWords } from '../src/learning/data/first.js';
 import { placement } from '../src/learning/data/placement.js';
-import { examples, soundExamples } from '../src/learning/data/patterns.js';
+import { examples, starterExamples, soundExamples } from '../src/learning/data/patterns.js';
 import { recallNotes } from '../src/learning/data/recallNotes.js';
 import { notePhrases } from '../src/learning/lessonNotes.js';
 import { townFrench } from '../src/learning/data/town-fr.js';
@@ -100,7 +100,7 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
         phrases.clear();
         parts.clear();
     }
-    appendBatch(soundExamples[lang]);
+    appendBatch(starterExamples[lang]);
     // Append episodes last so existing speech packs keep their content hashes.
     add(...birdLines(lang));
     appendBatch();
@@ -264,6 +264,13 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
         appendBatch();
     }
     add(...picnicLines(lang));
+    appendBatch();
+    if (lang==='fr') {
+        add(...endings,...compoundNumbers,...plusLinks,...verbLinks,...relayLinks,...estLinks);
+        appendBatch();
+    }
+    appendBatch(soundExamples[lang]);
+    add(...wordingLines(lang));
     appendBatch();
     if (lang==='fr') {
         add(...endings,...compoundNumbers,...plusLinks,...verbLinks,...relayLinks,...estLinks);

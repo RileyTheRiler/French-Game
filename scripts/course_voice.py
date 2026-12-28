@@ -147,6 +147,9 @@ FR_SOUNDS = {
     "dəmɑ̃dˈevuz yn oɡm": "dəmɑ̃dˈevu yn oɡm",
     "oʁjˈevuz yn plˈas": "oʁjˈevu yn plˈas", "puʁjˈevuz ɑ̃vwajˈe": "puʁjˈevu ɑ̃vwajˈe",
     "pʁevwajˈɔ̃z yn": "pʁevwajˈɔ̃ yn", "veʁifiʁˈɔ̃z a nuvˈo": "veʁifiʁˈɔ̃ a nuvˈo",
+    # There is no liaison between pont and et in the two sets of
+    # directions. Use the everyday unlinked reading of resterons à.
+    "pˈɔ̃t e ": "pˈɔ̃ e ", "ʁɛstʁˈɔ̃z a lɛ̃teʁjˈœʁ": "ʁɛstʁˈɔ̃ a lɛ̃teʁjˈœʁ",
     # Festival conversations use everyday pronunciation. Avoid an inserted
     # /z/ at the end of the noun phrase or in the friend's short message.
     "klˈez o kafˈe": "klˈe o kafˈe", "tatˈɑ̃z isˈi": "tatˈɑ̃ isˈi",
