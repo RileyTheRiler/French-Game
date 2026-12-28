@@ -10,7 +10,7 @@ for (const lang of ['fr','es']) {
             window.clips=[];
             const play=HTMLMediaElement.prototype.play;
             HTMLMediaElement.prototype.play=function() {
-                window.clips.push(this);
+                window.clips.push({player:this,start:this.currentTime,rate:this.playbackRate});
                 return play.call(this);
             };
         },lang);
@@ -18,16 +18,29 @@ for (const lang of ['fr','es']) {
         await expect(page.locator('.ll-choice')).toHaveCount(0);
         await button(page,'Listen').click();
         await expect(page.locator('.ll-choice')).toHaveCount(3);
-        const [duration,src,rate] = await page.evaluate(()=>[window.clips[0].duration,window.clips[0].src,window.clips[0].playbackRate]);
+        const [duration,src,rate] = await page.evaluate(()=>{
+            const {player,rate}=window.clips[0];
+            return [player.duration,player.src,rate];
+        });
         expect(duration).toBeGreaterThan(1);
         expect(src).toMatch(/^blob:/);
         expect(rate).toBe(1);
+        await expect.poll(()=>page.evaluate(()=>window.clips[0].player.currentTime)).toBeGreaterThan(.1);
         await button(page,'Listen slowly').click();
-        await expect.poll(()=>page.evaluate(()=>window.clips[1]?.currentTime??0)).toBeGreaterThan(0);
-        expect(await page.evaluate(()=>window.clips[0].paused && window.clips[1].playbackRate<0.8)).toBe(true);
+        // Rewinding the same player and starting a fresh player both require
+        // exactly one active recording. A past play() call can share its node.
+        await expect.poll(()=>page.evaluate(()=>window.clips[1]?.player.currentTime??0)).toBeGreaterThan(0);
+        const replay=await page.evaluate(()=>{
+            const {player,rate,start}=window.clips[1];
+            const playing=new Set(window.clips.map(c=>c.player).filter(p=>!p.paused));
+            return {rate,start,src:player.src,playing:playing.size,current:playing.has(player)};
+        });
+        expect(replay).toMatchObject({playing:1,current:true,src:expect.stringMatching(/^blob:/)});
+        expect(replay.rate).toBeCloseTo(.62/.92,4);
+        expect(replay.start).toBeLessThan(.05);
         await page.getByRole('link',{name:'World',exact:true}).click();
         await expect(page.getByRole('heading',{name:'The playroom'})).toBeVisible();
-        expect(await page.evaluate(()=>window.clips.every(clip=>clip.paused))).toBe(true);
+        expect(await page.evaluate(()=>window.clips.every(({player})=>player.paused))).toBe(true);
     });
 }
 test('an unavailable device and missing pack offer a transcript, with no independent score',async ({page})=>{
