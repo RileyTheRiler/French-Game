@@ -6,6 +6,7 @@ import { chromium } from '@playwright/test';
 import { GRAMMAR_DRILLS, grammarExamples } from '../src/data/grammar.js';
 import { sentences } from '../src/systems/ExerciseGenerator.js';
 import { french } from '../src/learning/data/fr.js';
+import { askForWater } from '../e2e/first-requests.js';
 
 const repository = 'RileyTheRiler/French-Game';
 const team = 'rileys-projects-5252c03b';
@@ -396,6 +397,13 @@ async function tryGrowingUp(page) {
     await french(page.locator('.mp-line'),'Tu vois le ballon ?');
     await page.getByLabel('Learning language').selectOption('es');
     await page.locator('.mp-park[data-move="more"]').waitFor();
+    await askForWater(page);
+    const request=await recordingCheck(page,'es');
+    const card=page.locator('.kite-success');
+    await card.locator('.kite-difference').filter({hasText:'verb ending'}).waitFor();
+    await request(card.locator('.kite-matched'),'Yo quiero agua.');
+    await request(card.locator('.kite-example').nth(1),'Quiero agua.');
+    await request(card.locator('.kite-example').last(),'¿Quieres agua? Aquí tienes tu vaso.');
 }
 
 async function checkGame(baseURL) {
@@ -608,7 +616,7 @@ async function checkGame(baseURL) {
         await playRestaurantModel(page);
         assert.deepEqual(errors, []);
         const checks = 'French and Spanish practice, gradual growth, caregiver reports, park moves, Lina’s picnic, world travel, story choices, word inspection, ' +
-            'audio including exact recordings for French glides, verb endings, Spanish vowels, the picnic and accepted vocabulary variants, draft revision, messages, relay, ' +
+            'audio including exact recordings for French glides, verb endings, Spanish vowels, the picnic, accepted vocabulary variants and story wordings, draft revision, messages, relay, ' +
             'grammar, workplace tasks, progress, the evidence guide and the original French collection';
         console.log('Verified '+checks+' on '+baseURL);
         if (production) console.log('::notice title=Playable LingoLift::'+baseURL+' passed the mobile production checks');

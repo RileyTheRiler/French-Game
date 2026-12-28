@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { finishGreeting } from '../e2e/first-requests';
 
 function press(locator) {
     return test.info().project.use.hasTouch ? locator.tap() : locator.click();
@@ -686,5 +687,34 @@ test('compare French ending sounds, open both spellings and listen in context',a
     await press(button(game,'Next pair'));
     await press(button(game,'Show words'));
     await expect(game.locator('.ending-sound .ipa')).toHaveText(['/j/','/l/']);
+    await fits(page);
+});
+
+test('compare a French request with its one-word model and reopen it in the journal',async({page})=>{
+    await page.goto('/');
+    for(const [i,name] of ['ball','milk','water','book','cat'].entries()) {
+        await press(button(page,name));
+        await press(button(page,i===4?'Go outside':'Next'));
+    }
+    await press(page.locator('.ll-kite-invite'));
+    await press(button(page,'Read instead'));
+    await press(button(page,'cat'));
+    await press(button(page,'Next turn'));
+    await finishGreeting(page,'fr');
+    const match=page.locator('.kite-matched');
+    await expect(match).toContainText('De l’eau !');
+    await expect(page.locator('.kite-example').nth(1)).toContainText('Eau !');
+    await expect(page.locator('.kite-difference')).toContainText('longer request');
+    await press(match.locator('[data-pronounce]').last());
+    await expect(page.getByRole('dialog').locator('.pair').first()).toBeVisible();
+    await page.keyboard.press('Escape');
+    await fits(page);
+    await page.reload();
+    await press(page.getByRole('link',{name:'Growth journal',exact:true}));
+    const review=page.locator('.kite-entry').filter({has:page.getByRole('heading',{name:'First words'})}).locator('.kite-review');
+    await press(review.locator('summary'));
+    await press(button(review,'Another way to say it').last());
+    await expect(review.locator('.kite-wording')).toContainText('De l’eau !');
+    await expect(review).not.toContainText('Your wording');
     await fits(page);
 });

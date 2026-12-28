@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { askForWater, finishGreeting } from '../e2e/first-requests';
 
 async function install(page) {
     await page.addInitScript(()=>{
@@ -48,6 +49,13 @@ async function playOfflineKite(page,lang) {
     await page.goto('/grow/moves');
     await expect(page.locator('.mp-park')).toHaveAttribute('data-move','hello');
     await page.locator('.mp-caption button').click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await page.goto('/grow/hello');
+    await finishGreeting(page,lang);
+    if(lang==='es') await askForWater(page);
+    const matched=page.locator('.kite-matched');
+    await expect(matched).toContainText(lang==='fr'?'De l’eau !':'Yo quiero agua.');
+    await matched.getByRole('button',{name:'Listen slowly'}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
     await page.goto('/picnic');
     await page.locator('.pc-choice .ll-btn').first().click();

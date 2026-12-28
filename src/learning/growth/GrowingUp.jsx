@@ -64,18 +64,21 @@ function BuildLine({turn,transfer,submit,help}) {
     </>;
 }
 
-function AfterScene({scene,replay}) {
+function AfterScene({scene,returning}) {
     const {profile}=useLearner();
     const next=stageScenes[scene.stage][scene.index+1];
+    if (returning) return <div className="kite-after">
+        {next && canVisitScene(profile,next) ?
+            <Link className="ll-btn" to={'/grow/'+next.id}>Next scene · {next.title} <ArrowRight size={17}/></Link>:
+            <Link className="ll-btn" to="/grow">Growth journal <ArrowRight size={17}/></Link>}
+    </div>;
+
     const {trail,ready,count,goal}=growth(profile);
-    const moved=profile.highest>scene.stage;
     const hero=characterAt(profile);
     return <div className="kite-after">
-        {replay || moved ? <>
-            {!replay && <p><strong>New stage · {hero.name}</strong> {stages[hero.stage].freedom}</p>}
-            {replay && next && canVisitScene(profile,next) ?
-                <Link className="ll-btn" to={'/grow/'+next.id}>Next scene · {next.title} <ArrowRight size={17}/></Link>:
-                <Link className="ll-btn" to={replay?'/grow':'/'}>{replay?'Growth journal':'Explore '+stages[hero.stage].place.toLowerCase()} <ArrowRight size={17}/></Link>}
+        {profile.highest>scene.stage ? <>
+            <p><strong>New stage · {hero.name}</strong> {stages[hero.stage].freedom}</p>
+            <Link className="ll-btn" to="/">Explore {stages[hero.stage].place.toLowerCase()} <ArrowRight size={17}/></Link>
         </> : trail?.current ? <>
             <p><strong>{hero.age}</strong> · {hero.action}</p>
             <Link className="ll-btn" to={'/grow/'+trail.current.id}>Next scene · {trail.current.title} <ArrowRight size={17}/></Link>
@@ -87,7 +90,7 @@ function AfterScene({scene,replay}) {
     </div>;
 }
 
-function Feedback({turn,story,scene,advance,replay,last,matched}) {
+function Feedback({turn,story,scene,advance,returning,last,matched}) {
     const voice=useVoiceRecorder();
     const busy=['saving','requesting','recording'].includes(voice.status);
     const heading=useRef(null);
@@ -106,7 +109,7 @@ function Feedback({turn,story,scene,advance,replay,last,matched}) {
             <Example text={story.close[0]} meaning={story.close[1]} slow disabled={busy}/>
         </div>}
         {turn.kind==='build' && !matched && <p className="kite-tip"><Lightbulb size={19}/>{story.focus}</p>}
-        {last?<><AfterScene scene={scene} replay={replay}/>
+        {last?<><AfterScene scene={scene} returning={returning}/>
             <Link to="/grow/moves" className="ll-link"><Footprints size={17}/> Try a move in the park</Link></>:
             <button className="ll-btn" type="button" onClick={advance}>Next turn <ArrowRight size={18}/></button>}
         {turn.kind!=='listen' && <details className="kite-record" onToggle={e=>{if(!e.currentTarget.open) voice.reset();}}>
@@ -116,7 +119,7 @@ function Feedback({turn,story,scene,advance,replay,last,matched}) {
     </div>;
 }
 
-function Turn({story,scene,index,done,finish,advance,replay}) {
+function Turn({story,scene,index,done,finish,advance,replay,earlier}) {
     const {profile,update}=useLearner();
     const turn=story.turns[index];
     const [hint,setHint]=useState(false);
@@ -159,7 +162,7 @@ function Turn({story,scene,index,done,finish,advance,replay}) {
                     'That wording doesn’t match the example yet. Other phrasings can work too. Try the tiles or check the order.');
         }
     }
-    if(done) return <Feedback matched={matched} scene={scene} turn={turn} story={story} advance={advance} last={last} replay={replay}/>;
+    if(done) return <Feedback matched={matched} scene={scene} turn={turn} story={story} advance={advance} last={last} returning={replay || earlier}/>;
     return <div className="kite-turn">
         <h2 ref={heading} tabIndex={-1}>{turn.prompt}</h2>
         {turn.kind==='listen'?<Listening turn={turn} story={story} submit={submit} help={help}/>:
@@ -182,7 +185,11 @@ function Turn({story,scene,index,done,finish,advance,replay}) {
 function PlayScene({scene}) {
     const {profile,lang}=useLearner();
     const story=growthScene(lang,scene.id);
-    const [start]=useState(()=>sceneCount(profile,scene.id));
+    // A later starting place opens earlier scenes without marking them done.
+    // The last turn can change the stage, so keep the position at entry.
+    const [{start,earlier}]=useState(()=>({
+        start:sceneCount(profile,scene.id), earlier:profile.highest>scene.stage
+    }));
     const replay=start===turnsPerScene;
     const [index,setIndex]=useState(replay?0:start);
     const [done,setDone]=useState(false);
@@ -214,12 +221,13 @@ function PlayScene({scene}) {
                         {story.turns.map((t,i)=><span key={t.label} data-active={i<steps} data-now={!done && i===index}/>)}
                     </div>
                 </div>
-                <Turn key={index} scene={scene} story={story} index={index} done={done}
+                <Turn key={index} scene={scene} story={story} index={index} done={done} earlier={earlier}
                     finish={()=>setDone(true)} advance={advance} replay={replay}/>
             </section>
         </div>
         <div className="kite-links">
             <p className="ll-subtle">{replay?'A replay leaves your character’s age and first attempt as they were.':
+                earlier?'You’re visiting an earlier chapter. Your character keeps their current age.':
                 'Story ages are fictional. You can try again and use clues. These turns don’t change your skill estimates.'}</p>
             <Link to="/" className="ll-link">My world <ArrowRight size={17}/></Link>
         </div>
