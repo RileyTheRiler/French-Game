@@ -301,3 +301,5 @@
 - Added **How familiar words grow** in the growth journal. Follow water, a parent, the ball and the kite in examples the player has met. Listen again, inspect sounds and compare grammar. Documented six samples of variation in caregiver reports at the same age.
 
 - Fixed guided replies after a misunderstanding in the picnic. A suggested phrase replaces the last unsuccessful wording. Editing it by hand first keeps the edit and adds the new phrase after it.
+
+- Extended the picnic conversation to understand alternative wording such as *Retrouve-moi*, *Je t’attends*, *Nos juntamos* and *Podemos vernos*. Sam can now hear which detail you reject and which one you mean. Unresolved replies offer a more specific suggestion.

@@ -153,3 +153,51 @@ test.describe('A rainy afternoon on a phone',()=>{
         await expect(page.locator('.pc-description h2')).toContainText('Library');
     });
 });
+
+test.describe('Correcting a detail in the picnic',()=>{
+    const writing={
+        fr:{
+            first:'Je t’attends à la bibliothèque à quatre heures.',
+            last:'On se donne rendez-vous à 16 h à la bibliothèque.',
+            ambiguous:'Pas à cinq, pas à quatre.',
+            correction:'Non, pas à cinq heures, à quatre heures !',
+            place:'library',opposite:'market',missing:'time'
+        },
+        es:{
+            first:'Nos juntamos en el mercado a las cinco.',
+            last:'A las cinco nos podemos ver en el mercado.',
+            ambiguous:'No en la biblioteca, no en el mercado.',
+            correction:'En el mercado, no en la biblioteca.',
+            place:'market',opposite:'library',missing:'place'
+        }
+    };
+    for(const [lang,caseData] of Object.entries(writing)) {
+        test(lang+' · use a natural arrangement and explicitly reject the mistaken detail',async({page})=>{
+            test.setTimeout(80000);
+            const {first,last,ambiguous,correction,place,opposite,missing}=caseData;
+            const click=id=>option(page,lines[lang][id][0]).click();
+            await start(page,lang,'/picnic','.pc-chat');
+            await click('guests');
+            await button(page,'Write to Lina').click();
+            await send(page,first);
+            await phase(page,'confirm');
+            await expect(page.locator('.pc-chat .pc-speech')).toContainText(lines[lang][place+'Confirm'][0]);
+            await click('change');
+            await send(page,lines[lang][opposite+'Plan'][0]);
+            await click('change');
+            await send(page,last);
+            await click('yes');
+            await phase(page,'meet');
+            await button(page,'Read Sam’s message').click();
+            await send(page,ambiguous);
+            await phase(page,'repair');
+            await expect(page.locator('.pc-clarify')).toContainText('Try just the correct '+missing);
+            await expect(page.locator('#pc-message')).toHaveValue(ambiguous);
+            expect(await getProfile(page,lang)).toEqual({...initialProfile(),picnic:{place,settled:false}});
+            await send(page,correction);
+            await phase(page,'done');
+            expect(await getProfile(page,lang)).toEqual({...initialProfile(),picnic:{place,settled:true}});
+            expect(await page.evaluate(()=>JSON.stringify(localStorage))).not.toContain(correction);
+        });
+    }
+});

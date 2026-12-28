@@ -310,14 +310,14 @@ async function tryPicnic(page) {
     await listen(chat.locator('.pc-speech'),'¡Está lloviendo! Yo llevo la comida. ¿Dónde nos vemos?');
     await chat.locator('.pc-choice .ll-btn').first().click();
     await chat.getByRole('button',{name:'Write to Lina'}).click();
-    await say('En el mercado','Send to Lina');
+    await say('Nos juntamos en el mercado','Send to Lina');
     await listen(chat.locator('.pc-speech'),'¿A qué hora?');
     await say('A las cinco','Send to Lina');
     await chat.locator('.pc-choice .ll-btn').filter({hasText:'Sí, así es.'}).click();
     await chat.getByRole('button',{name:'Read Sam’s message'}).waitFor();
     await page.reload();
     await chat.getByRole('button',{name:'Read Sam’s message'}).click();
-    await say('En el mercado','Send to Sam');
+    await say('En el mercado, no en la biblioteca.','Send to Sam');
     await page.locator('.pc-grid[data-phase="done"]').waitFor();
     const final=await recordingCheck(page,'es');
     await final(chat.locator('.pc-speech').first(),'¡Gracias! Leo ya llegó a casa.');

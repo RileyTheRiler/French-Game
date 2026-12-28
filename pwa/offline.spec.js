@@ -52,7 +52,7 @@ async function playOfflineKite(page,lang) {
     await page.goto('/picnic');
     await page.locator('.pc-choice .ll-btn').first().click();
     await choose('Write to Lina');
-    await page.locator('#pc-message').fill(lang==='fr'?'16h à la bibliothèque':'En el mercado a las cinco');
+    await page.locator('#pc-message').fill(lang==='fr'?'Je t’attends à 16h à la bibliothèque':'Nos juntamos en el mercado a las cinco');
     await choose('Send to Lina');
     await page.locator('.pc-choice .ll-btn').first().click();
     await expect(page.locator('.pc-grid')).toHaveAttribute('data-phase','meet');
@@ -60,7 +60,7 @@ async function playOfflineKite(page,lang) {
     await choose('Read Sam’s message');
     await page.locator('.pc-chat .pc-speech').getByRole('button',{name:'Listen',exact:true}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
-    await page.locator('#pc-message').fill(lang==='fr'?'À quatre heures':'En el mercado');
+    await page.locator('#pc-message').fill(lang==='fr'?'Pas à cinq heures, à quatre heures !':'En el mercado, no en la biblioteca.');
     await choose('Send to Sam');
     await expect(page.locator('.pc-grid')).toHaveAttribute('data-phase','done');
 }

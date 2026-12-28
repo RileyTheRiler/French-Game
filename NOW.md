@@ -4,6 +4,8 @@
 
 To start with a conversation at any age, open [Lina’s picnic](https://french-game-beryl.vercel.app/picnic). Ask what time the bus leaves. In Spanish, try *En el mercado.* Wait for the question, then give a time. In French, try *À quatre heures.* Give the place when Lina asks. Both endings lead to another person who needs your help.
 
+To try a correction, send *Je t’attends à la bibliothèque à quatre heures.* After confirming, Sam asks whether to come at five. Try *Non, pas à cinq heures, à quatre heures !* In Spanish, try *Nos juntamos en el mercado a las cinco.* When Sam offers a ride, correct the pickup place with *En el mercado, no en la biblioteca.* An unrecognised message may be valid. Rephrasing and phrase help remain available.
+
 Try the [growth journal](https://french-game-beryl.vercel.app/grow) to see how this character grows. In [Play in the park](https://french-game-beryl.vercel.app/grow/moves), start by reaching for the ball. Find five different objects in the playroom. Choose **Go outside** and start **First words**. Make four short replies to open **Two words together**. Use **Look back** in the journal to hear them again. As familiar words return, open **How familiar words grow** in the journal. Recall a line from the cue, reveal it and compare the sounds. Try water in Spanish, calling Mum in French or the ball and kite in either language.
 
 1. Pick French or Spanish at the top of the screen. Find five objects in the playroom or choose a starting stage with the short check. Open **Review answers** to hear the corrections before deciding where to start.

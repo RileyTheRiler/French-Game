@@ -117,7 +117,10 @@ export function WriteMessage({round,act,english}) {
         {repair && <Speech id={plan.place+'Problem'} english={english} who="Sam"/>}
         {known && <Details plan={plan}/>}
         {reply && <Speech id={reply} english={english} who={name}/>}
-        {reply==='clarify' && <p className="pc-clarify">I couldn’t match that wording. A shorter phrase may work. You can also build a reply below.</p>}
+        {reply==='clarify' && <p className="pc-clarify">
+            I couldn’t match that wording. {repair?(time?'Try just the correct time.':'Try just the correct place.'):
+                'Try a place or a time on its own.'} You can also build a reply below.
+        </p>}
         {reply==='check' && <p className="pc-clarify">Check the confirmed plan, then try that detail again.</p>}
         <form className="pc-compose" onSubmit={send} autoComplete="off">
             <p id="pc-prompt">{prompt}</p>

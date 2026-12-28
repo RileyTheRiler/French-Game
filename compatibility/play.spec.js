@@ -631,7 +631,7 @@ test('plan an afternoon in French by touch or keyboard, then correct a friend',a
     await expect(page.locator('.pc-grid')).toHaveAttribute('data-phase','meet');
     await page.reload();
     await press(button(page,'Read Sam’s message'));
-    await page.locator('#pc-message').fill('À quatre heures');
+    await page.locator('#pc-message').fill('À quatre heures, pas à cinq.');
     await press(button(page,'Send to Sam'));
     await expect(page.locator('.pc-grid')).toHaveAttribute('data-phase','done');
     await fits(page);
