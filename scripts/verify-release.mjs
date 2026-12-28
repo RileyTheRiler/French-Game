@@ -406,6 +406,33 @@ async function tryGrowingUp(page) {
     await request(card.locator('.kite-example').last(),'¿Quieres agua? Aquí tienes tu vaso.');
 }
 
+async function tryDailyMix(page) {
+    // Use the regular controls in a new browser profile. Three different
+    // missed corrections should only adjust this activity.
+    await page.goto('/practice');
+    const button = name=>page.getByRole('button',{name,exact:true});
+    await button('B1').click();
+    await page.goto('/practice/fix');
+    for (let n=0; n<3; n++) {
+        await page.locator('#response').fill('x');
+        await button('Check').click();
+        await page.locator('.ll-feedback[data-result="missed"]').waitFor();
+        await button('Next').click();
+    }
+    await page.getByRole('link',{name:'Activities',exact:true}).click();
+    const plan=page.getByRole('region',{name:'Your next mix'});
+    await plan.getByText('Try A2',{exact:true}).waitFor();
+    assert.equal(await page.locator('.ll-suggest').getAttribute('href'),'/practice/fix');
+    await plan.getByRole('link',{name:'Start my mix'}).click();
+    await page.locator('.mix-reason summary').click();
+    await page.locator('.mix-reason').filter({hasText:'0 of 3 correct at B1'}).waitFor();
+    await page.locator('.ll-round-top').filter({hasText:'French · A2'}).waitFor();
+    await page.getByRole('link',{name:'Activities',exact:true}).click();
+    await plan.getByRole('link',{name:'B1 only'}).click();
+    await page.locator('.mix-reason summary').filter({hasText:'B1 only'}).waitFor();
+    await page.locator('.ll-round-top').filter({hasText:'French · B1'}).waitFor();
+}
+
 async function checkGame(baseURL) {
     const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
     try {
@@ -614,10 +641,14 @@ async function checkGame(baseURL) {
         await page.getByRole('button', { name:'Open Today’s weather' }).click();
         await playScene(page);
         await playRestaurantModel(page);
+        const practise = await browser.newPage({baseURL,viewport:{width:375,height:812},serviceWorkers:'block'});
+        practise.on('pageerror',error=>errors.push(error.message));
+        practise.setDefaultTimeout(15000);
+        await tryDailyMix(practise);
         assert.deepEqual(errors, []);
         const checks = 'French and Spanish practice, gradual growth, caregiver reports, park moves, Lina’s picnic, world travel, story choices, word inspection, ' +
             'audio including exact recordings for French glides, verb endings, Spanish vowels, the picnic, accepted vocabulary variants and story wordings, draft revision, messages, relay, ' +
-            'grammar, workplace tasks, progress, the evidence guide and the original French collection';
+            'grammar, workplace tasks, practice by activity, progress, the evidence guide and the original French collection';
         console.log('Verified '+checks+' on '+baseURL);
         if (production) console.log('::notice title=Playable LingoLift::'+baseURL+' passed the mobile production checks');
         if (process.env.GITHUB_STEP_SUMMARY) {

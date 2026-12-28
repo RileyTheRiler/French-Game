@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { seedMix } from '../e2e/mix';
 import { askForWater, finishGreeting } from '../e2e/first-requests';
 
 async function install(page) {
@@ -360,6 +361,26 @@ test('playroom samples and all 16 picture labels work offline with the starter a
         }
     }
     await expect(page.locator('.kite-word-history')).toHaveCount(0);
+    expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
+    expect(await page.pageErrors()).toEqual([]);
+});
+
+test('choose targeted practice offline and keep a one-level round separate',async({page,context})=>{
+    const p=await seedMix(page,'fr',{position:0});
+    await install(page);
+    await context.setOffline(true);
+    await page.goto('/practice');
+    const plan=page.getByRole('region',{name:'Your next mix'});
+    await expect(plan).toContainText('Try A2');
+    await expect(plan).toContainText('Try B2');
+    await plan.getByRole('link',{name:'Start my mix'}).click();
+    await page.locator('.mix-reason summary').click();
+    await expect(page.locator('.mix-reason')).toContainText('Spot & repair');
+    await page.getByRole('link',{name:'Activities',exact:true}).click();
+    await plan.getByRole('link',{name:'B1 only'}).click();
+    await page.reload();
+    await expect(page.locator('.mix-reason summary')).toContainText('B1 only');
+    expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('lingolift.v1.fr')))).toEqual(p);
     expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
     expect(await page.pageErrors()).toEqual([]);
 });

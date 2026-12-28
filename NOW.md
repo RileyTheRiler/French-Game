@@ -2,6 +2,8 @@
 
 [Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
 
+Choose an activity level in [Practice](https://french-game-beryl.vercel.app/practice) and look at **Your next mix**. A player who misses three B1 sentence corrections and answers four B1 listening questions correctly across two units can try an A2 correction and a B2 listening question together. Select **Why this card?** to check what prompted each choice. **B1 only** keeps all eight cards at B1 for this round. Both options leave your setting alone.
+
 To compare two ways to ask for a drink, choose French, find five things in the playroom and open **First words** at the bakery. In the last turn, try *De l’eau !* You can hear it alongside *Eau !* and select the letters that go with each sound. In Spanish, try *Yo quiero agua* at the end of **My turn** and listen for the extra word. Open [Look back in the journal](https://french-game-beryl.vercel.app/grow) after either scene. Try any covered turn with **Another way to say it**.
 
 To start with a conversation at any age, open [Lina’s picnic](https://french-game-beryl.vercel.app/picnic). Ask what time the bus leaves. In Spanish, try *En el mercado.* Wait for the question, then give a time. In French, try *À quatre heures.* Give the place when Lina asks. Both endings lead to another person who needs your help.

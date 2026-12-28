@@ -315,3 +315,10 @@
 - The red kite story now acknowledges 42 existing alternatives in 33 turns. Hear the wording you chose, compare it with the story model and look up any word. **Look back** offers the same comparisons without storing which reply you used.
 - The story now explains the shortage of pears and Lina actually promises to bring the string before you report it. A later starting place no longer earns a duplicate “New stage” announcement while visiting an earlier scene.
 - Added 51 recordings and replaced five. The directions keep the final consonant silent in *pont et*. Compare a Spanish tap in *coro* with the trill in *corro*. To take all the updated recordings offline, choose **Save audio** in Sounds in each language. Earlier progress stays on the device.
+
+## 28 December 2026 · A separate challenge for each activity
+
+- Daily mix can offer an easier correction and a harder listening question together. Practice and Progress show the counts behind these choices. Players can choose one level for the round.
+- Open **Why this card?** to see which cards were already due, which give a second try and which draw on recent attempts. The explanation stays tied to the start of that round.
+- Recommendations distinguish practising a correction from choosing a form. They also keep story questions separate from other reading.
+- Reuse existing card histories for each language. The change leaves the selected level, the character’s age, the schedule and the save format in place.

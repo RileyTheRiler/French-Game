@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { seedMix } from '../e2e/mix';
 import { finishGreeting } from '../e2e/first-requests';
 
 function press(locator) {
@@ -717,4 +718,32 @@ test('compare a French request with its one-word model and reopen it in the jour
     await expect(review.locator('.kite-wording')).toContainText('De l’eau !');
     await expect(review).not.toContainText('Your wording');
     await fits(page);
+});
+
+test('choose a Spanish mix, inspect a reason, switch to French and opt for B1 only on return',async({page})=>{
+    const p=await seedMix(page,'es');
+    await page.goto('/practice');
+    const plan=page.getByRole('region',{name:'Your next mix'});
+    await expect(plan.locator('.mix-adjustment')).toHaveCount(2);
+    await press(plan.locator('summary'));
+    await fits(page);
+    await press(plan.getByRole('link',{name:'Start my mix'}));
+    const reason=page.locator('.mix-reason');
+    await press(reason.locator('summary'));
+    await expect(reason).toContainText('1 of 3 correct at B1');
+    await fits(page);
+    await press(page.locator('.ll-passage [data-pronounce]').first());
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await page.getByLabel('Learning language').selectOption('fr');
+    await expect(page.locator('.ll-round-top')).toContainText('French · A1');
+    await press(page.getByRole('link',{name:'Activities',exact:true}));
+    await page.getByLabel('Learning language').selectOption('es');
+    await press(plan.getByRole('link',{name:'B1 only'}));
+    await expect(reason.locator('summary')).toContainText('B1 only');
+    await expect(page.locator('.ll-kicker')).toContainText('Spanish · B1');
+    await fits(page);
+    expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('lingolift.v1.es')))).toEqual(p);
+    expect(await page.pageErrors()).toEqual([]);
 });

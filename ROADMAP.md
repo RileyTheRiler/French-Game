@@ -4,8 +4,8 @@
 
 - [x] P1 · Keep listening, sentence repair and other activities on separate difficulty decisions. Preserve due reviews and recent attempts.
 - [x] P1 · Recommend the activity the player found difficult, including the distinction between choosing a form and correcting a sentence.
-- [ ] P1 · Preview the next mixed round, show why each card appears and offer a round at just the chosen level.
-- [ ] P1 · Verify both languages on touch screens and offline, including an update with existing learner records.
+- [x] P1 · Preview the next mixed round, show why each card appears and offer a round at just the chosen level.
+- [x] P1 · Verify both languages on emulated phones and offline, including an update with existing learner records.
 - [ ] P1 · Give a familiar request a different listener and purpose. Let the player find out what their listener understood.
 - [ ] P2 · Test whether people understand the suggestions and can apply a familiar pattern independently after a gap.
 
