@@ -1,3 +1,5 @@
+import { spellingChanges } from './spelling/forms.js';
+export { normalize, checkAnswer, spellingChanges } from './spelling/forms.js';
 import { distinctEvidence, responseFormat, reviewSchedule, timingOf, unresolved } from './practiceEvidence.js';
 export { DAY } from './practiceEvidence.js';
 
@@ -108,6 +110,14 @@ export function record(profile, item, result, now = Date.now()) {
         revisit: error || (unresolved(prior) && !(success && timing === 'later')),
         latest
     };
+    // Keep references to accepted word forms, never a learner's input.
+    // These are optional clues for the same unresolved cards as the review list.
+    if (!entry.revisit) delete entry.markTargets;
+    else if (error && result.match==='accent' && responseFormat(kind)==='written' &&
+        typeof result.input==='string' && !item.options) {
+        const targets=spellingChanges(item,result.input).map(({word,to})=>({word,to}));
+        if (targets.length) entry.markTargets=targets;
+    }
     // A quick retry still counts as practice. It cannot replace the first attempt
     // or push other observations out of the window used to choose difficulty.
     const observation = { id, skill, level, correct: success, date: now, timing };
@@ -191,41 +201,4 @@ export function mixedQueue(profile, bank, now = Date.now(), random = Math.random
         }
     }
     return queue;
-}
-
-export const normalize = value => value.normalize('NFC').trim().toLowerCase()
-    .replace(/[’‘]/g, "'").replace(/[¿¡.?!…,;:«»"]/gu, '').replace(/\s+/g, ' ').trim();
-
-const withoutMarks = text => text.normalize('NFD').replace(/\p{M}/gu, '');
-const acceptedForms = item => [item.answer, ...(item.also ?? [])].map(normalize);
-
-export function checkAnswer(item, input) {
-    const value = normalize(input);
-    const accepted = acceptedForms(item);
-    if (accepted.includes(value)) return 'correct';
-    const base = withoutMarks(value);
-    if (accepted.some(answer => withoutMarks(answer) === base)) return 'accent';
-    return 'different';
-}
-
-// Explain just the differing letters in the matching wording. A learner
-// may have chosen a valid translation other than the first model.
-export function spellingChanges(item, input) {
-    const value = normalize(input);
-    const forms = acceptedForms(item);
-    if (forms.includes(value)) return [];
-    const base = withoutMarks(value);
-    const matching = forms.find(form => withoutMarks(form) === base);
-    if (!matching) return [];
-    const typed = value.split(' ');
-    const changes = [];
-    for (const [i, word] of matching.split(' ').entries()) {
-        const original = [...typed[i]];
-        const expected = [...word];
-        if (original.length !== expected.length) continue;
-        for (const [j, letter] of expected.entries()) {
-            if (letter !== original[j]) changes.push({ word, from:original[j], to:letter });
-        }
-    }
-    return changes;
 }

@@ -30,6 +30,7 @@ export default function Practice() {
                 <Link to="/practice/review"><Clock3/> Due now <b>{due}</b></Link>
                 <Link to="/practice/errors"><BookMarked/> Revisit mistakes <b>{errors}</b></Link>
                 <Link to="/lessons"><BookOpenText/> Grammar lessons <ChevronRight size={16}/></Link>
+                <Link to="/spelling"><PenLine/> Spelling in context <ChevronRight size={16}/></Link>
                 <Link to="/work"><BriefcaseBusiness/> At work <ChevronRight size={16}/></Link>
                 <Link to="/scenes"><Clapperboard/> Listening scenes <ChevronRight size={16}/></Link>
                 <Link to="/practice/saved"><Bookmark/> Saved cards <b>{profile.saved.length}</b></Link>

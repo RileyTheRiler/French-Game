@@ -1,0 +1,10 @@
+.sp-patterns>p,.sp-patterns details p {color:var(--ll-muted);margin:7px 0;line-height:1.55}
+.sp-patterns .sp-pattern {margin-top:16px;border-top:1px solid var(--ll-border);padding-top:16px}
+.sp-patterns .sp-pattern h3 {font-size:1.12rem}
+.sp-pattern>span {font-size:.92rem;color:var(--ll-muted);display:block;margin:4px 0}
+.sp-patterns summary {font-weight:750;color:var(--ll-teal);cursor:pointer;padding:12px 0;line-height:1.35}
+.sp-patterns .ll-link {min-height:44px}
+.sp-patterns .ll-link svg {flex:none}
+.sp-patterns details .ll-row {gap:6px 12px;background:var(--ll-mint);padding:12px;border-radius:12px;margin:3px 0 9px}
+.sp-patterns .sound-word {font-weight:720;min-height:32px}
+.sp-patterns>details {border-top:1px solid var(--ll-border);margin-top:12px}

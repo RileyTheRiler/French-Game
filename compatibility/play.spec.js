@@ -494,3 +494,22 @@ test('compare two voices, inspect a word and repeat it slowly',async({page})=>{
     await expect(panel.locator('.sound-heading strong')).toBeVisible();
     await fits(page);
 });
+
+test('use the touch keyboard to revise a spelling and inspect a linking consonant',async({page})=>{
+    await page.goto('/spelling/meeting');
+    await page.getByRole('textbox').fill('Ou');
+    await press(button(page,'Check'));
+    await expect(page.locator('.sp-clue')).toBeVisible();
+    await page.getByRole('textbox').fill('o');
+    await press(button(page,'ù'));
+    await expect(page.getByRole('textbox')).toHaveValue('où');
+    await press(button(page,'Check'));
+    await expect(page.locator('.sp-prompt')).toHaveText('That revision fits');
+    await press(button(page,'Next message'));
+    await press(button(page,'Show model'));
+    await press(page.locator('.sp-line [data-pronounce=est]'));
+    const dialog=page.getByRole('dialog');
+    await expect(dialog.locator('.sound-heading')).toContainText('ɛt');
+    await press(button(dialog,'Listen'));
+    await fits(page);
+});

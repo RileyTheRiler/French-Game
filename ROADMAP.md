@@ -63,7 +63,8 @@
 - [x] P1 · Fix the accuracy of French Focus mode descriptions, spelling and audio support, timing, feedback and end reports. Check every route and the empty state.
 - [x] P0 · Keep a delayed timer callback from expiring a paused game. Check remaining seconds in Daily Mix and Focus.
 - [x] P1 · Offer two synthetic readings for French and Spanish sound contrasts, with explicit support for missing audio and separate counts for ungraded comparisons.
-- [ ] P1 · Show recurring spelling patterns on distinct typed words and offer contextual practice, with no draft storage or inferred cause.
+- [x] P1 · Show recurring spelling patterns on distinct typed words and offer contextual practice, with no draft storage or inferred cause.
+- [ ] P2 · Check whether the prompts flag genuine difficulties, input-device problems or alternate spellings. Include the French spelling variants and Spanish direct and indirect questions in bilingual review.
 - [ ] P2 · Have independent French and Spanish listeners identify the second-voice prompts blind. Check for ambiguous clips, including close vowels, and test generalization to unfamiliar speakers.
 - [ ] P2 · Have speakers from the featured communities rate the 39 situations for naturalness, plausible alternative replies and regional variation.
 - [ ] P2 · Independently check precision and missed errors in the 13 French writing rules on held-out examples with consent.

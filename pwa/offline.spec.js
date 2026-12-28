@@ -218,6 +218,12 @@ test('Spanish audio resumes after a network interruption, including consonant co
     await page.locator('.contrast-option').first().click();
     await expect(page.locator('.contrast-example[data-target=true] mark')).toBeVisible();
     await playSavedScene(page,'directions','Disculpe, señora');
+    await page.goto('/spelling/morning');
+    await page.getByRole('textbox').fill('Mañana');
+    await page.getByRole('button',{name:'Check',exact:true}).click();
+    await expect(page.locator('.sp-line')).toHaveText('Mañana toca mi hermano.');
+    await page.getByRole('button',{name:'Listen',exact:true}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
     await page.goto('/messages/reviewer');
     await page.getByRole('button',{name:'Show example'}).click();
     await expect(page.locator('.fm-answer')).toContainText('Me lo tomaré como un cumplido.');

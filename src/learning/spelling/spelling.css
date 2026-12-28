@@ -1,0 +1,69 @@
+.sp-page {max-width:740px;margin:0 auto}
+.sp-index {max-width:1090px;margin:0 auto}
+.sp-index .ll-heading {margin:20px 0 24px}
+.sp-guidance {display:flex;align-items:center;gap:12px;padding:15px 19px;border-radius:20px;background:#fff0cd;margin-bottom:22px}
+.sp-guidance svg {flex:none}
+.sp-guidance a {font-weight:770;text-decoration:underline}
+.sp-menu {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:24px}
+.sp-menu .ll-panel {display:grid;grid-template-columns:110px 1fr auto;align-items:center;gap:18px;padding:22px;min-height:180px}
+.sp-menu .ll-panel:hover {border-color:var(--ll-teal);box-shadow:0 6px 20px #133d3411}
+.sp-stamp {display:block;width:100%;height:auto}
+.sp-menu h2 {font-size:clamp(1.35rem,2.2vw,1.67rem);margin:7px 0}
+.sp-menu p,.sp-header p {color:var(--ll-muted);line-height:1.45}
+.sp-menu .ll-kicker {font-size:.72rem;display:block;letter-spacing:.07em}
+.sp-header {display:grid;grid-template-columns:1fr 106px;gap:12px;align-items:center;margin:20px 0}
+.sp-header h1 {font-size:clamp(2rem,4vw,2.75rem);margin:6px 0}
+.sp-scene.ll-panel {padding:clamp(15px,3vw,30px)}
+.sp-steps {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.sp-steps progress {height:7px;width:32%;border-radius:8px;overflow:hidden;border:0;background:#e4ebdf;accent-color:var(--ll-teal)}
+.sp-steps progress::-webkit-progress-bar {background:#e4ebdf}
+.sp-steps progress::-webkit-progress-value {background:var(--ll-teal);border-radius:8px}
+.sp-task,.sp-answer,.sp-ending {display:grid;gap:17px}
+.sp-task h2,.sp-ending h2 {font-size:1.62rem}
+.sp-paper {padding:20px 21px;border-radius:16px;background:#f8f2e3;border-left:5px solid #e8ab57}
+.sp-line {font-family:var(--ll-serif,Georgia,serif);font-size:clamp(1.35rem,3vw,1.78rem);font-weight:700;line-height:1.65}
+.sp-blank {display:inline-flex;min-width:3.75em;height:1.14em;border-bottom:3px solid #9a5c1d;background:#fffdfa;border-radius:4px;vertical-align:baseline}
+.sp-blank>span {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}
+.sp-meaning {color:#505e53;margin-top:8px}
+.sp-meaning,.sp-task p:not(.sp-line),.sp-ending p {line-height:1.48}
+.sp-clue,.sp-detail {background:#ecf5ec;border-radius:16px;padding:14px 18px}
+.sp-clue span {display:block;letter-spacing:.24em;font-weight:840;margin:4px 0;color:var(--ll-teal);overflow-wrap:anywhere}
+.sp-detail .ll-row {margin-bottom:5px}
+.sp-detail [data-phrase] {font-size:1.22rem;font-weight:800}
+.sp-detail p+p {margin-top:8px}
+.sp-answer>.ll-btn {justify-self:start}
+.sp-ending .wk-voice {display:grid;gap:10px}
+.sp-ending audio {width:100%;max-width:392px}
+.sp-history {margin-top:11px;border-top:1px solid var(--ll-border)}
+.sp-history summary {font-weight:770;color:var(--ll-teal);cursor:pointer;padding:12px 0}
+.sp-ending dl {background:#f1f5ee;padding:15px 19px;border-radius:16px}
+.sp-ending dl>div,.sp-message {display:flex;align-items:center;justify-content:space-between;gap:11px;padding:5px 0}
+.sp-ending dd {font-weight:820}
+.sp-message {border-top:1px solid var(--ll-border);font-weight:700}
+.sp-line .sound-word {font:inherit}
+.sp-menu .ll-panel>*:not(svg),.sp-ending>* {min-width:0}
+@media (max-width:1030px) {
+    .sp-menu .ll-panel {grid-template-columns:80px 1fr;gap:14px;padding:19px}
+    .sp-chevron {display:none}
+}
+@media (max-width:760px) {
+    .sp-menu {grid-template-columns:1fr;gap:13px}
+    .sp-menu .ll-panel {grid-template-columns:82px 1fr auto;min-height:146px}
+    .sp-chevron {display:block}
+}
+@media (max-width:500px) {
+    .sp-menu .ll-panel {grid-template-columns:63px 1fr;gap:11px;padding:16px 12px}
+    .sp-chevron {display:none}
+    .sp-header {grid-template-columns:1fr 70px;gap:8px;margin:15px 0}
+    .sp-header h1 {font-size:1.85rem}
+    .sp-header p,.sp-menu p {font-size:.94rem}
+    .sp-paper {padding:14px}
+    .sp-steps {margin-bottom:12px}
+    .sp-task,.sp-answer,.sp-ending {gap:13px}
+    .sp-task .ll-accents {gap:6px}
+}
+@media (max-width:360px) {
+    .sp-header {grid-template-columns:1fr}
+    .sp-header .sp-stamp {display:none}
+    .sp-task .ll-answer-line {flex-direction:column}
+}

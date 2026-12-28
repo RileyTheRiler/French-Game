@@ -18,6 +18,7 @@ const Scenes = lazy(() => import('./scenes/Scenes'));
 const Storybook = lazy(() => import('./story/Storybook'));
 const Session = lazy(() => import('./Session'));
 const Relay = lazy(() => import('./relay/Relay'));
+const Spelling = lazy(() => import('./spelling/Spelling'));
 const Work = lazy(() => import('./work/Work'));
 const Lessons = lazy(() => import('./lessons/Lessons'));
 const Guide = lazy(() => import('./Guide'));
@@ -91,6 +92,7 @@ export default function LingoLift() {
                 <Route path="practice" element={<Practice/>}/>
                 <Route path="practice/:mode" element={<Session/>}/>
                 <Route path="mission/:unitId" element={<Session/>}/>
+                <Route path="spelling/:id?" element={<Spelling/>}/>
                 <Route path="work" element={<Work/>}/>
                 <Route path="lessons" element={<Lessons/>}/>
                 <Route path="evidence" element={<Guide/>}/>

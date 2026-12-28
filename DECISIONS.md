@@ -247,3 +247,11 @@ We chose a second voice for short contrast prompts as a modest way to practise h
 For ordinary four-pair sets, give each voice examples of both sounds. Shuffle button positions separately. Shuffle whole turns after assigning voices. Give mixed mode a second-voice example first on eligible sets. In French keep the closest-sounding B recordings for comparison, based on a listening check pending independent review. This is a product choice. The [evidence review](docs/LEARNING_EVIDENCE.md) and [recording notes](docs/SPEECH.md) explain the limits.
 
 Keep the new audio in separate licensed, content-addressed packs. B never falls back to the device because the learner explicitly requested a different model. An unavailable A clip may use a labelled device voice. Identify the source when playback starts even when the browser has no duration yet.
+
+## 2026-12-28 · Recurring spelling differences
+
+A difference like *ou* for *où* is visible in an answer. Its cause could be a keyboard, an unfamiliar convention or the choice of a different word. Match only a known spelling or an accepted alternative after case, punctuation and mark normalization. Keep the model word and expected letter when only a mark differed on an independent typed card. Never store a draft for this feature. Leave unrelated wording out of the pattern list. Explicitly support the French 1990 alternatives for *coûte* and *de source sûre* without relaxing the check everywhere.
+
+Progress groups the most recent mark differences on unresolved cards across levels within one language. Show a group only when it involves at least two words on at least two cards. The threshold limits single-card noise and has no diagnostic significance. Clear the card with the existing delayed-success rule. Do not infer errors from old saves. An optional four-message scene practises that contrast in another context. A clue, revision and comparison are visible to the player. None changes the review schedule or adds a proficiency claim.
+
+We verified the speaker’s /t/ in additional phrases with *est*. The model sometimes drops a consonant or adds a hiss in a very short render. We listened to variants and used an explicit phrase boundary for four prompt clips. [Speech notes](docs/SPEECH.md) include the distinction between synthesis input and the IPA presented to a learner.

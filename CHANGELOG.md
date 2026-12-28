@@ -222,3 +222,9 @@
 - Added 56 French and 49 Spanish clips in a second synthetic voice. Compare the same word after a turn, from the word inspector or in a mixed listening round.
 - Added separate counts for questions answered and words compared. A missing recording offers an explicit alternative. The course downloads include the new audio, while the starter audio is unchanged.
 - Listed the recording credits and documented the limits of comparing two speakers.
+
+## 28 December 2026 · Spelling in context
+
+- Added five French and four Spanish scenes. Try the word before a letter clue, repair it and pass on the four-message exchange orally. A recording is optional.
+- Progress can suggest a scene for recurring spelling differences across distinct words. Older results stay intact. The optional card information contains only model words and expected letters.
+- Accepted French *coute* and *de source sure* in their course contexts, added 32 more linked readings of *est* and corrected the voice in the two recordings of *s’épuise*.

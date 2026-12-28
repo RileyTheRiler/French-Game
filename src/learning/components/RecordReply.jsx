@@ -1,7 +1,7 @@
 import { Mic, Square } from 'lucide-react';
 import { stopExample } from '../courseAudio';
 
-export default function RecordReply({ voice, busy }) {
+export default function RecordReply({ voice, busy, playback='Listen to your turn. Compare the details and tone with a reply below.' }) {
     const { recording, clip, start, stop, reset, error } = voice;
     return <div className="wk-voice">
         <div className="ll-row">
@@ -12,7 +12,7 @@ export default function RecordReply({ voice, busy }) {
             {clip && <button className="ll-link" type="button" onClick={reset}>Discard recording</button>}
         </div>
         <p className="ll-subtle" role="status">{error || (recording ? 'Recording for up to 30 seconds…' :
-            busy ? 'Waiting for the microphone…' : clip ? 'Listen to your turn. Compare the details and tone with a reply below.' :
+            busy ? 'Waiting for the microphone…' : clip ? playback :
                 'Recording is optional and stays on this device until you leave this turn.')}</p>
         {clip && <audio src={clip} aria-label="Your recorded reply" controls onPlay={stopExample}/>}
     </div>;

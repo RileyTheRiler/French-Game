@@ -1,3 +1,4 @@
+import PatternList from './spelling/PatternList';
 import { Link } from 'react-router-dom';
 import { ChartNoAxesColumn, ChevronRight, MapPin, Milestone, TimerReset } from 'lucide-react';
 import { growth, needsWork, dueItems, skills, skillEvidence, stages, modes } from './model';
@@ -77,6 +78,7 @@ export default function Progress() {
                     </details>
                 </section>
                 <DelayedChecks profile={profile}/>
+                <PatternList/>
                 <section className="ll-panel">
                     <h2>What to revisit</h2>
                     <p className="ll-subtle">A missed card stays here until you answer it correctly without help, at least a day after your last try. Cards from all levels appear here.</p>

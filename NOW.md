@@ -36,6 +36,8 @@ In [The Paper Bird](https://french-game-beryl.vercel.app/story/A1), try the brid
 
 20. Open [mixed-voice listening](https://french-game-beryl.vercel.app/sounds/practice?voices=mixed). Try French **U and ou** or Spanish **R and rr**. Choose what you hear, then replay the same word in voices A and B. Tap the word to inspect the letters. **Compare without answering** lets you explore freely and leaves that turn out of your result.
 
+21. In [Spelling in context](https://french-game-beryl.vercel.app/spelling), try **Which fountain?** in French or **A spare ticket** in Spanish. Compare two words that can sound the same. Revise your message, look back at earlier notes and tell the story to a friend. The scenes are ungraded. Progress can suggest one based on repeated differences in the written practice cards.
+
 ## Why these activities?
 
 Open [How practice works](https://french-game-beryl.vercel.app/evidence) from Progress or Practice. Pick a level, try a mission and adapt it in a message. Expand a question to see the research, the limits and an activity to try. The [full review](docs/LEARNING_EVIDENCE.md) includes a proposed comparison with independent, delayed communication tasks. No controlled learning study has been run on this game.

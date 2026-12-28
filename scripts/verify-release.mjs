@@ -280,6 +280,16 @@ async function checkGame(baseURL) {
         await page.locator('.contrast-switch [aria-pressed=true]').filter({hasText:'Voice B'}).waitFor();
         await page.getByRole('button',{name:'Voice A',exact:true}).click();
         await page.locator('.contrast-switch [aria-pressed=true]').filter({hasText:'Voice A'}).waitFor();
+        await page.goto('/spelling/tickets');
+        await page.getByRole('textbox').fill('Donde');
+        await page.getByRole('button',{name:'Check',exact:true}).click();
+        await page.locator('.sp-clue').waitFor();
+        await page.getByRole('textbox').fill('Dónde');
+        await page.getByRole('button',{name:'Check',exact:true}).click();
+        await page.getByText('That revision fits').waitFor();
+        await page.locator('.sp-line [data-pronounce="Dónde"]').click();
+        await dialog.locator('.pair').first().waitFor();
+        await page.keyboard.press('Escape');
         await page.goto('/meet/bakery');
         await page.getByRole('button',{name:'Listen',exact:true}).click();
         await page.locator('.town-person.speaking').first().waitFor({state:'attached'});
