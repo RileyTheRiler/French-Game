@@ -4,7 +4,7 @@ import { french } from './data/fr';
 import { spanish } from './data/es';
 import { playroomWords } from './data/first';
 import { placement } from './data/placement';
-import { levels, shuffle, mixedQueue, dueItems, needsWork, skillEvidence, adapt } from './model';
+import { levels, shuffle, mixedQueue, dueItems, needsWork, mixOverview, modes } from './model';
 
 // French uses a space before strong punctuation. Preserve it while
 // keeping the mark with its word rather than creating an answer tile.
@@ -113,21 +113,20 @@ export function practicePlan(course, profile, mode, unitId) {
     return shuffle(pool).sort((a, b) => (profile.records[a.id]?.last || 0) - (profile.records[b.id]?.last || 0)).slice(0, 8);
 }
 
-export function recommendation(course, profile) {
-    const due = dueItems(profile, course.reviewBank).length;
+export function recommendation(course, profile, now = Date.now()) {
+    const due = dueItems(profile, course.reviewBank, now).length;
     if (due) return { mode: 'review', copy: `${due} due for review. Try retrieving them before checking.` };
     const recurring = needsWork(profile, course.reviewBank).filter(item => {
         const entry = profile.records[item.id];
         return entry.misses >= 2 && entry.latest === 'missed';
     });
     if (recurring.length) return { mode: 'errors', copy: 'Revisit the items you missed more than once.' };
-    const weak = skillEvidence(profile).find(s => s.attempts >= 2 && s.accuracy < 0.7);
-    if (weak) {
-        const item = course.bank.find(card => card.skill === weak.skill && card.level === profile.level);
-        if (item) return { mode: item.kind, copy: `You got ${weak.correct} of ${weak.attempts} recent items right in this skill.` };
+    const { base, focus, changes } = mixOverview(profile,course.reviewBank);
+    if (focus) {
+        return { mode:focus.kind, copy:`You got ${focus.correct} of ${focus.attempts} recent ${base} cards right in this activity. Try a few more at ${base}.` };
     }
-    const { level, stretch, support } = adapt(profile);
-    return { mode: 'mixed', copy: stretch ? `Ready for a stretch? Try a mix at ${level}.` :
-        support ? `Slow down with familiar material at ${level}.` :
+    const harder = changes.find(row=>row.reason==='stretch');
+    return { mode:'mixed', copy:harder ?
+        `Try ${modes[harder.kind][0]} at ${harder.level} alongside your ${base} practice.` :
         'Alternate short writing, reading and listening tasks.' };
 }

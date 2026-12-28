@@ -1,3 +1,4 @@
+import { chooseActivities, planCards } from './adaptiveMix.js';
 import { sceneTrail, visitTurn } from './growth/steps.js';
 import { spellingChanges } from './spelling/forms.js';
 export { normalize, checkAnswer, spellingChanges } from './spelling/forms.js';
@@ -165,8 +166,8 @@ export function needsWork(profile, bank) {
     return bank.filter(item => unresolved(profile.records[item.id])).sort((a, b) => profile.records[b.id].misses - profile.records[a.id].misses);
 }
 
-// Increase challenge only after broad, independent retrieval. This changes
-// the next mixed session, not the learner's selected course or placement.
+// The broad signal only changes the number of eligible support or stretch
+// activities. Each activity has to qualify on its own evidence.
 export function adapt(profile) {
     const level = profile.level;
     const last = distinctEvidence(profile, level).filter(item => item.skill !== 'speaking').slice(0, 12);
@@ -188,25 +189,16 @@ export function shuffle(values, random = Math.random) {
     return copy;
 }
 
-export function mixedQueue(profile, bank, now = Date.now(), random = Math.random) {
-    const { level } = adapt(profile);
+export function mixOverview(profile, bank) {
+    return chooseActivities(profile, bank, levels, adapt(profile));
+}
+
+export function planMix(profile, bank, {now=Date.now(), random=Math.random, fixed=false}={}) {
     const due = dueItems(profile, bank, now);
-    const weak = skillEvidence(profile).find(row => row.accuracy < 0.8)?.skill;
-    const candidates = shuffle(bank.filter(item => item.level === level && item.kind !== 'speak' && !item.episode), random);
-    const fresh = candidates.filter(item => !profile.records[item.id]);
     const missed = needsWork(profile, bank).filter(item => profile.records[item.id].latest === 'missed');
-    const sorted = [...due.slice(0, 3), ...missed.slice(0, 2),
-        ...fresh.filter(item => item.skill === weak).slice(0, 2), ...fresh, ...candidates];
-    const queue = [];
-    const seen = new Set();
-    for (let pass = 0; pass < 2; pass++) {
-        for (const item of sorted) {
-            if (seen.has(item.id)) continue;
-            if (!pass && queue.some(previous => previous.skill === item.skill)) continue;
-            queue.push(item);
-            seen.add(item.id);
-            if (queue.length === 8) return queue;
-        }
-    }
-    return queue;
+    return planCards(profile, shuffle(bank,random), mixOverview(profile,bank), due, missed, fixed);
+}
+
+export function mixedQueue(profile, bank, now = Date.now(), random = Math.random) {
+    return planMix(profile,bank,{now,random}).steps.map(step=>step.item);
 }

@@ -381,3 +381,11 @@ Use the same [table](src/learning/growth/wordings.js) for matching, examples, co
 A first visit to an earlier chapter can record a new story turn. A replay of a completed scene cannot overwrite the first attempt. The entry stage determines whether the chapter was in the past. This matters when comparing how one word changed after a starting check. The story gives the character a history only as the player encounters it.
 
 Append new audio after existing speech batches. A spelling exercise can reuse words from later lessons, so keep the initial example order stable. Correct the specific speaker’s timing in the renderer. The learner-facing word analysis stays independent of those adjustments.
+
+## 2026-12-28 · Give each activity its own difficulty decision
+
+A mixed total could turn four correct listening answers and six spelling misses into an easier listening exercise. Suggestions also treated sentence repair and multiple-choice grammar as interchangeable. Use the existing independent observations and recover the exact task from each card ID. Keep the broader skill totals in Progress. Those totals still answer a useful question about the range of practice.
+
+A change in difficulty now needs evidence from the same activity. Offer at most one neighbouring band in either direction. A broader pattern can make room for an additional qualifying activity. Hold off on new challenges of that type while a missed harder example is still due for correction. A quick retry, use of help, self-assessment, the character’s age, elapsed play and attendance do not establish a new level.
+
+The [Council of Europe’s descriptors](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors) give reasons to distinguish kinds of language use. They do not validate our task groupings, sample sizes or decision thresholds. The game suggests practice for separate activities. It cannot estimate an individual’s CEFR level from eight cards.
