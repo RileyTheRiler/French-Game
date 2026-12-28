@@ -61,6 +61,7 @@
 - [x] P1 · Repair the original French vocabulary quiz, keep results visible and distinguish word recognition from choosing a starting level.
 - [x] P1 · Turn requested French formats into editable shortcuts, with a separate option to change the weekly target.
 - [x] P1 · Fix the accuracy of French Focus mode descriptions, spelling and audio support, timing, feedback and end reports. Check every route and the empty state.
+- [x] P0 · Keep a delayed timer callback from expiring a paused game. Check remaining seconds in Daily Mix and Focus.
 - [ ] P1 · Explore sound pairs in a second voice for French and Spanish. Verify coverage, pronunciation contrasts, audio source terms and independent selection of voice and target.
 - [ ] P2 · Have speakers from the featured communities rate the 39 situations for naturalness, plausible alternative replies and regional variation.
 - [ ] P2 · Independently check precision and missed errors in the 13 French writing rules on held-out examples with consent.

@@ -235,3 +235,7 @@ Use requested formats as shortcuts in the French plan. Do not assign a type of l
 Retain the French Focus routes, sets, XP, completion history and two-minute sprint. Share the review question, word pair selection and timer with Daily Mix. Display the actual number of prompts and the end bonus before boosts. The previous labels promised activities the session did not contain, estimated 10 to 30 minutes from the mode name and claimed high concentration. None measured a learning outcome.
 
 Require playback to start before taking a listening answer or let the player choose spelling support. Only an unassisted choice can update a word review. Increase the number of visible alternatives from two to three to four as the difficulty setting increases. The old order made a blind choice twice as likely to succeed at the highest setting. No grammar or timed choices alter word review dates. Inspecting a word or hiding the game pauses the sprint. Free practice uses twelve prompts without a clock.
+
+## 2026-12-28 · The pause belongs to the clock
+
+A paused display is not enough to prevent a queued timer callback. Clear the deadline synchronously on inspection, tab hiding or pause. Keep the remaining time until the player resumes. Send the inspection event before the sound dialog paints so that a timer or moving caption can stop in the same frame.

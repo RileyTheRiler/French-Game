@@ -214,3 +214,5 @@
 - Repaired the three [Focus activities](https://french-game-beryl.vercel.app/focus). Review grammar with a spoken model or choose the meaning of a French recording. Ask for the spelling to continue if audio is unavailable.
 - Added the untimed sprint, pausing for pronunciation help and a chance to revisit the missed words. Preserved original rewards and gave incomplete decks a link to another activity.
 - Reused the correction and timing controls from Daily Mix. Corrected the order of the listening difficulty settings, separated spelling support from independent answers and made sentences starting with a blank work with the word inspector.
+
+- Fixed a race in Daily Mix and Focus where the clock could run out after opening pronunciation help on a busy screen.

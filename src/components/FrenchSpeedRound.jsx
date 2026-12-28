@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { Pause, Play, Timer, Zap } from 'lucide-react';
 import { Card } from './ui/Card';
 import { Button } from './ui/Button';
@@ -19,20 +19,25 @@ export default function FrenchSpeedRound({ vocabulary, onComplete, focus=false }
     const [time,setTime]=useState(focus?120000:30000);
     const [question,setQuestion]=useState(()=>makeSpeedQuestion(pool));
     const [answers,setAnswers]=useState([]);
-    const deadline=useRef(0);
+    const deadline=useRef(null);
     const prompt=useRef(null);
     const result=sprintResult(answers,untimed);
     const previous=answers.at(-1);
     const paused=phase==='paused';
 
-    useEffect(()=>{
-        if(phase!=='playing'||untimed) return;
-        function tick(pause=false) {
-            const remaining=Math.max(0,deadline.current-performance.now());
-            if(!remaining) setPhase('end');
-            else if(pause) setPhase('paused');
-            setTime(t=>pause||Math.ceil(t/1000)!==Math.ceil(remaining/1000)?remaining:t);
+    const tick=useCallback((pause=false)=>{
+        // Invalidate the deadline now. A timer may already be queued while
+        // React is opening a word panel or rendering the paused controls.
+        if(deadline.current===null) return;
+        const remaining=Math.max(0,deadline.current-performance.now());
+        if(!remaining||pause) {
+            deadline.current=null;
+            setPhase(remaining?'paused':'end');
         }
+        setTime(t=>pause||Math.ceil(t/1000)!==Math.ceil(remaining/1000)?remaining:t);
+    },[]);
+    useLayoutEffect(()=>{
+        if(phase!=='playing'||untimed) return;
         const inspect=()=>tick(true);
         const hidden=()=>{ if(document.hidden) inspect(); };
         const timer=setInterval(()=>tick(),200);
@@ -43,7 +48,7 @@ export default function FrenchSpeedRound({ vocabulary, onComplete, focus=false }
             document.removeEventListener('lingolift:inspect',inspect);
             document.removeEventListener('visibilitychange',hidden);
         };
-    },[phase,untimed]);
+    },[phase,untimed,tick]);
 
     useLayoutEffect(()=>{
         if(phase==='playing') prompt.current?.focus({preventScroll:true});
@@ -52,15 +57,14 @@ export default function FrenchSpeedRound({ vocabulary, onComplete, focus=false }
     function play(withoutClock=false) {
         stopExample();
         setUntimed(withoutClock);
-        deadline.current=performance.now()+time;
+        deadline.current=withoutClock?null:performance.now()+time;
         setPhase('playing');
     }
 
     function choose(choice) {
-        if(phase!=='playing') return;
+        if(phase!=='playing'||(!untimed&&deadline.current===null)) return;
         if(!untimed&&performance.now()>=deadline.current) {
-            setTime(0);
-            setPhase('end');
+            tick();
             return;
         }
         const word=question.currentWord;
@@ -108,11 +112,7 @@ export default function FrenchSpeedRound({ vocabulary, onComplete, focus=false }
             <span>{result.matches} {result.matches===1?'match':'matches'}</span>
             {!untimed&&<Button variant="outline" onClick={()=>{
                 if(paused) play();
-                else {
-                    const remaining=Math.max(0,deadline.current-performance.now());
-                    setTime(remaining);
-                    setPhase(remaining?'paused':'end');
-                }
+                else tick(true);
             }}>{paused?<><Play size={16}/>Resume</>:<><Pause size={16}/>Pause</>}</Button>}
         </div>
         <h2 ref={prompt} tabIndex={-1} className="text-2xl font-bold text-white break-words outline-none">
@@ -122,6 +122,6 @@ export default function FrenchSpeedRound({ vocabulary, onComplete, focus=false }
         <div role="status" className="text-amber-100 break-words">
             {previous&&(previous.correct?'That matches.':!focus?'Try another meaning.':<>Last word · <Words>{previous.word.french}</Words> means {previous.word.english}.</>)}
         </div>
-        {focus&&answers.length>0&&<Button variant="outline" onClick={()=>setPhase('end')}>Finish early</Button>}
+        {focus&&answers.length>0&&<Button variant="outline" onClick={()=>{deadline.current=null;setPhase('end');}}>Finish early</Button>}
     </Card>;
 }

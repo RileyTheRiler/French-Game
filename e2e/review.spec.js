@@ -214,7 +214,10 @@ test('Daily Mix speed round pauses on inspection and includes the final match in
     const target = await q.getAttribute('data-speed');
     await q.locator('[data-pronounce]').first().click();
     await expect(page.getByRole('dialog')).toBeVisible();
+    await expect(q).toContainText('Clock paused');
+    const before = await q.getByRole('timer').textContent();
     await page.clock.fastForward(40000);
+    await expect(q.getByRole('timer')).toHaveText(before);
     await page.keyboard.press('Escape');
     await click(page, 'Resume');
     const options = page.getByRole('group', { name: 'Answer choices' });

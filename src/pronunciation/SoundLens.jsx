@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { AudioLines, ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
@@ -35,8 +35,8 @@ function Popover({ entry, close, hold, leave, move }) {
     const box = useRef(null);
     const { target, word, lang, next, pinned } = entry;
     const line = neighbours(target);
-    useEffect(() => {
-        // A moving caption must stay in place while the learner inspects it.
+    useLayoutEffect(() => {
+        // Freeze clocks and captions before showing the word panel.
         target.dispatchEvent(new Event('lingolift:inspect', { bubbles: true }));
     }, [target]);
     useEffect(() => {

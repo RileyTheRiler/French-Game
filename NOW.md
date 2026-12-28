@@ -32,7 +32,7 @@ In [The Paper Bird](https://french-game-beryl.vercel.app/story/A1), try the brid
 
 18. Try the [French vocabulary check](https://french-game-beryl.vercel.app/placement). Choose **I’m not sure**, listen to the example and open **Try from memory** after nine words. Edit your [practice preferences](https://french-game-beryl.vercel.app/profile-quiz) to add shortcuts to the French plan. For a starting world stage in either language, use the [short check](https://french-game-beryl.vercel.app/check-in).
 
-19. In [Focus Training](https://french-game-beryl.vercel.app/focus), try a French grammar set or listen for word meanings. Select **Show word · guided** for a text cue. In **Vocab Sprint**, start a two-minute round or choose 12 prompts without a timer. Inspecting a word pauses the clock.
+19. In [Focus Training](https://french-game-beryl.vercel.app/focus), try a French grammar set or listen for word meanings. Select **Show word · guided** for a text cue. In **Vocab Sprint**, start a two-minute round or choose 12 prompts without a timer. Inspecting a word pauses the clock immediately, even when the screen takes a moment to update.
 
 ## Why these activities?
 
