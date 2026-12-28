@@ -30,6 +30,13 @@
 - [x] P1 · Rehearse changing languages in the guide, preserving unfinished stories and playing every picture label after the installation updates offline.
 - [ ] P2 · Have educators and speakers check the age fit and register of each exchange, including regional variation.
 
+## French sound patterns · 28 December
+
+- [x] P1 · Correct the spelling groups in the playroom label *soleil*, related course words and the French lookup. Check exceptions and label spelling estimates.
+- [x] P1 · Let players compare endings in six recorded pairs. Include written and spoken sentence examples, spelling access without audio, keyboard controls and offline playback with the French pack.
+- [ ] P2 · Have independent French speakers review the sound groupings and isolated words in their accent. Check /ɛ/ and /e/ variants, silent letters and alternative readings.
+- [ ] P2 · Test whether learners hear the contrast in unfamiliar words spoken by another person after a delay. Keep this separate from interpreting a word in a sentence.
+
 ## Release
 - [x] P0 · Audit branch history and deployments, repair compilation, restore reviews, timers and routes, and separate unit and browser checks.
 - [x] P0 · Preserve previous collection progress, malformed saves, decks and local account data.

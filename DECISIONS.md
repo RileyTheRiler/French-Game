@@ -365,3 +365,9 @@ Keep the interpreter local and narrow. Treat greetings and arrangements as whole
 A caregiver may mark a word as understood, spoken or both. The [checks on the 12-month samples](docs/GROWTH.md#one-word-on-two-checklists) show that for every picture item here the reports of speaking are a subset of the reports of understanding. Using separate bars on the same scale lets readers see that overlap. Both counts include denominators. A picture opens the sample for one language at a time because the two checklists and groups of respondents differ.
 
 Keep this in the journal’s optional explanation of ages. Reuse the playroom images, speech and word inspector without calling the answer or progress functions. Later checklists report production for the noun. They cannot establish an age for asking a particular question. Leave those cross-sectional snapshots in the research notes. A line through the points would suggest we followed the same child.
+
+## Keep the last sound separate from the last letter
+
+A learner looking at the sun in the journal should see the same explanation after looking up *soleil*. Derive each final group from the inspector, skipping any silent ending. Keep the existing recordings, compare their word forms against a second dictionary and test the letter boundaries explicitly. The [reference comparison](docs/FRENCH_SOUNDS.md#why-soleil-ends-in-j) explains which of these checks a dictionary can support.
+
+Give listeners a chance to hear both words first. A **Show words** option works immediately with no audio. Revealing the words, replaying them or choosing an answer changes no proficiency estimate. The six pairs have a fixed order and a single synthetic voice. A player can remember a pair, and a speaker can pronounce the words differently. Use sentences to show why the distinction matters. In *Je travaille à la maison*, the subject provides a clue that is absent from the isolated word.
