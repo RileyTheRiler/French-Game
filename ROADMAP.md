@@ -1,5 +1,14 @@
 # Prioritized backlog
 
+## Other ways to say it · 28 December
+
+- [x] P1 · Show an accepted wording without silently substituting another sentence. Give 42 alternatives and their words audio, spelling help, and a short comparison after the turn.
+- [x] P1 · Make the changing market order and the promise to bring the kite string explicit in French and Spanish.
+- [x] P1 · Keep earlier chapters available to a player who started later. Announce a new stage only when the character actually moves.
+- [x] P1 · Rehearse interrupted plans and both audio downloads on an update. Check that the first French and Spanish requests still play offline.
+- [ ] P2 · Have educators and local speakers suggest their own replies before showing the examples. [Review age, register and meaning](docs/VALIDATION.md#reviewing-age-and-wording) separately.
+- [ ] P2 · Compare recognition of the two written alternatives with using the right wording for a new listener after a week.
+
 ## A first conversation · 28 December
 
 - [x] P1 · Write a [standalone brief](docs/CONCEPT.md), ask a separate AI to challenge it and record our response.

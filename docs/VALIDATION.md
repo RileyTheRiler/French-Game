@@ -63,6 +63,17 @@ For each language, divide the number of human-valid responses marked `accent` or
 
 Use a separate, unseen set when checking a revision. This process tests the [answer list](VOCABULARY.md). It cannot show whether learners will remember the words.
 
+### Reviewing age and wording
+
+Use a speaker who knows the local variety well and an educator familiar with development in that language. Review France French and Mexican Spanish separately. Use fictional examples. Avoid collecting personal stories or records about children. Decide on consent, storage and deletion before involving participants.
+
+1. Withhold the suggested answers. Give the reviewer the setting, speaker and task. Ask for the shortest natural way they might respond and one alternative. Record when the English cue dictates an awkward response, too little context is given or several people might be speaking.
+2. Show what the game asks the player to understand, select, build and use from memory. Ask reviewers to assess the **role in the story**. Does the example sound plausible for this character with this listener? Could it work as a repeated routine? Is it best kept as the other speaker’s model? Consider vocabulary, grammar, register, dialect and the opportunity to ask for help separately. An adult can use simpler language and a child more complex language.
+3. Show the alternatives. Does the explanation fit both forms? When does the wording shift emphasis, politeness or meaning? Ask for a context where the difference matters. Try the unseen replies against the game after the reviewers have made their initial judgements. Count acceptable replies the game failed to recognise separately from accepted replies that conflict with the prompt.
+4. Ask each reviewer for one concrete edit. Preserve disagreements about regional usage. Check a proposed age claim against independent data for that construction, variety and mode of communication. If only a word count or a handful of judgements is available, report that limitation. Avoid turning a fictional sequence into a developmental norm.
+
+A separate learner test could compare hearing one model with hearing two forms and a note, keeping practice time constant. A week later, change the object, the listener and what they already know. Does the learner make the request clear, for example by naming the object when a pronoun would be ambiguous? Judge the communicative outcome before checking whether a particular form appeared.
+
 ## 3. Test a learning claim
 
 Start with **one** question. Does adapting a familiar request in a new message help a person make a different request a week later? The game currently records a form match and whether the activity was finished. Neither provides that answer.

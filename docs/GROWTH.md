@@ -24,6 +24,14 @@ Both stories follow the ball from a picture through a request to a question. Lis
 
 The journal uses completed turns and recognised objects to assemble these examples. An advanced starting point never fills in a backstory. The first examples can appear without the later ones. Their comparison note stays hidden until the player meets each example. Replaying a model provides another chance to compare and remember. It adds no points or evidence to a skill estimate.
 
+### Two ways to ask for the same thing
+
+Suppose you type *Yo quiero agua* at the end of **My turn**. The story accepts the request. You can compare the recording of *Yo quiero agua.* with *Quiero agua.* The verb ending already identifies the speaker. Including *yo* can give that person extra emphasis. In French the child might say *Moi, je veux la pomme.* The extra *moi* highlights the speaker. The sentence still has its subject *je*.
+
+Across the story, 33 turns offer one or two such comparisons. When the wording matches a known alternative, the first recording follows that wording. The spelling follows the course’s punctuation. The second version is the one the story would have shown after the tile exercise. If you use the story version, **Another way to say it** or **Other ways to say it** lets you explore the alternatives. In the journal, open **Look back** for a turn you’ve completed. The examples there are the same for everyone.
+
+The 42 alternatives are examples for the learner. A longer form such as *De l’eau !* illustrates a related request. It does not show that children in the 12–18 month group regularly say that phrase. The task asks for *Eau !* and accepts the expanded response too. An exact match cannot tell whether a person chose a pronoun for emphasis or copied a familiar sequence. Other natural forms may still prompt a retry. The [validation notes](VALIDATION.md#reviewing-age-and-wording) suggest how to check for these mistakes.
+
 ## What the observations support
 
 We examined reports on the **French (French)** and **Spanish (Mexican)** adaptations in [Wordbank](https://langcog.github.io/wordbank-datapage/trajectories.html). Each language has its own inventory. We used the language and form on each report, with all eligible reports for the named item and month. We counted valid responses separately for each question. We did not smooth the counts or infer a birthday from a percentile.

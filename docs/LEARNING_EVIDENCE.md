@@ -41,6 +41,8 @@ The instructional models also need checking. We compared [French word forms](FRE
 
 The [translation review](VALIDATION.md#vocabulary-review) provides a way to count two kinds of error. A natural reply can be missing from the list. An accepted response can also have the wrong meaning in context. The checks against known examples cannot estimate either rate for unfamiliar replies.
 
+The [wording comparison](GROWTH.md#two-ways-to-ask-for-the-same-thing) is one application of focused instruction. A player first attempts a message, then can compare two ways to express it. A correct request warrants an acknowledgement, even when the lesson models a different form. The evidence on corrective feedback is about responses to errors. It cannot establish that comparing two successful requests works. The [age and wording review](VALIDATION.md#reviewing-age-and-wording) separates the plausibility of the lines from the test of learning.
+
 ## How to read an activity result
 
 | Activity | What the learner actually does | What to try next |

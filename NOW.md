@@ -2,6 +2,8 @@
 
 [Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
 
+To compare two ways to ask for a drink, choose French, find five things in the playroom and open **First words** at the bakery. In the last turn, try *De l’eau !* You can hear it alongside *Eau !* and select the letters that go with each sound. In Spanish, try *Yo quiero agua* at the end of **My turn** and listen for the extra word. Open [Look back in the journal](https://french-game-beryl.vercel.app/grow) after either scene. Try any covered turn with **Another way to say it**.
+
 To start with a conversation at any age, open [Lina’s picnic](https://french-game-beryl.vercel.app/picnic). Ask what time the bus leaves. In Spanish, try *En el mercado.* Wait for the question, then give a time. In French, try *À quatre heures.* Give the place when Lina asks. Both endings lead to another person who needs your help.
 
 To try a correction, send *Je t’attends à la bibliothèque à quatre heures.* After confirming, Sam asks whether to come at five. Try *Non, pas à cinq heures, à quatre heures !* In Spanish, try *Nos juntamos en el mercado a las cinco.* When Sam offers a ride, correct the pickup place with *En el mercado, no en la biblioteca.* An unrecognised message may be valid. Rephrasing and phrase help remain available.

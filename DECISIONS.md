@@ -371,3 +371,13 @@ Keep this in the journal’s optional explanation of ages. Reuse the playroom im
 A learner looking at the sun in the journal should see the same explanation after looking up *soleil*. Derive each final group from the inspector, skipping any silent ending. Keep the existing recordings, compare their word forms against a second dictionary and test the letter boundaries explicitly. The [reference comparison](docs/FRENCH_SOUNDS.md#why-soleil-ends-in-j) explains which of these checks a dictionary can support.
 
 Give listeners a chance to hear both words first. A **Show words** option works immediately with no audio. Revealing the words, replaying them or choosing an answer changes no proficiency estimate. The six pairs have a fixed order and a single synthetic voice. A player can remember a pair, and a speaker can pronounce the words differently. Use sentences to show why the distinction matters. In *Je travaille à la maison*, the subject provides a clue that is absent from the isolated word.
+
+## Give a valid alternative its own voice
+
+In the red kite story, entering *Yo quiero agua* used to bring up *Quiero agua.* under **Your line**. The first request had succeeded, but the feedback made the extra pronoun look like an error. When a recognised alternative matches, display that authored form and explain the choice. Offer the other versions after the learner’s attempt. A model can be played with the device disconnected.
+
+Use the same [table](src/learning/growth/wordings.js) for matching, examples, comparison notes and audio. Keep only the matching entry in the open turn. Discard the draft and retain the existing record format. A later review shows the whole set for that turn. It says nothing about which form the player chose. This distinguishes a limited answer key from the ability to communicate freely.
+
+A first visit to an earlier chapter can record a new story turn. A replay of a completed scene cannot overwrite the first attempt. The entry stage determines whether the chapter was in the past. This matters when comparing how one word changed after a starting check. The story gives the character a history only as the player encounters it.
+
+Append new audio after existing speech batches. A spelling exercise can reuse words from later lessons, so keep the initial example order stable. Correct the specific speaker’s timing in the renderer. The learner-facing word analysis stays independent of those adjustments.

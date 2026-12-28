@@ -309,3 +309,9 @@
 - Corrected the letter groups for /j/ in *soleil*, *bouteille*, *travaille* and related words. Extended French lookups and comparison words. Preserved the pronunciations used by existing audio.
 
 - Added **Same last sound?** to French [Letters & sounds](https://french-game-beryl.vercel.app/sounds). Six pairs and seven sentence examples connect what you hear to what you read. Select a word for its full breakdown or reveal both spellings immediately. This activity leaves the language profiles alone.
+
+## 28 December 2026 · Other ways to say it
+
+- The red kite story now acknowledges 42 existing alternatives in 33 turns. Hear the wording you chose, compare it with the story model and look up any word. **Look back** offers the same comparisons without storing which reply you used.
+- The story now explains the shortage of pears and Lina actually promises to bring the string before you report it. A later starting place no longer earns a duplicate “New stage” announcement while visiting an earlier scene.
+- Added 51 recordings and replaced five. The directions keep the final consonant silent in *pont et*. Compare a Spanish tap in *coro* with the trill in *corro*. To take all the updated recordings offline, choose **Save audio** in Sounds in each language. Earlier progress stays on the device.
