@@ -273,3 +273,9 @@
 
 - Added 12 offline [vocabulary review sheets](docs/VALIDATION.md#vocabulary-review) and a separate key. The sheets use the same article cues as the game.
 - Added a local comparison with the course’s answer checker. The report lists counts and item codes and keeps submitted translations out of the output. No responses have been collected.
+
+## 28 December · Spanish sounds on a train trip
+
+- Added **A day by the river** to Spanish [Letters & sounds](https://french-game-beryl.vercel.app/sounds). Tap the word or its syllables to compare *vía* with *viaje*, *río* with *barrio* and *día* with *diez*. Listen for directions and check the meaning at each stop.
+- Revised 311 Spanish synthetic recordings and included six new dialogue lines and one new individual word. Save the updated Spanish audio again before a trip offline.
+- Added separate word and dialogue forms to the [listening review](docs/VALIDATION.md). The release test compares the exact audio played for the six words and three replies with the packaged recordings.

@@ -313,3 +313,9 @@ Separate producing a reply from judging it. Use one term from each situation on 
 Record human decisions before running the course matcher. Separate genuinely incorrect replies, differences only in spelling marks, uncertainty, missing judgments and unanswered prompts. Keep the denominators for false acceptance and false rejection separate. A local summary can identify cases to review. It cannot supply an expert’s judgment or estimate retention.
 
 Preserve prior attempts when updating the list. A record that identifies a miss cannot tell us whether the old answer was a newly accepted translation. Rewriting history from that record alone would be a guess.
+
+## Spanish vowels in context
+
+Treat the written word, broad IPA, synthesiser input and recording as four separate things to check. The Spanish recording of *desafío* could suggest a consonant between the final vowels even with the desired IPA in the inspector. Use a voice-specific input adjustment and a fresh cache version. Keep full words, spoken turns, glosses and the syllable examples together in [one data file](src/learning/data/spanishVowels.js).
+
+In [A day by the river](docs/SPEECH.md#spanish-vowels-on-a-day-trip) the learner has a practical reason to listen at each stop. The short route, colours and illustration are design choices. Keep written support, word inspection and the English check available. Any of them could supply the answer, so the trip gives no listening grade, growth, XP or scheduled reviews. An independent listening review uses different forms for the isolated words and the contextual examples. The previous version’s local audio can be replaced with **Save audio** while preserving both learner records.

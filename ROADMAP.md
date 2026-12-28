@@ -76,6 +76,8 @@
 - [x] P1 · Recognize more valid translations, offer ungraded comparisons and play the form the learner used. Show usage notes after answering.
 - [x] P1 · Verify that a slower replay starts at the beginning with exactly one audible recording. Check both spellings in the revised French feedback.
 - [x] P1 · Supply independent translation review sheets for every vocabulary card. Compare human judgments with the same matching function used in practice.
+- [x] P1 · Separate stressed Spanish vowels from glides in the sound guide and synthetic examples. Test individual words, practical dialogue, offline audio updates and exact production playback.
+- [ ] P2 · Ask independent listeners to transcribe Spanish forms 4 and 5, flag any intrusive consonants separately and test the contrast with a new speaker and new words.
 - [ ] P2 · Review fresh translations with independent speakers. Count rejected valid answers and accepted changes in meaning separately by language and by prompt.
 - [ ] P2 · Independently review French vowel contrasts, regional variants and forms missing from the dictionary. Start with the 19 other differences and 94 unlisted forms without punctuation.
 - [ ] P2 · Ask Spanish-speaking editors to review the 78 forms missing from the reference, starting with personal names, place names and borrowed words.

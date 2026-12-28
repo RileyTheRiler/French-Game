@@ -6,7 +6,7 @@ The offline app includes the eight first-word prompts, 24 listening passages and
 
 The French collection also offers per-topic downloads. In [Study](https://french-game-beryl.vercel.app/study-session), select a specific topic and choose **Download for offline use**. Each of the 14 topics includes headwords, example sentences, words in the inspector and linked pronunciations where applicable. A topic download extracts only those clips from the source packs. Removing it leaves progress, starter packs, other topics and any separately cached full audio intact. Replacement clips must all arrive before an older topic is retired.
 
-The catalog includes 7,170 French and 4,465 Spanish clip entries, including the 56 French and 49 Spanish contrast prompts with a second voice. Both languages have audio for the workplace terms, email phrases and meeting turns. These include the residents’ festival invitations, sample replies, accepted alternatives and follow-ups, plus complete grammar examples, corrections and reply models. In the French subjunctive lesson, compare *qu’ils parlent* and *qu’ils aient*. The second phrase has a /z/ at the word boundary. A learner’s draft is never synthesized for these packs. On [Sounds](https://french-game-beryl.vercel.app/sounds), open French and compare the last consonant of *dix* alone, before a consonant in *dix minutes* and before a vowel in *dix heures*. The letter stays the same while the realization changes from /s/ to silence to /z/. Compare *plus tôt* (silent), *À plus !* (/s/) and *plus utile* (/z/ here). The course marks a specific reading in these phrases. Meaning, register and the following word matter, so the app does not reduce every use of *plus* to a rule about the next letter. **Word alone** plays the dictionary form when the passage uses a linked or contextual pronunciation.
+The catalog includes 7,170 French and 4,472 Spanish clip entries, including the 56 French and 49 Spanish contrast prompts with a second voice. Both languages have audio for the workplace terms, email phrases and meeting turns. These include the residents’ festival invitations, sample replies, accepted alternatives and follow-ups, plus complete grammar examples, corrections and reply models. In the French subjunctive lesson, compare *qu’ils parlent* and *qu’ils aient*. The second phrase has a /z/ at the word boundary. A learner’s draft is never synthesized for these packs. On [Sounds](https://french-game-beryl.vercel.app/sounds), open French and compare the last consonant of *dix* alone, before a consonant in *dix minutes* and before a vowel in *dix heures*. The letter stays the same while the realization changes from /s/ to silence to /z/. Compare *plus tôt* (silent), *À plus !* (/s/) and *plus utile* (/z/ here). The course marks a specific reading in these phrases. Meaning, register and the following word matter, so the app does not reduce every use of *plus* to a rule about the next letter. **Word alone** plays the dictionary form when the passage uses a linked or contextual pronunciation.
 
 Festival relay includes recordings for both languages at each stop. The French examples connect *grand écran* with /t/ and *bien accordé* with /n/. Compare *six places* with the end of *une table pour six*. In *prêts à*, the chosen speaker makes an optional link. Different speakers or registers may omit it.
 
@@ -91,6 +91,22 @@ The check uses words in the course speech catalog. It flags missing entries sepa
 
 For example, *invitar* can have an m-like nasal before the sound written v. The panel groups this as the phoneme /n/. An s can sound voiced in *desde*. The inspector also shows two stresses in *prácticamente* where this list marks one. Inspect variants and listen to the actual model before making a change. The [listening protocol](VALIDATION.md) covers separate checks by proficient listeners.
 
+## Spanish vowels on a day trip
+
+Select Spanish on [Letters & sounds](https://french-game-beryl.vercel.app/sounds). In **A day by the river**, hear each word alone, then listen for a track number, a direction and a time. Tap a word or its syllables to match the letters to sounds. The dots show how to divide these six words in the model reading. A glide can occur inside a two-syllable word such as *viaje*. Counting the syllables in the whole word would miss the distinction.
+
+| Stop | Stressed vowel followed by a separate vowel | Glide into the next vowel | Corresponding entries in the Mexican list |
+| --- | --- | --- | --- |
+| Station | *ví·a* /ˈbia/ | *via·je* /ˈbjaxe/ | /ˈbia/ and /bjaxe/ |
+| Town | *rí·o* /ˈrio/ | *ba·rrio* /ˈbarjo/ | /ˈrio/ and /barjo/ |
+| River | *dí·a* /ˈdia/ | *diez* /djes/ | /ˈdia/ and /djes/ |
+
+All six entries were checked with the pinned file above. The source leaves the regular stress of *viaje* and *barrio* unmarked. The app marks it explicitly. Here /j/ is the glide in English *yes*, independent of the Spanish spelling **j** in *viaje*, which represents /x/ in this reading. These examples illustrate a pattern. Rate, speaker and word can affect the realisation of other vowel sequences.
+
+The first Spanish voice sometimes inserted a d-like sound between vowels in *desafío* and *boletería*, even though both the inspector and the dictionary showed two vowels. The same voice blurred the glide after some consonants in *barrio* and *abrieron*. [The synthesis adjustment](../scripts/spanish_reading.py) removes an extra marker in the affected stressed sequences, keeps the glide in others and changes a few isolated takes. Repeated input symbols can adjust timing in this specific model. They never enter the learner’s transcription. Run `python3 -m unittest scripts.test_spanish_reading` without voice dependencies to check these input changes.
+
+The [practice data](../src/learning/data/spanishVowels.js) and [listening review](VALIDATION.md) share the exact six recordings in context. The dialogue includes written support and optional English. Understanding it could depend on reading. Use separate listeners and fresh speech to investigate intelligibility and transfer.
+
 ## Refreshing audio after course edits
 
 Routine builds use the checked-in audio. To update the catalog, set `VOICES` to a directory outside the repository holding the extracted model folders, each with its matching `.onnx` and `.onnx.json` files. Use a separate Python 3.12 environment with piper-tts 1.3.0, onnx 1.19.1, onnxruntime 1.32.0, NumPy 2.5.5, ml_dtypes 0.5.4, lameenc 1.9.0 and miniaudio 1.61. From the repository root, run the following.
@@ -110,6 +126,6 @@ npm run build
 npm run test:offline
 ```
 
-The renderer caches takes by source string and voice version under `$VOICES/clips`. Use a new cache when changing a model or generation settings. Invalidate affected takes if you alter an override in `scripts/course_voice.py`. The neural generator can vary between renders. Confirm the catalog and generated pack filenames agree, review unexpected durations, listen to any changed content, and retire superseded files only after validating new packs. Keep the first 80 entries in each catalog reserved for the starter material.
+The renderer caches takes by source string and voice version under `$VOICES/clips`. Use a new cache when changing a model or generation settings. Invalidate affected takes if you alter an override in `scripts/course_voice.py` or `scripts/spanish_reading.py`. The neural generator can vary between renders. Confirm the catalog and generated pack filenames agree, review unexpected durations, listen to any changed content, and retire superseded files only after validating new packs. Keep the first 80 entries in each catalog reserved for the starter material.
 
 Decoded duration and non-silence checks guard against corrupt files. They cannot verify articulation, prosody or word sense. The IPA teaching model and a synthetic speaker may differ, especially on homographs, e caduc, liaison, proper names and loanwords.

@@ -46,6 +46,8 @@ In [The Paper Bird](https://french-game-beryl.vercel.app/story/A1), try the brid
 
 25. Open [Word recall](https://french-game-beryl.vercel.app/practice/recall). Include the article if requested. After answering, look for **Also accepted** to hear another term. If you have a different translation in mind, type it and choose **Compare without scoring** before you check. See [which answers count](docs/VOCABULARY.md).
 
+26. Pick **Spanish** on [Letters & sounds](https://french-game-beryl.vercel.app/sounds) and find **A day by the river**. Tap *ví·a* and *via·je* to see where the i changes sound. Play the replies at **Station**, **Town** and **River**. Try giving the track number, direction and time before choosing **Check in English**.
+
 ## Why these activities?
 
 Open [How practice works](https://french-game-beryl.vercel.app/evidence) from Progress or Practice. Pick a level, try a mission and adapt it in a message. Expand a question to see the research, the limits and an activity to try. The [full review](docs/LEARNING_EVIDENCE.md) includes a proposed comparison with independent, delayed communication tasks. No controlled learning study has been run on this game. The [validation guide](docs/VALIDATION.md) describes how to prepare the offline listening review and check future claims.
