@@ -478,6 +478,18 @@ test('use a spelling cue in Focus and try the untimed vocabulary round',async({p
 });
 
 test('compare two voices, inspect a word and repeat it slowly',async({page})=>{
+    await page.addInitScript(()=>{
+        window.clipRates=[];
+        const play=HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play=async function() {
+            await play.call(this);
+            if(!this.src.startsWith('blob:')) return;
+            window.clipRates.push(this.playbackRate);
+            if(this.playbackRate<.8) {
+                this.addEventListener('ended',()=>{window.slowFinished=true;},{once:true});
+            }
+        };
+    });
     await page.goto('/sounds/practice?focus=s_z&voices=mixed');
     await expect(page.locator('.contrast-speakers')).toContainText('Voice B');
     await press(button(page,'Hear the word'));
@@ -488,9 +500,14 @@ test('compare two voices, inspect a word and repeat it slowly',async({page})=>{
     await press(button(page,'Voice A'));
     await expect(button(page,'Voice A')).toHaveAttribute('aria-pressed','true');
     await press(button(page,'Slowly'));
+    await expect.poll(()=>page.evaluate(()=>window.slowFinished)).toBe(true);
+    const rates=await page.evaluate(()=>window.clipRates);
+    expect(rates.slice(0,2)).toEqual([1,1]);
+    expect(rates[2]).toBeCloseTo(.62/.92,2);
     await press(page.locator('.contrast-answer [data-pronounce]'));
     const panel=page.getByRole('dialog');
     await press(button(panel,'Second voice'));
+    await expect.poll(()=>page.evaluate(()=>window.clipRates[3])).toBe(1);
     await expect(panel.locator('.sound-heading strong')).toBeVisible();
     await fits(page);
 });

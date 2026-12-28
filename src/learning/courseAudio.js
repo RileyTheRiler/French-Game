@@ -42,22 +42,40 @@ export async function storeSpeech(lang, progress, signal) {
 // A timed game must not charge for listening, including via the word inspector.
 export const hasActiveExample = () => Boolean(active);
 
+function releaseClip(take) {
+    if (take.audio) {
+        take.audio.onended = null;
+        take.audio.pause();
+        take.audio.removeAttribute('src');
+        take.audio = null;
+    }
+    if (take.url) URL.revokeObjectURL(take.url);
+    take.url = null;
+}
+
 export function stopExample() {
     const prior = active;
     active = undefined;
-    prior?.onStop?.();
-    if (prior?.audio) {
-        prior.audio.pause();
-        prior.audio.removeAttribute('src');
-        prior.audio.load();
+    if (prior) {
+        releaseClip(prior);
+        prior.onStop?.();
     }
-    if (prior?.url) URL.revokeObjectURL(prior.url);
     window.speechSynthesis?.cancel();
 }
 
 export async function playExample(text, lang, { rate=0.92, offlineOnly=false, secondVoice=false, pitch, onStart, onError, onEnd, onStop } = {}) {
+    const take = {text,lang,secondVoice,offlineOnly,onStop};
+    const prior = active;
+    // A speed change on a playing recording needs only a rewind. Transfer
+    // ownership before stopping the previous request. Never share a pending
+    // play promise, a device voice or another speaker's recording.
+    if (prior?.started && prior.audio && !prior.audio.ended && !prior.audio.error &&
+        prior.text===text && prior.lang===lang && prior.secondVoice===secondVoice && prior.offlineOnly===offlineOnly) {
+        take.audio = prior.audio;
+        take.url = prior.url;
+        prior.audio = prior.url = null;
+    }
     stopExample();
-    const take = {onStop};
     active = take;
     const fail = event => {
         if (active !== take) return;
@@ -77,23 +95,30 @@ export async function playExample(text, lang, { rate=0.92, offlineOnly=false, se
         onEnd?.();
     };
     try {
-        const { clips, files } = await manifest(lang,secondVoice);
-        const key = text.normalize('NFC').trim().toLowerCase();
-        if (!Object.hasOwn(clips,key)) throw new Error('Unlisted word');
-        const [number, from, size] = clips[key];
-        const clip = await readClip(files[number],from,size,offlineOnly);
-        if (active !== take) return;
-        take.url = URL.createObjectURL(clip);
-        const player = take.audio = new Audio(take.url);
+        if (take.audio) {
+            take.audio.currentTime = 0;
+        } else {
+            const { clips, files } = await manifest(lang,secondVoice);
+            if (active !== take) return;
+            const key = text.normalize('NFC').trim().toLowerCase();
+            if (!Object.hasOwn(clips,key)) throw new Error('Unlisted word');
+            const [number, from, size] = clips[key];
+            const clip = await readClip(files[number],from,size,offlineOnly);
+            if (active !== take) return;
+            take.url = URL.createObjectURL(clip);
+            take.audio = new Audio(take.url);
+        }
+        const player = take.audio;
         player.playbackRate = Math.max(.5,Math.min(1.5,rate/.92));
         player.preservesPitch = true;
         player.onended = end;
         await player.play();
+        if (active !== take) return;
+        take.started = true;
         start(secondVoice?'B':'A');
     } catch {
         if (active !== take) return;
-        if (take.url) URL.revokeObjectURL(take.url);
-        take.url = null;
+        releaseClip(take);
         // A device voice cannot stand in for a specific second speaker.
         if (secondVoice) return fail();
         // A new word or an uncached clip can still use the device voice.

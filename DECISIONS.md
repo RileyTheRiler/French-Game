@@ -279,3 +279,9 @@ A learner answering an advanced reading needed to tab past every word of the que
 Use a [toolbar with a single tab stop](https://www.w3.org/WAI/ARIA/apg/patterns/toolbar/) for a series of independently inspectable words. Every button keeps its spelling and can be focused programmatically. The toolbar’s name is the spoken sentence, since a generic label can also become the accessible name of a surrounding heading. Use ordinary buttons for single words. Within an existing choice, word spans cannot steal focus or submit an answer. The separate inspection switch remains available.
 
 An early floating shortcut reminder obscured parts of a passage. The in-flow version collapsed on blur and shifted a button 60 pixels between mouse press and release on a narrow phone layout. Keep the guide visible once keyboard focus has entered that phrase. It disappears when the phrase changes. Its labels are outside the copied passage text.
+
+## Replaying a recording
+
+An intermittent WebKit failure occurred during the transition from **Slowly** to the sound panel. The browser closed before a second tap could complete. The hosted trace did not identify a native cause. The local browser download was blocked by the cloud network. Our Chromium trace showed one unnecessary teardown and a second load of the same word and speaker on every immediate speed change.
+
+Transfer a started recording to the next request only when its parameters match. Rewind, update speed and replace its completion handler. Older callbacks must not advance a turn. Release detached players without issuing another load. Continue testing interruptions as well as an uninterrupted slow recording. A passing run on a hosted engine cannot establish reliability on every iPhone.
