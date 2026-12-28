@@ -195,6 +195,8 @@ FR_SINGLE = {
 # examples. Limit these readings to their actual context. The same sound
 # sequences can represent required links in other phrases.
 GRAMMAR_READINGS = {
+    # Give the stop after saute enough time to be audible in this voice.
+    "je saute parce qu’il y a de l’eau.": [("sˈot paʁs", "sˈot ppaʁs")],
     "je vais écrire un message avec le nom du téléphone utilisé.": [("vˈɛz ekʁ", "vˈɛ ekʁ")],
     "qu'est-ce que tu fais aujourd'hui ?": [("fˈɛz oʒuʁ", "fˈɛ oʒuʁ")],
     "retrouvons-nous à l’entrée du parc à sept heures.": [("nuz a lɑ̃", "nu a lɑ̃")],

@@ -32,13 +32,26 @@ class SpanishReading(unittest.TestCase):
                 self.assertReading(text, source, expected, True)
 
     def test_connected_speech_keeps_word_boundaries_and_sentence_endings(self):
-        self.assertReading("mi amiga", "miʲ amˈiɣa", "miʲ amˈiɣa")
-        self.assertReading("Aprendí a delegar.", "ˌapɾendˈiʲ a ðˌeleɣˈaɾ.", "ˌapɾendˈiʲ a ðˌeleɣˈaɾ.")
-        self.assertReading("el barrio y el río", "el βˈariʲo iʲ el rˈiʲo", "el βˈaɾrjo iʲ el rˈio")
+        self.assertReading("mi amiga", "miʲ amˈiɣa", "mi amˈiɣa")
+        self.assertReading("Aprendí a delegar.", "ˌapɾendˈiʲ a ðˌeleɣˈaɾ.", "ˌapɾendˈi a ðˌeleɣˈaɾ.")
+        self.assertReading("el barrio y el río", "el βˈariʲo iʲ el rˈiʲo", "el βˈaɾrjo i el rˈio")
         self.assertReading("¡Buenos días!", "bwˈenos dˈiʲas!", "bwˈenos dˈias!")
         self.assertReading("Todavía es de día.", "tˌoðaβˈiʲa es ðe ðˈiʲa.", "tˌoðaβˈia es ðe ðˈia.")
 
+    def test_primary_voice_no_intrusive_stop_between_words(self):
+        for text, source, expected in [
+            ("¡Mi osito!", "miʲ osˈito!", "mi osˈito!"),
+            ("¡Aquí está!", "akˈiʲ estˈa!", "akˈi estˈa!"),
+            ("Y este es mi hermano.", "iʲ ˈeste ˈes miʲ eɾmˈano.", "i ˈeste ˈes mi eɾmˈano."),
+        ]:
+            with self.subTest(line=text):
+                self.assertReading(text, source, expected)
+                self.assertEqual(spanish_reading(text, list(source), primary=False), (list(source), False))
+
     def test_timing_adjustments_are_local_to_the_word_and_speaker(self):
+        self.assertReading("Una manzana y un bolillo, por favor.",
+                           "ˈuna mansˈana iʲ ˈum bolˈijjo, poɾ faβˈoɾ.",
+                           "ˈuna mansˈana i ˈum bolˈijjo, poɾ faβˈoɾ.", True)
         self.assertReading("doctor", "doktˈoɾ", "dokktˈoɾ.", True)
         self.assertReading("la doctora", "la ðoktˈoɾa", "la ðoktˈoɾa")
         self.assertReading("una litote", "ˈuna litˈote", "ˈuna litˈote")

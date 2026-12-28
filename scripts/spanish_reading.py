@@ -24,7 +24,8 @@ ISOLATED = {
     "propugnar": ("pɾˌopuɡnˈaɾ", "pɾˌopuɡɡnˈaɾ"),
     "intercambiar": ("ˌinteɾkambjˈaɾ", "ˌinteɾɾkambjˈaɾ"),
 }
-LONG_CUE = {"criterio", "habilidad"} | ISOLATED.keys()
+# In the bakery order a longer carrier also keeps Una clear at the onset.
+LONG_CUE = {"criterio", "habilidad", "una manzana y un bolillo, por favor."} | ISOLATED.keys()
 
 
 def spanish_reading(text, phonemes, primary):
@@ -40,6 +41,12 @@ def spanish_reading(text, phonemes, primary):
     # Preserve both vowels and their stress, as in vía and desafío.
     if WRITTEN_HIATUS.search(text):
         value = HIATUS.sub("ˈi", value)
+
+    # A final i can have the same marker before the first vowel of
+    # another word. The primary voice inserts a stop in mi osito and
+    # aquí está. Keep the two words, stress and vowels, dropping just
+    # the marker. Never change i to the glide in the following rule.
+    value = value.replace("iʲ ", "i ")
 
     # In barrio, cliente and abrieron, i is a glide. The same spelling
     # adjustment would be wrong across a word boundary, as in mi amiga.
