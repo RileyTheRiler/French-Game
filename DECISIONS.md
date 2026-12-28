@@ -305,3 +305,11 @@ Offer an explicit ungraded comparison while typing. A learner may want to check 
 ## 2026-12-28 · Verify the sound a learner requests
 
 A test of slower listening assumed each call to play had a separate paused predecessor. Rewinding an active recording reuses the same player. Check the starting position, requested rate, playback progress, number of audible sources and cleanup on navigation. Check the pronunciation panel within the spelling note when the same spelling also appears in the answer.
+
+## 2026-12-28 · Evaluate unfamiliar translations separately
+
+Separate producing a reply from judging it. Use one term from each situation on a form and cover both single-answer and multiple-answer cards. Give raters the English prompt and the same article instruction as in the game. Keep model answers out of the forms and keep learner data out of the tool.
+
+Record human decisions before running the course matcher. Separate genuinely incorrect replies, differences only in spelling marks, uncertainty, missing judgments and unanswered prompts. Keep the denominators for false acceptance and false rejection separate. A local summary can identify cases to review. It cannot supply an expert’s judgment or estimate retention.
+
+Preserve prior attempts when updating the list. A record that identifies a miss cannot tell us whether the old answer was a newly accepted translation. Rewriting history from that record alone would be a guess.

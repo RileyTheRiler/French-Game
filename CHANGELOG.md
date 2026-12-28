@@ -268,3 +268,8 @@
 - After answering, listen to the wording you used and expand **Also accepted** to hear another option. Thirteen cards explain a distinction, including the difference between a right turn and going straight. Tap the examples to compare their sounds.
 - Added 132 recordings, arranged the Spanish accent keys in two rows on narrow screens and published the [word choices and dictionary checks](docs/VOCABULARY.md).
 - Updated playback tests to check that a slower replay rewinds and only one recording plays, including when a browser reuses a player.
+
+## 28 December 2026 · Independent translation review
+
+- Added 12 offline [vocabulary review sheets](docs/VALIDATION.md#vocabulary-review) and a separate key. The sheets use the same article cues as the game.
+- Added a local comparison with the course’s answer checker. The report lists counts and item codes and keeps submitted translations out of the output. No responses have been collected.

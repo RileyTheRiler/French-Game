@@ -35,6 +35,8 @@ The evidence below comes from different kinds of work. A synthesis of controlled
 
 The instructional models also need checking. We compared [French word forms](FRENCH_SOUNDS.md) and [Spanish stress](SPEECH.md#checking-spanish-word-stress) with reference dictionaries. That found particular errors. Whether independent listeners can identify the intended sound, and whether learners can hear it in an unfamiliar word, are [separate questions](VALIDATION.md).
 
+The [translation review](VALIDATION.md#vocabulary-review) provides a way to count two kinds of error. A natural reply can be missing from the list. An accepted response can also have the wrong meaning in context. The checks against known examples cannot estimate either rate for unfamiliar replies.
+
 ## How to read an activity result
 
 | Activity | What the learner actually does | What to try next |

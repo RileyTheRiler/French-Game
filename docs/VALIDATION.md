@@ -46,6 +46,19 @@ Use the following examples to align reviewers before looking at unfamiliar items
 | “Your ticket” in Spanish | Accept *tu boleto* or *tu entrada* in an open request | An exact phrase list can miss a good synonym. A one-word gap with the noun already given has a narrower goal. |
 | A question about when a show begins | Accept *Quisiera saber cuándo empieza la función.* | The indirect question keeps an accent despite the absence of question marks. |
 
+### Vocabulary review
+
+Run `npm run review:vocabulary` with Node 20 or newer. The new `vocabulary-review-` folder contains six French and six Spanish UTF-8 TSV files, plus a separate coordinator key. Each sheet samples one word from each of 24 situations. Together the sheets cover 144 cards per language, including cards with only one accepted form. The situation, English cue and article instruction come from the lesson. The file contains no audio or model-answer columns.
+
+1. Choose the languages, varieties, participant pool, number of independent responses per item and decision rules in advance. Use the same consent and privacy safeguards as in the study below. Keep the key and checkout with the coordinator. Keep reviewer files local and out of version control.
+2. Give the respondent one sheet in a language they know well. Ask them to fill only `reply` with the first natural answer they would give. Leave skipped items blank. Allow up to 320 characters on one line. Keep all original rows, columns and tabs. Treat cells as plain text, including when opening a returned sheet.
+3. Give copies with the responses to independent proficient raters who do not know the app’s decisions. Have each use `judgment` to mark `valid`, `invalid` or `uncertain` for the requested meaning, article and spelling. Decide beforehand how to handle regional alternatives. Record disagreements, preserve the original ratings and use one adjudicated copy per respondent. Do not treat two judgments of the same reply as two responses.
+4. After the judgments are fixed, run `npm run review:vocabulary -- --check path/to/completed.tsv` from the same checkout. Pass additional completed sheet paths for a combined table. The version covers the prompts, accepted forms and matching code. The utility checks these against the current course, then prints counts and disagreement codes. It does not print replies or write a profile.
+
+For each language, divide the number of human-valid responses marked `accent` or `different` by all human-valid responses to estimate false rejections in that sample. Divide human-invalid responses accepted by all human-invalid responses to estimate false acceptances. A zero denominator gives no estimate. Report the counts, uncertainty and number of distinct raters and items. Keep uncertain judgments, missing ratings and skipped prompts separate. Review each disagreement in context. A set of natural replies may contain few invalid cases. Deliberate errors can probe a rule separately, but pooling them with spontaneous replies would change what the numbers mean.
+
+Use a separate, unseen set when checking a revision. This process tests the [answer list](VOCABULARY.md). It cannot show whether learners will remember the words.
+
 ## 3. Test a learning claim
 
 Start with **one** question. Does adapting a familiar request in a new message help a person make a different request a week later? The game currently records a form match and whether the activity was finished. Neither provides that answer.
