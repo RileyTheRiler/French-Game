@@ -11,8 +11,8 @@ import { checkAnswer } from '../spelling/forms';
 import { growth, recordScene, shuffle, stages } from '../model';
 import { stopExample } from '../courseAudio';
 import { canVisitScene, characterAt, findScene, sceneCount, stageScenes, turnsPerScene } from './steps';
-import { growthScene } from './content';
-import Journal, {Example, NextStop} from './Journal';
+import { growthScene, matchedWording } from './content';
+import Journal, {Example, ModelLine, NextStop} from './Journal';
 import Playground from './Playground';
 import Postcard from './Postcard';
 import '../session.css';
@@ -87,7 +87,7 @@ function AfterScene({scene,replay}) {
     </div>;
 }
 
-function Feedback({turn,story,scene,advance,replay,last}) {
+function Feedback({turn,story,scene,advance,replay,last,matched}) {
     const voice=useVoiceRecorder();
     const busy=['saving','requesting','recording'].includes(voice.status);
     const heading=useRef(null);
@@ -98,14 +98,14 @@ function Feedback({turn,story,scene,advance,replay,last}) {
     return <div className="kite-success">
         <h2 tabIndex={-1} ref={heading}><Check size={24}/>{last?'Scene complete':turn.kind==='listen'?'You got it':'That works'}</h2>
         <div>
-            <span className="ll-label">{turn.kind==='listen'?story.speaker:'Your line'}</span>
-            <Example text={turn.text ?? turn.answer} meaning={turn.meaning} slow disabled={busy}/>
+            {!matched && <span className="ll-label">{turn.kind==='listen'?story.speaker:'Your line'}</span>}
+            <ModelLine turn={turn} slow disabled={busy} matched={matched}/>
         </div>
         {last && <div>
             <span className="ll-label">{story.speaker} replies</span>
             <Example text={story.close[0]} meaning={story.close[1]} slow disabled={busy}/>
         </div>}
-        {(turn.kind==='build' || last) && <p className="kite-tip"><Lightbulb size={19}/>{story.focus}</p>}
+        {turn.kind==='build' && !matched && <p className="kite-tip"><Lightbulb size={19}/>{story.focus}</p>}
         {last?<><AfterScene scene={scene} replay={replay}/>
             <Link to="/grow/moves" className="ll-link"><Footprints size={17}/> Try a move in the park</Link></>:
             <button className="ll-btn" type="button" onClick={advance}>Next turn <ArrowRight size={18}/></button>}
@@ -121,6 +121,7 @@ function Turn({story,scene,index,done,finish,advance,replay}) {
     const turn=story.turns[index];
     const [hint,setHint]=useState(false);
     const [feedback,setFeedback]=useState('');
+    const [matched,setMatched]=useState();
     const [tries,setTries]=useState(0);
     const [helped,setHelped]=useState(false);
     const heading=useRef(null);
@@ -146,6 +147,7 @@ function Turn({story,scene,index,done,finish,advance,replay}) {
         stopExample();
         const match=turn.kind==='build'?checkAnswer(turn,answer):turn.answer===answer?'correct':'different';
         if(match==='correct') {
+            setMatched(matchedWording(turn,answer));
             if(!replay) update(p=>recordScene(p,scene.id,index,true,helped));
             finish();
         } else {
@@ -157,7 +159,7 @@ function Turn({story,scene,index,done,finish,advance,replay}) {
                     'That wording doesn’t match the example yet. Other phrasings can work too. Try the tiles or check the order.');
         }
     }
-    if(done) return <Feedback scene={scene} turn={turn} story={story} advance={advance} last={last} replay={replay}/>;
+    if(done) return <Feedback matched={matched} scene={scene} turn={turn} story={story} advance={advance} last={last} replay={replay}/>;
     return <div className="kite-turn">
         <h2 ref={heading} tabIndex={-1}>{turn.prompt}</h2>
         {turn.kind==='listen'?<Listening turn={turn} story={story} submit={submit} help={help}/>:

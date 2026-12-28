@@ -3,7 +3,8 @@
 import { soundedPlus, verbLink, relayLink, estLink, phraseTokens, contextualEnding, liaisonSound, wordPattern } from '../src/pronunciation/tokenize.js';
 import { picnicLines } from '../src/learning/picnic/lines.js';
 import { moveLines } from '../src/learning/growth/moves.js';
-import { growthLines, wordingLines } from '../src/learning/growth/content.js';
+import { wordingLines } from '../src/learning/growth/wordings.js';
+import { growthLines } from '../src/learning/growth/content.js';
 import { riverStops } from '../src/learning/data/spanishVowels.js';
 import { spellingLines } from '../src/learning/spelling/notes.js';
 import { relayLines } from '../src/learning/relay/content.js';

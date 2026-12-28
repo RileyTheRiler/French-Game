@@ -62,13 +62,13 @@ export const spanishScenes = {
         close: ['Qué bueno que te levantaste. ¡El papalote despegó!', 'Good thing you got up again. The kite took off!']
     },
     list: {
-        setting: 'You run to the fruit stand with Lina. The kite club needs a picnic for the afternoon.',
+        setting: 'You and Lina run to the fruit stand. She reads out the list for your small picnic.',
         speaker: 'Lina',
         focus: 'Connect a measure to the fruit with a preposition. At a Mexican market, a short question is a friendly way to place an order.',
         cue: ['Necesitamos tres manzanas y dos peras.', 'We need three apples and two pears.', 'Which list did you hear?', 'Three apples and two pears', 'Two apples and three pears', 'Three apples and two oranges'],
-        reply: ['Ask the price of the pears.', '¿A cómo están las peras?', 'How much are the pears?', '¿Tiene peras?', '¿Quiere peras?'],
-        build: ['Ask the vendor “Can I have a kilo of apples?”', '¿Me da|un kilo|de manzanas?', 'Can I have a kilo of apples?', 'de peras'],
-        transfer: ['Now ask “Can I have two kilos of oranges?”', '¿Me da|dos kilos|de naranjas?', 'Can I have two kilos of oranges?', 'de manzanas'],
+        reply: ['Ask the vendor how much the pears cost.', '¿A cómo están las peras?', 'How much are the pears?', '¿Tiene peras?', '¿Quiere peras?'],
+        build: ['The whole club is coming! Ask the vendor “Can I have a kilo of apples?”', '¿Me da|un kilo|de manzanas?', 'Can I have a kilo of apples?', 'de peras'],
+        transfer: ['There aren’t enough pears. Ask “Can I have two kilos of oranges?”', '¿Me da|dos kilos|de naranjas?', 'Can I have two kilos of oranges?', 'de manzanas'],
         close: ['¡Ya tenemos suficiente para compartir con todo el club!', 'We have enough to share with the whole club!']
     },
     directions: {
@@ -86,9 +86,9 @@ export const spanishScenes = {
         speaker: 'Lina',
         focus: 'Report a promise made earlier. The conditional form places an action in the future as seen from that earlier time.',
         cue: ['Voy a arreglar el papalote antes de prestarlo.', 'I’ll repair the kite before lending it.', 'What will happen first?', 'Lina will fix the kite', 'Lina will lend the kite', 'Lina will buy a kite'],
-        reply: ['Explain what Lina means.', 'Hay que esperar un poco.', 'We need to wait a bit.', 'Ya podemos llevárnoslo.', 'No quiere prestarlo.'],
-        build: ['“Lina said she would fix the kite.”', 'Lina dijo|que|arreglaría|el papalote.', 'Lina said she would fix the kite.', 'prestaría'],
-        transfer: ['“She promised she would bring the string.” Leave the subject implied.', 'Prometió|que|traería|el hilo.', 'She promised she would bring the string.', 'cortaría'],
+        reply: ['Explain to your younger neighbour what Lina means.', 'Hay que esperar un poco.', 'We need to wait a bit.', 'Ya podemos llevárnoslo.', 'No quiere prestarlo.'],
+        build: ['Report her plan. “Lina said she would fix the kite.”', 'Lina dijo|que|arreglaría|el papalote.', 'Lina said she would fix the kite.', 'prestaría'],
+        transfer: ['Lina calls back, “I’ll bring the string too, I promise!” Tell your neighbour “She promised she would bring the string.” Leave the subject implied.', 'Prometió|que|traería|el hilo.', 'She promised she would bring the string.', 'cortaría'],
         close: ['¡Aquí están el hilo y el papalote, como te prometí!', 'Here are the string and the kite, as promised!']
     },
     plans: {

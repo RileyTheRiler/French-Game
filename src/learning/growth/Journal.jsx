@@ -1,3 +1,5 @@
+import { useId, useState } from 'react';
+import { stopExample } from '../courseAudio';
 import { ArrowRight, BookOpen, Check, ChevronDown, Footprints, LockKeyhole, RotateCcw } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Line, Listen } from '../Elements';
@@ -17,6 +19,40 @@ export function Example({text,meaning,slow=false,disabled=false}) {
             {slow && <Listen compact slow text={text} disabled={disabled}/>}</div>
         {meaning && <p className="ll-subtle">{meaning}</p>}
     </div>;
+}
+
+function Compare({options,disabled}) {
+    const id=useId();
+    const [expanded,setExpanded]=useState(false);
+    function toggle() {
+        if (expanded) stopExample();
+        setExpanded(!expanded);
+    }
+    return <div className="kite-compare">
+        <button type="button" className="ll-link" onClick={toggle} aria-controls={id} aria-expanded={expanded}>
+            {options.length===1?'Another way to say it':'Other ways to say it'} <ChevronDown size={16}/>
+        </button>
+        <div id={id} hidden={!expanded}>
+            {expanded && options.map(way=><div key={way.text} className="kite-wording">
+                <Example text={way.text} slow disabled={disabled}/>
+                <p>{way.note}</p>
+            </div>)}
+        </div>
+    </div>;
+}
+
+export function ModelLine({turn,matched,slow=false,disabled=false}) {
+    const others=turn.wordings?.filter(way=>way!==matched);
+    return <>
+        {matched && <div className="kite-wording kite-matched">
+            <span className="ll-label">Your wording</span>
+            <Example text={matched.text} slow disabled={disabled}/>
+        </div>}
+        {matched && <span className="ll-label">Story version</span>}
+        <Example text={turn.text ?? turn.answer} meaning={turn.meaning} slow={slow} disabled={disabled}/>
+        {matched && <p className="kite-difference">{matched.note}</p>}
+        {others?.length>0 && <Compare options={others} disabled={disabled}/>}
+    </>;
 }
 
 export function NextStop() {
@@ -41,7 +77,7 @@ function Reflection({scene,count}) {
         <p className="ll-subtle">{focus}</p>
         {turns.slice(0,count).map((t,index)=><div key={index}>
             <span className="ll-label">{['Heard or read','Chose a reply','Built a line','Used it again'][index]}</span>
-            <Example text={t.text ?? t.answer} meaning={t.meaning}/>
+            <ModelLine turn={t}/>
         </div>)}
         {count===turnsPerScene && <div>
             <span className="ll-label">How it ended</span>

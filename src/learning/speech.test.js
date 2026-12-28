@@ -1,6 +1,7 @@
 import { picnicLines } from './picnic/lines';
 import { moveLines } from './growth/moves';
-import { growthLines, wordingLines } from './growth/content';
+import { wordingLines } from './growth/wordings';
+import { growthLines } from './growth/content';
 import { messageLines } from './messages/content';
 import { reviewLines } from '../data/reviewExamples';
 import { agreementLines } from '../data/patternDrillsData';

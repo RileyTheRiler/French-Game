@@ -62,13 +62,13 @@ export const frenchScenes = {
         close: ['Tu as bien fait de recommencer. Le cerf-volant a décollé !', 'Good thing you tried again. The kite took off!']
     },
     list: {
-        setting: 'You run to the fruit stand with Lina. The kite club needs a picnic for the afternoon.',
+        setting: 'You and Lina run to the fruit stand. She reads out the list for your small picnic.',
         speaker: 'Lina',
         focus: 'After a measure, link the food with a little word that shortens before a vowel. Use a polite request at the stall.',
         cue: ['Il nous faut trois pommes et deux poires.', 'We need three apples and two pears.', 'Which list did you hear?', 'Three apples and two pears', 'Two apples and three pears', 'Three apples and two oranges'],
-        reply: ['Ask the price of the pears.', 'Combien coûtent les poires ?', 'How much are the pears?', 'Vous avez des poires ?', 'Vous voulez des poires ?'],
-        build: ['Ask for a kilo of apples. Begin “I’d like”.', 'Je voudrais|un kilo|de pommes.', 'I’d like a kilo of apples.', 'de poires'],
-        transfer: ['Now say “I’d like two kilos of oranges.”', 'Je voudrais|deux kilos|d’oranges.', 'I’d like two kilos of oranges.', 'de pommes'],
+        reply: ['Ask the vendor how much the pears cost.', 'Combien coûtent les poires ?', 'How much are the pears?', 'Vous avez des poires ?', 'Vous voulez des poires ?'],
+        build: ['The whole club is coming! Ask for a kilo of apples. Begin “I’d like”.', 'Je voudrais|un kilo|de pommes.', 'I’d like a kilo of apples.', 'de poires'],
+        transfer: ['There aren’t enough pears. Say “I’d like two kilos of oranges.”', 'Je voudrais|deux kilos|d’oranges.', 'I’d like two kilos of oranges.', 'de pommes'],
         close: ['On a de quoi partager avec tout le club !', 'We have enough to share with the whole club!']
     },
     directions: {
@@ -86,9 +86,9 @@ export const frenchScenes = {
         speaker: 'Lina',
         focus: 'Report a promise made earlier. A future action viewed from the past often uses a conditional form.',
         cue: ['Je réparerai le cerf-volant avant de le prêter.', 'I’ll repair the kite before lending it.', 'What will happen first?', 'Lina will fix the kite', 'Lina will lend the kite', 'Lina will buy a kite'],
-        reply: ['Explain what Lina means.', 'Il faut attendre un peu.', 'We need to wait a bit.', 'On peut le prendre tout de suite.', 'Elle refuse de le prêter.'],
-        build: ['“Lina said she would fix the kite.”', 'Lina a dit|qu’elle|réparerait|le cerf-volant.', 'Lina said she would fix the kite.', 'prêterait'],
-        transfer: ['“She promised she would bring the string.”', 'Elle a promis|qu’elle|apporterait|le fil.', 'She promised she would bring the string.', 'couperait'],
+        reply: ['Explain to your younger neighbour what Lina means.', 'Il faut attendre un peu.', 'We need to wait a bit.', 'On peut le prendre tout de suite.', 'Elle refuse de le prêter.'],
+        build: ['Report her plan. “Lina said she would fix the kite.”', 'Lina a dit|qu’elle|réparerait|le cerf-volant.', 'Lina said she would fix the kite.', 'prêterait'],
+        transfer: ['Lina calls back, “I’ll bring the string too, I promise!” Tell your neighbour “She promised she would bring the string.”', 'Elle a promis|qu’elle|apporterait|le fil.', 'She promised she would bring the string.', 'couperait'],
         close: ['Comme promis, voici le fil et le cerf-volant !', 'As promised, here are the string and the kite!']
     },
     plans: {
