@@ -30,6 +30,8 @@
 
 In [The Paper Bird](https://french-game-beryl.vercel.app/story/A1), try the bridge or the square. Buttons stay in place as you move between the choices and **Next**, including with reduced motion.
 
+18. Try the [French vocabulary check](https://french-game-beryl.vercel.app/placement). Choose **I’m not sure**, listen to the example and open **Try from memory** after nine words. Edit your [practice preferences](https://french-game-beryl.vercel.app/profile-quiz) to add shortcuts to the French plan. For a starting world stage in either language, use the [short check](https://french-game-beryl.vercel.app/check-in).
+
 ## Why these activities?
 
 Open [How practice works](https://french-game-beryl.vercel.app/evidence) from Progress or Practice. Pick a level, try a mission and adapt it in a message. Expand a question to see the research, the limits and an activity to try. The [full review](docs/LEARNING_EVIDENCE.md) includes a proposed comparison with independent, delayed communication tasks. No controlled learning study has been run on this game.

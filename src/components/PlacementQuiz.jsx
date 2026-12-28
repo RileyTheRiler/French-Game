@@ -1,256 +1,206 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
-import { Brain, Target, Sparkles, Shield, ArrowRight } from 'lucide-react';
-import { vocabularyList } from '../data/vocabulary';
+import { useState, useRef, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { Check, ArrowLeft, ArrowRight, BookOpen, CircleHelp, ListChecks, RotateCcw, Keyboard } from 'lucide-react';
 import { useProgress } from '../context/ProgressContext';
-import { Card } from './ui/Card';
-import { Button } from './ui/Button';
-import { useToast } from '../context/ToastContext';
+import { useVocabulary } from '../context/VocabularyContext';
+import { topicName } from '../services/AdaptiveLearningEngine';
+import { recognitionItems, recognitionResult } from '../data/recognition';
+import { stopExample } from '../learning/courseAudio';
+import { checkAnswer, normalize } from '../learning/model';
+import { SpokenForm, VerbAccents, VerbInput } from './FrenchForm';
+import './recognition.css';
 
-const DIFFICULTY_BUCKETS = {
-    easy: ['basics', 'colors', 'numbers', 'food'],
-    medium: ['family', 'places', 'animals', 'objects', 'time'],
-    hard: ['verbs', 'travel', 'weather', 'body']
-};
+const labels={matched:'Matched',other:'Different choice',unsure:'Unsure'};
+const accents=['é','è','ê','à','ç','ô','œ','î','ï','û','ù'];
 
-const DIFFICULTY_WEIGHTS = {
-    easy: 80,
-    medium: 120,
-    hard: 160
-};
+function Example({word}) {
+    return <div className="rc-example">
+        <SpokenForm text={word.example.french}/>
+        <p>{word.example.english}</p>
+    </div>;
+}
 
-const shuffle = (array) => {
-    const arr = [...array];
-    for (let i = arr.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
-    return arr;
-};
-
-const sampleWord = (categories) => {
-    const pool = vocabularyList.filter(word => categories.includes(word.category));
-    return pool[Math.floor(Math.random() * pool.length)];
-};
-
-const buildQuestion = (difficulty, index) => {
-    const word = sampleWord(DIFFICULTY_BUCKETS[difficulty]);
-    const distractors = shuffle(
-        vocabularyList
-            .filter(w => w.id !== word.id)
-            .map(w => w.english)
-    ).slice(0, 3);
-
-    const options = shuffle([word.english, ...distractors]);
-    return { id: `${word.id}-${difficulty}-${index}`, word, options, difficulty };
-};
-
-const generateQuiz = () => {
-    const perDifficulty = 3;
-    const questions = [];
-    ['easy', 'medium', 'hard'].forEach(level => {
-        for (let i = 0; i < perDifficulty; i++) {
-            questions.push(buildQuestion(level, i));
-        }
-    });
-    return shuffle(questions);
-};
-
-const PlacementQuiz = () => {
-    const navigate = useNavigate();
-    const { stats, applyPlacementResult } = useProgress();
-    const { showSuccess } = useToast();
-    const [questions] = useState(() => generateQuiz());
-    const [currentIndex, setCurrentIndex] = useState(0);
-    const [answers, setAnswers] = useState({});
-    const [showResults, setShowResults] = useState(false);
-    const placementSaved = React.useRef(false);
-
-    useEffect(() => {
-        if (!stats.onboardingComplete) {
-            navigate('/onboarding', { replace: true });
-        }
-    }, [stats.onboardingComplete, navigate]);
-
-    useEffect(() => {
-        if (stats.placementComplete && !showResults) {
-            navigate('/french', { replace: true });
-        }
-    }, [stats.placementComplete, showResults, navigate]);
-
-    const currentQuestion = questions[currentIndex];
-    const totalQuestions = questions.length;
-    const answeredCount = Object.keys(answers).length;
-
-    const accuracy = useMemo(() => {
-        if (!showResults) return 0;
-        const correct = Object.entries(answers).filter(([id, ans]) => {
-            const question = questions.find(q => q.id === id);
-            return question?.word.english === ans;
-        }).length;
-        return Math.round((correct / totalQuestions) * 100);
-    }, [answers, questions, showResults, totalQuestions]);
-
-    const xpAward = useMemo(() => {
-        return Object.entries(answers).reduce((sum, [id, ans]) => {
-            const question = questions.find(q => q.id === id);
-            if (!question) return sum;
-            const correct = question.word.english === ans;
-            const base = DIFFICULTY_WEIGHTS[question.difficulty] || 0;
-            return sum + (correct ? base : Math.floor(base * 0.25));
-        }, 0);
-    }, [answers, questions]);
-
-    useEffect(() => {
-        if (showResults && !placementSaved.current) {
-            applyPlacementResult({
-                xpAward,
-                accuracy,
-                totalQuestions
-            });
-            showSuccess(`Placement saved! Starting XP: ${xpAward}`);
-            placementSaved.current = true;
-        }
-    }, [applyPlacementResult, showResults, xpAward, accuracy, totalQuestions, showSuccess]);
-
-    const handleSelect = (option) => {
-        if (answers[currentQuestion.id]) return;
-
-        const nextAnswers = { ...answers, [currentQuestion.id]: option };
-        setAnswers(nextAnswers);
-
-        const isLast = answeredCount + 1 === totalQuestions;
-        setTimeout(() => {
-            if (isLast) {
-                setShowResults(true);
-            } else {
-                setCurrentIndex(prev => prev + 1);
-            }
-        }, 450);
-    };
-
-    return (
-        <div id="main-content" tabIndex={-1} className="min-h-screen bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 flex items-center justify-center p-6">
-            <div className="w-full max-w-5xl">
-                <div className="flex items-center justify-between mb-6">
-                    <div>
-                        <p className="text-indigo-300 uppercase text-xs tracking-[0.3em] font-bold">Placement quiz</p>
-                        <h1 className="text-3xl md:text-4xl font-black text-white mt-1">Find your starting level</h1>
-                        <p className="text-slate-300 mt-2">We’ll sample words across categories to place you in the right tier.</p>
-                    </div>
-                    <div className="text-right">
-                        <p className="text-slate-400 text-sm">Progress</p>
-                        <p className="text-white font-bold text-2xl">{answeredCount}/{totalQuestions}</p>
-                        <div className="mt-2 h-2 w-40 bg-slate-800 rounded-full overflow-hidden">
-                            <div
-                                className="h-full bg-gradient-to-r from-indigo-500 to-fuchsia-500"
-                                style={{ width: `${(answeredCount / totalQuestions) * 100}%` }}
-                            />
-                        </div>
-                    </div>
-                </div>
-
-                <AnimatePresence mode="wait">
-                    {!showResults ? (
-                        <motion.div
-                            key={currentQuestion.id}
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -10 }}
-                        >
-                            <Card className="p-8 border-indigo-500/30 bg-slate-900/80 backdrop-blur">
-                                <div className="flex items-center gap-3 mb-4">
-                                    <Shield className="text-indigo-300" size={24} />
-                                    <p className="text-sm text-indigo-200 font-semibold">
-                                        {currentQuestion.difficulty.toUpperCase()} · {DIFFICULTY_BUCKETS[currentQuestion.difficulty].join(', ')}
-                                    </p>
-                                </div>
-                                <h2 className="text-3xl font-bold text-white mb-2">{currentQuestion.word.french}</h2>
-                                <p className="text-slate-300 mb-6">Choose the best English translation.</p>
-
-                                <div className="grid md:grid-cols-2 gap-4">
-                                    {currentQuestion.options.map(option => {
-                                        const selected = answers[currentQuestion.id] === option;
-                                        const isCorrect = option === currentQuestion.word.english;
-                                        const showState = answers[currentQuestion.id];
-                                        return (
-                                            <button
-                                                key={option}
-                                                onClick={() => handleSelect(option)}
-                                                className={`rounded-2xl p-4 text-left border transition-all hover:-translate-y-1 ${showState
-                                                    ? selected
-                                                        ? isCorrect
-                                                            ? 'bg-emerald-500/10 border-emerald-500/60 text-emerald-100'
-                                                            : 'bg-red-500/10 border-red-500/60 text-red-100'
-                                                        : isCorrect
-                                                            ? 'bg-emerald-500/10 border-emerald-500/60 text-emerald-100'
-                                                            : 'bg-slate-800 border-white/5 text-slate-200'
-                                                    : 'bg-slate-800/70 border-white/10 text-white hover:border-indigo-400/60 hover:bg-indigo-500/10'}`}
-                                                disabled={!!answers[currentQuestion.id]}
-                                            >
-                                                <p className="font-semibold">{option}</p>
-                                            </button>
-                                        );
-                                    })}
-                                </div>
-                            </Card>
-                        </motion.div>
-                    ) : (
-                        <motion.div
-                            key="results"
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -10 }}
-                        >
-                            <Card className="p-8 border-emerald-500/40 bg-slate-900/90 backdrop-blur">
-                                <div className="flex items-center gap-3 mb-4">
-                                    <Sparkles className="text-emerald-300" size={26} />
-                                    <div>
-                                        <p className="text-emerald-200 font-semibold text-sm">Placement complete</p>
-                                        <h2 className="text-3xl font-black text-white">Welcome to your tailored path</h2>
-                                    </div>
-                                </div>
-
-                                <div className="grid md:grid-cols-3 gap-4 mb-6">
-                                    <Card className="p-4 bg-white/5 border-white/10">
-                                        <div className="flex items-center gap-2 text-white font-bold text-xl">
-                                            <Target className="text-indigo-300" size={22} /> {accuracy}%
-                                        </div>
-                                        <p className="text-slate-300 text-sm mt-1">Answer accuracy</p>
-                                    </Card>
-                                    <Card className="p-4 bg-white/5 border-white/10">
-                                        <div className="flex items-center gap-2 text-white font-bold text-xl">
-                                            <Brain className="text-fuchsia-300" size={22} /> {xpAward} XP
-                                        </div>
-                                        <p className="text-slate-300 text-sm mt-1">Starting XP applied</p>
-                                    </Card>
-                                    <Card className="p-4 bg-white/5 border-white/10">
-                                        <div className="flex items-center gap-2 text-white font-bold text-xl">
-                                            <Shield className="text-emerald-300" size={22} /> {totalQuestions} items
-                                        </div>
-                                        <p className="text-slate-300 text-sm mt-1">Difficulty mix</p>
-                                    </Card>
-                                </div>
-
-                                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                                    <p className="text-slate-300">We’ve set your starting XP based on performance. You can retake later to adjust your placement.</p>
-                                    <div className="flex gap-3">
-                                        <Button variant="ghost" onClick={() => navigate('/onboarding')} className="border-white/10 text-slate-200">
-                                            Review onboarding
-                                        </Button>
-                                        <Button onClick={() => navigate('/french')}>
-                                            Jump into the main menu <ArrowRight size={16} />
-                                        </Button>
-                                    </div>
-                                </div>
-                            </Card>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
-            </div>
+function Progress({index,total,title}) {
+    return <div className="rc-progress">
+        <div className="rc-row">
+            <strong>{title}</strong>
+            <span>{index+1} of {total}</span>
         </div>
-    );
-};
+        <progress value={index+1} max={total} aria-label={title+' progress'}/>
+    </div>;
+}
 
-export default PlacementQuiz;
+function Question({row,total,index,next}) {
+    const feedback=useRef(null);
+    const {word,options}=row;
+    const [answer,setAnswer]=useState(undefined);
+    const pending=answer===undefined;
+    const correct=answer===word.english;
+    function select(option) {
+        if(!pending) return;
+        stopExample();
+        setAnswer(option);
+    }
+    useEffect(()=>{
+        if(!pending) feedback.current?.focus();
+    },[pending]);
+    return <>
+        <Progress index={index} total={total} title="Recognise the meaning"/>
+        <div className="rc-card">
+            <div className="rc-word"><SpokenForm text={word.french}/></div>
+            <h2 id="rc-meaning">Which meaning fits?</h2>
+            <div className="rc-options" role="group" aria-labelledby="rc-meaning">
+                {options.map(meaning=><button type="button" className="rc-choice" key={meaning}
+                    aria-pressed={answer===meaning} disabled={!pending} onClick={()=>select(meaning)}
+                    data-state={pending?'':meaning===word.english?'matched':meaning===answer?'other':''}>
+                    {meaning}
+                    {!pending&&meaning===word.english&&<Check size={18}/>}
+                </button>)}
+            </div>
+            {pending?<button className="rc-link" type="button" onClick={()=>select(null)}>
+                <CircleHelp size={18}/>I’m not sure
+            </button>:<>
+                <div className="rc-feedback" ref={feedback} tabIndex={-1}>
+                    <h3>{correct?'That matches.':answer===null?'Here’s the meaning.':'Compare the meanings.'}</h3>
+                    <p>{answer!==null&&!correct&&<>You chose <b>{answer}</b>. </>}This card means <b>{word.english}</b>.</p>
+                    <Example word={word}/>
+                </div>
+                <button className="rc-btn" type="button" onClick={()=>next(answer)}>
+                    {index===total-1?'Review my answers':'Next word'}<ArrowRight size={17}/>
+                </button>
+            </>}
+        </div>
+    </>;
+}
+
+// This second pass has no scoring effect. The learner has just seen the
+// answers, and a different translation can also be perfectly reasonable.
+function Recall({word,index,total,advance,exit}) {
+    const field=useRef(null);
+    const feedback=useRef(null);
+    const [draft,setDraft]=useState('');
+    const [result,setResult]=useState(null);
+    useEffect(()=>{
+        if(result) feedback.current?.focus();
+    },[result]);
+    return <>
+        <Progress index={index} total={total} title="Try from memory"/>
+        <form className="rc-card" onSubmit={event=>{
+            event.preventDefault();
+            if (normalize(draft) && !result) setResult(checkAnswer({answer:word.french},draft));
+        }}>
+            <div>
+                <p className="rc-kicker">{topicName(word.category)}</p>
+                <h2 className="rc-recall">{word.english}</h2>
+                <p>Write the French form from the card. Include the article if it had one.</p>
+            </div>
+            <VerbInput label="French from memory" value={draft} change={setDraft} inputRef={field} disabled={!!result}/>
+            {result?<>
+                <div className="rc-feedback" ref={feedback} tabIndex={-1}>
+                    <h3>{result==='correct'?'Matches the card':result==='accent'?'Look at the accents':'Compare with this card'}</h3>
+                    <SpokenForm text={word.french}/>
+                    {result==='different'&&<p>Other translations may work for a different context.</p>}
+                    <Example word={word}/>
+                </div>
+                <button type="button" className="rc-btn" onClick={advance}>{index===total-1?'Finish recall':'Next form'}<ArrowRight size={17}/></button>
+            </>:<>
+                <VerbAccents field={field} change={setDraft} letters={accents}/>
+                <div className="rc-row">
+                    <button className="rc-btn" type="submit" disabled={!normalize(draft)}>Check form</button>
+                    <button className="rc-link" type="button" onClick={()=>setResult('model')}>Show model</button>
+                </div>
+            </>}
+        </form>
+        <button className="rc-link" type="button" onClick={exit}><ArrowLeft size={17}/>Back to results</button>
+    </>;
+}
+
+function Results({result,first,recall,again,practised}) {
+    const {stats}=useProgress();
+    const {vocabulary}=useVocabulary();
+    const {summary,priority,answers}=result;
+    const topic=priority.find(word=>vocabulary.some(w=>w.category===word.category))?.category;
+    const another=summary.matched===summary.totalQuestions;
+    const different=summary.totalQuestions-summary.matched-summary.unsure;
+    return <>
+        <section className="rc-card">
+            <p className="rc-kicker"><ListChecks size={17}/>Recognition results</p>
+            <h2 className="rc-recall">{summary.matched} of {summary.totalQuestions} meanings matched</h2>
+            <p>{summary.unsure} unsure · {different} different {different===1?'choice':'choices'}</p>
+            <p>This shows which French words you recognised among four choices. Your starting stage and language progress stay the same.</p>
+            <div className="rc-note">
+                <h3>{practised?'Try the words another day':'Can you recall three of them?'}</h3>
+                <p>{another?'Try three words from this round.':'Try uncertain words first.'} You just saw the answers, so this is a quick practice round. It carries no score.</p>
+                <button className="rc-btn" type="button" onClick={recall}><Keyboard size={18}/>Try from memory</button>
+            </div>
+            <div className="rc-row">
+                {topic&&<Link className="rc-link" to={'/game/flashcards?topic='+encodeURIComponent(topic)}>
+                    <BookOpen size={18}/>Practise {topicName(topic)}
+                </Link>}
+                <button type="button" className="rc-link" onClick={again}><RotateCcw size={17}/>New sample</button>
+            </div>
+            <p className="rc-small">{first?'The first sample sets a minimum for starter game points. Existing points are kept.':'Replays keep your original game points.'} Game points have no bearing on your language level.</p>
+        </section>
+        <section className="rc-card">
+            <h2>All nine words</h2>
+            {answers.map(({word,selected,state})=><details key={word.id}>
+                <summary><span>{word.english}</span><span className="rc-status" data-state={state}>{labels[state]}</span></summary>
+                {state==='other'&&<p>You chose {selected}.</p>}
+                <SpokenForm text={word.french}/>
+                <Example word={word}/>
+            </details>)}
+        </section>
+        <div className="rc-row">
+            {!stats.learningProfile?.completed&&<Link to="/profile-quiz" className="rc-link">Practice preferences<ArrowRight size={17}/></Link>}
+            <Link to="/learn" className="rc-link">Your practice plan<ArrowRight size={17}/></Link>
+            <Link to="/french" className="rc-btn">French collection<ArrowRight size={17}/></Link>
+        </div>
+    </>;
+}
+
+export default function PlacementQuiz() {
+    const {stats,applyPlacementResult}=useProgress();
+    const [items,setItems]=useState(()=>recognitionItems());
+    const [answers,setAnswers]=useState([]);
+    const [first,setFirst]=useState(!stats.placementComplete);
+    const [practice,setPractice]=useState(null);
+    const [practised,setPractised]=useState(false);
+    const title=useRef(null);
+    const index=answers.length;
+    const result=index===items.length?recognitionResult(items,answers):null;
+    useEffect(()=>{
+        window.scrollTo(0,0);
+        title.current?.focus({preventScroll:true});
+        return ()=>stopExample();
+    },[index,practice]);
+
+    function next(answer) {
+        const responses=[...answers,answer];
+        if (responses.length===items.length&&first) {
+            applyPlacementResult(recognitionResult(items,responses).summary);
+        }
+        setAnswers(responses);
+    }
+    function again() {
+        setFirst(false);
+        setPractised(false);
+        setItems(recognitionItems());
+        setAnswers([]);
+    }
+    return <main className="rc-wrap" id="main-content" data-explicit-words="" tabIndex={-1}>
+        <Link className="rc-link" to="/french"><ArrowLeft size={17}/>French collection</Link>
+        <div>
+            <h1 ref={title} tabIndex={-1}>French vocabulary check</h1>
+            {!result&&<p>Choose the meanings of nine words. Review each one with an example, then try writing three from memory.</p>}
+        </div>
+        {!result?<Question key={index} row={items[index]} total={items.length} index={index} next={next}/>:
+            practice!==null?<Recall key={practice} word={result.priority[practice]} index={practice} total={3}
+                advance={()=>{
+                    if (practice===2) {
+                        setPractised(true);
+                        setPractice(null);
+                    } else setPractice(practice+1);
+                }} exit={()=>setPractice(null)}/>:
+                <Results result={result} first={first} practised={practised} again={again} recall={()=>setPractice(0)}/>}
+    </main>;
+}

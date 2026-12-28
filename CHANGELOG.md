@@ -202,3 +202,9 @@
 - Extended the [practice guide](https://french-game-beryl.vercel.app/evidence) with research on clarification. Added 232 recordings and linked readings in French, including *grand écran* and *bien accordé*.
 
 - Fixed a flicker that could make **Next** hard to use at the edge of a story button. Primary actions, choices and interactive cards keep their position on hover.
+
+## 28 December 2026 · French vocabulary check and practice preferences
+
+- Repaired the results screen after the ninth word. Added **I’m not sure**, examples with audio, a review of every answer and an optional written try for three words.
+- Kept the original first reward and existing saves. Replays no longer change the record. The summary describes this sample without assigning a level.
+- Shortcuts chosen in [practice preferences](https://french-game-beryl.vercel.app/profile-quiz) now open real exercises in [the French plan](https://french-game-beryl.vercel.app/learn). Weekly changes are optional. Both the preferences and [French word check](https://french-game-beryl.vercel.app/placement) can be reopened.

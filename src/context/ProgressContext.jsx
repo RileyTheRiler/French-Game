@@ -574,8 +574,11 @@ export const ProgressProvider = ({ children }) => {
         });
     }, []);
 
-    const applyPlacementResult = useCallback(({ xpAward = 0, accuracy = 0, totalQuestions = 0 }) => {
+    const applyPlacementResult = useCallback(({ xpAward = 0, accuracy = 0, totalQuestions = 0, matched, unsure }) => {
         setStats(prev => {
+            // Previous versions stored a game level derived from XP. Preserve
+            // this first record on a replay, including for returning players.
+            if (prev.placementComplete) return prev;
             const startingXp = Math.max(prev.xp, xpAward);
             return {
                 ...prev,
@@ -586,7 +589,9 @@ export const ProgressProvider = ({ children }) => {
                     totalQuestions,
                     xpAward,
                     timestamp: Date.now(),
-                    startingLevel: calculateLevel(startingXp)
+                    kind: 'word-recognition',
+                    matched,
+                    unsure
                 }
             };
         });

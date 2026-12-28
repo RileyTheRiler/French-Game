@@ -23,7 +23,7 @@ const ONBOARDING_STEPS = [
     {
         id: 'falling',
         title: 'Try Falling Words',
-        description: 'Dodge falling tiles by typing translations quickly.',
+        description: 'Catch each word by typing its French translation.',
         icon: Star
     }
 ];
@@ -75,18 +75,18 @@ const OnboardingChecklist = () => {
                     exit={{ opacity: 0, y: 20 }}
                     className="w-full max-w-4xl"
                 >
-                    <Card className="relative overflow-hidden border border-indigo-500/30 bg-slate-900/70 backdrop-blur-xl shadow-2xl">
+                    <Card className="p-3 sm:p-5 relative overflow-hidden border border-indigo-500/30 bg-slate-900/70 backdrop-blur-xl shadow-2xl">
                         <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/10 via-fuchsia-500/10 to-blue-500/10 pointer-events-none" />
-                        <div className="relative p-8 md:p-10 flex flex-col gap-6">
+                        <div className="relative p-2 sm:p-5 md:p-7 flex flex-col gap-6">
                             <div className="flex items-center gap-3">
-                                <div className="p-3 rounded-2xl bg-indigo-500/20 border border-indigo-500/50">
+                                <div className="hidden sm:block p-3 rounded-2xl bg-indigo-500/20 border border-indigo-500/50">
                                     <Rocket className="text-indigo-300" size={28} />
                                 </div>
                                 <div>
-                                    <p className="text-indigo-300 uppercase text-xs tracking-[0.2em] font-bold">First login</p>
-                                    <h1 className="text-3xl md:text-4xl font-black text-white mt-1">Quick onboarding checklist</h1>
+                                    <p className="text-indigo-300 uppercase text-xs tracking-[0.2em] font-bold">French collection</p>
+                                    <h1 className="text-2xl md:text-4xl font-black text-white mt-1">Choose what to try</h1>
                                     <p className="text-slate-300 mt-2 max-w-2xl">
-                                        Mark each highlight as you explore. Completing the checklist unlocks starter rewards and leads you to your placement quiz.
+                                        Select the activities you plan to try. Choose all three for starter rewards or go straight to the vocabulary check.
                                     </p>
                                 </div>
                             </div>
@@ -97,9 +97,9 @@ const OnboardingChecklist = () => {
                                     const checked = checkedSteps.has(step.id);
                                     return (
                                         <button
-                                            key={step.id}
+                                            key={step.id} type="button" aria-pressed={checked}
                                             onClick={() => toggleStep(step.id)}
-                                            className={`text-left relative group rounded-2xl p-5 border transition-all hover:-translate-y-1 ${checked ? 'bg-emerald-500/10 border-emerald-400/50' : 'bg-white/5 border-white/10'}`}
+                                            className={`text-left relative group rounded-2xl p-4 border transition-all hover:-translate-y-1 ${checked ? 'bg-emerald-500/10 border-emerald-400/50' : 'bg-white/5 border-white/10'}`}
                                         >
                                             <div className="flex items-center gap-3 mb-3">
                                                 <div className={`p-2.5 rounded-xl ${checked ? 'bg-emerald-500/20 text-emerald-200' : 'bg-indigo-500/20 text-indigo-200'}`}>
@@ -118,15 +118,15 @@ const OnboardingChecklist = () => {
                                 <div className="flex items-center gap-3">
                                     <Coins className="text-amber-300" size={24} />
                                     <div>
-                                        <p className="text-sm text-indigo-200 font-semibold">Starter rewards unlocked</p>
+                                        <p className="text-sm text-indigo-200 font-semibold">Starter rewards</p>
                                         <p className="text-slate-300">Earn {rewards.coins} coins and {rewards.xp} XP when you complete the checklist.</p>
                                     </div>
                                 </div>
-                                <div className="flex gap-2">
-                                    <Button variant="ghost" onClick={() => { completeOnboarding({ xp: 0, coins: 0 }); navigate('/placement'); }} className="border-white/10 text-slate-200">
-                                        Skip to quiz
+                                <div className="flex flex-col sm:flex-row flex-wrap gap-2">
+                                    <Button variant="ghost" onClick={() => { completeOnboarding({ xp: 0, coins: 0 }); navigate('/placement'); }} className="border-white/10 text-slate-200 whitespace-normal">
+                                        Skip to vocabulary check
                                     </Button>
-                                    <Button onClick={handleComplete} disabled={!allChecked}>
+                                    <Button className="whitespace-normal" onClick={handleComplete} disabled={!allChecked}>
                                         {allChecked ? 'Claim rewards & continue' : 'Check all items to continue'}
                                     </Button>
                                 </div>

@@ -397,3 +397,11 @@ Both new collection report paths passed local Chromium and axe tests, including 
 - Reproduced the timeout locally. With the pointer stationary near the lower edge of **Next**, hovering changed the top of the control from 464.078 px to 463.078 px and back. The target moved every frame. After the change, 12 successive frames had the same position. The new regression checks position and pointer contact over eight frames before clicking.
 - Repeated the lower-edge check, the first affected A1 path and both phone layout checks three times each. All 12 passed. Both full course journeys on `0b012cd` passed in 3.0 minutes.
 - All 30 checks in `e2e/storybook.spec.js` passed in 1.7 minutes, including every route in both languages and the pointer regression.
+
+## 2026-12-28 · The French word check
+
+- A clean archive of `1a45043` passed the production build, four offline tests and all 17 Chromium phone checks. Vercel deployments 8892360911 and 8892369530 succeeded for preview and production.
+- Before the repair, the ninth word redirected to the French menu. Reproduced at 320 px with three matches out of nine. The old record included 570 game points and a starting level of three. No answer review was visible.
+- Lint finished with 0 errors and 51 warnings. All 456 unit and component tests in 45 files passed. The production build precached 211 entries and passed the local release script, including a pass, the visible correction and the next word. All four offline tests and all 18 Chromium phone checks passed.
+- Checked all 137 words for availability of a sentence, a clip of the word and a clip of the sentence. Also checked the four choices, the topic sampling and overlapping glosses, preserving reward bounds and all eight shortcuts. No empirical difficulty calibration was attempted.
+- All 13 browser checks for recognition, goals, history and smoke passed. The four new cases passed three more times with new random samples. A repeat had caught an ambiguous selector for *croissant*, which is a sound button and an English option. The choices now form a named group. Verified keyboard response, audio without browser speech, word inspection and focus, 320 px layout, automated accessibility, a pass, a different choice, typed recall, retakes, a legacy record and explicit goal changes.

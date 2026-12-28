@@ -293,6 +293,11 @@ async function checkGame(baseURL) {
         await page.getByRole('log').filter({hasText:'Autre chose'}).waitFor();
         await page.getByRole('button',{name:'Review conversation'}).click();
         await page.getByRole('heading',{name:'Topics spotted'}).waitFor();
+        await page.goto('/placement');
+        await page.getByRole('button',{name:'I’m not sure'}).click();
+        await page.locator('.rc-feedback').getByRole('button',{name:/^Hear /}).waitFor();
+        await page.getByRole('button',{name:'Next word'}).click();
+        await page.locator('.rc-progress').filter({hasText:'2 of 9'}).waitFor();
         await page.goto('/survival-challenge');
         await page.getByRole('button',{name:'Untimed'}).click();
         await page.getByText('The metro strike',{exact:true}).click();

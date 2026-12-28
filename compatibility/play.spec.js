@@ -436,3 +436,21 @@ test('ask a follow-up question and deliver a Spanish picnic order',async({page})
     await press(button(page,'New request'));
     await expect(page.locator('.relay-transcript')).toHaveCount(0);
 });
+
+test('pass a French word, review the example and continue at your own pace',async({page})=>{
+    await page.goto('/placement');
+    const group=page.getByRole('group',{name:'Which meaning fits?'});
+    await expect(group.getByRole('button')).toHaveCount(4);
+    await fits(page);
+    await press(button(page,'I’m not sure'));
+    const feedback=page.locator('.rc-feedback');
+    await expect(feedback).toHaveText(/Here’s the meaning/);
+    await expect(feedback.getByRole('button',{name:/^Hear /})).toBeVisible();
+    await press(feedback.locator('[data-pronounce]').first());
+    await expect(page.getByRole('dialog',{name:/Pronunciation of/i})).toBeVisible();
+    await press(button(page,'Close pronunciation'));
+    await press(button(page,'Next word'));
+    await expect(page.locator('.rc-progress')).toContainText('2 of 9');
+    await expect(group.getByRole('button').first()).toBeEnabled();
+    await fits(page);
+});

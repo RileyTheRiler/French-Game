@@ -1,6 +1,6 @@
 import CollectionWarning from './components/CollectionWarning';
 import SoundLens from './pronunciation/SoundLens';
-import React, { createContext, useContext, useState, useEffect, useRef, Suspense, lazy } from 'react';
+import React, { useEffect, useRef, Suspense, lazy } from 'react';
 import { Routes, Route, useLocation, Navigate, Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { VocabularyProvider } from './context/VocabularyContext';
@@ -130,12 +130,7 @@ const AppRoutes = () => {
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           <Route path="/french" element={<MainMenu />} />
-          <Route path="/profile-quiz" element={
-            !stats.onboardingComplete ? <Navigate to="/onboarding" replace /> :
-              !stats.placementComplete ? <Navigate to="/placement" replace /> :
-                stats.learningProfile?.completed ? <Navigate to="/french" replace /> :
-                  <LazyRoute><LearningProfileQuiz /></LazyRoute>
-          } />
+          <Route path="/profile-quiz" element={<LazyRoute><LearningProfileQuiz /></LazyRoute>} />
           <Route path="/decks" element={<LazyRoute><CustomDeckManager /></LazyRoute>} />
           <Route path="/memory-palace" element={<LazyRoute><MemoryPalace /></LazyRoute>} />
           <Route path="/dream-goals" element={<LazyRoute><DreamGoals /></LazyRoute>} />
@@ -146,11 +141,7 @@ const AppRoutes = () => {
               ? <Navigate to={stats.placementComplete ? "/french" : "/placement"} replace />
               : <LazyRoute><OnboardingChecklist /></LazyRoute>
           } />
-          <Route path="/placement" element={
-            !stats.onboardingComplete ? <Navigate to="/onboarding" replace /> :
-              stats.placementComplete ? <Navigate to="/french" replace /> :
-                <LazyRoute><PlacementQuiz /></LazyRoute>
-          } />
+          <Route path="/placement" element={<LazyRoute><PlacementQuiz /></LazyRoute>} />
           <Route path="/game/falling-words" element={
             <LazyRoute><FallingWordsGame /></LazyRoute>
           } />

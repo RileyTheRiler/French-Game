@@ -4,6 +4,7 @@ import { useLearningPath } from '../context/LearningPathContext';
 import { useProgress } from '../context/ProgressContext';
 import { useVocabulary } from '../context/VocabularyContext';
 import { SpokenForm } from './FrenchForm';
+import { preferenceActivities } from '../data/preferenceActivities';
 import { topicName } from '../services/AdaptiveLearningEngine';
 import ErrorHeatmap from './PersonalizedDashboard/ErrorHeatmap';
 
@@ -41,6 +42,8 @@ function WordsToPolish({ vocabulary }) {
 
 export default function PersonalizedDashboard() {
     const { vocabulary } = useVocabulary();
+    const { stats } = useProgress();
+    const shortcuts = preferenceActivities(stats.learningProfile);
     const { skillProfile, milestones, insights } = useLearningPath();
     const { weakAreas, strongAreas, attempts, correct, totalWordsStudied, totalWords } = skillProfile;
     const available = new Set(vocabulary.map(word=>word.category || 'General'));
@@ -51,6 +54,17 @@ export default function PersonalizedDashboard() {
             <p className="text-slate-300">Suggestions from this device’s French collection. For a starting level, use the separate <Link to="/check-in" className="underline text-teal-200">course check</Link>.</p>
         </header>
         <section className={panel}>
+            <h2 className="text-xl font-bold">Your shortcuts</h2>
+            <p className="text-slate-300 text-sm mt-2">Pick activities you enjoy. Your practice results are tracked separately.</p>
+            {shortcuts.length>0&&<div className="grid gap-3 sm:grid-cols-2 mt-4">
+                {shortcuts.map(({title,to,reason})=><Link className="block rounded-xl p-4 bg-slate-800 hover:bg-slate-700" to={to} key={to}>
+                    <span className="block text-slate-300 text-sm">{reason}</span>
+                    <strong className="text-teal-200">{title}</strong>
+                </Link>)}
+            </div>}
+            <Link to="/profile-quiz" className={link}>Practice preferences <ArrowRight size={17}/></Link>
+        </section>
+        <section className={panel}>
             <h2 className="text-xl font-bold">Your activity</h2>
             <dl className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-4">
                 {[['Words tried',totalWordsStudied],['Words available',totalWords],['Topic attempts',attempts],['Marked positive',correct]]
@@ -59,7 +73,10 @@ export default function PersonalizedDashboard() {
                         <dd className="text-2xl font-bold text-teal-200">{count}</dd>
                     </div>)}
             </dl>
-            <Link to="/mastery" className={link}>See vocabulary history <ArrowRight size={17}/></Link>
+            <div className="flex flex-wrap gap-x-6">
+                <Link to="/mastery" className={link}>See vocabulary history <ArrowRight size={17}/></Link>
+                <Link to="/placement" className={link}>French vocabulary check <ArrowRight size={17}/></Link>
+            </div>
         </section>
         <div className="grid md:grid-cols-2 gap-6 items-start">
             <section className={panel}>

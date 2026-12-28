@@ -221,3 +221,11 @@ The same challenge works with sound, text or both. Hiding text does not erase th
 ## 2026-12-28 · Stable targets
 
 Keep clickable targets still on hover. Lifting a button by a pixel caused a loop when the pointer was near its lower edge, especially with instant reduced-motion changes. Feedback can use a shadow or colour without moving the hit area. Test actual pointer contact over consecutive frames. Forcing a click would miss the problem.
+
+## 2026-12-28 · The scope of the French word check
+
+Choosing the English meaning of nine words and producing French without options involve different tasks. Keep the four choices and the historic starter rewards for existing saves. Show each word, the meaning on this card, an example and help with sounds. Allow an explicit pass. Keep the first summary, let players replay the quiz and offer a written comparison of three forms. Seeing them moments beforehand limits what we can infer, so this step is ungraded.
+
+Use nine distinct topics from the 14 in the deck, including emotions. Select alternatives within the topic while avoiding ambiguous sets. Grouping by topic is a design choice. Bounds on XP preserve historic behaviour and do not stand for item difficulty. The separate bilingual check is still available to anyone who wants help choosing a world stage.
+
+Use requested formats as shortcuts in the French plan. Do not assign a type of learner. Keep the existing goal unless a player opts in to changing it. The [evidence review](docs/LEARNING_EVIDENCE.md) distinguishes the cited work on item difficulty from what we know about this deck.
