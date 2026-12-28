@@ -203,6 +203,14 @@ async function checkGame(baseURL) {
         assert.equal(await page.locator('.ll-choice').count(), 3);
         await tryFestivalMessage(page);
         await tryGrammarLesson(page);
+        await page.goto('/french?studio=writing');
+        const studio = page.locator('.studio-scroll');
+        await studio.locator('.st-pick').filter({ hasText: 'Introduce Yourself' }).click();
+        await studio.getByRole('textbox', { name: 'Your French reply' }).fill('Je suis 22 ans.');
+        await studio.getByRole('button', { name: 'Check draft' }).click();
+        await studio.getByText('Which verb do you use to give your age?', { exact: true }).waitFor();
+        await studio.locator('summary').filter({ hasText: 'Show a suggestion' }).click();
+        await studio.locator('.st-change').filter({ hasText: 'J’ai 22 ans' }).waitFor();
         await page.goto('/real-world/slang?group=verlan');
         await page.getByRole('searchbox').fill('chanme');
         await page.getByRole('button',{name:'Play 1 message',exact:true}).click();
@@ -340,11 +348,11 @@ async function checkGame(baseURL) {
         await playScene(page);
         await playRestaurantModel(page);
         assert.deepEqual(errors, []);
-        console.log('Verified French object selection, language switch, town map, deep links, IPA, festival writing and audio, progress reports, evidence guide, grammar lessons, a French paraphrase, a clinic meeting, a second reading, The Paper Bird, a starting check, a bakery conversation, French text chat, a narrated French reader, a branching story, the regional map, Survival Mode, Memory Match, dictation, grammar hints, Sentence Builder, spaced review, pausing Falling Words, a B1 restaurant request, French and Spanish scenes and Spanish course audio on', baseURL);
-        if (production) console.log('::notice title=Playable LingoLift::' + baseURL + ' passed French, Spanish, festival writing and audio, progress reports, evidence guide, grammar lessons, a French paraphrase, a clinic meeting, a second reading, map, story, starting check, town conversation, French chat, regional map, Survival Mode, dictation, Memory Match, grammar hints, Sentence Builder, spaced review, Falling Words, B1 restaurant audio, a narrated reader, a branching story, sound comparisons and bilingual scene playback');
+        console.log('Verified French object selection, language switch, town map, deep links, IPA, festival writing and audio, progress reports, evidence guide, grammar lessons, draft revision, a French paraphrase, a clinic meeting, a second reading, The Paper Bird, a starting check, a bakery conversation, French text chat, a narrated French reader, a branching story, the regional map, Survival Mode, Memory Match, dictation, grammar hints, Sentence Builder, spaced review, pausing Falling Words, a B1 restaurant request, French and Spanish scenes and Spanish course audio on', baseURL);
+        if (production) console.log('::notice title=Playable LingoLift::' + baseURL + ' passed French, Spanish, festival writing and audio, progress reports, evidence guide, grammar lessons, draft revision, a French paraphrase, a clinic meeting, a second reading, map, story, starting check, town conversation, French chat, regional map, Survival Mode, dictation, Memory Match, grammar hints, Sentence Builder, spaced review, Falling Words, B1 restaurant audio, a narrated reader, a branching story, sound comparisons and bilingual scene playback');
         if (process.env.GITHUB_STEP_SUMMARY) {
             await appendFile(process.env.GITHUB_STEP_SUMMARY,
-                'Verified [LingoLift](' + baseURL + ') in mobile Chrome, including festival writing and audio, progress reports, the evidence guide, a second reading, the town map, The Paper Bird, starting check review, word navigation, a bakery conversation, French chat, the French challenges, guided grammar, a French sentence submitted by keyboard, a word reviewed in context, pausing and resuming Falling Words, a B1 restaurant request with sound and pronunciation help, reading, a spoken word with its meaning, a branching choice, two illustrated listening scenes, Spanish sound contrasts and direct routes.\n');
+                'Verified [LingoLift](' + baseURL + ') in mobile Chrome, including festival writing and audio, progress reports, the evidence guide, a second reading, the town map, The Paper Bird, starting check review, word navigation, a bakery conversation, French chat, local draft revision, the French challenges, guided grammar, a French sentence submitted by keyboard, a word reviewed in context, pausing and resuming Falling Words, a B1 restaurant request with sound and pronunciation help, reading, a spoken word with its meaning, a branching choice, two illustrated listening scenes, Spanish sound contrasts and direct routes.\n');
         }
     } finally {
         await browser.close();

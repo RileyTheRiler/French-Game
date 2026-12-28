@@ -120,6 +120,11 @@ test('optional course packs can be saved, verified and used offline',async({page
     await page.goto('/lessons?topic=questions');
     await page.locator('.gl-model').last().getByRole('button',{name:'Listen',exact:true}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await page.goto('/french?studio=writing');
+    const studio=page.locator('.studio-scroll');
+    await studio.locator('.st-pick').filter({hasText:'Introduce Yourself'}).click();
+    await studio.getByRole('button',{name:/^Hear Présentez-vous/}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
     await page.goto('/real-world/dialects?group=senegal');
     await page.getByRole('searchbox').fill('fish');
     await page.getByRole('button',{name:'Play 1 message',exact:true}).click();

@@ -184,3 +184,9 @@
 - Restored [Dialect tours](https://french-game-beryl.vercel.app/real-world/dialects) and [Slang & verlan](https://french-game-beryl.vercel.app/real-world/slang). Search by meaning or word, explore 39 situations in nine groups and pass a message on in other words. Use the same options on a retry and decide when to move on.
 - Clarified regional and register notes. Added the [dictionary checks](docs/FRENCH_USAGE.md). Text messages show the abbreviation and offer an expanded version with speech and interactive words.
 - Added 294 French clips. Inspect the final consonants in *quatre-vingt-dix ans*, *quatre-vingt-dix personnes* and *quatre-vingt-neuf ans*. Corrected the synthetic readings of *thiéboudiène*, *cimer* and *hibiscus*.
+
+## 28 December 2026 · French writing and scripted exchanges
+
+- Reopened the French practice room with four writing tasks, three annotated samples and five fictional partners. Try an exchange, check a draft, revise it and compare with a model. Sample annotations support touch and keyboard selection.
+- Replaced automatic praise and simulated reviewer delays with 13 optional, local language checks. Added spoken prompts and examples, a clear limit on feedback, a reader’s goal and a local recording option. Kept saved work and earlier conversations available.
+- Labelled local game rivals, contacts and rankings as simulations. Weekly points now use the last seven days of recorded activity.

@@ -24,6 +24,8 @@ LingoLift is an illustrated French and Spanish learning game. Choose a language 
 
 [Dialect tours](https://french-game-beryl.vercel.app/real-world/dialects) and [Slang & verlan](https://french-game-beryl.vercel.app/real-world/slang) ask you to pass on a message in other words. The [source notes](docs/FRENCH_USAGE.md) explain the intended meanings and the limits of a single synthetic voice.
 
+In the [French writing room](https://french-game-beryl.vercel.app/french?studio=writing), try a draft, check it for a small set of patterns and compare with a model. [Review a sample](https://french-game-beryl.vercel.app/french?studio=review) or try a [scripted conversation](https://french-game-beryl.vercel.app/french?studio=partners). Replies and revisions remain local. Saving one requires an explicit action. Players, contacts and replies in this room are simulated.
+
 For shorter French rounds, [build a sentence](https://french-game-beryl.vercel.app/game/sentence-builder) from word tiles or type a draft. [Grammar Drill](https://french-game-beryl.vercel.app/game/grammar) includes a hint and a full spoken example. [Spaced Review](https://french-game-beryl.vercel.app/game/srs-review) alternates word review with gaps in sentences. Pause [Falling Words](https://french-game-beryl.vercel.app/game/falling-words) to hear the words you missed and study how their letters sound.
 
 ## Offline and privacy

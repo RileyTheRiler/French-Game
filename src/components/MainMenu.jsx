@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -56,7 +56,15 @@ const MainMenu = () => {
     const [showShop, setShowShop] = useState(false);
     const [showAchievements, setShowAchievements] = useState(false);
     const [showGrammar, setShowGrammar] = useState(false);
-    const [showSocial, setShowSocial] = useState(false);
+    const [params,setParams]=useSearchParams();
+    const studio=params.get('studio');
+    const showSocial=['friends','writing','review','partners','coop','rivals'].includes(studio);
+    function showPractice(section) {
+        const next=new URLSearchParams(params);
+        if(section) next.set('studio',section);
+        else next.delete('studio');
+        setParams(next,{replace:true,preventScrollReset:true});
+    }
 
     const [showStats, setShowStats] = useState(false);
     const [showGoals, setShowGoals] = useState(false);
@@ -78,7 +86,7 @@ const MainMenu = () => {
 
     // Check for Weekly Recap
     React.useEffect(() => {
-        if (!getWeeklySummary) return;
+        if (!getWeeklySummary || showSocial) return;
         const weeklyData = getWeeklySummary();
         const hasActivity = weeklyData.some(d => d.xp > 0);
 
@@ -91,7 +99,7 @@ const MainMenu = () => {
                 setShowWeeklyRecap(true);
             }
         }
-    }, [getWeeklySummary, stats.lastWeeklyRecap]);
+    }, [getWeeklySummary, stats.lastWeeklyRecap, showSocial]);
 
     const getNextBestAction = () => {
         // Priority 1: Due Words
@@ -647,7 +655,7 @@ const MainMenu = () => {
                 <Button variant="ghost" size="sm" aria-label="Leaderboard" title="Leaderboard" onClick={() => setShowLeaderboard(true)} className="rounded-full h-12 w-12 p-0">
                     <Trophy size={20} className="text-yellow-400" />
                 </Button>
-                <Button variant="ghost" size="sm" aria-label="Friends" title="Friends" onClick={() => setShowSocial(true)} className="rounded-full h-12 w-12 p-0">
+                <Button variant="ghost" size="sm" aria-label="Friends" title="Friends" onClick={() => showPractice('friends')} className="rounded-full h-12 w-12 p-0">
                     <Users size={20} className="text-violet-400" />
                 </Button>
                 <Button variant="ghost" size="sm" aria-label="Dictionary" title="Dictionary" onClick={() => setShowDictionary(true)} className="rounded-full h-12 w-12 p-0">
@@ -1082,9 +1090,7 @@ const MainMenu = () => {
                     />
                 )}
                 {showSocial && (
-                    <SocialModal
-                        onClose={() => setShowSocial(false)}
-                    />
+                    <SocialModal initial={studio} onClose={()=>showPractice(null)}/>
                 )}
                 {showWeeklyRecap && (
                     <WeeklyRecapModal

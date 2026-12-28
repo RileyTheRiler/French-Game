@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Trophy, Medal, Crown, Flame, Globe, TrendingUp } from 'lucide-react';
+import { X, Trophy, Medal, Crown, Flame, TrendingUp } from 'lucide-react';
 import { useProgress } from '../context/ProgressContext';
 import { useSocial } from '../context/SocialContext';
 import { getLeagueByXP, getLeagueProgress, getNextLeague, getXPToNextLeague } from '../data/leagues';
@@ -58,18 +58,8 @@ const LeaderboardModal = ({ onClose }) => {
     const { stats, level, getWeeklySummary } = useProgress();
     const { friends } = useSocial();
     const [tab, setTab] = useState('weekly');
-    const [isOffline, setIsOffline] = useState(!navigator.onLine);
-
-    useEffect(() => {
-        const handleOnline = () => setIsOffline(false);
-        const handleOffline = () => setIsOffline(true);
-        window.addEventListener('online', handleOnline);
-        window.addEventListener('offline', handleOffline);
-        return () => {
-            window.removeEventListener('online', handleOnline);
-            window.removeEventListener('offline', handleOffline);
-        };
-    }, []);
+    const weeklyData = getWeeklySummary ? getWeeklySummary() : [];
+    const userWeeklyXP = weeklyData.reduce((sum, day) => sum + (day.xp || 0), 0);
 
     // Determine data based on tab
     let baseData = [];
@@ -80,7 +70,7 @@ const LeaderboardModal = ({ onClose }) => {
         // Map friends to leaderboard format
         baseData = friends.map(f => ({
             name: f.name,
-            xp: f.weeklyXp || f.xp, // Simulating weekly vs total for now
+            xp: f.xp ?? 0,
             level: f.level,
             streak: 0, // Mock streak for friends if missing
             country: f.country
@@ -92,7 +82,7 @@ const LeaderboardModal = ({ onClose }) => {
     // Insert user into leaderboard
     const userEntry = {
         name: "You",
-        xp: isSeasonal ? (stats.seasonalXp || 0) : (tab === 'weekly' ? Math.min(stats.xp, 3000) : stats.xp),
+        xp: isSeasonal ? (stats.seasonalXp || 0) : (tab === 'weekly' ? userWeeklyXP : stats.xp),
         level: level,
         streak: stats.streak || 0,
         country: "🌍",
@@ -103,9 +93,6 @@ const LeaderboardModal = ({ onClose }) => {
         .sort((a, b) => b.xp - a.xp)
         .map((entry, idx) => ({ ...entry, rank: idx + 1 }));
 
-    // Calculate user's league info
-    const weeklyData = getWeeklySummary ? getWeeklySummary() : [];
-    const userWeeklyXP = weeklyData.reduce((sum, day) => sum + (day.xp || 0), 0);
     const userLeague = getLeagueByXP(userWeeklyXP);
     const nextLeague = getNextLeague(userLeague.id);
     const leagueProgress = getLeagueProgress(userWeeklyXP);
@@ -135,10 +122,10 @@ const LeaderboardModal = ({ onClose }) => {
                             </div>
                             <div>
                                 <h2 className="text-2xl font-black text-white">Leaderboard</h2>
-                                <p className="text-amber-300/80 text-sm">Compete with learners worldwide</p>
+                                <p className="text-amber-300/80 text-sm">Your XP alongside fictional players</p>
                             </div>
                         </div>
-                        <Button variant="ghost" onClick={onClose} className="rounded-full h-10 w-10 p-0">
+                        <Button variant="ghost" aria-label="Close leaderboard" onClick={onClose} className="rounded-full h-10 w-10 p-0">
                             <X size={20} />
                         </Button>
                     </div>
@@ -216,20 +203,9 @@ const LeaderboardModal = ({ onClose }) => {
                             exit={{ opacity: 0, x: 20 }}
                             className="space-y-2"
                         >
-                            {isOffline ? (
-                                <div className="text-center py-12 text-slate-500">
-                                    <Globe size={48} className="mx-auto mb-4 opacity-50 text-slate-600" />
-                                    <p className="font-bold text-slate-300 mb-1">You are offline</p>
-                                    <p className="text-sm">Leaderboards are not available without an internet connection.</p>
-                                </div>
-                            ) : leaderboard.length === 0 ? (
-                                <div className="text-center py-8 text-slate-500">
-                                    No friends yet! Add some in the Social Hub.
-                                </div>
-                            ) : (
-                                leaderboard.map((player, idx) => (
+                            {leaderboard.map((player, idx) => (
                                     <motion.div
-                                        key={player.name}
+                                        key={player.rank+'-'+player.name}
                                         initial={{ opacity: 0, y: 10 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{ delay: idx * 0.05 }}
@@ -273,15 +249,14 @@ const LeaderboardModal = ({ onClose }) => {
                                             <p className="text-xs text-slate-500">XP</p>
                                         </div>
                                     </motion.div>
-                                ))
-                            )}
+                            ))}
                         </motion.div>
                     </div>
 
                     {/* Footer */}
                     <div className="p-4 border-t border-white/10 bg-slate-900/50 text-center">
                         <p className="text-slate-400 text-sm">
-                            Keep learning to climb the ranks! 🚀
+                            The other scores are simulated. XP tracks game activity.
                         </p>
                     </div>
                 </Card>

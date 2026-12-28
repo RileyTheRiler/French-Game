@@ -172,7 +172,7 @@ export const ACHIEVEMENTS = [
     {
         id: 'first_writing',
         title: 'First Draft',
-        description: 'Submit your first writing for correction.',
+        description: 'Save your first writing exercise.',
         icon: '✏️',
         xpReward: 30,
         condition: (stats) => stats.communityStats?.writingsSubmitted >= 1
@@ -180,7 +180,7 @@ export const ACHIEVEMENTS = [
     {
         id: 'first_correction',
         title: 'Helpful Hand',
-        description: 'Give your first correction to another learner.',
+        description: 'Save your first review of a sample draft.',
         icon: '✅',
         xpReward: 50,
         condition: (stats) => stats.communityStats?.correctionsGiven >= 1
@@ -188,7 +188,7 @@ export const ACHIEVEMENTS = [
     {
         id: 'corrections_10',
         title: 'Grammar Guardian',
-        description: 'Give 10 corrections to help others.',
+        description: 'Save 10 reviews of sample drafts.',
         icon: '🛡️',
         xpReward: 150,
         condition: (stats) => stats.communityStats?.correctionsGiven >= 10
@@ -196,15 +196,15 @@ export const ACHIEVEMENTS = [
     {
         id: 'first_penpal',
         title: 'First Pen Pal',
-        description: 'Connect with your first language partner.',
+        description: 'Try your first fictional practice partner.',
         icon: '🤝',
         xpReward: 25,
         condition: (stats) => stats.messagingStats?.partnersConnected >= 1
     },
     {
         id: 'native_connection',
-        title: 'Native Connection',
-        description: 'Exchange 50 messages with language partners.',
+        title: 'Practice Correspondent',
+        description: 'Save 50 replies to practice characters.',
         icon: '💬',
         xpReward: 100,
         condition: (stats) => stats.messagingStats?.totalMessages >= 50
@@ -212,7 +212,7 @@ export const ACHIEVEMENTS = [
     {
         id: 'writing_star',
         title: 'Writing Star',
-        description: 'Submit 5 writings for correction.',
+        description: 'Save 5 writing exercises.',
         icon: '⭐',
         xpReward: 75,
         condition: (stats) => stats.communityStats?.writingsSubmitted >= 5

@@ -36,6 +36,7 @@ const preferred = {
     suis: 'sɥi', où: 'u', que: 'kə', qui: 'ki', leur: 'lœʁ', heures: 'œʁ', eau: 'o',
     // Context in the regional and informal exchanges, including the
     // thank-you interjection cimer rather than the homographic verb.
+    berlin:'bɛʁlɛ̃', poutine:'putin',
     tiguidou:'tigidu', natel:'natɛl', essencerie:'ɛsɑ̃sʁi', thiéboudiène:'tjebudjɛn',
     bissap:'bisap', cimer:'simɛʁ', keuf:'kœf', keufs:'kœf', relou:'ʁəlu', chanmé:'ʃɑ̃me',
     chelou:'ʃəlu', kiffer:'kife', kiffe:'kif', seum:'sœm',
@@ -172,6 +173,9 @@ const invalidVariants = new Set(['euro','euros','texte','fera','ferai','feras','
 // In loanwords and initialisms a spelling may have a unique correspondence.
 // Keep these localized to the word, without changing the general aligner.
 const specialSpellings = {
+    hans: [['h',''],['a','a'],['n','n'],['s','s']],
+    football: [['f','f'],['oo','u'],['t','t'],['b','b'],['a','o'],['ll','l']],
+    hey: [['h',''],['ey','ɛ']],
     steward: [['s','s'],['t','t'],['e','i'],['w','w'],['a','a'],['r','ʁ'],['d','t']],
     payez: [['p','p'],['a','e'],['y','j'],['ez','e']],
     ayons: [['a','ɛ'],['y','j'],['ons','ɔ̃']],

@@ -1,11 +1,12 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, ChevronDown, Mic, RotateCcw, Square } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, RotateCcw } from 'lucide-react';
 import { shuffle } from '../model';
 import { stopExample } from '../courseAudio';
 import { useLearner } from '../useLearner';
 import { Line, Listen } from '../Elements';
 import { ModelLine, StepTitle } from '../lessons/Shared';
+import RecordReply from '../components/RecordReply';
 import { useVoiceRecorder } from '../../hooks/useVoiceRecorder';
 
 function Inbox({ job, rows, meeting }) {
@@ -19,23 +20,6 @@ function Inbox({ job, rows, meeting }) {
         </div>)}
         {meeting && rows.length === job.meeting.length && <ModelLine text={job.reply}/>}
     </section>;
-}
-
-function RecordReply({ voice, busy }) {
-    const { recording, clip, start, stop, reset, error } = voice;
-    return <div className="wk-voice">
-        <div className="ll-row">
-            {recording ?
-                <button className="ll-btn ll-stop" type="button" onClick={stop}><Square size={16}/> Stop</button> :
-                busy ? <button className="ll-btn secondary" type="button" onClick={reset}>Cancel recording</button> :
-                    <button className="ll-btn secondary" type="button" onClick={start}><Mic size={17}/>{clip ? 'Record again' : 'Record a reply'}</button>}
-            {clip && <button className="ll-link" type="button" onClick={reset}>Discard recording</button>}
-        </div>
-        <p className="ll-subtle" role="status">{error || (recording ? 'Recording for up to 30 seconds…' :
-            busy ? 'Waiting for the microphone…' : clip ? 'Listen to your turn. Compare the details and tone with a reply below.' :
-                'Recording is optional and stays on this device until you leave this turn.')}</p>
-        {clip && <audio src={clip} aria-label="Your recorded reply" controls onPlay={stopExample}/>}
-    </div>;
 }
 
 function Turn({ row, step, count, meeting, speaker, choose }) {

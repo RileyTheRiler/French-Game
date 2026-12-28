@@ -22,6 +22,8 @@
 
 14. Open [Dialect tours](https://french-game-beryl.vercel.app/real-world/dialects?group=belgium). Type *septante* into search and start the message. Use **Sounds** to hear *quatre-vingts euros*. In [Slang & verlan](https://french-game-beryl.vercel.app/real-world/slang?group=texting), expand *JPP* to see and hear the full phrase. Open [the source notes](docs/FRENCH_USAGE.md) to check why a particular meaning was chosen.
 
+15. Visit [French writing](https://french-game-beryl.vercel.app/french?studio=writing) and choose **Introduce Yourself**. Write *Je suis 22 ans.* Choose **Check draft** and try an edit before opening the suggestion. Compare with an example, then try a [scripted exchange](https://french-game-beryl.vercel.app/french?studio=partners). These local checks can miss errors. The characters are fictional.
+
 ## Why these activities?
 
 Open [How practice works](https://french-game-beryl.vercel.app/evidence) from Progress or Practice. Pick a level, try a mission and adapt it in a message. Expand a question to see the research, the limits and an activity to try. The [full review](docs/LEARNING_EVIDENCE.md) includes a proposed comparison with independent, delayed communication tasks. No controlled learning study has been run on this game.

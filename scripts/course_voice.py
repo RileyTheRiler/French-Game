@@ -107,6 +107,12 @@ def short_vowel_word(lang, text):
 # (dos, rythme) or choose a different sense of a word. Correct the phoneme
 # sequence, leaving the model's phrase breaks and surrounding words intact.
 FR_SOUNDS = {
+    # The writing studio uses French readings of football and the name
+    # Hans. Avoid false links at clause breaks and before et.
+    "mapˈɛl ˈɑ̃z e": "mapˈɛl ˈans e", "fˈʊtbɔːl": "futbˈol",
+    "vakˈɑ̃sz ideˈal": "vakˈɑ̃s ideˈal", "iʁjˈevuz e puʁkw": "iʁjˈevu e puʁkw",
+    "fotˈoz e de-": "fotˈo e de-", "pɛ̃tˈyʁz avˌɑ̃": "pɛ̃tˈyʁ avˌɑ̃",
+    "pʁezɑ̃tˈevuz ɑ̃ fʁɑ̃sˈɛ": "pʁezɑ̃tˈevu ɑ̃ fʁɑ̃sˈɛ",
     # In the regional collection the phonemizer switches language for
     # thiéboudiène, reads cimer as a verb and over-links plural nouns.
     "θˌɪʲeɪbuːdˈaɪiːn": "tjebudjˈɛn", "simˈe puʁ lə- kad": "simˈɛʁ puʁ lə- kad",
@@ -137,6 +143,7 @@ FR_SOUNDS = {
     "emanˈɑ̃": "emˈan", "divɛʁʒˈɑ̃": "divˈɛʁʒ", "kɔmˌɑ̃ alˈe": "kɔmˌɑ̃t alˈe",
 }
 FR_SINGLE = {
+    "hans": "ˈans",
     "cimer": "simˈɛʁ",
     "à plus !": "a plˈys!", "en plus": "ɑ̃ plˈys", "un peu plus": "œ̃ pø plˈys",
     "dites-m’en plus": "dit mɑ̃ plˈys", "éclaire plus": "eklˈɛʁ plˈys",
@@ -159,6 +166,10 @@ FR_SINGLE = {
 # examples. Limit these readings to their actual context. The same sound
 # sequences can represent required links in other phrases.
 GRAMMAR_READINGS = {
+    "je vais écrire un message avec le nom du téléphone utilisé.": [("vˈɛz ekʁ", "vˈɛ ekʁ")],
+    "qu'est-ce que tu fais aujourd'hui ?": [("fˈɛz oʒuʁ", "fˈɛ oʒuʁ")],
+    "retrouvons-nous à l’entrée du parc à sept heures.": [("nuz a lɑ̃", "nu a lɑ̃")],
+    "où iriez-vous et pourquoi ?": [("iʁjˈevuz e", "iʁjˈevu e")],
     "je prends une pomme.": [("pʁˈɑ̃z yn", "pʁˈɑ̃ yn")],
     "je voudrais une pomme. la pomme est pour ma sœur.": [("vudʁˈɛz yn", "vudʁˈɛ yn")],
     "nous mangeons ici.": [("mɑ̃ʒˈɔ̃z", "mɑ̃ʒˈɔ̃")],

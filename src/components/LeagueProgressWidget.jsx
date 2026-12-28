@@ -24,6 +24,7 @@ const LeagueProgressWidget = ({ onClick }) => {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={onClick}
+            aria-label={'Leaderboard · '+weeklyXP+' XP in the last seven days'}
             className="w-full glass-panel p-4 bg-gradient-to-r from-violet-900/30 to-purple-900/30 border border-violet-500/20 rounded-2xl text-left group transition-all hover:border-violet-400/40"
         >
             <div className="flex items-center justify-between">

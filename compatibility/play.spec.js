@@ -397,3 +397,22 @@ test('use a French texting hint and keep the result separate from unassisted cho
     await expect(page.locator('.fu-round')).toContainText('With a hint or model');
     await fits(page);
 });
+
+test('revise a French sentence after a prompt without saving a draft',async({page})=>{
+    await page.goto('/french?studio=writing');
+    const studio=page.locator('.studio-scroll');
+    await press(studio.locator('.st-pick').filter({hasText:'Introduce Yourself'}));
+    const reply=studio.getByRole('textbox',{name:'Your French reply'});
+    await reply.fill('Je suis 22 ans.');
+    await press(button(page,'Check draft'));
+    await expect(studio).toContainText('Which verb do you use to give your age?');
+    await press(studio.locator('summary').filter({hasText:'Show a suggestion'}));
+    await expect(studio.locator('.st-change')).toContainText('J’ai 22 ans');
+    await press(button(page,'Revise this phrase'));
+    await expect(reply).toBeFocused();
+    expect(await reply.evaluate(el=>el.value.slice(el.selectionStart,el.selectionEnd))).toBe('Je suis 22 ans');
+    await reply.fill('J’ai 22 ans.');
+    await press(button(page,'Check draft'));
+    await expect(studio).toContainText('No patterns matched');
+    expect(await studio.evaluate(el=>el.scrollWidth<=el.clientWidth+1)).toBe(true);
+});

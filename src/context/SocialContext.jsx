@@ -70,6 +70,7 @@ export const SocialProvider = ({ children }) => {
 
     // Simulate friend activity (XP gains)
     useEffect(() => {
+        if (!coopGroup) return;
         const interval = setInterval(() => {
             if (coopGroup) {
                 const randomGain = Math.floor(Math.random() * 50);
@@ -83,44 +84,18 @@ export const SocialProvider = ({ children }) => {
     }, [coopGroup]);
 
     const addFriend = useCallback((code) => {
-        return new Promise((resolve, reject) => {
-            setTimeout(() => {
-                const normalizedCode = code.toUpperCase().trim();
-
-                if (friends.some(f => f.id === MOCK_NPCS[normalizedCode]?.id)) {
-                    reject(new Error("Already friends with this user!"));
-                    return;
-                }
-
-                if (MOCK_NPCS[normalizedCode]) {
-                    const newFriend = {
-                        ...MOCK_NPCS[normalizedCode],
-                        addedAt: Date.now(),
-                        xp: Math.floor(Math.random() * 5000),
-                        weeklyXp: Math.floor(Math.random() * 1000)
-                    };
-                    setFriends(prev => [...prev, newFriend]);
-                    resolve(newFriend);
-                } else if (normalizedCode === 'FORCE_ERROR') {
-                    reject(new Error("User not found"));
-                } else {
-                    const newFriend = {
-                        id: `user_${Date.now()}`,
-                        name: `User_${code}`,
-                        level: 1,
-                        country: '🌍',
-                        isNPC: false,
-                        addedAt: Date.now(),
-                        xp: 0,
-                        weeklyXp: 0,
-                        avatar: '👤'
-                    };
-                    setFriends(prev => [...prev, newFriend]);
-                    resolve(newFriend);
-                }
-            }, 800);
-        });
-    }, [friends]);
+        const key=code.trim().toUpperCase();
+        if (!key) throw new Error('Enter a nickname first.');
+        const preset=Object.hasOwn(MOCK_NPCS,key) ? MOCK_NPCS[key] : null;
+        const id=preset?.id ?? 'nickname_'+key;
+        if (friends.some(friend=>friend.id===id)) throw new Error('That character is already on your team.');
+        const next={
+            id,name:code.trim(),level:1,country:'🌍',avatar:'👤',...preset,
+            isNPC:true,addedAt:Date.now(),xp:0,weeklyXp:0
+        };
+        setFriends(previous=>[...previous,next]);
+        return next;
+    },[friends]);
 
     const removeFriend = useCallback((friendId) => {
         setFriends(prev => prev.filter(f => f.id !== friendId));
@@ -135,8 +110,8 @@ export const SocialProvider = ({ children }) => {
         };
         setCoopGroup(group);
         setUserCoopStartXp(stats.xp); // Snapshot current XP as baseline
-        setFriendsProgress(Math.floor(Math.random() * 2000)); // Random starting progress from friends
-    }, [store, friends, stats.xp]);
+        setFriendsProgress(0);
+    }, [friends, stats.xp]);
 
     const leaveCoopGroup = useCallback(() => {
         setCoopGroup(null);

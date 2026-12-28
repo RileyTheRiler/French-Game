@@ -46,6 +46,15 @@ export function contextualEnding(word, next) {
     if (/^c[’']est$/.test(number) && /^(un|une)$/.test(noun)) return 't';
 }
 
+// The course speaker connects the auxiliary and following vowel in
+// these phrases. Some links vary with register and the speaker.
+export function verbLink(word,next) {
+    if (!next) return;
+    if (/^suis$/i.test(word) && /^allée?$/i.test(next)) return 'z';
+    if (/^est$/i.test(word) && /^arrivée?$/i.test(next)) return 't';
+    if (/^c[’']était$/i.test(word) && /^agréable$/i.test(next)) return 't';
+}
+
 // Include frequent links before a vowel or a known mute h. A space with
 // punctuation, an aspirated h or a protected word breaks the link.
 export function liaisonSound(word, next) {
@@ -54,7 +63,7 @@ export function liaisonSound(word, next) {
     if (!/^[aàâæeéèêëiîïoôœuùûü]/.test(neighbour) &&
         !/^(y|yeux)$/.test(neighbour) && !/^h(abit|eure|omm|ôt|ôp|iver|orair|istoire|ier|umain|onnêt)/.test(neighbour)) return;
     if (/^(oui|onze|huit|ouistiti)/.test(neighbour)) return;
-    const contextual=contextualEnding(word,next);
+    const contextual=contextualEnding(word,next) || verbLink(word,next);
     if (contextual && contextual!=='silent') return contextual;
     const lower = word.toLowerCase();
     // In “vous et Marie” or “chez vous avec …”, vous is a stressed pronoun.

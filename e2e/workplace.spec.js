@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { start, hear, audit } from './recordedExamples';
+import { start, hear, audit, simulatedMicrophone } from './recordedExamples';
 import { button, getProfile } from './helpers';
 import { cases } from '../src/learning/work/content';
 
@@ -107,21 +107,7 @@ test('keyboard and small-screen use, including a denied microphone and spelling 
 });
 
 test('a practice recording stays local and is released on a new meeting turn or language change',async({page})=>{
-    await page.addInitScript(()=>{
-        window.revoked=[];
-        const revoke=URL.revokeObjectURL;
-        URL.revokeObjectURL=function(url){ window.revoked.push(url); revoke.call(URL,url); };
-        Object.defineProperty(navigator.mediaDevices,'getUserMedia',{value:async()=>{
-            const audio = new AudioContext();
-            const out = audio.createMediaStreamDestination();
-            const silence = audio.createConstantSource();
-            silence.offset.value=0;
-            silence.connect(out);
-            silence.start();
-            window.take=out.stream;
-            return window.take;
-        }});
-    });
+    await simulatedMicrophone(page);
     const unexpected=[];
     page.on('request',req=>{ if (['PUT','POST','PATCH'].includes(req.method())) unexpected.push(req.url()); });
     await start(page,'fr','/work?case=medical&task=meeting');
