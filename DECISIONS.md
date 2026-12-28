@@ -259,3 +259,9 @@ We verified the speaker’s /t/ in additional phrases with *est*. The model some
 ## 2026-12-28 · Review materials stay outside the app
 
 Generate listening forms locally from checked-in clips. Each person can hear one version per word, with the opposite voice on the parallel form. Keep answer labels in a separate key and credit the recordings with each form. File order is reproducible. The HTML has no scripts or response collection. A restricted browser can serve one form on loopback. Keep the directory out of version control and the web build. Human judgments and learner data remain separate from software checks.
+
+## 2026-12-28 · Check spellings against the actual voice
+
+The word panel and the synthetic voice each apply stress rules. Both put the stress on the final syllable of unaccented *picnic*. That conflicted with *pícnic* in the bakery message. The town now models the same adapted spelling and accepts the old typed response. Two spellings in an introduction name the same character, so the renderer reuses the accented take for both. The exception applies to this character. We cannot infer a new user’s preferred pronunciation from a name.
+
+Use [a pinned Spanish list](docs/SPEECH.md#checking-spanish-word-stress) to find candidates for review. Keep its narrow and regional transcriptions outside the app. Many entries have no stress mark, and both forms of the character’s name and both versions of the loanword were absent. Even complete agreement on the remaining words could not establish recording quality.

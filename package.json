@@ -8,11 +8,13 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "check:spanish": "node scripts/check-spanish.mjs",
     "review:voices": "node scripts/listening-review.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:ui": "vitest --ui",
     "test:e2e": "playwright test",
+    "test:layouts": "playwright test --config=playwright.layouts.config.js",
     "test:journey": "playwright test --config=playwright.journey.config.js",
     "test:compat": "playwright test --config=playwright.compat.config.js",
     "test:offline": "playwright test --config=playwright.offline.config.js"

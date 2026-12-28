@@ -64,6 +64,10 @@ npm run test:compat
 
 Set `CHROMIUM_PATH` to a local Chrome or Chromium executable to use an existing installation. With `npm run preview` running on port 4173, run `node scripts/verify-release.mjs` to exercise a production build. The compatibility suite uses Chromium and WebKit phone profiles and desktop Firefox. On Linux, Playwright may also need its recommended OS dependencies. For a longer release audit, run `npm run test:journey` after a production build. Two fresh browsers travel from the playroom to the theatre, handle all 24 missions per language and answer every core card through the interface.
 
+For a broader screen and accessibility check, run `npm run test:layouts` after building. Chromium opens each entry on a fresh profile in French and Spanish. It checks for overflow, visible controls, unnamed buttons and loading errors at 320, 568, 768 and 1440 pixels. It also runs axe on the smallest and largest layouts. Interaction flows and assistive technology still need separate testing.
+
+Course editors can [compare Spanish readings with a pinned dictionary](docs/SPEECH.md#checking-spanish-word-stress) or [prepare a blind listening review](docs/VALIDATION.md). Both checks run outside the learning app.
+
 The main branch workflow verifies the Vercel deployment for the pushed revision, checks the public release marker, and plays through mobile Chrome at the permanent address.
 
 ## Where to work

@@ -1,0 +1,67 @@
+import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { levels, modes } from '../src/learning/model';
+import { notes } from '../src/learning/spelling/notes';
+import { residentsAt } from '../src/learning/data/residents';
+import { briefs } from '../src/learning/work/briefs';
+import { stops } from '../src/learning/relay/content';
+import { lessonBooks, topicSlugs } from '../src/learning/lessons/library';
+
+const sizes = [[320,736], [568,320], [768,1024], [1440,920]];
+const tags = ['wcag2a','wcag2aa','wcag21a','wcag21aa'];
+
+// Exercise route entry from a blank profile. Activity-specific checks in e2e
+// and compatibility handle interactions, keyboard order and later screens.
+function entries(lang) {
+    return [
+        '/', '/map', '/practice', '/progress', '/check-in', '/sounds',
+        '/sounds/practice?voices=mixed', '/lessons', '/spelling', '/work', '/relay',
+        '/messages', '/messages/bakery', '/messages/meet', '/mission/bakery',
+        '/scenes', '/scenes/cafe_order', '/evidence',
+        ...Object.keys(modes).map(mode=>'/practice/'+mode),
+        ...notes[lang].map(note=>'/spelling/'+note.id),
+        ...levels.map(level=>'/story/'+level),
+        ...residentsAt(lang).map(person=>'/meet/'+person.id),
+        ...stops.map(stop=>'/relay/'+stop.id),
+        ...lessonBooks[lang].map(book=>'/lessons?topic='+topicSlugs[book.id]),
+        ...briefs.flatMap(({id})=>['','&task=words','&task=email','&task=meeting'].map(task=>'/work?case='+id+task))
+    ];
+}
+
+for (const lang of ['fr','es']) {
+    for (const route of entries(lang)) {
+        test(lang+' · '+route,async({page})=>{
+            const errors=[];
+            page.on('pageerror',error=>errors.push(error.message));
+            page.on('response',response=>{
+                if(response.status()>=400) errors.push(response.status()+' '+response.url());
+            });
+            await page.addInitScript(lang=>{
+                localStorage.setItem('lingolift.language',lang);
+                Object.defineProperty(window,'speechSynthesis',{value:undefined});
+            },lang);
+            await page.goto(route,{waitUntil:'domcontentloaded'});
+            await expect(page.getByLabel('Learning language')).toHaveValue(lang);
+            const main = page.getByRole('main');
+            const actions = main.locator(':is(button,a[href],input,select,textarea):visible');
+            await expect(actions.first()).toBeVisible();
+            expect(new URL(page.url()).pathname).toBe(route.split('?')[0]);
+            await page.evaluate(()=>document.fonts.ready);
+            for (const [width,height] of sizes) {
+                await test.step(width+' × '+height, async()=>{
+                    await page.setViewportSize({width,height});
+                    await page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+                    const overflow = await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+                    expect.soft(overflow,'horizontal overflow in pixels').toBeLessThanOrEqual(1);
+                    await expect.soft(actions.first()).toBeVisible();
+                    await expect.soft(page.getByRole('button',{name:/^\s*$/u})).toHaveCount(0);
+                    if (width===320 || width===1440) {
+                        const {violations} = await new AxeBuilder({page}).withTags(tags).analyze();
+                        expect.soft(violations.map(v=>[v.id,v.nodes[0].target,v.nodes[0].failureSummary])).toEqual([]);
+                    }
+                });
+            }
+            expect(errors).toEqual([]);
+        });
+    }
+}
