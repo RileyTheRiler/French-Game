@@ -144,6 +144,19 @@ async function recordingCheck(page,lang) {
 async function checkFrenchEndings(page) {
     await page.goto('/sounds');
     const listen=await recordingCheck(page,'fr');
+    const endings=page.locator('.ll-endings');
+    await listen(endings.getByRole('group',{name:'Word 1'}),'soleil');
+    await listen(endings.getByRole('group',{name:'Word 2'}),'bouteille');
+    await endings.getByRole('button',{name:'Same',exact:true}).click();
+    await endings.locator('.ending-result').filter({hasText:'Yes. Both end in /j/.'}).waitFor();
+    assert.deepEqual(await endings.locator('.ending-sound b').allTextContents(),['il','ill']);
+    await endings.locator('summary').click();
+    await listen(endings.locator('.ending-context'),'Le soleil est jaune.');
+    await endings.locator('.ending-duo [data-pronounce="soleil"]').click();
+    const tile=page.getByRole('dialog').locator('.pair').last();
+    assert.equal(await tile.locator('b').textContent(),'il');
+    assert.equal(await tile.locator('.ipa').textContent(),'/j/');
+    await page.keyboard.press('Escape');
     for (const [word,ipa] of [['convainc','/kɔ̃vɛ̃/'],['convaincre','/kɔ̃vɛ̃kʁ/']]) {
         await page.locator('.ll-examples [data-pronounce="'+word+'"]').click();
         const dialog=page.getByRole('dialog');
@@ -595,7 +608,7 @@ async function checkGame(baseURL) {
         await playRestaurantModel(page);
         assert.deepEqual(errors, []);
         const checks = 'French and Spanish practice, gradual growth, caregiver reports, park moves, Lina’s picnic, world travel, story choices, word inspection, ' +
-            'audio including exact recordings for French verb endings, Spanish vowels, the picnic and accepted vocabulary variants, draft revision, messages, relay, ' +
+            'audio including exact recordings for French glides, verb endings, Spanish vowels, the picnic and accepted vocabulary variants, draft revision, messages, relay, ' +
             'grammar, workplace tasks, progress, the evidence guide and the original French collection';
         console.log('Verified '+checks+' on '+baseURL);
         if (production) console.log('::notice title=Playable LingoLift::'+baseURL+' passed the mobile production checks');

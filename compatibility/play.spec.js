@@ -660,3 +660,31 @@ test('compare a playroom word in both samples without completing a match',async(
     await expect(page.locator('.ll-bubble')).toContainText('la pelota');
     await expect(page.locator('.ll-crawler .character')).toHaveAttribute('data-pose','reach');
 });
+
+test('compare French ending sounds, open both spellings and listen in context',async({page})=>{
+    await page.goto('/sounds');
+    const game=page.locator('.ll-endings');
+    await expect(button(game,'Same')).toBeDisabled();
+    for(const n of [1,2]) {
+        const word=game.getByRole('group',{name:'Word '+n});
+        await press(button(word,'Listen'));
+        await expect(word).toContainText('Played');
+    }
+    await press(button(game,'Same'));
+    await expect(game.locator('.ending-result')).toContainText('Yes. Both end in /j/.');
+    await expect(game.locator('.ending-sound b')).toHaveText(['il','ill']);
+    await press(game.locator('summary'));
+    await press(button(game.locator('.ending-context'),'Listen'));
+    await fits(page);
+    for(const [w,last] of [['soleil','il'],['bouteille','ill']]){
+        await press(game.locator('.ending-duo [data-pronounce="'+w+'"]'));
+        const dialog=page.getByRole('dialog');
+        await expect(dialog.locator('.pair:not(.quiet)').last().locator('b')).toHaveText(last);
+        await page.keyboard.press('Escape');
+        await expect(dialog).toBeHidden();
+    }
+    await press(button(game,'Next pair'));
+    await press(button(game,'Show words'));
+    await expect(game.locator('.ending-sound .ipa')).toHaveText(['/j/','/l/']);
+    await fits(page);
+});

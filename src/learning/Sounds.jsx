@@ -8,6 +8,7 @@ import { Listen, Line } from './Elements';
 import './library.css';
 import '../pronunciation/pairs.css';
 
+import FrenchEndings from './FrenchEndings';
 import SpanishVowels from './SpanishVowels';
 import OfflineAudio from './components/OfflineAudio';
 import { examples } from './data/patterns';
@@ -35,17 +36,20 @@ export default function Sounds() {
             </div>
         </div>
         <div className="ll-sounds-grid">
-            <section className="ll-panel ll-lookup">
-                <form onSubmit={search}>
-                    <label htmlFor="sound-search">Look up a {language.name} word</label>
-                    <div><Search size={19}/><input id="sound-search" type="text" value={value} lang={lang} maxLength={110}
-                        onChange={e => setValue(e.target.value)} placeholder={word} autoComplete="off" spellCheck="false"/>
-                        <button className="ll-icon" type="submit" aria-label="Show pronunciation"><ArrowRight size={20}/></button>
-                    </div>
-                </form>
-                {notice && <p className="ll-warning" role="alert">{notice}</p>}
-                <SoundPanel key={word} word={word} lang={lang} practice/>
-            </section>
+            <div className="ll-sound-column">
+                <section className="ll-panel ll-lookup">
+                    <form onSubmit={search}>
+                        <label htmlFor="sound-search">Look up a {language.name} word</label>
+                        <div><Search size={19}/><input id="sound-search" type="text" value={value} lang={lang} maxLength={110}
+                            onChange={e => setValue(e.target.value)} placeholder={word} autoComplete="off" spellCheck="false"/>
+                            <button className="ll-icon" type="submit" aria-label="Show pronunciation"><ArrowRight size={20}/></button>
+                        </div>
+                    </form>
+                    {notice && <p className="ll-warning" role="alert">{notice}</p>}
+                    <SoundPanel key={word} word={word} lang={lang} practice/>
+                </section>
+                {lang === 'fr' && <FrenchEndings/>}
+            </div>
             <section className="ll-panel ll-examples">
                 <h2>Listen for a pattern</h2>
                 {examples[lang].map(([letters,sound,line]) => <div key={letters}>

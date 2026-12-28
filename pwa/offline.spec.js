@@ -145,6 +145,17 @@ test('optional course packs can be saved, verified and used offline',async({page
     await page.locator('[data-pronounce=Les]').click();
     await page.getByRole('dialog').getByRole('button',{name:'Slowly',exact:true}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(2);
+    await page.goto('/sounds');
+    const endings=page.locator('.ll-endings');
+    for (const n of [1,2]) {
+        await endings.getByRole('group',{name:'Word '+n}).getByRole('button',{name:'Listen'}).click();
+        await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(n);
+    }
+    await endings.getByRole('button',{name:'Same',exact:true}).click();
+    await expect(endings.locator('.ending-duo [data-pronounce]')).toHaveText(['soleil','bouteille']);
+    await endings.locator('summary').click();
+    await endings.locator('.ending-context').getByRole('button',{name:'Listen'}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(3);
     await page.goto('/sounds/practice?focus=s_z&voices=mixed');
     await expect(page.locator('.contrast-speakers')).toContainText('Voice B');
     await page.getByRole('button',{name:'Hear the word'}).click();
