@@ -9,7 +9,7 @@ export default function Words({ children, lang = 'fr', interactive = true, gloss
     const Tag = interactive ? 'button' : 'span';
     const tokens = [];
     let end = 0;
-    for (const { word, index, next: neighbour } of phraseTokens(children)) {
+    for (const { word, index, next: neighbour, phrase } of phraseTokens(children)) {
         const after = index + word.length;
         // Inline buttons otherwise leave punctuation stranded at line breaks.
         // Keep the text intact, including spaces inside French quotes.
@@ -18,7 +18,7 @@ export default function Words({ children, lang = 'fr', interactive = true, gloss
         const closing = children.slice(after).match(lang==='fr' ?
             /^(?:[.,…]+|[ \u00a0\u202f]*[?!;:»”)]+)+/u : /^[.,…?!;:»”)]+/u)?.[0] ?? '';
         const token = <Tag type={interactive ? 'button' : undefined} className="sound-word" lang={lang}
-            data-pronounce={word} data-next={neighbour} data-gloss={glosses?.[tokens.length]} aria-haspopup={interactive ? 'dialog' : undefined}>{word}</Tag>;
+            data-pronounce={word} data-next={neighbour} data-reading={lang==='fr' ? phrase : undefined} data-gloss={glosses?.[tokens.length]} aria-haspopup={interactive ? 'dialog' : undefined}>{word}</Tag>;
         tokens.push(<Fragment key={index}>
             {between.slice(0,between.length-opening.length)}
             {opening || closing ? <span className="sound-ending">{opening}{token}{closing}</span> : token}

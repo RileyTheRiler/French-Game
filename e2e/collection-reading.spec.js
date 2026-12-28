@@ -1,3 +1,5 @@
+import { Buffer } from 'node:buffer';
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { button } from './helpers';
@@ -55,10 +57,23 @@ async function accessible(page) {
     );
 }
 
+async function finishBook(page, book) {
+    await expect(passage(page)).toHaveText(passageText(book.content));
+    await fits(page);
+    await button(page, 'Check understanding').click();
+    for (const [i, quiz] of book.comprehension.entries()) {
+        await expect(page.locator('main h3')).toHaveText(quiz.question);
+        await fits(page);
+        await button(page.locator('main'), quiz.correctAnswer).click();
+        await button(page, i + 1 === book.comprehension.length ? 'Finish reading' : 'Next question').click();
+    }
+    await button(page, 'Return to library').click();
+}
+
 test('three endings of dix play in context and alone at phone width', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto('/sounds');
-    const words = page.locator('.ll-examples [data-pronounce=dix]');
+    const words = page.locator('.ll-examples > div [data-pronounce=dix]');
     const dialog = page.getByRole('dialog', { name: 'Pronunciation of dix' });
     const durations = [];
     for (const [index, ipa] of ['dis', 'di', 'diz'].entries()) {
@@ -123,19 +138,6 @@ test('tap a gloss, move to its neighbour, listen slowly and review without losin
     expect(baseXP(await saved(page))).toBe(baseXP(stats));
     await fits(page);
 });
-
-async function finishBook(page, book) {
-    await expect(passage(page)).toHaveText(passageText(book.content));
-    await fits(page);
-    await button(page, 'Check understanding').click();
-    for (const [i, quiz] of book.comprehension.entries()) {
-        await expect(page.locator('main h3')).toHaveText(quiz.question);
-        await fits(page);
-        await button(page.locator('main'), quiz.correctAnswer).click();
-        await button(page, i + 1 === book.comprehension.length ? 'Finish reading' : 'Next question').click();
-    }
-    await button(page, 'Return to library').click();
-}
 
 for (const [i, book] of GRADED_READERS.entries()) {
     test('read and check · ' + book.title, async ({ page }) => {
@@ -271,3 +273,40 @@ for (const [path, item] of [
         }
     });
 }
+
+test('silent, pronounced and linking s in plus each play the displayed form', async ({page}) => {
+    await page.setViewportSize({width:320,height:695});
+    await page.goto('/sounds');
+    // Two different MP3s can have the same duration. Check the actual
+    // audio data against the correct catalog entry.
+    await page.evaluate(() => {
+        const create = URL.createObjectURL;
+        URL.createObjectURL = blob => { window.currentExample = blob; return create(blob); };
+    });
+    const frSpeech=JSON.parse(readFileSync('src/learning/data/fr-speech.json','utf8'));
+    const checkClip=async key=>{
+        const [pack,start,length]=frSpeech.clips[key];
+        const expected=readFileSync('public/speech/'+frSpeech.files[pack]).subarray(start,start+length);
+        const played=await page.evaluate(async () => Array.from(new Uint8Array(await window.currentExample.arrayBuffer())));
+        expect(Buffer.from(played).equals(expected),key).toBe(true);
+    };
+    const words=page.locator('.ll-examples > div [data-pronounce=plus]');
+    const dialog=page.getByRole('dialog',{name:'Pronunciation of plus'});
+    await expect(words).toHaveCount(3);
+    for(const [index,ipa] of ['ply','plys','plyz'].entries()) {
+        const word=words.nth(index);
+        const row=word.locator('xpath=ancestor::p/..');
+        const count=await page.evaluate(()=>window.played.length);
+        await button(row,'Listen').click();
+        await expect.poll(()=>page.evaluate(()=>window.played.length)).toBe(count+1);
+        await checkClip(['plus tôt','à plus !','plus utile'][index]);
+        await word.click();
+        await expect(dialog.locator('.sound-heading')).toContainText('/'+ipa+'/');
+        await expect(dialog.locator('.pair').last()).toContainText(['silent','/s/','/z/'][index]);
+        await button(dialog,'Listen').click();
+        await expect.poll(()=>page.evaluate(()=>window.played.length)).toBe(count+2);
+        await checkClip(['plus','à plus !','plus utile'][index]);
+        await fits(page);
+        await page.keyboard.press('Escape');
+    }
+});

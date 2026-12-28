@@ -32,7 +32,7 @@ export function soundTip(sound) {
     return sounds[sound] ?? 'Listen to the word and compare this sound with its neighbours.';
 }
 
-export function analyzeWord(input, lang, next) {
+export function analyzeWord(input, lang, next, phrase) {
     const word = input.normalize('NFC').match(wordPattern)?.[0];
     if (!word || word.length > 80) return null;
     const parts = [];
@@ -61,6 +61,11 @@ export function analyzeWord(input, lang, next) {
         else if (reading.variants?.length && !['chat', 'un', 'convient', 'fait', 'suis'].includes(lower)) {
             notes.push('Other readings in context include ' + reading.variants.map(v => '/' + v + '/').join(', ') + '.');
         }
+    }
+    if (lang === 'fr' && word.toLowerCase() === 'plus' && phrase) {
+        const ending = parts.at(-1);
+        ending.sound = 's';
+        ending.sounds = ['s'];
     }
     const muted = lang==='fr' && contextualEnding(word,next)==='silent';
     if (muted) {

@@ -2,13 +2,28 @@
 // exactly the same words. Keep elisions and hyphenated forms together.
 export const wordPattern = /\p{L}+(?:[’'‐‑-]\p{L}+)*/gu;
 
+// At the end of these affirmative phrases, the final s of plus is heard.
+// Avoid guessing from position alone. In “je ne sais plus” it is silent.
+export const soundedPlus = ['À plus !', 'En plus', 'Un peu plus', 'Dites-m’en plus', 'Éclaire plus'];
+
+function plusContext(text, index) {
+    const prefix = text.slice(0,index).trimEnd().toLowerCase().replaceAll("'",'’');
+    if (/(?:^|\s)à$/.test(prefix)) return soundedPlus[0];
+    if (/(?:^|\s)en$/.test(prefix)) return soundedPlus[1];
+    if (/(?:^|\s)un peu$/.test(prefix)) return soundedPlus[2];
+    if (/(?:^|\s)dites-m’en$/.test(prefix)) return soundedPlus[3];
+    if (prefix.endsWith('puisqu’elle éclaire')) return soundedPlus[4];
+}
+
 export function phraseTokens(text) {
     const matches = [...text.matchAll(wordPattern)];
     return matches.map(([word], i) => {
         const index = matches[i].index;
         const following = matches[i + 1];
         const gap = following && text.slice(index + word.length, following.index);
-        return { word, index, next: gap && /^\s+$/u.test(gap) ? following[0] : undefined };
+        const next = gap && /^\s+$/u.test(gap) ? following[0] : undefined;
+        const phrase = !next && word.toLowerCase() === 'plus' ? plusContext(text,index) : undefined;
+        return { word, index, next, phrase };
     });
 }
 
@@ -40,6 +55,7 @@ export function liaisonSound(word, next) {
     // In “vous et Marie” or “chez vous avec …”, vous is a stressed pronoun.
     if (/^(nous|vous|elles)$/.test(lower) && /^(et|avec)$/.test(neighbour)) return;
     if (lower === 'quand' || (lower === 'comment' && /^allez(?:[-‐‑]vous)?$/.test(neighbour))) return 't';
+    if (lower === 'plus' && /^(utile|utiles|agréable|agréables|en|être)$/.test(neighbour)) return 'z';
     if (lower === 'grand' && neighbour === 'homme') return 't';
     if (lower === 'neuf' && /^(heures?|ans?)$/.test(neighbour)) return 'v';
     if (/^qu[’'](?:ils|elles)$/.test(lower)) return 'z';

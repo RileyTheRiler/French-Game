@@ -18,6 +18,8 @@
 
 12. Open [Grammar lessons](https://french-game-beryl.vercel.app/lessons) and choose [Asking questions](https://french-game-beryl.vercel.app/lessons?topic=questions). In Spanish, try *Donde* first. Use the spelling cue to revise to *Dónde*, then try an original message. Compare what you asked with what the reader would need to know.
 
+13. Open [At work](https://french-game-beryl.vercel.app/work) and try the [clinic meeting](https://french-game-beryl.vercel.app/work?case=medical&task=meeting) in either language. Check the visitor’s needs before committing to a time. Try your own response aloud before choosing. In [Sounds](https://french-game-beryl.vercel.app/sounds), compare *plus tôt*, *À plus !* and *plus utile* in French.
+
 ## Why these activities?
 
 Open [How practice works](https://french-game-beryl.vercel.app/evidence) from Progress or Practice. Pick a level, try a mission and adapt it in a message. Expand a question to see the research, the limits and an activity to try. The [full review](docs/LEARNING_EVIDENCE.md) includes a proposed comparison with independent, delayed communication tasks. No controlled learning study has been run on this game.

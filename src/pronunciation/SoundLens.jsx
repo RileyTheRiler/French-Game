@@ -72,7 +72,8 @@ function Popover({ entry, close, hold, leave, move }) {
             if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
         }}>
         <button className="sound-close" type="button" aria-label="Close pronunciation" onClick={() => close(true)}><X /></button>
-        <SoundPanel key={word + lang + next} word={word} lang={lang} next={next} gloss={target.dataset.gloss} />
+        <SoundPanel key={word + lang + next + target.dataset.reading} word={word} lang={lang} next={next}
+            phrase={target.dataset.reading} gloss={target.dataset.gloss} />
         {line && <div className="sound-navigate">
             <button type="button" aria-label="Previous word" aria-keyshortcuts="ArrowLeft"
                 disabled={line.index===0} onClick={()=>move(-1)}><ArrowLeft size={17}/> Previous</button>

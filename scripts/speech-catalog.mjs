@@ -1,6 +1,7 @@
 // Generate a list of public course strings only. User input, private decks,
 // microphone recordings and language records do not enter the speech pack.
-import { phraseTokens, contextualEnding, liaisonSound, wordPattern } from '../src/pronunciation/tokenize.js';
+import { soundedPlus, phraseTokens, contextualEnding, liaisonSound, wordPattern } from '../src/pronunciation/tokenize.js';
+import { workplaceLines } from '../src/learning/work/content.js';
 import { lessonBooks } from '../src/learning/lessons/library.js';
 import { speechMaterials } from '../src/learning/lessons/content.js';
 import { reviewLines } from '../src/data/reviewExamples.js';
@@ -38,6 +39,7 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     const phrases = new Set();
     const parts = new Set();
     const endings = new Set();
+    const plusLinks = new Set();
     const add = (...items) => items.forEach(line => {
         if (!line) return;
         line = line.normalize('NFC').trim();
@@ -69,7 +71,8 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
                 for (const {word, next} of phraseTokens(line)) {
                     // Append the newer contextual readings at the end to
                     // avoid invalidating previously downloaded packs.
-                    if (contextualEnding(word, next)) endings.add(word+' '+next);
+                    if (word.toLowerCase()==='plus' && liaisonSound(word, next)) plusLinks.add(word+' '+next);
+                    else if (contextualEnding(word, next)) endings.add(word+' '+next);
                     else if (liaisonSound(word, next)) parts.add(word + ' ' + next);
                 }
             }
@@ -176,6 +179,18 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     appendBatch();
     if (lang==='fr') {
         add(...endings);
+        appendBatch();
+    }
+    add(...workplaceLines(lang));
+    appendBatch();
+    if (lang==='fr') {
+        add(...endings);
+        appendBatch();
+    }
+    if (lang==='fr') {
+        // New /z/ pairs come last even when their original sentence
+        // belongs to an earlier batch. Preserve its offline pack address.
+        add(...plusLinks, ...soundedPlus, 'plus tôt','plus utile');
         appendBatch();
     }
     const list = [...unique.values()];

@@ -359,3 +359,27 @@ test('inspect a linked French verb and revise a Spanish question without changin
     await expect(page.locator('.gl-model')).toHaveText('¿Dónde está la panadería?');
     await fits(page);
 });
+
+test('build a workplace draft and retry a meeting response in Spanish',async({page})=>{
+    await page.goto('/practice');
+    await page.getByLabel('Learning language').selectOption('es');
+    await press(page.getByRole('link',{name:'At work'}));
+    await press(page.getByRole('link',{name:'Technology'}));
+    await press(page.getByRole('link',{name:'Email builder'}));
+    await fits(page);
+    for(const text of ['Hola, equipo','En los teléfonos','¿Pueden probar','Gracias por su ayuda']) {
+        await press(page.locator('.wk-options .ll-choice').filter({hasText:text}));
+        await press(button(page,'Add to draft'));
+    }
+    await expect(page.locator('.wk-complete')).toContainText('4 of 4');
+    await fits(page);
+    await press(page.getByRole('link',{name:'Start the meeting'}));
+    await press(button(page,'Show replies'));
+    await press(page.locator('.wk-options .ll-choice').filter({hasText:'martes'}));
+    await expect(page.locator('.wk-feedback')).toHaveAttribute('data-fits','false');
+    await press(button(page,'Try again'));
+    await press(page.locator('.wk-options .ll-choice').filter({hasText:'el lunes en un teléfono'}));
+    await press(button(page,'Next turn'));
+    await expect(page.locator('.wk-prompt')).toContainText('la fecha sigue mal');
+    await fits(page);
+});

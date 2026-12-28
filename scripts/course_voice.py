@@ -107,6 +107,13 @@ def short_vowel_word(lang, text):
 # (dos, rythme) or choose a different sense of a word. Correct the phoneme
 # sequence, leaving the model's phrase breaks and surrounding words intact.
 FR_SOUNDS = {
+    # Match the word readings in the professional scenarios. The engine
+    # sometimes inserts a link before et or between a subject and verb.
+    "ʃˈifʁz o komitˈe": "ʃˈifʁ o komitˈe", "ˈœʁz e yn ˈotʁ": "ˈœʁ e yn ˈotʁ",
+    "tˈɛstz eʃw": "tˈɛst eʃˈu", "bˈoɡ": "bˈɔɡ",
+    "dəmɑ̃dˈevuz yn oɡm": "dəmɑ̃dˈevu yn oɡm",
+    "oʁjˈevuz yn plˈas": "oʁjˈevu yn plˈas", "puʁjˈevuz ɑ̃vwajˈe": "puʁjˈevu ɑ̃vwajˈe",
+    "pʁevwajˈɔ̃z yn": "pʁevwajˈɔ̃ yn", "veʁifiʁˈɔ̃z a nuvˈo": "veʁifiʁˈɔ̃ a nuvˈo",
     # Festival conversations use everyday pronunciation. Avoid an inserted
     # /z/ at the end of the noun phrase or in the friend's short message.
     "klˈez o kafˈe": "klˈe o kafˈe", "tatˈɑ̃z isˈi": "tatˈɑ̃ isˈi",
@@ -124,6 +131,10 @@ FR_SOUNDS = {
     "emanˈɑ̃": "emˈan", "divɛʁʒˈɑ̃": "divˈɛʁʒ", "kɔmˌɑ̃ alˈe": "kɔmˌɑ̃t alˈe",
 }
 FR_SINGLE = {
+    "à plus !": "a plˈys!", "en plus": "ɑ̃ plˈys", "un peu plus": "œ̃ pø plˈys",
+    "dites-m’en plus": "dit mɑ̃ plˈys", "éclaire plus": "eklˈɛʁ plˈys",
+    "plus être": "plyz ˈɛtʁ", "plus en": "plyz ˈɑ̃", "plus utile": "plyz ytˈil",
+    "échouent": "eʃˈu",
     "steward": "stiwˈaʁt", "quignon": "kiɲˈɔ̃",
     "vitæ": "vitˈe", "curriculum vitæ": "kyʁikylˈɔm vitˈe", "révolution": "ʁevɔlysjˈɔ̃",
     "on y": "ɔ̃n ˈi", "vous y": "vuz ˈi",

@@ -117,6 +117,16 @@ test('optional course packs can be saved, verified and used offline',async({page
     await expect(page.locator('.fm-answer')).toContainText('Je vous les emballe.');
     await page.getByRole('button',{name:'Listen slowly'}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await page.goto('/lessons?topic=questions');
+    await page.locator('.gl-model').last().getByRole('button',{name:'Listen',exact:true}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await page.goto('/work?case=legal&task=meeting');
+    await page.locator('.wk-prompt').getByRole('button',{name:'Listen slowly',exact:true}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await page.getByRole('button',{name:'Show replies'}).click();
+    await page.locator('.wk-options button.ll-choice').filter({hasText:'La grande salle'}).click();
+    await page.getByRole('button',{name:'Next turn'}).click();
+    await expect(page.locator('.wk-prompt')).toContainText('Pouvez-vous signer');
     await page.goto('/meet/curtain');
     await page.getByRole('button',{name:'Listen',exact:true}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);

@@ -23,6 +23,7 @@ for (const letter of 'bdfgmnprtz') matches[letter + letter] = matches[letter];
 const groups = Object.fromEntries(Object.entries(matches).map(([key, value]) => [key, value.split('|')]));
 const preferred = {
     hier: 'jɛʁ',
+    augmentation:'ogmɑ̃tasjɔ̃', incorrecte:'ɛ̃kɔʁɛkt', recevrez:'ʁəsəvʁe', prévoyons:'pʁevwajɔ̃',
     alex: 'alɛks', sandwiches: 'sɑ̃dwitʃ',
     est: 'ɛ', bateau: 'bato', beau: 'bo', bonjour: 'bɔ̃ʒuʁ', fais: 'fɛ', fait: 'fɛ', fasse: 'fas', fasses: 'fas',
     peut: 'pø', veux: 'vø', peux: 'pø', ai: 'e', tu: 'ty', dans: 'dɑ̃', prix: 'pʁi', chez: 'ʃe',
@@ -153,7 +154,7 @@ function compoundForm(word, before, after, base) {
     if (word === 'saint' && after === 'émilion') return 'sɛ̃t';
     if (word === 'sous' && after === 'entendu') return 'suz';
     if (word === 'puis' && after === 'je') return 'pɥi';
-    if (word === 'je' && before === 'puis') return 'ʒ';
+    if (word === 'je' && ['puis','dois'].includes(before)) return 'ʒ';
     if (word === 'ce' && ['est','fût'].includes(before)) return 's';
     if (word === 'chef' && after === 'd') return 'ʃɛ';
     if (word === 'vingt' && before !== 'quatre' && /^(?:et|deux|trois|quatre|cinq|six|sept|huit|neuf)$/.test(after)) return 'vɛ̃t';

@@ -172,3 +172,9 @@
 - Added 161 spoken examples, 38 questions with feedback and 12 open-ended messages. Previously displayed answers now require a response or a deliberate reveal.
 - Repaired ambiguous questions, spelling guidance, regular verb exceptions, and the French link in *qu’ils aient*. Added 267 audio clips and preserved all previous recordings.
 - The original French lesson URLs keep their rewards. The new in-lesson summary separates first answers typed before choices, attempts with choices and reveals.
+
+## 2026-12-28 · At work
+
+- Added [four workplaces](https://french-game-beryl.vercel.app/work) in French and Spanish. Find the missing detail in an email or reply to a colleague. Record and compare a response privately or skip recording altogether.
+- Repaired the original French technology email and replaced the repeated meeting with separate business, technology, healthcare and legal exchanges. Removed automatic advancement and negative rewards.
+- Added 359 speech clips across both languages. In French [Sounds](https://french-game-beryl.vercel.app/sounds), hear how *plus* changes in *plus tôt*, *À plus !* and *plus utile*.

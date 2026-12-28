@@ -183,3 +183,11 @@ The original French lesson page printed Markdown tables as plain text, used badg
 Share the lesson reader, response field, options, spelling feedback, sound inspector and recordings across both languages. Keep both French collection routes and their reward schedules, with French as their display language regardless of the active bilingual profile. The six topics per language cover selected forms. They are not a complete grammar syllabus or CEFR assessment.
 
 Show the model after an attempt, a choice or a deliberate reveal. Allow a revision after a typed mismatch. Count first submissions by response mode within this lesson only. Leave the final contextual reply open for comparison and keep the draft in memory. [The evidence review](docs/LEARNING_EVIDENCE.md) distinguishes research on focused instruction from our choice of sequence and number of attempts.
+
+## 2026-12-28 · Give the speaker a reason to answer
+
+The original technology email asked for more than one line from a group with room for one selection. Its finish condition could never be met. The healthcare and legal desks reused the general business email. All three used the business meeting. Keep the four original French sets of terms and give each desk a specific request, a four-part email and two conversational turns in each language.
+
+Use a shared brief and independently worded French and Spanish examples. Judge a reply against the details supplied, such as a deadline, the recipient or whether a forecast is certain. An answer can be good French or Spanish and still fail to do what a colleague asked. Give that reason and time to try again. A learner may rehearse an answer before opening the alternatives. Recording is optional and temporary.
+
+The result counts first selections in that exercise. Keep the French collection reward for finishing a correct email and for first choices matching the meeting brief, once per attempt. These rewards and any comparison with a model do not determine the bilingual profile, stage or practice level.

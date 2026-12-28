@@ -1,0 +1,98 @@
+.wk-index .gl-heading { background:#234361 }
+.wk-index .gl-heading p:last-child { color:#e4edf7 }
+.wk-art {
+  width:142px; height:106px; border-radius:15px; background:#ffb357; margin-right:12px;
+  position:relative; transform:rotate(7deg); flex:none; box-shadow:-7px 8px #183553
+}
+.wk-art>div {
+  background:#fffcf0; box-shadow:0 3px #a96319; position:absolute; width:117px; height:95px;
+  top:-13px; left:12px; transform:rotate(-12deg); padding:22px 13px
+}
+.wk-art i { display:block; height:4px; background:#9db6c0; margin-bottom:8px; border-radius:3px }
+.wk-art i:first-child { width:48%; background:#4a8f83 }
+.wk-art>span {
+  position:absolute; inset:0; border-radius:14px; background:#ffce71;
+  clip-path:polygon(0 10%,50% 64%,100% 10%,100% 100%,0 100%)
+}
+.wk-art>svg.lucide {
+  position:absolute; right:-8px; bottom:-9px; background:#23715f; width:45px; height:45px;
+  color:#fff; border-radius:50%; padding:6px; border:3px solid #fff9e6; stroke-width:3px
+}
+.wk-note { max-width:76ch; margin-top:21px }
+.wk-title { display:flex; align-items:center; gap:9px; font-size:.9rem; color:#146958; font-weight:800; margin-top:14px }
+.gl-lesson .wk-title+h1 { margin-top:6px; margin-bottom:21px }
+.wk-speaker { display:flex; gap:13px; align-items:center }
+.wk-speaker p { color:var(--ll-muted); font-size:.9rem }
+.wk-face { width:59px; height:59px; border-radius:50%; overflow:hidden; background:#ffde9e }
+.wk-face svg { width:100%; height:100% }
+.wk-tasks,.wk-options { display:grid; gap:11px }
+.wk-tasks a {
+  display:flex; align-items:center; gap:13px; border:1.5px solid var(--ll-border);
+  padding:12px 17px; border-radius:16px; background:#f6f9f2
+}
+.wk-tasks a:is(:hover,:focus-visible) { border-color:#337262; background:#edf5ed }
+.wk-tasks svg { color:var(--ll-teal) }
+.wk-tasks span { flex:1 }
+.wk-tasks small { display:block; color:var(--ll-muted); font-size:.88rem }
+.wk-words>div { border-top:1px solid var(--ll-border) }
+.wk-word {
+  display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; padding:15px 0;
+  color:var(--ll-teal); font-weight:740; font-size:.92rem; text-align:left
+}
+.wk-word span { flex:1; color:var(--ll-ink); font-size:1.05rem }
+.wk-word:hover span { text-decoration:underline; text-underline-offset:.2em }
+.wk-words .gl-model { padding:8px 14px; background:#edf5ed }
+.wk-words .gl-model:first-child { border-radius:15px 15px 0 0 }
+.wk-words .gl-model:last-child { border-radius:0 0 15px 15px; margin-bottom:15px }
+.wk-words .gl-model:last-child p { font-size:1rem; font-weight:600 }
+.gl-lesson.wk-wide { width:min(1060px,100%) }
+.wk-layout { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); align-items:start; gap:21px; grid-template-rows:auto 1fr }
+.wk-brief { grid-column:2; background:#fff0ce; color:#644113; border-radius:15px; padding:15px 21px; font-size:.98rem }
+.wk-brief strong { display:block; font-size:.8rem; text-transform:uppercase; letter-spacing:.09em; margin-bottom:5px }
+.wk-layout .gl-page { grid-column:1; grid-row:1/3; padding:clamp(20px,3vw,31px); gap:13px }
+.wk-paper { display:grid; gap:10px; padding:22px; background:#f5f8ee }
+.wk-paper>div { min-width:0 }
+.wk-paper .gl-model { gap:9px; padding:5px 0 }
+.wk-paper .gl-model p { font-size:.96rem; font-weight:630 }
+.wk-paper>.gl-model:first-of-type p { font-weight:800 }
+.wk-paper>.gl-model:first-of-type { border-bottom:1px solid #c8dcca; padding-bottom:12px }
+.wk-sent { padding:3px 11px; border-radius:13px; background:#dcefe1; margin:4px 0 }
+.wk-options>div { display:flex; align-items:center; gap:12px }
+.wk-options .ll-choice { flex:1; min-height:58px }
+.wk-options .ll-icon { background:#edf5ed; color:var(--ll-teal) }
+.wk-options .ll-icon:hover:not(:disabled) { background:#d2e6d7 }
+.wk-feedback { display:grid; gap:12px; border-radius:17px; padding:18px; background:#e9f4e7 }
+.wk-feedback[data-fits=false] { background:#fff1d2; color:#644113 }
+.wk-feedback h3:focus { outline:none }
+.wk-feedback h3 { scroll-margin-top:74px }
+.wk-feedback .gl-model { border-block:1px solid #173c3a30; padding:8px 0 }
+.wk-feedback p { font-size:.96rem }
+.wk-feedback .ll-btn { justify-self:start }
+.wk-prompt { display:grid; gap:11px; border-radius:17px; padding:17px; background:#edf5ed }
+.wk-prompt>p { font-size:1.12rem; font-weight:760 }
+.wk-prompt summary { display:flex; align-items:center; gap:7px; color:var(--ll-teal); font-size:.9rem; cursor:pointer; font-weight:780; min-height:38px }
+.wk-prompt summary::-webkit-details-marker { display:none }
+.wk-prompt [open] summary svg { transform:rotate(180deg) }
+.wk-voice { display:grid; gap:9px; padding-block:14px; border-block:1px solid var(--ll-border) }
+.wk-voice audio { width:100%; margin-top:5px }
+.wk-purpose { font-weight:760 }
+.wk-complete .ll-btn { margin-top:8px }
+@media(max-width:810px) {
+  .wk-layout { grid-template-columns:100%; gap:16px; grid-template-rows:auto }
+  .wk-brief,.wk-layout .gl-page { grid-column:auto; grid-row:auto }
+  .wk-brief strong { display:none }
+  .wk-art { display:none }
+  .wk-layout .gl-page { padding:19px 15px }
+  .wk-brief { padding:14px 16px; font-size:.92rem }
+  .wk-tasks a { gap:10px; padding:12px }
+  .wk-options>div { gap:8px }
+  .wk-feedback,.wk-prompt { padding:14px }
+  .wk-voice .ll-row { flex-wrap:wrap }
+  .wk-paper .gl-model p { font-size:.98rem }
+  .wk-layout .ll-choice { font-size:.98rem; line-height:1.47 }
+}
+@media(max-width:410px) {
+  .wk-prompt .ll-btn { font-size:.9rem; padding:9px 10px; gap:5px }
+  .wk-voice audio { max-width:100% }
+  .wk-tasks a>svg:last-child { display:none }
+}

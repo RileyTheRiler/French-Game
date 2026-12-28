@@ -1,161 +1,113 @@
-export const INDUSTRIES = [
-    {
-        id: 'business',
-        title: 'Business Général',
-        description: 'Emails, meetings, and networking.',
-        icon: 'briefcase',
-        color: 'blue'
-    },
-    {
-        id: 'tech',
-        title: 'Tech & Startup',
-        description: 'Agile, development, and digital marketing.',
-        icon: 'cpu',
-        color: 'purple'
-    },
-    {
-        id: 'medical',
-        title: 'Santé & Médical',
-        description: 'Patient consultations and hospital vocabulary.',
-        icon: 'heart-pulse',
-        color: 'red'
-    },
-    {
-        id: 'legal',
-        title: 'Juridique',
-        description: 'Contracts, law, and administrative terms.',
-        icon: 'scale',
-        color: 'amber'
-    }
-];
-
-export const EMAIL_TEMPLATES = [
-    {
-        id: 'e1',
-        title: 'Demande de réunion',
-        industry: 'business',
-        difficulty: 1,
-        blocks: [
-            { id: 'b1', text: "Madame, Monsieur,", type: "greeting", correct: true },
-            { id: 'b2', text: "Salut tout le monde,", type: "greeting", correct: false, feedback: "Too informal." },
-            { id: 'b3', text: "Je souhaiterais solliciter une entrevue avec vous.", type: "body", correct: true },
-            { id: 'b4', text: "Je veux te voir.", type: "body", correct: false, feedback: "Too direct and informal." },
-            { id: 'b5', text: "Dans l'attente de votre réponse,", type: "closing", correct: true },
-            { id: 'b6', text: "A+", type: "closing", correct: false, feedback: "Too informal." },
-            { id: 'b7', text: "Cordialement,", type: "signoff", correct: true }
-        ]
-    },
-    {
-        id: 'e2',
-        title: 'Suivi de projet (Tech)',
-        industry: 'tech',
-        difficulty: 2,
-        blocks: [
-            { id: 'b1', text: "Bonjour à tous,", type: "greeting", correct: true },
-            { id: 'b2', text: "Voici le compte-rendu du sprint planning.", type: "body", correct: true },
-            { id: 'b3', text: "Voici le truc qu'on a fait.", type: "body", correct: false, feedback: "Vague and unprofessional." },
-            { id: 'b4', text: "Le déploiement est prévu pour mardi.", type: "body", correct: true },
-            { id: 'b5', text: "La mise en prod est pour demain.", type: "body", correct: true },
-            { id: 'b6', text: "Bien à vous,", type: "signoff", correct: true }
-        ]
-    }
-];
-
-export const MEETING_SCENARIOS = [
-    {
-        id: 'm1',
-        title: 'Négociation Budgétaire',
-        industry: 'business',
-        description: "You need to ask for a budget increase for your project.",
-        participants: [
-            { name: "Directeur", role: "Boss", avatar: "👤" }
+// A playable case in each of the four original French professional fields.
+// In an array of alternatives the first suits the brief. The UI shuffles
+// once per decision so opening the sound panel never moves a reply.
+export const workplaceFrench = {
+    business: {
+        subject:'Demande de réunion',
+        words:[
+            ['Le devis','Voici le nouveau devis pour le festival.'],
+            ['La réunion','La réunion commence à dix heures.'],
+            ['Le délai','Quel est le délai de paiement ?'],
+            ['Embaucher','Nous allons embaucher deux personnes.'],
+            ['Licencier','Nous voulons éviter de licencier du personnel.']
         ],
-        dialogue: [
-            {
-                speaker: "Directeur",
-                text: "Pourquoi demandez-vous une augmentation du budget ?",
-                options: [
-                    {
-                        text: "Car les coûts de production ont augmenté de 15%.",
-                        score: 10,
-                        feedback: "Good, factual justification."
-                    },
-                    {
-                        text: "Parce que j'en ai besoin.",
-                        score: 0,
-                        feedback: "Too vague."
-                    },
-                    {
-                        text: "C'est pas cher payé, franchement.",
-                        score: -5,
-                        feedback: "Too aggressive/informal."
-                    }
-                ]
-            },
-            {
-                speaker: "Directeur",
-                text: "Pouvez-vous garantir un retour sur investissement ?",
-                options: [
-                    {
-                        text: "Oui, nous prévoyons une hausse des ventes de 20%.",
-                        score: 10,
-                        feedback: "Excellent, quantitative response."
-                    },
-                    {
-                        text: "Je pense que oui.",
-                        score: 2,
-                        feedback: "A bit weak."
-                    },
-                    {
-                        text: "Le ROI, c'est surfait.",
-                        score: -10,
-                        feedback: "Unprofessional."
-                    }
-                ]
-            }
-        ]
+        email:[
+            ['Madame, Monsieur,','Salut tout le monde,'],
+            ['Je souhaiterais vous rencontrer pour vous présenter le nouveau devis.', 'Je souhaiterais solliciter une entrevue avec vous.'],
+            ['Seriez-vous disponibles mardi à dix heures ?', 'Seriez-vous disponibles mercredi à dix heures ?'],
+            ['Cordialement,', 'À plus !']
+        ],
+        meeting:[
+            ['Pourquoi demandez-vous une augmentation du budget ?',
+                'Les coûts de production ont augmenté de quinze pour cent.',
+                'Parce que nous avons besoin de plus d’argent.',
+                'Les coûts de production ont augmenté de vingt pour cent.'],
+            ['Pouvez-vous garantir une hausse des ventes de billets ?',
+                'Nous prévoyons une hausse de vingt pour cent, mais nous ne pouvons pas la garantir.',
+                'Oui, je vous garantis une hausse de vingt pour cent.',
+                'Je pense que oui.']
+        ],
+        reply:'Merci. Je vais présenter ces chiffres au comité.'
+    },
+    tech: {
+        subject:'Mise à jour de la page de réservation',
+        words:[
+            ['Le logiciel','Le logiciel affiche une date incorrecte.'],
+            ['La mise à jour','La mise à jour est prévue pour mardi.'],
+            ['Le bogue','Nous avons corrigé le bogue.'],
+            ['Le clavier','Peut-on réserver avec le clavier ?'],
+            ['Sauvegarder','Pensez à sauvegarder ce fichier.']
+        ],
+        email:[
+            ['Bonjour à toute l’équipe,','Bonjour Sam,'],
+            ['Sur les téléphones, la page de réservation affiche une date incorrecte.', 'Il y a un problème sur le site.'],
+            ['Pouvez-vous tester la correction lundi ? Si tout va bien, nous la publierons mardi.', 'La mise à jour sera publiée mardi, même si les tests échouent.'],
+            ['Merci pour votre aide. Bien à vous,', 'Répondez tout de suite !']
+        ],
+        meeting:[
+            ['Quand pouvons-nous tester la correction ?',
+                'Pouvez-vous la tester lundi sur un téléphone ?',
+                'Testez-la mardi sur un téléphone.',
+                'Testez-la lundi uniquement sur un ordinateur.'],
+            ['Que ferons-nous si la date est encore incorrecte ?',
+                'Nous reporterons la mise à jour et vérifierons à nouveau la date.',
+                'Nous publierons quand même la mise à jour mardi.',
+                'Nous changerons de salle.']
+        ],
+        reply:'Très bien. Je vous enverrai les résultats lundi.'
+    },
+    medical: {
+        subject:'Changement de rendez-vous',
+        words:[
+            ['La douleur','La douleur a commencé hier.'],
+            ['Le rendez-vous','Puis-je déplacer mon rendez-vous ?'],
+            ['L’ordonnance','J’ai oublié mon ordonnance.'],
+            ['La fièvre','Avez-vous de la fièvre ?'],
+            ['Le traitement','J’ai une question sur mon traitement.']
+        ],
+        email:[
+            ['Bonjour,','Coucou,'],
+            ['Je ne pourrai pas venir à mon rendez-vous de jeudi.', 'Je vous confirme ma présence jeudi.'],
+            ['Auriez-vous une place vendredi matin ?', 'Serait-il possible de venir vendredi après-midi ?'],
+            ['Merci pour votre aide.', 'Répondez immédiatement.']
+        ],
+        meeting:[
+            ['Il reste une place vendredi à neuf heures et une autre à midi. Laquelle préférez-vous ?',
+                'Vendredi à neuf heures, s’il vous plaît.',
+                'Je préfère le rendez-vous de midi.',
+                'Je viendrai jeudi.'],
+            ['Je garde aussi le rendez-vous de jeudi ?',
+                'Non, annulez celui de jeudi. Je viendrai vendredi à neuf heures.',
+                'Oui, gardez les deux rendez-vous.',
+                'Non, annulez les deux rendez-vous.']
+        ],
+        reply:'C’est noté. À vendredi à neuf heures.'
+    },
+    legal: {
+        subject:'Correction du contrat de location',
+        words:[
+            ['Le contrat','Je voudrais relire le contrat.'],
+            ['La loi','Où puis-je consulter le texte de la loi ?'],
+            ['L’avocat','L’avocat a reçu le document.'],
+            ['Le tribunal','Le tribunal est près de la gare.'],
+            ['Signer','J’aimerais lire le document avant de signer.']
+        ],
+        email:[
+            ['Madame, Monsieur,','Salut !'],
+            ['Le contrat devrait indiquer la grande salle et non la petite.', 'Il y a une erreur dans le contrat.'],
+            ['Pourriez-vous nous envoyer une copie corrigée au plus tard mercredi ?', 'Pourriez-vous envoyer la nouvelle version vendredi ?'],
+            ['Je vous remercie par avance. Cordialement,', 'Nous approuvons cette version. Bien à vous,']
+        ],
+        meeting:[
+            ['Quelle salle dois-je indiquer dans le contrat ?',
+                'La grande salle, s’il vous plaît.',
+                'Nous avons réservé la petite salle.',
+                'Combien coûte la location ?'],
+            ['Pouvez-vous signer le contrat maintenant ?',
+                'Nous souhaitons d’abord lire la version corrigée.',
+                'Oui, je vais signer tout de suite.',
+                'Nous annulons le festival.']
+        ],
+        reply:'D’accord. Vous recevrez la nouvelle version mercredi.'
     }
-];
-
-export const VOCABULARY_LISTS = [
-    {
-        industry: 'business',
-        words: [
-            { french: 'Le devis', english: 'Quote/Estimate' },
-            { french: 'La réunion', english: 'Meeting' },
-            { french: 'Le délai', english: 'Deadline' },
-            { french: 'Embaucher', english: 'To hire' },
-            { french: 'Licencier', english: 'To fire/lay off' }
-        ]
-    },
-    {
-        industry: 'medical',
-        words: [
-            { french: 'La douleur', english: 'Pain' },
-            { french: 'Le rendez-vous', english: 'Appointment' },
-            { french: 'L\'ordonnance', english: 'Prescription' },
-            { french: 'La fièvre', english: 'Fever' },
-            { french: 'Le traitement', english: 'Treatment' }
-        ]
-    },
-    {
-        industry: 'tech',
-        words: [
-            { french: 'Le logiciel', english: 'Software' },
-            { french: 'La mise à jour', english: 'Update' },
-            { french: 'Le bogue', english: 'Bug' },
-            { french: 'Le clavier', english: 'Keyboard' },
-            { french: 'Sauvegarder', english: 'To save' }
-        ]
-    },
-    {
-        industry: 'legal',
-        words: [
-            { french: 'Le contrat', english: 'Contract' },
-            { french: 'La loi', english: 'Law' },
-            { french: 'L\'avocat', english: 'Lawyer' },
-            { french: 'Le tribunal', english: 'Court' },
-            { french: 'Signer', english: 'To sign' }
-        ]
-    }
-];
+};
