@@ -151,3 +151,5 @@
   .kite-speaker .ll-play .ll-btn { padding-inline:12px }
   .kite-page .kite-navigation .ll-link { min-height:44px }
 }
+.kite-walker.rides>.bike { bottom:-10% }
+.kite-walker.rides>.vehicle,.mp-park .vehicle { overflow:visible }

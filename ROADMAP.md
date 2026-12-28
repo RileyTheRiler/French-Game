@@ -6,7 +6,9 @@
 - [x] P1 · Review early scene pacing, add a separate practice choice at check-in and show recognised words and constructed models in a journal.
 - [x] P1 · Show changes in posture, movement, vocabulary and grammar in the playroom, street, map and growth journal.
 - [x] P1 · Fine-tune early vocabulary against item-level reports. Distinguish the character’s speech from broader practice in town.
-- [ ] P1 · Let players try current moves and revisit earlier abilities with a short model of speech from that age.
+- [x] P1 · Let players try current moves and revisit earlier abilities with a spoken cue for each part of the story.
+- [x] P1 · Exercise all 21 actions in both languages and both new routes offline. Check both courses from empty profiles.
+- [x] P1 · Review the new takes, especially Spanish words ending in *i* before a vowel. Verify audio upgrades on an older install.
 - [ ] P1 · Check every scene and recording, old profiles, first-time journeys, phone controls, offline play and the public release.
 - [ ] P2 · Have educators and speakers check the age fit and register of each exchange, including regional variation.
 

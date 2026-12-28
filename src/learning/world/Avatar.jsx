@@ -1,7 +1,9 @@
+import { useEffect, useState } from 'react';
+import { pedalPosition } from './cycling';
 import { appearance } from '../growth/appearance';
 
 // The same articulated character appears in town, in the story and on the map.
-function Face({ stage, moving, fraction=0 }) {
+function Face({ stage, moving, fraction=0, helmet }) {
     const size = appearance(stage,fraction).faceSize;
     const hair = stage === 6 ? '#d4d7cb' : '#472d2d';
     const face = '#ffbc82';
@@ -14,7 +16,12 @@ function Face({ stage, moving, fraction=0 }) {
             ? 'M-26-2Q-30-25-5-26Q14-27 22-15Q10-22-2-19Q-20-16-26-2'
             : 'M-26 4Q-37-11-24-23Q-27-32-15-31Q-9-42 0-34Q18-40 22-26Q35-23 27-1L22-12Q10-10 2-19Q-8-5-19-10L-22 3Z'} />
         {stage === 0 && <path d="M-10-20Q-12-37 1-36C14-34 8-22 2-26" stroke={hair} strokeWidth="5" fill="none" strokeLinecap="round" />}
-        {stage === 3 && <g><path d="M-29-11Q-28-41-1-39Q23-40 26-17Z" fill="#327779" /><path d="M-29-11L24-19Q53-19 30-12L-27-7Z" fill="#1f535d" /><circle cy="-39" r="3" fill="#ffd874" /></g>}
+        {helmet && <g>
+            <path d="M-29-7Q-34-41-2-42Q29-42 32-13L-24-3Z" fill={helmet} stroke="#163c3a" strokeWidth="2"/>
+            <path d="M-12-34L-6-27M-2-35L5-29M9-34L15-29" stroke="#fff1b1" strokeWidth="4" strokeLinecap="round"/>
+            <path d="M-26-6L-19 15L-3 27" fill="none" stroke="#254448" strokeWidth="3" strokeLinecap="round"/>
+        </g>}
+        {stage === 3 && !helmet && <g><path d="M-29-11Q-28-41-1-39Q23-40 26-17Z" fill="#327779" /><path d="M-29-11L24-19Q53-19 30-12L-27-7Z" fill="#1f535d" /><circle cy="-39" r="3" fill="#ffd874" /></g>}
         {stage === 2 && <g><path d="M-26-14Q-23-39 1-39Q21-38 27-17Z" fill="#e69238"/><path d="M-31-9Q0-19 31-10L29-21Q-2-26-33-19Z" fill="#ffce66"/></g>}
         {stage === 1 && <g fill="#bd5946">
             <path d="M-21-20Q-34-39-16-35Q-6-41 1-26L-10-19Z"/>
@@ -28,7 +35,7 @@ function Face({ stage, moving, fraction=0 }) {
     </g>;
 }
 
-function Baby({pose,moving,jacket,fraction}) {
+function Baby({pose,moving,jacket,fraction,pull}) {
     const face=<Face stage={0} fraction={fraction} moving={moving}/>;
     if (pose==='reach') return <g className="bob">
         <path d="M-16-9Q-19-34 0-35Q20-37 18-7Z" fill={jacket}/>
@@ -45,11 +52,13 @@ function Baby({pose,moving,jacket,fraction}) {
     </g>;
     if (pose==='stand') return <g className="bob">
         <path stroke="#254d5b" strokeWidth="12" strokeLinecap="round" d="M-18-15L-15-6M0-15L5-6"/>
+        <g transform={`translate(0 ${12*(1-pull)})`}>
         <rect x="-24" y="-35" width="36" height="27" rx="9" fill={jacket}/>
         <path d="M-12-30L4-14L9-30" fill="#ffdc71"/>
-        <path d="M9-26L27-22" stroke={jacket} strokeWidth="12" strokeLinecap="round"/>
+        <path d={`M9-26L27 ${-22-12*(1-pull)}`} stroke={jacket} strokeWidth="12" strokeLinecap="round"/>
         <g transform="translate(-4 -51) rotate(4)">{face}</g>
-        <path d="M-16-23L3-21" stroke="#42a099" strokeWidth="11" strokeLinecap="round"/>
+        <path d={`M-16-23L3 ${-21-12*(1-pull)}`} stroke="#42a099" strokeWidth="11" strokeLinecap="round"/>
+        </g>
         <rect x="4" y="-22" width="41" height="21" rx="4" fill="#c47b4c"/>
         <rect x="-1" y="-25" width="51" height="9" rx="4" fill="#f3b05e"/>
         <path d="M23-14V-5M18-9H28" stroke="#ffe2a3" strokeWidth="3" strokeLinecap="round"/>
@@ -85,23 +94,24 @@ function Keepsake({stage,fraction,bodyLength}) {
     return null;
 }
 
-export function Character({ stage = 0, moving = false, portrait = false, facing = 1, fraction: progress = 0 }) {
+export function Character({ stage = 0, moving = false, portrait = false, facing = 1, fraction: progress = 0, motion }) {
     const {bodyLength,legLength,pose,height,fraction} = appearance(stage,progress);
     const shoulder = -legLength - bodyLength;
     const jacket = ['#2a8884','#ed663e','#367f82','#eb6751','#38627b','#bf563e','#3c7963'][stage];
     return <svg viewBox={portrait ? '0 0 100 100' : `0 0 116 ${height + 8}`} data-pose={pose} data-growth={fraction.toFixed(3)}
-        className={'character' + (moving ? ' moving' : '')} aria-hidden="true">
+        className={'character' + (moving && !motion ? ' moving' : '')} aria-hidden="true">
         {portrait ? <g transform="translate(50 52) scale(1.33)">
             <path d="M-25 41Q-24 17 0 16Q24 17 25 41" fill={jacket}/><Face stage={stage} fraction={fraction}/>
         </g> : <g transform={`translate(58 ${height}) scale(${facing} 1)`}>
             <ellipse cx="0" cy="0" rx={stage ? 28 : 40} ry="5" fill="#513830" opacity=".21"/>
-            {!stage ? <Baby pose={pose} moving={moving} jacket={jacket} fraction={fraction}/> : <>
-                {stage===1 && fraction>=2/6 && fraction<3/6 && <g transform="translate(30 -11)">
+            {!stage ? <Baby pose={pose} moving={moving} jacket={jacket} fraction={fraction} pull={motion?.pull??1}/> : <>
+                {!motion && stage===1 && fraction>=2/6 && fraction<3/6 && <g transform="translate(30 -11)">
                     <circle r="11" fill="#ed6041"/>
                     <path d="M-10-4Q3-2 4 10M5-10Q1 3-10 5" fill="none" stroke="#ffe599" strokeWidth="4"/>
                 </g>}
                 {[-1,1].map(dir => <g key={dir} transform={`translate(${dir * 8} ${-legLength})`}>
-                    <g className={dir < 0 ? 'arm' : 'foot'}>
+                    <g className={dir < 0 ? 'arm' : 'foot'}
+                        transform={motion ? `rotate(${motion.stride*dir+(dir===1?motion.kick:0)})` : undefined}>
                         <path d={`M0 0L0 ${legLength - 7}`} stroke="#284356" strokeWidth="12" strokeLinecap="round"/>
                         <rect x="-6" y={legLength - 9} width="17" height="9" rx="4" fill="#563735"/>
                         <path d={`M-5 ${legLength-2}H10`} stroke="#ffdf9a" strokeWidth="3"/>
@@ -110,7 +120,8 @@ export function Character({ stage = 0, moving = false, portrait = false, facing 
                 <g className="bob" transform={`translate(0 ${shoulder})`}>
                     <rect x="-17" y="0" width="34" height={bodyLength + 6} rx="9" fill={jacket}/>
                     <path d="M-8 3L0 16L9 3Z" fill="#ffe3a0" />
-                    {[1,-1].map(dir => <g key={dir} transform={`translate(${dir*15} 7)`}><g className={dir < 0 ? 'foot' : 'arm'}>
+                    {[1,-1].map(dir => <g key={dir} transform={`translate(${dir*15} 7)`}><g className={dir < 0 ? 'foot' : 'arm'}
+                        transform={motion ? `rotate(${-motion.stride*dir})` : undefined}>
                         <path d={`M0 0L${dir*5} ${bodyLength*.65}`} stroke={jacket} strokeWidth="12" strokeLinecap="round"/>
                         <circle cx={dir*5} cy={bodyLength*.65 + 3} r="6" fill="#ffbc82"/>
                     </g></g>)}
@@ -122,14 +133,83 @@ export function Character({ stage = 0, moving = false, portrait = false, facing 
     </svg>;
 }
 
+function Leg({distance,side}) {
+    const {footX,footY,kneeX,kneeY}=pedalPosition(distance,side);
+    return <g>
+        <path d={`M88 133L${footX} ${footY}`} stroke="#5b4130" strokeWidth="4"/>
+        <path d={`M65 88L${kneeX} ${kneeY}L${footX} ${footY}`} fill="none" strokeWidth="12"
+            stroke={side?'#294459':'#1b3842'} strokeLinejoin="round" strokeLinecap="round"/>
+        <g transform={`translate(${footX} ${footY})`}>
+            <rect x="-7" y="-5" width="21" height="10" rx="4" fill="#61362a"/>
+            <path d="M-5 4H12" stroke="#fdd780" strokeWidth="3" strokeLinecap="round"/>
+        </g>
+    </g>;
+}
+
+export function Cyclist({distance=0,fraction=0,facing=1,riding=false,friend=false}) {
+    const [rolling,setRolling]=useState(0);
+    useEffect(()=>{
+        if(!riding || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        let last,frame;
+        function tick(time) {
+            if(last!==undefined) setRolling(p=>p+Math.min(50,time-last)*.215);
+            last=time;
+            frame=requestAnimationFrame(tick);
+        }
+        frame=requestAnimationFrame(tick);
+        return ()=>cancelAnimationFrame(frame);
+    },[riding]);
+    const d=distance+rolling;
+    const colour=friend?'#397a72':'#d85335';
+    const coat=friend?'#e7af45':'#ed7352';
+    return <svg viewBox="0 0 180 170" className="vehicle bike" aria-hidden="true">
+        <g transform={facing<0?'translate(180) scale(-1 1)':undefined}>
+            <ellipse cx="92" cy="164" rx="78" ry="5" fill="#674c31" opacity=".18"/>
+            {[34,146].map(x=><g key={x} transform={`translate(${x} 139) rotate(${d/23*180/Math.PI})`}>
+                <circle r="23" stroke="#213e45" strokeWidth="5.5" fill="none"/>
+                <path d="M-20 0H20M0-20V20M-14-14L14 14M14-14L-14 14" stroke="#fff0cb" strokeWidth="1.8"/>
+                <circle r="5" fill="#775447"/>
+            </g>)}
+            <Leg distance={d} side={0}/>
+            <path d="M34 139L69 103L88 133L34 139M69 103L63 92M69 103L125 97L88 133M146 139L119 85H132"
+                stroke={colour} strokeWidth="6" strokeLinecap="round" fill="none" strokeLinejoin="round"/>
+            <path d="M56 93H73M115 84H128" stroke="#254346" strokeWidth="7" strokeLinecap="round"/>
+            <circle cx="88" cy="133" r="8" fill="#7a4337"/>
+            <path d="M59 83Q56 59 81 53L101 68L75 94Z" fill={coat}/>
+            <path d="M58 84Q53 74 68 58L75 64L65 86Z" fill="#286762"/>
+            <path d="M84 67L96 85L118 82" stroke={coat} strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+            <circle cx="120" cy="82" r="6.4" fill="#ffbc82"/>
+            <Leg distance={d} side={1}/>
+            <g transform="translate(88 40) rotate(8)"><Face stage={3} fraction={fraction} helmet={friend?'#e98945':'#317d7f'}/></g>
+        </g>
+    </svg>;
+}
+
 export function Vehicle({ stage }) {
-    const bike = stage === 3;
-    const tram = stage === 4;
-    return <svg className={'vehicle' + (bike ? ' bike' : '')} viewBox="0 0 180 88" aria-hidden="true">
-        {[34, 146].map(x => <g key={x}><circle cx={x} cy="62" r={bike ? 23 : 19} fill={bike ? 'none' : '#263f48'} stroke="#233b43" strokeWidth="5"/><circle cx={x} cy="62" r="7" fill="#fff5e3"/></g>)}
-        {bike ? <path d="M34 62L66 29L88 62H34M88 62L124 22H64L88 62M146 62L119 10H132M53 17H72" fill="none" stroke="#d96136" strokeWidth="6" strokeLinejoin="round" strokeLinecap="round"/>
-            : <g><rect x="4" y={tram ? 6 : 16} width="172" height={tram ? 56 : 46} rx={tram ? 8 : 19} fill={tram ? '#c65134' : '#227374'}/>
-                <path d="M10 39H170" stroke="#ffdb7b" strokeWidth="8"/><circle cx="165" cy="29" r="8" fill="#fff1a3"/>
-                <rect x="8" y="51" width="165" height="10" rx="4" fill="#785241"/></g>}
+    const tram=stage===4;
+    return <svg className="vehicle" viewBox="0 0 180 88" aria-hidden="true" overflow="visible">
+        <ellipse cx="90" cy="81" rx="84" ry="5" fill="#674c31" opacity=".18"/>
+        {[34,146].map(x=><g key={x}>
+            <circle cx={x} cy="62" r="19" fill="#263f48" stroke="#233b43" strokeWidth="4"/>
+            <circle cx={x} cy="62" r="10" fill="#c6d9cd"/>
+            <circle cx={x} cy="62" r="5" fill="#527075"/>
+        </g>)}
+        {tram ? <g>
+            <path d="M20 6V-77H160V6M58 8V-76M124 8V-76" fill="none" stroke="#963e31" strokeWidth="6"/>
+            <path d="M66-100L90-80L115-100L96-105H77Z" fill="none" stroke="#415553" strokeWidth="3" strokeLinejoin="round"/>
+            <path d="M6-71Q7-86 24-86H158Q175-86 175-71Z" fill="#b84733"/>
+            <path d="M15-68H168" stroke="#ffcb74" strokeWidth="5"/>
+            <path d="M19-52H160V14H19Z" fill="#fffef3" opacity=".11"/>
+            <path d="M30-26L45-46M33-17L47-36M136-37L149-54" stroke="#fff9db" strokeWidth="4" opacity=".78"/>
+            <rect x="4" y="2" width="172" height="60" rx="9" fill="#c65134"/>
+            <path d="M-8 84H187" stroke="#765c48" strokeWidth="4"/>
+        </g> : <g>
+            <path d="M112 17L122-12H135L151 24" fill="#c1ecea" stroke="#387374" strokeWidth="5" strokeLinejoin="round"/>
+            <path d="M4 23Q5 13 16 13H147Q172 13 176 39V57H4Z" fill="#227374"/>
+            <path d="M8 29H18" stroke="#ff8c63" strokeWidth="9" strokeLinecap="round"/>
+        </g>}
+        <path d="M7 39H173" stroke="#ffdb7b" strokeWidth="7"/>
+        <circle cx="164" cy="26" r="8" fill="#fff1a3"/>
+        <rect x="4" y="51" width="172" height="10" rx="5" fill="#784c3c"/>
     </svg>;
 }

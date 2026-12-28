@@ -9,7 +9,7 @@ import { useLearner } from '../useLearner';
 import { Line, Listen } from '../Elements';
 import { growth, situationHandled, stages } from '../model';
 import { errands } from '../data/errands';
-import { Character, Vehicle } from './Avatar';
+import { Character, Cyclist, Vehicle } from './Avatar';
 import Block from './Block';
 import './street.css';
 
@@ -138,8 +138,10 @@ export default function Street({ place, visit }) {
                 </div>
                 <div className="ll-road" onPointerDown={moveOnStreet} aria-hidden="true">
                     <div className={'ll-walker' + (vehicle ? ' with-' + vehicleType : '')} style={{ left:(50+offset)+'%' }}>
-                        <Character stage={stage} fraction={hero.fraction} facing={facing} moving={Boolean(steps || journey) && !vehicle}/>
-                        {vehicle && <div style={{transform:'scaleX('+facing+')'}}><Vehicle stage={stage}/></div>}
+                        {vehicle && stage===3 ? <Cyclist facing={facing} fraction={hero.fraction} riding={Boolean(steps||journey)}/> : <>
+                            <Character stage={stage} fraction={hero.fraction} facing={facing} moving={Boolean(steps || journey) && !vehicle}/>
+                            {vehicle && <div style={{transform:'scaleX('+facing+')'}}><Vehicle stage={stage}/></div>}
+                        </>}
                         {profile.carrying && <span><Package size={19}/></span>}
                     </div>
                 </div>

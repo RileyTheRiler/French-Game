@@ -116,6 +116,11 @@ async function playRestaurantModel(page) {
 async function recordingCheck(page,lang) {
     // Check exactly which sound arrived, even when both takes would play.
     await page.evaluate(()=>{
+        // A language switch can keep the same document. Install the recorder once.
+        if (window.heard) {
+            window.heard.length = 0;
+            return;
+        }
         const play = HTMLMediaElement.prototype.play;
         window.heard = [];
         HTMLMediaElement.prototype.play = async function(){
@@ -293,6 +298,46 @@ async function tryGrammarLesson(page) {
     await page.locator('.sound-heading').filter({hasText:'/kilz/'}).waitFor();
 }
 
+async function tryGrowingUp(page) {
+    const click=name=>page.getByRole('button',{name,exact:true}).click();
+    // Start from the Spanish playroom. No seeded learner state.
+    const names=['ball','milk','water','apple','cat'];
+    for(const [i,name] of names.entries()) {
+        await click(name);
+        assert.equal(await page.locator('.ll-crawler .character').getAttribute('data-pose'),
+            ['reach','crawl','crawl','stand','walk'][i]);
+        await click(i===4?'Go outside':'Next');
+    }
+    await page.locator('.ll-kite-invite').click();
+    await page.locator('.kite-turn').waitFor();
+    const listen=await recordingCheck(page,'es');
+    await listen(page.locator('.kite-speaker'),'¿Ves el gato?');
+    await click('cat');
+    await click('Next turn');
+    await page.locator('.kite-turn .ll-choice').filter({hasText:'¡Hola!'}).click();
+    await click('Next turn');
+    await click('mamá');
+    await click('Check');
+    await click('Next turn');
+    await page.locator('#response').fill('Agua');
+    await click('Check');
+    await page.locator('.kite-after').filter({hasText:'18–24 months'}).waitFor();
+    await listen(page.locator('.kite-example').last(),'¿Quieres agua? ¡Toma!');
+    await page.reload();
+    await page.getByRole('link',{name:'Growth journal',exact:true}).click();
+    await page.getByRole('link',{name:'Play in the park'}).click();
+    await page.locator('.mp-park[data-move="more"]').waitFor();
+    const replay=await recordingCheck(page,'es');
+    await replay(page.locator('.mp-line'),'¡Mi osito!');
+    await page.locator('.mp-park[data-run="1"]').waitFor();
+    await page.getByLabel('Learning language').selectOption('fr');
+    await page.locator('.mp-park[data-move="reach"]').waitFor();
+    const french=await recordingCheck(page,'fr');
+    await french(page.locator('.mp-line'),'Tu vois le ballon ?');
+    await page.getByLabel('Learning language').selectOption('es');
+    await page.locator('.mp-park[data-move="more"]').waitFor();
+}
+
 async function checkGame(baseURL) {
     const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
     try {
@@ -317,6 +362,7 @@ async function checkGame(baseURL) {
         await page.locator('.map-locked').filter({hasText:'5 more words'}).waitFor();
         await page.getByRole('button', {name:'Continue growing'}).click();
         await page.getByRole('heading', {name:'The playroom'}).waitFor();
+        await tryGrowingUp(page);
         await page.goto('/sounds');
         await page.getByLabel('Look up a Spanish word').fill('chocolate');
         await page.getByRole('button', { name: 'Show pronunciation' }).click();
@@ -500,7 +546,7 @@ async function checkGame(baseURL) {
         await playScene(page);
         await playRestaurantModel(page);
         assert.deepEqual(errors, []);
-        const checks = 'French and Spanish practice, world travel, story choices, word inspection, ' +
+        const checks = 'French and Spanish practice, gradual growth, park moves, world travel, story choices, word inspection, ' +
             'audio including exact recordings for French verb endings, Spanish vowels, the picnic and accepted vocabulary variants, draft revision, messages, relay, ' +
             'grammar, workplace tasks, progress, the evidence guide and the original French collection';
         console.log('Verified '+checks+' on '+baseURL);

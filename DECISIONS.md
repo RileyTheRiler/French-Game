@@ -327,3 +327,13 @@ Keep the existing seven district indices so earlier profiles, delivery routes an
 Handle both the current character’s own story and the district’s independent town challenges to move on. Neither vocabulary drills at later course levels nor more time in the app can skip a sequence. Each update can open at most one district during play. The explicit starting check remains available. Age labels give the character a place in a story. They cannot diagnose development or convert a CEFR level into an age.
 
 Keep the existing seven places, vehicles and course bands. Interpolate the drawn body across turns, reserving adult changes for styling and roles. Put a second option on successful check-ins so the player can adopt a practice band without jumping ahead. Show earlier dialogue in its original setting on replay and retain all current permissions. Keep only a completion count and the assisted indices, never typed text or a voice recording.
+
+## Keep movement playable at every stage
+
+Pair a voice and an action in [the park](https://french-game-beryl.vercel.app/grow/moves). The first three prompts are things a caregiver might say. The player can answer by reaching, crawling or pulling up. Later the character takes the speaking role. For cycling, the pedals set the foot position and a two-segment leg reaches each foot. With reduced motion the same outcome appears without travel. The character can try earlier actions without losing access to later ones.
+
+Movement, reading support, listening comparisons and repeated attempts in the park carry no proficiency credit. The poses and ages describe this character. They cannot establish a typical sequence of motor milestones or a relationship between a person's mobility and language development.
+
+## Keep the word boundary in the Spanish voice
+
+On listening to *¡Mi osito!* we heard an extra consonant at the join. The same issue was audible in older *aquí está* recordings. Remove the model's palatalisation marker after a word-final *i* while keeping both vowels, their space and stress. Scope this to the main voice. Preserve the course transcription and second speaker. Use a longer carrier for *Una manzana y un bolillo, por favor.* and extend the /p/ in the French park line *Je saute parce qu’il y a de l’eau.* The adjustments affect synthesis input alone.

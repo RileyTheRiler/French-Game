@@ -290,3 +290,6 @@
 - Added the growth journal and interactive life story. Return to earlier scenes, inspect spoken models and try a fresh line with typing or tiles. A player can keep the current character when accepting a practice recommendation. The character reaches, crawls and stands before walking, then changes a little after each turn.
 
 - Refined the opening five objects separately by language and moved a less frequently reported word into the French caregiver’s line. Added [supporting observations](docs/GROWTH.md), a reproducible check and an in-game explanation. Keep an explicitly selected practice band through later changes of age.
+
+- Added [Play in the park](https://french-game-beryl.vercel.app/grow/moves) with 21 actions and an optional listening game per language. Return to previous movements and compare what a caregiver and the growing character say. The park supports reduced motion, word inspection and downloaded speech.
+- Recorded 68 additional clips for the park. Reworked 68 Spanish lines where the primary voice could insert a stop between words, including 60 earlier prompts, and clarified the /p/ in one French park line. Added tests for those Spanish boundaries, phone play, offline resumption and the exact speech played on the live site.

@@ -28,6 +28,29 @@ async function playSavedScene(page,id,opening) {
     await expect(caption).not.toContainText(opening);
 }
 
+async function playOfflineKite(page,lang) {
+    await page.goto('/');
+    const choose=name=>page.getByRole('button',{name,exact:true}).click();
+    for(const [i,name] of ['ball','milk','water',lang==='fr'?'book':'apple','cat'].entries()) {
+        await choose(name);
+        await choose(i===4?'Go outside':'Next');
+    }
+    await page.locator('.ll-kite-invite').click();
+    await expect(page.locator('.kite-turn')).toBeVisible();
+    await page.reload();
+    await page.locator('.kite-speaker').getByRole('button',{name:'Listen',exact:true}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await choose('cat');
+    await choose('Next turn');
+    await expect(page.locator('.kite-turn h2')).toContainText('Mum waves');
+    await page.reload();
+    await expect(page.locator('.kite-turn h2')).toContainText('Mum waves');
+    await page.goto('/grow/moves');
+    await expect(page.locator('.mp-park')).toHaveAttribute('data-move','hello');
+    await page.locator('.mp-caption button').click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+}
+
 test('manifest, install assets, both voices, routes and progress work offline',async({page,context})=>{
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
@@ -190,6 +213,7 @@ test('optional course packs can be saved, verified and used offline',async({page
     await page.getByRole('button',{name:'Show table · guided'}).click();
     await page.locator('[data-pronoun="vous"]').getByRole('button',{name:/^Hear /}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await playOfflineKite(page,'fr');
 });
 
 test('Spanish audio resumes after a network interruption, including consonant comparisons offline',async({page,context})=>{
@@ -236,6 +260,7 @@ test('Spanish audio resumes after a network interruption, including consonant co
     await expect(page.locator('.fm-answer')).toContainText('Me lo tomaré como un cumplido.');
     await page.getByRole('button',{name:'Listen slowly'}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await playOfflineKite(page,'es');
 });
 
 test('save just one French review topic, play words, examples and tapped sounds offline, then remove it',async({page,context})=>{

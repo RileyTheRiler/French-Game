@@ -2,6 +2,8 @@
 
 [Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
 
+Try the [growth journal](https://french-game-beryl.vercel.app/grow) to see how this character grows. In [Play in the park](https://french-game-beryl.vercel.app/grow/moves), start by reaching for the ball. Find five different objects in the playroom. Choose **Go outside** and start **First words**. Make four short replies to open **Two words together**. Use **Look back** in the journal to hear them again.
+
 1. Pick French or Spanish at the top of the screen. Find five objects in the playroom or choose a starting stage with the short check. Open **Review answers** to hear the corrections before deciding where to start.
 2. Open the map above the world title. Select a building to see who is there and what opens it. Visit familiar places, return home or try a delivery. Free practice stays open at every level.
 3. Hover over a word or tap it to compare its spelling and sounds. Use **Word sounds** when inspecting words inside an answer or a map pin. In [Spot & repair](https://french-game-beryl.vercel.app/practice/fix), open **Hint** to explore the French or Spanish examples in an explanation. This makes the attempt guided. Press Escape to return to the same word.

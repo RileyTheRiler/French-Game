@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Character, Vehicle } from '../world/Avatar';
+import { Character, Cyclist, Vehicle } from '../world/Avatar';
 import { useLearner } from '../useLearner';
 import { Kite } from './Invitation';
 import { appearance } from './appearance';
@@ -25,7 +25,7 @@ function Cottage({x,y,s,color,roof,bakery,flat}) {
     </g>;
 }
 
-function Park({es,flying,scene,stage}) {
+export function Park({es,flying,scene,stage}) {
     const rain=scene==='plans';
     const evening=stage>=4;
     const sky=rain?'#b6d2d6':evening?'#ffcd9d':'#a7ded9';
@@ -104,8 +104,10 @@ export default function Postcard({hero,scene,steps=0}) {
             onTransitionEnd={e=>{if(e.propertyName==='left') setMoving(false);}}
             onTransitionCancel={()=>setMoving(false)}
             style={{left:(20+steps*14)+'%',aspectRatio:116/(height+8)}}>
-            <Character stage={stage} fraction={fraction} moving={moving&&!vehicle}/>
-            {vehicle && <Vehicle stage={stage}/>}
+            {stage===3 ? <Cyclist riding={moving} fraction={fraction}/>:<>
+                <Character stage={stage} fraction={fraction} moving={moving&&!vehicle}/>
+                {vehicle && <Vehicle stage={stage}/>}
+            </>}
         </div>
     </div>;
 }

@@ -8,6 +8,7 @@ import { collectionLines, tracingLines, immersionLines, sentenceLines } from '..
 import { DICTATION_SENTENCES } from '../data/dictationSentences';
 import { regionalLines } from '../data/regionData';
 import { survivalLines } from '../data/survivalScenarios';
+import { moveLines } from '../learning/growth/moves';
 import { growthLines } from '../learning/growth/content';
 import { phraseTokens } from './tokenize';
 import { freeChatLines } from '../data/conversationReplies';
@@ -29,7 +30,7 @@ describe('in-course sound coverage', () => {
                 ...(card.paths?.flatMap(path=>path.slice(0,2)) ?? [])
             ]);
             if(lang==='fr') text.push(...verbLines(), ...agreementLines(), ...sentenceLines(), ...reviewLines(), ...collectionLines(),...tracingLines(),...immersionLines(),...DICTATION_SENTENCES.map(item=>item.text),...regionalLines(),...survivalLines(),...freeChatLines());
-            text.push(...replyLines(lang),...growthLines(lang));
+            text.push(...replyLines(lang),...growthLines(lang),...moveLines(lang));
             if (lang==="es") text.push(...sceneLines(escenas));
             text.push(...birdLines(lang),...signs[lang],...townLines(lang), ...errands.flatMap(task=>task[lang]));
             const words = new Set(text.filter(Boolean).flatMap(line=>line.normalize('NFC').match(wordPattern) ?? []));

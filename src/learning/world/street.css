@@ -13,9 +13,8 @@
 .ll-walker>span { position:absolute; display:grid; place-items:center; top:36%; right:2%; padding:7px; background:#fff1c7; border:2px solid #ac7146; border-radius:12px; color:#864615 }
 .ll-walker.with-tram,.ll-walker.with-car { bottom:17%; width:97px }
 .ll-walker.with-tram>div,.ll-walker.with-car>div { bottom:-19%; width:188%; left:-44% }
-.ll-walker.with-bike { bottom:12%; width:102px }
-.ll-walker.with-bike>div { bottom:-17%; width:139%; left:-19% }
-.ll-walker.with-bike .character { transform:rotate(6deg) }
+.ll-walker.with-bike { bottom:5%; width:102px }
+.ll-walker .vehicle.bike { width:139%; margin-left:-19% }
 .ll-stops { display:flex; align-items:center; justify-content:space-between; gap:5px; padding:16px 20px 4px; font-size:.89rem }
 .ll-stops .ll-btn { min-width:22% }
 .ll-stops .ll-btn:disabled { opacity:.6 }
@@ -43,3 +42,4 @@
   .ll-local { grid-template-columns:1fr; gap:10px }
   .ll-parcel { padding:17px; font-size:.86rem }
 }
+.ll-walker>div>.vehicle { overflow:visible; width:100% }

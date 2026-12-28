@@ -572,3 +572,44 @@ test('tap a Spanish syllable and compare its glide with the full vowel',async({p
     await expect(trip.locator('.ll-subtle').last()).toContainText('keep going straight');
     await fits(page);
 });
+
+test('from first words to a new move with a separate French childhood',async({page})=>{
+    await page.goto('/');
+    await page.getByLabel('Learning language').selectOption('es');
+    const choose=name=>press(button(page,name));
+    for (const [i,name] of ['ball','milk','water','apple','cat'].entries()){
+        await choose(name);
+        await expect(page.locator('.ll-crawler .character')).toHaveAttribute('data-pose',
+            ['reach','crawl','crawl','stand','walk'][i]);
+        await choose(i===4?'Go outside':'Next');
+    }
+    await press(page.locator('.ll-kite-invite'));
+    await fits(page);
+    await press(button(page.locator('.kite-speaker'),'Listen'));
+    await choose('cat');
+    await choose('Next turn');
+    await press(page.locator('.kite-turn .ll-choice').filter({hasText:'¡Hola!'}));
+    await choose('Next turn');
+    await choose('mamá');
+    await choose('Check');
+    await choose('Next turn');
+    await page.locator('#response').fill('Agua');
+    await choose('Check');
+    await expect(page.locator('.kite-after')).toContainText('18–24 months');
+    await fits(page);
+    await press(page.locator('.kite-success a[href="/grow/moves"]'));
+    await expect(page.locator('#move')).toHaveValue('more');
+    await press(button(page.locator('.mp-line'),'Listen'));
+    const picture=page.locator('.mp-park');
+    await expect(picture).toHaveAttribute('data-run','1');
+    await page.locator('#move').selectOption('stand');
+    await choose('Pull up to stand');
+    await expect(picture).toHaveAttribute('data-move','stand');
+    await expect(picture).toHaveAttribute('data-run','1');
+    await fits(page);
+    await page.getByLabel('Learning language').selectOption('fr');
+    await expect(picture).toHaveAttribute('data-move','reach');
+    await expect(page.locator('#move option')).toHaveCount(1);
+    await page.getByLabel('Learning language').selectOption('es');
+    await expect(picture).toHaveAttribute('data-move','more');
+});

@@ -132,7 +132,10 @@ export default function Journal({missing=false}) {
                     ready?'The kite has passed to a new pair of hands. Revisit any chapter to see where it all began.':
                         'Grow up with Lina. Finish the scenes here and handle the local missions to reach the next part of your story.'}</p>
                 {trail && <p className="kite-counts">{trail.finished} of {trail.list.length} scenes · {Math.min(goal,count)} of {goal} local missions</p>}
-                <NextStop/>
+                <div className="ll-row">
+                    <NextStop/>
+                    <Link to="/grow/moves" className="ll-link"><Footprints size={17}/> Play in the park</Link>
+                </div>
             </div>
         </section>
         <div className="kite-about">

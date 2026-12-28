@@ -83,6 +83,7 @@ function Trail({ stage, visit }) {
             </div>
             <div className="ll-stage-info" aria-live="polite">
                 <span><strong>{info.place}</strong> · {active===stage && !stage?hero.action+'. Find familiar things together.':info.freedom}</span>
+                {selected===null && <Link to="/grow/moves" className="ll-link"><Footprints size={17}/> Play in the park</Link>}
                 {selected !== null && active<=stage && <button className="ll-link" type="button" onClick={() => visit(active)}>Visit <ArrowRight size={17}/></button>}
                 {active>stage && <Link to="/grow" className="ll-link">See the steps <ChevronRight size={17}/></Link>}
             </div>

@@ -13,6 +13,7 @@ import { stopExample } from '../courseAudio';
 import { canVisitScene, characterAt, findScene, sceneCount, stageScenes, turnsPerScene } from './steps';
 import { growthScene } from './content';
 import Journal, {Example, NextStop} from './Journal';
+import Playground from './Playground';
 import Postcard from './Postcard';
 import '../session.css';
 import './growing.css';
@@ -105,7 +106,8 @@ function Feedback({turn,story,scene,advance,replay,last}) {
             <Example text={story.close[0]} meaning={story.close[1]} slow disabled={busy}/>
         </div>}
         {(turn.kind==='build' || last) && <p className="kite-tip"><Lightbulb size={19}/>{story.focus}</p>}
-        {last?<AfterScene scene={scene} replay={replay}/>:
+        {last?<><AfterScene scene={scene} replay={replay}/>
+            <Link to="/grow/moves" className="ll-link"><Footprints size={17}/> Try a move in the park</Link></>:
             <button className="ll-btn" type="button" onClick={advance}>Next turn <ArrowRight size={18}/></button>}
         {turn.kind!=='listen' && <details className="kite-record" onToggle={e=>{if(!e.currentTarget.open) voice.reset();}}>
             <summary><RotateCcw size={16}/> Say it aloud</summary>
@@ -241,11 +243,11 @@ export default function GrowingUp() {
     const {profile}=useLearner();
     const scene=findScene(id);
     return <div className="kite-page">
-        {scene?<><div className="ll-row ll-spread kite-navigation">
+        {scene || id==='moves' ? <><div className="ll-row ll-spread kite-navigation">
             <Link to="/grow" className="ll-link"><ChevronLeft size={17}/> Growth journal</Link>
             <LensSwitch/>
         </div>
-        {canVisitScene(profile,scene)?<PlayScene scene={scene}/>:<Locked scene={scene}/>}</>:
+        {id==='moves'?<Playground/>:canVisitScene(profile,scene)?<PlayScene scene={scene}/>:<Locked scene={scene}/>}</>:
             <Journal missing={!!id}/>}
     </div>;
 }
