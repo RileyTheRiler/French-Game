@@ -390,3 +390,10 @@ Both new collection report paths passed local Chromium and axe tests, including 
 - Checked all 120 authored French and Spanish lines against the pronunciation and recording indexes. Compared all 11,083 existing clips byte for byte and decoded all 11,315 clips in 148 packs. Manual phoneme review found extra consonants in *chaises en cercle* and *chiffres en précisant*. Corrected them before rendering. Physical devices, real pairs of speakers, comprehension and retention still need separate evaluation.
 - Both fresh journeys on 1053575 passed in 3.0 minutes, including the 48 regular missions and all practice cards.
 - All four offline tests passed, including a C2 relay recording played without showing the transcript. All 17 Chromium phone checks passed, including a Spanish order using a follow-up question.
+
+## 2026-12-28 · The Paper Bird with reduced motion
+
+- Vercel deployments 8891904653 and 8891918302 succeeded for `1053575`. The [main run](https://github.com/RileyTheRiler/French-Game/actions/runs/52200907668) failed on five French story checks and passed 384 other browser checks. A successful build alone missed the interaction failure.
+- Reproduced the timeout locally. With the pointer stationary near the lower edge of **Next**, hovering changed the top of the control from 464.078 px to 463.078 px and back. The target moved every frame. After the change, 12 successive frames had the same position. The new regression checks position and pointer contact over eight frames before clicking.
+- Repeated the lower-edge check, the first affected A1 path and both phone layout checks three times each. All 12 passed. Both full course journeys on `0b012cd` passed in 3.0 minutes.
+- All 30 checks in `e2e/storybook.spec.js` passed in 1.7 minutes, including every route in both languages and the pointer regression.

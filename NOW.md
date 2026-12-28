@@ -28,6 +28,8 @@
 
 17. Open [Festival relay](https://french-game-beryl.vercel.app/relay/picnic). Choose **Play solo** to listen, ask a follow-up question and choose a tray. **Play together** puts the speaker’s request on a private card. Give the first detail, then cover the screen. Your partner can ask about the missing detail in their own words. Try a different order with **Swap roles**.
 
+In [The Paper Bird](https://french-game-beryl.vercel.app/story/A1), try the bridge or the square. Buttons stay in place as you move between the choices and **Next**, including with reduced motion.
+
 ## Why these activities?
 
 Open [How practice works](https://french-game-beryl.vercel.app/evidence) from Progress or Practice. Pick a level, try a mission and adapt it in a message. Expand a question to see the research, the limits and an activity to try. The [full review](docs/LEARNING_EVIDENCE.md) includes a proposed comparison with independent, delayed communication tasks. No controlled learning study has been run on this game.

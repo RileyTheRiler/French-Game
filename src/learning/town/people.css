@@ -7,13 +7,13 @@
 .town-list a { display:flex; align-items:center; gap:12px; padding:14px 16px 14px 12px; border:1px solid var(--ll-border); border-radius:18px; background:var(--ll-paper); box-shadow:var(--ll-shadow) }
 .town-list a:nth-child(2) .town-portrait { background:#cae8db }
 .town-list a:nth-child(3) .town-portrait { background:#d8e8f0 }
-.town-list a:hover { border-color:var(--ll-teal); transform:translateY(-2px) }
+.town-list a:hover { border-color:var(--ll-teal); box-shadow:0 4px 11px #183e391c }
 .town-list a>svg { margin-left:auto; color:var(--ll-teal) }
 .town-list span { display:block; color:var(--ll-muted); font-size:.86rem }
 .town-neighbour { position:absolute; bottom:12%; right:9%; width:clamp(79px,8.3vw,109px); border-radius:20px }
 .town-neighbour>span { display:flex; gap:5px; align-items:center; justify-content:center; width:max-content; margin:0 auto 7px; padding:6px 11px; border-radius:24px; font-size:.85rem; font-weight:800; color:white; background:#145f50; border:2px solid white; box-shadow:0 2px 5px #2c4d4360; position:relative }
 .town-neighbour>span:after { content:''; position:absolute; bottom:-6px; width:10px; height:10px; border:solid white; border-width:0 2px 2px 0; background:#145f50; transform:rotate(45deg) }
-.town-neighbour:hover,.town-neighbour:focus-visible { transform:translateY(-4px) }
+.town-neighbour:hover,.town-neighbour:focus-visible { filter:drop-shadow(0 3px 3px #183e3944) }
 @media(max-width:580px) {
   .town-neighbour { width:75px; right:5%; bottom:14% }
   .town-neighbour>span { font-size:.78rem; padding:5px 9px }

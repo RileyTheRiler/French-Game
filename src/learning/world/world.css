@@ -59,7 +59,7 @@
 .ll-check-link { border-radius:20px; padding:21px 23px; background:#e2efe5; font-size:.95rem }
 .ll-check-link>svg { color:var(--ll-teal); transform:rotate(-7deg) }
 .ll-check-link span { display:flex; align-items:center; flex-wrap:wrap; gap:8px; color:#175e4c; font-weight:700; font-size:.89rem; margin-top:3px }
-.ll-check-link:hover { background:#cee5d4; transform:translateY(-2px) }
+.ll-check-link:hover { background:#cee5d4; box-shadow:0 4px 11px #183e391c }
 .ll-trail { margin-top:34px }
 .ll-trail h2 { font-size:1.8rem }
 .ll-stages { margin-top:14px; padding:15px 20px 0 }

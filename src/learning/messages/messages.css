@@ -14,7 +14,7 @@
 .fm-envelope h2 { font-size:1.55rem }
 .fm-envelope p { font-size:.93rem; color:#405f56 }
 .fm-open { display:flex; align-items:center; justify-content:space-between; margin-top:auto; color:var(--ll-teal); font-weight:780; font-size:.96rem }
-.fm-envelope:hover { transform:translateY(-2px); border-color:var(--ll-teal) }
+.fm-envelope:hover { box-shadow:0 4px 11px #183e391c; border-color:var(--ll-teal) }
 .fm-envelope:hover .fm-open { text-decoration:underline }
 .fm-envelope:nth-child(2) .town-portrait,.fm-answer .town-portrait { background:#f7d8c6 }
 .fm-envelope:nth-child(3) .town-portrait,.fm-bubble .town-portrait { background:#c1dfd0 }

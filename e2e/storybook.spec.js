@@ -171,3 +171,31 @@ test('the playroom story can be guided, inspected and replayed without a score',
     await expect(page.locator('.ll-passage')).toHaveText(courses.es.book[3].reading.text);
     await expect(page.locator('.story-carried')).toHaveCount(0);
 });
+
+test('a pointer at the bottom of Next stays over a stationary button with reduced motion',async({page})=>{
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.addInitScript(()=>localStorage.setItem('lingolift.language','fr'));
+    await page.goto('/story/A1');
+    await expect(page.getByRole('heading',{name:courses.fr.book[0].title})).toBeVisible();
+    await complete(page,courses.fr.book[0].reading);
+    const control=button(page,'Next');
+    await control.scrollIntoViewIfNeeded();
+    const box=await control.boundingBox();
+    // Putting the pointer near the lower edge used to lift the button
+    // out from underneath it and trigger a new hover on every other frame.
+    await page.mouse.move(box.x+box.width/2,box.y+box.height-.5);
+    const samples=await control.evaluate(async node=>{
+        const frames=[];
+        for(let i=0;i<8;i++) {
+            await new Promise(done=>requestAnimationFrame(done));
+            frames.push([node.getBoundingClientRect().top,node.matches(':hover')]);
+        }
+        return frames;
+    });
+    for(const [top,hovered] of samples) {
+        expect(top).toBeCloseTo(box.y,1);
+        expect(hovered).toBe(true);
+    }
+    await next(page);
+    await expect(page.locator('.story-fork')).toHaveCount(2);
+});

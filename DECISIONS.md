@@ -217,3 +217,7 @@ In Festival relay, two details identify one of four actions. The opening message
 The [interaction research](docs/LEARNING_EVIDENCE.md) documents clarification in collaborative tasks and language-learning dialogues. The two-detail structure, cover screen and artwork are game design choices. A correct action is a shared outcome. It cannot provide an individual placement or speaking grade. The optional recording is for the follow-up task only.
 
 The same challenge works with sound, text or both. Hiding text does not erase the fact that the detail was available. All six chapters stay open and a language switch clears the private card. We use authored illustrations to distinguish actions and provide the same options in written words for each language.
+
+## 2026-12-28 · Stable targets
+
+Keep clickable targets still on hover. Lifting a button by a pixel caused a loop when the pointer was near its lower edge, especially with instant reduced-motion changes. Feedback can use a shadow or colour without moving the hit area. Test actual pointer contact over consecutive frames. Forcing a click would miss the problem.

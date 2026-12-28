@@ -200,3 +200,5 @@
 - Added six illustrated situations in French and Spanish. Listen to a request and ask about a missing detail, or sit together and take turns with the speaker card. Choose a tray, set a table, send the van, book a room, publish a notice or cue the ending of The Paper Bird.
 - Added a check for each part of the decision, a chance to clarify the request, an optional recorded follow-up and a link to a related written task. No speaking grade or session history is added.
 - Extended the [practice guide](https://french-game-beryl.vercel.app/evidence) with research on clarification. Added 232 recordings and linked readings in French, including *grand écran* and *bien accordé*.
+
+- Fixed a flicker that could make **Next** hard to use at the edge of a story button. Primary actions, choices and interactive cards keep their position on hover.

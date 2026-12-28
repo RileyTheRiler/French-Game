@@ -57,6 +57,7 @@
 - [x] P1 · Repair the original French social exercises. Remove promises of human review, check the feedback rules, distinguish simulated activity and verify that private drafts stay local.
 - [x] P1 · Resolve a reduced-motion overlap between Falling Words prompts on small screens. Keep the geometric separation check in CI.
 - [x] P1 · Give players a reason to clarify a request with another person. Provide an equivalent solo listening route, a visible consequence and a way to try again without a score for speaking.
+- [x] P0 · Keep story controls stable under a stationary pointer with reduced motion. Verify both languages, both paths and button edges.
 - [ ] P1 · Repair the original French vocabulary quiz, keep results visible and distinguish word recognition from choosing a starting level.
 - [ ] P2 · Have speakers from the featured communities rate the 39 situations for naturalness, plausible alternative replies and regional variation.
 - [ ] P2 · Independently check precision and missed errors in the 13 French writing rules on held-out examples with consent.

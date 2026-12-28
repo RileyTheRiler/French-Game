@@ -9,7 +9,7 @@
 .ll-suggest h2 { margin:8px 0; font-size:2rem }
 .ll-suggest p { max-width:40ch; font-size:.95rem; color:#e1f5ee }
 .ll-suggest .ll-icon { background:#ffcf70; color:#24453b }
-.ll-suggest:hover { background:#123f39; transform:translateY(-2px) }
+.ll-suggest:hover { background:#123f39; box-shadow:0 4px 11px #183e391c }
 .ll-panel.ll-shortcuts { padding:8px 23px; display:grid; grid-auto-rows:1fr }
 .ll-shortcuts a { display:flex; align-items:center; gap:12px; font-weight:730; min-height:53px; color:#274840; font-size:.95rem }
 .ll-shortcuts a:hover { color:var(--ll-teal); text-decoration:underline }
@@ -21,7 +21,7 @@
 .ll-modes,.ll-missions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px }
 .ll-missions { grid-template-columns:1fr 1fr }
 .ll-mode { display:flex; gap:15px; align-items:start; padding:21px; background:var(--ll-paper); border:1px solid var(--ll-border); border-radius:19px; box-shadow:var(--ll-shadow) }
-.ll-mode:hover { transform:translateY(-2px); border-color:var(--ll-teal) }
+.ll-mode:hover { box-shadow:0 4px 11px #183e391c; border-color:var(--ll-teal) }
 .ll-mode strong { font-size:1.05rem; letter-spacing:-.015em }
 .ll-mode p,.ll-examples .ipa { color:var(--ll-muted); font-size:.88rem; line-height:1.55; margin-top:3px }
 .ll-mode-icon { display:grid; place-items:center; height:46px; flex:0 0 46px; border-radius:15px }
