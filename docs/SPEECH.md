@@ -6,7 +6,7 @@ The offline app includes the eight first-word prompts, 24 listening passages and
 
 The French collection also offers per-topic downloads. In [Study](https://french-game-beryl.vercel.app/study-session), select a specific topic and choose **Download for offline use**. Each of the 14 topics includes headwords, example sentences, words in the inspector and linked pronunciations where applicable. A topic download extracts only those clips from the source packs. Removing it leaves progress, starter packs, other topics and any separately cached full audio intact. Replacement clips must all arrive before an older topic is retired.
 
-The catalog includes 7,031 French and 4,284 Spanish recordings. Both languages have audio for the workplace terms, email phrases and meeting turns. These include the residents’ festival invitations, sample replies, accepted alternatives and follow-ups, plus complete grammar examples, corrections and reply models. In the French subjunctive lesson, compare *qu’ils parlent* and *qu’ils aient*. The second phrase has a /z/ at the word boundary. A learner’s draft is never synthesized for these packs. On [Sounds](https://french-game-beryl.vercel.app/sounds), open French and compare the last consonant of *dix* alone, before a consonant in *dix minutes* and before a vowel in *dix heures*. The letter stays the same while the realization changes from /s/ to silence to /z/. Compare *plus tôt* (silent), *À plus !* (/s/) and *plus utile* (/z/ here). The course marks a specific reading in these phrases. Meaning, register and the following word matter, so the app does not reduce every use of *plus* to a rule about the next letter. **Word alone** plays the dictionary form when the passage uses a linked or contextual pronunciation.
+The catalog includes 7,087 French and 4,333 Spanish recordings, including the 56 French and 49 Spanish contrast prompts with a second voice. Both languages have audio for the workplace terms, email phrases and meeting turns. These include the residents’ festival invitations, sample replies, accepted alternatives and follow-ups, plus complete grammar examples, corrections and reply models. In the French subjunctive lesson, compare *qu’ils parlent* and *qu’ils aient*. The second phrase has a /z/ at the word boundary. A learner’s draft is never synthesized for these packs. On [Sounds](https://french-game-beryl.vercel.app/sounds), open French and compare the last consonant of *dix* alone, before a consonant in *dix minutes* and before a vowel in *dix heures*. The letter stays the same while the realization changes from /s/ to silence to /z/. Compare *plus tôt* (silent), *À plus !* (/s/) and *plus utile* (/z/ here). The course marks a specific reading in these phrases. Meaning, register and the following word matter, so the app does not reduce every use of *plus* to a rule about the next letter. **Word alone** plays the dictionary form when the passage uses a linked or contextual pronunciation.
 
 Festival relay includes recordings for both languages at each stop. The French examples connect *grand écran* with /t/ and *bien accordé* with /n/. Compare *six places* with the end of *une table pour six*. In *prêts à*, the chosen speaker makes an optional link. Different speakers or registers may omit it.
 
@@ -20,7 +20,7 @@ The app chooses the clip by language and normalised text. The packs are concaten
 
 ## Captioned listening
 
-Each language has nine scenes with 79 spoken turns. They reuse the course recordings. Opening a scene loads the packs containing its lines. The player joins the complete takes into one temporary audio file so a phone user can play the whole dialogue with a single gesture. No speech engine, external video or music service is required. Each language uses one synthetic voice for all speakers. Speaker names, illustrations and the active speaker indicator distinguish the parts.
+Each language has nine scenes with 79 spoken turns. They reuse the course recordings. Opening a scene loads the packs containing its lines. The player joins the complete takes into one temporary audio file so a phone user can play the whole dialogue with a single gesture. No speech engine, external video or music service is required. Each scene uses the course voice for all speakers. Speaker names, illustrations and the active speaker indicator distinguish the parts.
 
 The files are tagless 40 kb/s MP3s. Each 5,000 bytes corresponds to a second. Tests walk the MP3 frames for all 158 turns to check that cue boundaries stay within 12 ms of the encoded positions. Captions follow the player clock at every speed. Play one line from the transcript to stop at the end of that turn. Choosing a word pauses the scene. Arrows and the transcript still work when the audio cannot load. Use **Save audio** on Sounds for the complete offline course.
 
@@ -40,10 +40,25 @@ Use the [sherpa-onnx speech model release](https://github.com/k2-fsa/sherpa-onnx
 | --- | --- |
 | `vits-piper-fr_FR-siwis-medium.tar.bz2` | `375909aa30842b3a4efa10b1beb1d761af792960ae6873b4d53889f96c66195b` |
 | `vits-piper-es_ES-davefx-medium.tar.bz2` | `a3f6beb54a9cb893279f72978a22f807a4d9fc9c7848157b524d5cc7b7f58b22` |
+| `vits-piper-fr_FR-upmc-medium.tar.bz2` | `e9830a331a16f6cc5ef3116a287065e015d3495c3f56b974889a266da7f89a7f` |
+| `vits-piper-es_ES-sharvard-medium.tar.bz2` | `b30a7a83df0518f0ee1c7039506648cade99f1f9b498fc49ed2ced2e2536bb5a` |
+
+## Two voices for sound contrasts
+
+[Mix voices](https://french-game-beryl.vercel.app/sounds/practice?voices=mixed) adds a second synthetic speaker to the sound exercise. Voicing a scene still uses the original course voice. The extra packs contain only the contrast prompts. Each pack is cached on first use and included in a complete language download. Neither pack is needed for startup. In the word inspector, **Second voice** is available for those forms in isolation. Linked words keep their contextual reading.
+
+| Independent pack | Prompts | Speaker setting | Attribution and license for these recordings |
+| --- | ---: | --- | --- |
+| `fr-a3a22e7438f5.bin` | 56 | UPMC, pierre | [UPMC Pierre](https://github.com/marytts/upmc-pierre-data), [UPMC Jessica](https://github.com/marytts/upmc-jessica-data), ISIR, UPMC, 2013, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `es-fef5fc56e645.bin` | 49 | Sharvard, F | [Sharvard](https://datashare.ed.ac.uk/handle/10283/574), Aubanel, García Lecumberri and Cooke, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+
+Both voices use the same target words within a language. For short French words we rendered a lead-in, then cut at the model boundary to reduce clipping. Spanish keeps “La palabra es…” in both contrast recordings. We changed timing, phonetic input and encoding. See the [complete credits](../public/speech-credits.txt).
+
+The French B vowels in *pré / prêt*, *nez / naît* and *blanc / blond* sounded close during editorial listening. All pairs in the é / è group and the white / blond pair keep A for the question. B remains available for ungraded comparison after the turn. This listening check cannot establish intelligibility for learners or a particular dialect. A speaker switch varies the examples without certifying that any sound can now be distinguished with a new human speaker.
 
 ## Pronunciation decisions
 
-The Spanish lessons use Mexican locations and prices. The base speaker was trained in Spain. The renderer supplies Latin American Spanish phonemes with seseo and yeísmo via `es-419`. The resulting voice can still sound different from a speaker in Mexico. The Spanish listening pairs have the same short introduction, “La palabra es…”, to make the first sound of each target easier to hear. Opening a word in the sound panel plays that word on its own.
+The Spanish lessons use Mexican locations and prices. Both speakers were trained in Spain. The renderer supplies Latin American Spanish phonemes with seseo and yeísmo via `es-419`. The resulting voice can still sound different from a speaker in Mexico. The Spanish listening pairs have the same short introduction, “La palabra es…”, to make the first sound of each target easier to hear. The regular Listen control in the sound panel plays that word on its own.
 
 The French renderer supplies `fr` phonemes. Curated corrections cover loanwords and readings that otherwise switch to English. The course displays broad teaching IPA. An isolated word, its sound in connected speech and its regional variants can differ.
 
@@ -59,6 +74,8 @@ for lang in fr es
 do
   python scripts/render-speech.py "$VOICES" "$lang"
   python scripts/render-speech.py "$VOICES" "$lang" --pack
+  python scripts/render-speech.py "$VOICES" "$lang" --contrasts
+  python scripts/render-speech.py "$VOICES" "$lang" --contrasts --pack
 done
 python scripts/audit-speech.py
 npm test -- src/learning/speech.test.js

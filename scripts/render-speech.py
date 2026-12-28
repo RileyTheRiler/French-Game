@@ -12,12 +12,19 @@ parser.add_argument("path", type=Path, help="Local directory with the extracted 
 parser.add_argument("language", choices=["fr", "es"])
 parser.add_argument("--limit", type=int)
 parser.add_argument("--pack", action="store_true")
+parser.add_argument("--contrasts", action="store_true", help="Render the second voice for sound pairs only")
 args = parser.parse_args()
 root, lang = args.path, args.language
-cache = root / "clips" / ("es-davefx-latam-2" if lang == "es" else "fr-siwis-3")
+if args.contrasts:
+    model_name = {"fr": "fr_FR-upmc-medium", "es": "es_ES-sharvard-medium"}[lang]
+    voice_cache = "es-sharvard-f-1" if lang == "es" else "fr-upmc-pierre-2"
+else:
+    model_name = {"fr": "fr_FR-siwis-medium", "es": "es_ES-davefx-medium"}[lang]
+    voice_cache = "es-davefx-latam-2" if lang == "es" else "fr-siwis-3"
+cache = root / "clips" / voice_cache
 cache.mkdir(exist_ok=True, parents=True)
-lines = json.loads((root / (lang + ".json")).read_text())[:args.limit]
-model_name = {"fr": "fr_FR-siwis-medium", "es": "es_ES-davefx-medium"}[lang]
+catalog = lang + ("-contrasts" if args.contrasts else "") + ".json"
+lines = json.loads((root / catalog).read_text())[:args.limit]
 
 
 def cache_path(text):
@@ -26,8 +33,16 @@ def cache_path(text):
 
 def make_voice(model_dir):
     from course_voice import CourseVoice
-    voice = CourseVoice(model_dir / (model_name + ".onnx"), lang)
-    if lang == "fr":
+    speaker = {"fr": "pierre", "es": "F"}[lang] if args.contrasts else None
+    voice = CourseVoice(model_dir / (model_name + ".onnx"), lang, speaker)
+    if args.contrasts and lang == "es":
+        voice.length_scale = 1.10
+    if args.contrasts and lang == "fr":
+        # Keep the short French syllables and their first consonants clear.
+        voice.prefix = voice.vowel_prefix
+        voice.length_scale = 1.17
+        voice.lead = 0.008
+    if lang == "fr" and not args.contrasts:
         voice.verify_links(json.loads((root / "fr-links.json").read_text()))
     return voice.render
 
@@ -66,9 +81,9 @@ def pack():
     core = 0
     for n, text in enumerate(lines):
         data = cache_path(text).read_bytes()
-        if n == 80:  # eight nursery prompts, 24 listening texts and 48 model utterances
+        if n == 80 and not args.contrasts:  # eight nursery prompts, 24 listening texts and 48 model utterances
             core = len(blobs)
-        if not blobs or n==80 or len(blobs[-1])+len(data)>512000:
+        if not blobs or (n==80 and not args.contrasts) or len(blobs[-1])+len(data)>512000:
             blobs.append(bytearray())
         lookup[text.lower()] = [len(blobs)-1,len(blobs[-1]),len(data)]
         blobs[-1].extend(data)
@@ -78,7 +93,11 @@ def pack():
         names.append(name)
         (out / name).write_bytes(blob)
     index = {"files": names, "core": core or len(names), "bytes": sum(map(len,blobs)), "clips": lookup}
-    (Path("src/learning/data") / (lang+"-speech.json")).write_text(
+    filename = lang + "-speech.json"
+    if args.contrasts:
+        index["core"] = 0
+        filename = catalog
+    (Path("src/learning/data") / filename).write_text(
         json.dumps(index,ensure_ascii=False,indent=None,separators=(",",":"))+"\n")
     print(lang, len(lookup), "entries", len(blobs), "packs", sum(map(len,blobs)), "bytes")
 

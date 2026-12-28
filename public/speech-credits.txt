@@ -1,25 +1,51 @@
 LingoLift speech credits
 
-The clips are synthetic readings of original lessons. We used the Piper
-fr_FR-siwis-medium and es_ES-davefx-medium voices locally with ONNX Runtime.
-The app does not distribute the model weights, source recordings or training
-data. We adjusted the phonetic readings, timing, silence, peak level and
-encoding for practice. No endorsement is implied.
+The clips are synthetic readings of original lessons. We used Piper voices
+locally with ONNX Runtime. The app does not distribute model weights, source
+recordings or training data. We adjusted phonetic readings, timing, silence,
+peak level and encoding for practice. No endorsement is implied.
 
-French
+French course voice (A)
+fr_FR-siwis-medium
 SIWIS French Speech Synthesis Database, University of Edinburgh DataShare.
 https://datashare.is.ed.ac.uk/handle/10283/2353
 The model card lists Creative Commons Attribution 4.0 International.
 https://creativecommons.org/licenses/by/4.0/
 
-Spanish
+French contrast voice (B)
+fr_FR-upmc-medium, Pierre voice setting
+UPMC Pierre Voice Data, Pierre Chauvin, 2013
+https://github.com/marytts/upmc-pierre-data
+UPMC Jessica Voice Data, Jessica Durand, 2013
+https://github.com/marytts/upmc-jessica-data
+Institut des Systèmes Intelligents et de Robotique (ISIR),
+Université Pierre et Marie Curie (UPMC)
+The model card lists Creative Commons Attribution-ShareAlike 4.0.
+The separate French B recordings (speech/fr-a3a22e7438f5.bin) are also
+available under Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Spanish course voice (A)
+es_ES-davefx-medium
 davefx, Spanish voice dataset, Nabu Casa voice datasets.
 https://github.com/NabuCasa/voice-datasets
 The model card lists CC0.
 https://creativecommons.org/publicdomain/zero/1.0/
-The base voice was trained in Spain. We supplied Latin American Spanish
-phonemes for these lessons. Regional pronunciations vary.
+
+Spanish contrast voice (B)
+es_ES-sharvard-medium, F voice setting
+Sharvard, University of Edinburgh DataShare
+Valentin Aubanel, María Luisa García Lecumberri and Martin Cooke
+https://datashare.ed.ac.uk/handle/10283/574
+https://doi.org/10.3109/14992027.2014.907507
+The model card lists Creative Commons Attribution 3.0.
+The separate Spanish B recordings (speech/es-fef5fc56e645.bin) are also
+available under Creative Commons Attribution 3.0 Unported.
+https://creativecommons.org/licenses/by/3.0/
+
+Both Spanish voices were trained in Spain. We supplied Latin American
+Spanish phonemes for these lessons. Regional pronunciations vary.
 
 Model cards accompanied the releases at
 https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models
-The two archive identifiers are listed in the project documentation.
+The four archive identifiers are listed in docs/SPEECH.md.

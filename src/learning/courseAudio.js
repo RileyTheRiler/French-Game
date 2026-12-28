@@ -1,11 +1,11 @@
 import { speak } from '../utils/deviceSpeech';
 import { languages } from './model';
-import { SPEECH_CACHE as CACHE, manifest, fromCache, obtain, readClip } from './speechPacks';
+import { SPEECH_CACHE as CACHE, manifest, fullDownload, fromCache, obtain, readClip } from './speechPacks';
 
 let active;
 
 export async function offlineInfo(lang) {
-    const { files, bytes } = await manifest(lang);
+    const { files, bytes } = await fullDownload(lang);
     const available = await Promise.all(files.map(async name=>!!(await fromCache(name))));
     return { megabytes:(bytes/1e6).toFixed(1), ready:available.every(Boolean) };
 }
@@ -26,7 +26,7 @@ async function retirePreviousAudio(lang, files, signal) {
 }
 
 export async function storeSpeech(lang, progress, signal) {
-    const { files } = await manifest(lang);
+    const { files } = await fullDownload(lang);
     for (const [index, name] of files.entries()) {
         if (signal.aborted) return;
         await obtain(name, true);
@@ -55,7 +55,7 @@ export function stopExample() {
     window.speechSynthesis?.cancel();
 }
 
-export async function playExample(text, lang, { rate=0.92, offlineOnly=false, pitch, onStart, onError, onEnd, onStop } = {}) {
+export async function playExample(text, lang, { rate=0.92, offlineOnly=false, secondVoice=false, pitch, onStart, onError, onEnd, onStop } = {}) {
     stopExample();
     const take = {onStop};
     active = take;
@@ -64,8 +64,12 @@ export async function playExample(text, lang, { rate=0.92, offlineOnly=false, pi
         stopExample();
         onError?.(event);
     };
-    const start = () => {
-        if (active===take) onStart?.(take.audio?.duration / take.audio?.playbackRate || null);
+    // A media duration may still be unknown when playback begins. Report
+    // the actual source separately, including when a device retries a clip.
+    const start = source => {
+        if (active!==take) return;
+        const seconds = source==='device' ? null : take.audio.duration / take.audio.playbackRate;
+        onStart?.(Number.isFinite(seconds)&&seconds>0 ? seconds : null, source);
     };
     const end = () => {
         if (active!==take) return;
@@ -73,7 +77,7 @@ export async function playExample(text, lang, { rate=0.92, offlineOnly=false, pi
         onEnd?.();
     };
     try {
-        const { clips, files } = await manifest(lang);
+        const { clips, files } = await manifest(lang,secondVoice);
         const key = text.normalize('NFC').trim().toLowerCase();
         if (!Object.hasOwn(clips,key)) throw new Error('Unlisted word');
         const [number, from, size] = clips[key];
@@ -85,14 +89,16 @@ export async function playExample(text, lang, { rate=0.92, offlineOnly=false, pi
         player.preservesPitch = true;
         player.onended = end;
         await player.play();
-        start();
+        start(secondVoice?'B':'A');
     } catch {
         if (active !== take) return;
         if (take.url) URL.revokeObjectURL(take.url);
         take.url = null;
+        // A device voice cannot stand in for a specific second speaker.
+        if (secondVoice) return fail();
         // A new word or an uncached clip can still use the device voice.
         try {
-            if (!speak(text, languages[lang].voice, { rate, pitch, offlineOnly, onError:fail, onStart:start, onEnd:end, explicit:true })) fail();
+            if (!speak(text, languages[lang].voice, { rate, pitch, offlineOnly, onError:fail, onStart:()=>start('device'), onEnd:end, explicit:true })) fail();
         } catch { fail(); }
     }
 }

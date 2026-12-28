@@ -28,3 +28,6 @@ test-results/
 dev-dist/
 .vercel/
 coverage/
+
+# Local speech generation
+__pycache__/

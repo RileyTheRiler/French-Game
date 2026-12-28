@@ -4,8 +4,18 @@
 export const SPEECH_CACHE = 'lingolift-speech-v1';
 export const packPath = (name) => '/speech/' + name;
 export const slicePath = (name, from, size) => `/speech/clips/${name}-${from}-${size}.mp3`;
-export const manifest = async (lang) =>
-    (await (lang === 'es' ? import('./data/es-speech.json') : import('./data/fr-speech.json'))).default;
+export const manifest = async (lang, secondVoice = false) => {
+    if (secondVoice) return (await (lang === 'es'
+        ? import('./data/es-contrasts.json') : import('./data/fr-contrasts.json'))).default;
+    return (await (lang === 'es' ? import('./data/es-speech.json') : import('./data/fr-speech.json'))).default;
+};
+
+// Additional speakers are optional downloads. The starter packs and
+// individual topic downloads still use the original course voice alone.
+export async function fullDownload(lang) {
+    const [main,other] = await Promise.all([manifest(lang),manifest(lang,true)]);
+    return {files:[...main.files,...other.files],bytes:main.bytes+other.bytes};
+}
 
 async function match(url) {
     try {

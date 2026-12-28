@@ -5,8 +5,8 @@ from pathlib import Path
 import numpy as np
 import miniaudio
 
-for lang in sys.argv[1:] or ("fr", "es"):
-    catalog = json.loads(Path(f"src/learning/data/{lang}-speech.json").read_text())
+def audit(lang, suffix):
+    catalog = json.loads(Path(f"src/learning/data/{lang}-{suffix}.json").read_text())
     blobs = [(Path("public/speech") / filename).read_bytes() for filename in catalog["files"]]
     seconds = []
     for text, (index, offset, size) in catalog["clips"].items():
@@ -19,4 +19,8 @@ for lang in sys.argv[1:] or ("fr", "es"):
         if duration<.145 or duration>max(2.8,len(text)*.29):
             print("Check duration", round(duration,2),text[:60])
         seconds.append(duration)
-    print(lang, len(seconds), "clips decoded,", round(sum(seconds)/60,2), "minutes of audio")
+    print(lang, suffix, len(seconds), "clips decoded,", round(sum(seconds)/60,2), "minutes of audio")
+
+for language in sys.argv[1:] or ("fr", "es"):
+    for pack_type in ("speech", "contrasts"):
+        audit(language, pack_type)

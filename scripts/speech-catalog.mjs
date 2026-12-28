@@ -29,7 +29,7 @@ import { townFrench } from '../src/learning/data/town-fr.js';
 import { townSpanish } from '../src/learning/data/town-es.js';
 import { birdLines, birdChapters } from '../src/learning/data/bird.js';
 import { townLines } from '../src/learning/data/town.js';
-import { contrastWords, contrastPhrases } from '../src/learning/data/contrasts.js';
+import { contrastWords, contrastPhrases, contrastRecordings } from '../src/learning/data/contrasts.js';
 import { signs } from '../src/learning/data/signs.js';
 import { SHADOWING_PHRASES } from '../src/data/shadowingData.js';
 import { vocabularyList } from '../src/data/vocabulary.js';
@@ -235,5 +235,6 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
         writeFileSync(join(process.argv[2], 'fr-links.json'), JSON.stringify(links,null,2));
     }
     writeFileSync(join(process.argv[2], lang+'.json'),JSON.stringify(list,null,2));
+    writeFileSync(join(process.argv[2], lang+'-contrasts.json'),JSON.stringify(contrastRecordings(lang),null,2));
     console.log(lang,list.length,'clips');
 }

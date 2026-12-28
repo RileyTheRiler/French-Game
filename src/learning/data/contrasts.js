@@ -25,7 +25,7 @@ export const contrasts = {
         },
         {
             id:'p_b', sounds:['p','b'], title:'P and b',
-            description:'Begin with your lips closed. The voice starts earlier for /b/. Keep the Spanish /p/ light, with very little puff of air.',
+            description:'Keep /p/ light, with little puff of air. The letters b and v both represent /b/. In this phrase the lips may come close without fully closing.',
             pairs:[
                 ['pala','shovel','bala','bullet'],
                 ['peso','weight','beso','kiss'],
@@ -87,3 +87,12 @@ export function contrastPhrases(lang) {
         ...group.pairs.flatMap(([a,,b])=>[contrastPrompt(group,a), contrastPrompt(group,b)])
     ]);
 }
+
+// Use the very same prompt as the course voice. In Spanish, keeping
+// the carrier phrase avoids clipped initial consonants on short words.
+const prompts = Object.fromEntries(Object.entries(contrasts).map(([lang,groups])=>[
+    lang, new Map(groups.flatMap(group=>group.pairs.flatMap(([a,,b])=>
+        [a,b].map(word=>[word,contrastPrompt(group,word)]))))
+]));
+export const contrastRecordings = lang => [...prompts[lang].values()];
+export const contrastClip = (lang,word) => prompts[lang]?.get(word.normalize('NFC').toLowerCase());

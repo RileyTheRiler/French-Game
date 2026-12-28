@@ -13,10 +13,15 @@ from piper.voice import PiperVoice
 class CourseVoice:
     """Synthesize a teaching clip with the language and pace used in the course."""
 
-    def __init__(self, model_path: Path, lang: str):
+    def __init__(self, model_path: Path, lang: str, speaker=None):
         ort.disable_telemetry_events()
         config = PiperConfig.from_dict(json.loads(Path(str(model_path) + ".json").read_text()))
         self.lang = lang
+        self.speaker = None
+        if config.num_speakers > 1:
+            if speaker not in config.speaker_id_map:
+                raise ValueError(f"Choose one of {list(config.speaker_id_map)}")
+            self.speaker = config.speaker_id_map[speaker]
         config.espeak_voice = "es-419" if lang == "es" else "fr"
         self.length_scale = 1.12 if lang == "es" else 1.09
         self.lead = 0.026 if lang == "es" else 0.036
@@ -53,11 +58,14 @@ class CourseVoice:
         if unknown:
             raise ValueError(f"Unknown {self.lang} phonemes: {unknown}")
         ids = self.voice.phonemes_to_ids(prefix + phonemes)
-        audio, durations = self.voice.session.run(None, {
+        inputs = {
             "input": np.array([ids], dtype=np.int64),
             "input_lengths": np.array([len(ids)], dtype=np.int64),
             "scales": np.array([0.4, pace, 0.32], dtype=np.float32),
-        })
+        }
+        if self.speaker is not None:
+            inputs["sid"] = np.array([self.speaker], dtype=np.int64)
+        audio, durations = self.voice.session.run(None, inputs)
         audio = audio.reshape(-1)
         frames = durations.reshape(-1).astype(int)
         if len(frames) != len(ids) or len(audio) != frames.sum() * 256:

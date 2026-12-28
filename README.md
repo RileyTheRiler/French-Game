@@ -75,4 +75,4 @@ The main branch workflow verifies the Vercel deployment for the pushed revision,
 
 ## License
 
-MIT. See the third-party notices for bundled pronunciation data, voices and fonts. The regional outlines use [Natural Earth](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/) public-domain geography. See [the map decision](DECISIONS.md#regional-map) for details.
+The code is MIT licensed. The [speech credits](public/speech-credits.txt) cover separate audio licenses, including CC BY-SA 4.0 for the second French voice and CC BY 3.0 for the second Spanish voice. See the third-party notices for bundled pronunciation data and fonts. The regional outlines use [Natural Earth](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/) public-domain geography. See [the map decision](DECISIONS.md#regional-map) for details.
