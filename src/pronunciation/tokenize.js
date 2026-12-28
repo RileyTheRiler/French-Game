@@ -39,7 +39,7 @@ export function contextualEnding(word, next) {
     if (number==='neuf' && form.includes('-') && /^(heures?|ans?)$/.test(noun)) return 'v';
     if (form==='quatre-vingts' && /^(heures?|ans?|euros?|enfants?|amis?|élèves?|étudiants?)$/.test(noun)) return 'z';
     if (/^(six|dix|huit)$/.test(number) &&
-        /^(jours?|kilos?|minutes?|semaines?|pommes?|premières?|cents?|mois|personnes?|livres?|francs?|fois|mètres?)$/.test(noun)) return 'silent';
+        /^(jours?|kilos?|minutes?|semaines?|pommes?|premières?|cents?|mois|places?|personnes?|livres?|francs?|fois|mètres?)$/.test(noun)) return 'silent';
     if (/^(six|dix|vingt)$/.test(number) && /^(heures?|ans?|enfants?|euros?|amis?|élèves?|étudiants?)$/.test(noun)) {
         return number==='vingt'?'t':'z';
     }
@@ -55,6 +55,17 @@ export function verbLink(word,next) {
     if (/^c[’']était$/i.test(word) && /^agréable$/i.test(next)) return 't';
 }
 
+// Additional links in the festival dialogue. The chosen speaker uses
+// the optional link in prêts à. Other speakers may leave it out.
+export function relayLink(word,next) {
+    if (!next) return;
+    if (/^grand$/i.test(word) && /^écran$/i.test(next)) return 't';
+    if (/^faut$/i.test(word) && /^une$/i.test(next)) return 't';
+    if (/^prêts$/i.test(word) && /^à$/i.test(next)) return 'z';
+    if (/^bien$/i.test(word) && /^accordé$/i.test(next)) return 'n';
+    if (/^doit-on$/i.test(word) && /^entendre$/i.test(next)) return 'n';
+}
+
 // Include frequent links before a vowel or a known mute h. A space with
 // punctuation, an aspirated h or a protected word breaks the link.
 export function liaisonSound(word, next) {
@@ -63,7 +74,7 @@ export function liaisonSound(word, next) {
     if (!/^[aàâæeéèêëiîïoôœuùûü]/.test(neighbour) &&
         !/^(y|yeux)$/.test(neighbour) && !/^h(abit|eure|omm|ôt|ôp|iver|orair|istoire|ier|umain|onnêt)/.test(neighbour)) return;
     if (/^(oui|onze|huit|ouistiti)/.test(neighbour)) return;
-    const contextual=contextualEnding(word,next) || verbLink(word,next);
+    const contextual=contextualEnding(word,next) || verbLink(word,next) || relayLink(word,next);
     if (contextual && contextual!=='silent') return contextual;
     const lower = word.toLowerCase();
     // In “vous et Marie” or “chez vous avec …”, vous is a stressed pronoun.

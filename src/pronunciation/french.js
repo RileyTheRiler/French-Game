@@ -22,6 +22,7 @@ const matches = {
 for (const letter of 'bdfgmnprtz') matches[letter + letter] = matches[letter];
 const groups = Object.fromEntries(Object.entries(matches).map(([key, value]) => [key, value.split('|')]));
 const preferred = {
+    suffirait:'syfiʁɛ',
     hier: 'jɛʁ',
     augmentation:'ogmɑ̃tasjɔ̃', incorrecte:'ɛ̃kɔʁɛkt', recevrez:'ʁəsəvʁe', prévoyons:'pʁevwajɔ̃',
     alex: 'alɛks', sandwiches: 'sɑ̃dwitʃ',

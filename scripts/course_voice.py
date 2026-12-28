@@ -107,6 +107,12 @@ def short_vowel_word(lang, text):
 # (dos, rythme) or choose a different sense of a word. Correct the phoneme
 # sequence, leaving the model's phrase breaks and surrounding words intact.
 FR_SOUNDS = {
+    # Festival relay. Keep the same everyday phrasing as the speaker
+    # cards. The engine can append a second /z/ to chaises.
+    "vudʁˈɛz œ̃ sɑ̃dw": "vudʁˈɛ œ̃ sɑ̃dw", "ʃˈɛzz ɑ̃ sˈɛʁkl": "ʃˈɛz ɑ̃ sˈɛʁkl",
+    "pʁevwajˈez œ̃ ɡʁ": "pʁevwajˈe œ̃ ɡʁ",
+    "ʃˈifʁz ɑ̃ pʁesiz": "ʃˈifʁ ɑ̃ pʁesiz", "pʁovizwˈaʁz imedjˈa": "pʁovizwˈaʁ imedjˈa",
+    "sepyˈiz": "sepɥˈiz",
     # The writing studio uses French readings of football and the name
     # Hans. Avoid false links at clause breaks and before et.
     "mapˈɛl ˈɑ̃z e": "mapˈɛl ˈans e", "fˈʊtbɔːl": "futbˈol",
