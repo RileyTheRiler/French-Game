@@ -389,3 +389,11 @@ A mixed total could turn four correct listening answers and six spelling misses 
 A change in difficulty now needs evidence from the same activity. Offer at most one neighbouring band in either direction. A broader pattern can make room for an additional qualifying activity. Hold off on new challenges of that type while a missed harder example is still due for correction. A quick retry, use of help, self-assessment, the character’s age, elapsed play and attendance do not establish a new level.
 
 The [Council of Europe’s descriptors](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors) give reasons to distinguish kinds of language use. They do not validate our task groupings, sample sizes or decision thresholds. The game suggests practice for separate activities. It cannot estimate an individual’s CEFR level from eight cards.
+
+## 2026-12-28 · Let a listener act on a description
+
+In the childhood story, Lina helps find a ball. Reuse that garden for a two-way picture task. A player can explain where an item goes and then ask for information that only Lina has. Place two stickers at the same landmark. Recognising the word “bench” by itself leaves two possible positions. Change the arrangement and the requested object on the second page.
+
+The listener recognises a limited set of whole messages locally. A short reply can be enough when the pair has agreed on a landmark. A negative, two competing locations or an unfamiliar wording should prompt clarification. Preserve the draft in that case. Let a recognised direction move the sticker, even if it describes the wrong place. Keep the explanation and another try available.
+
+A written answer, a spoken clue, a revealed phrase and a placement are different kinds of help and participation. None updates a profile. A player can enjoy this story at any age. The activity cannot establish developmental age, CEFR placement, unscripted conversation ability or later retention.
