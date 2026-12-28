@@ -46,7 +46,7 @@ it('keeps target labels in a separate key and includes credits, blank sheets and
             return [code,{stamp,voice,text,sha}];
         }));
         expect(codes.size).toBe(key.length);
-        for(const id of ['fr-1','fr-2','fr-3','fr-4','fr-5','es-1','es-2','es-3']) {
+        for(const id of ['fr-1','fr-2','fr-3','fr-4','fr-5','es-1','es-2','es-3','es-4','es-5']) {
             const html=read(id,'listen.html');
             const view=new DOMParser().parseFromString(html,'text/html');
             expect(view.querySelectorAll('script,form,input,[src^="http"]')).toHaveLength(0);
@@ -90,4 +90,21 @@ it('separates the French single words from the context prompts after the lexical
         expect(lines.some(line=>line.includes(text)),text).toBe(true);
     }
     expect(new Set(lines).size).toBe(lines.length);
+});
+
+it('separates the Spanish vowels from dialogues that could reveal the answers',()=>{
+    const [,,,isolated,context]=reviewLists('es');
+    const words=isolated.rows.map(({text})=>text);
+    expect(words).toHaveLength(20);
+    expect(new Set(words).size).toBe(20);
+    expect(words.some(text=>text.includes(' '))).toBe(false);
+    expect(words.filter(text=>/í[aeo]/.test(text))).toHaveLength(8);
+    expect(words.filter(text=>/i[aeo]/.test(text))).toHaveLength(8);
+    const lines=context.rows.map(({text})=>text);
+    expect(new Set(lines).size).toBe(6);
+    expect(lines.every(text=>text.includes(' '))).toBe(true);
+    for(const word of ['vía','viaje','río','barrio','día','diez']) {
+        expect(words).toContain(word);
+        expect(lines.some(line=>line.includes(word))).toBe(true);
+    }
 });

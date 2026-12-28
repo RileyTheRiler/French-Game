@@ -8,6 +8,7 @@ import { Listen, Line } from './Elements';
 import './library.css';
 import '../pronunciation/pairs.css';
 
+import SpanishVowels from './SpanishVowels';
 import OfflineAudio from './components/OfflineAudio';
 import { examples } from './data/patterns';
 
@@ -77,6 +78,7 @@ export default function Sounds() {
                 </>}
             </section>
         </div>
+        {lang === 'es' && <SpanishVowels/>}
         <Link className="contrast-invite" to="/sounds/practice">
             <span className="ear-art"><Ear size={33}/></span>
             <div><h2>Hear the difference</h2>

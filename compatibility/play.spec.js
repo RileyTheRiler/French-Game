@@ -58,7 +58,11 @@ test('grow, meet a neighbour, switch languages and keep the worlds separate',asy
     await page.goto('/');
     await expect(page.getByRole('heading',{name:'Baby',exact:true})).toBeVisible();
     await page.getByLabel('Learning language').selectOption('fr');
+    // Keep the immediate reload. Check the stored selection separately so
+    // a slow world render can be distinguished from an unsaved change.
     await page.reload();
+    expect(await page.evaluate(()=>localStorage.getItem('lingolift.language'))).toBe('fr');
+    await expect(page.getByLabel('Learning language')).toHaveValue('fr');
     await expect(page.getByRole('heading',{name:'Toddler',exact:true})).toBeVisible();
 });
 
@@ -550,5 +554,21 @@ test('use a physical key or touch to inspect a word anywhere in a longer passage
     await expect(dialog.locator('.sound-heading strong')).toHaveText(await words.first().textContent());
     await press(button(dialog,'Close pronunciation'));
     await expect(dialog).toHaveCount(0);
+    await fits(page);
+});
+
+test('tap a Spanish syllable and compare its glide with the full vowel',async({page})=>{
+    await page.goto('/sounds');
+    await page.getByLabel('Learning language').selectOption('es');
+    const trip=page.getByRole('region',{name:'A day by the river'});
+    await press(button(trip,'Town'));
+    for (const [word,ipa] of [['barrio','/ˈbarjo/'],['río','/ˈrio/']]) {
+        await press(trip.getByRole('group',{name:word,exact:true}).locator('.ll-river-syllables'));
+        const dialog=page.getByRole('dialog');
+        await expect(dialog.locator('.sound-heading .ipa')).toHaveText(ipa);
+        await press(button(dialog,'Close pronunciation'));
+    }
+    await press(button(trip,'Check in English'));
+    await expect(trip.locator('.ll-subtle').last()).toContainText('keep going straight');
     await fits(page);
 });

@@ -166,6 +166,30 @@ async function checkSpanishStress(page) {
     await page.keyboard.press('Escape');
 }
 
+async function checkSpanishVowels(page) {
+    await page.goto('/sounds');
+    const trip=page.getByRole('region',{name:'A day by the river'});
+    const listen=await recordingCheck(page,'es');
+    const stops=[
+        ['Station','vía','/ˈbia/','viaje','/ˈbjaxe/','De la vía dos. ¡Buen viaje!'],
+        ['Town','río','/ˈrio/','barrio','/ˈbarjo/','Cruza el barrio y sigue todo recto.'],
+        ['River','día','/ˈdia/','diez','/djes/','Podemos quedarnos hasta las diez.']
+    ];
+    for (const [stop,first,firstIPA,second,secondIPA,reply] of stops) {
+        await trip.getByRole('button',{name:stop,exact:true}).click();
+        for(const [word,ipa,letter,sound] of [[first,firstIPA,'í','/i/'],[second,secondIPA,'i','/j/']]) {
+            await trip.locator('strong [data-pronounce="'+word+'"]').click();
+            const dialog=page.getByRole('dialog');
+            await dialog.locator('.sound-heading .ipa').filter({hasText:ipa}).waitFor();
+            const tile=dialog.locator('.pair').filter({has:page.getByText(letter,{exact:true})});
+            assert.equal(await tile.locator('.ipa').textContent(),sound);
+            await listen(dialog,word);
+            await page.keyboard.press('Escape');
+        }
+        await listen(trip.getByRole('group',{name:reply,exact:true}),reply);
+    }
+}
+
 async function checkSpanishAlternatives(page) {
     // The first mission card has an accepted variant that shifts the stress.
     // Use the ordinary interface to check scoring and both recorded forms.
@@ -373,6 +397,7 @@ async function checkGame(baseURL) {
         await page.keyboard.press('Escape');
         await checkSpanishStress(page);
         await checkSpanishAlternatives(page);
+        await checkSpanishVowels(page);
         await page.goto('/meet/bakery');
         await page.getByRole('button',{name:'Listen',exact:true}).click();
         await page.locator('.town-person.speaking').first().waitFor({state:'attached'});
@@ -476,7 +501,7 @@ async function checkGame(baseURL) {
         await playRestaurantModel(page);
         assert.deepEqual(errors, []);
         const checks = 'French and Spanish practice, world travel, story choices, word inspection, ' +
-            'audio including exact recordings for French verb endings, the Spanish picnic and accepted vocabulary variants, draft revision, messages, relay, ' +
+            'audio including exact recordings for French verb endings, Spanish vowels, the picnic and accepted vocabulary variants, draft revision, messages, relay, ' +
             'grammar, workplace tasks, progress, the evidence guide and the original French collection';
         console.log('Verified '+checks+' on '+baseURL);
         if (production) console.log('::notice title=Playable LingoLift::'+baseURL+' passed the mobile production checks');

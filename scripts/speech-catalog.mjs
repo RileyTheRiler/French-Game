@@ -1,6 +1,7 @@
 // Generate a list of public course strings only. User input, private decks,
 // microphone recordings and language records do not enter the speech pack.
 import { soundedPlus, verbLink, relayLink, estLink, phraseTokens, contextualEnding, liaisonSound, wordPattern } from '../src/pronunciation/tokenize.js';
+import { riverStops } from '../src/learning/data/spanishVowels.js';
 import { spellingLines } from '../src/learning/spelling/notes.js';
 import { relayLines } from '../src/learning/relay/content.js';
 import { writingSpeech } from '../src/data/writingSpeech.js';
@@ -241,6 +242,12 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     appendBatch();
     add(...notePhrases(recallNotes[lang]));
     appendBatch();
+    if (lang==='es') {
+        for (const { pair, lines } of riverStops) {
+            add(...pair.map(item => item.word), ...lines.map(([text]) => text));
+        }
+        appendBatch();
+    }
     const list = [...unique.values()];
     if (lang==='fr') {
         const links = [];

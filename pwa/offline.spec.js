@@ -209,6 +209,13 @@ test('Spanish audio resumes after a network interruption, including consonant co
     await page.getByRole('button',{name:/Resume/}).click();
     await expect(page.getByText('Audio saved',{exact:true})).toBeVisible({timeout:30000});
     await context.setOffline(true);
+    await page.reload();
+    const trip=page.locator('.ll-river');
+    await trip.getByRole('button',{name:'Town'}).click();
+    await trip.getByRole('group',{name:'barrio',exact:true}).getByRole('button',{name:'Listen'}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
+    await trip.getByRole('group',{name:'¿Cómo llego al río?'}).getByRole('button',{name:'Listen'}).click();
+    await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(2);
     await page.goto('/sounds/practice?focus=k_g&voices=mixed');
     await expect(page.locator('.contrast-speakers')).toContainText('Voice B');
     await expect(page.locator('.contrast-round')).toContainText('La palabra es');

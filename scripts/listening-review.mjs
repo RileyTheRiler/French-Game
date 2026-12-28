@@ -5,6 +5,7 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { contrastRecordings } from '../src/learning/data/contrasts.js';
+import { riverStops } from '../src/learning/data/spanishVowels.js';
 import { townSpanish } from '../src/learning/data/town-es.js';
 import { spanishMessages } from '../src/learning/messages/spanish.js';
 import { notes } from '../src/learning/spelling/notes.js';
@@ -53,6 +54,14 @@ export function reviewLists(lang) {
             phraseTokens(line).some(({word})=>targets.has(word))
         ));
         for(const list of [words,contexts]) sets.push(list.map(text=>({text,voice:'A'})));
+    } else {
+        const words=[
+            'vía','río','día','desafío','boletería','frío','todavía','ayudaría',
+            'viaje','barrio','diez','abrieron','cliente','riesgo','criterio','prioridad',
+            'doctor','litote','libro','cama'
+        ];
+        const lines=riverStops.flatMap(stop=>stop.lines.map(([spanish])=>spanish));
+        for(const list of [words,lines]) sets.push(list.map(text=>({text,voice:'A'})));
     }
     const packs=new Map();
     return sets.map((set,n)=>{
