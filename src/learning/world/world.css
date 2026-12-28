@@ -197,3 +197,11 @@
 @media(max-width:380px) {
   .ll-trail-items strong { font-size:.69rem }
 }
+
+.ll-other-role { padding:18px 4px 0; border-top:1px solid var(--ll-border) }
+.ll-other-role p { color:var(--ll-muted); font-size:.94rem; max-width:76ch; margin-top:3px }
+@media(max-width:880px) {
+  .ll-world .ll-street-wrap { display:contents }
+  .ll-world .ll-identity { grid-row:3 }
+  .ll-world[data-baby=true] .ll-identity { grid-row:2 }
+}

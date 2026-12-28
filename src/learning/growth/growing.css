@@ -136,3 +136,18 @@
 @media(prefers-reduced-motion:reduce) {
   .kite-walker,.kite-walker.jumps .moving { transition:none; animation:none }
 }
+
+.kite-game { scroll-margin-block:14px 22px }
+.kite-turn .ll-accents button { min-height:44px }
+.kite-game h2:focus { outline:none }
+@media(max-width:850px) {
+  .kite-game { scroll-margin-bottom:86px }
+  .kite-game .ll-link { min-height:44px }
+}
+@media(min-width:631px) and (max-width:850px) {
+  .kite-current { grid-template-columns:48% minmax(0,1fr) }
+}
+@media(max-width:390px) {
+  .kite-speaker .ll-play .ll-btn { padding-inline:12px }
+  .kite-page .kite-navigation .ll-link { min-height:44px }
+}

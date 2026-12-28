@@ -77,7 +77,7 @@ function advance(profile) {
     // Practising future bands early must not skip several years at once.
     if (profile.highest >= stages.length - 1 || !growth(profile).ready) return profile;
     const highest = profile.highest + 1;
-    return { ...profile, highest, position: highest, level: stages[highest].level };
+    return { ...profile, highest, position: highest, level: profile.keepLevel?profile.level:stages[highest].level };
 }
 
 export function recordScene(profile,id,index,correct,usedHelp=false) {
@@ -87,7 +87,7 @@ export function recordScene(profile,id,index,correct,usedHelp=false) {
 
 export function place(profile, level, details, now = Date.now()) {
     const stage = Math.max(0, stages.findIndex(s => s.level === level));
-    return { ...profile, placement: { level: stages[stage].level, details, date: now },
+    return { ...profile, keepLevel:false, placement: { level: stages[stage].level, details, date: now },
         highest: Math.max(profile.highest, stage), level: stage ? level : 'A1' };
 }
 

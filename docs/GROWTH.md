@@ -1,0 +1,95 @@
+# Growing up with the red kite
+
+A child spots a cat outside the bakery. Several years later, the same child can explain why a kite rises and retell what happened yesterday. The club at the fruit stand becomes the team behind a festival. At the end, another child reaches for the string.
+
+**The ages describe one fictional life.** They illustrate a possible sequence for the story. LingoLift has no validated method for turning an adult’s second-language answers into a native child’s age. Children who speak more than one language may use different words, grammar and routines in different settings. The app never asks for a player’s age.
+
+## What changes during play
+
+- In the playroom, match spoken or written words to familiar objects. Reaching, crawling and pulling up are illustrations. A picture match is evidence of recognition on that task. It cannot establish that the learner can say the word.
+- Open the [growth journal](https://french-game-beryl.vercel.app/grow). The current chapter shows the next task. Look back at words and lines from completed turns. One person can have different story ages in the two languages.
+- In each scene, listen or read, choose a reply to fulfil an intention, assemble a line, then use a similar pattern with a changed detail. The last turn begins with an empty text box. Tiles, accent buttons, a clue, retries and optional personal recording are available. An adult sometimes replies with a fuller version of a child’s idea.
+- Each completed turn moves the scene along. A wrong answer, a transcript, a clue or opening tiles on the final turn marks that turn as supported. A retry can finish it. This is a story, so support stays available throughout. The journal stores the completed prefix and support indices. It shows the authored models. It keeps no copy of a learner’s text or voice.
+- The separate town tasks let players try other roles. Local missions and The Paper Bird still require a range of unassisted answers. The world opens the next place when the current story scenes and local requirements are complete. A starting check can open an older role by choice. Earlier scenes remain playable without pretending they were solved.
+- Story turns, avatar size, activities, deliveries, elapsed time and birthdays never enter the course’s skill estimates. A player can keep a chosen practice level as the character grows. The age labels disappear in adulthood. Work, transport and mentoring are roles in the plot.
+
+## What the observations support
+
+We examined reports on the **French (French)** and **Spanish (Mexican)** adaptations in [Wordbank](https://langcog.github.io/wordbank-datapage/trajectories.html). Each language has its own inventory. We used the language and form on each report, with all eligible reports for the named item and month. We counted valid responses separately for each question. We did not smooth the counts or infer a birthday from a percentile.
+
+The table shows the number of reports marking the item as understood and as produced at 12 months on the Words and Gestures form. The two flags can overlap. A row is an item on an inventory, so the counts do not validate the article, inflection or full sentence used in a game prompt.
+
+| Object | French item | Understand / say, out of 99 | Spanish item | Understand / say, out of 89 |
+| --- | --- | --- | --- | --- |
+| Ball | ballon | 33 / 10 | pelota | 65 / 8 |
+| Milk | lait | 26 / 6 | leche | 72 / 12 |
+| Water | eau, drink | 54 / 22 | agua | 83 / 35 |
+| Book | livre | 56 / 22 | libro | 17 / 1 |
+| Apple | pomme | 12 / 6 | manzana | 44 / 1 |
+| Cat | chat | 50 / 21 | gato | 38 / 8 |
+| Teddy bear | nounours | 12 / 3 | osito | 31 / 4 |
+| Sun | soleil | 11 / 5 | sol | 14 / 2 |
+
+Of these eight familiar things, we put the five with more reports of understanding first in each language. The first five include the book in French and the apple in Spanish. We retained the ball and milk as the two shared opening prompts. The French drink is item 115, distinct from the separate outdoor item with the same spelling. A child need never have seen a particular toy. The choice of five is a game rule.
+
+On the **Words and Sentences** form, the following production counts guided what a child says and what a partner can model. The same label can refer to several forms a child uses. These counts describe the samples and are unsuitable for comparing ability between languages.
+
+| Target | 18 months | 24 months | Decision for this story |
+| --- | --- | --- | --- |
+| French *maman*, *papa* | 51/64 each | 183/193, 182/193 | Call a familiar person |
+| *coucou*, *eau* | 39/64, 31/64 | 174/193, 159/193 | Greet or ask with one word |
+| *encore*, *là* | 27/64, 17/64 | 150/193, 119/193 | Ask for repetition or point something out |
+| *aussi* | 2/64 | 45/193 | Let the adult model it in the early exchange |
+| *je*, *vouloir* | 1/64 each | 29/193, 37/193 | Introduce the full request later, as an emerging pattern |
+| Spanish *mamá*, *hola* | 68/75, 37/75 | 117/126, 94/126 | Call or greet |
+| *agua*, *pan* | 70/75, 53/75 | 118/126, 109/126 | Reuse familiar objects in a new request |
+| *más*, *querer* | 41/75, 11/75 | 97/126, 53/126 | Put *más agua* before *quiero agua* |
+
+The [Wordbank book’s grammar analysis](https://github.com/langcog/wordbank-book/blob/859392a25660f7253c5f4b9ec1f1efc3eb4409b7/013-grammar.Rmd) uses a separate data snapshot. For Spanish (Mexican), 24/63 responses at 18 months, 79/89 at 24 months and 60/62 at 30 months were positive on the combining-words item. The summary contains **no matching combining-words row for French (French)**. The early French pairings are editorial examples. A word checked on an inventory does not show that the full phrase was observed.
+
+Some sources include longitudinal and bilingual samples. Observations across ages may concern the same child. Country, language exposure, reporting practices and inventory design affect the counts. Reports are neither a census nor individual developmental targets. We drew on the relative ordering for particular tasks and wrote new dialogue. No raw child records are distributed with the game.
+
+## From short phrases to a community story
+
+These are examples of what the character does **in this chapter**. Children can and do use many of these constructions earlier or later. Each task samples one part of language use. It places no limit on what the character might understand.
+
+| Story window | Purpose | French example or focus | Mexican Spanish example or focus |
+| --- | --- | --- | --- |
+| 8–12 months | Attend and recognise | *le ballon* | *la pelota* |
+| 12–18 months | Ask with one word | *Eau !* | *¡Agua!* |
+| 18–24 months | Add a second word | *Là, maman !* | *Más agua.* |
+| 2–3 years | Use a verb in a request | *Je veux le ballon.* | *Quiero la pelota.* The speaker is clear from the ending |
+| 3–4 years | Ask where, give a location | *Il est où, mon ballon ?* | *¿Dónde está mi pelota?* |
+| 4–5 years | Explain why | *parce qu’il pleut* | *porque está lloviendo* |
+| 5–6 years | Retell two past events | A compound past and *et puis* | Completed past forms and *y luego* |
+| 6–8 years | Use numbers for a real request | A measure with *de* or *d’* | A market request with *¿Me da…?* |
+| 8–10 years | Guide a friend | Commands, *tout droit*, *à droite* | *sigue derecho*, *a la derecha* |
+| 10–12 years | Relay a promise | *elle a promis qu’elle…* | *prometió que…* |
+| 12–14 years | Make a contingency plan | *s’il pleut, on…* | *si llueve, nos…* |
+| 14–16 years | Find a compromise | *on pourrait* | *podríamos* |
+| 16–18 years | Change register with an official | *tu pourrais* and *pourriez-vous* | *podrías* and *podría* |
+| Later roles | Coordinate, mediate and mentor | *bien que* with the subjunctive, an invitation, a metaphor | *aunque* with a known fact, a proviso, a metaphor |
+
+The observation tables above inform the first words. Later groupings are based on the situations in the story. A six-year-old can make sophisticated requests at home. An adult may be learning the word for a ball in an additional language. Neither the [CEFR descriptors](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors) nor the sources below provide a table converting the two.
+
+### Why change what the player does?
+
+- [Hržica and colleagues, 2022](https://aclanthology.org/2022.lrec-1.506/) compared 249 child narratives across eight languages. In the abstract the authors report opposite directions for the younger and older French and Spanish groups on measures of morphological complexity. This cautions against making a single word-length or inflection score into a universal clock. The study does not show that French children lose skill.
+- [Bel-Enguix and colleagues, 2018](https://aclanthology.org/W18-3716/) compared Spanish writing by second- and third-year pupils with stories intended for that age. Their abstract reports differences in written patterns. Here learners hear a richer model before attempting a shorter utterance. We do not infer productive control from comprehension.
+- [Goumri and colleagues, 2024](https://aclanthology.org/2024.lrec-main.280/) describe caregiver conversations with French-speaking children aged 7, 9 and 11. The corpus description highlights interaction with a partner and changes in communication setting. It supplies no cutoff for giving directions or reporting a promise.
+- [Stein, 2026](https://doi.org/10.63317/498zo5heasd5) describes gradual change in French dative clitic use relative to adult input. A complete line can model a small grammatical word without making its first appearance a mastery event. We consulted the published abstracts for these studies. No transcript excerpts or underlying child corpora were imported.
+
+The game also uses [retrieval, feedback, purposeful interaction and later review](LEARNING_EVIDENCE.md) and a [recurring narrative](NARRATIVE.md). Four turns, the intervals between moves, the order of the neighbourhoods and the drawings are design decisions. There has been no controlled study of this implementation. To test it, compare matched practice with and without a linked story, give equal exposure to each phrase and score a **new** communication task after a delay. Keep a separate review of whether native speakers and educators find each exchange plausible.
+
+## Reproducing the checks and giving credit
+
+Run `python3 scripts/check-development.py --github` in a research environment with PyArrow and GitHub CLI. The check was run with PyArrow 27.0.0. It uses public, pinned files in memory, reads only the needed columns, and prints aggregate counts. Alternatively, place the following five files in a directory and pass `--files /path/to/directory`. These tools are optional and have no role in the Vercel build or a learner’s browser.
+
+- [Wordbank page data at 66c669c](https://github.com/langcog/wordbank-datapage/tree/66c669c520122d4947093f366d1cef1c0f3949cd/slices/responses) supplies `french_french_wg.parquet`, `french_french_ws.parquet`, `spanish_mexican_wg.parquet` and `spanish_mexican_ws.parquet`.
+- [Wordbank book at 859392a](https://github.com/langcog/wordbank-book/blob/859392a25660f7253c5f4b9ec1f1efc3eb4409b7/data/grammar/grammar_summary.feather) supplies `grammar_summary.feather`. Frank, Braginsky, Marchman and Yurovsky (2021), *Variability and consistency in early language learning*.
+- [Frank, Braginsky, Yurovsky and Marchman, 2017](https://doi.org/10.1017/S0305000916000209). *Wordbank. An open repository for developmental vocabulary data*, Journal of Child Language. We selected items and months, counted reported flags and interpreted their order. See [contributors](https://langcog.github.io/wordbank-datapage/contributors.html), the [dataset register](https://github.com/langcog/wordbank/blob/7f397f0f776aa3efe2cc2ab5b87bf83b29bc2e84/wordbank/static/json/datasets.json) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The register credits the following contributors and studies for the language forms examined.
+
+- **France French.** Christina Bergmann and Anne-Caroline Fievet, Sophie Kern, Katie Von Holzen and Sho Tsuji. [Von Holzen, Nishibayashi and Nazzi, 2018](https://doi.org/10.3390/brainsci8020024), on consonants and vowels in infant word segmentation. Babineau, de Carvalho, Fievet, Crimon and Tsuji, unpublished datasets.
+- **Mexican Spanish.** Donna Jackson-Maldonado, Anne Fernald and Erika Hoff. Jackson-Maldonado, Thal, Marchman, Newton, Fenson and Conboy (2003), *MacArthur Inventarios del Desarrollo de Habilidades Comunicativas*, user’s guide and technical manual. Marchman, Martínez-Sussmann and Dale (2004), on grammatical development in bilingual learners. [Weisleder and Fernald, 2013](https://doi.org/10.1177/0956797613488145), on early language experience and vocabulary. Hoff, Core, Place, Rumiche, Señor and Parra (2012), on dual language exposure. Hoff, Quinn and Giguere (2018), on vocabulary and grammar in simultaneous bilingual development.

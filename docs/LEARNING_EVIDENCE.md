@@ -6,6 +6,10 @@ LingoLift is research-informed. We have checked its software and reviewed the de
 
 [Try the game](https://french-game-beryl.vercel.app) · [Read the player guide](https://french-game-beryl.vercel.app/evidence) · [See the narrative review](NARRATIVE.md) · [Check software results](../TEST_REPORT.md)
 
+## Why does the character grow?
+
+[Wordbank](https://doi.org/10.1017/S0305000916000209) distinguishes early comprehension and production. [Hržica and colleagues, 2022](https://aclanthology.org/2022.lrec-1.506/) found different patterns of morphological complexity in French and Spanish narratives. The red kite story asks players to recognise an object, request it, then use language to tell a story and coordinate with others. The [growth notes](GROWTH.md) document the language-specific choices, data sources, sample counts, credit and limits. Story ages are illustrative. Gameplay is not a developmental test.
+
 ## What the sources support
 
 The evidence below comes from different kinds of work. A synthesis of controlled studies can support a broad principle. A pilot in another language can motivate a design to try. A framework can describe a task. They answer different questions.

@@ -55,7 +55,7 @@ export function LevelSelector() {
     const { profile, update, language } = useLearner();
     return <div className="ll-levels" role="group" aria-label={language.name + ' practice level'}>
         {levels.map(level => <button type="button" key={level} aria-pressed={profile.level === level}
-            onClick={() => update(p => ({ ...p, level }))}>{level}</button>)}
+            onClick={() => update(p => ({ ...p, level, keepLevel:true }))}>{level}</button>)}
     </div>;
 }
 

@@ -62,6 +62,7 @@ const ages=['8–12 mo','1–6 yrs','6–12 yrs','12–18 yrs','Tram','Drive','G
 
 function Trail({ stage, visit }) {
     const {profile}=useLearner();
+    const hero=characterAt(profile);
     const [selected, setSelected] = useState(null);
     const active = selected ?? stage;
     const info = stages[active];
@@ -74,14 +75,14 @@ function Trail({ stage, visit }) {
             <div className="ll-trail-items">
                 {stages.map((s, i) => <button key={s.name} type="button" data-unlocked={i<=stage} aria-pressed={i===active}
                     aria-current={i===stage ? 'step' : undefined} onClick={() => setSelected(i)}>
-                    <div className="ll-stage-figure"><Character stage={i} fraction={i===stage?characterAt(profile).fraction:0}/></div>
+                    <div className="ll-stage-figure"><Character stage={i} fraction={i===stage?hero.fraction:0}/></div>
                     <span className="ll-stage-state">{i===stage ? <Sparkles size={15}/> : i<stage ?
                         <Check size={14}/> : <LockKeyhole size={13}/>}</span>
-                    <strong>{i===stage && i===1 && characterAt(profile).name==='Preschooler'?'Preschool':s.name}</strong><span>{ages[i]}</span>
+                    <strong>{i===stage && hero.name==='Preschooler'?'Preschool':s.name}</strong><span>{ages[i]}</span>
                 </button>)}
             </div>
             <div className="ll-stage-info" aria-live="polite">
-                <span><strong>{info.place}</strong> · {active===stage && !stage?characterAt(profile).action+'. Find familiar things together.':info.freedom}</span>
+                <span><strong>{info.place}</strong> · {active===stage && !stage?hero.action+'. Find familiar things together.':info.freedom}</span>
                 {selected !== null && active<=stage && <button className="ll-link" type="button" onClick={() => visit(active)}>Visit <ArrowRight size={17}/></button>}
                 {active>stage && <Link to="/grow" className="ll-link">See the steps <ChevronRight size={17}/></Link>}
             </div>
@@ -104,7 +105,7 @@ export default function World() {
             <div>
                 <div className="ll-kicker">
                     <Link to="/map" className="ll-map-link"><Map size={16}/> {language.city} map <ChevronRight size={14}/></Link>
-                    <span>/</span> {atHome ? 'Home' : stages[place].level}
+                    <span>/</span> {atHome ? 'Home' : characterAt(profile).name}
                 </div>
                 <h1>{atHome ? 'The playroom' : stages[place].place}
                     <svg aria-hidden="true" viewBox="0 0 34 34"><path d="M6 14L9 4M14 18L25 8M18 26L30 24" stroke="#ed9136" strokeWidth="4.5" strokeLinecap="round"/></svg>
@@ -112,8 +113,8 @@ export default function World() {
             </div>
             <LensSwitch/>
         </div>
-        <div className="ll-world">
-            {atHome || !stage ? <div className="ll-street-wrap"><Nursery goOut={() => visit(stage || 1)}/><Invitation/><StoryInvite level="A1"/></div> :
+        <div className="ll-world" data-baby={!stage}>
+            {atHome || !stage ? <div className="ll-street-wrap"><Nursery goOut={() => visit(stage || 1)}/><Invitation/><StoryInvite level="A1" practice/></div> :
                 <Street place={place} visit={visit}/>}
             <Identity stage={stage}/>
         </div>

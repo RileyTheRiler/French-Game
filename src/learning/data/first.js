@@ -15,3 +15,15 @@ export function firstWords(lang) {
         level: 'First words', skill: 'vocabulary', meaning
     }));
 }
+
+// Keep the audio catalog and save keys stable. In the first outing choose
+// the five more often understood picture words in each 12-month sample.
+// The shared ball and milk still start both games. See docs/GROWTH.md.
+const outing={
+    fr:['ball','milk','water','book','cat','apple','bear','sun'],
+    es:['ball','milk','water','apple','cat','bear','book','sun']
+};
+export function playroomWords(lang) {
+    const all=firstWords(lang);
+    return outing[lang].map(id=>all.find(entry=>entry.object===id));
+}

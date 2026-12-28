@@ -12,14 +12,14 @@ export const frenchScenes = {
         close: ['Tu veux de l’eau ? Tiens !', 'You want some water? Here you go!']
     },
     more: {
-        setting: 'You bring your teddy to the bakery window. Dad makes the little bear dance.',
+        setting: 'You bring your teddy to the bakery window. Dad makes the little bear dance, then hides it.',
         speaker: 'Dad', pictures: true,
-        focus: 'Add one small word to include someone else. The adult can turn your two-word idea into a question.',
+        focus: 'Combine a pointing word with the name of the person you’re calling. Dad can turn your gesture into a whole sentence.',
         cue: ['Regarde ton nounours !', 'Look at your teddy bear!', 'Who is dancing?', 'bear', 'cat', 'book'],
         reply: ['Ask Dad to do it again.', 'Encore, papa !', 'Again, Dad!', 'Non, papa !', 'Merci, papa !'],
-        build: ['Include Mum in the dance. Say “Mum too!”', 'Maman|aussi !', 'Mum too!', 'là'],
-        transfer: ['Now invite the bear in the same way. “Teddy too!”', 'Nounours|aussi !', 'Teddy too!', 'encore'],
-        close: ['Ton nounours aussi veut danser ?', 'Does your teddy want to dance too?']
+        build: ['You spot the bear. Point it out to Mum. “There, Mum!”', 'Là,|maman !', 'There, Mum!', 'non'],
+        transfer: ['Point it out to Dad now. “There, Dad!”', 'Là,|papa !', 'There, Dad!', 'merci'],
+        close: ['Oui, ton nounours est là ! Tu le vois aussi ?', 'Yes, your teddy is there! Can you see him too?']
     },
     'my-turn': {
         setting: 'Lina kicks a ball to you. Her mum offers you a snack before the next game.',

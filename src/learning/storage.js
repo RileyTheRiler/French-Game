@@ -10,6 +10,7 @@ export function validProfile(value) {
     const object = obj => obj && typeof obj === 'object' && !Array.isArray(obj);
     const finite = n => Number.isFinite(n) && n >= 0;
     return object(value) && value.version === 1 && levels.includes(value.level) &&
+        (value.keepLevel===undefined || typeof value.keepLevel==='boolean') &&
         Number.isInteger(value.highest) && value.highest >= 0 && value.highest <= 6 &&
         Number.isInteger(value.position) && value.position>=0 && value.position<=value.highest &&
         object(value.records) && Object.values(value.records).every(entry =>

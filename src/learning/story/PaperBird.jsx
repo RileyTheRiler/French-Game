@@ -26,7 +26,7 @@ export function PaperBird() {
     </svg>;
 }
 
-export function StoryInvite({ level }) {
+export function StoryInvite({ level, practice=false }) {
     const { course, profile } = useLearner();
     const i = levels.indexOf(level);
     const chapter = course.book[i];
@@ -37,7 +37,7 @@ export function StoryInvite({ level }) {
             <PaperBird/>
         </div>
         <div>
-            <span className="ll-label">The Paper Bird · {level}</span>
+            <span className="ll-label">The Paper Bird · {level}{practice?' practice':''}</span>
             <strong>{chapter.title}</strong>
             <span className="bird-blurb">{chapter.goal}</span>
         </div>

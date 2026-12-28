@@ -35,3 +35,9 @@ Each listening scene points to a related exchange, mission or story. Remembering
 ## How to evaluate it
 
 In a future learner study, compare the same target phrases in connected and standalone tasks. Keep exposure count, audio access, support and response format similar. Counterbalance the order and separate French and Spanish results. Check immediate understanding, unaided production after a delay, and transfer to a new situation. Ask for a short explanation of how the choice changed the outcome. Collect feedback with consent. Completion and time-on-task alone would not settle the question.
+
+## Growing up with the red kite
+
+A second plot runs from the family bakery to a neighbourhood festival. Pointing, asking, explaining, retelling, negotiating and mentoring each change the purpose of the next exchange. A caregiver expands the earliest lines. Lina becomes a peer, organiser and collaborator. The last chapter asks for two descriptions of the same handover, first for a child who wants to fly a kite and then for the adults who helped.
+
+Each chapter has four short turns. The final prompt changes the object, situation or audience and initially hides the response pieces. The [growth journal](/src/learning/growth/Journal.jsx) keeps examples available for retelling. The [research notes](GROWTH.md) distinguish age-linked observations from the fictional dating of the scenes. Earlier locations and the independent branches of The Paper Bird stay accessible.

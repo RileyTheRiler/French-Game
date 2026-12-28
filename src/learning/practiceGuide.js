@@ -87,6 +87,19 @@ export const practiceGuide = [
         ]
     },
     {
+        id:'growth', title:'Grow up with the red kite',
+        lead:'Your character can recognise a familiar object before asking for it.',
+        finding:'Caregivers in Wordbank report which words children understand and which they say. These can differ, even at the same age. In one study of children’s stories, measures of word structure changed in opposite directions in the French and Spanish groups.',
+        practice:'Try pointing to a picture, then asking for something. Later you can explain a decision, tell a friend what happened and retell it to someone else. Look back at examples from each scene in your journal.',
+        limit:'These ages describe one story. They can’t tell you the age of a child with the same language skills. We chose the tasks and number of turns for the game.',
+        modes:[],
+        link:'/grow', action:'Open growth journal',
+        sources:[
+            ['Frank and colleagues, 2017','https://doi.org/10.1017/S0305000916000209'],
+            ['Hržica and colleagues, 2022','https://aclanthology.org/2022.lrec-1.506/']
+        ]
+    },
+    {
         id:'progress', title:'Know what your results mean',
         lead:'Your character grows as you play. Your practice band is yours to choose.',
         finding:'The Council of Europe describes language ability through things people can do. A person might follow a news story yet still struggle to book an appointment by phone.',

@@ -50,7 +50,7 @@ export default function CheckIn() {
     function start(keepAge=false) {
         update((p) => {
             const after = place(p, info.level, details);
-            if (keepAge) return {...p, level:after.level, placement:after.placement};
+            if (keepAge) return {...p, level:after.level, keepLevel:true, placement:after.placement};
             return { ...after, position: after.highest };
         });
         navigate(keepAge?'/practice':'/');

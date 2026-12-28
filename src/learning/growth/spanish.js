@@ -29,7 +29,7 @@ export const spanishScenes = {
         reply: ['Turn it down for now.', '¡Ahorita no!', 'Not right now!', '¡Sí, gracias!', '¡Otra más!'],
         build: ['Tell Lina “I want the ball.”', 'Quiero|la pelota.', 'I want the ball.', 'Tengo'],
         transfer: ['After the game, ask for a drink. “I want water.”', 'Quiero|agua.', 'I want water.', 'pan'],
-        close: ['¿Quieres agua fresca? ¡Aquí tienes!', 'Want some cool water? Here you go!']
+        close: ['¿Quieres agua? Aquí tienes tu vaso.', 'You want water? Here’s your glass.']
     },
     where: {
         setting: 'The ball bounces down the steps. You and Lina search the little garden.',

@@ -168,6 +168,10 @@ export default function Street({ place, visit }) {
             <p className="ll-subtle ll-walk-tip">Tap the street to move. Use the arrows to change stops.</p>
         </section>
         <Invitation/>
+        {stage<3 && <div className="ll-other-role">
+            <span className="ll-label">Town practice · {stages[place].level}</span>
+            <p>Take another role to try longer conversations and missions. Your character’s own lines grow with the kite story.</p>
+        </div>}
         <StoryInvite level={stages[place].level}/>
         <Errand place={place} key={place}/>
         <People place={place} lang={lang}/>

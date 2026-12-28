@@ -17,9 +17,9 @@ async function placeAtB1(page) {
 
 test('A baby grows by finding distinct objects, can go outside and return home',async ({page})=>{
     await page.goto('/');
-    for (const word of ['ball','milk','teddy bear','book','apple']) {
+    for (const word of ['ball','milk','water','book','cat']) {
         await button(page,word).click();
-        if (word!=='apple') await button(page,'Next').click();
+        if (word!=='cat') await button(page,'Next').click();
     }
     await expect(page.getByRole('heading',{name:'Toddler',exact:true})).toBeVisible();
     expect((await saved(page)).position).toBe(0);

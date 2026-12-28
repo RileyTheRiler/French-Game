@@ -11,7 +11,8 @@ const variants = {
     fr: {
         'Eau !': ['De l’eau !'],
         'Maman !': ['Maman chérie !'],
-        'Maman aussi !': ['Et maman !'],
+        'Là, maman !': ['Maman, là !'],
+        'Là, papa !': ['Papa, là !'],
         'Je veux le ballon.': ['Moi, je veux le ballon.'],
         'Je veux la pomme.': ['Moi, je veux la pomme.'],
         'Il est derrière l’arbre.': ['Le ballon est derrière l’arbre.'],

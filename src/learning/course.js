@@ -2,7 +2,7 @@ import { withExamples } from './lessonNotes';
 import { birdChapters } from './data/bird';
 import { french } from './data/fr';
 import { spanish } from './data/es';
-import { firstWords } from './data/first';
+import { playroomWords } from './data/first';
 import { placement } from './data/placement';
 import { levels, shuffle, mixedQueue, dueItems, needsWork, skillEvidence, adapt } from './model';
 
@@ -81,7 +81,7 @@ function episode(content, i) {
 
 function compile(lang, units) {
     const bank = units.flatMap(expand);
-    const first = firstWords(lang);
+    const first = playroomWords(lang);
     const book = birdChapters(lang).map(episode);
     const episodes = book.flatMap(ch => [ch.reading, ...ch.routes.map(route => route.reply), ch.build, ch.echo]);
     const reviewBank = [...bank, ...episodes];

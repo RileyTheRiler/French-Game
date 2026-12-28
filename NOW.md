@@ -54,7 +54,7 @@ Open [How practice works](https://french-game-beryl.vercel.app/evidence) from Pr
 
 ## In development
 
-The growth update introduces 18 scenes within the existing neighbourhoods. Each character keeps access to previously unlocked places. The early scenes draw on parent reports for French and Mexican Spanish. The ages are a fictional timeline, and a learner can choose any course band in Practice.
+The growth update introduces [18 scenes within the existing neighbourhoods](docs/GROWTH.md). Each character keeps access to previously unlocked places. The early scenes draw on parent reports for French and Mexican Spanish. The ages are a fictional timeline, and a learner can choose any course band in Practice.
 
 ## Release status
 

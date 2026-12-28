@@ -39,6 +39,9 @@ test.describe('Ages in the red kite story',()=>{
             await page.locator('.ll-kite-invite').tap();
             await hear(page,page.locator('.kite-turn'),true);
             await expect(page.locator('.kite-pictures button')).toHaveCount(3);
+            const pictureBottom=await button(page,'cat').evaluate(el=>el.getBoundingClientRect().bottom);
+            const navTop=await page.locator('.ll-nav').evaluate(el=>el.getBoundingClientRect().top);
+            expect(pictureBottom).toBeLessThan(navTop);
             await audit(page);
             await button(page,'ball').tap();
             await expect(page.getByRole('alert')).toContainText('Try again');
@@ -118,6 +121,15 @@ test('practice-only starting check leaves childhood intact',async({page})=>{
     await expect(page.locator('h1')).toHaveText('Growth journal');
     await page.locator('.kite-about summary').press('Enter');
     await expect(page.locator('.kite-about')).toContainText('one fictional character');
+    await page.getByRole('link',{name:'Play first words'}).click();
+    for(const [i,item] of courses.fr.first.slice(0,5).entries()) {
+        await button(page,item.meaning).click();
+        await button(page,i===4?'Go outside':'Next').click();
+    }
+    await expect(page.locator('.ll-other-role')).toContainText('Take another role');
+    expect(await getProfile(page,'fr')).toMatchObject({highest:1,level:'B1'});
+    await page.locator('.ll-nav a[href="/practice"]').click();
+    await expect(button(page,'B1')).toHaveAttribute('aria-pressed','true');
 });
 
 test('a late scene requires both the preceding scenes and town situations',async({page})=>{

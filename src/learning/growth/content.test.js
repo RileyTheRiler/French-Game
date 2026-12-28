@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { firstWords } from '../data/first';
+import { firstWords, playroomWords } from '../data/first';
 import { checkAnswer, normalize } from '../spelling/forms';
 import { growthLines, growthScene } from './content';
 import { scenes, stageScenes, turnsPerScene } from './steps';
@@ -8,6 +8,11 @@ import { spanishScenes } from './spanish';
 
 for (const [lang,book] of Object.entries({fr:frenchScenes,es:spanishScenes})) {
     describe(lang+' · Growing up',()=>{
+        it('introduces familiar objects in each language and retains all eight pictures',()=>{
+            const order=playroomWords(lang).map(item=>item.object);
+            expect(order.slice(0,5)).toEqual(['ball','milk','water',lang==='fr'?'book':'apple','cat']);
+            expect(order.sort()).toEqual(firstWords(lang).map(item=>item.object).sort());
+        });
         it('offers the complete story and handles unknown links',()=>{
             expect(Object.keys(book)).toEqual(scenes.map(({id})=>id));
             expect(growthScene(lang,'unknown')).toBeUndefined();

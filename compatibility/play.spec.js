@@ -31,7 +31,7 @@ test('grow, meet a neighbour, switch languages and keep the worlds separate',asy
     await page.goto('/');
     await expect(page.getByRole('heading',{name:'The playroom'})).toBeVisible();
     await fits(page);
-    for (const [i,name] of ['ball','milk','teddy bear','book','apple'].entries()){
+    for (const [i,name] of ['ball','milk','water','book','cat'].entries()){
         await press(button(page,name));
         await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow',String((i+1)%5));
         await press(button(page,i===4?'Go outside':'Next'));

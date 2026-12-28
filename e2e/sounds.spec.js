@@ -112,9 +112,9 @@ test('keyboard inspection of a response never submits it or loses focus',async({
 test('the current street sign and the illustrated story support sound lookup',async({page})=>{
     await page.setViewportSize({width:390,height:810});
     await page.goto('/');
-    for(const word of ['ball','milk','teddy bear','book','apple']) {
+    for(const word of ['ball','milk','water','book','cat']) {
         await page.getByRole('button',{name:word,exact:true}).click();
-        if (word!=='apple') await page.getByRole('button',{name:'Next',exact:true}).click();
+        if (word!=='cat') await page.getByRole('button',{name:'Next',exact:true}).click();
     }
     await page.getByRole('button',{name:'Go outside'}).click();
     const sign=page.locator('.ll-sign');

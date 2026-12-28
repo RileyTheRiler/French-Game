@@ -21,9 +21,14 @@ function Listening({turn,story,submit,help}) {
     const [heard,setHeard]=useState(false);
     const [read,setRead]=useState(false);
     const [pictures]=useState(()=>shuffle(turn.options));
+    const speaker=useRef(null);
+    const revealed=read||heard;
+    useEffect(()=>{
+        if(revealed) speaker.current?.closest('.kite-game')?.scrollIntoView({block:'nearest'});
+    },[revealed,read]);
     const show=()=>{setRead(true);help();};
     return <>
-        <div className="kite-speaker">
+        <div className="kite-speaker" ref={speaker}>
             <span className="ll-label"><Ear size={16}/> {story.speaker}</span>
             <div className="ll-row">
                 <Listen text={turn.text} onPlay={()=>setHeard(true)} unavailable={show}/>
@@ -32,7 +37,7 @@ function Listening({turn,story,submit,help}) {
             </div>
             {read && <p><Line>{turn.text}</Line></p>}
         </div>
-        {heard || read ? turn.pictures ? <div className="kite-pictures" role="group" aria-label="Choose a picture">
+        {revealed ? turn.pictures ? <div className="kite-pictures" role="group" aria-label="Choose a picture">
             {pictures.map(id=><button type="button" key={id} onClick={()=>submit(id)}
                 aria-label={id==='bear'?'teddy bear':id}><Prop name={id}/></button>)}
         </div> : <Options options={turn.options} submit={submit}/> :
@@ -121,11 +126,15 @@ function Turn({story,scene,index,done,finish,advance,replay}) {
     useEffect(()=>{
         if(index>0) {
             heading.current?.focus({preventScroll:true});
-            heading.current?.scrollIntoView({block:'nearest'});
+            heading.current?.closest('.kite-game')?.scrollIntoView({block:'nearest'});
         }
         return ()=>stopExample();
     },[index]);
 
+    const retry=useRef(null);
+    useEffect(()=>{
+        if(tries) retry.current?.scrollIntoView({block:'nearest'});
+    },[tries]);
     function help() {
         setHelped(true);
         // Keep support visible even if the player leaves before trying again.
@@ -152,7 +161,7 @@ function Turn({story,scene,index,done,finish,advance,replay}) {
         {turn.kind==='listen'?<Listening turn={turn} story={story} submit={submit} help={help}/>:
             turn.kind==='reply'?<Options options={turn.options} target submit={submit}/>:
                 <BuildLine turn={turn} transfer={last} submit={submit} help={help}/>}
-        {feedback && <p className="kite-retry" key={tries} role="alert">{feedback}</p>}
+        {feedback && <p className="kite-retry" ref={retry} key={tries} role="alert">{feedback}</p>}
         {turn.kind!=='listen' && (hint || tries>0 ? <div className="kite-tip">
             <Lightbulb size={19}/>
             <div><p>{story.focus}</p>
