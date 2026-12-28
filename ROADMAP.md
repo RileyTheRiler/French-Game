@@ -1,5 +1,13 @@
 # Prioritized backlog
 
+## Lina’s sticker book · 28 December
+
+- [x] P1 · Give each object a spoken question and each position a separate question and answer, with words available offline.
+- [ ] P1 · Let a player tell Lina where to put a sticker, see her interpretation and correct it. Let the pair switch roles with a different picture.
+- [ ] P1 · Check short answers, corrections, questions, ambiguity and regional alternatives in both languages. Keep an editable reply when Lina cannot follow it.
+- [ ] P1 · Test the album without audio, with the keyboard, offline, on small and large screens and after an update.
+- [ ] P2 · Test with new speakers and a new picture a week later. Ask what the learner communicated and what support they used.
+
 ## Practice by activity · 28 December
 
 - [x] P1 · Keep listening, sentence repair and other activities on separate difficulty decisions. Preserve due reviews and recent attempts.

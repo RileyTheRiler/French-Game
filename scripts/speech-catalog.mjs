@@ -1,6 +1,7 @@
 // Generate a list of public course strings only. User input, private decks,
 // microphone recordings and language records do not enter the speech pack.
 import { soundedPlus, verbLink, relayLink, estLink, phraseTokens, contextualEnding, liaisonSound, wordPattern } from '../src/pronunciation/tokenize.js';
+import { stickerLines } from '../src/learning/stickers/lines.js';
 import { picnicLines } from '../src/learning/picnic/lines.js';
 import { moveLines } from '../src/learning/growth/moves.js';
 import { wordingLines } from '../src/learning/growth/wordings.js';
@@ -272,6 +273,12 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     }
     appendBatch(soundExamples[lang]);
     add(...wordingLines(lang));
+    appendBatch();
+    if (lang==='fr') {
+        add(...endings,...compoundNumbers,...plusLinks,...verbLinks,...relayLinks,...estLinks);
+        appendBatch();
+    }
+    add(...stickerLines(lang));
     appendBatch();
     if (lang==='fr') {
         add(...endings,...compoundNumbers,...plusLinks,...verbLinks,...relayLinks,...estLinks);

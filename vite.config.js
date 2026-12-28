@@ -1,3 +1,4 @@
+import { starterSpeech } from './scripts/starter-speech.mjs'
 import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -13,6 +14,7 @@ const starterPacks = ['fr', 'es'].flatMap(lang => {
 export default defineConfig({
   plugins: [
     react(),
+    starterSpeech(),
     {
       name: 'lingolift-release',
       apply: 'build',
