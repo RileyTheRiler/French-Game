@@ -205,3 +205,7 @@ A character with a name, a city and a delayed response looked like a person grad
 A local cue points to a specific span. The learner can revise first or ask for one possible form. Only authored examples receive a recording. The 13 rules are bounded by tests for likely errors and counterexamples. These cases are development examples and cannot tell us how often the advice is useful to other writers. The [evidence review](docs/LEARNING_EVIDENCE.md) describes the relevant evaluation method and the limits of applying it here.
 
 Saving writing, sample annotations or a character reply is explicit. Newly checked drafts, suggestions and microphone clips are temporary. Earlier history stays readable. Legacy game points still recognise participation in the French collection. They do not change the bilingual progress record.
+
+## 2026-12-28 · Reduced motion and time-based games
+
+The 0.01 ms transition duration applied to every element under reduced motion created transitions even for properties normally changed immediately. During a delayed frame, computed top and translate could belong to different points in time. Word cards overlapped despite correct spacing in the game loop. Use `transition-property: none` for this preference, preserving the existing animation handling and the game’s timer and speed rules. Check actual positions at different heights as well as the game’s calculations.

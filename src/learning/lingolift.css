@@ -109,6 +109,6 @@
 @media (prefers-reduced-motion:reduce) {
   .ll-app *, .ll-app *::before, .ll-app *::after {
     animation-duration:.01ms!important; animation-iteration-count:1!important;
-    transition-duration:.01ms!important; scroll-behavior:auto!important
+    transition-property:none!important; scroll-behavior:auto!important
   }
 }

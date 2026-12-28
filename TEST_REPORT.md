@@ -373,3 +373,10 @@ Both new collection report paths passed local Chromium and axe tests, including 
 - Checked all four writing prompts, the three sample texts, five exchanges, mock microphone cleanup, older history, a local rival and weekly game points. The mobile check found no draft marker in local storage or outgoing request URLs or bodies. Reviewed keyboard selection and automated accessibility checks on the modal at phone width.
 - Compared 10,886 earlier recordings byte for byte and decoded all 11,083 clips across 144 packs. Production build precached 204 entries. The local release playthrough opened the writing room and revealed a suggested age correction. All four offline tests passed, including the recorded French prompt without network access. All 16 Chromium phone checks passed.
 - A synthetic microphone and software assertions cannot verify the usefulness of feedback, speech quality or the ability of a listener to act on a reply.
+
+## 28 December 2026 · Falling Words phone regression
+
+- Reproduced overlaps on the local server in 11 of 25 unmodified 320 × 740 runs with reduced motion. In one rendered frame the element had 42.75% as its top position, an actual top offset of 0.047 px and a translation for a previous position. With the default transition removed, all 25 comparison runs kept the prompts apart.
+- With the fix in the stylesheet, 16 runs each changing the viewport height six times passed. The original mobile check passed four times. A new test with extra prompt information checks actual coordinates within one pixel of intended positions and separation and containment. All five runs passed across seven heights. The legacy layout uses a real visual viewport listener for the keyboard. Emulation checks resize behaviour only.
+- Lint had 0 errors and 54 warnings. All 440 tests in 43 suites, the production build, the local release playthrough, 4 offline checks and 16 Chromium phone checks passed again.
+- The 32 combined browser cases covering all 17 writing room flows, workplace activities and goals passed on rerun.

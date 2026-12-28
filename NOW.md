@@ -24,6 +24,8 @@
 
 15. Visit [French writing](https://french-game-beryl.vercel.app/french?studio=writing) and choose **Introduce Yourself**. Write *Je suis 22 ans.* Choose **Check draft** and try an edit before opening the suggestion. Compare with an example, then try a [scripted exchange](https://french-game-beryl.vercel.app/french?studio=partners). These local checks can miss errors. The characters are fictional.
 
+16. In [Falling Words](https://french-game-beryl.vercel.app/game/falling-words) on a phone, try the timed round or switch to **Zen Mode**. Screen resizing keeps each prompt separate, including when reduced motion is enabled.
+
 ## Why these activities?
 
 Open [How practice works](https://french-game-beryl.vercel.app/evidence) from Progress or Practice. Pick a level, try a mission and adapt it in a message. Expand a question to see the research, the limits and an activity to try. The [full review](docs/LEARNING_EVIDENCE.md) includes a proposed comparison with independent, delayed communication tasks. No controlled learning study has been run on this game.

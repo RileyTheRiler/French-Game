@@ -190,3 +190,7 @@
 - Reopened the French practice room with four writing tasks, three annotated samples and five fictional partners. Try an exchange, check a draft, revise it and compare with a model. Sample annotations support touch and keyboard selection.
 - Replaced automatic praise and simulated reviewer delays with 13 optional, local language checks. Added spoken prompts and examples, a clear limit on feedback, a reader’s goal and a local recording option. Kept saved work and earlier conversations available.
 - Labelled local game rivals, contacts and rankings as simulations. Weekly points now use the last seven days of recorded activity.
+
+## 28 December 2026 · Phone play
+
+- Fixed overlapping Falling Words prompts with reduced motion enabled. Added a screen resize test that checks each displayed position against its intended position.

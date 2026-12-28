@@ -55,9 +55,10 @@
 - [x] P1 · Give the four workplaces their own correspondence and meetings in both languages. Repair the technology email, use the speaker’s brief for feedback and keep the original French route.
 - [x] P1 · Recover the regional and informal French exercises. Check dictionary senses, state the voice and register limits, support keyboard and touch, and let learners retry at their own pace.
 - [x] P1 · Repair the original French social exercises. Remove promises of human review, check the feedback rules, distinguish simulated activity and verify that private drafts stay local.
-- [ ] P1 · Resolve a reduced-motion overlap between Falling Words prompts on small screens. Keep the geometric separation check in CI.
+- [x] P1 · Resolve a reduced-motion overlap between Falling Words prompts on small screens. Keep the geometric separation check in CI.
+- [ ] P1 · Give players a reason to clarify a request with another person. Provide an equivalent solo listening route, a visible consequence and a way to try again without a score for speaking.
 - [ ] P2 · Have speakers from the featured communities rate the 39 situations for naturalness, plausible alternative replies and regional variation.
-- [ ] P2 · Independently check precision and missed errors in the 13 French writing prompts on held-out examples with consent.
+- [ ] P2 · Independently check precision and missed errors in the 13 French writing rules on held-out examples with consent.
 - [ ] P2 · Check retention and transfer on an unseen task with consenting learners.
 
 ## Playable

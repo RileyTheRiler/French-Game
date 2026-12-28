@@ -64,7 +64,9 @@ body {
 body.reduced-motion * {
   animation-duration: 0.01ms !important;
   animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
+  /* A non-zero duration activates 'all', even for game coordinates
+     updated every frame. Disable transitions for this preference. */
+  transition-property: none !important;
   scroll-behavior: auto !important;
 }
 
@@ -172,7 +174,7 @@ body.high-contrast .glass-panel {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-property: none !important;
     scroll-behavior: auto !important;
   }
 }

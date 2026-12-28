@@ -344,6 +344,41 @@ test('Falling Words keeps cards separate on phones, offers spoken prompts, and p
     await expect(page.getByText('Score: 0', { exact: true })).toBeVisible();
 });
 
+test('Falling Words draws each step at the intended position as a phone keyboard resizes the track', async ({page}) => {
+    await seed(page, ['b1', 'o2', 'f5', 'f9', 't2', 'b4', 'c3', 'v5'], {
+        difficultySettings: { learnerType: 'scholar', showHints: true, hintDelay: 0 }
+    });
+    await page.clock.install();
+    await page.goto('/game/falling-words');
+    await expect(page.getByRole('timer')).toBeVisible();
+    const board = page.getByRole('group', {name:'Falling words', exact:true});
+    const chips = board.locator('[data-drop]');
+    for (let i=0;i<5;i++) await page.clock.fastForward(4100);
+    await expect.poll(() => chips.count()).toBeGreaterThan(1);
+    for (const height of [740, 900, 600, 915, 475, 860, 530]) {
+        await page.setViewportSize({width:320,height});
+        await page.clock.fastForward(300);
+        const positions = await board.evaluate(el => {
+            const track=el.getBoundingClientRect();
+            return Array.from(el.querySelectorAll('[data-drop]'), item => {
+                const {top, bottom, height}=item.getBoundingClientRect();
+                const fraction=parseFloat(item.style.top)/100;
+                return {
+                    top:top-track.top, bottom:bottom-track.top,
+                    intended:fraction*(track.height-height), trackHeight:track.height
+                };
+            }).sort((a,b)=>a.top-b.top);
+        });
+        expect(positions.length).toBeGreaterThan(0);
+        for (const [i, box] of positions.entries()) {
+            expect(Math.abs(box.top-box.intended)).toBeLessThan(1);
+            expect(box.top).toBeGreaterThanOrEqual(-0.02);
+            expect(box.bottom).toBeLessThanOrEqual(box.trackHeight+0.02);
+            if(i) expect(box.top).toBeGreaterThan(positions[i-1].bottom);
+        }
+    }
+});
+
 test('Falling Words offers a playable alternative when all French words are snoozed', async ({ page }) => {
     await seed(page, [{ ...vocabularyList[0], snoozeUntil: Date.now() + 86400000 }]);
     await page.goto('/game/falling-words');
