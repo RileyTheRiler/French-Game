@@ -27,12 +27,9 @@ SOURCE = {
 # Item IDs and the questions asked differ between the two inventories.
 DATA = Path(__file__).resolve().parents[1] / 'src/learning/growth/firstReports.json'
 PICTURES = json.loads(DATA.read_text(encoding='utf-8'))
-# Ball on the Words and Sentences form. The last three fields are separate
-# production snapshots at 18, 24 and 30 months. Never interpolate a curve.
-BALL = {
-    'french_french': (98, 'ballon', (26, 64), (162, 193), (77, 82)),
-    'spanish_mexican': (200, 'pelota', (43, 75), (100, 126), (224, 297))
-}
+# Different item IDs, same nouns. Pair by the picture key and check the
+# exact inventory term on both forms. The grammar sample is separate.
+LATER = json.loads(DATA.with_name('laterReports.json').read_text(encoding='utf-8'))
 # The two production counts here correspond to 18 and 24 months.
 EARLY = {
     'french_french': ((64, 193), {
@@ -86,7 +83,8 @@ def tally(rows, key):
 def words(path, lang):
     cols = ['age', 'item_id', 'item_definition', 'produces']
     wg = pq.read_table(source(path, lang + '_wg.parquet'), columns=cols + ['understands'])
-    sample = PICTURES['fr' if lang == 'french_french' else 'es']
+    code = 'fr' if lang == 'french_french' else 'es'
+    sample = PICTURES[code]
     n = sample['reports']
     for entry in sample['items'].values():
         name = entry['word']
@@ -96,11 +94,20 @@ def words(path, lang):
               (tally(rows, 'understands'), tally(rows, 'produces'), len(both)),
               ((entry['understood'], n), (entry['said'], n), entry['said']))
     del wg
-    ws = pq.read_table(source(path, lang + '_ws.parquet'), columns=cols)
-    item, name, *snapshots = BALL[lang]
-    for age, expected in zip((18, 24, 30), snapshots, strict=True):
-        check(f'{lang} WS · {name} · produces at {age} mo',
-              tally(item_at(ws, item, name, age), 'produces'), expected)
+    ws = pq.read_table(source(path, lang + '_ws.parquet'), columns=cols + ['category'])
+    later = LATER[code]
+    check(f'{lang} WS · pictured nouns', sorted(later['items']), sorted(sample['items']))
+    for picture, earlier in sample['items'].items():
+        entry = later['items'][picture]
+        name = earlier['word']
+        for age in ('18', '24', '30'):
+            rows = item_at(ws, entry['id'], name, int(age))
+            if picture == 'water':
+                # French has two "eau" entries on both forms. Use the drink.
+                check(f'{lang} WS · water category at {age} mo',
+                      pc.unique(rows['category']).to_pylist(), ['food_drink'])
+            check(f'{lang} WS · {name} · produces at {age} mo', tally(rows, 'produces'),
+                  (entry['said'][age], later['reports'][age]))
     (n18, n24), items = EARLY[lang]
     for item, (name, says18, says24) in items.items():
         counts = tuple(tally(item_at(ws, item, name, age), 'produces') for age in (18, 24))
@@ -119,11 +126,14 @@ def combinations(path):
     # A complexity row aggregates a set of paired constructions. Check the
     # published aggregates per inventory, never map a player's score to age.
     complexity = selected(grammar, coded_type='complexity')
-    for lang, size, rows in [
-        ('French (French)', 16, [(16, 41, 40, 1), (23, 33, 25, 2), (24, 36, 18, 5)]),
-        ('Spanish (Mexican)', 37, [(18, 63, 53, 1), (24, 89, 28, 21), (30, 62, 7, 27)])
+    for code, lang, size, rows in [
+        ('fr', 'French (French)', 16, [(16, 41, 40, 1), (23, 33, 25, 2), (24, 36, 18, 5)]),
+        ('es', 'Spanish (Mexican)', 37, [(18, 63, 53, 1), (24, 89, 28, 21), (30, 62, 7, 27)])
     ]:
         for age, n, zero, majority in rows:
+            if age == 24:
+                check(f'{lang} · grammar counts shown in the journal', LATER[code]['grammar'],
+                      dict(month=age, pairs=size, reports=n, none=zero, overHalf=majority))
             sample = selected(complexity, language=lang, age=age)
             check(f'{lang} · items at {age} mo', pc.unique(sample['num_items']).to_pylist(), [size])
             counts = sample['positive']
