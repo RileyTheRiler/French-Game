@@ -69,7 +69,12 @@ for(const [name,scene] of Object.entries(errands)) for(const lang of ['fr','es']
                 (fr?'peut-être ':'quizá ')+plan+', '+thereNo,
                 plan+', '+thereNo+', '+(fr?'à la même heure':'a la misma hora'),
                 plan+', '+(fr?'je ne peux pas ':'no puedo ir ')+later,
-                plan+' '+(fr?'après ':'después de ')+later+', '+thereNo
+                plan+' '+(fr?'après ':'después de ')+later+', '+thereNo,
+                // A refusal cannot splice two incomplete phrases together.
+                here.split(' ')[0]+', '+thereNo+', '+here.slice(here.indexOf(' ')+1)+' '+now,
+                here+' '+now.split(' ')[0]+', '+laterNo+', '+now.slice(now.indexOf(' ')+1),
+                (fr?'on se':'nos')+', '+thereNo+', '+(fr?'retrouve ':'vemos ')+plan,
+                plan+', '+laterNo+' '+instead
             ]){
                 expect(read(s,false),s).toBeNull();
                 expect(read(s,true),s).toBeNull();

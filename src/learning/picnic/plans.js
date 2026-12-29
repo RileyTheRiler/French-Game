@@ -100,29 +100,33 @@ const contrasts={
     }
 };
 
-function affirmative(lang,rest,repair,venues,readHour,phrases) {
+function affirmative(lang,segments,repair,venues,readHour,phrases) {
     const found={};
     let same;
-    while(rest) {
-        const part=readDetail(lang,rest,venues,readHour);
-        if(!part) {
-            const reuse=repair && Object.entries(unchanged[lang]).find(([,pattern])=>pattern.test(rest));
-            if(reuse) {
-                if(same) return null;
-                same=reuse[0];
-                rest=rest.replace(reuse[1],'').trimStart();
+    // Consume a phrase or a detail wholly on one side of an interruption.
+    // A refusal must never turn two fragments into a recognised phrase.
+    for(let rest of segments) {
+        while(rest) {
+            const part=readDetail(lang,rest,venues,readHour);
+            if(!part) {
+                const reuse=repair && Object.entries(unchanged[lang]).find(([,pattern])=>pattern.test(rest));
+                if(reuse) {
+                    if(same) return null;
+                    same=reuse[0];
+                    rest=rest.replace(reuse[1],'').trimStart();
+                    continue;
+                }
+                const phrase=phrases.find(s=>rest===s || rest.startsWith(s+' '));
+                if(!phrase) return null;
+                rest=rest.slice(phrase.length).trimStart();
                 continue;
             }
-            const phrase=phrases.find(s=>rest===s || rest.startsWith(s+' '));
-            if(!phrase) return null;
-            rest=rest.slice(phrase.length).trimStart();
-            continue;
+            for(const key of ['place','time']) if(part[key]) {
+                if(found[key]) return null;
+                found[key]=part[key];
+            }
+            rest=rest.slice(part.n).trimStart();
         }
-        for(const key of ['place','time']) if(part[key]) {
-            if(found[key]) return null;
-            found[key]=part[key];
-        }
-        rest=rest.slice(part.n).trimStart();
     }
     if(same && found[same]) return null;
     return Object.keys(found).length ? found : null;
@@ -132,7 +136,7 @@ function contrast(lang,text,repair,venues,readHour,phrases) {
     const {split,negative,positive}=contrasts[lang];
     const sides=text.replace(/p\.\s*m\./giu,'pm.').split(split).map(clean);
     const refused=sides.filter(side=>negative.test(side));
-    if(sides.length<2 || refused.length!==1) return null;
+    if(sides.length<2 || refused.length!==1 || sides.some(side=>!side)) return null;
     const value=refused[0].replace(negative,'');
     const other=readDetail(lang,value,venues,readHour);
     if(!other || other.n!==value.length) return null;
@@ -141,14 +145,14 @@ function contrast(lang,text,repair,venues,readHour,phrases) {
     // "At the station, not the park, at two." The affirmative words
     // must supply both details independently, including a different value
     // for the one just rejected. Never borrow a fact from the answer key.
-    const rest=sides.filter(side=>side!==refused[0]).join(' ');
+    const rest=sides.filter(side=>side!==refused[0]);
     const plan=affirmative(lang,rest,false,venues,readHour,phrases);
     if(!plan?.[key] || plan[key]===other[key]) return null;
     if(plan.place && plan.time) return plan;
 
     // A short contrast ("at two, not three") still needs a prior turn.
     if(!repair || sides.length!==2) return null;
-    const wanted=rest.replace(positive,'');
+    const wanted=rest[0].replace(positive,'');
     const one=readDetail(lang,wanted,venues,readHour);
     return one?.n===wanted.length ? plan : null;
 }
@@ -163,7 +167,7 @@ function decode(lang,text,repair,venues,readHour,phrases) {
         const interjection=lang==='fr'?/^non[,!.]+\s*/i:/^¡?no[,!.]+\s*/i;
         message=message.replace(interjection,'');
     }
-    return affirmative(lang,clean(message),repair,venues,readHour,phrases)
+    return affirmative(lang,[clean(message)],repair,venues,readHour,phrases)
         ?? contrast(lang,message,repair,venues,readHour,phrases);
 }
 
