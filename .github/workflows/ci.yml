@@ -1,4 +1,4 @@
-name: WebKit document checks
+name: Portable game checks
 on:
   push:
     branches: [ qa/portable-webkit ]
@@ -15,6 +15,10 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - run: npm run build
-      - run: ./node_modules/.bin/playwright install --with-deps webkit
-      - name: Check how each downloaded document opens
-        run: npm run test:compat -- --project="WebKit phone" --grep="worksheet trail" --retries=0 --reporter=list,github
+      - run: ./node_modules/.bin/playwright install --with-deps webkit firefox
+      - name: Exercise both files with no network in all projects
+        env:
+          PLAYWRIGHT_HTML_OPEN: never
+        run: |
+          export CHROMIUM_PATH="$(command -v google-chrome)"
+          npm run test:compat -- --grep="open generated standalone files|switch language in the portable game" --repeat-each=3 --retries=0 --reporter=list,github

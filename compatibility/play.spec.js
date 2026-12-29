@@ -585,17 +585,29 @@ test('compare both n positions in nunca without making a guess',async({page})=>{
 });
 
 test('switch language in the portable game and follow its offline directions',async({page,context,request})=>{
-    // Use the same payloads that a direct download serves. A browser or
-    // phone may have its own UI for opening a file from the Downloads folder.
-    const pages=[];
+    // Keep each file in its own tab, as in the activity instructions. A second
+    // document.write on a page with a different policy can block inline code.
+    const payloads=[];
     for(const name of ['LingoLift-three-games.html','LingoLift-one-turn.html']){
         const response=await request.get('/downloads/'+name);
         expect(response.status()).toBe(200);
         expect(response.headers()['content-disposition']).toBe('attachment; filename="'+name+'"');
-        pages.push(await response.text());
+        payloads.push(await response.text());
     }
     await context.setOffline(true);
-    await page.setContent(pages[0]);
+    const issues=[];
+    const open=async(tab,source)=>{
+        tab.on('pageerror',error=>issues.push(error.message));
+        tab.on('console',message=>{
+            if(message.type()==='error')issues.push(message.text().slice(0,160));
+        });
+        tab.on('request',r=>{
+            if(!/^(data|blob):/.test(r.url()))issues.push(r.url().slice(0,128));
+        });
+        await tab.setContent(source);
+        expect(issues).toEqual([]);
+    };
+    await open(page,payloads[0]);
     const language=page.getByLabel('Learning language');
     await language.selectOption('es');
     await press(button(page,'Which n is it?'));
@@ -605,13 +617,24 @@ test('switch language in the portable game and follow its offline directions',as
     await hearNumber(panel,'six',{press,check:()=>fits(page)});
     await press(button(page,'All games'));
     await expect(language).toHaveValue('fr');
-    await page.goto('about:blank');
-    await page.setContent(pages[1]);
-    await press(page.getByLabel('Offline file',{exact:true}));
-    await press(page.getByRole('button',{name:/One letter in context/}));
-    await expect(page.locator('main')).toContainText('Show dix');
-    await expect(page.locator('a')).toHaveCount(0);
-    await fits(page);
+
+    const sheet=await context.newPage();
+    await open(sheet,payloads[1]);
+    const offline=sheet.getByLabel('Offline file',{exact:true});
+    await expect(offline).toBeVisible();
+    await press(offline);
+    await expect(offline).toBeChecked();
+    await press(sheet.getByRole('button',{name:/One letter in context/}));
+    await expect(sheet.locator('main')).toContainText('Show dix');
+    await expect(sheet.locator('a')).toHaveCount(0);
+    await fits(sheet);
+
+    await page.bringToFront();
+    await expect(language).toHaveValue('fr');
+    await expect(button(page,'Three ways to read x')).toBeVisible();
+    await sheet.bringToFront();
+    await expect(sheet.locator('main')).toContainText('Show dix');
+    expect(issues).toEqual([]);
 });
 
 test('tap a Spanish syllable and compare its glide with the full vowel',async({page})=>{
