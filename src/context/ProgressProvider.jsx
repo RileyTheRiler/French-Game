@@ -1,7 +1,9 @@
 import { calculateConceptNextReview, getWeakConcepts } from '../utils/srs';
 import { fillMissing, legacySlot, restoreProgress } from '../utils/legacyStorage';
 import { useLegacyState } from '../hooks/useLegacyState';
-import { useState, useEffect, useEffectEvent, useCallback, useMemo } from 'react';
+import { useState, useEffect, useEffectEvent, useCallback, useMemo, useContext } from 'react';
+import { MotionConfig } from 'framer-motion';
+import { A11yContext } from './A11yContext';
 import { ProgressContext } from './ProgressContext';
 import { calculateLevel, getLevelProgress } from '../utils/gamificationUtils';
 import { ACHIEVEMENTS } from '../data/achievements';
@@ -130,12 +132,16 @@ export const ProgressProvider = ({ children }) => {
     const [audioEnabled, setAudioEnabled] = useLegacyState('frenchApp_audio', true);
     const [offlineAudio, setOfflineAudio] = useLegacyState('frenchApp_offlineAudio', false);
     const [reducedMotion, setReducedMotion] = useLegacyState('frenchApp_reducedMotion', false);
+    // The collection preference can add to the system setting. Keep its
+    // stored value separate when the device preference changes.
+    const systemMotion = useContext(A11yContext)?.prefersReducedMotion;
+    const minimizeMotion = Boolean(reducedMotion || systemMotion);
     const [colorTheme, setColorTheme] = useLegacyState('frenchApp_colorTheme', 'midnight', { raw: true });
 
     useEffect(() => {
-        document.body.classList.toggle('reduced-motion', reducedMotion);
+        document.body.classList.toggle('reduced-motion', minimizeMotion);
         return () => document.body.classList.remove('reduced-motion');
-    }, [reducedMotion]);
+    }, [minimizeMotion]);
 
     useEffect(() => {
         document.body.dataset.theme = colorTheme;
@@ -902,7 +908,9 @@ export const ProgressProvider = ({ children }) => {
 
     return (
         <ProgressContext.Provider value={contextValue}>
-            {children}
+            <MotionConfig reducedMotion={minimizeMotion ? 'always' : 'user'}>
+                {children}
+            </MotionConfig>
         </ProgressContext.Provider>
     );
 };

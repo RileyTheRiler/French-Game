@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import { A11yContext } from './A11yContext';
 
 export const A11yProvider = ({ children }) => {
@@ -26,23 +26,13 @@ export const A11yProvider = ({ children }) => {
         return () => mediaQuery.removeEventListener('change', handleChange);
     }, []);
 
-    // Apply body class for reduced motion
     useEffect(() => {
-        if (prefersReducedMotion) {
-            document.body.classList.add('reduced-motion');
-        } else {
-            document.body.classList.remove('reduced-motion');
-        }
-    }, [prefersReducedMotion]);
-
-    // Apply body class for high contrast
-    useEffect(() => {
-        if (highContrast) {
-            document.body.classList.add('high-contrast');
-        } else {
-            document.body.classList.remove('high-contrast');
-        }
+        document.body.classList.toggle('high-contrast', highContrast);
+        return () => document.body.classList.remove('high-contrast');
     }, [highContrast]);
+
+    const timers = useRef([]);
+    useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
     /**
      * Announce a message to screen readers
@@ -50,18 +40,14 @@ export const A11yProvider = ({ children }) => {
      * @param {string} priority - 'polite' or 'assertive'
      */
     const announce = useCallback((message, priority = 'polite') => {
-        // Clear first to ensure re-announcement of same message
+        // Clear before a repeat. A timer for the previous message must
+        // neither speak over the new one nor clear it early.
+        timers.current.forEach(clearTimeout);
         setAnnouncement('');
-
-        // Use setTimeout to ensure the DOM updates
-        setTimeout(() => {
-            setAnnouncement({ message, priority });
-        }, 100);
-
-        // Clear after announcement
-        setTimeout(() => {
-            setAnnouncement('');
-        }, 1000);
+        timers.current = [
+            setTimeout(() => setAnnouncement({ message, priority }), 100),
+            setTimeout(() => setAnnouncement(''), 1000)
+        ];
     }, []);
 
     const value = {

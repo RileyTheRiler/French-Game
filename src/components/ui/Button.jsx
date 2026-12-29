@@ -31,10 +31,8 @@ export const Button = ({
 }) => {
     return (
         <motion.button
-            whileHover={{ scale: disabled ? 1 : 1.02 }}
-            whileTap={{ scale: disabled ? 1 : 0.98 }}
             className={cn(
-                "relative rounded-xl font-medium transition-all duration-200 flex items-center justify-center gap-2 border disabled:opacity-50 disabled:cursor-not-allowed",
+                "relative rounded-xl font-medium transition-colors duration-200 enabled:hover:brightness-110 enabled:active:brightness-95 flex items-center justify-center gap-2 border disabled:opacity-50 disabled:cursor-not-allowed",
                 variants[variant],
                 sizes[size],
                 className

@@ -67,7 +67,10 @@ test('the album fits at 200% text with increased spacing and retains readable la
         const scan=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
         expect(scan.violations).toEqual([]);
         const wide=await page.locator('main,main *').evaluateAll(nodes=>nodes.filter(node=>
-            !node.closest('svg')&&node.clientWidth&&node.scrollWidth>node.clientWidth+2).map(n=>n.className));
+            !node.closest('svg')&&node.clientWidth&&node.scrollWidth>node.clientWidth+2).map(n=>({
+                name:n.className,text:n.textContent.slice(0,27),width:n.clientWidth,scroll:n.scrollWidth,
+                children:[...n.children].map(el=>[el.className,el.getBoundingClientRect().width,getComputedStyle(el).transform])
+            })));
         expect(wide).toEqual([]);
     };
     await check();
@@ -77,7 +80,9 @@ test('the album fits at 200% text with increased spacing and retains readable la
     await button(page,'Next message').click();
     await button(page,'Read message').click();
     await expect(page.locator('[data-passage]')).toContainText('d’aujourd’hui.');
+    await button(page,'Hide message').hover();
     await check();
+    await expect(button(page,'Hide message')).toHaveCSS('transform','none');
 });
 
 test('original trivia credits one round, shows facts and restarts in place',async({page})=>{
