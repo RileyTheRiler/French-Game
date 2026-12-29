@@ -65,5 +65,5 @@
 @media (max-width:360px) {
     .sp-header {grid-template-columns:1fr}
     .sp-header .sp-stamp {display:none}
-    .sp-task .ll-answer-line {flex-direction:column}
+    .sp-task .ll-answer-line {flex-flow:column nowrap}
 }

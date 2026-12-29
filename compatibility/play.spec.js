@@ -858,6 +858,33 @@ test('large text leaves room to edit accented answers and submit them on a narro
     }
 });
 
+for (const [name,path,lang,word] of [
+    ['French spelling','/spelling/meeting','fr','où'],
+    ['Spanish grammar','/lessons?topic=questions','es','Dónde']
+]) {
+    test('large text keeps Check below the answer in '+name,async({page})=>{
+        await page.setViewportSize({width:320,height:724});
+        await page.goto(path);
+        await page.getByLabel('Learning language').selectOption(lang);
+        await enlargeText(page);
+        if (lang==='es') {
+            for (const next of ['Next section','Next section','Practise the forms']) await press(button(page,next));
+        }
+        const answer=page.locator('#response');
+        const check=button(page,'Check');
+        await answer.fill(word);
+        await checkAnswerSpace(page);
+        await fits(page);
+        const input=await answer.boundingBox();
+        const submit=await check.boundingBox();
+        expect(submit.y).toBeGreaterThanOrEqual(input.y+input.height-1);
+        await press(check);
+        if (lang==='fr') await expect(page.locator('.sp-prompt')).toHaveText('That spelling fits');
+        else await expect(page.locator('.gl-model')).toHaveText('¿Dónde está la panadería?');
+        await fits(page);
+    });
+}
+
 test('large text shows the word and its sounds after moving through a scrolled passage',async({page})=>{
     await page.setViewportSize({width:320,height:670});
     await page.goto('/story/A1');
