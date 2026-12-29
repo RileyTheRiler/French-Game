@@ -65,7 +65,7 @@ const StreakCard = () => {
 
     return (
         <motion.div
-            initial={{ opacity: 0, x: -20 }}
+            initial={false}
             animate={{ opacity: 1, x: 0 }}
             className="w-full max-w-md mb-6"
         >
@@ -158,9 +158,8 @@ const StreakCard = () => {
                 {/* Comeback message for broken streaks */}
                 {streak === 0 && (
                     <motion.div
-                        initial={{ opacity: 0 }}
+                        initial={false}
                         animate={{ opacity: 1 }}
-                        transition={{ delay: 0.3 }}
                         className="mt-2 p-2 bg-indigo-500/10 rounded-lg border border-indigo-500/20"
                     >
                         <div className="flex items-center gap-2">

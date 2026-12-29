@@ -1,0 +1,45 @@
+.collection-start {
+    overflow-wrap: anywhere;
+}
+
+.collection-start > *,
+.collection-start :is(button, a, .glass-panel, .flex) {
+    max-inline-size: 100%;
+    min-inline-size: 0;
+}
+
+/* Keep the ten shortcuts apart when larger text also enlarges the buttons. */
+.collection-tools {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 3rem), 1fr));
+}
+
+/* A card needs room for its message even on a narrow screen with zoom. */
+.collection-start .glass-panel,
+#activity-results > button {
+    padding-inline: min(1.5rem, 5vw);
+}
+
+#find-french {
+    padding-left: min(2.5rem, 42px);
+    padding-right: min(3rem, 54px);
+}
+
+#find-french + button {
+    width: 44px;
+    height: 44px;
+}
+
+#find-french:focus-visible {
+    outline-offset: 3px;
+}
+
+/* The menu language is a two-letter code even on small phones. */
+.collection-tools > button:first-child {
+    padding-inline: .25rem;
+    white-space: nowrap;
+}
+
+/* A short list should not pull the previous section back over the search box. */
+#collection-activities {
+    min-block-size: 100svh;
+}

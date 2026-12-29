@@ -39,27 +39,63 @@
             },
             "daily_mix": {
                 "title": "Daily Mix",
-                "desc": "Interleaved practice for retention."
+                "desc": "Switch between different forms of French practice."
+            },
+            "focus_training": {
+                "title": "Focus Training",
+                "desc": "Grammar, listening and timed or untimed word matching."
+            },
+            "custom_decks": {
+                "title": "Custom Decks",
+                "desc": "Create and study your own vocabulary sets."
             },
             "roleplay": {
                 "title": "Roleplay",
                 "desc": "Practise branching everyday conversations."
             },
+            "free_chat": {
+                "title": "Free Conversation",
+                "desc": "Write your own replies to local characters."
+            },
             "story_mode": {
                 "title": "Story Mode",
                 "desc": "Read with Luc, hear a clue and retell a detail."
             },
+            "branching_story_mode": {
+                "title": "Story Mode 2.0",
+                "desc": "Branching narratives with multiple endings."
+            },
+            "reading_room": {
+                "title": "Reading Room",
+                "desc": "Graded readers with tap-to-translate."
+            },
+            "listen_repeat_lab": {
+                "title": "Listen & Repeat Lab",
+                "desc": "Shadowing and pronunciation practice."
+            },
+            "cultural_deep_dive": {
+                "title": "Cultural Deep Dives",
+                "desc": "Immersive articles on French civilization."
+            },
+            "lesson_creator": {
+                "title": "Lesson Creator",
+                "desc": "Build your own flashcards and quizzes."
+            },
             "sentence_builder": {
                 "title": "Sentence Builder",
-                "desc": "Construct sentences block by block."
+                "desc": "Put words in order or write the sentence."
             },
             "pronunciation": {
-                "title": "Prononciation",
+                "title": "Pronunciation Coach",
                 "desc": "Record a phrase and compare it with a model."
             },
             "grammar": {
                 "title": "Grammar Library",
                 "desc": "Learn verb conjugation and grammar rules."
+            },
+            "grammar_deep_dive": {
+                "title": "Grammar Deep Dive",
+                "desc": "In-depth explanations for serious learners."
             },
             "cloze": {
                 "title": "Fill in the Blank",
@@ -68,7 +104,101 @@
             "error_spotting": {
                 "title": "Error Spotting",
                 "desc": "Find mistakes in French sentences."
+            },
+            "video_immersion": {
+                "title": "Video Immersion",
+                "desc": "Follow illustrated conversations with bilingual captions."
+            },
+            "dictation": {
+                "title": "La Dictée",
+                "desc": "Listen and write what you hear."
+            },
+            "conjugation_blitz": {
+                "title": "Conjugation Blitz",
+                "desc": "Race against time to conjugate verbs."
+            },
+            "memory_match": {
+                "title": "Memory Match",
+                "desc": "Flip cards and find the pairs."
+            },
+            "culture_quest": {
+                "title": "Culture Quest",
+                "desc": "Help Lina choose photos or play classic trivia."
+            },
+            "smart_import": {
+                "title": "Smart Importer",
+                "desc": "Convert any text into a lesson."
+            },
+            "voice_call": {
+                "title": "Phone Call Simulation",
+                "desc": "Listen, dictate or choose replies."
+            },
+            "culture_map": {
+                "title": "Explore France",
+                "desc": "Interactive map, dialects & regions."
+            },
+            "survival_challenge": {
+                "title": "Survival Mode",
+                "desc": "Handle an everyday situation with or without a timer."
+            },
+            "media_center": {
+                "title": "Media Center",
+                "desc": "Listen to short scenes and check your understanding."
+            },
+            "slang_explorer": {
+                "title": "Slang & Verlan",
+                "desc": "Decode casual speech and text messages."
+            },
+            "professional_suite": {
+                "title": "Professional Suite",
+                "desc": "Business, Medical & Tech French."
+            },
+            "dialect_tours": {
+                "title": "Dialect Tours",
+                "desc": "Explore words from Québec to Dakar."
+            },
+            "podcast_mode": {
+                "title": "Podcast Mode",
+                "desc": "Audio-only lessons for hands-free learning."
+            },
+            "visual_story_cards": {
+                "title": "Visual Story Cards",
+                "desc": "Learn with illustrated vocabulary cards."
+            },
+            "writing_pad": {
+                "title": "Writing Pad",
+                "desc": "Practice writing accents and characters."
+            },
+            "pattern_drills": {
+                "title": "Pattern Drills",
+                "desc": "Structured grammar and conjugation drills."
+            },
+            "prosody_lab": {
+                "title": "Prosody Lab",
+                "desc": "Listen for the rise and fall of a phrase."
+            },
+            "sentence_blueprint": {
+                "title": "Sentence Architect",
+                "desc": "Visualize grammar trees & structure."
             }
+        },
+        "finder": {
+            "quick": "Quick start",
+            "flashcards": "Flashcards",
+            "decks": "Study decks",
+            "jump": "Browse all {{count}} activities",
+            "heading": "French activities",
+            "search": "Find an activity",
+            "hint": "Search in English or French, with or without accents.",
+            "example": "Try “dictée”",
+            "clear": "Clear",
+            "none": "No matches. Try a shorter word or clear the search.",
+            "results": "{{count}} of {{total}} activities",
+            "back": "Back to quick start",
+            "due_one": "{{count}} due",
+            "due_other": "{{count}} due",
+            "coin_one": "{{count}} coin",
+            "coin_other": "{{count}} coins"
         }
     },
     "settings": {

@@ -87,16 +87,17 @@ const DailyChallengeWidget = () => {
 
     return (
         <motion.div
-            initial={{ opacity: 0, y: -10 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             className="w-full max-w-md mx-auto mb-6"
         >
             {/* Header - always visible */}
             <button
+                aria-expanded={expanded}
                 onClick={() => setExpanded(!expanded)}
-                className="w-full glass-panel p-4 flex items-center justify-between hover:bg-white/5 transition-colors"
+                className="w-full glass-panel p-4 flex flex-wrap gap-y-2 items-center justify-between hover:bg-white/5 transition-colors"
             >
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                     <div className="p-2 bg-gradient-to-br from-amber-500 to-orange-500 rounded-xl">
                         <Gift size={20} className="text-white" />
                     </div>
@@ -105,7 +106,7 @@ const DailyChallengeWidget = () => {
                         <p className="text-xs text-slate-400">{completedCount}/{challenges.length} completed</p>
                     </div>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                     {completedCount === challenges.length && (
                         <Badge variant="success" className="text-xs">All Done!</Badge>
                     )}
@@ -139,8 +140,8 @@ const DailyChallengeWidget = () => {
                                                 : 'bg-slate-800/50 border-white/5'
                                             }`}
                                     >
-                                        <div className="flex items-center justify-between mb-2">
-                                            <div className="flex items-center gap-3">
+                                        <div className="flex flex-wrap gap-y-2 items-center justify-between mb-2">
+                                            <div className="flex flex-wrap items-center gap-3">
                                                 <span className="text-2xl">{challenge.icon}</span>
                                                 <div>
                                                     <p className={`font-bold text-sm ${claimed ? 'text-emerald-300' : 'text-white'}`}>
@@ -178,7 +179,7 @@ const DailyChallengeWidget = () => {
 
                                         {/* Rewards */}
                                         {!claimed && (
-                                            <div className="flex gap-2 mt-2">
+                                            <div className="flex flex-wrap gap-2 mt-2">
                                                 <Badge variant="outline" className="text-xs bg-violet-500/10 border-violet-500/30 text-violet-300">
                                                     +{challenge.xpReward} XP
                                                 </Badge>
@@ -193,8 +194,8 @@ const DailyChallengeWidget = () => {
 
                             {timedChallenge && (
                                 <div className="p-4 rounded-2xl border border-indigo-500/40 bg-indigo-900/40">
-                                    <div className="flex items-center justify-between mb-2">
-                                        <div className="flex items-center gap-3">
+                                    <div className="flex flex-wrap gap-y-2 items-center justify-between mb-2">
+                                        <div className="flex flex-wrap items-center gap-3">
                                             <span className="text-2xl">⏳</span>
                                             <div>
                                                 <p className="font-bold text-white">{timedChallenge.title}</p>
@@ -215,7 +216,7 @@ const DailyChallengeWidget = () => {
                                     </div>
                                     <div className="flex justify-between items-center text-xs text-indigo-200/80 mb-3">
                                         <span>{timedProgress}/{timedChallenge.target} progress</span>
-                                        <div className="flex gap-2">
+                                        <div className="flex flex-wrap gap-2">
                                             <Badge variant="outline" className="text-xs bg-violet-500/20 border-violet-500/40 text-violet-100">
                                                 +{timedChallenge.xpReward} XP
                                             </Badge>

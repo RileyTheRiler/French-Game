@@ -81,12 +81,12 @@ const QuickSessionCard = () => {
     if (quickSessionDone) {
         return (
             <motion.div
-                initial={{ opacity: 0, y: 10 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 className="w-full max-w-md mb-4"
             >
                 <div className="glass-panel p-4 bg-gradient-to-br from-emerald-900/30 to-green-900/20 border border-emerald-500/30 rounded-2xl">
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
                         <div className="p-2 bg-emerald-500/20 rounded-xl">
                             <CheckCircle size={24} className="text-emerald-400" />
                         </div>
@@ -104,14 +104,14 @@ const QuickSessionCard = () => {
         <>
             <ConfettiEffect {...confettiProps} />
             <motion.div
-                initial={{ opacity: 0, y: 10 }}
+                initial={false}
                 animate={{ opacity: 1, y: 0 }}
                 className="w-full max-w-md mb-4"
             >
                 <div className="glass-panel p-4 bg-gradient-to-br from-indigo-900/30 to-purple-900/20 border border-indigo-500/20 rounded-2xl">
                     {/* Header */}
-                    <div className="flex items-center justify-between mb-4">
-                        <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center justify-between mb-4">
+                        <div className="flex flex-wrap items-center gap-2">
                             <div className="p-2 bg-indigo-500/20 rounded-xl">
                                 <Clock size={20} className="text-indigo-400" />
                             </div>
@@ -137,8 +137,8 @@ const QuickSessionCard = () => {
                                 className="mb-4"
                             >
                                 <div className="p-4 bg-white/5 rounded-xl border border-white/10">
-                                    <div className="flex items-center justify-between">
-                                        <div className="flex items-center gap-3">
+                                    <div className="flex flex-wrap items-center justify-between">
+                                        <div className="flex flex-wrap items-center gap-3">
                                             <selectedActivity.icon size={20} className={`text-${selectedActivity.color}-400`} />
                                             <span className="font-bold text-white">{selectedActivity.title}</span>
                                         </div>
@@ -148,7 +148,7 @@ const QuickSessionCard = () => {
                                     </div>
                                     <button
                                         onClick={handleComplete}
-                                        className="w-full mt-3 py-2 bg-emerald-500 hover:bg-emerald-400 text-white font-bold rounded-lg transition-colors"
+                                        className="w-full mt-3 py-2 bg-emerald-800 hover:bg-emerald-700 text-white font-bold rounded-lg transition-colors"
                                     >
                                         Complete Session ✓
                                     </button>
@@ -157,10 +157,10 @@ const QuickSessionCard = () => {
                         ) : (
                             <motion.div
                                 key="activities"
-                                initial={{ opacity: 0 }}
+                                initial={false}
                                 animate={{ opacity: 1 }}
                                 exit={{ opacity: 0 }}
-                                className="grid grid-cols-2 gap-3"
+                                className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7.5rem),1fr))] gap-3"
                             >
                                 {QUICK_ACTIVITIES.map((activity) => (
                                     <button
@@ -168,14 +168,14 @@ const QuickSessionCard = () => {
                                         onClick={() => startSession(activity)}
                                         className={`p-3 rounded-xl bg-white/5 border border-white/10 hover:border-${activity.color}-500/50 hover:bg-${activity.color}-500/10 transition-all group text-left`}
                                     >
-                                        <div className="flex items-center gap-2 mb-2">
+                                        <div className="flex flex-wrap items-center gap-2 mb-2">
                                             <activity.icon size={18} className={`text-${activity.color}-400`} />
                                             <span className="font-bold text-sm text-white group-hover:text-${activity.color}-300">
                                                 {activity.title}
                                             </span>
                                         </div>
                                         <p className="text-xs text-slate-400 mb-2">{activity.description}</p>
-                                        <div className="flex items-center justify-between">
+                                        <div className="flex flex-wrap items-center justify-between">
                                             <span className="text-xs text-slate-300">{activity.duration}</span>
                                             <Badge variant="outline" className="text-[10px] bg-violet-500/10 border-violet-500/30 text-violet-300">
                                                 +{activity.xpReward} XP

@@ -11,7 +11,6 @@ const WeeklyGoalTracker = ({ compact = false }) => {
 
     const sessionsPerWeek = weeklyGoal?.sessionsPerWeek || 3;
     const sessionsThisWeek = weeklyGoal?.sessionsThisWeek || NO_SESSIONS;
-    const sessionsCompleted = sessionsThisWeek.length;
     const goalMet = isWeeklyGoalMet();
 
     // Calculate which days have been completed
@@ -39,6 +38,9 @@ const WeeklyGoalTracker = ({ compact = false }) => {
         });
     }, [sessionsThisWeek]);
 
+    // Retained dates from an earlier week do not count in this one.
+    const sessionsCompleted = dayStatus.filter(d => d.isCompleted).length;
+
     // Progress percentage for the ring
     const progressPercentage = Math.min(100, (sessionsCompleted / sessionsPerWeek) * 100);
 
@@ -50,13 +52,17 @@ const WeeklyGoalTracker = ({ compact = false }) => {
     // Motivational message
     const getMessage = () => {
         if (goalMet) return "🎉 Weekly goal complete!";
+        if (!sessionsCompleted) {
+            return sessionsPerWeek === 1 ? 'Plan to practise on one day this week.' :
+                `Plan to practise on ${sessionsPerWeek} days this week.`;
+        }
         const remaining = sessionsPerWeek - sessionsCompleted;
         const today = dayStatus.find(d => d.isToday);
         if (today?.isCompleted) {
             return `✨ Great job today! ${remaining} more to hit your goal.`;
         }
-        if (remaining === 1) return "🔥 One more session to crush your goal!";
-        return `📚 ${remaining} sessions left this week`;
+        if (remaining === 1) return "One more practice day to reach your goal.";
+        return `${remaining} practice days left this week`;
     };
 
     if (compact) {
@@ -182,7 +188,7 @@ const WeeklyGoalTracker = ({ compact = false }) => {
                                 <motion.div
                                     key="count"
                                     className="text-center"
-                                    initial={{ opacity: 0 }}
+                                    initial={false}
                                     animate={{ opacity: 1 }}
                                 >
                                     <span className="text-2xl font-bold">{sessionsCompleted}</span>

@@ -19,7 +19,7 @@ const LeagueProgressWidget = ({ onClick }) => {
 
     return (
         <motion.button
-            initial={{ opacity: 0, y: 10 }}
+            initial={false}
             animate={{ opacity: 1, y: 0 }}
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
@@ -27,8 +27,8 @@ const LeagueProgressWidget = ({ onClick }) => {
             aria-label={'Leaderboard · '+weeklyXP+' XP in the last seven days'}
             className="w-full glass-panel p-4 bg-gradient-to-r from-violet-900/30 to-purple-900/30 border border-violet-500/20 rounded-2xl text-left group transition-all hover:border-violet-400/40"
         >
-            <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center justify-between">
+                <div className="flex flex-wrap items-center gap-3">
                     {/* League Icon */}
                     <motion.div
                         animate={{ rotate: [0, -5, 5, 0] }}
@@ -39,7 +39,7 @@ const LeagueProgressWidget = ({ onClick }) => {
                     </motion.div>
 
                     <div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                             <span className={`font-bold text-${currentLeague.color}-400`}>
                                 {currentLeague.name} League
                             </span>
@@ -51,7 +51,7 @@ const LeagueProgressWidget = ({ onClick }) => {
                             </Badge>
                         </div>
 
-                        <div className="flex items-center gap-2 mt-1">
+                        <div className="flex flex-wrap items-center gap-2 mt-1">
                             <span className="text-sm text-slate-400">
                                 {weeklyXP.toLocaleString()} XP
                             </span>
@@ -81,7 +81,7 @@ const LeagueProgressWidget = ({ onClick }) => {
                             className={`h-full bg-gradient-to-r ${currentLeague.gradient}`}
                         />
                     </div>
-                    <div className="flex justify-between mt-1">
+                    <div className="flex flex-wrap justify-between mt-1">
                         <span className="text-xs text-slate-300">
                             {currentLeague.icon} {currentLeague.minXP} XP
                         </span>

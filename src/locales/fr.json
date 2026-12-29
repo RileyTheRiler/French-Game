@@ -27,48 +27,178 @@
         "items": {
             "quartier": {
                 "title": "Le Quartier",
-                "desc": "Explorez le centre et parlez aux locaux !"
+                "desc": "Explorez le quartier et parlez aux habitants."
             },
             "falling_words": {
-                "title": "Mots Tombants",
-                "desc": "Tapez vite avant que les mots ne touchent le sol."
+                "title": "Mots qui tombent",
+                "desc": "Tapez les mots avant qu’ils ne touchent le sol."
             },
             "study_session": {
-                "title": "Séance d'Étude",
-                "desc": "Révisez vos mots avec des cartes mémoire."
+                "title": "Séance de révision",
+                "desc": "Retrouvez les mots à réviser avec des cartes mémoire."
             },
             "daily_mix": {
-                "title": "Mix Quotidien",
-                "desc": "Pratique entrelacée pour la rétention."
+                "title": "Défi du jour",
+                "desc": "Alternez les exercices de français."
+            },
+            "focus_training": {
+                "title": "Entraînement ciblé",
+                "desc": "Travaillez la grammaire, la compréhension orale ou les associations de mots."
+            },
+            "custom_decks": {
+                "title": "Mes listes",
+                "desc": "Créez des listes de vocabulaire et révisez-les."
             },
             "roleplay": {
-                "title": "Jeu de Rôle",
-                "desc": "Entraînez-vous à dialoguer dans des situations du quotidien."
+                "title": "Jeu de rôle",
+                "desc": "Choisissez vos répliques dans des situations du quotidien."
+            },
+            "free_chat": {
+                "title": "Conversation libre",
+                "desc": "Écrivez vos propres réponses aux habitants."
             },
             "story_mode": {
-                "title": "Mode Histoire",
-                "desc": "Lisez avec Luc, écoutez un indice et changez un détail."
+                "title": "Histoires de Luc",
+                "desc": "Lisez avec Luc, écoutez un indice et racontez un détail."
+            },
+            "branching_story_mode": {
+                "title": "Histoires à choix",
+                "desc": "Vos décisions changent la fin du récit."
+            },
+            "reading_room": {
+                "title": "Salle de lecture",
+                "desc": "Lisez un texte adapté à votre niveau et touchez un mot pour le traduire."
+            },
+            "listen_repeat_lab": {
+                "title": "Écouter et répéter",
+                "desc": "Écoutez une phrase et répétez-la en suivant le rythme."
+            },
+            "cultural_deep_dive": {
+                "title": "Découvertes culturelles",
+                "desc": "Lisez des articles sur la culture française."
+            },
+            "lesson_creator": {
+                "title": "Créer une leçon",
+                "desc": "Préparez vos propres cartes mémoire et questionnaires."
             },
             "sentence_builder": {
-                "title": "Constructeur de Phrases",
-                "desc": "Construisez des phrases bloc par bloc."
+                "title": "Construire une phrase",
+                "desc": "Remettez les mots dans l’ordre ou écrivez la phrase."
             },
             "pronunciation": {
                 "title": "Prononciation",
-                "desc": "Enregistrez une phrase et comparez-la au modèle."
+                "desc": "Écoutez un modèle et comparez-le à votre enregistrement."
             },
             "grammar": {
-                "title": "Bibliothèque Grammaire",
-                "desc": "Apprenez la conjugaison et les règles."
+                "title": "Bibliothèque de grammaire",
+                "desc": "Consultez les règles de grammaire et de conjugaison."
+            },
+            "grammar_deep_dive": {
+                "title": "Grammaire en détail",
+                "desc": "Approfondissez un point de grammaire."
             },
             "cloze": {
-                "title": "Texte à Trous",
+                "title": "Texte à trous",
                 "desc": "Complétez la phrase avec le bon mot."
             },
             "error_spotting": {
-                "title": "Chasse aux Erreurs",
-                "desc": "Trouvez les fautes dans les phrases."
+                "title": "Chasse aux erreurs",
+                "desc": "Repérez les fautes dans les phrases."
+            },
+            "video_immersion": {
+                "title": "Dialogues illustrés",
+                "desc": "Suivez une conversation avec des sous-titres bilingues."
+            },
+            "dictation": {
+                "title": "La dictée",
+                "desc": "Écoutez et écrivez ce que vous entendez."
+            },
+            "conjugation_blitz": {
+                "title": "Conjugaison express",
+                "desc": "Conjuguez les verbes avant la fin du compte à rebours."
+            },
+            "memory_match": {
+                "title": "Jeu de mémoire",
+                "desc": "Retournez les cartes et retrouvez les paires."
+            },
+            "culture_quest": {
+                "title": "Quiz culturel",
+                "desc": "Aidez Lina à choisir des photos ou répondez à des questions."
+            },
+            "smart_import": {
+                "title": "Importer un texte",
+                "desc": "Créez une leçon à partir de votre texte."
+            },
+            "voice_call": {
+                "title": "Au téléphone",
+                "desc": "Écoutez votre interlocuteur et choisissez ou dictez une réponse."
+            },
+            "culture_map": {
+                "title": "Explorer la France",
+                "desc": "Parcourez la carte pour découvrir les régions et leurs expressions."
+            },
+            "survival_challenge": {
+                "title": "Français au quotidien",
+                "desc": "Réagissez à une situation avec ou sans chronomètre."
+            },
+            "media_center": {
+                "title": "Scènes à écouter",
+                "desc": "Écoutez une courte scène et vérifiez ce que vous avez compris."
+            },
+            "slang_explorer": {
+                "title": "Argot et verlan",
+                "desc": "Déchiffrez le langage familier et les textos."
+            },
+            "professional_suite": {
+                "title": "Français professionnel",
+                "desc": "Travaillez le vocabulaire des affaires, de la médecine et de l’informatique."
+            },
+            "dialect_tours": {
+                "title": "La francophonie",
+                "desc": "Découvrez des expressions du Québec à Dakar."
+            },
+            "podcast_mode": {
+                "title": "Balados",
+                "desc": "Écoutez une leçon sans regarder l’écran."
+            },
+            "visual_story_cards": {
+                "title": "Mots en images",
+                "desc": "Découvrez une illustration, puis retrouvez le mot dans une phrase."
+            },
+            "writing_pad": {
+                "title": "Atelier d’écriture",
+                "desc": "Exercez-vous à placer les accents et à tracer des mots."
+            },
+            "pattern_drills": {
+                "title": "Exercices de grammaire",
+                "desc": "Pratiquez la grammaire et la conjugaison."
+            },
+            "prosody_lab": {
+                "title": "Rythme et intonation",
+                "desc": "Écoutez comment la voix monte et descend dans une phrase."
+            },
+            "sentence_blueprint": {
+                "title": "Structure de la phrase",
+                "desc": "Observez les liens entre les mots dans un arbre syntaxique."
             }
+        },
+        "finder": {
+            "quick": "Accès rapide",
+            "flashcards": "Cartes mémoire",
+            "decks": "Mes listes",
+            "jump": "Voir les {{count}} activités",
+            "heading": "Activités de français",
+            "search": "Chercher une activité",
+            "hint": "Cherchez en français ou en anglais, avec ou sans accents.",
+            "example": "Ex. dictée",
+            "clear": "Effacer",
+            "none": "Aucun résultat. Essayez un mot plus court ou effacez la recherche.",
+            "results": "{{count}} sur {{total}} activités",
+            "back": "Retour à l’accès rapide",
+            "due_one": "{{count}} à revoir",
+            "due_other": "{{count}} à revoir",
+            "coin_one": "{{count}} pièce",
+            "coin_other": "{{count}} pièces"
         }
     },
     "settings": {

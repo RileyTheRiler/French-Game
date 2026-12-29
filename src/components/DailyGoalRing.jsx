@@ -61,12 +61,12 @@ const DailyGoalRing = () => {
         <>
             <ConfettiEffect {...confettiProps} />
             <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={false}
                 animate={{ opacity: 1, scale: 1 }}
                 className="w-full max-w-md mb-6"
             >
                 <div className={`glass-panel p-4 bg-gradient-to-br ${colors.bg} border border-white/10 rounded-2xl`}>
-                    <div className="flex items-center gap-4">
+                    <div className="flex flex-wrap items-center justify-center gap-4">
                         {/* Ring */}
                         <div className="relative w-24 h-24 flex-shrink-0">
                             <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
@@ -111,7 +111,7 @@ const DailyGoalRing = () => {
                                     ) : (
                                         <motion.div
                                             key="progress"
-                                            initial={{ opacity: 0 }}
+                                            initial={false}
                                             animate={{ opacity: 1 }}
                                             exit={{ opacity: 0 }}
                                             className="text-center"
@@ -136,13 +136,13 @@ const DailyGoalRing = () => {
                         </div>
 
                         {/* Info */}
-                        <div className="flex-1">
+                        <div className="grow basis-52">
                             <div className="flex items-center gap-2 mb-1">
                                 <Target size={16} className={colors.text} />
                                 <span className="text-sm font-bold text-slate-300">Daily Goal</span>
                             </div>
 
-                            <div className="flex items-baseline gap-2 mb-2">
+                            <div className="flex flex-wrap items-baseline gap-2 mb-2">
                                 <span className={`text-2xl font-black ${colors.text}`}>
                                     {dailyXP}
                                 </span>
@@ -151,7 +151,7 @@ const DailyGoalRing = () => {
 
                             <motion.p
                                 key={getMessage()}
-                                initial={{ opacity: 0, y: 5 }}
+                                initial={false}
                                 animate={{ opacity: 1, y: 0 }}
                                 className={`text-sm font-medium ${isComplete ? 'text-emerald-300' : 'text-slate-400'}`}
                             >
