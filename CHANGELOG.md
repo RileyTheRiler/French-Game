@@ -482,3 +482,14 @@
 - Reach any of the 39 original French activities from **Browse all 39 activities**. Search across both sets of labels in English or French, with or without accents.
 - Start Daily Mix, Roleplay, Pronunciation Coach and Professional Suite directly from the list on a new profile.
 - Read the menu without waiting for each card to fade in. The shortcuts, goals and cards make room for enlarged text. The weekly plan distinguishes practice days from the separate number of sessions someone wants to plan.
+
+## 29 December 2026 · Read a sentence tree
+
+- In [Sentence Architects](https://french-game-beryl.vercel.app/lab/sentence-blueprint), see every word at phone width, hear the whole sentence and inspect its words. The French negation note is visible without hovering.
+- Try a different message after each of the three diagrams. Ask for a word, listen to an example and cover it to edit your line. All six recordings work after installation.
+- Choose any French conversation as soon as its button appears. Long labels wrap when the text is enlarged.
+
+### Listening forms and guides
+
+- Follow a first game from the playroom or start with Lina’s picnic. Find the related activities by topic in [the play guide](NOW.md).
+- Read [the listening forms](docs/SOUND_REVIEW.md) with extra spacing on a narrow phone. The instructions and recording codes wrap to fit.

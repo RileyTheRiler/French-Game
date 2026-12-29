@@ -2,25 +2,101 @@
 
 [Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
 
-[Predict a sound](https://french-game-beryl.vercel.app/sounds/walk). Open **Sound key**. Choose **ll** in French or **g** in Spanish. Play the examples, choose **Predict a sound** and say the new word before matching it. If you change your mind after hearing the contrast, try the next word. **Back to the walk** takes you back to your last clue.
+Choose French or Spanish at the top of the game. **First time here?** Point to a toy in the [playroom](https://french-game-beryl.vercel.app/), then choose **Try a phrase**. **Ready to talk?** Rain has changed the plans for [Lina’s picnic](https://french-game-beryl.vercel.app/picnic). Ask her a question before you choose where to meet. Either route works on a new profile.
 
-Try it from the [word inspector](https://french-game-beryl.vercel.app/sounds) too. Select *taxi* or *México*, choose **x**, then **Compare x across words**. Now you can predict a sound in a different word. After choosing, hover over a speaker or move focus to it to compare the whole word’s sounds. Select the speaker to listen. This practice leaves your profile and story age alone.
+[First words](#first-words-and-growing-up) · [Play with a friend](#what-did-your-friend-understand) · [Sounds in a story](#sounds-in-a-story) · [Letters](#letters-that-change-sound) · [Town](#a-day-in-town) · [French games](#french-games) · [Phone](#practice-on-a-phone) · [More ideas](#more-things-to-try)
 
-[Find a French activity](https://french-game-beryl.vercel.app/french). Choose **Browse all 39 activities** and type *dictee*. Select **La Dictée**, listen and write what you heard. Now try *listening* and choose a different activity. With the keyboard, Enter moves focus to the first result. Enter again opens it. Escape clears the search. Changing the language of the menu labels leaves the course profiles alone.
+[Evidence](#why-these-activities) · [Progress](#reading-your-results) · [Release checks](#release-status) · [What to test next](#next)
+
+## First words and growing up
+
+[Watch the character grow](https://french-game-beryl.vercel.app). Under **Growing up**, choose **Preview all ages**. Move the slider from the first toy to the last kite. At the ball, listen to the family’s question. Later, ask for the ball and then ask where it went. Choose **Hide the words** before moving on. Can you say the next message from the situation alone? **Why this age?** shows how we chose the scene. **Back to now** returns to the current moment.
+
+[Find the ball](https://french-game-beryl.vercel.app/). Choose **Try a phrase** just below the feedback. Ask where your ball is before you show the example. In French, listen for *mon ballon*. In Spanish, listen for *mi pelota*. Tap a word to see how its letters fit the sounds. **Next** still takes you to another picture. The phrase is optional.
+
+[Make a picture book](https://french-game-beryl.vercel.app/). In the playroom, choose **Grown-up**. Ask Mum who wants the picture. If she says *pour moi*, which page gets it? When she checks the book, listen for the object, point it out and tell her who it’s for. Try changing places with her in Spanish, too. Switch to **Child** to try the same pictures with fewer words. If you’re already in town, choose **Baby** under **Growing up**, then **Visit**.
+
+[Play hide and seek](https://french-game-beryl.vercel.app/garden). Help Mum find a toy by the bakery. Can you find it after she moves it? Take a different toy and tell Lina where it is. If she looks in the wrong place, try a clearer message. Open **Why point before asking?** and choose **Mum** to see how often the words for “Mum” and “where” appear on the same checklist.
+
+To compare two ways to ask for a drink, choose French, find five things in the playroom and open **First words** at the bakery. In the last turn, try *De l’eau !* You can hear it alongside *Eau !* and select the letters that go with each sound. In Spanish, try *Yo quiero agua* at the end of **My turn** and listen for the extra word. Open [Look back in the journal](https://french-game-beryl.vercel.app/grow) after either scene. Try any covered turn with **Another way to say it**.
+
+[Ask for the ball](https://french-game-beryl.vercel.app/grow). Open **What do the ages mean?**, then **18 to 30 months**. Switch between **Noun** and **Noun and verb**. Tell Lina what you want. Open **Show request** to compare your reply with *Je veux le ballon.* or *Quiero la pelota.* Hear the line or inspect the verb. Use **Another picture** and try it again without the model. This leaves your progress unchanged.
+
+At 24 months, 35 of 193 French reports marked both *ballon* and *vouloir*. Twelve of those also marked *je*. In the Mexican Spanish sample, 51 of 126 marked both *pelota* and *querer*. These are [words marked separately](docs/GROWTH.md#which-words-appear-on-the-same-checklist). We wrote the game sentences. We also [corrected the description of an excluded French grammar sample](docs/GROWTH.md#how-much-grammar-can-the-same-age-include).
+
+In the [Growth journal](https://french-game-beryl.vercel.app/grow), open **What do the ages mean?** and choose the glass of water. **18 to 30 months** shows the production marks for that word at three ages. Choose **Noun and verb** to count reports with both entries. In French, compare *l’eau* in the picture label with *eau* by itself below. Both have their own recordings. The counts describe groups of children. Your character follows a story and your own practice results stay separate.
+
+To compare two sounds, open the teddy bear in [the journal](https://french-game-beryl.vercel.app/grow). In French, choose **Try a phrase** and **Show an example**. Select *Regarde*, then **R**. Move the pointer over the other letters on your way to *bonjour*. Your selection should hold. Choose the last **e** to compare the silent ending in *chaise*. Choose it again to return to hover or keyboard previews. Enter and Space work too.
+
+Curious about the ages? Open **What do the ages mean?** in the [growth journal](https://french-game-beryl.vercel.app/grow). Pick the ball, listen and select a word. Then compare the book with the apple. The bars show what caregivers reported at 12 months in the selected language. These are sample counts. You can explore all eight pictures without completing a match.
+
+Try the [growth journal](https://french-game-beryl.vercel.app/grow) to see how this character grows. In [Play in the park](https://french-game-beryl.vercel.app/grow/moves), start by reaching for the ball. Find five different objects in the playroom. Choose **Go outside** and start **First words**. Make four short replies to open **Two words together**. Use **Look back** in the journal to hear them again. As familiar words return, open **How familiar words grow** in the journal. Recall a line from the cue, reveal it and compare the sounds. Try water in Spanish, calling Mum in French or the ball and kite in either language.
+
+## What did your friend understand?
+
+To start with a conversation at any age, open [Lina’s picnic](https://french-game-beryl.vercel.app/picnic). Ask what time the bus leaves. In Spanish, try *En el mercado.* Wait for the question, then give a time. In French, try *À quatre heures.* Give the place when Lina asks. Both endings lead to another person who needs your help.
+
+To try a correction, send *Je t’attends à la bibliothèque à quatre heures.* After confirming, Sam asks whether to come at five. Try *Non, pas à cinq heures, à quatre heures !* In Spanish, try *Nos juntamos en el mercado a las cinco.* When Sam offers a ride, correct the pickup place with *En el mercado, no en la biblioteca.* An unrecognised message may be valid. Rephrasing and phrase help remain available.
+
+[Find your red kite](https://french-game-beryl.vercel.app/picnic/kite). First, make a plan with Sam. Listen to his update and send Lina both details. What happens if you give her the original time and place? Choose **Try another change** to hear the other kind of update. To find out how Sam found the kite, start at [the picnic](https://french-game-beryl.vercel.app/picnic) and answer his follow-up.
 
 [Collect a book](https://french-game-beryl.vercel.app/book-exchange). Did Alex change the place or the time? Choose **Play solo** and write a short note to Noa, or choose **Play together** and pass a phone to a friend. Tell them where to go and when. They can ask for a detail they missed. Compare what they first understood with what changed after the question.
 
 **A route for two players.** Start at [the picnic](https://french-game-beryl.vercel.app/picnic) and find the kite. Leave the book errand for later. Give your partner the complete plan without showing them the messages. If you want to try without any destination choices, use [the two private pages](docs/EXCHANGE.md#can-a-new-partner-act-without-seeing-choices) before either player sees the in-game listener screen.
 
-[Watch the character grow](https://french-game-beryl.vercel.app). Under **Growing up**, choose **Preview all ages**. Move the slider from the first toy to the last kite. At the ball, listen to the family’s question. Later, ask for the ball and then ask where it went. Choose **Hide the words** before moving on. Can you say the next message from the situation alone? **Why this age?** shows how we chose the scene. **Back to now** returns to the current moment.
+Open [Lina’s sticker book](https://french-game-beryl.vercel.app/stickers). Lina wants to copy your picture. Try naming just the bench, *le banc* or *la banca*, to hear a follow-up. Give a direction or select **Choose a phrase**. If a sticker lands in the wrong place, use **See your picture** and send a correction. Swap roles, ask about the item in your hand and use Lina’s clue to place it. **Text view** works on both pages. When you finish, open **How to ask** or compare the two positions.
 
-[Find your red kite](https://french-game-beryl.vercel.app/picnic/kite). First, make a plan with Sam. Listen to his update and send Lina both details. What happens if you give her the original time and place? Choose **Try another change** to hear the other kind of update. To find out how Sam found the kite, start at [the picnic](https://french-game-beryl.vercel.app/picnic) and answer his follow-up.
+Want to play with someone beside you? Open [Play together](https://french-game-beryl.vercel.app/stickers/together). Pick Sun and Moon. Sun asks about a sticker, then looks away. Moon checks a private picture and gives a clue. Hide the picture and pass the screen back. Try **How to check** before confirming where you put the sticker. You can ask again, change your mind or compare without guessing. The four pages end with a reminder of what you did together.
 
-[Play hide and seek](https://french-game-beryl.vercel.app/garden). Help Mum find a toy by the bakery. Can you find it after she moves it? Take a different toy and tell Lina where it is. If she looks in the wrong place, try a clearer message. Open **Why point before asking?** and choose **Mum** to see how often the words for “Mum” and “where” appear on the same checklist.
+Try [Lost & found](docs/PARTNERS.md) off screen. Use one station or market page each. Keep the first idea and the final choice separate. If you plan to observe a starting attempt, use one of those settings **before** showing the garden and save the other for a new partner.
+
+## Sounds in a story
+
+[Take a sound walk](https://french-game-beryl.vercel.app/sounds/walk). In French, help Lina find her ball. Does **ll** in *ballon* sound like *ville* or *fille*? In Spanish, meet Lina by the river. Compare **x** in *Oaxaca*, *México* and *conexión*. The speaker plays the word. Tap the spelling to see all its sounds. **Match** chooses your answer. Open **Sound key** to try a different spelling, then return to the same turn.
+
+Say your own line before opening **Show a phrase**. At the end of the walk, try answering the message before you see the replies. Change the plan after you send it. What happens to your answer? There are [two different walks per language](docs/SOUND_WALKS.md). Language changes start a new walk. The story menu inside a walk remembers the current stop until you leave. Neither matching letters nor hearing a model changes your level.
+
+[Predict a sound](https://french-game-beryl.vercel.app/sounds/walk). Open **Sound key**. Choose **ll** in French or **g** in Spanish. Play the examples, choose **Predict a sound** and say the new word before matching it. If you change your mind after hearing the contrast, try the next word. **Back to the walk** takes you back to your last clue.
+
+Try it from the [word inspector](https://french-game-beryl.vercel.app/sounds) too. Select *taxi* or *México*, choose **x**, then **Compare x across words**. Now you can predict a sound in a different word. After choosing, hover over a speaker or move focus to it to compare the whole word’s sounds. Select the speaker to listen. This practice leaves your profile and story age alone.
+
+On [Letters & sounds](https://french-game-beryl.vercel.app/sounds), open *taxi* or *México*. Tap **x** and open **Compare x across words**. In French, play *dix* and *deux*. Then listen for **x** in *dix heures*. The numbers can change in a phrase.
+
+In [The Paper Bird](https://french-game-beryl.vercel.app/story/A1), tap *un* in *un oiseau*. Choose **Next**. Compare **oi** (two sounds) with **eau** (one sound). Tap **eau** and listen for it in *bateau*. In Spanish, find *un pájaro* and tap the **j**. Listen to *trabajo* and *gente*. The **g** of *gente* has the same sound in the model. To go back one word, use **Previous** or the left arrow key.
 
 [Read a passage](https://french-game-beryl.vercel.app/sounds/read). Choose a reading or paste a private note. Tap a word, explore its sounds, then choose **Cover in the text**. Type the word or compare your idea with the original. Try the [meeting note](docs/READER.md) and tell someone where to go. The [French importer](https://french-game-beryl.vercel.app/smart-import) can still save a word you choose.
 
-[Make a picture book](https://french-game-beryl.vercel.app/). In the playroom, choose **Grown-up**. Ask Mum who wants the picture. If she says *pour moi*, which page gets it? When she checks the book, listen for the object, point it out and tell her who it’s for. Try changing places with her in Spanish, too. Switch to **Child** to try the same pictures with fewer words. If you’re already in town, choose **Baby** under **Growing up**, then **Visit**.
+[Pick up Lina’s order](https://french-game-beryl.vercel.app/sounds). Under **Lina’s order**, choose **Start order**. Listen or open **Read message**. Choose a picture, then listen for what changes. Lina only mentions one detail the second time. Try asking the seller for both details before opening **Show an example**.
+
+In French, listen to *Du maïs, mais sans sel, s’il te plaît.* Hover over or tap *maïs* and *mais*. How many vowels can you hear in each? In Spanish, compare the **ü** in *pingüino* with the **u** in *guitarra*. Open **What do the two dots do?** to try a different word. **Another order** changes the situation. The game keeps this out of your level and progress.
+
+## Letters that change sound
+
+[Look up *TGV*](https://french-game-beryl.vercel.app/sounds) in French. Select **V** and listen for that letter name at the beginning of *VTT*. Then compare **ou** in *louer* and *loue*, or **ch** in *sandwich* with **tch** in *match*. In Spanish try **ng** in *camping* and *marketing*. The other example plays the entire word. A tap on a letter group keeps it selected as you move to the speaker button.
+
+[Look up a French word](https://french-game-beryl.vercel.app/sounds). Open **Try a tricky French spelling**, choose *œuf* and listen. Say the plural and try *œufs*. Then search for *adoptent* and select **ent**. The [larger dictionary](docs/FRENCH_SOUNDS.md#looking-up-another-word) includes 38,062 additional spellings. Words outside the voice catalog can use a device voice. Unknown spellings are marked as estimates.
+
+[Try both n letters in *pingüino*](https://french-game-beryl.vercel.app/sounds). Choose Spanish. Under the word, choose **Show the first n** and listen to *cinco*. Then choose **Show the second n** and listen to *noche*. The spelling stays the same. What changes about your tongue? Look up *nunca* and predict which **n** will feel more like *cinco*. The sound tips also work in Lina’s market message and in the installed app. [See how the guide works](docs/SPEECH.md#two-positions-in-the-same-word).
+
+On [Letters & sounds](https://french-game-beryl.vercel.app/sounds), select French. Play *Sans sucre* and *Sans alcool*. Tap *Sans* in each one, then try **Word alone**. In *Trois heures et demie*, compare the last letter of *Trois* with the end of *heures*. The first s makes /z/, the second stays silent.
+
+Choose Spanish on the same page and look up *mediodía*. Try the two different i tiles. The first glides into o. The stressed í starts its own syllable. Try *hoy* and listen for the vowel at the end. The guide skips syllable breaks when the reading can vary, as in *cliente*.
+
+Try **Same last sound?** in [French Sounds](https://french-game-beryl.vercel.app/sounds). Play both words or choose **Show words**. Select *soleil* to see why the last two letters make one sound. In the fourth pair, listen to each example before reading its English translation. What tells you that the speaker goes to work in one sentence and works from home in the other?
+
+## A day in town
+
+Try a short exchange at [the pharmacy](https://french-game-beryl.vercel.app/meet/pharmacy) or [the market](https://french-game-beryl.vercel.app/meet/market_bag). **Listen** plays one possible reply. To say it to the other person, select the reply itself. On a small screen with larger text, the listening control can sit below the line it plays.
+
+[Join the festival travel desk](https://french-game-beryl.vercel.app/sounds/travel). Listen or open **Read message**. In French, choose what to book. In Spanish, work out which place to drive to. Try a reply before opening **Show a reply**. At the end take the guest’s role. Answering these messages leaves your practice level and character age alone.
+
+[Reserve the backstage passes](https://french-game-beryl.vercel.app/sounds/rehearsal). Lina is bringing one sister or both. Give yourself a chance to ask before opening **Show a question**. Reserve the passes, tell Sam what to write and choose a note. In French, compare *Elle danse* with *Elles dansent*. In Spanish, listen to the ends of *baila* and *bailan*. What can you tell from the voice alone? Each language has four calls. You can replay, read, slow the recording or inspect any word without changing your progress.
+
+## French games
+
+[Find a French activity](https://french-game-beryl.vercel.app/french). Choose **Browse all 39 activities** and type *dictee*. Select **La Dictée**, listen and write what you heard. Now try *listening* and choose a different activity. With the keyboard, Enter moves focus to the first result. Enter again opens it. Escape clears the search. Changing the language of the menu labels leaves the course profiles alone.
+
+[Try a French sentence tree](https://french-game-beryl.vercel.app/lab/sentence-blueprint). Choose *Je ne mange pas de viande.* Listen to the sentence. Find the two words around *mange* and tap *viande* to see its silent letter. Choose **Try a new line**. The server has offered you salmon. What will you say? Ask for **Word help** if you need it, then play the example and compare the food and the negative. Cover it to try again.
 
 [Spend a day with Pierre](https://french-game-beryl.vercel.app/game/sentence-builder/pierre). Type or arrange the tiles for each line. Listen to Lina at the café, then to the server. If you have to split the bill by item, which amount belongs to Lina? Ask for two coffees before you open the example.
 
@@ -28,69 +104,17 @@ Try it from the [word inspector](https://french-game-beryl.vercel.app/sounds) to
 
 [Open the library](https://french-game-beryl.vercel.app/game/story). Read the breakfast or market story on a new profile. Tap any French word, listen to the page and close it. Can you tell the same story with a different drink or price? The six books follow the original French collection’s levels. They don’t change your CEFR practice band.
 
-[Join the festival travel desk](https://french-game-beryl.vercel.app/sounds/travel). Listen or open **Read message**. In French, choose what to book. In Spanish, work out which place to drive to. Try a reply before opening **Show a reply**. At the end take the guest’s role. Answering these messages leaves your practice level and character age alone.
+## Practice on a phone
 
-[Look up *TGV*](https://french-game-beryl.vercel.app/sounds) in French. Select **V** and listen for that letter name at the beginning of *VTT*. Then compare **ou** in *louer* and *loue*, or **ch** in *sandwich* with **tch** in *match*. In Spanish try **ng** in *camping* and *marketing*. The other example plays the entire word. A tap on a letter group keeps it selected as you move to the speaker button.
-
-[Reserve the backstage passes](https://french-game-beryl.vercel.app/sounds/rehearsal). Lina is bringing one sister or both. Give yourself a chance to ask before opening **Show a question**. Reserve the passes, tell Sam what to write and choose a note. In French, compare *Elle danse* with *Elles dansent*. In Spanish, listen to the ends of *baila* and *bailan*. What can you tell from the voice alone? Each language has four calls. You can replay, read, slow the recording or inspect any word without changing your progress.
-
-[Look up a French word](https://french-game-beryl.vercel.app/sounds). Open **Try a tricky French spelling**, choose *œuf* and listen. Say the plural and try *œufs*. Then search for *adoptent* and select **ent**. The [larger dictionary](docs/FRENCH_SOUNDS.md#looking-up-another-word) includes 38,062 additional spellings. Words outside the voice catalog can use a device voice. Unknown spellings are marked as estimates.
-
-[Try both n letters in *pingüino*](https://french-game-beryl.vercel.app/sounds). Choose Spanish. Under the word, choose **Show the first n** and listen to *cinco*. Then choose **Show the second n** and listen to *noche*. The spelling stays the same. What changes about your tongue? Look up *nunca* and predict which **n** will feel more like *cinco*. The sound tips also work in Lina’s market message and in the installed app. [See how the guide works](docs/SPEECH.md#two-positions-in-the-same-word).
-
-[Pick up Lina’s order](https://french-game-beryl.vercel.app/sounds). Under **Lina’s order**, choose **Start order**. Listen or open **Read message**. Choose a picture, then listen for what changes. Lina only mentions one detail the second time. Try asking the seller for both details before opening **Show an example**.
-
-In French, listen to *Du maïs, mais sans sel, s’il te plaît.* Hover over or tap *maïs* and *mais*. How many vowels can you hear in each? In Spanish, compare the **ü** in *pingüino* with the **u** in *guitarra*. Open **What do the two dots do?** to try a different word. **Another order** changes the situation. The game keeps this out of your level and progress.
-
-[Ask for the ball](https://french-game-beryl.vercel.app/grow). Open **What do the ages mean?**, then **18 to 30 months**. Switch between **Noun** and **Noun and verb**. Tell Lina what you want. Open **Show request** to compare your reply with *Je veux le ballon.* or *Quiero la pelota.* Hear the line or inspect the verb. Use **Another picture** and try it again without the model. This leaves your progress unchanged.
-
-At 24 months, 35 of 193 French reports marked both *ballon* and *vouloir*. Twelve of those also marked *je*. In the Mexican Spanish sample, 51 of 126 marked both *pelota* and *querer*. These are [words marked separately](docs/GROWTH.md#which-words-appear-on-the-same-checklist). We wrote the game sentences. We also [corrected the description of an excluded French grammar sample](docs/GROWTH.md#how-much-grammar-can-the-same-age-include).
-
-[Take a sound walk](https://french-game-beryl.vercel.app/sounds/walk). In French, help Lina find her ball. Does **ll** in *ballon* sound like *ville* or *fille*? In Spanish, meet Lina by the river. Compare **x** in *Oaxaca*, *México* and *conexión*. The speaker plays the word. Tap the spelling to see all its sounds. **Match** chooses your answer. Open **Sound key** to try a different spelling, then return to the same turn.
-
-Say your own line before opening **Show a phrase**. At the end of the walk, try answering the message before you see the replies. Change the plan after you send it. What happens to your answer? There are [two different walks per language](docs/SOUND_WALKS.md). Language changes start a new walk. The story menu inside a walk remembers the current stop until you leave. Neither matching letters nor hearing a model changes your level.
-
-On [Letters & sounds](https://french-game-beryl.vercel.app/sounds), open *taxi* or *México*. Tap **x** and open **Compare x across words**. In French, play *dix* and *deux*. Then listen for **x** in *dix heures*. The numbers can change in a phrase.
-
-[Find the ball](https://french-game-beryl.vercel.app/). Choose **Try a phrase** just below the feedback. Ask where your ball is before you show the example. In French, listen for *mon ballon*. In Spanish, listen for *mi pelota*. Tap a word to see how its letters fit the sounds. **Next** still takes you to another picture. The phrase is optional.
-
-In the [Growth journal](https://french-game-beryl.vercel.app/grow), open **What do the ages mean?** and choose the glass of water. **18 to 30 months** shows the production marks for that word at three ages. Choose **Noun and verb** to count reports with both entries. In French, compare *l’eau* in the picture label with *eau* by itself below. Both have their own recordings. The counts describe groups of children. Your character follows a story and your own practice results stay separate.
-
-To compare two sounds, open the teddy bear in [the journal](https://french-game-beryl.vercel.app/grow). In French, choose **Try a phrase** and **Show an example**. Select *Regarde*, then **R**. Move the pointer over the other letters on your way to *bonjour*. Your selection should hold. Choose the last **e** to compare the silent ending in *chaise*. Choose it again to return to hover or keyboard previews. Enter and Space work too.
-
-Already playing an earlier version? Open it online to download the update. Finish your turn and close all LingoLift tabs and app windows. Reopen the game to use the new version. Keep your site data to retain progress and audio.
+Choose an activity level in [Practice](https://french-game-beryl.vercel.app/practice) and look at **Your next mix**. A player who misses three B1 sentence corrections and answers four B1 listening questions correctly across two units can try an A2 correction and a B2 listening question together. Select **Why this card?** to check what prompted each choice. **B1 only** keeps all eight cards at B1 for this round. Both options leave your setting alone.
 
 Using larger text? In [Practice](https://french-game-beryl.vercel.app/practice), look for all six level buttons. The four main destinations can move to two rows at the bottom of a narrow screen. In [Word recall](https://french-game-beryl.vercel.app/practice/recall), put the cursor inside a word and tap an accent key. **Check** moves below the answer when space is tight.
 
 Try a spelling correction with the text enlarged. Open [Which fountain?](https://french-game-beryl.vercel.app/spelling/meeting) in French. Try *Ou*, then revise it to *où* using the accent key. In Spanish, open [Asking questions](https://french-game-beryl.vercel.app/lessons?topic=questions) and try *Dónde* in the first gap. On a narrow screen **Check** should fit just below the answer.
 
-In [The Paper Bird](https://french-game-beryl.vercel.app/story/A1), tap *un* in *un oiseau*. Choose **Next**. Compare **oi** (two sounds) with **eau** (one sound). Tap **eau** and listen for it in *bateau*. In Spanish, find *un pájaro* and tap the **j**. Listen to *trabajo* and *gente*. The **g** of *gente* has the same sound in the model. To go back one word, use **Previous** or the left arrow key.
+Already playing an earlier version? Open it online to download the update. Finish your turn and close all LingoLift tabs and app windows. Reopen the game to use the new version. Keep your site data to retain progress and audio.
 
-Try a short exchange at [the pharmacy](https://french-game-beryl.vercel.app/meet/pharmacy) or [the market](https://french-game-beryl.vercel.app/meet/market_bag). **Listen** plays one possible reply. To say it to the other person, select the reply itself. On a small screen with larger text, the listening control can sit below the line it plays.
-
-Want to play with someone beside you? Open [Play together](https://french-game-beryl.vercel.app/stickers/together). Pick Sun and Moon. Sun asks about a sticker, then looks away. Moon checks a private picture and gives a clue. Hide the picture and pass the screen back. Try **How to check** before confirming where you put the sticker. You can ask again, change your mind or compare without guessing. The four pages end with a reminder of what you did together.
-
-Try [Lost & found](docs/PARTNERS.md) off screen. Use one station or market page each. Keep the first idea and the final choice separate. If you plan to observe a starting attempt, use one of those settings **before** showing the garden and save the other for a new partner.
-
-On [Letters & sounds](https://french-game-beryl.vercel.app/sounds), select French. Play *Sans sucre* and *Sans alcool*. Tap *Sans* in each one, then try **Word alone**. In *Trois heures et demie*, compare the last letter of *Trois* with the end of *heures*. The first s makes /z/, the second stays silent.
-
-Choose Spanish on the same page and look up *mediodía*. Try the two different i tiles. The first glides into o. The stressed í starts its own syllable. Try *hoy* and listen for the vowel at the end. The guide skips syllable breaks when the reading can vary, as in *cliente*.
-
-Open [Lina’s sticker book](https://french-game-beryl.vercel.app/stickers). Lina wants to copy your picture. Try naming just the bench, *le banc* or *la banca*, to hear a follow-up. Give a direction or select **Choose a phrase**. If a sticker lands in the wrong place, use **See your picture** and send a correction. Swap roles, ask about the item in your hand and use Lina’s clue to place it. **Text view** works on both pages. When you finish, open **How to ask** or compare the two positions.
-
-Choose an activity level in [Practice](https://french-game-beryl.vercel.app/practice) and look at **Your next mix**. A player who misses three B1 sentence corrections and answers four B1 listening questions correctly across two units can try an A2 correction and a B2 listening question together. Select **Why this card?** to check what prompted each choice. **B1 only** keeps all eight cards at B1 for this round. Both options leave your setting alone.
-
-To compare two ways to ask for a drink, choose French, find five things in the playroom and open **First words** at the bakery. In the last turn, try *De l’eau !* You can hear it alongside *Eau !* and select the letters that go with each sound. In Spanish, try *Yo quiero agua* at the end of **My turn** and listen for the extra word. Open [Look back in the journal](https://french-game-beryl.vercel.app/grow) after either scene. Try any covered turn with **Another way to say it**.
-
-To start with a conversation at any age, open [Lina’s picnic](https://french-game-beryl.vercel.app/picnic). Ask what time the bus leaves. In Spanish, try *En el mercado.* Wait for the question, then give a time. In French, try *À quatre heures.* Give the place when Lina asks. Both endings lead to another person who needs your help.
-
-To try a correction, send *Je t’attends à la bibliothèque à quatre heures.* After confirming, Sam asks whether to come at five. Try *Non, pas à cinq heures, à quatre heures !* In Spanish, try *Nos juntamos en el mercado a las cinco.* When Sam offers a ride, correct the pickup place with *En el mercado, no en la biblioteca.* An unrecognised message may be valid. Rephrasing and phrase help remain available.
-
-Try **Same last sound?** in [French Sounds](https://french-game-beryl.vercel.app/sounds). Play both words or choose **Show words**. Select *soleil* to see why the last two letters make one sound. In the fourth pair, listen to each example before reading its English translation. What tells you that the speaker goes to work in one sentence and works from home in the other?
-
-Curious about the ages? Open **What do the ages mean?** in the [growth journal](https://french-game-beryl.vercel.app/grow). Pick the ball, listen and select a word. Then compare the book with the apple. The bars show what caregivers reported at 12 months in the selected language. These are sample counts. You can explore all eight pictures without completing a match.
-
-Try the [growth journal](https://french-game-beryl.vercel.app/grow) to see how this character grows. In [Play in the park](https://french-game-beryl.vercel.app/grow/moves), start by reaching for the ball. Find five different objects in the playroom. Choose **Go outside** and start **First words**. Make four short replies to open **Two words together**. Use **Look back** in the journal to hear them again. As familiar words return, open **How familiar words grow** in the journal. Recall a line from the cue, reveal it and compare the sounds. Try water in Spanish, calling Mum in French or the ball and kite in either language.
+## More things to try
 
 1. Pick French or Spanish at the top of the screen. Find five objects in the playroom or choose a starting stage with the short check. Open **Review answers** to hear the corrections before deciding where to start.
 2. Open the map above the world title. Select a building to see who is there and what opens it. Visit familiar places, return home or try a delivery. Free practice stays open at every level.
@@ -155,6 +179,8 @@ The live-site check runs against the public address and verifies the revision in
 For the optional review, see [how to compare an independent translation with the answer list](docs/VALIDATION.md#vocabulary-review), [how to check Spanish word stress](docs/VALIDATION.md#listening-protocol) and [how to repeat the screen checks](README.md#verify-changes).
 
 ## Next
+
+Try the [compare and listen procedure](docs/LEARNING_EVIDENCE.md#how-to-try-the-comparison). Can a new listener find the right bag or take an order from the first message? Record which parts they understood before they asked a question. Check whether the wording came from the model separately.
 
 Ask a new partner where they understood they should go, then what changed after a question. Note the wording they heard and any help requested. Look for a usable message the scripted partner did not understand or a case where it confidently sent someone to the wrong place. Use fictional details only.
 

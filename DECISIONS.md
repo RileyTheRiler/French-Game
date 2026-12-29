@@ -665,3 +665,19 @@ The original French menu placed most activities below the tips, goals and recomm
 The list uses [one set of destinations](src/components/collectionActivities.js). French and English titles and descriptions both contribute to the local search. A title match comes before a match in the description. Accents still appear in the displayed French. A search can omit them. Changing course language and changing the menu labels remain separate decisions.
 
 Daily Mix already opened directly from Quick start while its card appeared locked. The other three affected routes were also reachable directly. Removed the menu’s XP check for Daily Mix, Roleplay, Pronunciation Coach and Professional Suite. None of these choices changes story access, a practice band or the existing collection’s saved data. A learner should be able to ask for pronunciation practice on the first visit.
+
+## 29 December 2026 · A sentence that fits on a phone
+
+The original tree placed all its leaves on one wide row. Centering that row inside a small scrolling box could put the subject beyond the left edge. The note about *de* depended on a hover target that never exposed the text. The heading had a contrast of 1.37 to 1.
+
+Keep all three original French sentences, their word order and the three branches of each diagram. Use nested lists. When the available space is narrow, place the branches one under another and connect them on the left. The purpose of a color is also written out. The note is permanent. Individual French words use the same [sound inspector](src/pronunciation/Words.jsx) as the rest of the collection.
+
+Offer a new situation immediately after each diagram. Cover the model, let the player speak or write, then give a spoken example and a question about the form. The game stores no draft in either profile. There is no automated correctness judgement. A player might express a perfectly clear message with different words or order. The [learning notes](docs/LEARNING_EVIDENCE.md#can-a-diagram-help-someone-say-something-new) distinguish communicating a message from reproducing a particular form.
+
+For both conversation menus, a staggered card wrapper and a second fade on the underlying button could leave choices transparent when they first accepted focus. Removed both fades on those lists. Leave animations that supply feedback during play alone.
+
+### First visits and later listening
+
+Players looking for a first game used to have to search a long list. Keep every destination, group the activities by purpose and lead with two choices. Someone can start with the child or go straight to a practical conversation.
+
+Keep the volunteer listening forms usable without a connection, scripts or an account. At 320 pixels, enlarged type with extra spacing overflowed the header. Let long words and codes wrap. Limit padding at phone widths. Keep recording identifiers and the blinded audio identical to the earlier forms.

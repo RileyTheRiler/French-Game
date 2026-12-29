@@ -18,7 +18,7 @@ French and Spanish have separate starting checks, worlds, practice histories and
 
 ### How to read this brief
 
-The original brief describes build **d1c42f1** from 28 December 2026. The [playable follow-up](#playable-follow-up--29-december-2026) covers changes through **42bf7e7**. Sections marked **Proposal** describe the larger game we would like to test. The age windows belong to the fiction. Published studies inform particular design choices. The app’s educational effect has yet to be measured with learners.
+The original brief describes build **d1c42f1** from 28 December 2026. The [playable follow-up](#playable-follow-up--29-december-2026) covers changes through **69bbf75**. Sections marked **Proposal** describe the larger game we would like to test. The age windows belong to the fiction. Published studies inform particular design choices. The app’s educational effect has yet to be measured with learners.
 
 ## A first visit
 
@@ -206,6 +206,8 @@ Lina wants to finish a photo album. You hear about a croissant and a baguette bu
 Luc’s library offers a different amount of support. Read along or listen, tap a word or phrase and set the page aside to answer one question. Come back to the line that supports the answer. For the train story, a delay changes the trip from two hours to three. Tell the person who is meeting you what changed.
 
 In the [original French collection](https://french-game-beryl.vercel.app/french), choose **Browse all 39 activities**. A player who remembers the name *La Dictée* can type *dictee*. Someone who remembers only the skill can try *listening*. Results draw on English and French names and descriptions. A new player can choose any listed activity. There is no need to earn points before trying a conversation or practising pronunciation.
+
+[Sentence Architects](https://french-game-beryl.vercel.app/lab/sentence-blueprint) starts with three French sentences. Listen to one. Pick out who did what and inspect individual words. **Try a new line** puts the diagram away. The speaker who usually avoids meat is offered salmon. A friend needs help finding a dog. A gift changes hands. Say or write a reply before comparing it with a spoken example. A voluntary hint and a chance to edit can help a player keep going. The game makes no judgement about the quality of an original sentence.
 
 The [listening forms](FRENCH_STORIES.md) ask different listeners to try opposite photo requests or alternate recordings. A separate follow-up asks them to handle a new shopping errand. That is a proposed transfer task. No learner study has established the effect of these stories.
 

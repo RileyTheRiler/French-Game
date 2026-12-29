@@ -1,5 +1,16 @@
 # Prioritized backlog
 
+## Read a tree and say something new · 29 December
+
+- [x] P0 · Make the whole French sentence visible at phone width and twice the usual text size. Keep its words in reading order and make the note about negation available on a touch screen.
+- [x] P0 · Remove the fading layers over the French conversation choices and check the moment those buttons first accept focus.
+- [x] P1 · Listen to each sentence, examine its words and try a different message with the example put away. Keep the draft out of profiles and automatic marking.
+- [x] P1 · Keep offline listening forms readable at double text size and reorganise the start guides without dropping any game links.
+- [x] P1 · Describe [a comparison](docs/LEARNING_EVIDENCE.md#how-to-try-the-comparison) of visual grouping with a linear list. Keep word knowledge, first understanding, clarification and accuracy of form separate.
+- [ ] P1 · Ask fluent listeners which words they actually hear in all six recordings. Pay attention to the weak vowels and the recipient pronoun.
+- [ ] P1 · Give learners a different object, meal or gift after a gap. Can another person act on the message? Report first understanding, help and any correction separately.
+- [ ] P2 · Try the trees on a touch screen with a screen reader. Ask whether the groups are clear before adding more sentences.
+
 ## Finding the original games · 29 December
 
 - [x] P0 · Fix the hard-to-read shop balance and weekday labels. Make every button visible as soon as it can receive focus.
