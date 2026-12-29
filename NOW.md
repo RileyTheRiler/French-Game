@@ -2,6 +2,10 @@
 
 [Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
 
+[Collect a book](https://french-game-beryl.vercel.app/book-exchange). Did Alex change the place or the time? Choose **Play solo** and write a short note to Noa, or choose **Play together** and pass a phone to a friend. Tell them where to go and when. They can ask for a detail they missed. Compare what they first understood with what changed after the question.
+
+**A route for two players.** Start at [the picnic](https://french-game-beryl.vercel.app/picnic) and find the kite. Leave the book errand for later. Give your partner the complete plan without showing them the messages. If you want to try without any destination choices, use [the two private pages](docs/EXCHANGE.md#can-a-new-partner-act-without-seeing-choices) before either player sees the in-game listener screen.
+
 [Watch the character grow](https://french-game-beryl.vercel.app). Under **Growing up**, choose **Preview all ages**. Move the slider from the first toy to the last kite. At the ball, listen to the family’s question. Later, ask for the ball and then ask where it went. Choose **Hide the words** before moving on. Can you say the next message from the situation alone? **Why this age?** shows how we chose the scene. **Back to now** returns to the current moment.
 
 [Find your red kite](https://french-game-beryl.vercel.app/picnic/kite). First, make a plan with Sam. Listen to his update and send Lina both details. What happens if you give her the original time and place? Choose **Try another change** to hear the other kind of update. To find out how Sam found the kite, start at [the picnic](https://french-game-beryl.vercel.app/picnic) and answer his follow-up.
@@ -146,7 +150,7 @@ For the optional review, see [how to compare an independent translation with the
 
 ## Next
 
-Follow one message into another part of town. Carry out the plan, find out why it changed and tell a friend where to meet. Let them act on both the first message and the correction.
+Ask a new partner where they understood they should go, then what changed after a question. Note the wording they heard and any help requested. Look for a usable message the scripted partner did not understand or a case where it confidently sent someone to the wrong place. Use fictional details only.
 
 Try [the garden listening forms](docs/GARDEN.md) before the game. After a delay use new objects and hiding places. Can a partner find the right object on the first try? Did they need help with the name or the place?
 

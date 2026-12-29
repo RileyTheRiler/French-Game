@@ -136,3 +136,11 @@ A [picnic decision](https://french-game-beryl.vercel.app/picnic) determines how 
 The player and Sam agree on a meeting. Then the market closes, it rains or Sam’s train changes time. His message can use “the same place” or “the same time” because the player knows the original plan. Lina missed that conversation. Repeating Sam word for word would leave her short of one detail. She needs a destination and a time.
 
 After the player replies, two calendar entries and a map make a misunderstanding visible. The player can change a detail. Where the friends meet determines whether they fly the kite in the garden or show it at the market. The next question for [a partner](KITE.md) is whether the learner can still convey the plan when neither the kite nor the town is present.
+
+## Could someone else collect the book?
+
+The player has already discovered why Lina needs more information than Sam. Now Alex leaves an update. The problem looks different, and the reader has to recognise the same responsibility. A friend is collecting the book and has heard neither message.
+
+For the speaker, “the same place” is clear. For a friend whose only message is *Mejor a las dos, en el mismo lugar*, it leaves out a destination. Try the whole plan. Once a listener has a destination, a short update can be enough. See where the listener would go, decide what to change and compare both attempts. In paired play, let a person decide what they actually heard. In solo play, Noa can recognise only some wordings.
+
+The book exchange has its own opening, including when you arrive from Practice. No picnic or kite completion is required. The short [partner check](EXCHANGE.md) deliberately removes the town’s destination choices. Use it with an unfamiliar plan after a delay if you want to find out whether the earlier story helped.

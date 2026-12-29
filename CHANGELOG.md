@@ -457,3 +457,10 @@
 - Ask for the same ball and later ask where it went. Cover the words, watch the movement and try a line from memory, then hear it and inspect the spelling. Keep the preview available offline in both languages.
 - Give the source and limits behind the early examples in **Why this age?**. Explain how changing responsibilities shaped later scenes. The first neighbourhood now reads **Early years** because it spans the toddler and preschool chapters.
 - Keep keyboard focus above the phone bar at large text sizes. Replace the action and its explanatory note together on every move.
+
+## 29 December 2026 · The book exchange
+
+- Collect a book for a friend. Find the change in Alex’s second message and relay the full plan to Noa or a real partner. Try again with a different change.
+- Turn the phone over to a partner without showing the clues. Say the message aloud or write a short note. Mark uncertain details and compare what changed before and after a clarification.
+- Revisit the picnic or kite with more ways to say where someone is waiting. A correction can use “at the same time” without repeating the hour when both people already know it.
+- The eight bookings in each language use two times and two places independently. All the story messages, questions and recordings work offline. The [partner kit](docs/EXCHANGE.md) also works on paper.

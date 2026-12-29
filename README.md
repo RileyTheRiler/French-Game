@@ -8,6 +8,8 @@ Read [the game concept](docs/CONCEPT.md) for a walk through the first day, the c
 
 ## Start playing
 
+- **[The book exchange](https://french-game-beryl.vercel.app/book-exchange)** starts with two short messages from Alex. Give the final plan to a friend in French or Spanish. Play solo with Noa or pass one screen between two people. Try [the listener’s blank page](docs/EXCHANGE.md) for a round without answer choices.
+
 - **[Preview all ages](https://french-game-beryl.vercel.app/)** under **Growing up**. Hear what the family says to a baby and how the character later asks for a toy, makes plans and gives a younger friend a turn. Move through all 21 moments, cover the words or tap one to see its sounds. [Why these ages?](docs/GROWTH.md#why-this-age)
 
 - **[The missing kite](https://french-game-beryl.vercel.app/picnic/kite)** follows Lina’s picnic. Agree on a meeting with Sam. Listen for the one detail that changes and pass the whole arrangement to Lina. Try [a different errand with a partner](docs/KITE.md) later.

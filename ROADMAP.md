@@ -1,5 +1,16 @@
 # Prioritized backlog
 
+## The book exchange · 29 December
+
+- [x] P0 · Give the listener a job they need another person’s information to do. Offer both a scripted listener and passing a screen without using a microphone.
+- [x] P0 · Cover both messages during every handover. Make uncertainty a valid answer. Keep the first choice, the correction and use of help visible separately.
+- [x] P0 · Exercise 120 written examples in both languages. Check names, timing, role-specific replies, changing one detail and refusing a conflicting plan. Reuse an earlier detail only if the listener has it.
+- [x] P1 · Provide an independent [listener page](docs/EXCHANGE.md) with space for an answer before and after a question and no answer choices.
+- [ ] P1 · Have volunteers try unfamiliar plans after the kite. Keep first answers separate from repairs and compare the recorded voices with fluent speakers’ readings.
+- [ ] P1 · Ask players what they wrote and where they thought Noa would go. With consent, turn misunderstood, fictional examples into tests. Review wrong confident interpretations first.
+- [ ] P1 · Check turn taking with screen-reader users and two people sharing one real phone. Include landscape, a keyboard and time to hide notes.
+- [ ] P2 · Compare connected and independent versions with equal practice opportunities. Check another communicative task before drawing broad conclusions.
+
 ## Preview all ages · 29 December
 
 - [x] P0 · Make the change in movement, independence and language visible from the start. Keep practice, story progress and both profiles independent of any preview.
@@ -16,7 +27,8 @@
 - [x] P0 · Preserve a detail that reached the listener. Clarify unfamiliar wording. Keep the input and the listener’s reply usable with a keyboard and 200% text.
 - [x] P1 · Check where the calendar sends each person after a change of place or time. Include a fresh offline visit and an upgrade with a picnic still in progress.
 - [ ] P1 · Compare the [first and revised plans](docs/KITE.md#can-people-hear-the-change) with fluent listeners in each language. Look for a misheard change, a lost detail or an unclear model.
-- [ ] P1 · Test an unfamiliar venue with a partner. Count how often the partner could act on the first message and how often an extra question resolved a mix-up.
+- [x] P1 · Prepare [a different errand](docs/EXCHANGE.md) for a partner.
+- [ ] P1 · Test that errand with willing partners. Count how often the partner could act on the first message and how often an extra question resolved a mix-up.
 - [ ] P2 · Observe whether new players can find a second visit in town and use an earlier choice to explain what happened. Compare with an independent opening before claiming a memory benefit.
 
 ## Hide and seek · 29 December

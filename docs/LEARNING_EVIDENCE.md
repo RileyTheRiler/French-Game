@@ -129,3 +129,11 @@ The following study is proposed. No participants have been recruited, and the ga
 5. **Compare like with like.** Report denominators, raw counts, uncertainty intervals, attrition and results by language and starting range. Account for repeated learners and items. Report unsupported and null findings as well as improvements. A gain limited to familiar questions or engagement would leave the transfer claim unsupported. If the task disadvantages a group, revise the design and test it again.
 
 Any future research with people needs appropriate consent, privacy safeguards and a deletion policy, with particular care around recordings. The software tests in [TEST_REPORT.md](../TEST_REPORT.md) can establish that a button, language switch or reminder behaves as specified. They cannot answer the research question.
+
+### What if the activity suggests the answer?
+
+In [the book exchange](EXCHANGE.md), one person has both messages and the other has neither. Asking for a missing time has an immediate purpose. The studies of clarification and role play above describe mechanisms we can borrow from. Their results do not validate these particular scenes or our interpretation of a French or Spanish note.
+
+A player can recognise a time on a list more easily than they can produce it without choices. A partner can also guess. Keep the game for practice. In a separate check the listener writes their own understanding, without the book game’s suggestions. Record that first answer before the listener asks a question. A correct change after that question demonstrates a successful exchange on that occasion. More time, another hearing or the chance to notice a mistake can all help. Separate spoken and written trials, note any support and keep the person who sees the key out of the exchange.
+
+A check after the kite changes the object, times and places but keeps the structure. It tests reuse in a similar situation. Check for prior exposure to the new scenario, especially if players have explored the whole town. Test again with a different task before generalising. The [protocol](EXCHANGE.md#a-short-follow-up) explains how to compare versions, report missing observations and avoid collecting personal details.

@@ -212,3 +212,9 @@ These activities use the original French collection. The [listening forms](FRENC
 Imagine revisiting the same garden at different ages. As a baby you point. Mum supplies a word and a place. Soon you can name the toy yourself. When it disappears, call to her. Later ask a whole question. In the meantime you can always take the other family role to try a longer reply. The [word comparisons](GROWTH.md#there-or-where) let you see how early vocabulary varies even within one language.
 
 Now hide the teddy bear for Lina. It is under the bench, but you tell her it’s on the bench. She goes there. No bear. Her reply is a chance to fix the misunderstanding. The [garden exercise](GARDEN.md) asks a practical question about the result. Could someone who has never seen this illustration follow your directions in another room?
+
+### A book for a friend
+
+Alex has your book. The afternoon meeting changes. You cannot go, so Noa offers to collect it. You heard *la même heure* or *la misma hora*. Noa didn’t get the first message. Can you give enough information for the collection? A friend can play Noa’s part with the same screen. Try a short note first and then clarify by speaking.
+
+The [book exchange](EXCHANGE.md) is a playable response to the critique’s request for a later, unfamiliar errand. It also has a stand-alone opening. A player can try it immediately. To test what carries over from the kite, keep the book task unseen until the follow-up and let the listener write their answer before seeing any choices. The scene gives us a testable question. We have yet to observe that transfer with learners.
