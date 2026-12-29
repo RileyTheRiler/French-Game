@@ -47,20 +47,27 @@ function WordNotes({ word, entries, examples, add, lang }) {
     </>;
 }
 
-function ReadingText({text,lang,inspect,stateOf}) {
+function ReadingText({text,lang,inspect,stateOf,cover}) {
     const paper=useRef(null);
     useLayoutEffect(()=>{
         const current=paper.current;
         function select(event) {
             const word=event.target.dataset?.pronounce;
-            if (word) inspect(word);
+            if (!word) return;
+            inspect(word);
+            if (event.type==='lingolift:cover-word') {
+                stopExample();
+                cover(true);
+            }
         }
-        // Arrow navigation and hover in the sound panel use the same event.
-        // No click handler competes with the panel for the word.
-        current.addEventListener('lingolift:inspect',select);
-        return ()=>current.removeEventListener('lingolift:inspect',select);
-    },[inspect]);
-    return <div ref={paper} className="rp-lines" data-passage="">
+        current.addEventListener('lingolift:select-word',select);
+        current.addEventListener('lingolift:cover-word',select);
+        return ()=>{
+            current.removeEventListener('lingolift:select-word',select);
+            current.removeEventListener('lingolift:cover-word',select);
+        };
+    },[inspect,cover]);
+    return <div ref={paper} className="rp-lines" data-passage="" data-word-recall="">
         <Words lang={lang} includeWord={readable} wordState={stateOf}>{text}</Words>
     </div>;
 }
@@ -116,8 +123,8 @@ export default function Paper({ pages, index, sample, lang, collection, examples
                 <p>{gap.count>1?`The same word fills all ${gap.count} gaps.`:'Which word fits here?'} Try it aloud first.</p>
                 <div className="rp-lines" lang={lang} data-covered="">{gap.text}</div>
             </> : <>
-                <p className="rp-note">Tap or hover over a word. With a keyboard, use Tab, the arrow keys and Enter.</p>
-                <ReadingText text={text} lang={lang} inspect={choose} stateOf={stateOf}/>
+                <p className="rp-note">Hover to see how a word sounds. Tap or press Enter to select it. Use the arrow keys to move between words.</p>
+                <ReadingText text={text} lang={lang} inspect={choose} stateOf={stateOf} cover={cover}/>
                 {collection && <p className="rp-key">
                     <span data-word-state="learning">In review</span>
                     <span data-word-state="known">Review level 5+</span>

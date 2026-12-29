@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { AudioLines, ArrowLeft, ArrowRight, X } from 'lucide-react';
+import { AudioLines, ArrowLeft, ArrowRight, EyeOff, X } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import SoundPanel from './SoundPanel';
 import { wordPattern } from './analyze';
@@ -36,6 +36,13 @@ function Popover({ entry, close, hold, leave, move }) {
     const box = useRef(null);
     const { target, word, lang, next, pinned } = entry;
     const line = neighbours(target);
+    const recall=Boolean(target.closest('[data-word-recall]'));
+    useLayoutEffect(()=>{
+        if (!pinned || !recall) return;
+        // Moving the pointer across a line previews sounds. Only a
+        // deliberate selection changes the word chosen for practice.
+        target.dispatchEvent(new Event('lingolift:select-word',{bubbles:true}));
+    },[target,pinned,recall]);
     useLayoutEffect(() => {
         // Next and Previous reuse this dialog. Start at the spelling and IPA
         // even when the reader scrolled to reach the word controls.
@@ -99,6 +106,12 @@ function Popover({ entry, close, hold, leave, move }) {
         <SoundPanel key={word + lang + next + target.dataset.reading} word={word} lang={lang} next={next}
             phrase={target.dataset.reading} gloss={target.dataset.gloss}
             offlineOnly={Boolean(target.closest('[data-private-reading]'))} />
+        {recall && pinned && <button type="button" className="sound-recall" onClick={()=>{
+            close();
+            target.dispatchEvent(new Event('lingolift:cover-word',{bubbles:true}));
+        }}>
+            <EyeOff size={18}/> Cover in the text
+        </button>}
         {line && <div className="sound-navigate">
             <button type="button" aria-label="Previous word" aria-keyshortcuts="ArrowLeft"
                 disabled={line.index===0} onClick={()=>move(-1)}><ArrowLeft size={17}/> Previous</button>

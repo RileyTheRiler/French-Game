@@ -122,3 +122,11 @@ button.sound-word { scroll-margin-block-start:14px }
 .sound-panel .sound-swap:hover { background:#e0f0eb }
 .sound-swap .sound-sample { color:#273e3b; font-size:1rem; font-weight:620 }
 .sound-sample b { font-weight:850; padding:0 .04em; color:#62290b; background:#fcdf9f; border-bottom:2px solid #ac500f }
+
+.sound-popover .sound-recall {
+    display:flex; justify-content:center; align-items:center; gap:7px; width:100%; min-height:44px;
+    padding:9px 12px; margin-top:11px; border-radius:12px; background:#176350; color:white;
+    font-weight:750; line-height:1.4; overflow-wrap:anywhere;
+}
+.sound-popover .sound-recall:hover { background:#124c40 }
+.sound-popover .sound-recall svg { flex:none }

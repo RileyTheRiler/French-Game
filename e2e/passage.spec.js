@@ -109,3 +109,47 @@ test('a narrow phone can read, cover, type accented letters at the cursor and co
     await expect(page.locator('.rp-result')).toContainText('That’s the word on the page.');
     await audit(page);
 });
+
+test('previewing a word leaves your chosen word alone until you pin it',async({page})=>{
+    await page.goto('/sounds/read');
+    await page.locator('textarea').fill('Ferme la fenêtre. La fenêtre est ouverte.');
+    await button(page,'Read my text').click();
+    const list=page.locator('.rp-side select');
+    await list.selectOption('ouverte');
+    const word=page.locator('.rp-lines [data-pronounce="fenêtre"]').first();
+    const panel=page.getByRole('dialog',{name:'Pronunciation of fenêtre'});
+    await word.hover();
+    await expect(panel).toBeVisible();
+    await expect(list).toHaveValue('ouverte');
+    await word.click();
+    await expect(list).toHaveValue('fenêtre');
+    await button(panel,'Cover in the text').click();
+    await expect(panel).toHaveCount(0);
+    await expect(page.locator('.rp-lines')).toHaveText('Ferme la ____. La ____ est ouverte.');
+    await expect(page.locator('.rp-reader')).not.toContainText('fenêtre');
+    await button(page,'Reveal word').click();
+    await expect(page.locator('.rp-answer')).toHaveText('fenêtre');
+});
+
+test('cover a word from its sound card on a phone, then try another after going back',async({browser,baseURL})=>{
+    const page=await browser.newPage({baseURL,hasTouch:true,viewport:{width:340,height:694},reducedMotion:'reduce'});
+    try {
+        await page.goto('/sounds/read');
+        await page.getByLabel('Learning language').selectOption('es');
+        const field=page.locator('.rp-reader textarea');
+        await field.fill('Una piñata para ti. Otra piñata para mí.');
+        await button(page,'Read my text').tap();
+        await page.locator('.rp-lines button').first().tap();
+        await button(page,'Next word').tap();
+        await button(page,'Cover in the text').tap();
+        await expect(page.locator('.rp-lines')).toHaveText('Una ____ para ti. Otra ____ para mí.');
+        await button(page,'Reveal word').tap();
+        await expect(page.locator('.rp-answer')).toHaveText('piñata');
+        await button(page,'Back to the page').tap();
+        await page.locator('.rp-lines button').last().tap();
+        await button(page,'Cover in the text').tap();
+        await expect(page.locator('.rp-lines')).toHaveText('Una piñata para ti. Otra piñata para ____.');
+        await expect(page.getByRole('heading',{name:'Read around the gap'})).toBeFocused();
+        expect(await page.pageErrors()).toEqual([]);
+    } finally { await page.close(); }
+});
