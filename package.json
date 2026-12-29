@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "check:french": "node scripts/check-french.mjs",
+    "dictionary:french": "node scripts/french-lookup.mjs",
     "check:spanish": "node scripts/check-spanish.mjs",
     "check:positions": "node scripts/check-spanish-positions.mjs",
     "review:voices": "node scripts/listening-review.mjs",

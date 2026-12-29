@@ -35,7 +35,7 @@ export function soundTip(sound,variant) {
     return sounds[sound] ?? 'Listen to the word and compare this sound with its neighbours.';
 }
 
-export function analyzeWord(input, lang, next, phrase) {
+export function analyzeWord(input, lang, next, phrase, extraFrench) {
     const word = input.normalize('NFC').match(wordPattern)?.[0];
     if (!word || word.length > 80) return null;
     const parts = [];
@@ -51,7 +51,7 @@ export function analyzeWord(input, lang, next, phrase) {
             offset += piece.length;
             continue;
         }
-        const reading = lang === 'es' ? spanish(lower) : french(lower, segments[i-2]?.toLowerCase(), segments[i+2]?.toLowerCase());
+        const reading = lang === 'es' ? spanish(lower) : french(lower, segments[i-2]?.toLowerCase(), segments[i+2]?.toLowerCase(),extraFrench);
         if (source !== 'French word form') source = reading.source;
         approximate ||= Boolean(reading.approximate);
         for (const part of reading.parts) {

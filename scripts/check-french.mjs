@@ -41,12 +41,12 @@ function groupVowels(ipa) {
         .replace(/ɑ(?!\p{M})/gu,'a').replace(/[øœ](?!\p{M})/gu,'U');
 }
 
-export function compareFrench(lines,reference) {
+export function compareFrench(lines,reference,extraFrench) {
     const forms=new Set(lines.flatMap(line=>line.toLowerCase().normalize('NFC').match(wordPattern)??[]));
     const counts={forms:forms.size,exact:0,vowelReview:0,otherReview:0,unlisted:0};
     const review=[];
     for(const word of [...forms].sort()) {
-        const {ipa}=analyzeWord(word,'fr');
+        const {ipa}=analyzeWord(word,'fr',undefined,undefined,extraFrench);
         const readings=[...(reference.get(spelling(word))??[])];
         if(!readings.length) {
             counts.unlisted++;
@@ -63,16 +63,26 @@ export function compareFrench(lines,reference) {
 }
 
 if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
-    const [, , file, mode]=process.argv;
-    if(!file || file.startsWith('--') || (mode && mode!=='--details')) {
-        console.error('Usage: npm run check:french -- path/to/Lexique383.txt [--details]');
+    const [, , file,...options]=process.argv;
+    if(!file || file.startsWith('--') || options.some(flag=>!['--details','--lookup'].includes(flag))) {
+        console.error('Usage: npm run check:french -- path/to/Lexique383.txt [--lookup] [--details]');
         process.exitCode=1;
     } else {
-        const catalog=JSON.parse(readFileSync(new URL('../src/learning/data/fr-speech.json',import.meta.url)));
-        const report=compareFrench(Object.keys(catalog.clips),loadLexique(readFileSync(file)));
+        const reference=loadLexique(readFileSync(file));
+        const extra=options.includes('--lookup') ?
+            JSON.parse(readFileSync(new URL('../src/pronunciation/fr-lookup.json',import.meta.url))) : undefined;
+        const entries=extra ?? JSON.parse(readFileSync(new URL('../src/learning/data/fr-speech.json',import.meta.url))).clips;
+        const words=Object.keys(entries);
+        const report=compareFrench(words,reference,extra);
         console.log('Lexique 3.83 · isolated forms · editorial checks only');
-        console.table(report.counts);
-        if(mode==='--details') {
+        if (extra) {
+            const baseline=compareFrench(words,reference);
+            const before=new Set(baseline.review.map(row=>row.word));
+            const lost=report.review.filter(row=>!before.has(row.word));
+            console.table({estimates:baseline.counts,lookup:report.counts});
+            console.log('Earlier exact matches to review',lost.length);
+        } else console.table(report.counts);
+        if(options.includes('--details')) {
             console.log('review\tword\tinspector\treference');
             for(const row of report.review) console.log([row.issue,row.word,row.ipa,row.readings.join(' | ')].join('\t'));
         }

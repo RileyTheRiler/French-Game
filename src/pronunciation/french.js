@@ -113,7 +113,7 @@ const preferred = {
 
 // Minimise rare correspondences, then the number of letter groups. Never
 // invent a forced alignment if a spelling has no path to its dictionary IPA.
-function align(word, ipa) {
+export function align(word, ipa) {
     const memo = new Map();
     function solve(i, j) {
         if (i === word.length) return j === ipa.length ? { cost: 0, parts: [] } : null;
@@ -228,7 +228,7 @@ const specialSpellings = {
     end: [['e','ɛ'],['n','n'],['d','d']]
 };
 
-export function french(word, before, after) {
+export function french(word, before, after, extra) {
     // Standalone clothing sizes are the letter names. The same letters
     // before an apostrophe are consonants, as in l’ami, m’aide and s’il.
     if (!before && !after && /^[lms]$/.test(word)) {
@@ -246,6 +246,12 @@ export function french(word, before, after) {
     const override = compound || preferredForm;
     const ipa = (override || variants[0])?.replaceAll('ʼ', '');
     const parts = ipa && word.length <= 50 ? align(word, ipa) : null;
+    // A learner can look up a word outside the course. Consult the
+    // optional larger list only after overrides and core entries.
+    if (!parts && extra && Object.hasOwn(extra,word) && typeof extra[word]==='string' && word.length<=32) {
+        const extended=align(word,extra[word]);
+        if (extended) return {parts:extended,source:'French dictionary'};
+    }
     if (!parts) return { parts: estimate(word), source: 'Spelling estimate', approximate: true };
     return { parts, source: override ? 'French word form' : 'French dictionary', variants: compound || invalidVariants.has(word) ? [] : variants.filter(v => v !== ipa) };
 }
