@@ -311,3 +311,44 @@ export function liaison(word, next, parts) {
     }
     return { sound, next };
 }
+
+// The inspector already shows the current reading and explains any link
+// to the next word. Give a reason to try the other endings. In a compound
+// these readings apply to the component, not the whole number.
+function endingExamples(form) {
+    if (form==='six' || form==='dix') {
+        const stem=form==='six'?'si':'di';
+        return [
+            [stem+'s','When counting, say /'+stem+'s/.'],
+            [stem+'z','Before a vowel sound, the x can link as /z/, giving /'+stem+'z/.'],
+            [stem,'Before a consonant, the x can fall silent, giving /'+stem+'/.']
+        ];
+    }
+    if (form==='neuf') return [
+        ['nœf','When counting, say /nœf/ with a final f sound.'],
+        ['nœv','When giving the hour or an age in years, the f can link as /v/, giving /nœv/.']
+    ];
+    if (form==='huit') return [
+        ['ɥit','When counting, say /ɥit/ with a final t sound.'],
+        ['ɥi','Before a consonant, the t can fall silent, giving /ɥi/.']
+    ];
+    if (form==='tout') return [
+        ['tu','On its own, say /tu/ with a silent final t.'],
+        ['tut','The final t can link to a following vowel sound, giving /tut/.']
+    ];
+    if (form==='plus') return [
+        ['ply','In a negative expression meaning “no longer”, you often hear /ply/.'],
+        ['plys','At the end of a request for more, you may hear /plys/.'],
+        ['plyz','Before an adjective starting with a vowel sound, the s can link as /z/, giving /plyz/.']
+    ];
+}
+
+export function alternativeReadings(form,base,variants,shown) {
+    const examples=endingExamples(form);
+    if (examples) return examples.filter(([ipa])=>ipa!==shown).map(([,tip])=>tip).join(' ');
+    const other=new Set([base,...variants]);
+    other.delete(shown);
+    if (!other.size) return '';
+    const list=Array.from(other,ipa=>'/'+ipa+'/').join(', ');
+    return other.size===1?'Another reading in context is '+list+'.':'Other readings in context include '+list+'.';
+}

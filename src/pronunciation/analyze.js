@@ -1,4 +1,4 @@
-import { french, liaison } from './french.js';
+import { french, liaison, alternativeReadings } from './french.js';
 import { spanish } from './spanish.js';
 import { variantTips } from './spanishPosition.js';
 import { formatIPA } from './ipa.js';
@@ -42,6 +42,7 @@ export function analyzeWord(input, lang, next, phrase, extraFrench) {
     const notes = [];
     const segments = word.split(/([’'‐‑-])/u);
     let source, vowels;
+    let finalReading;
     let approximate = false;
     let offset = 0;
     for (const [i, piece] of segments.entries()) {
@@ -93,12 +94,20 @@ export function analyzeWord(input, lang, next, phrase, extraFrench) {
         }
         else if (lang==='fr' && lower==='svp') notes.push('Here we spell the letters aloud. To say “please”, use s’il vous plaît.');
         else if (lang==='fr' && /^(gps|sms|tgv|vtt|lgv)$/.test(lower)) notes.push('Here each letter has its French name.');
-        else if (lang === 'fr' && lower === 'plus') notes.push('Plus may also be /plys/ or /plyz/ depending on meaning and the next sound.');
         else if (lang==='fr' && /^mails?$/.test(lower) && segments.length===1) {
             notes.push('For email, you may hear /mel/. The reading /maj/ can mean a promenade.');
         }
-        else if (reading.variants?.length && !['chat', 'un', 'convient', 'fait', 'suis'].includes(lower)) {
-            notes.push('Other readings in context include ' + reading.variants.map(v => '/' + v + '/').join(', ') + '.');
+        else if (lang==='fr' && reading.variants?.length &&
+            !['chat', 'un', 'convient', 'fait', 'suis', 'est'].includes(lower)) {
+            // A following word can change the last component, even in
+            // quatre-vingt-dix. Wait until its letters have their final sounds.
+            const base=formatIPA(reading.parts);
+            if (i===segments.length-1) {
+                finalReading={form:lower,base,variants:reading.variants,start:parts.length-reading.parts.length};
+            } else {
+                const tip=alternativeReadings(lower,base,reading.variants,base);
+                if (tip) notes.push(tip);
+            }
         }
     }
     if (lang === 'fr') {
@@ -139,6 +148,12 @@ export function analyzeWord(input, lang, next, phrase, extraFrench) {
         ending.sounds=[];
     }
     const link = lang === 'fr' && liaison(word, next, parts);
+    if (finalReading) {
+        const {form,base,variants,start}=finalReading;
+        const shown=formatIPA(parts.slice(start));
+        const tip=alternativeReadings(form,base,variants,shown);
+        if (tip) notes.push(tip);
+    }
     if (lang === 'es') {
         if (/gü[ei]/iu.test(word)) {
             notes.push('The two dots (diéresis) make the ü audible. Glide from /g/ through /w/ into the next vowel.');
