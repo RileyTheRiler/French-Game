@@ -75,13 +75,6 @@
 .rp-reader [role=alert],.rp-reader [role=status]:not(.rp-note) { color:#883d23; font-weight:680 }
 .rp-reader [role=status]:empty { display:none }
 .rp-reader .rp-result [role=status] { color:var(--ll-teal) }
-.rp-reader .ll-accents[data-language] { display:flex; flex-wrap:wrap; gap:6px; margin:0 }
-.rp-reader .ll-accents button {
-    display:inline-grid; place-items:center; background:white; font-size:1.1rem; font-weight:760;
-    flex:0 0 auto; width:auto; min-width:40px; max-width:100%; height:auto; min-height:44px;
-    border-radius:11px; padding:5px 9px; border:1px solid #8aa79b;
-}
-.rp-reader .ll-accents button:hover { background:#fff2d6 }
 .rp-modal { width:min(470px,94vw); max-height:90dvh; overflow-y:auto; margin:auto; border-radius:24px; color:var(--ll-ink) }
 .rp-modal::backdrop { background:#102b25a6 }
 .rp-modal form { gap:14px; padding:20px; border:0 }

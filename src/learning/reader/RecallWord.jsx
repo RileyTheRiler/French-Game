@@ -55,7 +55,7 @@ export default function RecallWord({ word, lang, local, finish }) {
                     <input lang={lang} ref={input} spellCheck="false" autoComplete="off" autoCorrect="off"
                         value={draft} onChange={event=>edit(event.target.value)}/>
                 </label>
-                <AccentKeys lang={lang} insert={insert}/>
+                <AccentKeys spaced lang={lang} insert={insert}/>
                 <p role="status">{hints[result]}</p>
                 <div className="rp-actions">
                     <button type="submit" className="ll-btn">Check word</button>
