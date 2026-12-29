@@ -7,6 +7,7 @@ import { stopExample } from '../courseAudio';
 import { reveal } from '../world/playroomView';
 import { begin, next } from './meeting';
 import { planLine, changeKey } from './lines';
+import CorrectionPractice from '../picnic/CorrectionPractice';
 import TownTrip from './TownTrip';
 import { Compose, Note, Questions } from './Messages';
 import './kite.css';
@@ -35,6 +36,7 @@ function Finish({state,again}) {
                     'The time changed. They kept the same place.'}</p>
             </details>
         </div>
+        <CorrectionPractice target={state.answer} change={state.change} old={state.plan[state.change]}/>
         <div className="kt-actions">
             <button type="button" className="ll-btn" onClick={again}><RefreshCcw size={18}/>Try another change</button>
             <Link to="/book-exchange" className="ll-link"><BookOpen size={18}/> Try the book exchange</Link>

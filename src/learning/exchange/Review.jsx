@@ -4,6 +4,7 @@ import { useLearner } from '../useLearner';
 import { Line, Listen } from '../Elements';
 import { appointment, details, hours, places } from './lines';
 import { matches, outcome } from './round';
+import CorrectionPractice from '../picnic/CorrectionPractice';
 import { Message } from './Prompt';
 
 function Route({title,plan,goal}) {
@@ -65,6 +66,7 @@ export default function Review({state,again}){
             <p>{card.change==='place'?'Keep the original time. Only the place changed.':
                 'Keep the original place. Only the time changed.'}</p>
         </details>
+        <CorrectionPractice target={target} change={card.change} old={card.original[card.change]}/>
         <details className="bs-replay">
             <summary>How we played</summary>
             <p>{mode==='pair'?'One screen, two people':'Local character'} · {methods.map(m=>m==='aloud'?'spoken':'written').join(' then ')}</p>

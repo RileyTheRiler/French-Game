@@ -5,6 +5,7 @@ import { useLearner } from '../useLearner';
 import { Line, Listen } from '../Elements';
 import Resident from '../town/Resident';
 import { lines } from './lines';
+import CorrectionPractice from './CorrectionPractice';
 import { slots } from './plans';
 
 export function Speech({id,english,who}) {
@@ -155,6 +156,7 @@ export function Debrief({plan,english,act}) {
                     <Line>{lines[lang].market[0]}</Line></p>
             </details>
         </div>
+        <CorrectionPractice target={plan} change={slots[plan.place].needed} old={plan.place==='library'?'five':'library'}/>
         <Link className="ll-btn" to="/picnic/kite">Sam found your kite <ArrowRight size={17}/></Link>
         <button type="button" className="ll-btn secondary" onClick={()=>act({type:'again'})}>
             <RotateCcw size={17}/> Try the other plan</button>
