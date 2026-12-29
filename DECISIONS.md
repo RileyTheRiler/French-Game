@@ -527,3 +527,11 @@ The same written mark can serve two purposes across languages. In these French w
 ### A tap can become a mouse event
 
 WebKit sometimes reports a mouse move at the last tap position after a page changes. If a new word occupies that space, the learner gets an unexpected panel. Check whether any input can hover before previewing a word or a letter group. On a device with both kinds of input, remember where the touch ended. Ignore the mouse move at that position and clear the guard as soon as the coordinates change. Tapping and keyboard selection continue to work. A delay could block a real mouse movement, and a longer test timeout cannot move the panel out of the way.
+
+## 2026-12-29 · Keep the phoneme and show what changes in the mouth
+
+The two **n** letters in *pingüino* have the same phoneme. The first usually moves towards the place of the next consonant. Show the same /n/ on both tiles. When the learner picks a position, explain the mouth movement and show one possible pronunciation in brackets. Keep syllable breaks, spelling, stress, search and broad transcription independent of these cues. The [phonetic references](docs/SPEECH.md#two-positions-in-the-same-word) cover isolated words. We make no inference about a learner’s production.
+
+For a selected consonant, match both its phoneme and its variant. If the example has two possible positions, highlight the one that fits. Keep fewer examples when the alternative would be a mismatch. Offer the direct switch only when the same letter occurs exactly twice with the same phoneme and contrasting tips. A learner can still inspect any tile in any other word. Keep the switch above the changing explanation so it stays under the pointer or finger.
+
+The reference check compares an entire aligned word and reports the transcription at the selected position. We count unmarked dental contact, unaligned forms and unavailable entries separately. A difference may reflect transcription detail or actual variation. We need listeners to check intelligibility and independent learners to test the value of the cue.

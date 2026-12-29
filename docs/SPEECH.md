@@ -4,7 +4,7 @@
 
 The offline app includes the eight first-word prompts, 24 listening passages and 48 short speaking models per language. Together the starter packs are about 2.7 MB. The sticker book and **Try a phrase** include their lines, individual words and linked examples. [The build](../scripts/starter-speech.mjs) extracts the MP3s for those lines into the same paths used by topic downloads. These activities share clips. The 157 additional files total 670,283 bytes. Each language gained ten more starter files for [requests in the journal](GROWTH.md#which-words-appear-on-the-same-checklist). Seven are new recordings and three reuse recordings already in the complete catalog. The picture examples and isolated nouns added 54 files and 208,189 bytes. A tap on *eau* in the journal plays the noun alone. The playroom’s original *l’eau* still includes the article.
 
-The starter download also includes [Lina’s order](NARRATIVE.md#one-change-at-the-market), [the four sound walks](SOUND_WALKS.md) and 248 comparison entries from [the example lists](../src/learning/data/patterns.js), counting each language separately. Nineteen examples share an existing slice, including *quiero* in a request. One additional pack holds 355 primary and 23 alternate recordings. These include the other 229 examples, walk and market dialogue, individual words and linked readings. The Spanish question about the next train already belongs to the first listening pack. The new comparison pack uses 1,417,358 bytes for audio and 22,255 bytes for the index, across two downloads. Keys include the original pack digest and clip boundaries. The [checks](../src/learning/comparisonAudio.test.js) compare each recording to the source files and exercise fallback to an existing language download. Other clips are cached when played.
+The starter download also includes [Lina’s order](NARRATIVE.md#one-change-at-the-market), [the four sound walks](SOUND_WALKS.md) and 260 comparison entries from [the example lists](../src/learning/data/patterns.js), counting each language separately. Nineteen examples share an existing slice, including *quiero* in a request. One additional pack holds 367 primary and 23 alternate recordings. These include the other 241 examples, walk and market dialogue, individual words and linked readings. The Spanish question about the next train already belongs to the first listening pack. The new comparison pack uses 1,460,198 bytes for audio and 22,975 bytes for the index, across two downloads. Keys include the original pack digest and clip boundaries. The [checks](../src/learning/comparisonAudio.test.js) compare each recording to the source files and exercise fallback to an existing language download. Other clips are cached when played.
 
 Try *Regarde* in the playroom’s teddy bear example. Choose the first **R** for *bonjour*, then the final **e** for the silent ending of *chaise*. In Spanish, choose **M** in *Mira* to hear the same sound inside *llamar*. The comparison buttons play a word. The symbols above them show the individual sounds. Some words have **Second voice**. The French *ton* example plays alone. The Spanish *una* example has a lead-in, *La palabra es una.* These are model readings, and another speaker may sound different.
 
@@ -118,6 +118,39 @@ npm run check:spanish -- "$reference/package/lib/es_MX.js" --details
 The check uses words in the course speech catalog. It flags missing entries separately and compares broad transcriptions after simplifying some phonetic variants. A second check compares which vowel is stressed when both sources explicitly mark one primary stress and have the same vowel sequence. It cannot infer an unmarked stress, evaluate speech in context or tell which variety sounds more natural.
 
 For example, *invitar* can have an m-like nasal before the sound written v. The panel groups this as the phoneme /n/. An s can sound voiced in *desde*. The inspector also shows two stresses in *prácticamente* where this list marks one. Inspect variants and listen to the actual model before making a change. The [listening protocol](VALIDATION.md) covers separate checks by proficient listeners.
+
+## Two positions in the same word
+
+Select Spanish in [Letters & sounds](https://french-game-beryl.vercel.app/sounds). On *pingüino*, choose **Show the first n**. Say *cinco*, then *pingüino*. Feel the back of your tongue rise before the following consonant. Choose **Show the second n**. Try *noche* and *pingüino* again. This time the front of your tongue can touch the ridge behind your teeth. In *nunca*, which one will come first? Test your prediction before opening each tip.
+
+The two **n** letters both represent /n/. Slashes mark a phoneme. Brackets show one possible way to make it in this position. The model works within a single word said after a pause. Surrounding words, speaking rate and accent can change the result. A final **d** can become especially weak or disappear. Listen to the whole word in a sentence too.
+
+| Where to look | One possible sound | Try it |
+| --- | --- | --- |
+| **n** before /k/, /g/ or /x/ | [ŋ] | *cinco*, *tengo*, *naranja* |
+| **n** before /b/, /p/ or /m/ | [m] | *enviar* has /b/ written with **v** |
+| **n** before /f/ | [ɱ] | *confirmar*, *confianza* |
+| **n** before /t/ or /d/ | [n̪] | *antes*, *tienda* |
+| /b/, /d/ or /g/ after a vowel | [β], [ð] or [ɣ] | *bebé*, *dado*, *agua* |
+
+The letters **b** and **v** can both represent /b/. The second consonant in *beber* and *vivir* can have a less complete lip closure than the first. The guide also allows a more open production of /b d g/ after other sounds except nasals. It keeps the stop for /d/ after /l/ as in *caldo*. We use the conventional short transcription [β ð ɣ] for a range of constrictions. A learner can say these sounds without producing strong friction.
+
+See Joseph V. Casillas’s [nasal place table](https://github.com/jvcasillas/fonetica_fi_f2015/blob/3e56b7825df9d5d3c27a1aea883a03a039b5b88f/slides/11_nasales_laterales/index.Rmd#L281-L290) and [stop and open variants](https://github.com/jvcasillas/fonetica_fi_f2015/blob/3e56b7825df9d5d3c27a1aea883a03a039b5b88f/slides/09_obstruyentes_sonoras/index.Rmd#L388-L396) from the 2015 Instituto Franklin phonetics course. Compare the [Fonemas implementation](https://github.com/fsanzl/fonemas/blob/dfc86b2904dff2e8ccf64e6e8d231d66ceeb8f6b/fonemas/fonemas.py#L246-L262), which also treats the **n** before /m/ as labial. For a listening and transfer check, see [predict the next word](VALIDATION.md#predict-the-next-word).
+
+Run `npm run check:positions -- "$reference/package/lib/es_MX.js" --details` after the [dictionary setup](#checking-spanish-word-stress). The comparison aligns the full segment sequence before comparing a specific position. It skips phrases. A matching phone elsewhere in the word cannot stand in for this one.
+
+| Comparison with the pinned Mexican Spanish list | Positions |
+| --- | ---: |
+| Same transcription at this position | 1,020 |
+| Plain n in the reference where we suggest dental contact | 374 |
+| Other transcription | 42 |
+| Word could not be aligned | 5 |
+| No dictionary entry | 43 |
+| **Total** | **1,484** |
+
+These tips occur in 1,206 of the 2,780 single words in the Spanish speech catalog. The comparison button appears on 150 words with two occurrences of a letter for the same phoneme and two different tips. Every tile can still be selected separately.
+
+Of the 42 different transcriptions, 24 use [m] before /f/, ten retain [g] after /l/ and eight use [n] before /kl/ or /kɾ/. The narrower nasal description distinguishes using the lower lip and top teeth before /f/ from closing both lips before /b/. We retain the context cues as possibilities. The counts compare two written analyses. They provide no evidence about what a speaker actually produced, how a learner sounds or which cue will help them.
 
 ## Hear the difference in Lina’s order
 

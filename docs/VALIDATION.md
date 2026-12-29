@@ -117,3 +117,11 @@ Start with **one** question. Does adapting a familiar request in a new message h
 For narrative, compare a coherent sequence with the same vocabulary and production tasks presented in independent situations. For listening, compare matched practice with one or two speakers and test different words with unfamiliar speakers. Run one comparison at a time. Avoid changing story, exposure and feedback in a single contrast.
 
 Before work with people, agree on consent, access, compensation where applicable, what will be kept, deletion dates and withdrawal. Use the appropriate ethics review for the setting. Do not collect names, raw drafts, voice recordings or details of minors through the game for this procedure. Keep any research data outside this repository. Publish aggregate findings, including inconclusive or null results, only with permission.
+
+## Predict the next word
+
+Give a proficient Spanish speaker the audio without the text, first at a normal rate. Try *pingüino*, *cinco*, *noche*, *enviar*, *confirmar*, *algo*, *conclusión* and *dado* in a different order each time. Ask what they heard before showing the transcript. Collect reports of clipped speech, background noise or an unexpected sound separately. A word can be intelligible even when the speaker uses a different degree of closure. Avoid giving a score for an allophone.
+
+Then try the [two positions](SPEECH.md#two-positions-in-the-same-word) with a learner. Let them compare the two **n** letters in *pingüino*. Close the word. Show *nunca*. Ask which **n** will feel more like the end of English *sing*. For a learner who does not use English, ask where the back of their tongue will rise. Record the prediction before a hint or replay. Ask them to tell a friend something they never do in a complete message. What did the friend understand?
+
+After a gap, use *banco* and *mano* in new situations. Can a partner identify where the learner needs to go or which body part hurts? Record whether they heard the noun on the first try and whether a clarification helped. Keep the sound prediction, what the partner understood and a listener’s comment on pronunciation separate. These are proposed checks without participant results.

@@ -1,5 +1,14 @@
 # Prioritized backlog
 
+## Two positions in a Spanish word · 29 December
+
+- [x] P0 · Keep the spelling, stress and phonemes stable when offering a more precise consonant tip. Separate the two **n** letters in *pingüino* and *nunca*.
+- [x] P1 · Highlight the right position in each recorded example. Compare like positions for **b**, **v**, **d** and **g** too.
+- [x] P1 · Compare the written context cues with a pinned dictionary and phonetics descriptions. Separate differences, missing entries and cases where a particular phone cannot be aligned.
+- [x] P1 · Keep the switch steady when the length of the tip changes and preserve keyboard, touch and offline access.
+- [ ] P1 · Have independent speakers describe the recordings [before seeing the cue](docs/VALIDATION.md#predict-the-next-word). Prioritize *algo*, *conclusión* and *confirmar*, where the references differ.
+- [ ] P2 · Check a learner’s prediction for *nunca* and what a partner understands in a later exchange. Count any support used.
+
 ## One change at the market · 29 December
 
 - [x] P0 · Reproduce the WebKit pronunciation panels that appeared after submitting a draft and changing a grammar section. Preserve tap, mouse and keyboard access to the same words.

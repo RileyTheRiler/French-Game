@@ -2,6 +2,8 @@
 
 [Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
 
+[Try both n letters in *pingüino*](https://french-game-beryl.vercel.app/sounds). Choose Spanish. Under the word, choose **Show the first n** and listen to *cinco*. Then choose **Show the second n** and listen to *noche*. The spelling stays the same. What changes about your tongue? Look up *nunca* and predict which **n** will feel more like *cinco*. The sound tips also work in Lina’s market message and in the installed app. [See how the guide works](docs/SPEECH.md#two-positions-in-the-same-word).
+
 [Pick up Lina’s order](https://french-game-beryl.vercel.app/sounds). Under **Lina’s order**, choose **Start order**. Listen or open **Read message**. Choose a picture, then listen for what changes. Lina only mentions one detail the second time. Try asking the seller for both details before opening **Show an example**.
 
 In French, listen to *Du maïs, mais sans sel, s’il te plaît.* Hover over or tap *maïs* and *mais*. How many vowels can you hear in each? In Spanish, compare the **ü** in *pingüino* with the **u** in *guitarra*. Open **What do the two dots do?** to try a different word. **Another order** changes the situation. The game keeps this out of your level and progress.

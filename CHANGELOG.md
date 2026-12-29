@@ -390,3 +390,9 @@
 - [Lina’s order](https://french-game-beryl.vercel.app/sounds) gives you a message, four pictures and a change of plan. Pick up the right order and ask the seller for it. The first message is always available. You can slow either message down, read it or inspect the sounds.
 - Try *maïs* and *mais*. The guide now shows both vowels and the final /s/ in *maïs*, and separate vowels in *Noël*. In Spanish compare the glide in *pingüino* with the silent **u** of *guitarra*. Try *bilingüe* next.
 - Added 31 recordings. Both market scenes and word examples play offline after installation. Retrying an order leaves the learner profile alone.
+
+## 29 December 2026 · Two sounds for one Spanish letter
+
+- Compare the two **n** letters in *pingüino*, the two **v** letters in *vivir* or the two **b** letters in *bebé*. The highlighted letter shows which one to try next. Use touch, mouse or keyboard.
+- Learn how the next consonant can change the way you say an **n**. Try a different degree of lip or tongue contact in *beber*, *dado* and *agua*. Each tip keeps the word’s broad transcription and offers examples of the same pronunciation pattern.
+- Play twelve more of the existing Spanish recordings in the starter download. The new examples add 43,560 bytes across the two comparison files. No microphone, score or profile change is involved.
