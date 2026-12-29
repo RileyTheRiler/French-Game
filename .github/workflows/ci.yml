@@ -27,4 +27,4 @@ jobs:
         run: |
           npm run build
           ./node_modules/.bin/playwright install --with-deps webkit
-          npm run test:compat -- --project="WebKit phone" --grep="revise a festival reply|inspect a linked French verb" --repeat-each=12 --retries=0 --reporter=list,github
+          npm run test:compat -- --project="WebKit phone" --grep="revise a festival reply|inspect a linked French verb|read a stall order" --repeat-each=12 --retries=0 --reporter=list,github

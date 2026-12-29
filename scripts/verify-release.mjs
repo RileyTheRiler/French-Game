@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { appendFile, readFile } from 'node:fs/promises';
 import { comparisonPath } from '../src/learning/speechPacks.js';
+import { pickOrder } from '../e2e/order.js';
 import { firstStop } from '../e2e/walk-through.js';
 import { compareX } from '../e2e/compare-x.js';
 import { recordingCheck } from './recording-check.mjs';
@@ -138,6 +139,7 @@ async function checkFrenchEndings(page) {
     await page.goto('/sounds');
     const listen=await recordingCheck(page,'fr');
     await compareX(page,'fr',listen);
+    await pickOrder(page,'fr',listen);
     await firstStop(page,'fr',listen);
     const examples=page.locator('.ll-examples');
     const guide=page.getByRole('dialog');
@@ -466,6 +468,7 @@ async function checkGame(baseURL) {
         await tryPicnic(page);
         await page.goto('/sounds');
         await compareX(page,'es',await recordingCheck(page,'es'));
+        await pickOrder(page,'es',await recordingCheck(page,'es'));
         await firstStop(page,'es',await recordingCheck(page,'es'));
         await page.getByLabel('Look up a Spanish word').fill('chocolate');
         await page.getByRole('button', { name: 'Show pronunciation' }).click();
@@ -669,7 +672,7 @@ async function checkGame(baseURL) {
             await findBird(practise,lang,control=>control.click(),await recordingCheck(practise,lang));
         }
         assert.deepEqual(errors, []);
-        const checks = 'French and Spanish practice, gradual growth, caregiver reports, later word counts and recorded picture phrases, joint vocabulary marks and family requests, spelling comparisons in both languages, six different examples of x, sound walks in both languages, park moves, Lina’s picnic, both sticker pages, two-player handoffs, world travel, story choices, large-text word navigation and letter groups, ' +
+        const checks = 'French and Spanish practice, gradual growth, caregiver reports, later word counts and recorded picture phrases, joint vocabulary marks and family requests, two changing market orders, spelling comparisons in both languages, six different examples of x, sound walks in both languages, park moves, Lina’s picnic, both sticker pages, two-player handoffs, world travel, story choices, large-text word navigation and letter groups, ' +
             'audio including exact recordings for French glides, liaison, verb endings, Spanish vowels and final y, the picnic, accepted vocabulary variants and story wordings, draft revision, messages, relay, ' +
             'grammar, workplace tasks, practice by activity, progress, the evidence guide and the original French collection';
         console.log('Verified '+checks+' on '+baseURL);

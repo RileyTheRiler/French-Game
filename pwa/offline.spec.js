@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { hearPair, pickOrder } from '../e2e/order';
 import { firstStop } from '../e2e/walk-through';
 import { compareX } from '../e2e/compare-x';
 import { playPartnerPage, playStickerBook } from '../e2e/stickers';
@@ -551,6 +552,21 @@ test('try both sound walks after installing only the starter packs',async({page,
     for (const lang of ['fr','es']) {
         await page.getByLabel('Learning language').selectOption(lang);
         await firstStop(page,lang,await recordingCheck(page,lang));
+    }
+    expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
+    expect(await page.pageErrors()).toEqual([]);
+});
+
+test('use the new message and compare the dotted vowels offline with just the starter clips',async({page,context})=>{
+    await page.setViewportSize({width:360,height:780});
+    await install(page);
+    await context.setOffline(true);
+    await page.goto('/sounds');
+    for(const lang of ['fr','es']){
+        await page.getByLabel('Learning language').selectOption(lang);
+        const listen=await recordingCheck(page,lang);
+        await pickOrder(page,lang,listen);
+        await hearPair(page,lang,listen);
     }
     expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
     expect(await page.pageErrors()).toEqual([]);

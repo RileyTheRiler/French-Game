@@ -72,6 +72,11 @@ export function analyzeWord(input, lang, next, phrase) {
         }
     }
     if (lang === 'fr') {
+        if (/^(noël|naïf|naïveté|maïs)$/iu.test(word)) {
+            const pair=word.toLowerCase()==='noël'?'o and ë':'a and ï';
+            notes.push('The two dots (tréma) tell you to pronounce '+pair+' as two vowels here.'+
+                (/^maïs$/iu.test(word)?' Say the final s too.':''));
+        }
         const glide = parts.find(p=>p.sound==='j' && /^ill?$/iu.test(p.letters));
         if (glide) notes.push(`The letters ${glide.letters} together make /j/, the glide at the start of “yes”.`);
         else if (parts.some((p,i)=>p.sound==='j' && p.letters.toLowerCase()==='ll' && parts[i-1]?.letters.toLowerCase()==='i')) {
@@ -105,6 +110,9 @@ export function analyzeWord(input, lang, next, phrase) {
     }
     const link = lang === 'fr' && liaison(word, next, parts);
     if (lang === 'es') {
+        if (/gü[ei]/iu.test(word)) {
+            notes.push('The two dots (diéresis) make the ü audible. Glide from /g/ through /w/ into the next vowel.');
+        }
         if (parts.some(p=>p.secondary)) notes.push('An adverb in -mente can carry two stresses. The mark ˌ indicates secondary stress.');
         if (parts.some(p => ['qu', 'gu'].includes(p.letters.toLowerCase()))) notes.push('In qu and gu before e or i, the u is silent. A diaeresis in gü makes it audible.');
         if (parts.some(p => p.sound === 's' && /[cz]/i.test(p.letters))) notes.push('Most of Spain uses /θ/ for this spelling. Here it sounds like /s/.');

@@ -3,31 +3,12 @@ import { checkAnswerSpace, enlargeText, findBird } from '../e2e/reading';
 import { firstSticker, heading, hiddenSticker, noLocation, privatePlace, reply, secondSticker } from '../e2e/stickers';
 import { direction, places } from '../src/learning/stickers/lines';
 import { seedMix } from '../e2e/mix';
+import { orderAt } from '../src/learning/data/orders';
 import { firstStop } from '../e2e/walk-through';
 import { finishGreeting } from '../e2e/first-requests';
 
-// Only on this diagnostics branch, in two scripted tests with fixed prompts.
-test.beforeEach(async({page})=>{
-    await page.addInitScript(()=>{
-        window.samples = [navigator.maxTouchPoints,matchMedia('(hover: hover)').matches,matchMedia('(any-hover: hover)').matches];
-        for (const name of ['pointerdown','pointermove','pointerup','mousemove','click','touchend','lingolift:inspect']) {
-            document.addEventListener(name,e=>{
-                const target=e.target.closest('button, a')??e.target;
-                window.samples.push([Math.round(performance.now()),name,e.pointerType,e.clientX,e.clientY,e.movementX,e.movementY,
-                    e.sourceCapabilities?.firesTouchEvents,
-                    target.dataset?.pronounce || target.textContent?.slice(0,21)]);
-            },true);
-        }
-    });
-});
-async function press(locator) {
-    try {
-        return await locator.tap({timeout:4600});
-    } catch(e) {
-        const data=await locator.page().evaluate(()=>window.samples);
-        console.log('::warning title=Tap log::'+JSON.stringify(data));
-        throw e;
-    }
+function press(locator) {
+    return test.info().project.use.hasTouch ? locator.tap() : locator.click();
 }
 const button=(page,name)=>page.getByRole('button',{name,exact:true});
 async function fits(page) {
@@ -1095,4 +1076,32 @@ test('retry a sound, open the phrase and take the next step in each language',as
         await fits(page);
     }
     expect(await page.pageErrors()).toEqual([]);
+});
+
+test('read a stall order, carry one detail forward and open the dotted word',async({page})=>{
+    await page.goto('/sounds');
+    const stall=page.locator('.stall');
+    for(const lang of ['fr','es']){
+        await page.getByLabel('Learning language').selectOption(lang);
+        await press(button(stall,'Start order'));
+        const initial=orderAt(lang,0);
+        await press(button(stall,'Read message'));
+        await press(button(stall,initial.firstLabel));
+        await press(button(stall,'Read message'));
+        const change=await stall.locator('.stall-quote').textContent();
+        const order=initial.update[0]===change?initial:orderAt(lang,0,true);
+        await press(button(stall,order.label));
+        await expect(stall.locator('.stall-bag')).toContainText(order.label);
+        await press(button(stall,'Show an example'));
+        await expect(stall.locator('.stall-answer>strong')).toHaveText(order.request);
+        const word=lang==='fr'?'Noël':'pingüino';
+        await press(button(stall.locator('.stall-notes'),word));
+        const panel=page.getByRole('dialog');
+        const letters=panel.locator('.sound-parts b');
+        await expect(letters).toHaveText(lang==='fr'?['N','o','ë','l']:['p','i','n','g','ü','i','n','o']);
+        await press(letters.nth(lang==='fr'?2:4));
+        await expect(panel.locator('.sound-tip')).toContainText(lang==='fr'?'/ɛ/':'/w/');
+        await fits(page);
+        await press(button(panel,'Close pronunciation'));
+    }
 });

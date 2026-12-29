@@ -16,12 +16,15 @@ const matches = {
     ch: 'ʃ|k|tʃ', sch: 'ʃ', gn: 'ɲ|gn', ph: 'f', th: 't', qu: 'k|kw', gu: 'g', ge: 'ʒ',
     cc: 'k|ks', cqu: 'k', zz: 'z|dz', oo: 'u', j: 'ʒ|dʒ', ll: 'l|j', il: 'j', ill: 'j', ss: 's', sc: 's|sk', ck: 'k', sh: 'ʃ', ng: 'ŋ',
     er: 'e', ez: 'e', et: 'ɛ|e', ed: 'e', ent: '', es: '', aient: 'ɛ', ti: 'sj',
-    ue: 'œ', oe: 'œ', oê: 'wa', oë: 'ɔɛ',
+    ue: 'œ', oe: 'œ', oê: 'wa',
     oeu: 'œ|ø',
 };
 for (const letter of 'bdfgmnprtz') matches[letter + letter] = matches[letter];
 const groups = Object.fromEntries(Object.entries(matches).map(([key, value]) => [key, value.split('|')]));
 const preferred = {
+    // The final s distinguishes maïs /mais/ from the conjunction mais /mɛ/.
+    // Keep the two vowels on separate tiles, also in Noël.
+    maïs:'mais',
     // Match the SIWIS model and Lexique 3.83. Keep the more open first
     // vowel from ipa-dict visible as an alternative in the panel.
     soleil:'solɛj', soleils:'solɛj',

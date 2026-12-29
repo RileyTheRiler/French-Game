@@ -1,0 +1,85 @@
+.ll-panel.stall {
+    position:relative;
+    padding-top:34px;
+    overflow-wrap:anywhere;
+    background:linear-gradient(#fff1d8, var(--ll-paper) 178px);
+    border-color:#e2cda8;
+    min-width:0;
+}
+.stall::before {
+    content:"";
+    position:absolute;
+    inset:0 0 auto;
+    height:12px;
+    border-radius:23px 23px 5px 5px;
+    background:repeating-linear-gradient(90deg,#116358 0 31px,#fbf2dc 31px 58px,#ce5133 58px 89px,#fbf2dc 89px 116px);
+    box-shadow:0 3px 3px #65331417;
+}
+.stall-title,.stall-step,.stall-audio,.stall-bag,.stall-repeat>div,.stall summary { display:flex; align-items:center; gap:12px }
+.stall-title>span {
+    background:#fff; border:1px solid #ddb978; border-radius:50%;
+    display:grid; place-items:center; width:53px; height:53px; color:#a9462b; flex:none
+}
+.stall-title .ll-label { color:#854123; font-size:.72rem; margin:0 0 4px }
+.stall h2 { font-size:1.7rem }
+.stall p { margin:12px 0; font-size:.96rem; line-height:1.55 }
+.stall svg { flex:none }
+.stall .ll-play, .stall button { max-width:100% }
+.stall .ll-link { justify-content:flex-start; text-align:left }
+.stall [aria-controls][aria-expanded="true"]>svg,.stall details[open]>summary svg { transform:rotate(180deg) }
+.stall summary {
+    min-height:44px; color:var(--ll-teal);
+    cursor:pointer; font-size:.97rem; font-weight:800;
+    justify-content:space-between; list-style:none
+}
+.stall summary::-webkit-details-marker { display:none }
+.stall-step { border-top:1px solid var(--ll-border); padding-top:18px; margin-top:7px; color:#18594a }
+.stall-step h3 { scroll-margin:24px 0; font-size:1.3rem }
+.stall-audio { flex-wrap:wrap; gap:6px 10px }
+.stall-audio .ll-btn { padding-inline:12px }
+.stall-repeat { margin-block:10px 14px }
+.stall-repeat>div { justify-content:space-between; padding-block:7px }
+.stall-repeat p { font-size:.9rem; margin:3px 0 0; color:var(--ll-muted) }
+.stall-quote,.stall-answer { margin-block:14px; border-left:4px solid #e5ad51; padding:12px 14px; background:#fff3da; border-radius:4px 15px 15px 4px }
+.stall-quote,.stall-answer>strong { font-size:1.22rem; line-height:1.55; font-weight:790 }
+.stall .stall-hint { font-size:.9rem; font-weight:760; color:#783f1e; margin-top:12px }
+.stall-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px }
+.stall-choices button {
+    display:flex; flex-direction:column; justify-content:flex-start; align-items:center;
+    background:white; border:1.5px solid #b2c9bb; color:var(--ll-ink);
+    padding:8px; gap:5px; border-radius:16px; font-size:.91rem;
+    line-height:1.36; font-weight:800; text-align:center; min-width:0;
+}
+.stall-picture { width:83px; max-width:100%; height:auto }
+.stall-choices button:disabled { opacity:1; background:#f6f4ec; color:#556b62; border-style:dashed }
+.stall-choices button:disabled .stall-picture { opacity:.7 }
+.stall-choices button:enabled:is(:focus-visible,:hover) { background:#ebf8eb; border-color:#116358 }
+.stall-bag { margin-top:16px; padding:9px 12px; border-radius:13px; background:#e4f4e8 }
+.stall-bag .stall-picture { width:66px }
+.stall-answer .stall-audio { margin-top:10px }
+.stall-answer p,.stall-word p { margin-bottom:0 }
+.stall-notes { margin-top:18px; border-top:1px solid var(--ll-border); padding-top:7px }
+.stall-word { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:0 8px; padding:11px 0 }
+.stall-word+.stall-word { border-top:1px solid var(--ll-border) }
+.stall-word strong { font-size:1.2rem }
+.stall-word p { grid-column:1/-1; font-size:.91rem; margin-top:3px }
+.stall .ll-icon { background:#e0f1e7; color:#125b4c }
+.stall .ll-icon:enabled:hover { background:#c6e7de }
+/* Leave room for the comma or question mark before wrapping its word. */
+.stall .sound-ending { display:inline-flex; align-items:baseline; max-width:100%; white-space:pre }
+.stall .sound-ending .sound-word { min-width:0 }
+.stall :lang(fr) > .sound-ending { align-items:last baseline }
+.stall>div[id] { container:order / inline-size }
+@container order (max-width:14rem) {
+    .stall-quote, .stall-answer>strong { font-size:1rem }
+    .stall-choices { grid-template-columns:minmax(0,1fr) }
+    .stall-bag { flex-wrap:wrap }
+    .stall-choices button { flex-direction:row; justify-content:flex-start; text-align:left }
+    .stall-choices .stall-picture { width:48px }
+}
+@media (max-width:420px){
+    .ll-panel.stall { padding:26px 14px 14px }
+    .stall-title>span { width:44px; height:44px }
+    .stall-title { gap:10px }
+    .stall p { margin-block:8px }
+}

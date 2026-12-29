@@ -8,6 +8,7 @@ import { Listen, Line } from './Elements';
 import './library.css';
 import '../pronunciation/pairs.css';
 
+import MarketOrder from './MarketOrder';
 import FrenchEndings from './FrenchEndings';
 import SpanishVowels from './SpanishVowels';
 import OfflineAudio from './components/OfflineAudio';
@@ -52,6 +53,7 @@ export default function Sounds() {
                     </p>
                     <SoundPanel key={word} word={word} lang={lang} practice/>
                 </section>
+                <MarketOrder key={lang} lang={lang}/>
                 {lang === 'fr' && <FrenchEndings/>}
             </div>
             <section className="ll-panel ll-examples">
