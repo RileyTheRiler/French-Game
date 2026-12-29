@@ -146,3 +146,15 @@ Collect the breakdowns too. Which instructions confused people? Did help teach a
 **The ambition** is for players to leave a scene with something they can say to a real person. The strongest evidence would be a successful exchange after the pictures, hints and familiar characters are gone.
 
 [Play the current release](https://french-game-beryl.vercel.app) · [Growth observations](GROWTH.md) · [Learning evidence](LEARNING_EVIDENCE.md) · [Narrative research](NARRATIVE.md) · [Review methods](VALIDATION.md)
+
+## Playable follow-up · 29 December 2026
+
+The independent AI critique considered the brief above. These later changes have a separate test record and have yet to be evaluated by learners.
+
+- [Lina’s picnic](https://french-game-beryl.vercel.app/picnic) gives the player a reason to arrange a time and a place. A second person acts on that information. If they have the wrong time, the player can correct them. Lina can ask for a missing detail.
+- In [Lina’s sticker book](https://french-game-beryl.vercel.app/stickers), only one person can see the finished garden picture. Saying “the bench” leaves two possible spots. Lina can ask which one and move the toy where she understood. Then the player needs to ask the question. The second picture changes both the answer and the role.
+- [The journal](https://french-game-beryl.vercel.app/grow) brings back lines from earlier chapters. Compare your way of asking with another way to say it. The first-word guide separates understanding from speaking in two caregiver samples. These counts describe groups of children in specific settings.
+- [Letters & sounds](https://french-game-beryl.vercel.app/sounds) lets players hear a pattern change in context. When does the last s in *sans* sound like /z/? Which i in *mediodía* starts a new syllable? The panel pairs the spelling with the sound in that example.
+- [Mixed practice](https://french-game-beryl.vercel.app/practice) now considers the player’s attempts in each activity separately. One player might benefit from a simpler sentence to correct and a harder listening question in the same round. The player can inspect the reason and choose to stay in one band.
+
+The most useful next test concerns communication. A week after playing, can the learner describe a new picture to a person they have never practised with? Score where the listener puts the object, which details the learner supplies and whether the pair can repair a misunderstanding. Record which supports they used. Compare with the learner’s own starting performance and with equal practice time on a similar task. See the [evaluation plan](VALIDATION.md) for the difference between a playtest and a study of learning.

@@ -2,10 +2,14 @@
 
 ## Spoken forms · 29 December
 
-- [ ] P1 · Check French joins in sentences against the word panel and the recording for each two-word example. Review conjunctions, common prepositions and the possessive in *son intention*.
-- [ ] P1 · Match the vowel and glide shown for French verb forms to the spoken examples. Label optional pronunciations clearly.
-- [ ] P1 · Show learners how the Spanish vowels in a spelling can share a syllable or keep separate stresses. Check common examples against their full-speed and slow models.
-- [ ] P1 · Recheck recordings and installed updates without discarding unrelated audio or learner data.
+- [x] P1 · Check French joins in sentences against the word panel and the recording for each two-word example. Review conjunctions, common prepositions and the possessive in *son intention*.
+- [x] P1 · Match the vowel and glide shown for French verb forms to the spoken examples. Label optional pronunciations clearly.
+- [x] P1 · Show learners how Spanish vowels can share a syllable or fall in separate syllables. Check common examples against their full-speed and slow models.
+- [x] P1 · Recheck recordings and installed updates without discarding unrelated audio or learner data.
+- [x] P1 · Prepare separate review forms for isolated words and phrases, with an item code for every audio sample and space for a first impression.
+- [x] P1 · Test retries after blocked audio and ensure a delayed clue cannot undo a completed placement.
+- [x] P1 · Reproduce the WebKit stall on first slow playback. Repeat the three affected flows on current hosted WebKit with the original player and retries off.
+- [ ] P2 · Test the first slow sticker clue and closing a sounding word panel on physical phones, including older iOS. Record the operating system and browser when a clip stalls.
 - [ ] P2 · Ask proficient speakers to identify the word boundaries and variations without seeing our expected answers.
 
 ## Lina’s sticker book · 28–29 December
@@ -150,8 +154,8 @@
 - [x] P1 · Separate stressed Spanish vowels from glides in the sound guide and synthetic examples. Test individual words, practical dialogue, offline audio updates and exact production playback.
 - [ ] P2 · Ask independent listeners to transcribe Spanish forms 4 and 5, flag any intrusive consonants separately and test the contrast with a new speaker and new words.
 - [ ] P2 · Review fresh translations with independent speakers. Count rejected valid answers and accepted changes in meaning separately by language and by prompt.
-- [ ] P2 · Independently review French vowel contrasts, regional variants and forms missing from the dictionary. Start with the 19 other differences and 94 unlisted forms without punctuation.
-- [ ] P2 · Ask Spanish-speaking editors to review the 78 forms missing from the reference, starting with personal names, place names and borrowed words.
+- [ ] P2 · Independently review French vowel contrasts, regional variants and forms missing from the dictionary. Start with the 15 other differences and 96 unlisted forms without punctuation.
+- [ ] P2 · Ask Spanish-speaking editors to review the 81 forms missing from the reference, starting with personal names, place names and borrowed words.
 - [ ] P2 · Have independent French and Spanish listeners identify the second-voice prompts blind. Check for ambiguous clips, including close vowels, and test generalization to unfamiliar speakers.
 - [ ] P2 · Have speakers from the featured communities rate the 39 situations for naturalness, plausible alternative replies and regional variation.
 - [ ] P2 · Independently check precision and missed errors in the 13 French writing rules on held-out examples with consent.

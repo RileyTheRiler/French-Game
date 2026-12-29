@@ -397,3 +397,15 @@ In the childhood story, Lina helps find a ball. Reuse that garden for a two-way 
 The listener recognises a limited set of whole messages locally. A short reply can be enough when the pair has agreed on a landmark. A negative, two competing locations or an unfamiliar wording should prompt clarification. Preserve the draft in that case. Let a recognised direction move the sticker, even if it describes the wrong place. Keep the explanation and another try available.
 
 A written answer, a spoken clue, a revealed phrase and a placement are different kinds of help and participation. None updates a profile. A player can enjoy this story at any age. The activity cannot establish developmental age, CEFR placement, unscripted conversation ability or later retention.
+
+## 2026-12-29 · Pair a sound with the letters that produce it here
+
+A word can have several readings. In *sans sucre* the last letter of *sans* stays silent. In *sans alcool* it links to the next word as /z/. Let the learner select that letter, hear the phrase at two speeds and replay the word on its own. Use an attested sequence for linked audio. Explain when a reading varies with register. Keep the word model useful when a phrase is missing or a device blocks playback.
+
+In Spanish, mark stress separately from the line between syllables. The i in *dio* can be part of a glide while the accented í in *día* forms its own vowel sound. Use both in one word, *mediodía*. Check the proposed breaks against two settings of an external syllabifier. Omit a split when those settings disagree. Agreement with software still leaves regional variation, syllable boundaries in spontaneous speech and the comprehensibility of the spoken model open to human review.
+
+Check generated speech inputs, inspector readings, actual audio and listener judgements separately. Preserve unrelated pack bytes so that people who have downloaded speech can update selectively. Use different [listening forms](docs/VALIDATION.md) for the same word alone and in a phrase to reduce the chance that one answer gives away the other.
+
+## 2026-12-29 · Test touch playback on current WebKit
+
+On the hosted WebKit 26.0 runner, some slow clips started loading and never reported metadata. Changing the timing of the speed setting failed to fix all affected flows. The standard player passed the repeated tests with Playwright 1.66.1 and WebKit 27.2. Keep the standard player and the new test dependency, retain the written clue and clear a previous audio warning after a successful retry. Keep physical iOS and Android in the manual test plan. The runner cannot establish the cause on a particular phone.

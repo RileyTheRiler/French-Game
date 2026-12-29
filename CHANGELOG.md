@@ -329,3 +329,11 @@
 - Tell Lina where one of four familiar objects belongs. Compare her page with yours and correct a misunderstanding. Switch roles and use her clue to complete a new picture.
 - Type a reply or edit a phrase. Listen, read or use a text description and keyboard controls. Compare the two positions at either landmark. In French, hear two ways to ask the same question.
 - Added 40 recordings and included the lines and individual word clips in the offline installation. No additional account, saved drafts, microphone or change to a profile is needed.
+
+## 29 December 2026 · Words alone and together
+
+- Compare the same French word alone and in a phrase. In **Letters & sounds**, try *sans sucre*, *sans alcool* and *trois heures et demie*. The highlighted letter changes with its neighbour.
+- Inspect silent e before r in *publierons*, *vérifierons* and *justifierait*, or the vowel and glide represented by one i in *devrions* and *maintiendrions*.
+- See syllable divisions in 709 recorded Spanish words. Tap a vowel in *mediodía* to highlight its neighbour and see how the two sounds fit together.
+- Added 49 short French recordings and replaced 39 French and nine Spanish clips. Existing full audio downloads can reuse 129 of the 161 primary packs. The four new listening review forms keep individual words separate from context.
+- Lina’s sticker game clears the audio warning once a retry starts successfully. If playback is blocked, **Read clue** remains available.
