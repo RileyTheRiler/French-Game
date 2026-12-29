@@ -4,6 +4,7 @@ import { firstSticker, heading, hiddenSticker, noLocation, privatePlace, reply, 
 import { direction, places } from '../src/learning/stickers/lines';
 import { seedMix } from '../e2e/mix';
 import { orderAt } from '../src/learning/data/orders';
+import { helpGuest } from '../e2e/travel';
 import { firstStop } from '../e2e/walk-through';
 import { finishGreeting } from '../e2e/first-requests';
 
@@ -1171,4 +1172,17 @@ test('try French spelling, ask Lina, leave a note and switch the rehearsal to Sp
     await press(button(page.getByRole('group',{name:message}),'Leave this note'));
     await expect(button(page,'Next message')).toBeVisible();
     await fits(page);
+});
+
+test('read two travel requests, compare the guest’s words and open a reply',async({page})=>{
+    await page.goto('/sounds/travel');
+    for(const lang of ['fr','es']){
+        await page.getByLabel('Learning language').selectOption(lang);
+        await helpGuest(page,lang,{press,inspect:true});
+        await fits(page);
+        await press(button(page,'Next guest'));
+        await expect(page.locator('.trip-page h2')).toHaveText('Hugo’s message');
+        await fits(page);
+    }
+    expect(await page.pageErrors()).toEqual([]);
 });

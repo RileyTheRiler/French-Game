@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { appendFile, readFile } from 'node:fs/promises';
 import { comparisonPath } from '../src/learning/speechPacks.js';
 import { hearCall } from '../e2e/rehearsal.js';
+import { checkWords, helpGuest } from '../e2e/travel.js';
 import { useFrenchList } from '../e2e/french-list.js';
 import { pickOrder } from '../e2e/order.js';
 import { firstStop } from '../e2e/walk-through.js';
@@ -465,6 +466,13 @@ async function checkGame(baseURL) {
         await checkFrenchEndings(page);
         await page.goto('/sounds');
         await useFrenchList(page.locator('.ll-lookup'));
+        for (const lang of ['fr','es']) {
+            await page.getByLabel('Learning language').selectOption(lang);
+            await checkWords(page.locator('.ll-lookup'),lang,await recordingCheck(page,lang));
+            await page.getByRole('link',{name:'Travel desk'}).click();
+            await helpGuest(page,lang,{listen:await recordingCheck(page,lang),inspect:true});
+            await page.locator('.trip-page .cast-top a').click();
+        }
         await page.getByRole('link',{name:'Backstage passes'}).click();
         for (const lang of ['fr','es']){
             await page.getByLabel('Learning language').selectOption(lang);
@@ -689,7 +697,7 @@ async function checkGame(baseURL) {
             await findBird(practise,lang,control=>control.click(),await recordingCheck(practise,lang));
         }
         assert.deepEqual(errors, []);
-        const checks = 'French and Spanish practice, gradual growth, caregiver reports, later word counts and recorded picture phrases, joint vocabulary marks and family requests, backstage passes and note repair in both languages, French dictionary lookups, two changing market orders, spelling comparisons in both languages, six different examples of x, sound walks in both languages, park moves, Lina’s picnic, both sticker pages, two-player handoffs, world travel, story choices, large-text word navigation and letter groups, ' +
+        const checks = 'French and Spanish practice, gradual growth, caregiver reports, later word counts and recorded picture phrases, joint vocabulary marks and family requests, travel arrangements and letter comparisons, backstage passes and note repair in both languages, French dictionary lookups, two changing market orders, spelling comparisons in both languages, six different examples of x, sound walks in both languages, park moves, Lina’s picnic, both sticker pages, two-player handoffs, world travel, story choices, large-text word navigation and letter groups, ' +
             'audio including exact recordings for French glides, liaison, verb endings, Spanish vowels, final y and both n letters in pingüino, the picnic, accepted vocabulary variants and story wordings, draft revision, messages, relay, ' +
             'grammar, workplace tasks, practice by activity, progress, the evidence guide and the original French collection';
         console.log('Verified '+checks+' on '+baseURL);

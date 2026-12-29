@@ -9,6 +9,7 @@ import { chromium, expect } from '@playwright/test';
 import { useLaterSample } from '../e2e/first-requests.js';
 import { playPartnerPage } from '../e2e/stickers.js';
 import { hearCall } from '../e2e/rehearsal.js';
+import { checkWords, helpGuest } from '../e2e/travel.js';
 import { useFrenchList } from '../e2e/french-list.js';
 import { pickOrder } from '../e2e/order.js';
 import { recordingCheck } from './recording-check.mjs';
@@ -198,6 +199,15 @@ async function check(context,switchSite,entry,packs) {
     console.log('Both market orders played the expected recordings offline.');
     await language(page,'fr');
     await useFrenchList(page.locator('.ll-lookup'));
+    for (const {lang} of tasks) {
+        await language(page,lang);
+        await checkWords(page.locator('.ll-lookup'),lang,await recordingCheck(page,lang));
+        await page.goto('/sounds/travel');
+        await helpGuest(page,lang,{listen:await recordingCheck(page,lang),inspect:true});
+        assert.deepEqual(await profiles(page),saved);
+        await page.goto('/sounds');
+    }
+    console.log('Both travel requests and spelling comparisons played offline after the update.');
     await page.goto('/sounds/rehearsal');
     for (const {lang} of tasks) {
         await language(page,lang);

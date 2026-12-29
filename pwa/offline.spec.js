@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { hearPair, pickOrder } from '../e2e/order';
 import { compareNasals, lookupWord } from '../e2e/letter-position';
 import { hearCall } from '../e2e/rehearsal';
+import { checkWords, helpGuest } from '../e2e/travel';
 import { useFrenchList } from '../e2e/french-list';
 import { firstStop } from '../e2e/walk-through';
 import { compareX } from '../e2e/compare-x';
@@ -616,6 +617,21 @@ test('reserve backstage passes, ask for clarification and write both notes on a 
     for (const lang of ['fr','es']) {
         await page.getByLabel('Learning language').selectOption(lang);
         await hearCall(page,lang,await recordingCheck(page,lang));
+    }
+    expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
+    expect(await page.pageErrors()).toEqual([]);
+});
+
+test('an offline guest can ask for a bike, ticket or ride with all comparisons installed',async({page,context})=>{
+    await page.setViewportSize({width:360,height:740});
+    await install(page);
+    await context.setOffline(true);
+    for (const lang of ['fr','es']) {
+        await page.goto('/sounds');
+        await page.getByLabel('Learning language').selectOption(lang);
+        await checkWords(page.locator('.ll-lookup'),lang,await recordingCheck(page,lang));
+        await page.goto('/sounds/travel');
+        await helpGuest(page,lang,{listen:await recordingCheck(page,lang),inspect:true});
     }
     expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
     expect(await page.pageErrors()).toEqual([]);

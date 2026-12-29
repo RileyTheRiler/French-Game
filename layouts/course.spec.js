@@ -16,7 +16,7 @@ const tags = ['wcag2a','wcag2aa','wcag21a','wcag21aa'];
 function entries(lang) {
     return [
         '/', '/map', '/grow', '/grow/moves', '/grow/hello', '/picnic', '/stickers', '/stickers/together', '/practice', '/progress', '/check-in', '/sounds',
-        '/sounds/walk', '/sounds/rehearsal', '/sounds/practice?voices=mixed', '/lessons', '/spelling', '/work', '/relay',
+        '/sounds/walk', '/sounds/rehearsal', '/sounds/travel', '/sounds/practice?voices=mixed', '/lessons', '/spelling', '/work', '/relay',
         '/messages', '/messages/bakery', '/messages/meet', '/mission/bakery',
         '/scenes', '/scenes/cafe_order', '/evidence',
         ...Object.keys(modes).map(mode=>'/practice/'+mode),
