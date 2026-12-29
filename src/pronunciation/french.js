@@ -110,7 +110,7 @@ const preferred = {
     relis:'ʁəli', brisée:'bʁize', événement:'evɛnmɑ̃', bris:'bʁi', sonnerie:'sɔnəʁi', reconstitué:'ʁəkɔ̃stitɥe',
     chronologie:'kʁɔnɔlɔʒi',
     france:'fʁɑ̃s', euro:'øʁo', euros:'øʁo', texte:'tɛkst', fera:'fəʁa', ferai:'fəʁe', feront:'fəʁɔ̃',
-    enverra:'ɑ̃vɛʁa', enverrai:'ɑ̃vɛʁe', enverront:'ɑ̃vɛʁɔ̃', gourmet:'guʁmɛ', marketing:'maʁketiŋ',
+    enverra:'ɑ̃vɛʁa', enverrai:'ɑ̃vɛʁe', enverront:'ɑ̃vɛʁɔ̃', gourmet:'guʁmɛ', marketing:'maʁketiŋ', forum:'foʁɔm',
     rappellerai:'ʁapɛlʁe', tous:'tus', marc:'maʁk', semaines:'səmɛn',
     adam:'adɑ̃', aline:'alin', bienvenue:'bjɛ̃vəny', buttes:'byt', chaumont:'ʃomɔ̃',
     frites:'fʁit', hugo:'ygo', inès:'inɛs', luc:'lyk', nora:'nɔʁa', paul:'pɔl', recadrer:'ʁəkadʁe',
@@ -225,7 +225,9 @@ const invalidVariants = new Set(['euro','euros','texte','fera','ferai','feras','
 // In loanwords and initialisms a spelling may have a unique correspondence.
 // Keep these localized to the word, without changing the general aligner.
 const email = [['e','i'],['m','m'],['ai','ɛ'],['l','l']];
+const match = [['m','m'],['a','a'],['tch','tʃ']];
 const specialSpellings = {
+    match, matchs: [...match,['s','']],
     août: [['a',''],['oû','u'],['t','t']],
     aout: [['a',''],['ou','u'],['t','t']],
     sms: [['s','ɛs'],['m','ɛm'],['s','ɛs']],
@@ -245,6 +247,9 @@ const specialSpellings = {
     baeckeoffe: [['b','b'],['ae','ɛ'],['ck','k'],['e','ə'],['o','ɔ'],['ff','f'],['e','']],
     kougelhopf: [['k','k'],['ou','u'],['g','g'],['e','ə'],['l','l'],['h',''],['o','ɔ'],['p','p'],['f','f']],
     tgv: [['t','te'],['g','ʒe'],['v','ve']],
+    vtt: [['v','ve'],['t','te'],['t','te']],
+    lgv: [['l','ɛl'],['g','ʒe'],['v','ve']],
+    svp: [['s','ɛs'],['v','ve'],['p','pe']],
     email, emails: [...email,['s','']],
     steak: [['s','s'],['t','t'],['ea','ɛ'],['k','k']],
     week: [['w','w'],['ee','i'],['k','k']],

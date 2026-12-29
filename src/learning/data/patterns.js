@@ -35,7 +35,7 @@ export const frenchJoinExamples = [
 
 // These newer examples already had recordings later in the French course.
 // Keep their original catalog positions when adding more sound tiles.
-export const soundExamples = {
+export const catalogExamples = {
     fr: [
         ...starterExamples.fr, 'conseil', 'sommeil', 'feuille', 'travaille', 'détail', 'tranquille', 'réveille', 'ratatouille',
         'oui', 'genou', 'attention', 'option', 'réservation', 'taxi', 'fixé', 'accepte', 'exemple', 'existe',
@@ -47,6 +47,16 @@ export const soundExamples = {
         'tengo', 'banco', 'domingo', 'enviar', 'invitación', 'conviene', 'conmigo',
         'confirmar', 'confianza', 'confusión', 'dado', 'vaso'
     ]
+};
+
+// Add new comparison words at the end of the recording list. Never
+// change an installed speech pack merely to offer a new tile example.
+export const soundExamples = {
+    fr: [
+        ...catalogExamples.fr, 'crayon', 'album', 'forum', 'match', 'sandwich', 'parking', 'marketing',
+        'TGV', 'VTT', 'LGV', 'SMS', 'GPS', 'SVP', 'S', 'M', 'L'
+    ],
+    es: [...catalogExamples.es, 'marketing', 'camping']
 };
 
 // Additional recorded spelling models. Keep these in their own batch so

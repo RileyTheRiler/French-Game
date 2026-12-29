@@ -52,3 +52,34 @@ it('keeps the accents and capitalization in the examples that a learner sees',()
     const match=comparisons(part,'gente','es').find(entry=>entry.word==='México');
     expect(match).toMatchObject({before:'Mé',letters:'x',after:'ico'});
 });
+
+it.each([
+    ['fr','TGV','T','VTT','T'],['fr','TGV','G','LGV','G'],['fr','TGV','V','VTT','V'],
+    ['fr','L','L','LGV','L'],['fr','S','S','SMS','S'],['fr','M','M','SMS','M'],
+    ['fr','GPS','P','SVP','P'],['fr','rayon','ay','crayon','ay'],['fr','album','um','forum','um'],
+    ['fr','marketing','ng','parking','ng'],['fr','sandwich','ch','match','tch'],
+    ['fr','match','tch','sandwich','ch'],['es','marketing','ng','camping','ng'],
+    ['es','camping','ng','marketing','ng']
+])('%s · %s has another recorded example for %s',(lang,word,letters,model,group)=>{
+    const reading=analyzeWord(word,lang);
+    const tile=reading.parts.find(p=>p.letters===letters);
+    expect(tile?.sound).toBeTruthy();
+    const match=comparisons(tile,word,lang).find(x=>x.word===model);
+    expect(match).toMatchObject({letters:group});
+});
+
+it('keeps both sounds of the French loanword ending and each sound in letter names visible',()=>{
+    for (const [word,group,sounds] of [
+        ['match','tch',['t','ʃ']],['sandwich','ch',['t','ʃ']],['SMS','S',['ɛ','s']],
+        ['LGV','G',['ʒ','e']],['VTT','T',['t','e']],['SVP','P',['p','e']]
+    ]){
+        const reading=analyzeWord(word,'fr');
+        expect(reading.approximate).toBe(false);
+        expect(reading.parts.find(t=>t.letters===group)?.sounds).toEqual(sounds);
+    }
+    for (const [word,ipa] of [['TGV','teʒeve'],['LGV','ɛlʒeve'],['VTT','vetete'],['SMS','ɛsɛmɛs'],['GPS','ʒepeɛs'],['SVP','ɛsvepe']]){
+        const reading=analyzeWord(word,'fr');
+        expect(reading.ipa).toBe(ipa);
+        expect(reading.notes.join(' ')).toContain('letter');
+    }
+});

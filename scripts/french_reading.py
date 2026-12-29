@@ -58,6 +58,11 @@ FR_SINGLE = {
     # The rehearsal contrasts the /z/ after elles with an unlinked
     # pronoun. Keep the optional, more formal verb link out of this line.
     "elles arrivent à midi.": "ɛlz aʁˈiv a midˈi.",
+    # For comparisons, use the French reading of parking and spell
+    # the initials of SVP. Leave the full request unchanged in speech.
+    # Space and stress the names individually so SMS keeps all vowels.
+    "parking": "paʁkˈiŋ", "svp": "ˈɛs vˈe pˈe.", "vtt": "vˈe tˈe tˈe.",
+    "lgv": "ˈɛl ʒˈe vˈe.", "sms": "ˈɛs ˈɛm ˈɛs.", "gps": "ʒˈe pˈe ˈɛs.",
     # In this voice, keeping the schwa separate avoids a one-syllable
     # dehors. Give the isolated verb a sentence boundary as well.
     "dehors": "də- ˈɔʁ.", "attendent": "atˈɑ̃d.",

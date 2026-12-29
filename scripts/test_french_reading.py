@@ -9,6 +9,15 @@ def render(text, source):
 
 
 class FrenchReading(unittest.TestCase):
+    def test_comparison_words_in_isolation(self):
+        self.assertEqual(render("parking", "pˈɑːkɪŋ"), "paʁkˈiŋ")
+        self.assertEqual(render("SVP", "silvuːplˈɛ"), "ˈɛs vˈe pˈe.")
+        self.assertEqual(render("VTT", "vˌetˌetˈe"), "vˈe tˈe tˈe.")
+        self.assertEqual(render("LGV", "ˌɛlʒˌevˈe"), "ˈɛl ʒˈe vˈe.")
+        self.assertEqual(render("SMS", "ˌɛsˌɛmˈɛs"), "ˈɛs ˈɛm ˈɛs.")
+        self.assertEqual(render("GPS", "ʒˌepˌeˈɛs"), "ʒˈe pˈe ˈɛs.")
+        self.assertEqual(render("S’il vous plaît.", "silvuːplˈɛ."), "silvuːplˈɛ.")
+
     def test_rehearsal_keeps_only_the_pronoun_link(self):
         self.assertEqual(render("Elles arrivent à midi.", "ɛlz aʁˈivt a midˈi."), "ɛlz aʁˈiv a midˈi.")
         self.assertEqual(render("Elles arrivent", "ɛlz aʁˈiv"), "ɛlz aʁˈiv")

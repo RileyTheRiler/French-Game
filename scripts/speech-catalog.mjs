@@ -35,7 +35,7 @@ import { french } from '../src/learning/data/fr.js';
 import { spanish } from '../src/learning/data/es.js';
 import { firstWords } from '../src/learning/data/first.js';
 import { placement } from '../src/learning/data/placement.js';
-import { frenchJoinExamples, examples, starterExamples, soundExamples } from '../src/learning/data/patterns.js';
+import { frenchJoinExamples, examples, starterExamples, catalogExamples, soundExamples } from '../src/learning/data/patterns.js';
 import { recallNotes } from '../src/learning/data/recallNotes.js';
 import { notePhrases } from '../src/learning/lessonNotes.js';
 import { townFrench } from '../src/learning/data/town-fr.js';
@@ -282,7 +282,7 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
         add(...endings,...compoundNumbers,...plusLinks,...verbLinks,...relayLinks,...estLinks);
         appendBatch();
     }
-    appendBatch(soundExamples[lang]);
+    appendBatch(catalogExamples[lang]);
     add(...wordingLines(lang));
     appendBatch();
     if (lang==='fr') {
@@ -323,6 +323,7 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     // Keep additions after the last released set of clips in both languages.
     add(...rehearsalLines(lang), ...lookupModels[lang]);
     appendBatch();
+    appendBatch(soundExamples[lang]);
     const list = [...unique.values()];
     if (lang==='fr') {
         const links = [];

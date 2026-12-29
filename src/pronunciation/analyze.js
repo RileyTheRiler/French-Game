@@ -85,7 +85,8 @@ export function analyzeWord(input, lang, next, phrase, extraFrench) {
         else if (lang==='fr' && /^ao[ûu]t$/u.test(lower)) {
             notes.push('In the name of the month, the first letter is silent here. You can also hear /u/ without the final t.');
         }
-        else if (lang==='fr' && /^(gps|sms)$/.test(lower)) notes.push('Here each letter has its French name.');
+        else if (lang==='fr' && lower==='svp') notes.push('Here we spell the letters aloud. To say “please”, use s’il vous plaît.');
+        else if (lang==='fr' && /^(gps|sms|tgv|vtt|lgv)$/.test(lower)) notes.push('Here each letter has its French name.');
         else if (lang === 'fr' && lower === 'plus') notes.push('Plus may also be /plys/ or /plyz/ depending on meaning and the next sound.');
         else if (lang==='fr' && /^mails?$/.test(lower) && segments.length===1) {
             notes.push('For email, you may hear /mel/. The reading /maj/ can mean a promenade.');
@@ -140,6 +141,7 @@ export function analyzeWord(input, lang, next, phrase, extraFrench) {
         if (parts.some(p => ['qu', 'gu'].includes(p.letters.toLowerCase()))) notes.push('In qu and gu before e or i, the u is silent. A diaeresis in gü makes it audible.');
         if (parts.some(p => p.sound === 's' && /[cz]/i.test(p.letters))) notes.push('Most of Spain uses /θ/ for this spelling. Here it sounds like /s/.');
         if (parts.some(p => ['sc', 'xc'].includes(p.letters.toLowerCase()))) notes.push('In this accent the two s sounds merge before e and i. Listen for a single /s/.');
+        if (/^(marketing|camping)$/i.test(word)) notes.push('Stress the first syllable in this borrowed word. Here ng sounds like the end of “sing”. You may also hear /n/.');
         if (/^pícnic$/i.test(word)) notes.push('The accent puts the stress on the first i. A word ending in c would usually stress the last syllable.');
         if (/^[áa]lex$/i.test(word)) notes.push('In the festival, Álex and Alex refer to the same person. Both use a stressed first vowel here.');
         if (/^oaxaca$/i.test(word)) notes.push('The x sounds like Spanish j. The first two vowels can blend to /wa/ in speech.');

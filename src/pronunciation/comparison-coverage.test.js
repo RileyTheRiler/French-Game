@@ -44,6 +44,7 @@ for (const [lang,{clips}] of [['fr',french],['es',spanish]]) {
         }
         console.info(lang,{forms:words.size,groups,suggestions:total,spokenGroupsWithoutExample:noExample});
         expect(failures).toEqual([]);
+        expect(noExample,'spoken groups without a second example').toBe(0);
         expect(total).toBeGreaterThan(50000);
     },15000);
 }

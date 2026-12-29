@@ -97,8 +97,15 @@ function vowelGroups(word,parts,nuclei) {
 }
 
 export function spanish(word) {
-    // A loanword used in the print-shop mission. Its first syllable is
-    // stressed even though there is no written accent in the English spelling.
+    // English spellings with first-syllable stress. Keep the final ng
+    // together for this reading, including the print-shop mission.
+    if (word === 'camping') {
+        return { source:'Spanish loanword', parts:[
+            { letters:'c', sound:'k', accent:true }, { letters:'a', sound:'a', stress:true },
+            { letters:'m', sound:'m' }, { letters:'p', sound:'p' },
+            { letters:'i', sound:'i' }, { letters:'ng', sound:'ŋ' }
+        ] };
+    }
     if (word === 'marketing') {
         return { source:'Spanish loanword', parts:[
             { letters:'m', sound:'m', accent:true }, { letters:'a', sound:'a', stress:true },
