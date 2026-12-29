@@ -5,12 +5,14 @@ const parts={
     fr:{
         library:'à la bibliothèque',market:'au marché',bakery:'à la boulangerie',
         station:'à la gare',park:'au parc',
-        two:'à deux heures',three:'à trois heures',four:'à quatre heures',five:'à cinq heures'
+        two:'à deux heures',three:'à trois heures',four:'à quatre heures',five:'à cinq heures',
+        six:'à six heures',seven:'à sept heures',cafe:'au café',cinema:'au cinéma'
     },
     es:{
         library:'en la biblioteca',market:'en el mercado',bakery:'en la panadería',
         station:'en la estación',park:'en el parque',
-        two:'a las dos',three:'a las tres',four:'a las cuatro',five:'a las cinco'
+        two:'a las dos',three:'a las tres',four:'a las cuatro',five:'a las cinco',
+        six:'a las seis',seven:'a las siete',cafe:'en el café',cinema:'en el cine'
     }
 };
 

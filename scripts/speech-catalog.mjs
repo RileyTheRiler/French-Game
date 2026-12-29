@@ -17,6 +17,7 @@ import { spellingLines } from '../src/learning/spelling/notes.js';
 import { relayLines } from '../src/learning/relay/content.js';
 import { blueprintLines } from '../src/data/sentenceBlueprints.js';
 import { swapLines } from '../src/learning/exchange/lines.js';
+import { lanternLines } from '../src/learning/lantern/plans.js';
 import { correctionLines } from '../src/learning/picnic/corrections.js';
 import { handoffLines } from '../src/learning/return/lines.js';
 import { gardenLines } from '../src/learning/garden/lines.js';
@@ -375,6 +376,8 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
         add(...correctionPairs);
         appendBatch();
     }
+    add(...lanternLines(lang));
+    appendBatch();
     const list = [...unique.values()];
     if (lang==='fr') {
         const links = [];
