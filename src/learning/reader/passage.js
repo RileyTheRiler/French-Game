@@ -1,25 +1,37 @@
 import { phraseTokens } from '../../pronunciation/tokenize';
 import { normalizeText } from '../../utils/textMatching';
 
-// Preserve the original punctuation and line breaks. Bound the number of
-// interactive words in the DOM at once without truncating the user's text.
+// A copied subtitle may have punctuation but no spaces. Prefer the last
+// separator within the page. A single long string can extend beyond it.
+// Search the original string so a boundary never cuts an emoji in half.
+function afterSeparator(source, from, limit) {
+    const separator=/[^\p{L}\p{M}\p{N}’'‐‑-]/gu;
+    separator.lastIndex=from;
+    let end;
+    while (separator.exec(source)) {
+        if (separator.lastIndex>from+limit) return end??separator.lastIndex;
+        end=separator.lastIndex;
+    }
+    return end??source.length;
+}
+
+// Preserve punctuation and whitespace for editing. Keep blank lines with
+// their neighbouring text instead of opening an empty page in the reader.
 export function readingPages(input, limit=850) {
     const source=input.normalize('NFC');
     const pages=[];
-    let rest=source;
-    while (rest.length>limit) {
-        const excerpt=rest.slice(0,limit);
-        const stops=[...excerpt.matchAll(/[.!?…][»”")]*\s+|\n+/gu)];
-        const edges=[...excerpt.matchAll(/\s+/gu)];
-        const stop=stops.at(-1);
-        const edge=stop && stop.index>limit/2 ? stop : edges.at(-1);
-        const forward=edge ? 0 : rest.indexOf(' ',limit);
-        if (!edge && forward<0) break;
-        const split=edge ? edge.index+edge[0].length : forward+1;
-        pages.push(rest.slice(0,split));
-        rest=rest.slice(split);
+    let start=0;
+    let first=source.search(/\S/u);
+    while (first>=0 && first+limit<source.length) {
+        const excerpt=source.slice(first,first+limit);
+        const stop=[...excerpt.matchAll(/[.!?…][»”")]*\s+|\n+/gu)].at(-1);
+        const edge=stop && stop.index>limit/2 ? stop : [...excerpt.matchAll(/\s+/gu)].at(-1);
+        let split=edge ? first+edge.index+edge[0].length : afterSeparator(source,first,limit);
+        while (split<source.length && /\s/u.test(source[split])) split++;
+        pages.push(source.slice(start,split));
+        start=first=split;
     }
-    if (rest) pages.push(rest);
+    if (start<source.length) pages.push(source.slice(start));
     return pages;
 }
 

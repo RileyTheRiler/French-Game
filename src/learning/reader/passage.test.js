@@ -66,3 +66,29 @@ for(const lang of ['fr','es']) {
         }
     });
 }
+
+it('keeps unspaced captions, compounds and emoji intact within reasonable page sizes',()=>{
+    const row='🎭L’eau,porte‑clés,¿niña?,pingüino.';
+    const full=row.repeat(200);
+    const pages=readingPages(full,45);
+    expect(pages.join('')).toBe(full);
+    expect(pages.every(p=>p.length<=45)).toBe(true);
+    expect(pages.every(p=>!p.includes('\uFFFD') && !/[\uD800-\uDFFF]/u.test(p))).toBe(true);
+    const words=text=>readingWords(text).map(p=>p.word);
+    expect(pages.flatMap(words)).toEqual(words(full));
+});
+
+it('keeps a block of blank lines with the neighbouring page and respects tabs',()=>{
+    const text='\n'.repeat(95)+'Hola.\n'.repeat(4)+'\n'.repeat(130)+'Chao.\t'.repeat(8)+'\n'.repeat(90);
+    const pages=readingPages(text,43);
+    expect(pages.every(p=>p.trim())).toBe(true);
+    expect(pages.join('')).toBe(text);
+});
+
+it('allows a single very long string without breaking the next word or creating a fake word',()=>{
+    const long='a'.repeat(470);
+    const rows=readingPages(long+'\técole,niño.\n'+long+' '+long,40);
+    expect(rows[0].trim()).toBe(long);
+    expect(rows.flatMap(row=>readingWords(row).map(p=>p.word))).toEqual(['école','niño']);
+    expect(rows.join('')).toBe(long+'\técole,niño.\n'+long+' '+long);
+});
