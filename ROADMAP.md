@@ -3,7 +3,7 @@
 ## A partner in the garden · 29 December
 
 - [x] P1 · Give both players a chance to ask and describe. Keep the picture out of the listener’s view until the pair compares. Accept requests for more detail and support a round with no guess.
-- [ ] P1 · Build the in-person game around a single phone. Include speech models, a written alternative and a way to hide a private drawing before changing hands.
+- [x] P1 · Build the in-person game around a single phone. Include speech models, a written alternative and a way to hide a private drawing before changing hands.
 - [ ] P1 · Test both roles and languages by touch, keyboard and offline. Check how replay handles both language profiles.
 - [ ] P1 · Create two fresh picture tasks for people who want to try giving directions to a new partner. Keep the answers off the listener’s sheet.
 - [ ] P2 · With consent, compare what listeners did on hearing the first direction and after any clarification. Check whether either partner gives away a cue unintentionally.
