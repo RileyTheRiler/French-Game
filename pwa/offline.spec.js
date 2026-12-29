@@ -120,7 +120,11 @@ test('manifest, install assets, both voices, routes and progress work offline',a
     await page.getByRole('button',{name:'Listen slowly'}).click();
     await expect(page.locator('.ll-choice')).toHaveCount(3);
     await page.goto('/sounds');
-    await expect(page.locator('.ll-lookup .sound-heading')).toContainText('chocolate');
+    const lookup=page.locator('.ll-lookup');
+    await expect(lookup.locator('.sound-heading strong')).toHaveText('pingüino');
+    await expect(lookup.getByRole('button',{name:'Show the first n'})).toBeVisible();
+    await lookupWord(lookup,'chocolate');
+    await expect(lookup.locator('.sound-parts .pair').first()).toContainText('ch');
     await page.goto('/story/A1');
     await expect(page.locator('.ll-passage')).toContainText('En la panadería');
     await page.locator('.ll-choice').filter({hasText:'In the park'}).click();
