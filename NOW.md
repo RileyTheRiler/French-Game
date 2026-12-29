@@ -6,6 +6,8 @@
 
 Try it from the [word inspector](https://french-game-beryl.vercel.app/sounds) too. Select *taxi* or *México*, choose **x**, then **Compare x across words**. Now you can predict a sound in a different word. After choosing, hover over a speaker or move focus to it to compare the whole word’s sounds. Select the speaker to listen. This practice leaves your profile and story age alone.
 
+[Find a French activity](https://french-game-beryl.vercel.app/french). Choose **Browse all 39 activities** and type *dictee*. Select **La Dictée**, listen and write what you heard. Now try *listening* and choose a different activity. With the keyboard, Enter moves focus to the first result. Enter again opens it. Escape clears the search. Changing the language of the menu labels leaves the course profiles alone.
+
 [Collect a book](https://french-game-beryl.vercel.app/book-exchange). Did Alex change the place or the time? Choose **Play solo** and write a short note to Noa, or choose **Play together** and pass a phone to a friend. Tell them where to go and when. They can ask for a detail they missed. Compare what they first understood with what changed after the question.
 
 **A route for two players.** Start at [the picnic](https://french-game-beryl.vercel.app/picnic) and find the kite. Leave the book errand for later. Give your partner the complete plan without showing them the messages. If you want to try without any destination choices, use [the two private pages](docs/EXCHANGE.md#can-a-new-partner-act-without-seeing-choices) before either player sees the in-game listener screen.

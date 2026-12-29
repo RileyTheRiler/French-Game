@@ -476,3 +476,9 @@
 - Each answered card now shows all the letter groups for the word you just tried. The comparison speakers also switch the map. Use a pointer, a keyboard or a tap.
 - Spanish maps underline the stressed vowel and explain the short ending of *hoy*. Silent letters are crossed out and labelled in both languages.
 - Added 15 offline forms for [checking the recorded words and lines](docs/SOUND_REVIEW.md) with listeners who cannot see the answers.
+
+## 29 December 2026 · Find a French activity
+
+- Reach any of the 39 original French activities from **Browse all 39 activities**. Search across both sets of labels in English or French, with or without accents.
+- Start Daily Mix, Roleplay, Pronunciation Coach and Professional Suite directly from the list on a new profile.
+- Read the menu without waiting for each card to fade in. The shortcuts, goals and cards make room for enlarged text. The weekly plan distinguishes practice days from the separate number of sessions someone wants to plan.

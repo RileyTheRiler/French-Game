@@ -657,3 +657,11 @@ We changed one synthetic Spanish take. The original *giro* lost much of the init
 A learner comparing *gare* with *genou* might also want to know what **ou** does. The first version only explained **g**. Show the full map on the answer card even when the exercise started inside another word’s dialog. This avoids opening a stack of popovers. Keep the letter group being compared visible and use the reader’s existing analysis. Pointer movement and keyboard focus expose the mapping silently. Only pressing a speaker plays a recording. Pressing a choice never starts the microphone.
 
 The [dictionary check](docs/SPEECH.md#checking-the-words-on-the-prediction-cards) flagged two ways to represent the last sound of *hoy*. Keep the vowel convention used throughout the reader. Explain the glide on the answer card and mark stress with the same underline as the word inspector. A native-speaker review of the audio remains open.
+
+## 29 December 2026 · Make practice easy to find
+
+The original French menu placed most activities below the tips, goals and recommendations. In a 360-pixel-wide browser the page was more than 11,000 pixels tall. Waiting for the cards to appear could take nearly four seconds. The **Browse all 39 activities** button moves focus directly to the search field. Clearing the field restores the collection’s original order. The return button focuses the first quick link.
+
+The list uses [one set of destinations](src/components/collectionActivities.js). French and English titles and descriptions both contribute to the local search. A title match comes before a match in the description. Accents still appear in the displayed French. A search can omit them. Changing course language and changing the menu labels remain separate decisions.
+
+Daily Mix already opened directly from Quick start while its card appeared locked. The other three affected routes were also reachable directly. Removed the menu’s XP check for Daily Mix, Roleplay, Pronunciation Coach and Professional Suite. None of these choices changes story access, a practice band or the existing collection’s saved data. A learner should be able to ask for pronunciation practice on the first visit.

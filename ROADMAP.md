@@ -1,5 +1,14 @@
 # Prioritized backlog
 
+## Finding the original games · 29 December
+
+- [x] P0 · Fix the hard-to-read shop balance and weekday labels. Make every button visible as soon as it can receive focus.
+- [x] P0 · Reach all 39 French activity routes from the first screen. Keep the original order and preserve the quick links. Remove contradictory XP requirements on four menu buttons.
+- [x] P1 · Find the same activity in either menu language. Accept omitted accents, several search terms and the name of a skill. Keep searches on the device and out of progress.
+- [ ] P1 · Observe whether a new player can find a listening task on a real phone, clear the search and get back to the shortcuts. Include a screen reader, large text and a software keyboard. Check what happens when the keyboard closes.
+- [ ] P1 · Ask French speakers to check the new labels and collect queries that return an unexpected result during voluntary observation. Keep personal text out of reports.
+- [ ] P2 · Review the rest of the earlier collection’s interface translations, starting with instructions that block independent play.
+
 ## Predict a sound · 29 December
 
 - [x] P0 · Compare a new word against sound models already in the reader. Leave out the original word and visible hints. Cover all 13 spellings and 76 practice words.
