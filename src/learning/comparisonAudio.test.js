@@ -10,6 +10,7 @@ import { orderLines } from './data/orders.js';
 import { rehearsalLines } from './data/rehearsal.js';
 import { blueprintLines } from '../data/sentenceBlueprints.js';
 import { swapLines } from './exchange/lines.js';
+import { correctionLines } from './picnic/corrections.js';
 import { handoffLines } from './return/lines.js';
 import { previewLines } from './growth/preview.js';
 import { gardenLines } from './garden/lines.js';
@@ -59,7 +60,7 @@ function needed(lang) {
     // The explanation compares the positive article with the negative form.
     const syntax = lang==='fr' ? [...blueprintLines(), 'la'] : [];
     const contrasts = new Set(lang==='fr' ? ['tu','du','sur','ton','sous'] : ['la palabra es una.']);
-    for (const line of [...walkLines(lang), ...orderLines(lang), ...rehearsalLines(lang), ...travelLines(lang), ...familyLines(lang), ...gardenLines(lang), ...handoffLines(lang), ...previewLines(lang), ...swapLines(lang), ...syntax, (lang==='fr'?french:spanish)[0].read[0], ...lookupModels[lang]]) {
+    for (const line of [...walkLines(lang), ...orderLines(lang), ...rehearsalLines(lang), ...travelLines(lang), ...familyLines(lang), ...gardenLines(lang), ...handoffLines(lang), ...previewLines(lang), ...swapLines(lang), ...syntax, ...correctionLines(lang), (lang==='fr'?french:spanish)[0].read[0], ...lookupModels[lang]]) {
         speech.add(line.toLowerCase());
         for (const {word,next,phrase} of phraseTokens(line.toLowerCase())) {
             speech.add(word);
@@ -151,6 +152,19 @@ it('adds the French trees after the spelling practice without repacking any earl
         const key=slicePath(files[n],start,length);
         expect(Object.hasOwn(groups[9].offsets,key),line).toBe(true);
         expect(paths.filter(path=>path===key)).toHaveLength(1);
+    }
+});
+
+it('keeps all earlier packs when adding both orders of each meeting correction',()=>{
+    expect(groups[9].file).toBe('/speech/comparisons-440c0c8945af.bin');
+    for(const lang of ['fr','es']){
+        const {files,clips}=sample(lang);
+        for(const line of correctionLines(lang)){
+            const [n,start,length]=clips[line.toLowerCase()];
+            const key=slicePath(files[n],start,length);
+            expect(Object.hasOwn(groups[10].offsets,key),line).toBe(true);
+            expect(paths.filter(path=>path===key)).toHaveLength(1);
+        }
     }
 });
 

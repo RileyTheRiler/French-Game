@@ -99,6 +99,20 @@ describe('in-course sound coverage', () => {
         expect(phraseTokens('Parlez-vous anglais ?')[0].word).toBe('Parlez-vous');
         expect(analyzeWord('Parlez-vous','fr','anglais').link).toBeFalsy();
     });
+    it('shows the optional z of the recorded corrections only before the two model prepositions',()=>{
+        for(const word of ['pas','mais']){
+            for(const next of ['à','au']) {
+                const sound=analyzeWord(word,'fr',next);
+                expect(sound.ipa).toBe(word==='pas'?'paz':'mɛz');
+                expect(sound.link).toEqual({sound:'z',next});
+            }
+            for(const next of [undefined,'heureux','onze','une','avec','arrivé']){
+                const sound=analyzeWord(word,'fr',next);
+                expect(sound.link).toBeFalsy();
+                expect(sound.parts.at(-1).sound).toBe('');
+            }
+        }
+    });
     it('leaves aspirated h, protected vowels and optional liaisons alone',()=>{
         for (const [word,next] of [['vous','et'],['vous','avec'],['les','héros'],['les','onze'],['et','elle'],['enfants','adorables']]) {
             expect(analyzeWord(word,'fr',next).link).toBeFalsy();

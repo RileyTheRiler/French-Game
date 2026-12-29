@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { followUp, hearPlan, readMessage } from '../src/learning/picnic/plans.js';
 import { readHandoff } from '../src/learning/return/meeting.js';
+import { phraseTokens } from '../src/pronunciation/tokenize.js';
+import { analyzeWord } from '../src/pronunciation/analyze.js';
+import { correctionLines, correctionPair } from '../src/learning/picnic/corrections.js';
 import { interpret } from '../src/learning/exchange/interpret.js';
 
 // A speaker can explicitly give both parts of a plan AND reject one
@@ -123,4 +126,37 @@ it('checks both facts against a booking before accepting a correction for Sam',(
         expect(followUp(lang,good,'market')).toBe('settled');
         expect(followUp(lang,clash,'market')).toBe('check');
     }
+});
+
+for(const lang of ['fr','es']) it(lang+' · all 18 model pairs preserve the final place and time in both orders',()=>{
+    const models=[];
+    for(const [name,{places,times,read}] of Object.entries(errands)){
+        for(const [p,place] of places.entries()) for(const [t,time] of times.entries()){
+            if(name==='picnic'&&p!==t)continue;
+            const plan={place,time};
+            for(const change of name==='picnic'?[p?'place':'time']:['place','time']){
+                const other=change==='place'?places[1-p]:times[1-t];
+                const pair=correctionPair(lang,plan,change,other);
+                expect(pair).toHaveLength(2);
+                if(lang==='es')expect(pair[1]).toContain(', sino ');
+                for(const text of pair){
+                    expect(read(lang,text),text).toEqual(plan);
+                    expect(read(lang,text,true),text).toEqual(plan);
+                    expect(text).not.toContain('undefined');
+                    for(const {word,next,phrase} of phraseTokens(text)){
+                        const sound=analyzeWord(word,lang,next,phrase);
+                        expect(sound.approximate,word).toBeFalsy();
+                        if(lang==='fr' && (word==='pas' || word==='mais')){
+                            expect(sound.link).toEqual({sound:'z',next});
+                            expect(sound.parts.at(-1)).toMatchObject({letters:'s',link:true,sound:'z'});
+                        }
+                        expect(sound.parts.map(b=>b.letters).join('').toLowerCase()).toBe(word.toLowerCase());
+                    }
+                }
+                models.push(...pair);
+            }
+        }
+    }
+    expect(new Set(models).size).toBe(36);
+    expect(correctionLines(lang)).toEqual(models);
 });

@@ -98,6 +98,12 @@ export function courseLink(word,next) {
     if (entry?.words.has(next.toLowerCase())) return entry.sound;
 }
 
+// These four pairs use an optional link in the recorded corrections.
+// Do not infer it for other prepositions or across a pause.
+export function correctionLink(word,next) {
+    if (/^(pas|mais)$/i.test(word) && /^(à|au)$/i.test(next)) return 'z';
+}
+
 // In these clips, compare a silent ending with a consonant that is
 // pronounced even when the word stands alone, as in française and baguette.
 export function beforeEt(word,next) {
@@ -118,7 +124,7 @@ export function liaisonSound(word, next) {
     if (!/^[aàâæeéèêëiîïoôœuùûü]/.test(neighbour) &&
         !/^(y|yeux)$/.test(neighbour) && !/^h(abit|eure|omm|ôt|ôp|iver|orair|istoire|ier|umain|onnêt)/.test(neighbour)) return;
     if (neighbour==='et' || /^(oui|onze|huit|ouistiti)/.test(neighbour)) return;
-    const contextual=contextualEnding(word,next) || verbLink(word,next) || relayLink(word,next) || estLink(word,next) || courseLink(word,next);
+    const contextual=contextualEnding(word,next) || verbLink(word,next) || relayLink(word,next) || estLink(word,next) || courseLink(word,next) || correctionLink(word,next);
     if (contextual && contextual!=='silent') return contextual;
     const lower = word.toLowerCase();
     // In “chez vous avec …”, vous is a stressed pronoun.

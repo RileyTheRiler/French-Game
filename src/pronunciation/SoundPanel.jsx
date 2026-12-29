@@ -31,7 +31,7 @@ export default function SoundPanel({ word, lang, next, phrase, practice, gloss, 
     if (lookUp) return <p role="status">Looking up <strong lang="fr">{word}</strong>…</p>;
     const { parts, ipa, link, muted, beforeSucre, notes, source } = reading;
     const contextual = phrase || link || muted || reading.beforeEt || beforeSucre;
-    const optionalLink = link && /^(?:c[’']est|c[’']était|est|suis|bien|plusieurs|prêts|faut)$/i.test(word);
+    const optionalLink = link && /^(?:c[’']est|c[’']était|est|suis|bien|plusieurs|prêts|faut|pas|mais)$/i.test(word);
     const selected = parts[active];
     const pair=lang==='es' && contrastingLetters(parts);
     const occurrence=pair ? pair.positions.indexOf(active) : -1;

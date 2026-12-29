@@ -183,6 +183,11 @@ TU_VERBS = re.compile(
 
 
 def connected_speech(text, value):
+    # The correction models use the optional link in pas à/au and
+    # mais à/au. Attach the consonant to the following syllable to
+    # keep /z/ distinct before a vowel in this voice.
+    if text.lower().startswith(("à ", "au ")) and ", pas " in text.lower():
+        value = value.replace("paz ", "pa z").replace("mɛz ", "mɛ z")
     for word in re.findall(r"\b(\w+)\s+et\b", text.lower()):
         ending = BEFORE_ET.get(word)
         if ending:

@@ -9,6 +9,16 @@ def render(text, source):
 
 
 class FrenchReading(unittest.TestCase):
+    def test_meeting_corrections_keep_linking_z_before_the_vowel(self):
+        for text, original, expected in (
+            ("À trois heures, pas au parc mais à la gare.", "paz o pˈaʁk mɛz a", "pa zo pˈaʁk mɛ za"),
+            ("À cinq heures, pas à la bibliothèque mais au marché.", "paz a la- bibliotˈɛk mɛz o", "pa za la- bibliotˈɛk mɛ zo"),
+            ("Au parc, à deux heures, pas à trois.", "paz a tʁwˈa", "pa za tʁwˈa"),
+            ("Pas à", "paz ˈa", "paz ˈa"),
+        ):
+            self.assertEqual(render(text, original), expected)
+
+
     def test_kite_pickup_keeps_deux_linked_but_drops_the_extra_z_in_questions(self):
         self.assertEqual(render("Tu passes où ?", "ty pˈasz ˈu?"), "ty pˈas ˈu?")
         text = "On a deux adresses différentes. Je vais où ?"
