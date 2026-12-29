@@ -46,7 +46,7 @@ it('keeps target labels in a separate key and includes credits, blank sheets and
             return [code,{stamp,voice,text,sha}];
         }));
         expect(codes.size).toBe(key.length);
-        for(const id of ['fr-1','fr-2','fr-3','fr-4','fr-5','es-1','es-2','es-3','es-4','es-5']) {
+        for(const id of ['fr-1','fr-2','fr-3','fr-4','fr-5','fr-6','fr-7','es-1','es-2','es-3','es-4','es-5','es-6','es-7']) {
             const html=read(id,'listen.html');
             const view=new DOMParser().parseFromString(html,'text/html');
             expect(view.querySelectorAll('script,form,input,[src^="http"]')).toHaveLength(0);
@@ -54,7 +54,9 @@ it('keeps target labels in a separate key and includes credits, blank sheets and
             expect(read(id,'credits.txt')).toBe(readFileSync('public/speech-credits.txt','utf8'));
             const [columns,...blank]=read(id,'responses.tsv').trimEnd().split('\n');
             expect(columns.includes('first_stress')).toBe(id==='es-3');
-            expect(view.body.textContent).not.toMatch(/pícnic|Álex|intended_stress/);
+            expect(columns.includes('heard_boundary')).toBe(id==='fr-7');
+            expect(columns.includes('heard_ending')).toBe(id==='es-6');
+            expect(view.body.textContent).not.toMatch(/pícnic|Álex|sans alcool|trois heures|tiempo de hoy|intended_boundary|intended_stress/);
             expect(view.body.textContent.includes('stronger on first hearing')).toBe(id==='es-3');
             const clips=[...view.querySelectorAll('section')];
             expect(clips.length).toBe(blank.length);
@@ -106,5 +108,23 @@ it('separates the Spanish vowels from dialogues that could reveal the answers',(
     for(const word of ['vía','viaje','río','barrio','día','diez']) {
         expect(words).toContain(word);
         expect(lines.some(line=>line.includes(word))).toBe(true);
+    }
+});
+
+it('separates the connected speech and final vowel forms from isolated words',()=>{
+    const [words,pairs]=reviewLists('fr').slice(5);
+    expect(words.rows).toHaveLength(21);
+    expect(pairs.rows).toHaveLength(16);
+    const solo=words.rows.map(row=>row.text);
+    const boundaries=Object.fromEntries(pairs.rows.map(row=>[row.text,row.boundary]));
+    expect(boundaries).toMatchObject({'trois heures':'z','heures et':'ʁ','lait et':'none','française et':'z'});
+    for(const line of Object.keys(boundaries)) expect(solo).toContain(line.split(' ')[0]);
+    const [short,contexts]=reviewLists('es').slice(5);
+    expect(short.rows).toHaveLength(18);
+    expect(contexts.rows).toHaveLength(9);
+    const targets=short.rows.map(row=>row.text).filter(text=>text.endsWith('y'));
+    expect(targets).toHaveLength(9);
+    for (const word of targets) {
+        expect(contexts.rows.some(row=>row.text.toLowerCase().split(/[^a-z]+/).includes(word)),word).toBe(true);
     }
 });
