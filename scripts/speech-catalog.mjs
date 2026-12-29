@@ -1,6 +1,6 @@
 // Generate a list of public course strings only. User input, private decks,
 // microphone recordings and language records do not enter the speech pack.
-import { soundedPlus, verbLink, relayLink, estLink, phraseTokens, contextualEnding, liaisonSound, wordPattern } from '../src/pronunciation/tokenize.js';
+import { soundedPlus, verbLink, relayLink, estLink, courseLink, beforeEt, phraseTokens, contextualEnding, liaisonSound, wordPattern } from '../src/pronunciation/tokenize.js';
 import { stickerLines } from '../src/learning/stickers/lines.js';
 import { picnicLines } from '../src/learning/picnic/lines.js';
 import { moveLines } from '../src/learning/growth/moves.js';
@@ -30,7 +30,7 @@ import { french } from '../src/learning/data/fr.js';
 import { spanish } from '../src/learning/data/es.js';
 import { firstWords } from '../src/learning/data/first.js';
 import { placement } from '../src/learning/data/placement.js';
-import { examples, starterExamples, soundExamples } from '../src/learning/data/patterns.js';
+import { frenchJoinExamples, examples, starterExamples, soundExamples } from '../src/learning/data/patterns.js';
 import { recallNotes } from '../src/learning/data/recallNotes.js';
 import { notePhrases } from '../src/learning/lessonNotes.js';
 import { townFrench } from '../src/learning/data/town-fr.js';
@@ -55,6 +55,7 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     const verbLinks = new Set();
     const relayLinks = new Set();
     const estLinks = new Set();
+    const coursePairs = new Set();
     const add = (...items) => items.forEach(line => {
         if (!line) return;
         line = line.normalize('NFC').trim();
@@ -86,7 +87,8 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
                 for (const {word, next} of phraseTokens(line)) {
                     // Append the newer contextual readings at the end to
                     // avoid invalidating previously downloaded packs.
-                    if (estLink(word,next)) estLinks.add(word+' '+next);
+                    if (courseLink(word,next) || beforeEt(word,next)) coursePairs.add(word+' '+next);
+                    else if (estLink(word,next)) estLinks.add(word+' '+next);
                     else if (relayLink(word,next)) relayLinks.add(word+' '+next);
                     else if (verbLink(word,next)) verbLinks.add(word+' '+next);
                     else if (word.toLowerCase()==='plus' && liaisonSound(word, next)) plusLinks.add(word+' '+next);
@@ -185,8 +187,9 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     function indexWords(phrase) {
         for (const {word,next} of phraseTokens(phrase)) {
             parts.add(word);
-            if (lang==='fr' && (contextualEnding(word,next) || liaisonSound(word,next))) {
-                if (estLink(word,next)) estLinks.add(word+' '+next);
+            if (lang==='fr' && (beforeEt(word,next) || contextualEnding(word,next) || liaisonSound(word,next))) {
+                if (courseLink(word,next) || beforeEt(word,next)) coursePairs.add(word+' '+next);
+                else if (estLink(word,next)) estLinks.add(word+' '+next);
                 else if (relayLink(word,next)) relayLinks.add(word+' '+next);
                 else if (verbLink(word,next)) verbLinks.add(word+' '+next);
                 else parts.add(word+' '+next);
@@ -282,6 +285,10 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     appendBatch();
     if (lang==='fr') {
         add(...endings,...compoundNumbers,...plusLinks,...verbLinks,...relayLinks,...estLinks);
+        appendBatch();
+    }
+    if (lang==='fr') {
+        add(...coursePairs, ...frenchJoinExamples.map(([line])=>line));
         appendBatch();
     }
     const list = [...unique.values()];

@@ -68,7 +68,10 @@ FR_SINGLE = {
     "échouent": "eʃˈu",
     "steward": "stiwˈaʁd", "répétions": "ʁepetjˈɔ̃", "quignon": "kiɲˈɔ̃",
     "vitæ": "vitˈe", "curriculum vitæ": "kyʁikylˈɔm vitˈe", "révolution": "ʁevɔlysjˈɔ̃",
-    "on y": "ɔ̃n ˈi", "vous y": "vuz ˈi",
+    # In short isolated clips the model can swallow /z/ after /ʁ/
+    # or a nasal vowel. Lengthen it to match the complete utterances.
+    "plusieurs arrêts": "plyzjˌœʁzz aʁˈɛ", "certains habitants": "sɛʁtˈɛ̃zz abitˈɑ̃",
+    "on y": "ɔ̃n ˈi", "vous y": "vuz ˈi", "sans y": "sɑ̃z ˈi",
     "au": "ˈo", "aux": "ˈo", "ou": "ˈu", "rythme": "ʁˈitmə", "la": "lˈa",
     "as": "ˈa", "vis": "vˈi", "y": "ˈi", "fils": "fˈis", "pays": "peˈi",
     "quai": "kˈɛ", "ces": "sˈe", "mon": "mˈɔ̃", "tous": "tˈus",
@@ -126,7 +129,7 @@ def connected_speech(text, value):
     for word in re.findall(r"\b(\w+)\s+et\b", text.lower()):
         ending = BEFORE_ET.get(word)
         if ending:
-            value = re.sub(r"(?<!\S)" + re.escape(ending) + r"(?= e(?:\s|$))", ending[:-1], value)
+            value = re.sub(r"(?<!\S)" + re.escape(ending) + r"(?= [ˈˌ]?e(?:\s|$))", ending[:-1], value)
     # The short possessive example already contains this link. In a
     # complete sentence the phonemizer can switch to the noun for "sound".
     value = value.replace("sˈɔ̃ ɛ̃tɑ̃sjˈɔ̃", "sˈɔ̃n ɛ̃tɑ̃sjˈɔ̃")

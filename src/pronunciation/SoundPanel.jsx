@@ -12,7 +12,9 @@ export default function SoundPanel({ word, lang, next, phrase, practice, gloss }
     const [notice, setNotice] = useState('');
     if (!reading) return <p>Choose a word to see its sounds.</p>;
     const { parts, ipa, link, muted, notes, source } = reading;
-    const contextual = phrase || link || muted;
+    const beforeSucre = lang==='fr' && /^sans$/i.test(word) && /^sucre$/i.test(next);
+    const contextual = phrase || link || muted || reading.beforeEt || beforeSucre;
+    const optionalLink = link && /^(?:c[’']est|c[’']était|est|suis|bien|plusieurs|prêts|faut)$/i.test(word);
     const selected = parts[active];
     const group = practice && selected && contrasts[lang].find(item=>item.sounds.includes(selected.sound));
     const similar = comparisons(selected,word,lang);
@@ -41,6 +43,7 @@ export default function SoundPanel({ word, lang, next, phrase, practice, gloss }
                     onFocus={() => setActive(i)} onClick={() => setActive(i)}>
                     <b lang={lang}>{part.letters}</b>
                     <span className="ipa">{part.sound ? part.sounds.map(sound => '/' + sound + '/').join(' ') : 'silent'}</span>
+                    {part.link && <span className="sr-only">links to the next word</span>}
                     {part.stress && <span className="sr-only">stressed vowel</span>}
                 </button>)}
         </div>
@@ -62,7 +65,11 @@ export default function SoundPanel({ word, lang, next, phrase, practice, gloss }
             Practise /{group.sounds.join('/ and /')}/ →
         </Link>}
         {phrase && <p className="sound-example">In <strong lang="fr">{phrase}</strong>, pronounce the final <b lang="fr">s</b>. Compare the silent ending in <span lang="fr">plus tôt</span>.</p>}
-        {link && <p className="sound-example">In <strong lang="fr">{word} {next}</strong>, a liaison joins the words with <span className="ipa">/{link.sound}/</span>. Listen for the link.</p>}
+        {link && <p className="sound-example">In <strong lang="fr">{word} {next}</strong>, this speaker joins the words with <span className="ipa">/{link.sound}/</span>. This is called liaison.{optionalLink && ' Some speakers leave this link out.'}</p>}
+        {beforeSucre && <p className="sound-example">In <strong lang="fr">{word} {next}</strong>, the final s of <span lang="fr">sans</span> stays silent. The /s/ you hear starts <span lang="fr">sucre</span>.</p>}
+        {reading.beforeEt && <p className="sound-example">In <strong lang="fr">{word} {next}</strong>, there’s no liaison before <span lang="fr">et</span>.{' '}
+            {/^française$/i.test(word) ? 'The /z/ already belongs to the word.' :
+                /^baguette$/i.test(word) ? 'The /t/ already belongs to the word.' : 'The ending stays silent.'}</p>}
         {muted && <p className="sound-example">In <strong lang="fr">{word} {next}</strong>, the final <b lang="fr">{parts.at(-1).letters}</b> is silent. Compare the number on its own.</p>}
         <div className="sound-actions">
             <button type="button" onClick={() => listen(0.92)}><Volume2 size={17} /> Listen</button>

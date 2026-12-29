@@ -12,8 +12,11 @@ parser.add_argument("path", type=Path, help="Local directory with the extracted 
 parser.add_argument("language", choices=["fr", "es"])
 parser.add_argument("--limit", type=int)
 parser.add_argument("--pack", action="store_true")
+parser.add_argument("--pack-like", type=Path, help="Retain pack boundaries from an earlier catalog index")
 parser.add_argument("--contrasts", action="store_true", help="Render the second voice for sound pairs only")
 args = parser.parse_args()
+if args.pack_like and not args.pack:
+    parser.error("--pack-like requires --pack")
 root, lang = args.path, args.language
 if args.contrasts:
     model_name = {"fr": "fr_FR-upmc-medium", "es": "es_ES-sharvard-medium"}[lang]
@@ -88,11 +91,20 @@ def pack():
     out.mkdir(exist_ok=True, parents=True)
     lookup, blobs = {}, []
     core = 0
+    starts = set()
+    if args.pack_like:
+        # A small re-recording near the beginning would otherwise shift
+        # every subsequent pack. Keep later boundaries even when one
+        # group grows enough to split. New lines can still fill the tail.
+        previous = json.loads(args.pack_like.read_text())["clips"]
+        if list(previous) != [line.lower() for line in lines[:len(previous)]]:
+            parser.error("The previous catalog must be an exact prefix of the new one")
+        starts = {n for n, (_, offset, _) in enumerate(previous.values()) if offset == 0}
     for n, text in enumerate(lines):
         data = cache_path(text).read_bytes()
         if n == 80 and not args.contrasts:  # eight nursery prompts, 24 listening texts and 48 model utterances
             core = len(blobs)
-        if not blobs or (n==80 and not args.contrasts) or len(blobs[-1])+len(data)>512000:
+        if not blobs or n in starts or (n==80 and not args.contrasts) or len(blobs[-1])+len(data)>512000:
             blobs.append(bytearray())
         lookup[text.lower()] = [len(blobs)-1,len(blobs[-1]),len(data)]
         blobs[-1].extend(data)

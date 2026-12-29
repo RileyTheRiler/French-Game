@@ -11,7 +11,7 @@ import '../pronunciation/pairs.css';
 import FrenchEndings from './FrenchEndings';
 import SpanishVowels from './SpanishVowels';
 import OfflineAudio from './components/OfflineAudio';
-import { examples } from './data/patterns';
+import { examples, frenchJoinExamples } from './data/patterns';
 
 export default function Sounds() {
     const { lang, language } = useLearner();
@@ -58,6 +58,12 @@ export default function Sounds() {
                     <Listen compact text={line}/>
                 </div>)}
                 {lang === 'fr' && <>
+                    <h3>Listen for s at the end of the first word</h3>
+                    {frenchJoinExamples.map(([line,sound,meaning])=><div key={line}>
+                        <span><strong>s</strong><span className="ipa">{sound}</span></span>
+                        <p><Line>{line}</Line><br/><small>{meaning}</small></p>
+                        <Listen compact text={line}/>
+                    </div>)}
                     <h3>Three ways to say <i lang="fr"><Line>dix</Line></i></h3>
                     {['dix','dix minutes','dix heures'].map((line,i) => <div key={line}>
                         <span><strong>x</strong><span className="ipa">{['/s/','silent','/z/'][i]}</span></span>

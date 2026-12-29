@@ -25,6 +25,14 @@ export const starterExamples = {
     es: 'hola hoy hay hablar hora huevo helado chocolate chico noche leche coche lluvia calle llave llamar playa yo ayer guitarra guerra queso quiero aquí pequeño pingüino vergüenza año mañana niño sueño España español casa cine cielo corazón zapato cinco cena brazo barco vaca beber vivir amigo naranja gente giro México trabajo gato grande ahora agua sol libro perro pero rápido correr río carro caro rosa verde rojo escuela estrella madre padre pan gracias día dos bien tienda cuerpo fuego mundo ocho tres mesa amor café también acción tiempo muy autobús hombre mujer ciudad historia cuento feliz luz quieto escuela buenos tortilla arroz estoy comida familia manzana bocadillo pelota'.split(' ')
 };
 
+// Tap the first word to compare it with its isolated form. In the time
+// example the second ending stays silent even after a sounded s.
+export const frenchJoinExamples = [
+    ['Sans sucre', 'silent', 'without sugar'],
+    ['Sans alcool', '/z/', 'without alcohol'],
+    ['Trois heures et demie.', '/z/', 'three thirty']
+];
+
 // These newer examples already had recordings later in the French course.
 // Keep their original catalog positions when adding more sound tiles.
 export const soundExamples = {

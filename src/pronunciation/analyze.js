@@ -2,7 +2,7 @@ import { french, liaison } from './french.js';
 import { spanish } from './spanish.js';
 import { formatIPA } from './ipa.js';
 
-import { contextualEnding, wordPattern } from './tokenize.js';
+import { beforeEt, contextualEnding, wordPattern } from './tokenize.js';
 export { wordPattern };
 const sounds = {
     a: 'Open your mouth. Keep the vowel steady.', b: 'Bring the lips together. In Spanish, b and v share this sound.',
@@ -75,6 +75,12 @@ export function analyzeWord(input, lang, next, phrase) {
             notes.push('Here the i and the double l make /il/. In other words the same spelling can make /ij/.');
         }
     }
+    if (lang === 'fr' && /^(publierons|vérifierons|justifierait)$/i.test(word)) {
+        notes.unshift('The e before r is silent here. Go straight from /i/ to the French r.');
+    }
+    if (lang === 'fr' && /^(devrions|maintiendrions)$/i.test(word)) {
+        notes.unshift('In this ending, one i gives you /ij/. Hold the vowel briefly, then glide into the nasal vowel.');
+    }
     if (lang === 'fr' && /^[lms]$/i.test(word)) notes.push('On clothing labels, say the letter name. The vowel at the start is part of that name.');
     if (lang === 'fr' && /^convainc(re)?$/i.test(word)) {
         notes.push(word.toLowerCase().endsWith('re')
@@ -104,5 +110,5 @@ export function analyzeWord(input, lang, next, phrase) {
         if (/ll/i.test(word)) notes.push('This model uses the same sound for ll and consonant y. Regional accents vary.');
     } else if (!muted && parts.at(-1)?.sound === '') notes.push('The grey ending is silent in this reading.');
     const ipa = formatIPA(parts);
-    return { word, parts, ipa, link, muted, notes, source: approximate ? 'Spelling estimate' : source, approximate };
+    return { word, parts, ipa, link, muted, beforeEt:lang==='fr' && beforeEt(word,next), notes, source: approximate ? 'Spelling estimate' : source, approximate };
 }

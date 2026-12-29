@@ -21,7 +21,7 @@ import es from './data/es-speech.json';
 import { courses, placementCards } from './course';
 import { levels } from './model';
 import { birdLines } from './data/bird';
-import { soundExamples } from './data/patterns';
+import { soundExamples, frenchJoinExamples } from './data/patterns';
 import { townLines } from './data/town';
 import { contrastWords, contrastPhrases } from './data/contrasts';
 import { signs } from './data/signs';
@@ -43,7 +43,7 @@ for (const [lang,course] of Object.entries(courses)) {
                 if (reading.approximate) estimates.add(word);
                 if (!Object.hasOwn(clips, word)) missed.add(word);
                 const linked = word+' '+next;
-                if ((reading.link || reading.muted) && !Object.hasOwn(clips, linked)) missed.add(linked);
+                if ((reading.link || reading.muted || reading.beforeEt) && !Object.hasOwn(clips, linked)) missed.add(linked);
             }
         }
         expect([...missed]).toEqual([]);
@@ -68,7 +68,7 @@ for (const [lang,course] of Object.entries(courses)) {
         const required = [...soundExamples[lang], ...birdLines(lang),...contrastWords(lang),...contrastPhrases(lang),...signs[lang],...townLines(lang)];
         required.push(...replyLines(lang),...messageLines(lang),...growthLines(lang),...wordingLines(lang),...moveLines(lang),...picnicLines(lang));
         if (lang==="es") required.push(...sceneLines(escenas));
-        if (lang==='fr') required.push(...verbLines(), ...agreementLines(), ...sentenceLines(), ...reviewLines(), ...collectionLines(),...tracingLines(),...immersionLines(),...DICTATION_SENTENCES.map(item=>item.text),...regionalLines(),...survivalLines(),...freeChatLines(),...[...vocabularyList,...SHADOWING_PHRASES,...rhythmWords].map(w=>w.french),
+        if (lang==='fr') required.push(...frenchJoinExamples.map(([line])=>line), ...verbLines(), ...agreementLines(), ...sentenceLines(), ...reviewLines(), ...collectionLines(),...tracingLines(),...immersionLines(),...DICTATION_SENTENCES.map(item=>item.text),...regionalLines(),...survivalLines(),...freeChatLines(),...[...vocabularyList,...SHADOWING_PHRASES,...rhythmWords].map(w=>w.french),
             ...prosodyDrills.map(drill=>drill.text));
         // Feedback presents the complete sentence, including the answer
         // next to any fixed article, pronoun or apostrophe in the prompt.

@@ -75,6 +75,34 @@ export function relayLink(word,next) {
     if (/^doit-on$/i.test(word) && /^entendre$/i.test(next)) return 'n';
 }
 
+// Restrict these links to examples from the recordings. Some (especially
+// after a verb or adverb) can vary with register and speed.
+const courseNeighbours = new Map([
+    ['dans', ['z', 'un une']],
+    ['sans', ['z', 'y autre elles intérêt incidence engager imposer un en alcool accord accès']],
+    ['sous', ['z', 'un']],
+    ['vingt-deux', ['z', 'heures']],
+    ['plusieurs', ['z', 'arrêts']],
+    ['certains', ['z', 'habitants']],
+    ['quelles', ['z', 'alternatives']],
+    ['aucun', ['n', 'intérêt engagement accord']],
+    ['bien', ['n', 'éligible aussi à un essayer']],
+    ['tout', ['t', 'en oublié expliquer essayer annuler est appris']],
+    ['c’est', ['t', 'entendu à envoyé intéressant urgent alex']]
+].map(([word,[sound,neighbours]])=>[word,{sound,words:new Set(neighbours.split(' '))}]));
+
+export function courseLink(word,next) {
+    if (!next) return;
+    const entry=courseNeighbours.get(word.toLowerCase().replace("'",'’'));
+    if (entry?.words.has(next.toLowerCase())) return entry.sound;
+}
+
+// In these clips, compare a silent ending with a consonant that is
+// pronounced even when the word stands alone, as in française and baguette.
+export function beforeEt(word,next) {
+    return next?.toLowerCase()==='et' && /^(heures|fruits|lait|française|baguette)$/i.test(word);
+}
+
 // Include frequent links before a vowel or a known mute h. A space with
 // punctuation, an aspirated h or a protected word breaks the link.
 export function liaisonSound(word, next) {
@@ -82,12 +110,12 @@ export function liaisonSound(word, next) {
     const neighbour = next.toLowerCase();
     if (!/^[aàâæeéèêëiîïoôœuùûü]/.test(neighbour) &&
         !/^(y|yeux)$/.test(neighbour) && !/^h(abit|eure|omm|ôt|ôp|iver|orair|istoire|ier|umain|onnêt)/.test(neighbour)) return;
-    if (/^(oui|onze|huit|ouistiti)/.test(neighbour)) return;
-    const contextual=contextualEnding(word,next) || verbLink(word,next) || relayLink(word,next) || estLink(word,next);
+    if (neighbour==='et' || /^(oui|onze|huit|ouistiti)/.test(neighbour)) return;
+    const contextual=contextualEnding(word,next) || verbLink(word,next) || relayLink(word,next) || estLink(word,next) || courseLink(word,next);
     if (contextual && contextual!=='silent') return contextual;
     const lower = word.toLowerCase();
-    // In “vous et Marie” or “chez vous avec …”, vous is a stressed pronoun.
-    if (/^(nous|vous|elles)$/.test(lower) && /^(et|avec)$/.test(neighbour)) return;
+    // In “chez vous avec …”, vous is a stressed pronoun.
+    if (/^(nous|vous|elles)$/.test(lower) && neighbour==='avec') return;
     if (lower === 'quand' || (lower === 'comment' && /^allez(?:[-‐‑]vous)?$/.test(neighbour))) return 't';
     if (lower === 'plus' && /^(utile|utiles|agréable|agréables|en|être)$/.test(neighbour)) return 'z';
     if (lower === 'grand' && neighbour === 'homme') return 't';

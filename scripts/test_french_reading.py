@@ -28,6 +28,11 @@ class FrenchReading(unittest.TestCase):
         self.assertEqual(render("lait et","lˈɛt e"),"lˈɛ e")
         self.assertEqual(render("arrivent et","aʁˈivt e"),"aʁˈiv e")
 
+    def test_short_clips_with_a_stressed_last_word(self):
+        self.assertEqual(render("Heures et", "ˈœʁz ˈe"), "ˈœʁ ˈe")
+        self.assertEqual(render("Lait et", "lˈɛt ˈe"), "lˈɛ ˈe")
+        self.assertEqual(render("Sans y", "sɑ̃ iɡʁˈɛk"), "sɑ̃z ˈi")
+
     def test_keep_the_lexical_consonant(self):
         for word, ending in [("française", "fʁɑ̃sˈɛz"), ("baguette", "baɡˈɛt"),
                              ("suite", "syˈit"), ("Alex", "alˈɛks"), ("distance", "distˈɑ̃s")]:
