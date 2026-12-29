@@ -1,4 +1,4 @@
-import { babyActions, canVisitScene, characterAt, scenes, stageScenes } from './steps.js';
+import { babyActions, canVisitScene, characterAt, scenes, sceneTrail, stageScenes } from './steps.js';
 
 // The first three utterances come from a caregiver. The child can act on
 // them before saying a word. Later moves have a line for the player to try.
@@ -45,3 +45,20 @@ export function lineFor(id,lang) {
     return lang==='fr'?[fr,meaningFr]:[es,meaningEs];
 }
 export const moveLines=lang=>moves.map(({id})=>lineFor(id,lang)[0]);
+
+export function previewIndex(profile,stage=profile.highest) {
+    if(stage!==profile.highest) return moves.findIndex(move=>move.stage===stage);
+    if(!stage) return moves.indexOf(accessibleMoves(profile).at(-1));
+    const {current,list}=sceneTrail(profile);
+    const id=(current??list.at(-1)).id;
+    return moves.findIndex(move=>move.id===id);
+}
+
+export function previewAt(profile,index) {
+    const current=previewIndex(profile);
+    const move=moves[index];
+    const now=characterAt(profile);
+    const fraction=index===current?now.fraction:move.fraction;
+    const status=index===current?'Your story now':index>current?'Look ahead':'Earlier in life';
+    return {...move,fraction,status};
+}

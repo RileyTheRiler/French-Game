@@ -2,9 +2,11 @@ import { characterAt } from '../growth/steps';
 import Invitation from '../growth/Invitation';
 import { visitPlace } from './travel';
 import { StoryInvite } from '../story/PaperBird';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
+import { previewAt, previewIndex } from '../growth/moves';
+import { stopExample } from '../courseAudio';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, ChevronRight, Footprints, MailOpen, LockKeyhole, Map, Milestone, Sparkles } from 'lucide-react';
+import { ArrowRight, Check, ChevronDown, ChevronRight, Footprints, GalleryHorizontalEnd, MailOpen, LockKeyhole, Map, Milestone, Sparkles } from 'lucide-react';
 import { growth, stages } from '../model';
 import { useLearner } from '../useLearner';
 import { LensSwitch } from '../Elements';
@@ -58,13 +60,25 @@ function Identity({ stage, grown }) {
     </aside>;
 }
 
+const GrowthPreview=lazy(()=>import('../growth/GrowthPreview'));
+
 const ages=['8–12 mo','1–6 yrs','6–12 yrs','12–18 yrs','Tram','Drive','Guide'];
 
 function Trail({ stage, visit }) {
     const {profile}=useLearner();
     const hero=characterAt(profile);
     const [selected, setSelected] = useState(null);
-    const active = selected ?? stage;
+    const [preview,setPreview] = useState(null);
+    const moment = preview===null?null:previewAt(profile,preview);
+    const active = moment?.stage ?? selected ?? stage;
+    function show(index) {
+        stopExample();
+        setPreview(index);
+    }
+    function choose(i) {
+        setSelected(i);
+        if(moment || i>stage) show(previewIndex(profile,i));
+    }
     const info = stages[active];
     return <section className="ll-trail" aria-labelledby="trail-title">
         <div className="ll-row ll-spread">
@@ -74,18 +88,27 @@ function Trail({ stage, visit }) {
         <div className="ll-panel ll-stages">
             <div className="ll-trail-items">
                 {stages.map((s, i) => <button key={s.name} type="button" data-unlocked={i<=stage} aria-pressed={i===active}
-                    aria-current={i===stage ? 'step' : undefined} onClick={() => setSelected(i)}>
-                    <div className="ll-stage-figure"><Character stage={i} fraction={i===stage?hero.fraction:0}/></div>
+                    aria-current={i===stage ? 'step' : undefined} onClick={() => choose(i)}>
+                    <div className="ll-stage-figure"><Character stage={i} fraction={i===moment?.stage?moment.fraction:i===stage?hero.fraction:0}/></div>
                     <span className="ll-stage-state">{i===stage ? <Sparkles size={15}/> : i<stage ?
                         <Check size={14}/> : <LockKeyhole size={13}/>}</span>
-                    <strong>{i===stage && hero.name==='Preschooler'?'Preschool':s.name}</strong><span>{ages[i]}</span>
+                    <strong>{i===1?(i!==stage?'Early years':hero.name==='Preschooler'?'Preschool':'Toddler'):s.name}</strong><span>{ages[i]}</span>
                 </button>)}
             </div>
             <div className="ll-stage-info" aria-live="polite">
                 <span><strong>{info.place}</strong> · {active===stage && !stage?hero.action+'. Find familiar things together.':info.freedom}</span>
-                {selected===null && <Link to="/grow/moves" className="ll-link"><Footprints size={17}/> Play in the park</Link>}
-                {selected !== null && active<=stage && <button className="ll-link" type="button" onClick={() => visit(active)}>Visit <ArrowRight size={17}/></button>}
+                <button type="button" className="ll-link ll-open-ages" aria-expanded={Boolean(moment)}
+                    aria-controls="age-preview" onClick={()=>show(moment?null:previewIndex(profile,active))}>
+                    <GalleryHorizontalEnd size={18}/>{moment?'Close preview':'Preview all ages'}<ChevronDown size={16}/>
+                </button>
+                {selected===null && !moment && <Link to="/grow/moves" className="ll-link"><Footprints size={17}/> Play in the park</Link>}
+                {(selected !== null || moment) && active<=stage && <button className="ll-link" type="button" onClick={() => {setSelected(null); show(null); visit(active);}}>Visit <ArrowRight size={17}/></button>}
                 {active>stage && <Link to="/grow" className="ll-link">See the steps <ChevronRight size={17}/></Link>}
+            </div>
+            <div id="age-preview" hidden={!moment}>
+                {moment && <Suspense fallback={<p role="status">Opening the preview…</p>}>
+                    <GrowthPreview index={preview} move={moment} change={show}/>
+                </Suspense>}
             </div>
         </div>
         <p className="ll-subtle ll-footnote">Ages belong to the story. You can choose any level in <Link to="/practice">Practice</Link> whenever you like.</p>

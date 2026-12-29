@@ -1,0 +1,80 @@
+.ll-open-ages[aria-expanded="true"] svg:last-child { transform:rotate(180deg) }
+.age-card {
+  display:grid;
+  gap:12px;
+  padding:clamp(14px,2vw,24px) 3px 19px;
+  border-top:1px solid var(--ll-border);
+  text-align:left;
+  overflow-wrap:anywhere;
+}
+.age-card :where(p,h3) { margin:0 }
+.age-top,.age-caption,.age-voice,.age-sound,.age-labels {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:6px 16px;
+  justify-content:space-between;
+}
+.age-top h3 {
+  font:730 clamp(1.3rem,2.3vw,1.65rem)/1.2 Fraunces,Georgia,serif;
+  color:var(--ll-ink);
+  margin-top:4px;
+}
+.age-top [aria-live] { flex:1 1 15rem }
+.age-card .ll-link { padding:6px 0; min-height:44px; max-width:100%; text-align:left }
+.age-card button[aria-disabled=true] { background:#f1f4ef; color:#53635d; box-shadow:none; cursor:default }
+.age-card .age-top .ll-link[aria-disabled=true] { background:none }
+.age-scrub {
+  display:grid;
+  align-items:start;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  gap:clamp(5px,1.8vw,18px);
+}
+.age-track input[type=range] {
+  display:block;
+  margin:0;
+  width:100%;
+  min-width:0;
+  height:44px;
+  padding-inline:3px;
+  accent-color:var(--ll-teal);
+  cursor:pointer;
+}
+.age-labels { gap:1px 8px; padding:0 4px; color:#53635d; font-size:.8rem; font-weight:750; line-height:1.35 }
+.age-frame {
+  display:grid;
+  grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);
+  gap:clamp(16px,2.4vw,34px);
+  align-items:start;
+}
+.age-picture {
+  min-width:0;
+  border-radius:20px;
+  background:#fff0cc;
+  overflow:hidden;
+}
+.age-caption { padding:6px clamp(11px,1.8vw,20px); gap:0 9px; line-height:1.42 }
+.age-speech { min-width:0; display:grid; gap:9px; align-self:center }
+.age-sound { gap:7px }
+.age-task { font-weight:670; line-height:1.5 }
+.age-meaning,.age-note { font-size:.95rem; line-height:1.55 }
+.age-meaning { color:var(--ll-muted); margin-top:4px }
+.age-answer { min-width:0 }
+.age-model { font-size:clamp(1.17rem,2.3vw,1.46rem); font-weight:800; line-height:1.65 }
+.age-model [data-word-state=pattern] { text-decoration:underline; text-underline-offset:.2em; text-decoration-color:#ac5111; text-decoration-thickness:.1em }
+.age-note { padding:11px 15px; margin-top:13px; background:#e7f4ec; border-radius:4px 15px 15px 15px }
+.age-speech .age-cover { justify-self:start }
+.age-card>.ll-subtle { font-size:.88rem; line-height:1.5 }
+@media (max-width:48rem) {
+  .age-frame { grid-template-columns:minmax(0,1fr); gap:10px }
+  .age-picture { width:min(100%,29rem); justify-self:center }
+  .age-card { padding-inline:clamp(6px,2vw,13px) }
+  .age-top { gap:0 10px }
+  .age-top [aria-live] { flex-basis:13rem }
+  .age-card .age-caption strong { font-size:.93rem }
+}
+@media (max-width:24rem) {
+  .age-card { gap:9px }
+  .age-top [aria-live] { flex-basis:100% }
+  .age-labels { font-size:.77rem }
+}
