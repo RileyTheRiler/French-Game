@@ -681,3 +681,15 @@ For both conversation menus, a staggered card wrapper and a second fade on the u
 Players looking for a first game used to have to search a long list. Keep every destination, group the activities by purpose and lead with two choices. Someone can start with the child or go straight to a practical conversation.
 
 Keep the volunteer listening forms usable without a connection, scripts or an account. At 320 pixels, enlarged type with extra spacing overflowed the header. Let long words and codes wrap. Limit padding at phone widths. Keep recording identifiers and the blinded audio identical to the earlier forms.
+
+## 29 December 2026 · Understanding a whole correction
+
+The three scripts used to understand a single contrast on a later turn, yet could miss an explicit correction inside a full message. Keep one [reader](src/learning/picnic/plans.js) with separate lists of people, places and hours for each errand. For a full correction, recognise the rejected phrase and parse each remaining segment completely. The other words must state both facts, including a different value of the right kind. Never infer a time by eliminating one possibility or reconstruct a phrase across a refusal. Keep the shorter follow-up for a listener who already has context.
+
+[Say what changed](src/learning/picnic/CorrectionPractice.jsx) comes after the outcome. Give facts in English, invite a message and keep the recording hidden until requested. Reversing the order hides it again. Both controls stop playback. The listener’s actual route stays on the page and the example draws on the intended plan. No transcript of a learner’s attempt, speech capture or rating is needed. In pairs, only the shared review can open this prompt.
+
+The [speaker](docs/SPEECH.md#listening-for-the-correction) uses /z/ in *pas à*, *pas au*, *mais à* and *mais au*. Highlight the written **s** in these contexts and offer the isolated word. Other speakers can omit the link. Keep all ten installed comparison packs stable. The extra download provides both full lines and connected speech without relying on a device voice.
+
+The picnic and kite can both lead to the market at five. We changed the [listening design](docs/MEETING_REVIEW.md) after an automated check found duplicate final plans. Six recordings share this outcome, so the no-repeat rule calls for at least six forms per language. Each person receives only one. This reduces immediate priming and keeps the exercise short. The effects on learning and communication still need human study.
+
+The [two place names](docs/FRENCH_SOUNDS.md#two-places-in-a-change-of-plan) illustrate how to handle more than one dictionary transcription. Use the vowel heard in this sample for the letter tiles. Put the other reading in a note. We adjusted *bibliothèque* and kept *boulangerie* as recorded. Neither difference justifies a new spelling rule across French.

@@ -493,3 +493,11 @@
 
 - Follow a first game from the playroom or start with Lina’s picnic. Find the related activities by topic in [the play guide](NOW.md).
 - Read [the listening forms](docs/SOUND_REVIEW.md) with extra spacing on a narrow phone. The instructions and recording codes wrap to fit.
+
+## 29 December 2026 · Say what changed
+
+- Give a complete meeting plan and rule out an earlier place or time in one message. Try it with Lina, Sam or Noa. They can ask for clarification if the details conflict.
+- After the picnic, kite or book exchange, tell a friend what changed. Uncover a model and replay it slowly. Try saying the same thing with the changed detail in the other order.
+- Hear 72 full messages in French and Spanish after installing the game. Tap *pas* or *mais* before *à* or *au* in these lines to compare this speaker’s linking **s** with the word alone.
+- [Try six voice notes](docs/MEETING_REVIEW.md) with a fluent listener. The speaker’s script and the meeting answers stay in a separate file.
+- See why the recording uses /o/ in *bibliothèque* and goes straight from /ʒ/ to /ʁ/ in *boulangerie*. The word guide explains the other readings too.

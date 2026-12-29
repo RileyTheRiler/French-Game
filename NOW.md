@@ -6,7 +6,7 @@ Choose French or Spanish at the top of the game. **First time here?** Point to a
 
 [First words](#first-words-and-growing-up) · [Play with a friend](#what-did-your-friend-understand) · [Sounds in a story](#sounds-in-a-story) · [Letters](#letters-that-change-sound) · [Town](#a-day-in-town) · [French games](#french-games) · [Phone](#practice-on-a-phone) · [More ideas](#more-things-to-try)
 
-[Evidence](#why-these-activities) · [Progress](#reading-your-results) · [Release checks](#release-status) · [What to test next](#next)
+[Evidence](#why-these-activities) · [Progress](#reading-your-results) · [Release checks](#release-status) · [What to test next](#next) · [Continuing development](#continuing-development)
 
 ## First words and growing up
 
@@ -37,6 +37,8 @@ Try the [growth journal](https://french-game-beryl.vercel.app/grow) to see how t
 To start with a conversation at any age, open [Lina’s picnic](https://french-game-beryl.vercel.app/picnic). Ask what time the bus leaves. In Spanish, try *En el mercado.* Wait for the question, then give a time. In French, try *À quatre heures.* Give the place when Lina asks. Both endings lead to another person who needs your help.
 
 To try a correction, send *Je t’attends à la bibliothèque à quatre heures.* After confirming, Sam asks whether to come at five. Try *Non, pas à cinq heures, à quatre heures !* In Spanish, try *Nos juntamos en el mercado a las cinco.* When Sam offers a ride, correct the pickup place with *En el mercado, no en la biblioteca.* An unrecognised message may be valid. Rephrasing and phrase help remain available.
+
+**Can you put both details in one message?** At the library, try *À la bibliothèque, à quatre heures, pas à cinq.* At the market, try *A las cinco, no en la biblioteca, sino en el mercado.* Choose [Say what changed](docs/EXCHANGE.md#say-what-changed) after the conversation. Read the cues and say a correction. Open **Show an example**. Try the slow recording or tap *pas* in *pas à* to hear why the **s** sounds like /z/ here. Compare **Word alone**. Now try the other order without the model.
 
 [Find your red kite](https://french-game-beryl.vercel.app/picnic/kite). First, make a plan with Sam. Listen to his update and send Lina both details. What happens if you give her the original time and place? Choose **Try another change** to hear the other kind of update. To find out how Sam found the kite, start at [the picnic](https://french-game-beryl.vercel.app/picnic) and answer his follow-up.
 
@@ -178,7 +180,15 @@ The live-site check runs against the public address and verifies the revision in
 
 For the optional review, see [how to compare an independent translation with the answer list](docs/VALIDATION.md#vocabulary-review), [how to check Spanish word stress](docs/VALIDATION.md#listening-protocol) and [how to repeat the screen checks](README.md#verify-changes).
 
+## Continuing development
+
+Start with a task in [the backlog](ROADMAP.md). For a bug, keep the language, scene, device, step and expected result together. Use an invented example. Leave out names, profile data and recordings. If the character misunderstood one phrase, try a different valid phrase and a contradiction as well. Reproduce the failure in a small test, change one thing on a feature branch, run the [release checks](README.md#verify-changes) and record the result in [the report](TEST_REPORT.md).
+
+For a teaching change, first identify which result would lead to a different decision. Someone can miss an hour because of a muffled recording, a confusing contrast, an unfamiliar number or an inaccessible control. Ask what they heard before showing the answer. Keep [a first listen](docs/MEETING_REVIEW.md) separate from [a new task after a delay](docs/EXCHANGE.md#a-short-follow-up). A green software check can confirm which clip played. Only the listener can tell us what they made of it.
+
 ## Next
+
+Try one [listening form](docs/MEETING_REVIEW.md) with someone who has not seen the game. Where would they go and when? Record what they first understood before a replay. Keep the answer key separate. This is a check of the voice. For a later test of speaking, give other learners a new situation and a new partner.
 
 Try the [compare and listen procedure](docs/LEARNING_EVIDENCE.md#how-to-try-the-comparison). Can a new listener find the right bag or take an order from the first message? Record which parts they understood before they asked a question. Check whether the wording came from the model separately.
 

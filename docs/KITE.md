@@ -13,6 +13,8 @@ Start at [Lina’s picnic](https://french-game-beryl.vercel.app/picnic). Decide 
 
 Hover over a word, tap it or focus it and press Enter. Compare *au marché* with *à la boulangerie* or *en el mercado* with *en la panadería*. Listen for the difference between *deux adresses différentes* and *deux horaires différents*. In Spanish, compare the last vowel before the final **s** in *distintas* and *distintos*.
 
+**Say what changed.** Suppose Sam originally chose the bakery at five and later switched to the market. Lina hasn’t seen either message. Try *À cinq heures, au marché, pas à la boulangerie.* or *A las cinco, en el mercado, no en la panadería.* Can you say it with the bakery first and still get her to the market? Use [the two word orders](EXCHANGE.md#say-what-changed) after the scene. They follow your own destination and time.
+
 The game can follow a small set of place and time phrases. A request to clarify can mean the software missed a perfectly good reply. Keep track of these separately. The kite exchange is temporary. It reads the picnic ending for the selected language. It leaves the picnic, age, practice band and review schedule alone.
 
 ## A different errand the next day

@@ -223,6 +223,10 @@ Alex has your book. The afternoon meeting changes. You cannot go, so Noa offers 
 
 The [book exchange](EXCHANGE.md) is a playable response to the critique’s request for a later, unfamiliar errand. It also has a stand-alone opening. A player can try it immediately. To test what carries over from the kite, keep the book task unseen until the follow-up and let the listener write their answer before seeing any choices. The scene gives us a testable question. We have yet to observe that transfer with learners.
 
+### A choice of words after a misunderstanding
+
+Imagine your friend heard both two and three o’clock. At the end of the picnic, kite or book exchange, try [Say what changed](EXCHANGE.md#say-what-changed). Can you explain where to go, keep one fact and clearly reject the other? Say it once, listen to an example, cover it and put the correction in the other order. The meeting stays the same. The practice gives you a reason to notice *pas* in French and *no* in Spanish. The outcome still belongs to the listener. The app makes no judgment about the voice or proficiency of the speaker.
+
 ### What can you hear in a new word?
 
 In French, *ville* and *fille* both have **ill**. Say *vanille*. Which of the two words helps you read the end? Try the same game with the **g** in Spanish *giro* and *grande*. Then ask someone where to turn. Hearing *¿Dónde giro?* in a conversation gives the listener clues that the word on its own leaves out.

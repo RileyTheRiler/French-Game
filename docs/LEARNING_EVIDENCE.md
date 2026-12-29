@@ -161,6 +161,14 @@ In [The missing kite](KITE.md), a friend who knows the first meeting changes one
 
 An agreement between the two calendars can come from recall, rereading, a chosen phrase or a repair. A delayed book exchange with new places and times is a closer check of transfer. Record how much help was used and whether the listener got each detail on the first attempt. A separate first-hearing exercise checks whether fluent listeners can interpret the sound files at all.
 
+### Can you tell which part of a plan to discard?
+
+In [Say what changed](EXCHANGE.md#say-what-changed) the learner sees the facts and has a chance to produce the message before opening an example. Both orders give the same final plan. Listening for the last place or time works in only one order. Covering the line is a chance to retrieve the **wording** with meaning supplied. It cannot establish unaided recall of the situation.
+
+The retrieval and feedback studies above support trying an answer and comparing it with a model. They do not establish that these two word orders, colour cues or voices work better than practising one message. A fluent listener can first try the [masked listening check](MEETING_REVIEW.md) to help identify unclear audio. That check measures how the recording comes across.
+
+To investigate learning separately, give comparable learners either two orders or the same order twice. Keep number of attempts, audio access and time available alike. Later use unheard messages, different places and times, and both orders. Ask listeners for the meeting details before offering a replay. On a separate task, ask a new partner to act on the learner’s own correction. Report each fact on the first try and after clarification, amount of help, skipped items and uncertainty. Record whether the wrong detail was ruled out separately. A correct destination can come from context alone.
+
 ### Reading something from outside the course
 
 In the [reader](READER.md), a word can be familiar when pointed out and hard to produce a moment later. Try the cover exercise after reading for meaning. Accept other suitable phrasings in the partner task. In the printed-word exercise, compare the spelling with the original. Record any letter or sound clue separately from an unaided attempt. See the [research and proposed comparison](READER.md#what-supports-the-design).

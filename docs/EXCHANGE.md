@@ -10,6 +10,25 @@ In pairs, give the other player the device only when the game tells you to. The 
 
 Noa understands short messages about this errand. A correct message can fall outside Noa’s vocabulary. A match only means that two details reached the destination. A person might understand other wording, an accent or a gesture. Use story details only. Leaving, switching languages or reloading ends this round. The app does not save the note, record a voice or award proficiency for the result.
 
+## Say what changed
+
+Alex first said the train station at three. Now it’s two. A friend has heard both times. How could you make the change clear?
+
+| Language | Give the right time first | Rule out the old time first |
+| --- | --- | --- |
+| French | À la gare, à deux heures, pas à trois. | À la gare, pas à trois heures mais à deux. |
+| Spanish | En la estación, a las dos, no a las tres. | En la estación, no a las tres, sino a las dos. |
+
+Tell your friend the message in your own words. Ask them to say where they would go and when. After you finish the game, open **Say what changed**. The first cue stays the same. Read the other cues from left to right or top to bottom. Try your version before choosing **Show an example**. You can listen slowly, tap a word for sounds or cover the line. **Try the other order** hides the example and swaps the two cues. Choose the same button to switch back. Closing the activity resets just this exercise.
+
+The game uses Alex’s final plan as the example, even if your friend went somewhere else. It leaves the listener’s actual answer visible above. This part uses no microphone, keeps no response and changes no score. It is available after [Lina’s picnic](https://french-game-beryl.vercel.app/picnic) and [the missing kite](KITE.md), too.
+
+### What the scripted characters understand
+
+In these three scenes you can send a whole plan with one explicit contrast. In the book exchange, for example, try *Alex t’attend à la gare à deux heures, pas à trois.* or *Alex te espera en la estación a las dos, no a las tres.* Change the details to fit your messages. A complete first correction needs both the place and the time. A reply can correct only the time when the listener already has a place. An unrecognised or contradictory contrast prompts a check. A rejected time by itself never tells someone when to go.
+
+This is a limited set of expressions. The characters can recognise a meaning even with some spelling or grammar mistakes. They may also ask for help with a perfectly natural sentence. A real partner may hear something else. For a separate check of how the **recordings** come across, use the [listening forms](MEETING_REVIEW.md).
+
 ## Can a new partner act without seeing choices?
 
 For the organiser only. The in-game listener chooses among suggestions. The separate pages in this kit remove those suggestions. A listener can write anything, including uncertainty. Being able to do this with new plans after playing the kite story is a small test of transfer to a similar situation. The two tasks share a structure.

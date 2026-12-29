@@ -1,5 +1,17 @@
 # Prioritized backlog
 
+## What changed in the meeting? · 29 December
+
+- [x] P0 · Accept an explicit correction inside a whole plan in the picnic, kite and book exchange. Cover both languages and both word orders. Keep declined, ambiguous and incomplete messages from supplying missing facts.
+- [x] P0 · Keep the listener’s choice intact. Rehearse Alex’s intended plan after both people are ready. Keep the practice out of the learner profile.
+- [x] P1 · Play both versions and word-level audio offline. Show the optional /z/ that the speaker uses in four French word pairs. Keep punctuation in the example at 200% text size.
+- [x] P1 · [Make short listening forms](docs/MEETING_REVIEW.md) with separate first answers, replays and private keys. Give six different final plans in each form.
+- [x] P1 · Compare the correction words with [French](docs/FRENCH_SOUNDS.md#two-places-in-a-change-of-plan) and Spanish reference readings. Explain the two French vowel variants in the word guide.
+- [ ] P1 · Ask fluent listeners about unclear time expressions, the joining consonant and the contrast in Spanish. Keep information about wording, audio quality and regional preference separate.
+- [ ] P1 · Try unfamiliar times and meeting points with people who have not used the listening forms. Compare a repeated model with two word orders. Measure the listener’s first plan and any clarification after a delay.
+- [ ] P1 · Ask a screen reader user to describe the three cues, open the sound panel and return to a covered example on a real phone. Check focus after changing the order.
+- [ ] P2 · Collect only volunteered, de-identified paraphrases that the characters missed. Test new phrasing alongside contradictory and incomplete messages before widening the set.
+
 ## Read a tree and say something new · 29 December
 
 - [x] P0 · Make the whole French sentence visible at phone width and twice the usual text size. Keep its words in reading order and make the note about negation available on a touch screen.

@@ -175,3 +175,14 @@ Including the nine new recorded words takes the French comparison to 3,767 forms
 Try *Que vois-je à Paris ?* in the library. The full form *je* has /ʒə/ in isolation. In *vois-je* the model ends with the consonant /ʒ/, giving /vwaʒ/. In the letter, compare *tu me manques* and *tu me manques aussi*. This reading leaves the final **s** silent. In Pierre’s day, listen across the word boundaries of *dix heures* and *deux euros*. Both use /z/. The recorded *allons à* also has a linking /z/. These observations refer to the selected voices and phrases. A speaker may choose another reading for an optional link.
 
 At this point the isolated-form comparison with Lexique covers 3,785 French forms. Of those, 2,876 match exactly, 360 differ in the vowel group above, 15 have other differences and 534 are unlisted. The comparison only checks the transcriptions. The 38,062-form supplementary lookup is unchanged. See [the listening check](FRENCH_STORIES.md) for recordings.
+
+## Two places in a change of plan
+
+After [Say what changed](EXCHANGE.md#say-what-changed), tap a place name in the example. The French recordings and the dictionary entries can differ. We chose one reading for the highlighted letters and added the other reading to the explanation.
+
+| Place | What to look for | What else you may hear |
+| --- | --- | --- |
+| *bibliothèque* | The second **i** carries a short glide into **o**. The model uses /biblijotɛk/, consistent with Lexique. | IPA Dict gives /biblijɔtɛk/ with a more open vowel. |
+| *boulangerie* | **ge** contributes /ʒ/ in /bulɑ̃ʒʁi/. The **r** comes next, as in the course voice and IPA Dict. | Lexique gives /bulɑ̃ʒəʁi/ with a short schwa before /ʁ/. |
+
+We compared the 15 different written words in the French correction messages using the [same method](#what-was-compared) as above. Fourteen now match a Lexique reading exactly. *Boulangerie* is the one remaining difference. These are isolated words. A liaison in *pas à* is a separate decision about two words together. The comparison cannot establish which variant is more frequent or easier to understand.
