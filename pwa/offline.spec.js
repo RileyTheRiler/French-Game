@@ -649,6 +649,8 @@ test('hear the two n positions and a new lip position offline with starter audio
     const listen=await recordingCheck(page,'es');
     const lookup=page.locator('.ll-lookup');
     await compareNasals(lookup,listen);
+    await lookupWord(lookup,'nunca');
+    await listen(lookup,'nunca');
     await lookupWord(lookup,'enviar');
     await lookup.locator('.pair').filter({has:page.getByText('/n/',{exact:true})}).click();
     await expect(lookup.locator('.sound-tip')).toContainText('[m]');

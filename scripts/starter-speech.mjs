@@ -65,6 +65,9 @@ export function starterSpeech() {
                 // The journal also names the noun by itself. In French the
                 // clip for “l’eau” does not cover the separate word “eau”.
                 const keys = new Set(Object.values(samples[lang].items).map(item=>item.word));
+                // The transfer word reverses the two n sounds in pingüino.
+                // A separate slice preserves all installed comparison packs.
+                if (lang==='es') keys.add('nunca');
                 const labels=firstWords(lang).map(item=>item.answer);
                 for (const line of [...labels,...stickerLines(lang),...pictureLines(lang),...requestLines(lang)]) {
                     const key = line.toLowerCase();

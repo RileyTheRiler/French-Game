@@ -59,6 +59,7 @@ afterEach(()=>vi.unstubAllGlobals());
 function needed(lang) {
     const speech = new Set(soundExamples[lang].map(s=>s.toLowerCase()));
     if (lang==='fr') for (const line of numberExamples) speech.add(line);
+    if (lang==='es') speech.add('nunca');
     for (const {word} of predictionWords(lang)) speech.add(word.toLowerCase());
     // The explanation compares the positive article with the negative form.
     const syntax = lang==='fr' ? [...blueprintLines(), 'la'] : [];
