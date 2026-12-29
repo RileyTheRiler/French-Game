@@ -1,0 +1,95 @@
+.ll-nasals {
+    margin-top:16px;
+    color:#203f39;
+    background:#eef5ef;
+    border:1px solid #c9dfd2;
+    border-radius:16px;
+    font-size:.97rem;
+    line-height:1.58;
+    overflow-wrap:anywhere;
+}
+.ll-nasals summary {
+    cursor:pointer;
+    padding:13px 15px;
+    color:#155345;
+    font-weight:820;
+    border-radius:inherit;
+}
+.ll-nasals summary::marker { color:#226859 }
+.ll-nasals summary:hover { text-decoration:underline; text-underline-offset:.18em }
+.ll-nasals summary span { font-style:italic }
+.nasal-task { padding:0 14px 11px }
+.nasal-task p { margin:0; text-wrap:pretty }
+.nasal-task .ll-link { margin-top:7px; text-align:start; font-size:.94em; line-height:1.42 }
+.nasal-pick {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,6rem),1fr));
+    gap:8px;
+    margin-top:10px;
+}
+.nasal-pick button {
+    display:grid;
+    gap:3px;
+    min-height:48px;
+    background:white;
+    padding:11px 5px;
+    color:#20594b;
+    border:1px solid #629780;
+    border-radius:14px;
+    font-size:.88em;
+    font-weight:760;
+    line-height:1.45;
+    cursor:pointer;
+}
+.nasal-pick button:is(:hover,:focus-visible) { background:#dcf2e2; border-color:#115c4f }
+.nasal-pick span { font-size:1.24em; font-weight:660; color:#143e35 }
+.ll-nasals mark {
+    background:#ffdf91;
+    color:#53300c;
+    font-weight:850;
+    border-radius:.2em;
+    text-decoration:underline;
+    text-underline-offset:.11em;
+}
+.nasal-key { border-radius:6px; scroll-margin-block:80px }
+.nasal-model {
+    display:inline-flex;
+    flex-wrap:wrap;
+    align-items:center;
+    vertical-align:middle;
+    gap:3px;
+    max-width:100%;
+    margin-block:2px;
+}
+.nasal-audio {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,4rem),1fr));
+    gap:8px 4px;
+    margin:12px 0;
+}
+.nasal-audio .nasal-model {
+    flex-direction:column;
+    margin:0;
+    min-width:0;
+    border-radius:13px;
+    padding:8px 1px 4px;
+    background:white;
+}
+.nasal-audio .sound-word { max-width:100%; min-height:36px }
+.nasal-audio .nasal-model:has(.ll-audio-note) { grid-column:1/-1 }
+.nasal-model .ll-icon { color:#155346; background:white; border:1px solid #6a9986 }
+.nasal-model .ll-icon:not(:disabled):hover { color:white }
+.nasal-model .sound-word {
+    color:#104e3f;
+    font-weight:790;
+    text-decoration:underline;
+    text-underline-offset:.2em;
+    padding:2px;
+    line-height:1.48;
+}
+.nasal-model .ll-play:has(.ll-audio-note) { flex-wrap:wrap; gap:6px }
+.nasal-model .ll-audio-note { position:static; width:100%; box-shadow:none }
+.nasal-task ul { list-style:disc; padding-inline-start:1.24em; margin:.63em 0 .8em }
+.nasal-task li+li { margin-top:.5em }
+.nasal-task li::marker { color:#236555 }
+.nasal-task b[lang] { letter-spacing:.015em }

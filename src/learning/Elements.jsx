@@ -18,7 +18,7 @@ export function Prompt({ item }) {
     return <>{item.prompt.slice(0, at)}<Line>{item.term}</Line>{item.prompt.slice(at + item.term.length)}</>;
 }
 
-export function Listen({ text, slow, compact, onPlay, unavailable, disabled }) {
+export function Listen({ text, slow, compact, onPlay, unavailable, disabled, accessibleName }) {
     const { language, lang } = useLearner();
     const [failed, setFailed] = useState(false);
     const Icon = slow ? Turtle : Volume2;
@@ -33,8 +33,8 @@ export function Listen({ text, slow, compact, onPlay, unavailable, disabled }) {
     }
     const label = slow ? 'Listen slowly' : 'Listen';
     return <span className="ll-play">
-        <button type="button" className={compact ? 'll-icon' : 'll-btn secondary'} aria-label={label}
-            disabled={disabled} title={label} onClick={play}><Icon size={21} />{!compact && (slow ? 'Slowly' : label)}</button>
+        <button type="button" className={compact ? 'll-icon' : 'll-btn secondary'} aria-label={accessibleName ?? label}
+            disabled={disabled} title={accessibleName ?? label} onClick={play}><Icon size={21} />{!compact && (slow ? 'Slowly' : label)}</button>
         {failed && !unavailable && <span className="ll-audio-note" role="status">
             Enable audio and a {language.name} voice on this device.
         </span>}

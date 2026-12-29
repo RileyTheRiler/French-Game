@@ -11,6 +11,7 @@ import '../pronunciation/pairs.css';
 import MarketOrder from './MarketOrder';
 import FrenchEndings from './FrenchEndings';
 import SpanishVowels from './SpanishVowels';
+import SpanishNasals from './SpanishNasals';
 import OfflineAudio from './components/OfflineAudio';
 import { examples, frenchJoinExamples, lookupModels } from './data/patterns';
 
@@ -64,6 +65,7 @@ export default function Sounds() {
                                 onClick={()=>{setNotice('');setWord(text);setValue(text);}}>{text}</button>)}</div>
                     </details>}
                     <SoundPanel key={word} word={word} lang={lang} practice/>
+                    {lang==='es' && word.toLowerCase()==='pingüino' && <SpanishNasals key={'practice-'+word}/>}
                 </section>
                 <MarketOrder key={lang} lang={lang}/>
                 {lang === 'fr' && <FrenchEndings/>}
