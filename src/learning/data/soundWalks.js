@@ -27,7 +27,7 @@ export const walks = {
                 turn:6, reply:'On est six !', other:'On est quatre !',
                 hint:'They need more than four drinks. Look back at the friends who joined you.',
                 ending:'Your friend brings six drinks to the park. Time to play!',
-                transfer:'A friend joins your group. Can you change your reply to ask for seven drinks?'
+                transfer:'Two of you leave early. How many people are still there?', change:'There are four of us!'
             }
         },
         {
@@ -55,7 +55,7 @@ export const walks = {
                 turn:6, reply:'On rentre ce soir.', other:'On rentre demain.',
                 hint:'Your family is coming back the same day. Check the plan you made at the island.',
                 ending:'Your neighbour will meet you at the pier this evening.',
-                transfer:'Imagine you decide to stay overnight. What would you tell your neighbour now?'
+                transfer:'Imagine you decide to stay overnight. What would you tell your neighbour now?', change:'We’re coming back tomorrow.'
             }
         }
     ],
@@ -63,7 +63,7 @@ export const walks = {
         {
             id:'river', title:'Music by the river', place:'In Oaxaca',
             steps:[
-                ['x','Oaxaca','Oaxaca','You’re visiting Lina in Mexico. Tell a friend that Lina lives in Oaxaca.',
+                ['x','Oaxaca','city in Mexico','You’re visiting Lina in Mexico. Tell a friend where she lives.',
                     'Lina vive en Oaxaca.', 'Lina lives in Oaxaca.'],
                 ['c','calle','street','Lina invites you to a party by the river. Ask if this is the right street.',
                     '¿Es esta la calle?', 'Is this the street?'],
@@ -79,7 +79,7 @@ export const walks = {
                 turn:0, reply:'Vive en Oaxaca.', other:'Vive en Madrid.',
                 hint:'Madrid is in Spain. Remember the city in Mexico where you met Lina.',
                 ending:'Your friend finds Oaxaca on the map and asks you to send a photo of the party.',
-                transfer:'Someone asks where you live. Can you give your own answer?'
+                transfer:'Imagine Lina moves to Madrid. What would you tell your friend then?', change:'She lives in Madrid.'
             }
         },
         {
@@ -91,7 +91,7 @@ export const walks = {
                     'Sale en una hora.', 'It leaves in an hour.'],
                 ['g','grande','large','One of your bags is missing. Tell the clerk you’re missing a large suitcase.',
                     'Me falta una maleta grande.', 'I’m missing a large suitcase.'],
-                ['y','ayuda','you help','The clerk points to a desk. Ask the person there for help.',
+                ['y','ayuda','you help (formal)','The clerk points to a desk. Ask the person there for help.',
                     '¿Me ayuda, por favor?', 'Could you help me, please?'],
                 ['c','gracias','thanks','The attendant makes a call. Thank them for their help.',
                     '¡Muchas gracias!', 'Thank you very much!']
@@ -101,7 +101,7 @@ export const walks = {
                 turn:2, reply:'Es grande.', other:'Es pequeña.',
                 hint:'The small suitcase is someone else’s. Check how you described yours to the clerk.',
                 ending:'They find your large suitcase. You and Lina catch the train together.',
-                transfer:'Imagine you’re looking for a small suitcase instead. What would you say?'
+                transfer:'Imagine you’re looking for a small suitcase instead. What would you say?', change:'It’s small.'
             }
         }
     ]

@@ -62,7 +62,7 @@ export const patternSets = {
     }
 };
 
-function example(word,lang,letters) {
+export function markedReading(word,lang,letters) {
     const reading=analyzeWord(word,lang);
     if (!reading || reading.approximate) return;
     const at=reading.parts.findIndex(part=>part.letters.toLowerCase()===letters);
@@ -78,7 +78,7 @@ export function spellingPattern(lang,part) {
     const letters=part.letters.toLowerCase();
     const set=patternSets[lang]?.[letters];
     if (!set?.words) return;
-    const models=set.words.map(word=>example(word,lang,letters));
+    const models=set.words.map(word=>markedReading(word,lang,letters));
     if (models.some(model=>!model) || !models.some(model=>model.sound===part.sound)) return;
     return {letters,models,note:set.note};
 }

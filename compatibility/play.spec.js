@@ -3,6 +3,7 @@ import { checkAnswerSpace, enlargeText, findBird } from '../e2e/reading';
 import { firstSticker, heading, hiddenSticker, noLocation, privatePlace, reply, secondSticker } from '../e2e/stickers';
 import { direction, places } from '../src/learning/stickers/lines';
 import { seedMix } from '../e2e/mix';
+import { firstStop } from '../e2e/walk-through';
 import { finishGreeting } from '../e2e/first-requests';
 
 function press(locator) {
@@ -1049,4 +1050,14 @@ test('open a spelling comparison, play its last word and select a different soun
         await expect(pattern.locator('summary').filter({hasText:'Compare x'})).toHaveCount(0);
         await press(button(panel,'Close pronunciation'));
     }
+});
+
+test('retry a sound, open the phrase and take the next step in each language',async({page})=>{
+    await page.goto('/sounds');
+    for (const lang of ['fr','es']) {
+        await page.getByLabel('Learning language').selectOption(lang);
+        await firstStop(page,lang,null,press);
+        await fits(page);
+    }
+    expect(await page.pageErrors()).toEqual([]);
 });

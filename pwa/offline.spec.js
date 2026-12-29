@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { firstStop } from '../e2e/walk-through';
 import { compareX } from '../e2e/compare-x';
 import { playPartnerPage, playStickerBook } from '../e2e/stickers';
 import { pictureLines, picturePhrase } from '../src/learning/growth/picturePhrases';
@@ -528,6 +529,19 @@ test('compare four French and two Spanish readings of x after installing only th
     for (const lang of ['fr','es']) {
         await page.getByLabel('Learning language').selectOption(lang);
         await compareX(page,lang,await recordingCheck(page,lang));
+    }
+    expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
+    expect(await page.pageErrors()).toEqual([]);
+});
+
+test('try both sound walks after installing only the starter packs',async({page,context})=>{
+    await page.setViewportSize({width:390,height:844});
+    await install(page);
+    await context.setOffline(true);
+    await page.goto('/sounds');
+    for (const lang of ['fr','es']) {
+        await page.getByLabel('Learning language').selectOption(lang);
+        await firstStop(page,lang,await recordingCheck(page,lang));
     }
     expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
     expect(await page.pageErrors()).toEqual([]);
