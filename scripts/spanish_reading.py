@@ -16,6 +16,7 @@ ISOLATED = {
     "bilingüe": ("bˌiliŋɡˈue", "bilˈiŋɡwe"),
     "la guitarra": ("la ɣitˈara", "la ɡitˈara"),
     "gira": ("xˈiɾa", "xxˈiɾa"),
+    "giro": ("xˈiɾo", "xxˈiɾo"),
     "ley": ("lˈeɪ", "lˈei"),
     "la ley": ("la lˈeɪ", "la lˈei"),
     "litote": ("litˈote", "llitˈote"),

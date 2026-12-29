@@ -17,6 +17,7 @@ import { orderLines } from '../src/learning/data/orders.js';
 import { rehearsalLines } from '../src/learning/data/rehearsal.js';
 import { travelLines } from '../src/learning/data/travel.js';
 import { lookupModels } from '../src/learning/data/patterns.js';
+import { predictionWords } from '../src/learning/data/trySounds.js';
 import { walkLines } from '../src/learning/data/soundWalks.js';
 import { analyzeWord } from '../src/pronunciation/analyze.js';
 import { phraseTokens } from '../src/pronunciation/tokenize.js';
@@ -47,7 +48,7 @@ export function starterSpeech() {
             const samples=JSON.parse(readFileSync(new URL('../src/learning/growth/firstReports.json',import.meta.url),'utf8'));
             // Preserve the order and content digest of the installed set.
             // New lessons can reuse earlier clips without sending them again.
-            const installed=[], additions=[], family=[], reading=[], garden=[], handoff=[], ages=[], swap=[], included=new Set();
+            const installed=[], additions=[], family=[], reading=[], garden=[], handoff=[], ages=[], swap=[], predictions=[], included=new Set();
             function include(clip,group) {
                 if (!clip || included.has(clip.path)) return;
                 included.add(clip.path);
@@ -110,6 +111,7 @@ export function starterSpeech() {
                 addLesson(handoff,[],handoffLines(lang));
                 addLesson(ages,[],previewLines(lang));
                 addLesson(swap,[],swapLines(lang));
+                addLesson(predictions,predictionWords(lang).map(item=>item.word),[]);
             }
             const emit=group=>{
                 const offsets={};
@@ -125,7 +127,7 @@ export function starterSpeech() {
                 return {file,bytes,offsets};
             };
             // The original fields also work for clients with a single pack.
-            const index={...emit(installed),additions:[emit(additions),emit(family),emit(reading),emit(garden),emit(handoff),emit(ages),emit(swap)]};
+            const index={...emit(installed),additions:[emit(additions),emit(family),emit(reading),emit(garden),emit(handoff),emit(ages),emit(swap),emit(predictions)]};
             this.emitFile({type:'asset', fileName:comparisonPath.slice(1), source:JSON.stringify(index)});
         }
     };

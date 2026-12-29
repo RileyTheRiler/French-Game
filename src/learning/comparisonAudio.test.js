@@ -17,6 +17,7 @@ import { french } from './data/fr.js';
 import { spanish } from './data/es.js';
 import { travelLines } from './data/travel.js';
 import { lookupModels } from './data/patterns.js';
+import { predictionWords } from './data/trySounds.js';
 import { walkLines } from './data/soundWalks';
 import { soundExamples } from './data/patterns';
 import { comparisonPath, packPath, slicePath } from './speechPacks';
@@ -53,6 +54,7 @@ afterEach(()=>vi.unstubAllGlobals());
 // word cannot substitute for an audible liaison or a different speaker.
 function needed(lang) {
     const speech = new Set(soundExamples[lang].map(s=>s.toLowerCase()));
+    for (const {word} of predictionWords(lang)) speech.add(word.toLowerCase());
     const contrasts = new Set(lang==='fr' ? ['tu','du','sur','ton','sous'] : ['la palabra es una.']);
     for (const line of [...walkLines(lang), ...orderLines(lang), ...rehearsalLines(lang), ...travelLines(lang), ...familyLines(lang), ...gardenLines(lang), ...handoffLines(lang), ...previewLines(lang), ...swapLines(lang), (lang==='fr'?french:spanish)[0].read[0], ...lookupModels[lang]]) {
         speech.add(line.toLowerCase());
@@ -121,15 +123,16 @@ it.each(['absent','truncated','malformed','older'])('uses the original saved aud
     expect(fetch).not.toHaveBeenCalled();
 });
 
-it('retains the installed rehearsal pack and keeps every file below the worker limit',()=>{
-    expect(index.file).toBe('/speech/comparisons-d5938756e0f8.bin');
-    expect(index.bytes).toBe(1744402);
-    expect(groups.map(({file})=>file).slice(1,7)).toEqual([
+it('replaces the take of giro, retains the seven later packs and stays below the worker limit',()=>{
+    expect(index.file).toBe('/speech/comparisons-1fad0996cfbe.bin');
+    expect(index.bytes).toBe(1744924);
+    expect(groups.map(({file})=>file).slice(1,8)).toEqual([
         '/speech/comparisons-338f4722c0a0.bin','/speech/comparisons-096ac37b2086.bin',
         '/speech/comparisons-8c908a471a01.bin','/speech/comparisons-2b29485c9f94.bin',
-        '/speech/comparisons-106a965ac7d7.bin','/speech/comparisons-5767a66c54c9.bin'
+        '/speech/comparisons-106a965ac7d7.bin','/speech/comparisons-5767a66c54c9.bin',
+        '/speech/comparisons-8978dc2c9061.bin'
     ]);
-    expect(groups.length).toBeGreaterThan(7);
+    expect(groups.length).toBeGreaterThan(8);
     for(const {file,bytes} of groups){
         expect(assets.get(file).length).toBe(bytes);
         expect(bytes).toBeGreaterThan(0);

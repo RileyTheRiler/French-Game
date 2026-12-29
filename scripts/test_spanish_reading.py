@@ -34,8 +34,10 @@ class SpanishReading(unittest.TestCase):
         self.assertReading("La palabra es corro.", "la palˈaβɾa ˈes kˈoro.", "la palˈaβɾa ˈes kˈorro.")
         self.assertReading("Corro porque llueve.", "kˈoro pˌoɾke ʝuˈeβe.", "kˈorro pˌoɾke ʝuˈeβe.")
         self.assertReading("gira", "xˈiɾa", "xxˈiɾa.", True)
+        self.assertReading("giro", "xˈiɾo", "xxˈiɾo.", True)
+        self.assertReading("¿Dónde giro?", "dˈonde xˈiɾo?", "dˈonde xˈiɾo?", False)
         self.assertReading("Gira a la izquierda.", "xˈiɾa a la iskjˈeɾða.", "xˈiɾa a la iskjˈeɾða.")
-        for text, source in [("corro", "kˈoro"), ("gira", "xˈiɾa")]:
+        for text, source in [("corro", "kˈoro"), ("gira", "xˈiɾa"), ("giro", "xˈiɾo")]:
             self.assertEqual(spanish_reading(text, list(source), primary=False), (list(source), False))
 
     def test_two_vowels_after_stressed_i(self):
