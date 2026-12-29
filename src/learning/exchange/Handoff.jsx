@@ -24,12 +24,13 @@ export function Cover({phase,act}){
     </div>;
 }
 
-function Question({plan}){
+function Question({plan,pair}){
     const {lang}=useLearner();
     const ask=question(plan);
     if(!ask) return null;
     const [text,meaning]=askAgain(lang,ask);
     return <div className="bs-message">
+        <span className="bs-who">{pair?'A question your partner can try':'Noa asks'}</span>
         <div className="bs-row"><MessageCircle size={19}/><p className="bs-line"><Line>{text}</Line></p><Listen compact text={text}/></div>
         <p>{meaning}</p>
     </div>;
@@ -71,9 +72,9 @@ export function Write({state,act,assist}){
                     <textarea id="bs-text" className="bs-field" ref={input} value={text}
                         onChange={e=>{type(e.target.value);problem(false);}} maxLength={180} lang={lang} rows={2}
                         autoComplete="off" autoCorrect="off" spellCheck={false} aria-describedby="bs-help"/>
-                    <p className="ll-subtle" id="bs-help">Use made-up details. {pair?'Your partner reads this on the same screen.':'Noa can follow a limited set of phrases.'}</p>
+                    <p className="ll-subtle" id="bs-help">Use the story details. {pair?'Your partner reads this on the same screen.':'Noa can follow a limited set of phrases.'}</p>
                 </div>}
-            {rejected&&<p role="status" className="bs-note">Noa couldn’t work out the new detail. Try a shorter message, or see the example. Other wordings can work with a person.</p>}
+            {rejected&&<p role="status" className="bs-note">Noa couldn’t work out the new detail. Try a shorter message, or keep the first plan to see an example. Other wordings can work with a person.</p>}
             <div className="bs-row">
                 <button type="submit" className="ll-btn" disabled={!ready}>{label} {pair?<Users size={18}/>:<Send size={17}/>}</button>
                 {repair&&<button type="button" className="ll-link" onClick={()=>act({type:'keep'})}>Keep first plan</button>}
@@ -121,7 +122,7 @@ export function ReadBack({state,act}){
     const unclear=question(state.first);
     return <>
         <Plan plan={state.first} title={pair?'Your partner understood':'Noa understood'}/>
-        <Question plan={state.first}/>
+        <Question plan={state.first} pair={pair}/>
         <p>{pair?
             'Is this where and when you meant to send your partner? Ask what they heard before deciding.':
             unclear==='both'?'Noa couldn’t follow that message. A real listener might. Try the place and time without extra words.':

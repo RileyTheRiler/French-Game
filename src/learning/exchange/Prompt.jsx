@@ -6,16 +6,16 @@ import { appointment, updateLine } from './lines';
 
 export function Introduction({act}) {
     return <>
-        <p>Alex has a book for you. Two messages arrive, and the plan changes. Can a friend collect the book on your behalf?</p>
+        <p>Alex has your book. Listen for a change of plan, then tell a friend where and when to go.</p>
         <div className="bs-choice">
             <button type="button" onClick={()=>act({type:'start',mode:'solo'})}>
-                <UserRound/><span><strong>Play solo</strong>Write to Noa, a character who can follow short messages.</span><ArrowRight/>
+                <UserRound/><span><strong>Play solo</strong>Write a short note to Noa.</span><ArrowRight/>
             </button>
             <button type="button" onClick={()=>act({type:'start',mode:'pair'})}>
-                <Users/><span><strong>Play together</strong>Share this screen. Write a message or speak directly to your partner.</span><ArrowRight/>
+                <Users/><span><strong>Play together</strong>Pass this screen. Write or speak.</span><ArrowRight/>
             </button>
         </div>
-        <p className="ll-subtle">Your listener should miss both messages from Alex. If you play together, use headphones or read quietly while your partner looks away.</p>
+        <p className="ll-subtle">In pairs, use headphones or read quietly. Keep both messages from Alex hidden from your partner.</p>
     </>;
 }
 

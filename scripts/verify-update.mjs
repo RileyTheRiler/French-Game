@@ -18,6 +18,7 @@ import { checkWords, helpGuest } from '../e2e/travel.js';
 import { useFrenchList } from '../e2e/french-list.js';
 import { pickOrder } from '../e2e/order.js';
 import { previewGrowth } from '../e2e/preview-growth.js';
+import { exchange } from '../e2e/exchange.js';
 import { returnKite } from '../e2e/return-kite.js';
 import { findToy } from '../e2e/garden.js';
 import { recordingCheck } from './recording-check.mjs';
@@ -280,6 +281,13 @@ async function check(context,switchSite,entry,packs) {
         assert.deepEqual(await profiles(page),saved);
     }
     console.log('The kite messages worked offline without replacing the two unfinished picnic plans.');
+    await page.goto('/book-exchange');
+    for (const lang of ['fr','es']) {
+        await language(page,lang);
+        await exchange(page,lang,{pair:lang==='es',listen:await recordingCheck(page,lang)});
+        assert.deepEqual(await profiles(page),saved);
+    }
+    console.log('The book exchange worked offline for two listeners without changing either profile.');
     let records=saved;
     for(const task of tasks) records=await resume(page,task,records);
     assert.equal(await page.evaluate(()=>navigator.onLine),false);

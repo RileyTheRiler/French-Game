@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { previewGrowth } from '../e2e/preview-growth';
+import { exchange } from '../e2e/exchange';
 import { returnKite } from '../e2e/return-kite';
 import { findToy } from '../e2e/garden';
 import { shareBook } from '../e2e/family';
@@ -785,6 +786,19 @@ test('inspect the story ages and hear a future line before going online',async({
     for (const lang of ['fr','es']) {
         await page.getByLabel('Learning language').selectOption(lang);
         await previewGrowth(page,lang,{listen:await recordingCheck(page,lang)});
+    }
+    expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
+    expect(await page.pageErrors()).toEqual([]);
+});
+
+test('arrange a book collection with a partner and alone after a fresh install',async({page,context})=>{
+    test.setTimeout(120_000);
+    await install(page);
+    await context.setOffline(true);
+    await page.goto('/book-exchange');
+    for(const lang of ['fr','es']){
+        await page.getByLabel('Learning language').selectOption(lang);
+        await exchange(page,lang,{pair:lang==='es',listen:await recordingCheck(page,lang)});
     }
     expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
     expect(await page.pageErrors()).toEqual([]);

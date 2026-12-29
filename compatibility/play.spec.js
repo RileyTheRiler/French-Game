@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { previewGrowth } from '../e2e/preview-growth';
+import { exchange } from '../e2e/exchange';
 import { returnKite } from '../e2e/return-kite';
 import { findToy } from '../e2e/garden';
 import { shareBook } from '../e2e/family';
@@ -1312,5 +1313,16 @@ for (const lang of ['fr','es']) {
         await previewGrowth(page,lang,{press,check:fits});
         await fits(page);
         expect(await page.evaluate(l=>localStorage.getItem('lingolift.v1.'+l),lang)).toBeNull();
+    });
+}
+
+for(const lang of ['fr','es']){
+    test(lang+' · the first collection and the repair are both visible at the book exchange',async({page})=>{
+        test.setTimeout(90_000);
+        await page.goto('/book-exchange');
+        await page.getByLabel('Learning language').selectOption(lang);
+        await exchange(page,lang,{pair:lang==='fr',press,check:fits});
+        await fits(page);
+        expect(await page.pageErrors()).toEqual([]);
     });
 }
