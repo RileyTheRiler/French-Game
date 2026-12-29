@@ -80,6 +80,7 @@ export default function Review({state,again}){
             <button type="button" className="ll-btn" onClick={again}><RefreshCcw size={17}/>Another collection</button>
             <Link className="ll-link" to="/picnic/kite">The missing kite<ArrowRight size={16}/></Link>
         </div>
+        <p>Ready to try without answer choices? Play <Link className="ll-link" to="/lantern-night">Lantern Night</Link> with a partner.</p>
         <p className="ll-subtle"><BookOpen size={16} aria-hidden="true"/> Next time, swap roles. Try a different place in your town.</p>
     </>;
 }

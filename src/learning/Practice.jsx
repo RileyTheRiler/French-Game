@@ -3,7 +3,7 @@ import { People } from './town/People';
 import { StoryInvite } from './story/PaperBird';
 import { Link } from 'react-router-dom';
 import { BriefcaseBusiness, ArrowUpRight, AudioLines, Clapperboard, Blocks, BookOpenText, Bookmark, BookMarked, Boxes, ChevronRight, Clock3,
-    Gamepad2, GitBranch, Headphones, LetterText, ListChecks, Mails, MessagesSquare, MessageCircleMore, Mic, PenLine, ScanText, SpellCheck, Sticker, TimerReset, Users } from 'lucide-react';
+    Gamepad2, GitBranch, Headphones, LetterText, ListChecks, Lightbulb, Mails, MessagesSquare, MessageCircleMore, Mic, PenLine, ScanText, SpellCheck, Sticker, TimerReset, Users } from 'lucide-react';
 import { useLearner } from './useLearner';
 import { modes, stages, dueItems, needsWork } from './model';
 import { LevelSelector } from './Elements';
@@ -58,6 +58,10 @@ export default function Practice() {
             <Link to="/book-exchange" className="ll-mode">
                 <div className="ll-mode-icon ll-colour-0"><BookOpenText/></div>
                 <div><strong>The book exchange</strong><p>Pass on a change of plan, solo or with a partner.</p></div>
+            </Link>
+            <Link to="/lantern-night" className="ll-mode">
+                <div className="ll-mode-icon ll-colour-1"><Lightbulb/></div>
+                <div><strong>Lantern Night</strong><p>Two players, one screen. Can a friend follow directions without answer choices?</p></div>
             </Link>
             <Link to="/messages" className="ll-mode">
                 <div className="ll-mode-icon ll-colour-2"><Mails/></div>
