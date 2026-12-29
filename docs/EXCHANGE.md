@@ -1,0 +1,32 @@
+# Could a friend collect the book?
+
+A friend missed two messages. Tell them enough to collect a book this afternoon. Can they find the right place at the right time? Does asking once help?
+
+## Play now
+
+Open [the book exchange](https://french-game-beryl.vercel.app/book-exchange) in French or Spanish, from Practice or after finding the kite. Start anywhere. Use **Play solo** to write to Noa or **Play together** to pass one screen between two people. The speaker can speak directly, without using a microphone, or send a short note. Listen privately or read. Tap a word to see how the letters and sounds fit. Try telling the plan from memory.
+
+In pairs, give the other player the device only when the game tells you to. The listener gives the place and time they understood and can mark either detail **Not sure**. The speaker can keep that plan or clarify it. Compare the two attempts, then open Alex’s messages together. Try changing roles.
+
+Noa understands short messages about this errand. A correct message can fall outside Noa’s vocabulary. A match only means that two details reached the destination. A person might understand other wording, an accent or a gesture. Use story details only. Leaving, switching languages or reloading ends this round. The app does not save the note, record a voice or award proficiency for the result.
+
+## Can a new partner act without seeing choices?
+
+For the organiser only. The in-game listener chooses among suggestions. The separate pages in this kit remove those suggestions. A listener can write anything, including uncertainty. Being able to do this with new plans after playing the kite story is a small test of transfer to a similar situation. The two tasks share a structure.
+
+**Prepare.** From the repository run `node scripts/exchange-review.mjs /path/to/an/existing/directory`. Or unzip the prepared kit. Use willing partners. Explain what you will note. Stop on request. Keep the key, this guide and the observations sheet with you. Collect no names, recordings, addresses or real plans. Agree on deletion before starting.
+
+**Distribute.** Give the speaker one numbered speaker file in their chosen language. Give the listener only `listener.html` from the same language folder. The pages work independently with no internet. Keep the screens apart. Use headphones, or open the captions privately. On one device, give the listener paper and read out the question only after their first response. No participant needs a copy of the whole kit.
+
+**Keep the first attempt.** Ask the speaker to hear or read both messages, put the page away and pass on the final plan. Agree in advance whether to talk directly or write a note. The listener writes down what they understand in any language. Leave that response untouched. Ask the printed question once even if the plan sounds clear. After the speaker answers, write down the complete plan again. At this point show both responses to the organiser. Clear the boxes, close the pages and dispose of notes as agreed. No page submits a response.
+
+**Compare.** For each attempt separately, mark place and time as matched, different or unclear against the final plan in `coordinator-key.tsv`. Accept an equivalent description or a 12-hour time in the afternoon. Ignore spelling if the information is clear. Distinguish an unchanged detail lost in retelling from an update that was missed. Check the two details together. Could the listener act? Did a question rescue the plan or make it less clear? What help did each person use? Ask each person what they thought happened before attributing a problem to language.
+
+## A short follow-up
+
+- Let a player practise with the picnic and kite. After an agreed gap, for example two days, try one unseen book errand. Avoid playing the book game or reading examples from the kite guide first. Mark any previous exposure. A familiar plan counts as practice.
+- Deal a shuffled set of eight forms per language across speakers before repeating a form. Each initial plan has two possible changes. Each final plan occurs twice. Use a fresh listener where possible. A repeat of a similar task can teach the pattern. If the pair switches roles, keep that attempt separate.
+- Use `blank-observations.tsv` or paper. Keep language, delay, previous practice, speaking and writing, replay, captions, other help and the two attempts separate. Include unclear responses and missed follow-ups in a report. Never treat a missed follow-up as an incorrect answer.
+- Report counts with denominators. For example, of the pairs who returned, how many got both details on the first try? Of the ones who missed at least one detail, how many got both after the question? How many who first got both later lost a detail? With few examples, list the individual cases without identifying anyone.
+
+This can uncover a confusing recording or a useful way of asking again. It cannot establish a learning effect. To compare approaches, plan comparable groups and delivery conditions before starting. For example, give one group the linked picnic story and another the same language, practice and feedback in separate errands. Randomly allocate the version, keep the follow-up unfamiliar and have someone unaware of the version compare the responses. Account for prior knowledge, assistance and missed follow-ups. Neither task measures overall fluency or a child’s age.
