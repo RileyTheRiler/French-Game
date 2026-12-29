@@ -706,3 +706,14 @@ Automated checks cannot judge a partner’s speech, establish a child’s develo
 ### Course regression checks
 
 All 501 local Chromium browser cases passed with two workers, no retries and a separate development port. All 177 route and language cases passed at 320 × 736, 568 × 320, 768 × 1,024 and 1,440 × 920, including 354 scans for selected accessibility rules. Both complete course journeys began with blank profiles, finished all 48 missions, travelled, delivered parcels and exercised all 960 core cards across A1–C2. The suites overlap. The [main workflow](https://github.com/RileyTheRiler/French-Game/actions/workflows/ci.yml?query=branch%3Amain) separately verifies the deployed revision and plays on the public address.
+
+### Partner release on the public site
+
+Revision `ed79857` deployed to Vercel preview 8919563430 and production 8919608698. [Run 52430163777](https://github.com/RileyTheRiler/French-Game/actions/runs/52430163777) passed 501 Chromium tests, eight offline cases, the public mobile playthrough and all 96 compatibility cases across Chromium phone, WebKit phone and Firefox desktop. The installed update from `3c54acc` kept both profiles and used the saved speech packs.
+
+## 2026-12-29 · Larger type and wider spacing
+
+- The [four narrow-screen cases](e2e/text-size.spec.js) and [accent editing case](compatibility/play.spec.js) all failed on the previous production build (`ed79857`) and passed on the clean build of `ce41962`. On a 320-pixel viewport the old answer form reached 508 pixels and Check started at 368 pixels. On the revised screen Check starts at 29 pixels on the next line and the page fits. The chapter label, both first-word prompts and desktop header also failed independent checks on the old build.
+- Tested the production build in Chromium on 40 starting routes in both languages with 14 combinations of viewport, text size and spacing. These included doubled root text, 1.5 line height, 2em paragraph margins, .12em letter spacing and .16em word spacing. All 1,120 screens passed the selected width and clipping checks. All 279 header combinations passed at 31 widths from 320 through 1,680 pixels. These counts describe screen states, not different activities.
+- Checked all 16 first-word prompts at 12 sizes, tapped a toy for each, edited and submitted ten accented responses across five activities and changed chapters in both languages. Repeated the two-player game with both text overrides across 352 screens and 32 automated accessibility scans. No browser errors or violations of the tested rules were observed.
+- A clean `npm ci` and build passed. Installing that build over `ed79857` on the same origin preserved both profiles, the scheduled reviews, unfinished plans and exact audio offline. No saved speech pack was fetched again.

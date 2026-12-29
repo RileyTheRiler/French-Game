@@ -1,5 +1,12 @@
 # Prioritized backlog
 
+## Reading on a small screen · 29 December
+
+- [x] P1 · Keep language selection, the main menu and every practice level reachable with large or widely spaced text.
+- [x] P1 · Let the answer box, accent keys and submission button fit a 320-pixel screen. Check the story menu, partner cover and first-word prompt for clipped content even when the page itself fits.
+- [x] P1 · Reproduce each issue with browser tests on the previous version. Check the changes on both languages, including a real upgrade of an offline installation.
+- [ ] P2 · Check a narrow physical phone with enlarged system text and the keyboard open. Try dictation, a cursor edit with an accent, changing chapters and reaching the last action above the menu. Repeat with a screen reader.
+
 ## A partner in the garden · 29 December
 
 - [x] P1 · Give both players a chance to ask and describe. Keep the picture out of the listener’s view until the pair compares. Accept requests for more detail and support a round with no guess.

@@ -429,3 +429,9 @@ The sheets can be printed or displayed independently. Send each player only thei
 A fresh offline visit alone cannot reveal a lost profile, a stale worker or a repeated download after a release. Keep [one optional check](scripts/verify-update.mjs) for two local production builds on the same origin. Populate the old version through its public controls. Wait until the installed page references the new bundle, compare both profile strings, look for redundant pack requests and play the installed game with the network and system voice disabled. Share the byte comparison with the public production check.
 
 The script requires different application bundles. A build of the same code with only a different release marker would make the result uninformative. Use the previous published version and a candidate with application changes. An explicit migration of saved data may require a different equality check.
+
+## 2026-12-29 · Make the controls follow the text
+
+The width of an exercise depends on the space left by other content. A phone with increased text and a desktop with a sidebar can give the answer box similar amounts of room. Use the width of that space and the reader’s text size to decide when controls should stack. Let a long prompt determine the position of the toys. Keep the decorative title on the partner cover within the art and the actual page name in resizable text.
+
+A page can fit from edge to edge while still hiding a word inside a picture. Check the speaker, prompt, toys, menu items and chapter label directly. Reproduce the reported problem using the previous release. Also try text enlargement together with the spacing overrides in [WCAG 2.2 text spacing](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html). These stress tests exercise specific interactions. They do not establish complete accessibility or substitute for testing the on-screen keyboard and assistive technology on real devices.

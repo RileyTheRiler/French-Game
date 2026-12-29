@@ -344,3 +344,9 @@
 - A private drawing appears only after the player opens it. Hiding it removes the drawing, its description and the example. The listener can choose by text or picture, make a correction or compare without a guess.
 - Text view, normal and slow speech, the pronunciation panel and keyboard controls work offline. The album summary sits on the open page. A new game starts with new pictures and leaves both learning profiles alone.
 - [Lost & found](docs/PARTNERS.md) adds 32 separate role sheets for a station and a market. Mark an initial idea and final choice on paper or in an offline browser. The generator can also produce tagged A4 PDFs.
+
+## 29 December 2026 · Enlarged text
+
+- The main menu and practice levels can use two rows. The language name, mix size and level labels stay together.
+- At narrow widths, **Check** or **Send** can move below the text field. Accent keys grow vertically with the text.
+- The playroom leaves space for the full prompt and its speaker button above the toys. The partner cover, role descriptions and chapter selector adapt to the available space.
