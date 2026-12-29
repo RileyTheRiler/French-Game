@@ -120,3 +120,11 @@ The picture book has a problem that the picture itself cannot settle. The ball c
 > Mum said *Para mí*. Later she asks *¿Para quién es la pelota?* You’re talking **to her**. Can you tell her it’s hers?
 
 Copying her first line gives the ball to the wrong person. The direction of the conversation gives *mí* and *ti* a purpose. Still, a player can choose the only plausible remaining page or guess from the illustration. In the [independent check](PICTURE_BOOK.md), try another object with a new speaker and keep the first question, first answer and actual recipient separate. We do not yet know what transfers.
+
+## An empty bench
+
+Mum sees a toy. She asks if you see it too. You point. She names its location and moves the toys while you look away. The old answer might still be right by chance. It gives you no reliable information about the new location.
+
+Now you have a reason to ask. Mum gives you a short direction. You might find a different toy. She names what you found and where. When you succeed, take another toy and choose a hiding place. You now know something Lina needs. If you direct her under the bench while the toy is on it, she looks under it and reports back. Her next move depends on what you say next.
+
+Try hearing the exchange again with the speakers reversed. On another day, [give directions about different objects](GARDEN.md#will-the-directions-work-somewhere-else). A listener can copy a sound without understanding why the bench was empty. Keep the action, the explanation and the later attempt separate.

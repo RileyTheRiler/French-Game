@@ -1,12 +1,21 @@
 # Prioritized backlog
 
+## Hide and seek · 29 December
+
+- [x] P0 · Let a child point or speak and let another family member write a question. Keep both roles available without changing age or level.
+- [x] P0 · Check both languages on a phone, after a saved-audio update and in a fresh offline copy. Verify that a misunderstood clue sends Lina to the corresponding place.
+- [x] P1 · Compare location and question words on matched reports. Separate word counts from authored messages. Prepare [independent listening checks](docs/GARDEN.md).
+- [ ] P1 · Carry a changed plan across two parts of the town. Let a friend go where the player sent them, then fix a misunderstanding in the next scene.
+- [ ] P1 · Run [a different search with a partner](docs/GARDEN.md#will-the-directions-work-somewhere-else). Measure first destination, repair and amount of help separately.
+- [ ] P2 · Verify the difference between an empty spot and a hidden toy with a screen reader on a physical phone.
+
 ## Reading a passage · 29 December
 
 - [x] P0 · Keep pasted text out of network speech requests. Support reading even when only a remote voice is available.
 - [x] P0 · Restore keyboard focus after an attempt and a reveal. Keep long captions and enlarged text usable on narrow screens.
 - [x] P1 · Connect pronunciation, exact recall and all 48 course readings. Preserve the opt-in French vocabulary importer.
 - [x] P1 · Supply both bakery recordings on installation. Verify the other readings with downloaded voices.
-- [ ] P1 · Play an outdoor search with two speakers. Turn a misunderstood direction into a visible change and an opportunity to try again.
+- [x] P1 · Play an outdoor search with two speakers. Turn a misunderstood direction into a visible change and an opportunity to try again.
 - [ ] P1 · Try [a second meeting note](docs/READER.md#a-small-test-with-a-willing-partner) with independent readers. Can a new partner follow the message a day later?
 - [ ] P2 · Check installed voice selection on physical phones with a screen reader, including focus after restoring the printed word.
 

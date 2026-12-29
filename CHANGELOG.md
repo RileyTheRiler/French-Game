@@ -438,3 +438,9 @@
 - Keep new passages in the tab. Pasted text uses cached audio or a browser voice identified as local. Reading still works without either.
 - Use the same word controls in the French importer. Review matching senses before choosing whether to add a new entry.
 - Hear the first bakery reading in each language after installing the game. Save the language audio for the other passages.
+
+## 29 December 2026 · A garden by the bakery
+
+- Play hide and seek in both languages. Mum moves the toys. Use a picture, a question or a short request to find out where yours went. Hide a different toy and watch Lina follow your directions. Change the words when she reaches the wrong place.
+- See how your character takes part at different points in the story. Compare a noun or Mum with the words for “there” and “where” on matched forms from France and Mexico. The counts describe words people reported, never a learner’s age.
+- Keep the controls apart on small screens. Hear the calls, clues, word sounds and corrections on a first offline visit. The [guide](docs/GARDEN.md) includes a partner activity and a way to check the model voices without seeing the script.

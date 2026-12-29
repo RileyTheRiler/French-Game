@@ -8,6 +8,7 @@ Read [the game concept](docs/CONCEPT.md) for a walk through the first day, the c
 
 ## Start playing
 
+- **[Hide and seek](https://french-game-beryl.vercel.app/garden)** takes you to the bakery garden. Ask where Mum put a toy, find it and hide another one for Lina. She goes to the place you name. You can help her try again. Point, choose a phrase or write your own short direction. Try [a different hiding place with a partner](docs/GARDEN.md).
 - **[Read a passage](https://french-game-beryl.vercel.app/sounds/read)** lets you choose a course text or paste your own in French or Spanish. Tap a word to see its letter groups and sounds. Select **Cover in the text**, then try to bring it back from memory. [Try a note about a meeting place](docs/READER.md).
 
 - **[Our picture book](https://french-game-beryl.vercel.app/)** lets you play as the child or as another adult with Mum. Listen for the toy. In **Grown-up**, ask who wants it, fix a mix-up and answer Mum’s questions about the finished book. For *¿Para quién es la pelota?*, try *Para ti.* See the [listening check](docs/PICTURE_BOOK.md).

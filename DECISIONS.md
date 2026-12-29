@@ -603,3 +603,13 @@ A preview should never change which word a reader is trying to learn. Pin a word
 Put the common controls in the [reader](src/learning/reader). Let the restored French importer supply its own vocabulary and form. Confirm a new entry explicitly. Keep the text ephemeral, even in French. The privacy rule follows the passage into audio prompts, word previews, the pronunciation panel and the comparison after a reveal. Block fallback to an unverified or remote voice. The browser's local-service flag is the boundary we can enforce.
 
 A recording can be present inside a saved pack yet inaccessible on first use if only other clips in that pack have been installed. Include the two bakery readings and the missing words in the starter manifest. Preserve old pack digests so an existing install only retrieves the new material.
+
+## 29 December 2026 · Let the listener act on the direction
+
+Take the same three toys to an outdoor scene. Clear the old layout before hiding them. The new layout is independent of the first, so pointing where the toy was can succeed by chance. At first a gesture is enough to get a response. A child with some words can name the object, call Mum, make a request or try a whole question. The family’s longer lines remain available throughout. This makes the avatar’s growth visible without telling adult beginners what they are capable of.
+
+Follow the place in a recognised message even if it is the wrong one. An empty search gives the speaker a reason to clarify. Keep the original input in place for the revision. Offer a model separately. A missing accent on an otherwise clear message gets a spelling cue. Ambiguous directions, negation and mentions of another object can defeat a simple interpreter. In that case, ask for another message. No garden action changes age, a learning record or a level. [The partner exercise](docs/GARDEN.md) asks about a different location after a delay.
+
+Use reported items on the same forms when describing two words. The [counts](docs/GROWTH.md#there-or-where) cannot establish when a child produced a question or a phrase. Keep the possessive as an optional model because grouped French forms and the Spanish pronoun *mí* cannot establish that particular determiner. Preserve the separate French and Spanish samples, keep only aggregates and link to the original studies.
+
+Add one starter download containing the missing garden audio and leave the other four unchanged. Verify both languages on a fresh offline visit and after each of two older installations updates. The listening check separates a word someone recognises from a direction they can act on. Speaker quality and learning outcomes require independent evidence.

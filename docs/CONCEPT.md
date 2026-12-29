@@ -194,3 +194,9 @@ Lina wants to finish a photo album. You hear about a croissant and a baguette bu
 Luc’s library offers a different amount of support. Read along or listen, tap a word or phrase and set the page aside to answer one question. Come back to the line that supports the answer. For the train story, a delay changes the trip from two hours to three. Tell the person who is meeting you what changed.
 
 These activities use the original French collection. The [listening forms](FRENCH_STORIES.md) ask different listeners to try opposite photo requests or alternate recordings. A separate follow-up asks them to handle a new shopping errand. That is a proposed transfer task. No learner study has established the effect of these stories.
+
+### Hide and seek by the bakery
+
+Imagine revisiting the same garden at different ages. As a baby you point. Mum supplies a word and a place. Soon you can name the toy yourself. When it disappears, call to her. Later ask a whole question. In the meantime you can always take the other family role to try a longer reply. The [word comparisons](GROWTH.md#there-or-where) let you see how early vocabulary varies even within one language.
+
+Now hide the teddy bear for Lina. It is under the bench, but you tell her it’s on the bench. She goes there. No bear. Her reply is a chance to fix the misunderstanding. The [garden exercise](GARDEN.md) asks a practical question about the result. Could someone who has never seen this illustration follow your directions in another room?

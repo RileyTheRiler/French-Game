@@ -162,6 +162,31 @@ Below, the numerator counts forms on which both the noun and the verb “to want
 
 The [reproduction script](../scripts/check-development.py) matches the form ID, language, age and two item IDs. It verifies the same non-missing responses for both items and only emits totals. It checks for duplicate form IDs within each item and month. In Mexican Spanish at 30 months, 11 of the 308 entries per item are blank. The same 297 forms have values for the selected nouns and verb. A blank never counts as a negative response. French *vouloir* is item 614 and *je* is item 672. Spanish *querer* is item 431. The counts reflect the wording and coverage of these inventories. Different samples and checklists make a direct comparison of language development unsafe.
 
+### There or where?
+
+In [Hide and seek](https://french-game-beryl.vercel.app/garden), someone needs your help to find a toy. At first, point to what you can see. When Mum moves it out of sight, ask for help. The early scenes encourage different ways to get the same result. A gesture can bring a reply, a noun can tell Mum what you want and two words can bring her into the game. A longer question and a request with a verb are available as the story develops. Anyone can speak for the family.
+
+Try *Là, maman !* and *Où, maman ?* In Spanish try *¡Ahí, mamá!* and *¿Dónde, mamá?* The first draws Mum’s attention to a place. The second asks her to supply a place. Both can be useful during the same minute of play. The child can also practise claiming a toy. The checklist’s grouped French possessives and Spanish personal pronoun *mí* do not justify an age for *mon ballon* or *mi pelota*. We keep those examples separate.
+
+Open **Why point before asking?** Choose the toy or **Mum**. Compare two pairs on the same set of valid production checklists. The left number in each cell includes both the row word and *là* or *ahí*. The right includes the row word and *où* or *dónde*. A form can count in both. The denominator is the number of valid reports in the language at that month, including forms without the row word.
+
+| Form and word | 18 months | 24 months | 30 months |
+| --- | ---: | ---: | ---: |
+| France French · forms | 64 | 193 | 82 |
+| *ballon* | 12 / 3 | 111 / 79 | 63 / 54 |
+| *livre* | 7 / 2 | 92 / 68 | 62 / 54 |
+| *nounours* | 5 / 2 | 81 / 62 | 57 / 48 |
+| *maman* | 17 / 4 | 117 / 84 | 61 / 53 |
+| Mexican Spanish · forms | 75 | 126 | 297 |
+| *pelota* | 20 / 10 | 68 / 44 | 143 / 127 |
+| *libro* | 3 / 4 | 43 / 31 | 135 / 123 |
+| *osito* | 9 / 7 | 51 / 39 | 120 / 111 |
+| *mamá* | 21 / 11 | 72 / 46 | 162 / 138 |
+
+The comparison for *libro* at 18 months points the other way, by a single report. Even the more frequent pairs offer no timetable for an individual. A child who produced both items might never have used them together. No one measured pointing, asking, word order or the ability to follow a direction here. The order of turns in the garden is a design choice. Nothing in these counts converts another language, a second-language ability or a CEFR band into an age.
+
+The [aggregate file](../src/learning/garden/locationReports.json) gives item IDs and individual and paired counts. [The source check](../scripts/check-development.py) matches all six items by form and month, including the same exclusions at 30 months as the request table. The two place and question pairs use items 639 and 617 in France French, 665 and 628 in Mexican Spanish. For a different kind of evidence, try the [partner exercise](GARDEN.md#will-the-directions-work-somewhere-else).
+
 ### How much grammar can the same age include?
 
 **Source correction, 29 December 2026.** A previous version described the French complexity counts in a summary file as if they were part of the book’s analysis. The [summary file](https://github.com/langcog/wordbank-book/blob/859392a25660f7253c5f4b9ec1f1efc3eb4409b7/data/grammar/grammar_summary.feather) includes 119 French (France) complexity rows. The authors [exclude that inventory when constructing the morphosyntax dataset](https://github.com/langcog/wordbank-book/blob/859392a25660f7253c5f4b9ec1f1efc3eb4409b7/013-grammar.Rmd#L23-L30). Their code does not establish a reason for that choice. We withdrew our French complexity chart and the corresponding interpretation. This filter concerns the grammar analysis. It does not change the vocabulary figures from the separate Wordbank page data.

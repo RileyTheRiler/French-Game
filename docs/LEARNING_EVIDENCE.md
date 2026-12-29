@@ -102,6 +102,12 @@ The [wording comparison](GROWTH.md#two-ways-to-ask-for-the-same-thing) is one ap
 - [Original French reminders](../src/utils/srs.js) use a separate history. New words are available for practice without being counted as due. Scheduled words come first, ordered by due time. Self-ratings can influence dates. There is no validated recall probability or target date for fluency.
 - [Speech production](SPEECH.md) documents voices, coverage, timing and offline constraints. Pronunciation support includes estimates and synthetic audio. Automated decoding cannot check a speaker’s accent, comprehensibility or prosody.
 
+### What does a correct direction show?
+
+A listener can choose a bench from a toy name without knowing the words for “under” or “on”. In [Hide and seek](GARDEN.md) the family rearranges the scene before asking the player to look. All three spots remain plausible. When the player hides another toy, Lina follows the place named in the message even if it is empty. The player can watch what happened and try a correction. An unclear written response gets another chance and an optional example. A missing written accent can be addressed separately from a direction that was clear.
+
+This uses an information gap and a change of speaker. The [collaborative drawing study](https://aclanthology.org/2023.eacl-main.169/) illustrates why speakers might request more detail. The [review of transfer](https://doi.org/10.1037/bul0000151) gives a reason to check another setting after a delay. Neither investigated this game or its fictional ages. Following a direction, composing one and selecting a provided answer require different skills. The game leaves proficiency unchanged. The [partner task](GARDEN.md#will-the-directions-work-somewhere-else) varies both the objects and the setting. A result on an unfamiliar scene without help would address a different question from whether the same toy could be found twice.
+
 ### Reading something from outside the course
 
 In the [reader](READER.md), a word can be familiar when pointed out and hard to produce a moment later. Try the cover exercise after reading for meaning. Accept other suitable phrasings in the partner task. In the printed-word exercise, compare the spelling with the original. Record any letter or sound clue separately from an unaided attempt. See the [research and proposed comparison](READER.md#what-supports-the-design).
