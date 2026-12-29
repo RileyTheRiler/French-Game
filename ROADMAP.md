@@ -1,5 +1,15 @@
 # Prioritized backlog
 
+## Our picture book · 29 December
+
+- [x] P1 · Let beginners play as the child or help another adult with the baby. Give both roles the same first eight words. Keep entry to practice and further play independent of the chosen role.
+- [x] P1 · Vary who asks for information. Let the learner check a guess, act on a reply and answer as the other speaker when Mum checks the completed book.
+- [x] P0 · Keep the page on a switch of roles. Keep the next action clear of the mobile navigation bar and focused after a turn.
+- [x] P1 · Package the new audio for offline play. Give volunteer listeners short independent forms in either language. [Guide](docs/PICTURE_BOOK.md)
+- [ ] P1 · Check whether adults who pick **Grown-up** understand their role and whether they can use the same distinction with a new partner. Record who asked for a repetition and whether the correct person got the picture.
+- [ ] P1 · Extend private reading and pronunciation to pasted French and Spanish. Test device voice availability, recovery after a misspelling and keyboard access to a long text.
+- [ ] P1 · Bring a familiar person and a meaningful choice into the next trip outside. Reuse one phrase in a different relationship. Make the destination depend on what was understood.
+
 ## Conversations, photos and stories · 29 December
 
 - [x] P0 · Reproduce the Travel desk release’s Escape timing failure. Cancel an opening word card from its first frame and cover both pending and open states.
@@ -9,7 +19,7 @@
 - [x] P1 · Check upgrades from two earlier releases. Preserve both profiles, the writing draft and saved audio. Cover disabled installation, cancellation, larger text and reduced motion.
 - [x] P1 · Check blank forms, keyed clips and playback for [all four listening sets](docs/FRENCH_STORIES.md). Run the existing lint rules with no warnings.
 - [ ] P1 · Observe willing listeners with one form each. Distinguish hearing a word from using it. Keep first responses separate from revisions. Flag confusing requests and voice pairs for editing.
-- [ ] P1 · Give beginners the choice of helping a child or playing as the child at home in either language. Let them ask for information, act on the reply and correct a misunderstanding. Keep both routes open without an age test.
+- [x] P1 · Give beginners the choice of helping a child or playing as the child at home in either language. Let them ask for information, act on the reply and correct a misunderstanding. Keep both routes open without an age test.
 - [ ] P1 · Finish the importer’s keyboard and tap interactions. Let both languages use the same word and pronunciation controls on a learner’s own passage. Keep personal text private and corrections reversible.
 - [ ] P1 · Check installation, offline wake, dictation cancellation and sound-card focus on a real phone with a screen reader. Use the existing opt-in protocol for learner sessions.
 

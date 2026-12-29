@@ -12,6 +12,8 @@ LingoLift is a French and Spanish learning game about growing up in a small town
 
 An English-speaking beginner can start with sound and pictures. Someone returning after school French or Spanish can start further into the story. A stronger learner can go straight to interpreting tone, defending a position or repairing a misunderstanding. The intended audience includes adults and teenagers. A baby is a playable character, never a diagnosis of the player.
 
+If you prefer to play an adult from the first turn, choose **Grown-up** in the playroom. In **Our picture book**, you and Mum are making an album with a page each for her and the baby. She tells you where some of the pictures belong. You’ll have to ask about the others. When she checks a picture that belongs to her, her *pour moi* becomes your *pour toi*. Both roles let you leave the playroom with the same five words. The baby in a family story and the adult answering a question have different jobs.
+
 French and Spanish have separate starting checks, worlds, practice histories and recommendations. Someone might run a festival in Bellevue while learning how to ask for a drink in Villa Sol. Switching languages keeps those two lives separate.
 
 ### How to read this brief

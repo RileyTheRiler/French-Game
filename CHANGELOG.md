@@ -419,3 +419,10 @@
 - Stopped a cancelled dictation from clearing a typed answer or catching a word after pause. A new take now ignores interim results and old callbacks. Added a cancel control in Falling Words. The older text comparison helper no longer estimates pronunciation, rhythm or individual phonemes from a transcript.
 - Repaired Escape during an opening pronunciation preview and kept the word available to click when the preview is tall. Kept accents, elisions and ligatures distinct during vocabulary lookup. Honoured reduced motion in the French menus and kept controls usable at larger text sizes.
 - Kept the install offer available across routes and handled cancellation and already-used prompts. Updated collection providers and added a warning-free lint check to the build.
+
+## 29 December 2026 · Our picture book
+
+- Choose **Child** or **Grown-up** in the French or Spanish playroom. Find the same first words together. In the adult role, ask for missing information and decide where each picture belongs. Show Mum the right toy and answer two of her questions at the end.
+- Compare *pour moi* with *pour toi*, or *para mí* with *para ti*. Try a spoken question, check a typed one or use an example. Listen at either speed, read the answer or open a word to explore its sounds.
+- Change roles mid-book. A missing sticker and a repeated fifth picture after the last page were fixed. Phone players can reach the next action without the navigation bar covering it.
+- Add 39 synthetic recordings without changing old file locations. Keep both roles playable offline and prepare six short [listening forms](docs/PICTURE_BOOK.md) per language.
