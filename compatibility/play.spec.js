@@ -6,8 +6,28 @@ import { seedMix } from '../e2e/mix';
 import { firstStop } from '../e2e/walk-through';
 import { finishGreeting } from '../e2e/first-requests';
 
-function press(locator) {
-    return test.info().project.use.hasTouch ? locator.tap() : locator.click();
+// Only on this diagnostics branch, in two scripted tests with fixed prompts.
+test.beforeEach(async({page})=>{
+    await page.addInitScript(()=>{
+        window.samples = [navigator.maxTouchPoints,matchMedia('(hover: hover)').matches,matchMedia('(any-hover: hover)').matches];
+        for (const name of ['pointerdown','pointermove','pointerup','mousemove','click','touchend','lingolift:inspect']) {
+            document.addEventListener(name,e=>{
+                const target=e.target.closest('button, a')??e.target;
+                window.samples.push([Math.round(performance.now()),name,e.pointerType,e.clientX,e.clientY,e.movementX,e.movementY,
+                    e.sourceCapabilities?.firesTouchEvents,
+                    target.dataset?.pronounce || target.textContent?.slice(0,21)]);
+            },true);
+        }
+    });
+});
+async function press(locator) {
+    try {
+        return await locator.tap({timeout:4600});
+    } catch(e) {
+        const data=await locator.page().evaluate(()=>window.samples);
+        console.log('::warning title=Tap log::'+JSON.stringify(data));
+        throw e;
+    }
 }
 const button=(page,name)=>page.getByRole('button',{name,exact:true});
 async function fits(page) {
