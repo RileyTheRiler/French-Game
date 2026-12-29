@@ -8,6 +8,7 @@ import { argv, env } from 'node:process';
 import { chromium, expect } from '@playwright/test';
 import { useLaterSample } from '../e2e/first-requests.js';
 import { playPartnerPage } from '../e2e/stickers.js';
+import { pickOrder } from '../e2e/order.js';
 import { recordingCheck } from './recording-check.mjs';
 
 const contentTypes={
@@ -186,6 +187,13 @@ async function check(context,switchSite,entry,packs) {
     }
     console.log('Both picture phrases and later word samples worked offline after the update.');
     console.log('The comparison recordings for Regarde and Mira matched the selected spelling groups.');
+    await page.goto('/sounds');
+    for(const lang of ['fr','es']){
+        await page.getByLabel('Learning language').selectOption(lang);
+        await pickOrder(page,lang,await recordingCheck(page,lang));
+        assert.deepEqual(await profiles(page),saved);
+    }
+    console.log('Both market orders played the expected recordings offline.');
     let records=saved;
     for(const task of tasks) records=await resume(page,task,records);
     assert.equal(await page.evaluate(()=>navigator.onLine),false);
