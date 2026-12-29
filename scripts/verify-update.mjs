@@ -6,6 +6,7 @@ import { createServer } from 'node:http';
 import { extname, join, resolve } from 'node:path';
 import { argv, env } from 'node:process';
 import { chromium, expect } from '@playwright/test';
+import { useReader } from '../e2e/passage.js';
 import { useLaterSample } from '../e2e/first-requests.js';
 import { playPartnerPage } from '../e2e/stickers.js';
 import { hearCall } from '../e2e/rehearsal.js';
@@ -248,6 +249,13 @@ async function check(context,switchSite,entry,packs) {
     await startDay(page);
     assert.deepEqual(await profiles(page),saved);
     console.log('Pierre and Lina played offline with separate voices after the update.');
+    await page.goto('/sounds/read');
+    for (const lang of ['fr','es']) {
+        await language(page,lang);
+        await useReader(page,lang,{listen:await recordingCheck(page,lang)});
+        assert.deepEqual(await profiles(page),saved);
+    }
+    console.log('Both bakery readings played offline. Word recall left the profiles unchanged.');
     let records=saved;
     for(const task of tasks) records=await resume(page,task,records);
     assert.equal(await page.evaluate(()=>navigator.onLine),false);

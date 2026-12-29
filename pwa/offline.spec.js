@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { shareBook } from '../e2e/family';
+import { french } from '../src/learning/data/fr';
+import { spanish } from '../src/learning/data/es';
 import { useReader } from '../e2e/passage';
 import { playStop, dayVoices } from '../e2e/pierre';
 import { stops } from '../src/games/SentenceBuilder/scenarios';
@@ -53,6 +55,24 @@ async function playSavedScene(page,id,opening) {
     await page.getByRole('button',{name:'Start over'}).click();
     await page.getByRole('button',{name:'Next line'}).click();
     await expect(caption).not.toContainText(opening);
+}
+
+async function readOfflinePassage(page,lang) {
+    const unit=(lang==='fr'?french:spanish).at(-1);
+    await page.goto('/sounds/read');
+    await page.getByLabel('Choose a passage').selectOption(unit.id);
+    await page.getByRole('button',{name:'Open passage'}).click();
+    const listen=await recordingCheck(page,lang);
+    await listen(page.locator('.rp-audio'),unit.read[0],'Listen slowly');
+    const words=page.locator('.rp-lines button[data-pronounce]');
+    const last=await words.last().textContent();
+    await words.last().click();
+    await listen(page.getByRole('dialog'),last);
+    await page.getByRole('button',{name:'Cover in the text'}).click();
+    await page.getByLabel('Your word',{exact:true}).fill(last);
+    await page.getByRole('button',{name:'Check word'}).click();
+    await expect(page.locator('.rp-result .rp-answer')).toHaveText(last);
+    await listen(page.locator('.rp-audio'),last,'Hear the word');
 }
 
 async function playOfflineKite(page,lang) {
@@ -277,6 +297,7 @@ test('optional course packs can be saved, verified and used offline',async({page
     await page.locator('[data-pronoun="vous"]').getByRole('button',{name:/^Hear /}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
     await playOfflineKite(page,'fr');
+    await readOfflinePassage(page,'fr');
 });
 
 test('read all six original French books for the first time with only the saved voice',async({page,context})=>{
@@ -345,6 +366,7 @@ test('Spanish audio resumes after a network interruption, including consonant co
     await page.getByRole('button',{name:'Listen slowly'}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
     await playOfflineKite(page,'es');
+    await readOfflinePassage(page,'es');
 });
 
 test('save just one French review topic, play words, examples and tapped sounds offline, then remove it',async({page,context})=>{
