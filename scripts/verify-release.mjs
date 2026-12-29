@@ -220,6 +220,13 @@ async function checkSpanishVowels(page) {
         await listen(trip.getByRole('group',{name:reply,exact:true}),reply);
     }
     const lookup=page.locator('.ll-lookup');
+    await lookup.getByRole('textbox').fill('pingüino');
+    await lookup.getByRole('textbox').press('Enter');
+    for(const [position,cue,example] of [['first','[ŋ]','cinco'],['second','ridge','noche']]) {
+        await lookup.getByRole('button',{name:'Show the '+position+' n',exact:true}).click();
+        await lookup.locator('.sound-tip').filter({hasText:cue}).waitFor();
+        await listen(lookup.locator('.sound-comparisons'),example,example);
+    }
     for (const word of ['hoy','voy','soy','doy','estoy','muy','ley']) {
         await lookup.getByRole('textbox').fill(word);
         await lookup.getByRole('textbox').press('Enter');
@@ -673,7 +680,7 @@ async function checkGame(baseURL) {
         }
         assert.deepEqual(errors, []);
         const checks = 'French and Spanish practice, gradual growth, caregiver reports, later word counts and recorded picture phrases, joint vocabulary marks and family requests, two changing market orders, spelling comparisons in both languages, six different examples of x, sound walks in both languages, park moves, Lina’s picnic, both sticker pages, two-player handoffs, world travel, story choices, large-text word navigation and letter groups, ' +
-            'audio including exact recordings for French glides, liaison, verb endings, Spanish vowels and final y, the picnic, accepted vocabulary variants and story wordings, draft revision, messages, relay, ' +
+            'audio including exact recordings for French glides, liaison, verb endings, Spanish vowels, final y and both n letters in pingüino, the picnic, accepted vocabulary variants and story wordings, draft revision, messages, relay, ' +
             'grammar, workplace tasks, practice by activity, progress, the evidence guide and the original French collection';
         console.log('Verified '+checks+' on '+baseURL);
         if (production) console.log('::notice title=Playable LingoLift::'+baseURL+' passed the mobile production checks');

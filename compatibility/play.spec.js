@@ -1105,3 +1105,30 @@ test('read a stall order, carry one detail forward and open the dotted word',asy
         await press(button(panel,'Close pronunciation'));
     }
 });
+
+test('move between the two n letters in Lina’s message and both b letters in a new word',async({page})=>{
+    await page.goto('/sounds');
+    await page.getByLabel('Learning language').selectOption('es');
+    const stall=page.locator('.stall');
+    await press(button(stall,'Start order'));
+    await press(button(stall,'Read message'));
+    const word=button(stall.locator('.stall-quote'),'pingüino');
+    await press(word);
+    const panel=page.getByRole('dialog');
+    await press(button(panel,'Show the first n'));
+    await expect(panel.locator('.sound-tip')).toContainText('[ŋ]');
+    await press(button(panel,'Show the second n'));
+    await expect(panel.locator('.sound-tip')).toContainText('ridge');
+    await fits(page);
+    await press(button(panel,'Close pronunciation'));
+    await expect(panel).toHaveCount(0);
+    const lookup=page.locator('.ll-lookup');
+    await lookup.getByRole('textbox').fill('beber');
+    await lookup.getByRole('textbox').press('Enter');
+    await press(button(lookup,'Show the first b'));
+    await expect(lookup.locator('.sound-tip')).toContainText('Bring the lips together');
+    await press(button(lookup,'Show the second b'));
+    await expect(lookup.locator('.sound-tip')).toContainText('[β]');
+    await expect(lookup.locator('.sound-parts .pair[aria-pressed=true]')).toHaveAccessibleName(/second b/);
+    await fits(page);
+});

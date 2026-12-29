@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { contrastClip, contrasts } from '../learning/data/contrasts';
 import { comparisons } from './comparisons';
+import { contrastingLetters } from './spanishPosition';
 import { canPreview } from './hover';
 import { useState } from 'react';
 import { Volume2, Turtle } from 'lucide-react';
@@ -20,6 +21,9 @@ export default function SoundPanel({ word, lang, next, phrase, practice, gloss }
     const contextual = phrase || link || muted || reading.beforeEt || beforeSucre;
     const optionalLink = link && /^(?:c[’']est|c[’']était|est|suis|bien|plusieurs|prêts|faut)$/i.test(word);
     const selected = parts[active];
+    const pair=lang==='es' && contrastingLetters(parts);
+    const occurrence=pair ? pair.positions.indexOf(active) : -1;
+    const nextLetter=occurrence===0?1:0;
     const activePair=reading.vowels?.pairs.find(({start})=>active===start || active===start+1);
     const group = practice && selected && contrasts[lang].find(item=>item.sounds.includes(selected.sound));
     const similar = comparisons(selected,word,lang);
@@ -56,19 +60,39 @@ export default function SoundPanel({ word, lang, next, phrase, practice, gloss }
                     <span className="ipa">{part.sound ? part.sounds.map(sound => '/' + sound + '/').join(' ') : 'silent'}</span>
                     {part.link && <span className="sr-only">links to the next word</span>}
                     {part.stress && <span className="sr-only">stressed vowel</span>}
+                    {pair && pair.positions.includes(i) && <span className="sr-only">
+                        {pair.positions[0]===i ? 'first' : 'second'} {pair.letter}
+                    </span>}
                 </button>)}
         </div>
         {reading.vowels && <SpanishVowelGuide vowels={reading.vowels} parts={parts} activePair={activePair}/>}
+        {pair && <button type="button" className="sound-swap"
+            onClick={()=>{
+                setPreview(null);
+                setChosen(pair.positions[nextLetter]);
+            }}>
+            <span>Show the {occurrence===0?'second':'first'} <b lang="es">{pair.letter}</b></span>
+            <span className="sound-sample" lang="es" aria-hidden="true">{parts.map((part,i)=>
+                i===pair.positions[nextLetter] ? <b key={i}>{part.letters}</b> : part.letters)}</span>
+        </button>}
         <div aria-live="polite" className="sound-tip">
             {selected ? selected.sound ? selected.sounds.map((sound, i) =>
-                <p key={i}><strong className="ipa">/{sound}/</strong> {soundTip(sound)}</p>) :
+                <p key={i}>
+                    {occurrence>=0 && <b>{occurrence===0?'First':'Second'} <span lang="es">{pair.letter}</span> · </b>}
+                    <strong className="ipa">/{sound}/</strong>{selected.variant && <>
+                        {' '}can sound like <strong className="ipa">[{selected.variant}]</strong> here.</>}{' '}
+                    {soundTip(sound,selected.variant)}
+                </p>) :
                 <p>The letters <strong>{selected.letters}</strong> are silent in this word.</p>
+                : pair ? <p>Try both <b lang="es">{pair.letter}</b> letters. Both stand for <span className="ipa">/{parts[pair.positions[0]].sound}/</span>.
+                    Listen for a change in how you make that sound.</p>
                 : <p>Select a group to keep its tip. Select again to clear. {lang === 'es'
                     ? 'The underline marks the stressed vowel. The ˈ sign comes before the stressed syllable.'
                     : 'Letters in the same box work together.'}</p>}
         </div>
         {similar.length>0 && <div className="sound-comparisons">
-            <span>{!selected.sound ? 'Also silent' : selected.sounds.length>1 ? 'Same sounds' : 'Same sound'}</span>
+            <span>{!selected.sound ? 'Also silent' : selected.variant ? <>Listen for <b className="ipa">[{selected.variant}]</b></> :
+                selected.sounds.length>1 ? 'Same sounds' : 'Same sound'}</span>
             {similar.map(ex=><button key={ex.word} type="button" lang={lang} aria-label={ex.word} onClick={()=>listen(.92,ex.word)}>
                 <Volume2 size={14}/><span>{ex.before}<b>{ex.letters}</b>{ex.after}</span>
             </button>)}

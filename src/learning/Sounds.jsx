@@ -17,7 +17,7 @@ import { examples, frenchJoinExamples } from './data/patterns';
 export default function Sounds() {
     const { lang, language } = useLearner();
     const [value, setValue] = useState('');
-    const [word, setWord] = useState(lang==='fr' ? 'bonjour' : 'chocolate');
+    const [word, setWord] = useState(lang==='fr' ? 'bonjour' : 'pingüino');
     const [notice, setNotice] = useState('');
     function search(event) {
         event.preventDefault();
@@ -105,6 +105,6 @@ export default function Sounds() {
         <OfflineAudio/>
         <p className="ll-footnote ll-subtle">Slashes mark symbols in the International Phonetic Alphabet (IPA). An isolated word may sound different in a phrase. {lang==='fr' ?
             <>French readings include <a href="/ipa-dict-LICENSE.txt">ipa-dict</a> entries and labelled spelling estimates. Listen for links between adjacent words.</> :
-            'The spelling model uses Latin American Spanish. Local accents and connected speech vary.'}</p>
+            'The spelling model uses Latin American Spanish. Brackets show one way a sound can come out here. Accents and connected speech vary.'}</p>
     </>;
 }

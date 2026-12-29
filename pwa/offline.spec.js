@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { hearPair, pickOrder } from '../e2e/order';
+import { compareNasals, lookupWord } from '../e2e/letter-position';
 import { firstStop } from '../e2e/walk-through';
 import { compareX } from '../e2e/compare-x';
 import { playPartnerPage, playStickerBook } from '../e2e/stickers';
@@ -568,6 +569,23 @@ test('use the new message and compare the dotted vowels offline with just the st
         await pickOrder(page,lang,listen);
         await hearPair(page,lang,listen);
     }
+    expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
+    expect(await page.pageErrors()).toEqual([]);
+});
+
+test('hear the two n positions and a new lip position offline with starter audio',async({page,context})=>{
+    await page.setViewportSize({width:360,height:720});
+    await install(page);
+    await context.setOffline(true);
+    await page.goto('/sounds');
+    await page.getByLabel('Learning language').selectOption('es');
+    const listen=await recordingCheck(page,'es');
+    const lookup=page.locator('.ll-lookup');
+    await compareNasals(lookup,listen);
+    await lookupWord(lookup,'enviar');
+    await lookup.locator('.pair').filter({has:page.getByText('/n/',{exact:true})}).click();
+    await expect(lookup.locator('.sound-tip')).toContainText('[m]');
+    await listen(lookup.locator('.sound-comparisons'),'conviene','conviene');
     expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
     expect(await page.pageErrors()).toEqual([]);
 });
