@@ -211,7 +211,7 @@
 - [ ] P2 · Ask independent listeners to transcribe Spanish forms 4 and 5, flag any intrusive consonants separately and test the contrast with a new speaker and new words.
 - [ ] P2 · Review fresh translations with independent speakers. Count rejected valid answers and accepted changes in meaning separately by language and by prompt.
 - [ ] P2 · Independently review French vowel contrasts, regional variants and forms missing from the dictionary. Start with the 15 other differences and 96 unlisted forms without punctuation.
-- [ ] P2 · Ask Spanish-speaking editors to review the 81 forms missing from the reference, starting with personal names, place names and borrowed words.
+- [ ] P2 · Ask Spanish-speaking editors to review the 82 forms missing from the reference, starting with personal names, place names and borrowed words.
 - [ ] P2 · Have independent French and Spanish listeners identify the second-voice prompts blind. Check for ambiguous clips, including close vowels, and test generalization to unfamiliar speakers.
 - [ ] P2 · Have speakers from the featured communities rate the 39 situations for naturalness, plausible alternative replies and regional variation.
 - [ ] P2 · Independently check precision and missed errors in the 13 French writing rules on held-out examples with consent.

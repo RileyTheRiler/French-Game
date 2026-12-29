@@ -790,3 +790,30 @@ A Node test first failed to import a JSON fixture. A cold development run timed 
 A fresh archive at `2727c14` matched the app files used to retest the two failures. All 930 tests across 82 Vitest files passed. Eighteen Python speech tests passed. Lint reported zero errors and 51 existing warnings. The built game passed all 26 focused browser cases, 40 Chromium phone scenarios, 12 installed-app cases and the 128 reading checks. Both offline comparison tests included playback of a second speaker, *ton* and *La palabra es una.* The local production walk checked both new files byte for byte and played all four comparison words. Two upgrades from `f69b542` and `ed79857` each requested only the one new speech pack. Unsent text survived the background installation, both profiles survived the upgrade and both picnic plans finished offline.
 
 The checks cover interface behaviour, recorded examples and software consistency. They cannot establish effectiveness or replace independent linguistic review, use with assistive technology or trials on physical phones.
+
+### Public release of the picture and comparison fixes
+
+The [main workflow at b030541](https://github.com/RileyTheRiler/French-Game/actions/runs/52452927013) passed all 513 browser checks and 120 compatibility cases. The public check read the revision and exercised both languages on Vercel. The preview and production deployments reported success.
+
+## 2026-12-29 · Letter comparisons and four sound walks
+
+### Cases caught before release
+
+- Comparing the same written word after a change of capitalisation counted as a new example. The first tests reproduced this for Spanish, along with missing examples for a group with two sounds. The corrected search ignores case when checking for a duplicate and compares the complete pronunciation of each group. It preserves written accents.
+- On the 390 × 844 screen opening a comparison could leave its last item below the visible part of the panel. Two browser tests reproduced it. The panel now reveals the set, and closing it leaves focus on the disclosure control. Another run through 128 rows of advanced reading found no lost positions or layout errors.
+- The fixed navigation could cover a match on the first visit. Both language checks failed with the original layout. They now check which control would receive the tap before scrolling. At 320 pixels and double text size, text in four lines including *On prend le bateau ?* and *Es pequeña.* could overrun its box by up to 16 pixels. The first survey flagged five states. The next covered 768 states without a flagged overflow.
+
+### Language and audio
+
+- The comparison test visited 6,038 single-word forms including capitals and 37,659 groups. All 111,884 suggestions highlighted the indicated letters and matched the intended sound. Fourteen spoken groups in French and one in Spanish had no other example. These counts measure internal consistency.
+- [Reference checks](docs/SPEECH.md) used broad readings. Of 3,739 French forms, 2,838 matched Lexique 3.83, 362 needed a vowel check, 15 had other differences and 524 had no entry. The *soleil* cards include both vowel models. IPA Dict 1.0.3 for Mexican Spanish covered 2,695 of 2,777 words. It flagged 92 sound differences and one stress difference across 424 comparable entries, *prácticamente*. The independent syllable split agreed with all 709 displayed hints. Twenty-eight disputed hints remain hidden. The figures include names, alternative pronunciations and different transcription conventions.
+- Decoded all 12,521 speech clips including 105 in another voice. The two additional packs contain 19 French and 16 Spanish clips, leaving the 161 previous primary packs intact. The starter sample has 336 clips across both languages and voices, 1,151,049 bytes of audio and 19,743 bytes of index. Reviewed the new clips against the written words and lines. Audio checks cannot establish that a new listener understands a message.
+- Two upgrades from `b030541` and `f69b542` each requested three new packs and fetched no previously saved packs again. The drafts, both profiles, old and new example recordings and partner turns worked after going offline.
+
+### Local production build
+
+A fresh checkout from the archive at `90b684b` passed 960 tests across 86 files, 18 Python tests and a local release check in both languages. Lint reported zero errors and 51 existing warnings. All 39 focused browser checks, 42 Chromium phone compatibility cases and 14 offline checks passed. The 179 route tests used the same app assets, four regular viewports and two with enlarged text. All 1,074 layout checks and 358 automated accessibility scans passed. The additional comparison panel check covered 165 states in both languages without a reported issue.
+
+Two complete journeys finished all 48 missions and practised all 960 core cards. A repeat of the 768-state walk survey on the final client found no issues. The scripted journeys use known answers. The automated accessibility checks and phone profiles cannot stand in for people using assistive technology or testing physical devices.
+
+The [main workflow](https://github.com/RileyTheRiler/French-Game/actions/workflows/ci.yml?query=branch%3Amain) checks the final published revision. This build lists 533 browser checks and 126 compatibility cases. The production check opens a walk in each language and verifies the spelling comparison and audio against the release.
