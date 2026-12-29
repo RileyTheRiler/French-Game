@@ -5,7 +5,7 @@ export const slots = {
     market: { time: 'five', clock: '17:00', label: 'Covered market', seats: 8, needed: 'place' }
 };
 
-const locations = {
+export const locations = {
     fr: {
         library: /^(?:(?:a |dans )?(?:la )?biblio(?:theque)?)(?= |$)/,
         market: /^(?:(?:au |le |dans le |a |a l interieur du )?marche(?: couvert)?)(?= |$)/
@@ -53,8 +53,8 @@ const supports=Object.fromEntries(Object.entries(framingPhrases).map(([lang,phra
     lang,phrases.map(clean).sort((a,b)=>b.length-a.length)
 ]));
 
-function readDetail(lang, rest) {
-    for(const [place,pattern] of Object.entries(locations[lang])) {
+function readDetail(lang, rest, venues) {
+    for(const [place,pattern] of Object.entries(venues)) {
         const part=rest.match(pattern);
         if(part) return {n:part[0].length, place};
     }
@@ -81,14 +81,14 @@ const contrasts={
     }
 };
 
-function contrast(lang,text) {
+function contrast(lang,text,venues) {
     const {split,negative,positive}=contrasts[lang];
     const sides=text.split(split).map(clean);
     if(sides.length!==2 || negative.test(sides[0])===negative.test(sides[1])) return null;
     const rejected=negative.test(sides[0]) ? 0 : 1;
     const details=sides.map((side,i)=>{
         const value=side.replace(i===rejected ? negative : positive,'');
-        const detail=readDetail(lang,value);
+        const detail=readDetail(lang,value,venues);
         return detail?.n===value.length ? detail : null;
     });
     const wanted=details[1-rejected];
@@ -99,7 +99,7 @@ function contrast(lang,text) {
 }
 
 // Keep this pure. No draft or list of unmatched phrases enters the profile.
-export function readMessage(lang,text,repair=false) {
+export function readMessage(lang,text,repair=false,venues=locations[lang]) {
     if(typeof text!=='string' || text.length>180 || (lang!=='fr' && lang!=='es')) return null;
     // A minus sign or range must not disappear as an ordinary hyphen.
     if (/[-‐‑‒–—−]\s*\d/u.test(text)) return null;
@@ -107,13 +107,13 @@ export function readMessage(lang,text,repair=false) {
     if(repair) {
         const interjection=lang==='fr'?/^non[,!.]+\s*/i:/^¡?no[,!.]+\s*/i;
         message=message.replace(interjection,'');
-        const correction=contrast(lang,message);
+        const correction=contrast(lang,message,venues);
         if(correction) return correction;
     }
     let rest=clean(message);
     const found={};
     while(rest) {
-        const part=readDetail(lang,rest);
+        const part=readDetail(lang,rest,venues);
         if(!part) {
             const phrase=supports[lang].find(s=>rest===s || rest.startsWith(s+' '));
             if(!phrase) return null;
