@@ -116,3 +116,35 @@ for (const [lang,stories] of Object.entries(walks)) {
         await audit(page);
     });
 }
+
+// A question mark and its word can still run outside
+// their own card even when the outer document has no horizontal scroll.
+for (const [lang,stories] of Object.entries(walks)) {
+    test(lang+' · fit punctuation and words inside the narrowest reply cards',async({page})=>{
+        test.setTimeout(60000);
+        await page.setViewportSize({width:320,height:720});
+        await start(page,lang,'/sounds/walk','.walk-sign');
+        await enlargeText(page);
+        const board=page.locator('.walk-board');
+        const errors=[];
+        const read=async()=>{
+            await board.locator('.walk-model summary').press('Enter');
+            const quote=board.locator('.walk-model .walk-quote');
+            await expect(quote).toBeVisible();
+            const over=await quote.evaluate(el=>el.scrollWidth-el.clientWidth);
+            if (over>1) errors.push([await quote.textContent(),over]);
+        };
+        for (const [index,{id,steps,message}] of stories.entries()) {
+            await page.locator('.walk-top select').selectOption(String(index));
+            for (const [i,model] of matches[id].entries()) {
+                await button(board,'Match '+model).press('Enter');
+                await read();
+                await button(board,i+1===steps.length?'Open the message':'Next stop').press('Enter');
+            }
+            await button(board,'Show replies').press('Enter');
+            await button(board,'Send '+message.reply).press('Enter');
+            await read();
+        }
+        expect(errors).toEqual([]);
+    });
+}

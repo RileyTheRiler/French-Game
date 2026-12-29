@@ -122,3 +122,18 @@
     .walk-top { margin-top:0 }
     .walk-sign .sound-word { font-size:1.75rem }
 }
+
+/* Keep the punctuation with the word. Reserve space for it before
+   wrapping a long label inside a narrow card at large text sizes. */
+.walk .walk-quote .sound-ending {
+    display:inline-flex; align-items:baseline; max-width:100%; white-space:pre;
+}
+.walk .walk-quote .sound-ending .sound-word { min-width:0 }
+.walk .walk-quote :lang(fr) > .sound-ending { align-items:last baseline }
+@container (max-width: 14rem) {
+    .walk-line .walk-quote { font-size:1rem }
+}
+@media (max-width: 23rem) {
+    .walk-response { padding:12px }
+    .walk-model .walk-line { padding-inline:5px }
+}
