@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { previewGrowth } from '../e2e/preview-growth';
+import { changeLine } from '../e2e/syntax.js';
 import { exchange } from '../e2e/exchange';
 import { returnKite } from '../e2e/return-kite';
 import { findToy } from '../e2e/garden';
@@ -802,6 +803,17 @@ test('arrange a book collection with a partner and alone after a fresh install',
         await page.getByLabel('Learning language').selectOption(lang);
         await exchange(page,lang,{pair:lang==='es',listen:await recordingCheck(page,lang)});
     }
+    expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
+    expect(await page.pageErrors()).toEqual([]);
+});
+
+test('hear both versions of all three French sentence trees after a fresh install',async({page,context})=>{
+    test.setTimeout(90_000);
+    await install(page);
+    await context.setOffline(true);
+    await page.goto('/lab/sentence-blueprint');
+    const listen=await recordingCheck(page,'fr');
+    for(const i of [0,1,2]) await changeLine(page,i,{listen});
     expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
     expect(await page.pageErrors()).toEqual([]);
 });

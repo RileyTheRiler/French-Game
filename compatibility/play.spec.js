@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { predict } from '../e2e/prediction';
 import { previewGrowth } from '../e2e/preview-growth';
+import { changeLine } from '../e2e/syntax.js';
 import { exchange } from '../e2e/exchange';
 import { returnKite } from '../e2e/return-kite';
 import { findToy } from '../e2e/garden';
@@ -1337,3 +1338,9 @@ for(const lang of ['fr','es']){
         expect(await page.pageErrors()).toEqual([]);
     });
 }
+
+test('read a French tree, cover it and use the pattern for a different lunch order',async({page})=>{
+    await page.goto('/lab/sentence-blueprint');
+    await changeLine(page,1,{press,check:fits});
+    expect(await page.pageErrors()).toEqual([]);
+});
