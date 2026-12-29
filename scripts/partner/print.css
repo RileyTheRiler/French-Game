@@ -1,0 +1,100 @@
+html { color-scheme:light }
+* { box-sizing:border-box }
+:root { --ink:#173d39; --muted:#435d56; --teal:#145e51; --line:#d5e1d9; --brand:#1d6758; --cream:#fffcf3; --gold:#ffda82 }
+html { color:var(--ink); background:#f3f5ed; font:550 17px/1.46 Manrope,sans-serif; text-rendering:optimizeLegibility }
+body,p,h1,h2,figure { margin:0 }
+main { max-width:880px; margin:24px auto; padding:32px 48px 24px; background:#fffefa; border:1px solid var(--line); border-radius:24px }
+header,.brand,.identity,.terms,.word,h2,.check,footer { display:flex; align-items:center; gap:12px }
+header { justify-content:space-between; gap:4px }
+h1,.identity,.word strong { font:720 2.45rem/1.1 Fraunces,Georgia,serif; letter-spacing:-.025em }
+.brand { font:750 1.12rem/1.1 Fraunces,Georgia,serif; gap:8px; flex-wrap:wrap }
+.brand span { border-left:1px solid #acc3bc; color:var(--teal); padding-left:10px; font:800 .83rem/1.2 Manrope,sans-serif }
+h1 { margin-top:9px }
+.identity { gap:10px; font-size:1.35rem; flex:none; padding:13px 18px; border-radius:17px }
+.identity small { display:block; font:780 .85rem/1.25 Manrope,sans-serif; letter-spacing:.02em; margin-top:2px }
+.Sun { background:#fff0ce; color:#6b3a0d }
+.Moon { background:#e4e7ff; color:#2b356c }
+.intro { margin:16px 0; color:var(--ink) }
+.terms { flex-wrap:wrap; gap:8px 36px; background:#e9f4ec; color:#375950; border-bottom:2px solid #c9dfd4; padding:9px 15px; border-radius:12px }
+.terms b { color:var(--teal); font-weight:850 }
+.terms>span>span { padding-left:8px; margin-left:4px; border-left:1px solid #abc7b9 }
+.turns { display:grid; gap:14px; margin-top:18px }
+section { border:1px solid var(--line); padding:18px 20px; border-radius:16px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; align-items:center; background:white; break-inside:avoid }
+.tell { background:var(--cream); border-color:#e4d9c1 }
+h2 { font-weight:820; font-size:1.05rem; line-height:1.25; gap:9px }
+h2 span { display:grid; place-items:center; font-size:1rem; line-height:1; width:1.85em; height:1.85em; color:white; background:var(--teal); border-radius:50% }
+.tell h2 span { color:#39290c; background:var(--gold) }
+.word { margin:12px 0; gap:10px; color:var(--muted) }
+.word strong { display:block; color:var(--ink); font-size:1.35rem }
+.word span { font-size:.9rem }
+.word svg { width:56px; height:56px; flex:none }
+.prompt>p { font-size:.96rem }
+.prompt b { color:#874216; font-weight:850 }
+figure svg { display:block; width:100%; border-radius:11px; height:auto }
+details { font-size:.95rem }
+summary,button { color:var(--teal); font-weight:820; cursor:pointer; padding-block:9px; min-height:44px }
+summary { margin-top:5px }
+button { border:none; background:transparent; font:800 .92rem/1.25 Manrope,sans-serif; text-decoration:underline; text-underline-offset:4px; padding-inline:4px }
+form { min-width:0; margin:0 }
+table { table-layout:fixed; width:100%; border-collapse:collapse; font-size:.91rem }
+th,td { padding:0; border-bottom:1px solid var(--line); font-weight:600 }
+th[scope=row],th:first-child { text-align:left }
+th[scope=col] { font-weight:830; font-size:.91rem; padding:6px 0; color:var(--teal); line-height:1.3 }
+th+th { width:21% }
+td label { display:grid; place-items:center; min-height:44px; cursor:pointer; border-radius:6px }
+td label:has(:checked) { background:#ddf3e6 }
+td label:hover,.check:hover { background:#fff2c9 }
+.check { font-size:.9rem; line-height:1.4; min-height:44px; padding:5px 0; cursor:pointer; gap:8px }
+input { margin:0; accent-color:#146454; height:22px; width:22px; flex:none; cursor:pointer }
+:focus-visible { outline:3px solid #a54212; outline-offset:3px }
+footer { display:block; color:var(--muted); padding-top:22px; font-size:.92rem }
+footer strong { font-size:1em; color:var(--teal); padding-right:8px; font-weight:850 }
+footer p { margin-top:6px; font-size:.95em }
+@media screen and (max-width:875px){
+    main { margin:0; padding:24px 4%; border:none; border-radius:0 }
+    section { padding:18px 16px }
+}
+@media screen and (max-width:700px){
+    section { grid-template-columns:1fr; gap:12px }
+    .word { margin:8px 0 }
+    figure,form { width:100%; max-width:490px; margin-inline:auto }
+    .identity { padding:10px 12px; font-size:1.13rem }
+    .identity svg { width:25px }
+    .brand { font-size:1.01rem; gap:6px }
+    .brand span { font-size:.76rem; padding-left:7px }
+    h1 { font-size:clamp(1.43rem,6vw,2rem) }
+    .terms { gap:5px 22px; padding-inline:10px; font-size:.95rem }
+}
+@media screen and (max-width:460px) {
+    .brand span { display:block; border-left:0; padding:0; width:100% }
+    .identity { display:block; text-align:center; padding:9px 10px }
+    .identity svg { margin-inline:auto; display:block; margin-bottom:4px }
+    .terms { justify-content:space-between; gap:5px 10px }
+    .terms b { display:block }
+    .terms>span>span { padding:0; margin:0; border:0 }
+    .word strong { font-size:1.18rem }
+}
+@page { size:A4; margin:0 }
+@media print {
+    html { font-size:15.6px; line-height:1.34; background:white; -webkit-print-color-adjust:exact; print-color-adjust:exact }
+    main { width:210mm; max-width:none; margin:0; padding:10mm 12mm; border:0; border-radius:0; background:white }
+    h1 { margin-top:4px; font-size:2.04rem }
+    .intro { margin:9px 0 }
+    .terms { padding:6px 14px }
+    .turns { gap:10px; margin-top:12px }
+    section { padding:10px 16px; gap:17px }
+    .word { margin:6px 0 }
+    .word svg { width:45px; height:45px }
+    .word strong { font-size:1.23rem }
+    .word span,.check { font-size:.9rem }
+    .prompt>p { font-size:.96rem; line-height:1.38 }
+    table { font-size:.92rem }
+    td label { min-height:24px }
+    .check { min-height:20px; margin-top:4px; padding:2px 0 }
+    input { appearance:none; width:15px; height:15px; border:1.4px solid #35554e; border-radius:2px }
+    input[type=radio] { border-radius:50% }
+    input:checked { background:#174b46; box-shadow:inset 0 0 0 2px white }
+    th[scope=col] { padding:3px 0 }
+    button,details,footer p { display:none }
+    footer { padding-top:11px; font-size:.94rem }
+}
