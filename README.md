@@ -8,6 +8,7 @@ Read [the game concept](docs/CONCEPT.md) for a walk through the first day, the c
 
 ## Start playing
 
+- **[Our picture book](https://french-game-beryl.vercel.app/)** lets you play as the child or as another adult with Mum. Listen for the toy. In **Grown-up**, ask who wants it, fix a mix-up and answer Mum’s questions about the finished book. For *¿Para quién es la pelota?*, try *Para ti.* See the [listening check](docs/PICTURE_BOOK.md).
 - **[A day with Pierre](https://french-game-beryl.vercel.app/game/sentence-builder/pierre)** starts with a missed appointment. Make Pierre’s lines, hear two voices and work out how late he is. In the café, listen for what Lina ordered and how much it costs.
 - **[Lina’s album](https://french-game-beryl.vercel.app/game/culture-quest)** pairs two possible pictures at each of five stops. Listen for the one she still needs. Ask for the other one yourself.
 - **[La Bibliothèque](https://french-game-beryl.vercel.app/game/story)** has six illustrated French books. Try the breakfast or market story from a fresh profile. Tell the story again with a different price, drink or destination. See [the guide and listening check](docs/FRENCH_STORIES.md).

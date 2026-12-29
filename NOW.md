@@ -2,6 +2,8 @@
 
 [Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
 
+[Make a picture book](https://french-game-beryl.vercel.app/). In the playroom, choose **Grown-up**. Ask Mum who wants the picture. If she says *pour moi*, which page gets it? When she checks the book, listen for the object, point it out and tell her who it’s for. Try changing places with her in Spanish, too. Switch to **Child** to try the same pictures with fewer words. If you’re already in town, choose **Baby** under **Growing up**, then **Visit**.
+
 [Spend a day with Pierre](https://french-game-beryl.vercel.app/game/sentence-builder/pierre). Type or arrange the tiles for each line. Listen to Lina at the café, then to the server. If you have to split the bill by item, which amount belongs to Lina? Ask for two coffees before you open the example.
 
 [Choose photos for Lina](https://french-game-beryl.vercel.app/game/culture-quest). She mentions both pictures. Find the one she wants and ask her for the other. At the end, try all five opposite requests.
@@ -133,6 +135,8 @@ The live-site check runs against the public address and verifies the revision in
 For the optional review, see [how to compare an independent translation with the answer list](docs/VALIDATION.md#vocabulary-review), [how to check Spanish word stress](docs/VALIDATION.md#listening-protocol) and [how to repeat the screen checks](README.md#verify-changes).
 
 ## Next
+
+Try the [picture-book listening check](docs/PICTURE_BOOK.md) before showing the game. Follow it with a fresh object and a real partner. Can they agree on who gets it? Keep “me” and “you” in the record along with the person who received the picture.
 
 Try [the French listening forms](docs/FRENCH_STORIES.md#listening-check-for-the-organiser) with willing listeners before revealing the game. Record what they would send, where the speakers will meet and any words that sound unclear. The practice roles and voices are hypotheses we can test with people.
 

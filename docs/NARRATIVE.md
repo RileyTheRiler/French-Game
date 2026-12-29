@@ -112,3 +112,11 @@ In [Lina’s album](FRENCH_STORIES.md), a photo is missing. The learner knows th
 Pierre’s café conversation relies on two pieces of information from different speakers. Lina orders coffee. The server gives both prices. Later the bill gives the total. A player can listen to the relevant lines again before deciding which amount Lina owes. The move from remembering a word to making a decision is deliberate. Whether a learner can use it elsewhere remains an empirical question.
 
 One comparison would keep the pictures, wording, opportunities to respond and feedback constant. One group puts together an album for Lina. The other handles five unrelated photo requests. Later give both groups an unfamiliar shopping errand involving both an item already in a bag and the one still needed. Compare the first item selected and any clarification, blind to group. Keep enjoyment, recall of Lina and success on the errand separate.
+
+## A change of speaker at home
+
+The picture book has a problem that the picture itself cannot settle. The ball could belong to Mum or the baby. Sometimes Mum says where it goes. Sometimes the player asks. A wrong placement brings a correction and a chance to act again. The completed book is visible when Mum checks two pictures. The learner can point at the right one before answering.
+
+> Mum said *Para mí*. Later she asks *¿Para quién es la pelota?* You’re talking **to her**. Can you tell her it’s hers?
+
+Copying her first line gives the ball to the wrong person. The direction of the conversation gives *mí* and *ti* a purpose. Still, a player can choose the only plausible remaining page or guess from the illustration. In the [independent check](PICTURE_BOOK.md), try another object with a new speaker and keep the first question, first answer and actual recipient separate. We do not yet know what transfers.

@@ -579,3 +579,13 @@ Each use of browser dictation owns a new recognition object. Detach it before a 
 A transcript match establishes a property of two strings. A duration ratio describes elapsed time. Neither measures pronunciation quality, intelligibility or rhythm. Remove the invented grades in the old comparison helper and retain practical sound tips linked to the course. Keep break suggestions optional. Missed answers and slow input alone cannot diagnose fatigue.
 
 Separate context definitions from React provider components so that development refreshes can preserve component boundaries. Keep storage keys and saved shapes unchanged. Check both device motion preferences and the existing French setting. Require the existing lint rules to pass without warnings after repairing the outstanding findings.
+
+## 2026-12-29 · Two ways into the same room
+
+An adult beginner should be able to participate as an adult. Keep the original pointing game and let the player step into another role with one tap. The story child still grows. Their age has no bearing on whose turn it is to speak. Both roles see the same first pictures. Score a picture choice once. Replaying an answer, changing roles or finishing a page adds no evidence of ability.
+
+Make the second conversation depend on the first. The album keeps the placements visible so recall of four unrelated positions is unnecessary. Mum asks about one picture per recipient. If she said *pour moi*, the player must change perspective to answer *pour toi*. Accept help and repairs. Unrecognised text remains open to revision. The built-in questions cover a small number of forms. Neither the picture choice nor the presence of a plausible question demonstrates productive control of pronouns.
+
+Keep unfinished books and typed questions in the room. Leaving it starts a fresh book and preserves existing word records. Record the accepted placement immediately, even if the player changes roles before the next turn. A completed album on return always leads to the check.
+
+Distribute the added lines as a third small starter file with both languages and the reused words. Keep old pack indices stable. Package the [listening forms](docs/PICTURE_BOOK.md) separately so that hearing an example in the game does not contaminate the first response.
