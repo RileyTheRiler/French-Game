@@ -102,6 +102,40 @@ async function resume(page,{lang,place,reply},before) {
     return after;
 }
 
+// An installed game may be opened a second time while files are downloading.
+// Workbox cleans up the old lazy routes when the next worker takes over. Keep
+// them usable until both documents close, even if the network goes away.
+async function finishOldVersion(context,original,switchSite,saved) {
+    await original.goto('/practice/fix');
+    const draft='¿Dónde está mi pelota?';
+    await original.locator('#response').fill(draft);
+    const entry=await original.locator('script[type=module]').first().getAttribute('src');
+    const other=await context.newPage();
+    switchSite();
+    await original.evaluate(async()=>{await (await navigator.serviceWorker.ready).update();});
+    await other.goto('/');
+    await other.getByLabel('Learning language').waitFor();
+    // A failed install or an immediate takeover must not count as a wait.
+    await other.waitForFunction(async()=>{
+        const registration=await navigator.serviceWorker.ready;
+        return !registration.installing;
+    },null,{timeout:120_000});
+    const waiting=await other.evaluate(async()=>(await navigator.serviceWorker.ready).waiting?.state);
+    assert.equal(waiting,'installed','The new version should wait until the last game tab closes');
+    await context.setOffline(true);
+    assert.equal(await original.locator('#response').inputValue(),draft);
+    assert.equal(await other.locator('script[type=module]').first().getAttribute('src'),entry);
+    const menu=other.getByRole('navigation',{name:'Main'});
+    await menu.getByRole('link',{name:'Practice',exact:true}).click();
+    await button(other,'A1').waitFor();
+    await original.close();
+    await menu.getByRole('link',{name:'Progress',exact:true}).click();
+    await other.getByRole('heading',{name:'Your progress'}).waitFor();
+    assert.deepEqual(await profiles(other),saved);
+    await other.close();
+    console.log('The draft survived installation. Practice and Progress opened offline before the last tab closed.');
+}
+
 async function check(context,switchSite,entry,packs) {
     const original=await context.newPage();
     await original.goto('/');
@@ -116,23 +150,17 @@ async function check(context,switchSite,entry,packs) {
         return (await cache.keys()).map(item=>new URL(item.url).pathname);
     });
     assert(prior.length>0,'No downloaded audio found before update');
-    switchSite();
-    await original.evaluate(async()=>{await (await navigator.serviceWorker.ready).update();});
+    await finishOldVersion(context,original,switchSite,saved);
+
+    // Reopen the installed game with no network. Its first page must already
+    // be served by the replacement worker with the matching entry script.
     const page=await context.newPage();
-    // The old controller may still serve a valid page while the new worker
-    // installs. Check the actual entry script before continuing offline.
-    await expect.poll(async()=>{
-        try {
-            await page.goto('/',{waitUntil:'domcontentloaded'});
-            return await page.locator('script[type=module]').first().getAttribute('src');
-        } catch(error) {
-            if(/context was destroyed|interrupted by another navigation/.test(error.message)) return null;
-            throw error;
-        }
-    },{timeout:120_000,intervals:[500,1000,2000]}).toBe(entry);
-    await original.close();
+    const launch=await page.goto('/');
+    assert(launch.fromServiceWorker(),'Expected an offline launch after the last tab closed');
+    assert.equal(await page.locator('script[type=module]').first().getAttribute('src'),entry);
     await page.getByLabel('Learning language').waitFor({state:'attached'});
     assert.deepEqual(await profiles(page),saved);
+    await context.setOffline(false);
     await page.goto('/sounds');
     for(const {lang} of tasks) {
         await language(page,lang);
