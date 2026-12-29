@@ -44,8 +44,10 @@ import { SHADOWING_PHRASES } from '../src/data/shadowingData.js';
 import { vocabularyList } from '../src/data/vocabulary.js';
 import { prosodyDrills, rhythmWords } from '../src/data/speechDrills.js';
 import { errands } from '../src/learning/data/errands.js';
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+
+const sampleWords=JSON.parse(readFileSync(new URL('../src/learning/growth/firstReports.json',import.meta.url),'utf8'));
 
 for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     const phrases = new Set();
@@ -296,7 +298,7 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     }
     // The picture prompts reuse existing clips. Keep them in the catalog
     // even if the activity that introduced one of these lines changes.
-    add(...pictureLines(lang));
+    add(...pictureLines(lang), ...Object.values(sampleWords[lang].items).map(item=>item.word));
     appendBatch();
     const list = [...unique.values()];
     if (lang==='fr') {

@@ -11,10 +11,13 @@ export function starterSpeech() {
         name:'starter-speech',
         apply:'build',
         generateBundle() {
+            const samples=JSON.parse(readFileSync(new URL('../src/learning/growth/firstReports.json',import.meta.url),'utf8'));
             for (const lang of ['fr','es']) {
                 const index = JSON.parse(readFileSync(new URL(`../src/learning/data/${lang}-speech.json`,import.meta.url),'utf8'));
                 const packs = new Map();
-                const keys = new Set();
+                // The journal also names the noun by itself. In French the
+                // clip for “l’eau” does not cover the separate word “eau”.
+                const keys = new Set(Object.values(samples[lang].items).map(item=>item.word));
                 for (const line of [...stickerLines(lang),...pictureLines(lang)]) {
                     const key = line.toLowerCase();
                     keys.add(key);

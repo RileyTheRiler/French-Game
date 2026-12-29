@@ -7,6 +7,7 @@ import { picturePhrase } from '../src/learning/growth/picturePhrases';
 import { readFileSync } from 'node:fs';
 import { recordingCheck } from '../scripts/recording-check.mjs';
 
+const nouns=JSON.parse(readFileSync('src/learning/growth/firstReports.json','utf8'));
 const later=JSON.parse(readFileSync('src/learning/growth/laterReports.json','utf8'));
 test.use({viewport:{width:320,height:725},hasTouch:true,reducedMotion:'reduce'});
 for (const lang of ['fr','es']) {
@@ -17,7 +18,7 @@ for (const lang of ['fr','es']) {
         const panel=page.locator('.kite-reports');
         const laterPanel=panel.locator('.kite-later');
         const {reports,items,grammar}=later[lang];
-        await expect(laterPanel.locator('dl')).toBeHidden();
+        await expect(laterPanel.locator('dl')).toHaveCount(0);
         await button(panel,'18 to 30 months').press('Space');
         await expect(laterPanel.locator('.kite-grammar-note')).toContainText(
             `Of ${grammar.reports} reports, ${grammar.none} marked none`);
@@ -28,6 +29,15 @@ for (const lang of ['fr','es']) {
             await expect(laterPanel.locator('dt')).toHaveText(['18 months','24 months','30 months']);
             await expect(laterPanel.locator('dd')).toHaveText(
                 Object.entries(reports).map(([age,n])=>items[object].said[age]+' of '+n));
+            const noun=nouns[lang].items[object].word;
+            const term=laterPanel.locator('button[data-pronounce]');
+            await expect(term).toHaveText(noun);
+            if (object==='water') {
+                await term.tap();
+                await expect(page.locator('.sound-heading strong')).toHaveText(noun);
+                await listen(page.getByRole('dialog'),noun);
+                await page.keyboard.press('Escape');
+            }
             await expect(panel.locator('.phrase-model')).toHaveCount(0);
             await button(panel,'Try a phrase').press('Space');
             await expect(panel.locator('.phrase-cue')).toHaveText(prompt);

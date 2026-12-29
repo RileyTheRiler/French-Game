@@ -394,6 +394,14 @@ for(const lang of ['fr','es']) {
             await page.keyboard.press('Escape');
             await press('Next');
         }
+        await page.goto('/grow');
+        const chart=page.locator('.kite-reports');
+        await page.locator('.kite-about summary').press('Enter');
+        await chart.getByRole('button',{name:'Reports for water'}).click();
+        await chart.getByRole('button',{name:'18 to 30 months'}).click();
+        const laterListen=await recordingCheck(page,lang);
+        await chart.locator('.kite-later button[data-pronounce]').click();
+        await laterListen(page.getByRole('dialog'),lang==='fr'?'eau':'agua');
         expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
         expect(await page.pageErrors()).toEqual([]);
     });
@@ -427,7 +435,8 @@ test('use the sticker book and verify picture phrases and word sounds in the sta
         await page.getByLabel('Learning language').selectOption(lang);
         const root=cwd();
         const index=JSON.parse(await readFile(root+'/src/learning/data/'+lang+'-speech.json','utf8'));
-        const needed=new Set();
+        const samples=JSON.parse(await readFile(root+'/src/learning/growth/firstReports.json','utf8'));
+        const needed=new Set(Object.values(samples[lang].items).map(item=>item.word));
         for(const sentence of [...stickerLines(lang),...pictureLines(lang)]) {
             const line=sentence.toLowerCase();
             needed.add(line);
