@@ -20,12 +20,14 @@ import { pickOrder } from '../e2e/order.js';
 import { previewGrowth } from '../e2e/preview-growth.js';
 import { predict } from '../e2e/prediction.js';
 import { changeLine } from '../e2e/syntax.js';
+import { tryNunca } from '../e2e/letter-position.js';
 import { compareNumbers } from '../e2e/number-sounds.js';
 import { lantern } from '../e2e/lantern.js';
 import { exchange } from '../e2e/exchange.js';
 import { returnKite } from '../e2e/return-kite.js';
 import { findToy } from '../e2e/garden.js';
 import { recordingCheck } from './recording-check.mjs';
+import { slicePath } from '../src/learning/speechPacks.js';
 
 const contentTypes={
     '.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript',
@@ -184,6 +186,17 @@ async function check(context,switchSite,entry,packs) {
     assert.equal(await page.locator('script[type=module]').first().getAttribute('src'),entry);
     await page.getByLabel('Learning language').waitFor({state:'attached'});
     assert.deepEqual(await profiles(page),saved);
+    // A full language download can mask a missing clip on the new worker.
+    // Check the separate file before refreshing the optional courses.
+    const spanish=JSON.parse(readFileSync(new URL('../src/learning/data/es-speech.json',import.meta.url)));
+    const [pack,offset,size]=spanish.clips.nunca;
+    const path=slicePath(spanish.files[pack],offset,size);
+    const bytes=await page.evaluate(async key=>{
+        const clip=await caches.match(key,{ignoreSearch:true});
+        return clip && (await clip.blob()).size;
+    },path);
+    assert.equal(bytes,size,'Missing standalone recording for nunca after update');
+    console.log('Installed nunca before refreshing optional audio:',bytes,'bytes');
     await context.setOffline(false);
     await page.goto('/sounds');
     for(const {lang} of tasks) {
@@ -230,6 +243,9 @@ async function check(context,switchSite,entry,packs) {
     await language(page,'fr');
     await useFrenchList(page.locator('.ll-lookup'));
     await compareNumbers(page,{listen:await recordingCheck(page,'fr')});
+    await language(page,'es');
+    await tryNunca(page.locator('.ll-lookup'),{listen:await recordingCheck(page,'es')});
+    console.log('Both n positions and all three Spanish models played offline.');
     for (const {lang} of tasks) {
         await language(page,lang);
         await predict(page,lang,{listen:await recordingCheck(page,lang)});

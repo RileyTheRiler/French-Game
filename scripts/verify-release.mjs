@@ -7,6 +7,7 @@ import { previewGrowth } from '../e2e/preview-growth.js';
 import { predict } from '../e2e/prediction.js';
 import { changeLine } from '../e2e/syntax.js';
 import { sayChange } from '../e2e/corrections.js';
+import { tryNunca } from '../e2e/letter-position.js';
 import { compareNumbers } from '../e2e/number-sounds.js';
 import { lantern } from '../e2e/lantern.js';
 import { exchange } from '../e2e/exchange.js';
@@ -248,6 +249,7 @@ async function checkSpanishVowels(page) {
         await lookup.locator('.sound-tip').filter({hasText:cue}).waitFor();
         await listen(lookup.locator('.sound-comparisons'),example,example);
     }
+    await tryNunca(lookup,{listen});
     for (const word of ['hoy','voy','soy','doy','estoy','muy','ley']) {
         await lookup.getByRole('textbox').fill(word);
         await lookup.getByRole('textbox').press('Enter');
@@ -762,7 +764,7 @@ async function checkGame(baseURL) {
         }
         assert.deepEqual(errors, []);
         const checks = 'French and Spanish practice, spelling predictions and contrasts, French sentence trees, solo and paired book collections, both Lantern Night handoffs and their recordings, both orders of the meeting corrections with word audio, a preview of the story ages, the missing kite and revised meeting, hidden toys and repaired directions, gradual growth, caregiver reports, later word counts and recorded picture phrases, joint vocabulary marks and family requests, both roles in the picture book, bilingual reading and word recall, travel arrangements and letter comparisons, backstage passes and note repair in both languages, French dictionary lookups, two changing market orders, spelling comparisons in both languages, six different examples of x, sound walks in both languages, park moves, Lina’s picnic, both sticker pages, two-player handoffs, world travel, story choices, large-text word navigation and letter groups, ' +
-            'audio including exact recordings for French glides, liaison, verb endings, Spanish vowels, final y and both n letters in pingüino, the picnic, accepted vocabulary variants and story wordings, draft revision, messages, relay, ' +
+            'audio including exact recordings for French glides, liaison, verb endings, Spanish vowels, final y and both n letters in pingüino and nunca, the picnic, accepted vocabulary variants and story wordings, draft revision, messages, relay, ' +
             'grammar, workplace tasks, practice by activity, progress, the evidence guide, Luc’s library, Lina’s photo album, two French voices in A day with Pierre and the original French collection';
         console.log('Verified '+checks+' on '+baseURL);
         if (production) console.log('::notice title=Playable LingoLift::'+baseURL+' passed the mobile production checks');

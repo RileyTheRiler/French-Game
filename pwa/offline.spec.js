@@ -16,7 +16,7 @@ import { fillAlbum } from '../e2e/album';
 import { readBook, savedBookStats } from '../e2e/six-stories';
 import { STORIES } from '../src/data/stories';
 import { hearPair, pickOrder } from '../e2e/order';
-import { compareNasals, lookupWord } from '../e2e/letter-position';
+import { compareNasals, lookupWord, tryNunca } from '../e2e/letter-position';
 import { hearCall } from '../e2e/rehearsal';
 import { checkWords, helpGuest } from '../e2e/travel';
 import { useFrenchList } from '../e2e/french-list';
@@ -649,6 +649,7 @@ test('hear the two n positions and a new lip position offline with starter audio
     const listen=await recordingCheck(page,'es');
     const lookup=page.locator('.ll-lookup');
     await compareNasals(lookup,listen);
+    await tryNunca(lookup,{listen,answer:'First n'});
     await lookupWord(lookup,'nunca');
     await listen(lookup,'nunca');
     await lookupWord(lookup,'enviar');

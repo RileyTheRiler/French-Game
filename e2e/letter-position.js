@@ -33,3 +33,36 @@ export async function compareNasals(lookup,listen) {
     await expect(button(examples,'cinco')).toHaveCount(0);
     await listen(examples,'noche','noche');
 }
+
+// Before the choice, only the reference word is open for inspection.
+// The guide for the transfer word would give away the two tongue positions.
+export async function tryNunca(lookup, { press=el=>el.click(), answer='Second n', listen, check }={}) {
+    const task=lookup.locator('.ll-nasals');
+    const title=task.locator('summary');
+    const act=name=>press(button(task,name));
+    await expect(title).toHaveText('Which n in nunca?');
+    await press(title);
+    await expect(button(task,'First n')).toBeVisible();
+    await expect(task.locator('[data-pronounce="nunca"]')).toHaveCount(0);
+    await expect(task).not.toContainText('[ŋ]');
+    await expect(task.locator('mark')).toHaveText(['n','n']);
+    await listen?.(task,'cinco','Hear cinco');
+    await check?.();
+    await act(answer);
+    const reply=task.locator('.nasal-key');
+    await expect(reply).toBeFocused();
+    await expect(reply).toContainText('Listen for the second n');
+    if (answer==='Compare without choosing') await expect(reply).not.toContainText('You chose');
+    else await expect(reply).toContainText('You chose the '+answer.toLowerCase());
+    await expect(task.locator('li').first()).toContainText('ridge');
+    await expect(task.locator('li').last()).toContainText('[ŋ]');
+    for (const word of ['noche','nunca','cinco']) {
+        await listen?.(task,word,'Hear '+word);
+    }
+    await check?.();
+    await act('Try again');
+    await expect(button(task,'First n')).toBeFocused();
+    await expect(task.locator('.nasal-key')).toHaveCount(0);
+    await press(title);
+    await expect(task.locator('.nasal-task')).toHaveCount(0);
+}

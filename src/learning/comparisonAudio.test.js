@@ -209,3 +209,12 @@ it.each(['previous layout','missing addition','truncated addition','bad position
     expect(Buffer.from(await restored.arrayBuffer())).toEqual(full(name).subarray(start,start+size));
     expect(fetch).not.toHaveBeenCalled();
 });
+
+it('adds nunca as one independent file and keeps the delivery pack intact',()=>{
+    const {files, clips}=sample('es');
+    const [i,start,size]=clips.nunca;
+    const key=slicePath(files[i],start,size);
+    expect(assets.get(key)).toHaveLength(size);
+    expect(paths).not.toContain(key);
+    expect(groups[11].file).toBe('/speech/comparisons-5611a7a62262.bin');
+});

@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { tryNunca } from '../e2e/letter-position';
 import { predict } from '../e2e/prediction';
 import { previewGrowth } from '../e2e/preview-growth';
 import { changeLine } from '../e2e/syntax.js';
@@ -574,6 +575,12 @@ test('use a physical key or touch to inspect a word anywhere in a longer passage
     await press(button(dialog,'Close pronunciation'));
     await expect(dialog).toHaveCount(0);
     await fits(page);
+});
+
+test('compare both n positions in nunca without making a guess',async({page})=>{
+    await page.goto('/sounds');
+    await page.getByLabel('Learning language').selectOption('es');
+    await tryNunca(page.locator('.ll-lookup'),{press,answer:'Compare without choosing',check:()=>fits(page)});
 });
 
 test('tap a Spanish syllable and compare its glide with the full vowel',async({page})=>{
