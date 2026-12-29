@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { predict } from '../e2e/prediction';
 import { previewGrowth } from '../e2e/preview-growth';
 import { exchange } from '../e2e/exchange';
 import { returnKite } from '../e2e/return-kite';
@@ -1322,6 +1323,16 @@ for(const lang of ['fr','es']){
         await page.goto('/book-exchange');
         await page.getByLabel('Learning language').selectOption(lang);
         await exchange(page,lang,{pair:lang==='fr',press,check:fits});
+        await fits(page);
+        expect(await page.pageErrors()).toEqual([]);
+    });
+}
+
+for(const lang of ['fr','es']){
+    test(lang+' · try a spelling prediction in the word inspector',async({page})=>{
+        await page.goto('/sounds');
+        await page.getByLabel('Learning language').selectOption(lang);
+        await predict(page,lang,{press,check:fits});
         await fits(page);
         expect(await page.pageErrors()).toEqual([]);
     });

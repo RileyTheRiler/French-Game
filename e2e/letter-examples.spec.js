@@ -28,6 +28,7 @@ for (const lang of ['fr','es']) {
         await summary.click();
         await expect(pattern.getByRole('button').last()).toBeInViewport({ratio:.98});
         await expect(summary).toBeInViewport({ratio:.98});
+        await expect(dialog.getByRole('button',{name:'Predict a sound'})).toBeInViewport({ratio:.98});
         await expect(dialog.locator('.pair[aria-pressed=true] b')).toHaveText('x');
     });
 

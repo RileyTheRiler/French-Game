@@ -1,6 +1,7 @@
 // A reply from each first story. Use the playback probe on the deployed
 // site and in an offline installation to catch a missing or stale pack.
 import assert from 'node:assert/strict';
+import { predictFromKey } from './prediction.js';
 
 export async function firstStop(page,lang,listen,press=button=>button.click()) {
     const [word,retry,answer,line,next]=lang==='fr'?
@@ -21,6 +22,10 @@ export async function firstStop(page,lang,listen,press=button=>button.click()) {
     await press(example.locator('summary'));
     if (listen) await listen(example,line,'Play '+line);
     else await button('Play '+line).waitFor();
+    await press(button('Sound key'));
+    await predictFromKey(page,lang,lang==='fr'?'ll':'x',{listen,press});
+    await press(button('Back to the walk'));
+    await button('Play '+line).waitFor();
     await press(button('Next stop'));
     await sign.locator('[data-pronounce="'+next+'"]').waitFor();
     await press(page.locator('.walk-home'));

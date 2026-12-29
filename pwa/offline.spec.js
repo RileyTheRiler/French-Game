@@ -18,6 +18,7 @@ import { hearCall } from '../e2e/rehearsal';
 import { checkWords, helpGuest } from '../e2e/travel';
 import { useFrenchList } from '../e2e/french-list';
 import { firstStop } from '../e2e/walk-through';
+import { predict } from '../e2e/prediction';
 import { compareX } from '../e2e/compare-x';
 import { playPartnerPage, playStickerBook } from '../e2e/stickers';
 import { requestLines, wantVerb, familyRequest } from '../src/learning/growth/requests';
@@ -601,6 +602,7 @@ test('compare four French and two Spanish readings of x after installing only th
     for (const lang of ['fr','es']) {
         await page.getByLabel('Learning language').selectOption(lang);
         await compareX(page,lang,await recordingCheck(page,lang));
+        await predict(page,lang,{listen:await recordingCheck(page,lang),all:true});
     }
     expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
     expect(await page.pageErrors()).toEqual([]);

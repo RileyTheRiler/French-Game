@@ -18,6 +18,7 @@ import { checkWords, helpGuest } from '../e2e/travel.js';
 import { useFrenchList } from '../e2e/french-list.js';
 import { pickOrder } from '../e2e/order.js';
 import { previewGrowth } from '../e2e/preview-growth.js';
+import { predict } from '../e2e/prediction.js';
 import { exchange } from '../e2e/exchange.js';
 import { returnKite } from '../e2e/return-kite.js';
 import { findToy } from '../e2e/garden.js';
@@ -227,6 +228,7 @@ async function check(context,switchSite,entry,packs) {
     await useFrenchList(page.locator('.ll-lookup'));
     for (const {lang} of tasks) {
         await language(page,lang);
+        await predict(page,lang,{listen:await recordingCheck(page,lang)});
         await checkWords(page.locator('.ll-lookup'),lang,await recordingCheck(page,lang));
         await page.goto('/sounds/travel');
         await helpGuest(page,lang,{listen:await recordingCheck(page,lang),inspect:true});

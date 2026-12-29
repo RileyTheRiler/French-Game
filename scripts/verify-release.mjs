@@ -4,6 +4,7 @@ import { comparisonPath } from '../src/learning/speechPacks.js';
 import { hearCall } from '../e2e/rehearsal.js';
 import { shareBook } from '../e2e/family.js';
 import { previewGrowth } from '../e2e/preview-growth.js';
+import { predict } from '../e2e/prediction.js';
 import { exchange } from '../e2e/exchange.js';
 import { returnKite } from '../e2e/return-kite.js';
 import { findToy } from '../e2e/garden.js';
@@ -153,6 +154,7 @@ async function checkFrenchEndings(page) {
     await page.goto('/sounds');
     const listen=await recordingCheck(page,'fr');
     await compareX(page,'fr',listen);
+    await predict(page,'fr',{listen});
     await pickOrder(page,'fr',listen);
     await firstStop(page,'fr',listen);
     const examples=page.locator('.ll-examples');
@@ -504,6 +506,7 @@ async function checkGame(baseURL) {
         await tryPicnic(page);
         await page.goto('/sounds');
         await compareX(page,'es',await recordingCheck(page,'es'));
+        await predict(page,'es',{listen:await recordingCheck(page,'es')});
         await pickOrder(page,'es',await recordingCheck(page,'es'));
         await firstStop(page,'es',await recordingCheck(page,'es'));
         await page.getByLabel('Look up a Spanish word').fill('chocolate');
@@ -745,7 +748,7 @@ async function checkGame(baseURL) {
             await exchange(home,lang,{pair:lang==='fr',listen:await recordingCheck(home,lang),press:control=>control.tap()});
         }
         assert.deepEqual(errors, []);
-        const checks = 'French and Spanish practice, solo and paired book collections, a preview of the story ages, the missing kite and revised meeting, hidden toys and repaired directions, gradual growth, caregiver reports, later word counts and recorded picture phrases, joint vocabulary marks and family requests, both roles in the picture book, bilingual reading and word recall, travel arrangements and letter comparisons, backstage passes and note repair in both languages, French dictionary lookups, two changing market orders, spelling comparisons in both languages, six different examples of x, sound walks in both languages, park moves, Lina’s picnic, both sticker pages, two-player handoffs, world travel, story choices, large-text word navigation and letter groups, ' +
+        const checks = 'French and Spanish practice, spelling predictions and contrasts, solo and paired book collections, a preview of the story ages, the missing kite and revised meeting, hidden toys and repaired directions, gradual growth, caregiver reports, later word counts and recorded picture phrases, joint vocabulary marks and family requests, both roles in the picture book, bilingual reading and word recall, travel arrangements and letter comparisons, backstage passes and note repair in both languages, French dictionary lookups, two changing market orders, spelling comparisons in both languages, six different examples of x, sound walks in both languages, park moves, Lina’s picnic, both sticker pages, two-player handoffs, world travel, story choices, large-text word navigation and letter groups, ' +
             'audio including exact recordings for French glides, liaison, verb endings, Spanish vowels, final y and both n letters in pingüino, the picnic, accepted vocabulary variants and story wordings, draft revision, messages, relay, ' +
             'grammar, workplace tasks, practice by activity, progress, the evidence guide, Luc’s library, Lina’s photo album, two French voices in A day with Pierre and the original French collection';
         console.log('Verified '+checks+' on '+baseURL);
