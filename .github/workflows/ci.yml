@@ -2,7 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [ qa/sticker-webkit ]
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
 
 jobs:
   build:
@@ -23,8 +25,40 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check touch gestures and audio playback on WebKit
+      - name: Lint
+        run: npm run lint
+
+      - name: Check French and Spanish speech inputs
+        run: python3 -m unittest scripts.test_french_reading scripts.test_spanish_reading
+
+      - name: Unit & Component Tests
+        run: npm run test
+
+      - name: Use the Chrome shipped on the runner
         run: |
-          npm run build
-          ./node_modules/.bin/playwright install --with-deps webkit
-          npm run test:compat -- --project="WebKit phone" --grep="sticker phrases|two voices, inspect|follow two French" --repeat-each=10 --retries=0 --reporter=list,github
+          chrome="$(command -v google-chrome)"
+          "$chrome" --version
+          echo "CHROMIUM_PATH=$chrome" >> "$GITHUB_ENV"
+
+      - name: E2E Tests
+        env:
+          PLAYWRIGHT_HTML_OPEN: never
+        run: npm run test:e2e -- --reporter=list,github
+
+      - name: Build
+        run: npm run build
+
+      - name: Test the offline app
+        run: npm run test:offline
+
+      - name: Play the production release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'RileyTheRiler/French-Game'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/verify-release.mjs --production
+
+      - name: Install Playwright Firefox and WebKit
+        run: ./node_modules/.bin/playwright install --with-deps firefox webkit
+
+      - name: Test built game on touch screens and desktop Firefox
+        run: npm run test:compat

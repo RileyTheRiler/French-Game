@@ -6,7 +6,7 @@ No participant evaluations have been run for this release. The following materia
 
 ## 1. Listen without seeing the intended word
 
-Run `npm run review:voices` from the repository root with Node 20 or newer. The utility builds ten local review folders with 348 clips in total under a new `listening-review-` directory and prints the path. It reads the same MP3 bytes the game uses. The command needs no service, API key, downloads or learner data. Keep the parent directory and `coordinator-key.tsv` with the coordinator. Distribute only the individual review folder with its credits after agreement to take part. Each rerun creates a fresh directory, so an earlier response sheet is left alone.
+Run `npm run review:voices` from the repository root with Node 20 or newer. The utility builds 14 local review folders with 412 clips in total under a new `listening-review-` directory and prints the path. It reads the same MP3 bytes the game uses. The command needs no service, API key, downloads or learner data. Keep the parent directory and `coordinator-key.tsv` with the coordinator. Distribute only the individual review folder with its credits after agreement to take part. Each rerun creates a fresh directory, so an earlier response sheet is left alone.
 
 | Folder | Listening material | Role |
 | --- | --- | --- |
@@ -18,10 +18,18 @@ Run `npm run review:voices` from the repository root with Node 20 or newer. The 
 | `es-3` | 24 Spanish recordings | Six words in isolation, 16 festival messages and two sentences containing a word from the first six |
 | `es-4` | 20 Spanish words | Eight examples of a stressed i before a separate vowel, eight glides and four additional words |
 | `es-5` | Six Spanish turns | Questions and replies from the three stops on the river trip |
+| `fr-6` | 21 words | The first words of the connected examples, plus five verb forms |
+| `fr-7` | 16 two-word phrases | Combinations with a link, a consonant already in the first word or no intervening consonant |
+| `es-6` | 18 short words | Nine final y targets and nine controls |
+| `es-7` | Nine phrases | The same nine targets within longer speech |
 
 Open `listen.html` with a browser that allows local pages. If the browser restricts local files, serve only that single review folder. For example, within the folder run `python3 -m http.server 4181 --bind 127.0.0.1` and open [the local page](http://127.0.0.1:4181/listen.html). Stop the server after review. The page has no scripts, embedded answer key or remote resources. The audio plays from the page itself. Each version code identifies a specific ordered set of clips. Use the corresponding blank `responses.tsv` in a spreadsheet or take paper notes.
 
 For [the French lexical review](FRENCH_SOUNDS.md), assign forms `fr-4` and `fr-5` to different listeners. A sentence may suggest an answer that would be hard to identify on its own. Several prompts on the longer form reuse the same expression. Account for that exposure when reviewing responses. Keep the lists private while recruiting listeners.
+
+Assign the isolated words and phrases to different listeners within a language. For `fr-7`, ask listeners to transcribe the pair first, then note the sounds between the two relevant vowels in `heard_boundary`. The coordinator key gives the model's intended sequence, including consonants that already belong to a word. For example, *heures et* keeps /ʁ/ with no extra /z/. In *quelles alternatives*, listen for both /l/ and /z/. Record any other natural readings separately. Do not score a speaker's dialect as an error.
+
+For `es-6`, use `heard_ending` to distinguish an unclear ending, an extra sound and a vowel that could be spelled more than one way. A listener who writes *oi* for *hoy* may have heard the expected sequence. Record what they wrote. Compare with the group hearing `es-7` after the first responses have been locked. A whole phrase can reveal the intended word despite a poor recording.
 
 For the [Spanish vowel review](SPEECH.md#spanish-vowels-on-a-day-trip), assign `es-4` and `es-5` to different listeners. Collect a transcription before asking about possible problems. After that pass, record any extra sound between vowels or unclear glide in `audio_issue`. Keep the direction of the error, word, position and speaker variety. A listener can recognise the intended word despite an intrusive consonant. Report those cases separately. The six lines include the same words with more context. This is a pronunciation check. To evaluate the lesson itself, use unfamiliar words and another speaker.
 

@@ -63,6 +63,27 @@ export function reviewLists(lang) {
         const lines=riverStops.flatMap(stop=>stop.lines.map(([spanish])=>spanish));
         for(const list of [words,lines]) sets.push(list.map(text=>({text,voice:'A'})));
     }
+    // Do not prime a listener with the spelling or with the cue from
+    // the other form. The key describes this model, including consonants
+    // that already belong to a word and places with no consonant.
+    if (lang==='fr') {
+        const phrases=[
+            ['sans alcool','z'],['dans une','z'],['tout en','t'],['bien essayer','n'],
+            ['aucun engagement','n'],["c'est urgent",'t'],['trois heures','z'],['quelles alternatives','lz'],
+            ['lait et','none'],['fruits et','none'],['heures et','ʁ'],['française et','z'],
+            ['baguette et','t'],['certains habitants','z'],['plusieurs arrêts','ʁz'],['sous un','z']
+        ];
+        const isolated=phrases.map(([line])=>line.split(' ')[0]);
+        isolated.push('publierons','vérifierons','justifierait','devrions','maintiendrions');
+        sets.push(isolated.map(text=>({text,voice:'A'})),phrases.map(([text,boundary])=>({text,boundary,voice:'A'})));
+    } else {
+        const short='hoy voy soy doy estoy muy hay pay ley sol le dos no con al te la pan'.split(' ');
+        const phrases=[
+            'El tiempo de hoy','Voy al parque.','Soy Ana.','Buenos días, ¿qué le doy?',
+            'Estoy aquí.','No, muy lejos.','Salto porque hay agua.','¿Busca manzanas para el pay de Lina?','La ley'
+        ];
+        for (const list of [short,phrases]) sets.push(list.map(text=>({text,voice:'A'})));
+    }
     const packs=new Map();
     return sets.map((set,n)=>{
         const id=lang+'-'+(n+1);
@@ -73,7 +94,7 @@ export function reviewLists(lang) {
             const stressWords=[['pícnic',1],['Álex',1],['mesa',1],['hotel',2],['café',2],['menú',2]];
             trials.unshift(...ordered(stressWords.map(([text,stress])=>({text,stress,voice:'A'})),id));
         }
-        return {id,lang,rows:trials.map(({text,voice,stress},i)=>{
+        return {id,lang,rows:trials.map(({text,voice,stress,boundary},i)=>{
             const catalog=index[voice];
             const key=text.normalize('NFC').trim().toLowerCase();
             if(!Object.hasOwn(catalog.clips,key)) throw new Error('Missing recording for '+key);
@@ -82,7 +103,7 @@ export function reviewLists(lang) {
             if(!packs.has(filename)) packs.set(filename,read('public/speech/'+filename));
             const clip=packs.get(filename).subarray(offset,offset+size);
             if(!size||clip.length!==size) throw new Error('Incomplete clip in '+filename);
-            return {code:id+'-'+String(i+1).padStart(3,'0'),text,voice,stress,clip,sha256:digest(clip)};
+            return {code:id+'-'+String(i+1).padStart(3,'0'),text,voice,stress,boundary,clip,sha256:digest(clip)};
         })};
     });
 }
@@ -108,6 +129,8 @@ audio{max-width:100%;width:min(100%,30rem)} b{font-variant-numeric:tabular-nums}
 <h1>${name[lang]} listening review</h1>
 <p>Play each recording once. Write exactly what you heard on paper or in the separate response sheet. If more than one spelling fits, give both. Mark uncertainty before replaying. Note any clipping, unexpected sounds or unclear words after a second listen. You may pause or skip any item.</p>
 ${id==='es-3'?'<p>For the first six items, record which syllable sounded stronger on first hearing. Write 1 for the first, 2 for the second, or ? if unsure. Leave it blank if you skipped the item.</p>':''}
+${id==='fr-7'?'<p>After writing each pair, note any consonant sounds between the last vowel of the first word and the first vowel of the second. Use your own spelling, “none” for no consonant, or “?” for unclear.</p>':''}
+${id==='es-6'?'<p>After writing each item, describe its very last sound in your own spelling. Mark “?” if the ending is unclear.</p>':''}
 <p>The voices are synthetic. This page sends nothing and saves no responses. Omit names and personal information. See the accompanying <a href="credits.txt">speech credits</a>.</p></header>
 <main>${rows.map(({code,clip})=>`<section><b>${code}</b><audio controls preload="none" aria-label="Recording ${code}" src="data:audio/mpeg;base64,${clip.toString('base64')}"></audio></section>`).join('\n')}</main>
 </html>\n`;
@@ -116,7 +139,7 @@ ${id==='es-3'?'<p>For the first six items, record which syllable sounded stronge
 export function makeReview(directory) {
     const lists=['fr','es'].flatMap(reviewLists);
     const folder=mkdtempSync(join(directory,'listening-review-'));
-    const key=['form_version\tcode\tvoice\tintended_text\tclip_sha256\tintended_stress'];
+    const key=['form_version\tcode\tvoice\tintended_text\tclip_sha256\tintended_stress\tintended_boundary'];
     for(const list of lists) {
         const {id,rows}=list;
         const stamp=digest(rows.map(row=>row.sha256).join(' ')).slice(0,12);
@@ -126,9 +149,11 @@ export function makeReview(directory) {
         writeFileSync(join(dir,'credits.txt'),read('public/speech-credits.txt'));
         const columns=['form_version','code','first_hearing','uncertain','after_replay','audio_issue'];
         if(id==='es-3') columns.push('first_stress');
+        if(id==='fr-7') columns.push('heard_boundary');
+        if(id==='es-6') columns.push('heard_ending');
         const sheet=[columns.join('\t')];
         for(const row of rows) {
-            key.push([stamp,row.code,row.voice,row.text,row.sha256,row.stress].join('\t'));
+            key.push([stamp,row.code,row.voice,row.text,row.sha256,row.stress,row.boundary].join('\t'));
             sheet.push([stamp,row.code,...columns.slice(2).map(()=>'')].join('\t'));
         }
         writeFileSync(join(dir,'responses.tsv'),sheet.join('\n')+'\n');
