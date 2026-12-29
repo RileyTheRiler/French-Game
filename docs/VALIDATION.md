@@ -96,6 +96,14 @@ Open [Growth journal](https://french-game-beryl.vercel.app/grow), choose **What 
 
 Listen for the distinction between marking two words and hearing a sentence. Check whether the player thinks a birthday gives them a real age or a CEFR score. Record the wording that led them there, revise that wording, then try with a new reader. Keep this check of understanding separate from an assessment of speaking.
 
+### One change at the market
+
+After one turn in [Lina’s order](https://french-game-beryl.vercel.app/sounds), put the four illustrated options away. Have a partner give a new order, such as two green notebooks, then revise just the colour or the object. Use words familiar to the player. A second person, who did not hear the first exchange, is the seller. Have them write down what they would give the player before they ask any follow-up questions.
+
+Record whether the seller recovered the changed detail and the unchanged one on the first attempt. Record a second answer after a clarification separately. Accept different understandable requests. Keep track of replays, reading, pointing, help with vocabulary and whether the original example was visible. Check these separately from agreement or the pronunciation of a particular word. No audio recording is needed.
+
+Counterbalance which detail changes and whether the second message restates both details. Use comparable requests, speakers, pace and access to replay. This compares how hard the two kinds of message are. To ask about retention, give both groups the same unseen type of order after a delay, as in the plan below. To isolate a narrative effect, keep the amount that needs to be remembered equal in the two versions.
+
 ## 3. Test a learning claim
 
 Start with **one** question. Does adapting a familiar request in a new message help a person make a different request a week later? The game currently records a form match and whether the activity was finished. Neither provides that answer.

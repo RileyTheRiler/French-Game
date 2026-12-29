@@ -383,3 +383,9 @@
 - Choose **Noun and verb** in the growth journal to count forms marking both the picture noun and the verb “to want”. All eight pictures in each language have a new prompt, a recorded model and a chance to change the request. A new picture hides the previous answer.
 - Added fourteen recordings and reused four existing lines. Individual words, requests, normal speed and slower playback work with the starter download. The previous primary audio packs keep their addresses.
 - Withdrew the French grammar comparison from the journal after checking the analysis code. The book excludes France French from that analysis. Kept the separate combining-words item in Mexican Spanish. The [source note](docs/GROWTH.md#how-much-grammar-can-the-same-age-include) describes the correction.
+
+## 29 December 2026 · One change at the market
+
+- [Lina’s order](https://french-game-beryl.vercel.app/sounds) gives you a message, four pictures and a change of plan. Pick up the right order and ask the seller for it. The first message is always available. You can slow either message down, read it or inspect the sounds.
+- Try *maïs* and *mais*. The guide now shows both vowels and the final /s/ in *maïs*, and separate vowels in *Noël*. In Spanish compare the glide in *pingüino* with the silent **u** of *guitarra*. Try *bilingüe* next.
+- Added 31 recordings. Both market scenes and word examples play offline after installation. Retrying an order leaves the learner profile alone.

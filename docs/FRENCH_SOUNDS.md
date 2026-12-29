@@ -106,3 +106,11 @@ With the walk lines included, the comparison still covers 3,739 isolated forms. 
 The [family requests](GROWTH.md#which-words-appear-on-the-same-checklist) add *vouloir* /vulwaʁ/ to the recorded headwords. The journal lets the learner inspect the **ou** and **oi** in *vouloir* alongside the **eu** of *veux*. Saying the first line of the request aloud is optional. There is no speech grade.
 
 The same check with the new list has 3,740 forms and 2,839 exact matches. The 362 vowel differences, 15 other differences and 524 unlisted forms remain. A match for the infinitive says nothing about whether listeners recognise *veux* in the middle of a sentence.
+
+## Two vowels in the market
+
+In *Du maïs, mais sans sel, s’il te plaît.*, **maïs** /mais/ has two vowels and a final consonant. **Mais** /mɛ/ has one vowel and a silent **s** here. We formerly estimated *maïs* from spelling and lost the final /s/. The spelling guide now has a full entry. The comparison also asks about *Noël*. We split **oë** into two tiles so a reader can find each vowel.
+
+In Lexique 3.83, *maïs*, *Noël* and *naïf* have two syllables. The first vowel in *Noël* differs. Lexique gives /o/ where our model uses /ɔ/. Both give **ë** its own /ɛ/. Listen for both vowels. Leave room for regional variation in the first one. In *naïveté*, a speaker can also make the middle schwa audible.
+
+With the new headwords the comparison covers 3,742 forms. There are 2,841 exact matches, 362 vowel differences, 15 other differences and 524 unlisted forms. A caller who can say the word alone may still need to slow the request down to catch *sans sel*.

@@ -2,6 +2,10 @@
 
 [Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
 
+[Pick up Lina’s order](https://french-game-beryl.vercel.app/sounds). Under **Lina’s order**, choose **Start order**. Listen or open **Read message**. Choose a picture, then listen for what changes. Lina only mentions one detail the second time. Try asking the seller for both details before opening **Show an example**.
+
+In French, listen to *Du maïs, mais sans sel, s’il te plaît.* Hover over or tap *maïs* and *mais*. How many vowels can you hear in each? In Spanish, compare the **ü** in *pingüino* with the **u** in *guitarra*. Open **What do the two dots do?** to try a different word. **Another order** changes the situation. The game keeps this out of your level and progress.
+
 [Ask for the ball](https://french-game-beryl.vercel.app/grow). Open **What do the ages mean?**, then **18 to 30 months**. Switch between **Noun** and **Noun and verb**. Tell Lina what you want. Open **Show request** to compare your reply with *Je veux le ballon.* or *Quiero la pelota.* Hear the line or inspect the verb. Use **Another picture** and try it again without the model. This leaves your progress unchanged.
 
 At 24 months, 35 of 193 French reports marked both *ballon* and *vouloir*. Twelve of those also marked *je*. In the Mexican Spanish sample, 51 of 126 marked both *pelota* and *querer*. These are [words marked separately](docs/GROWTH.md#which-words-appear-on-the-same-checklist). We wrote the game sentences. We also [corrected the description of an excluded French grammar sample](docs/GROWTH.md#how-much-grammar-can-the-same-age-include).

@@ -515,3 +515,11 @@ We checked the source analysis as well as the stored summary. The Wordbank book�
 Use the same completed forms for each noun and verb within a month. Never multiply two separate percentages to estimate joint use. Match the form IDs in memory and publish only totals. Distinguish the Spanish combining-words question from the vocabulary form with a separate sample size. A check mark for *vouloir* cannot establish a particular inflection. Three ticks for *je*, *vouloir* and *ballon* cannot establish a phrase.
 
 Present direct requests among family and friends. Make the choice concrete, for example by offering two stickers. Keep the reply hidden until requested, including after **Another picture**. Avoid recording a voluntary attempt in the practice or growth record. For a more polite example, switch to the milk picture and use **Try a phrase**. Physical abilities and story ages remain illustrations.
+
+## 2026-12-29 · One change at a time
+
+Lina orders an object with a detail. She changes one of the two. Telling the seller what to bring now requires something from each message. Vary which part changes, keep all four combinations available and let players replay or read the first line. A wrong picture gives a cue about which part to check. A player who gets both right can still have guessed or read. Trying the final line aloud is optional and private. The activity has no effect on review, placement or the character’s age.
+
+Use different settings to bring out a useful language difference. In French the seller can hear *s’il vous plaît* where a friend used *s’il te plaît*. Changing toys in Spanish can also change the ending of *rojo* or *roja*. Include a colour that keeps its form. Keep the sound comparison available from the beginning, so someone can look up a word even if listening is difficult.
+
+The same written mark can serve two purposes across languages. In these French words the two vowels have separate syllables. In Spanish **güi** and **güe** include a glide. Link every example to the existing word panel. Keep whole-word playback and mark silent letters explicitly. A [separate listener task](docs/VALIDATION.md#one-change-at-the-market) checks whether a request was understood.
