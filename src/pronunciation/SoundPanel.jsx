@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { contrastClip, contrasts } from '../learning/data/contrasts';
 import { comparisons } from './comparisons';
+import { canPreview } from './hover';
 import { useState } from 'react';
 import { Volume2, Turtle } from 'lucide-react';
 import SpanishVowelGuide from './SpanishVowelGuide';
@@ -45,7 +46,7 @@ export default function SoundPanel({ word, lang, next, phrase, practice, gloss }
                     data-stress={part.stress} data-liaison={part.link}
                     data-active={i === active} aria-pressed={i === chosen}
                     data-vowel-partner={activePair && (i===activePair.start || i===activePair.start+1) && i!==active}
-                    onPointerMove={e => { if (e.pointerType === 'mouse' && chosen === null) setPreview(i); }}
+                    onPointerMove={e => { if (chosen === null && canPreview(e)) setPreview(i); }}
                     onFocus={() => { if (chosen === null) setPreview(i); }}
                     onClick={() => {
                         setChosen(i === chosen ? null : i);

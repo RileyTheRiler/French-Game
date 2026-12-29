@@ -4,6 +4,7 @@ import { AudioLines, ArrowLeft, ArrowRight, X } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import SoundPanel from './SoundPanel';
 import { wordPattern } from './analyze';
+import { canPreview } from './hover';
 import './sounds.css';
 
 function textAtPointer(event) {
@@ -137,6 +138,14 @@ export default function SoundLens({ lang = 'fr', legacy = false, enabled = false
         if (!entry?.pinned) timer.current = setTimeout(() => setEntry(null), 360);
     }
     useEffect(() => {
+        // On a hybrid device ignore the compatibility move at the point
+        // of contact. A real change in position re-enables hover immediately.
+        function touchEnd(event) {
+            if (event.pointerType !== 'touch') return;
+            hold();
+            pointer.current = {x:event.clientX, y:event.clientY};
+            dismissedAt.current = pointer.current;
+        }
         function track(event) {
             if (event.pointerType !== 'mouse') return;
             const { clientX:x, clientY:y } = event;
@@ -144,9 +153,11 @@ export default function SoundLens({ lang = 'fr', legacy = false, enabled = false
             pointer.current = {x, y};
             dismissedAt.current = null;
         }
+        document.addEventListener('pointerup', touchEnd, true);
         document.addEventListener('pointermove', track, true);
         document.addEventListener('pointerover', track, true);
         return () => {
+            document.removeEventListener('pointerup', touchEnd, true);
             document.removeEventListener('pointermove', track, true);
             document.removeEventListener('pointerover', track, true);
         };
@@ -167,7 +178,7 @@ export default function SoundLens({ lang = 'fr', legacy = false, enabled = false
             return { target: marked || target, word, next:marked?.dataset.next, lang: ['es', 'fr'].includes(language) ? language : lang };
         }
         function hover(event) {
-            if (event.pointerType !== 'mouse' || entry?.pinned || dismissedAt.current) return;
+            if (entry?.pinned || dismissedAt.current || !canPreview(event)) return;
             const hit = resolve(event);
             if (!hit) {
                 if (event.type==='pointermove' && pending.current) hold();
