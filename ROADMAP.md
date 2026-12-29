@@ -1,5 +1,13 @@
 # Prioritized backlog
 
+## Spoken forms · 29 December
+
+- [ ] P1 · Check French joins in sentences against the word panel and the recording for each two-word example. Review conjunctions, common prepositions and the possessive in *son intention*.
+- [ ] P1 · Match the vowel and glide shown for French verb forms to the spoken examples. Label optional pronunciations clearly.
+- [ ] P1 · Show learners how the Spanish vowels in a spelling can share a syllable or keep separate stresses. Check common examples against their full-speed and slow models.
+- [ ] P1 · Recheck recordings and installed updates without discarding unrelated audio or learner data.
+- [ ] P2 · Ask proficient speakers to identify the word boundaries and variations without seeing our expected answers.
+
 ## Lina’s sticker book · 28–29 December
 
 - [x] P1 · Give each object a spoken question and each position a separate question and answer, with words available offline.

@@ -28,6 +28,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: Check French and Spanish speech inputs
+        run: python3 -m unittest scripts.test_french_reading scripts.test_spanish_reading
+
       - name: Unit & Component Tests
         run: npm run test
 

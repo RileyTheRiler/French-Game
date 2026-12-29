@@ -1,0 +1,70 @@
+"""Test the readings passed to the French voice without loading a model."""
+import unittest
+
+from scripts.french_reading import french_reading
+
+
+def render(text, source):
+    return "".join(french_reading(text, list(source)))
+
+
+class FrenchReading(unittest.TestCase):
+    def test_a_time_with_two_different_boundaries(self):
+        actual = render("Trois heures et demie.", "tʁwˈaz ˈœʁz e dəmˈi.")
+        self.assertEqual(actual, "tʁwˈaz ˈœʁ e dəmˈi.")
+        self.assertEqual(render("Cinq heures et quart.", "sˈɛ̃k ˈœʁz e kˈaʁ."), "sˈɛ̃k ˈœʁ e kˈaʁ.")
+
+    def test_remove_an_inserted_link_before_et(self):
+        for word, sound in [
+            ("cafés", "kafˈe"), ("annexes", "anˈɛks"), ("heures", "ˈœʁ"),
+            ("jours", "ʒˈuʁ"), ("conscients", "kɔ̃sjˈɑ̃"), ("salaires", "salˈɛʁ"),
+            ("mots", "mˈo"), ("minutes", "minˈyt"), ("chiffres", "ʃˈifʁ"),
+            ("fois", "fwˈa"), ("carottes", "kaʁˈɔt"), ("Bordeaux", "bɔʁdˈo"),
+            ("couleurs", "kulˈœʁ"), ("fruits", "fʁyˈi"), ("crémeux", "kʁemˈø"),
+            ("degrés", "dəɡʁˈe"), ("verts", "vˈɛʁ"), ("pommes", "pˈɔm")
+        ]:
+            with self.subTest(word):
+                self.assertEqual(render(word+" et",sound+"z e"),sound+" e")
+        self.assertEqual(render("lait et","lˈɛt e"),"lˈɛ e")
+        self.assertEqual(render("arrivent et","aʁˈivt e"),"aʁˈiv e")
+
+    def test_keep_the_lexical_consonant(self):
+        for word, ending in [("française", "fʁɑ̃sˈɛz"), ("baguette", "baɡˈɛt"),
+                             ("suite", "syˈit"), ("Alex", "alˈɛks"), ("distance", "distˈɑ̃s")]:
+            self.assertEqual(render(word+" et",ending+" e"),ending+" e")
+
+    def test_reading_depends_on_the_words_and_the_boundary(self):
+        self.assertEqual(render("lait entier", "lˈɛt ɑ̃tjˈe"), "lˈɛt ɑ̃tjˈe")
+        self.assertEqual(render("les heures et", "le-z ˈœʁ e"), "le-z ˈœʁ e")
+        self.assertEqual(render("pommes et", "pˈɔmz etˈe"), "pˈɔmz etˈe")
+        self.assertEqual(render("le thé", "lə- tˈe"), "lə- tˈe")
+
+    def test_a_possessive_links_in_the_sentence_and_the_short_form(self):
+        for source in ["sˈɔ̃ ɛ̃tɑ̃sjˈɔ̃.", "sɔ̃n ɛ̃tɑ̃sjˈɔ̃."]:
+            self.assertEqual(render("Son intention.", source).replace("ˈ",""),"sɔ̃n ɛ̃tɑ̃sjɔ̃.")
+        self.assertEqual(render("Son récit","sˈɔ̃ ʁesˈi"),"sˈɔ̃ ʁesˈi")
+
+    def test_no_extra_links_after_a_subject_or_a_conjugated_verb(self):
+        self.assertEqual(render("Les autorisations arrivent et", "le-z otoʁizasjˈɔ̃z aʁˈivt e"),"le-z otoʁizasjˈɔ̃ aʁˈiv e")
+        self.assertEqual(render("Tu arrives à", "ty aʁˈivz a"),"ty aʁˈiv a")
+        self.assertEqual(render("Tu tiens à", "ty tjˈɛ̃z a"),"ty tjˈɛ̃ a")
+
+    def test_conversational_tu_before_vowels(self):
+        self.assertEqual(render("Tu pars à midi.", "ty paʁz a midˈi."), "ty paʁ a midˈi.")
+        self.assertEqual(render("Tu organises un dîner.", "ty ɔʁɡanˈizz œ̃"), "ty ɔʁɡanˈizz œ̃")
+        self.assertEqual(render("Tu trouves un oiseau.", "ty tʁˈuvz œ̃n wazˈo."), "ty tʁˈuv œ̃n wazˈo.")
+        self.assertEqual(render("Tu as un billet.", "ty az œ̃ bijˈɛ."), "tˌy ˈa œ̃ bijˈɛ.")
+        self.assertEqual(render("Tu vas au marché.", "ty vˈaz o maʁʃˈe."), "ty vˈa o maʁʃˈe.")
+        self.assertEqual(render("Tu poses un livre.", "ty pˈoz œ̃ lˈivʁ."), "ty pˈoz œ̃ lˈivʁ.")
+
+    def test_voucher_and_two_adjacent_vowels(self):
+        self.assertEqual(render("Le bon est valable", "lə- bˈɔ̃n ɛ valˈabl"), "lə- bˈɔ̃ ˈɛ valˈabl")
+        self.assertEqual(render("Bon appétit", "bˈɔn apetˈi"), "bˈɔn apetˈi")
+        self.assertEqual(render("Tu lis un mot.", "ty lˈiʲ œ̃ mˈo."), "ty lˈi ˈœ̃ mˈo.")
+        self.assertEqual(render("Explorer les fruits et légumes", "fʁyˈiz e leɡˈym"), "fʁyˈi ˈe leɡˈym")
+
+    def test_retain_previously_reviewed_readings(self):
+        self.assertEqual(render("Nous mangeons à huit heures. Tu manges ici aussi ?", "mɑ̃ʒˈɔ̃z a"),"mɑ̃ʒˈɔ̃ a")
+        self.assertEqual(render("Pont et", "pˈɔ̃t e la-"),"pˈɔ̃ e la-")
+        self.assertEqual(render("Il convainc.", "il kɔ̃vˈɛ̃k."),"il kɔ̃vˈɛ̃.")
+        self.assertEqual(render("Il faut convaincre.", "il fo kɔ̃vˈɛ̃kʁ."),"il fo kɔ̃vˈɛ̃kʁ.")
