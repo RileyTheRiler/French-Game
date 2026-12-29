@@ -43,22 +43,32 @@ function Popover({ entry, close, hold, leave, move }) {
         // Freeze clocks and captions before showing the word panel.
         target.dispatchEvent(new Event('lingolift:inspect', { bubbles: true }));
     }, [target]);
-    useEffect(() => {
+    useLayoutEffect(() => {
         const element = box.current;
-        function place() {
+        let position;
+        function place(event) {
             if (!target.isConnected) return close();
+            if (event?.target === element) return;
             const anchor = target.getBoundingClientRect();
+            // Only move with the word or viewport. A longer tip or a new
+            // recording must never move a different letter under the pointer.
+            const key = [anchor.top, anchor.bottom, anchor.left, anchor.width, innerWidth, innerHeight].join();
+            if (key === position) return;
+            position = key;
+            element.style.removeProperty('max-height');
             const rect = element.getBoundingClientRect();
             const left = Math.max(10, Math.min(innerWidth - rect.width - 10, anchor.left + (anchor.width - rect.width) / 2));
             const above = anchor.top - rect.height - 9;
             const top = anchor.bottom + rect.height + 19 > innerHeight && above >= 10 ? above : anchor.bottom + 9;
             element.style.left = left + 'px';
-            element.style.top = Math.max(10, Math.min(innerHeight - rect.height - 10, top)) + 'px';
+            const y = Math.max(10, Math.min(innerHeight - rect.height - 10, top));
+            element.style.top = y + 'px';
+            element.style.maxHeight = 'calc(100dvh - ' + (y + 10) + 'px)';
         }
         place();
         if (pinned) element.focus({ preventScroll: true });
         const observer = new ResizeObserver(place);
-        observer.observe(element);
+        observer.observe(target);
         window.addEventListener('resize', place);
         window.addEventListener('scroll', place, true);
         return () => {

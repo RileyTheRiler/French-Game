@@ -12,7 +12,7 @@
 .sound-popover {
   container: pronunciation / inline-size; overflow-wrap: anywhere;
   position: fixed; z-index: 20000; width: min(380px, calc(100vw - 20px)); max-height: calc(100dvh - 20px);
-  overflow-y: auto; overscroll-behavior: contain; border-radius: 21px; border: 1px solid #cbdad1;
+  overflow-y: auto; scrollbar-gutter: stable; overscroll-behavior: contain; border-radius: 21px; border: 1px solid #cbdad1;
   box-shadow: 0 10px 55px #07292d38, 0 3px 10px #073e4320; padding: 19px; background: #fffefa;
   color-scheme: light; color: #142f36;
 }
@@ -30,7 +30,8 @@
 .sound-parts .pair b { font-size: 1.16rem; }
 .sound-parts .pair[data-stress=true] b { text-decoration: underline 3px #ca6a30; text-underline-offset: 3px; }
 .sound-parts .pair.quiet { background: #f3efeb; color: #615c57; border: 1px dashed #a49888; }
-.sound-parts .pair:is([aria-pressed=true],:hover) { background: #194f48; color: white; }
+.sound-parts .pair[data-active=true] { border-color: #194f48; box-shadow: inset 0 0 0 2px #194f48; }
+.sound-parts .pair[aria-pressed=true] { background: #194f48; color: white; }
 .sound-tip { font-size: .86rem; min-height: 46px; }
 .sound-panel p { margin: 0; }
 .sound-panel small { font-size: .74rem; color: #526667; }
@@ -40,7 +41,7 @@
 .sound-actions button+button { background: #edf2ee; color: #184e46; }
 .legacy-lens { flex-shrink: 0; font-size: .8rem; border: 1px solid #bfe4db; box-shadow: 0 2px 12px #0002; }
 .legacy-lens[aria-pressed=true] { background: #f8c972; color: #163235; }
-.sound-parts .pair[data-liaison=true]:not([aria-pressed=true]) { background:#ffefbf; border-color:#d9a652; color:#5a3715 }
+.sound-parts .pair[data-liaison=true]:not([data-active=true]) { background:#ffefbf; border-color:#d9a652; color:#5a3715 }
 .sound-example { color:#6c5018; font-size:.85rem; background:#fff5d6; border-radius:13px; padding:8px 12px }
 .sound-comparisons { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:.82rem }
 .sound-comparisons>span { flex:1 0 100%; font-weight:730 }

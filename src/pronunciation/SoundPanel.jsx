@@ -9,7 +9,9 @@ import { playExample } from '../learning/courseAudio';
 
 export default function SoundPanel({ word, lang, next, phrase, practice, gloss }) {
     const reading = analyzeWord(word, lang, next, phrase);
-    const [active, setActive] = useState(null);
+    const [preview, setPreview] = useState(null);
+    const [chosen, setChosen] = useState(null);
+    const active = chosen ?? preview;
     const [notice, setNotice] = useState('');
     if (!reading) return <p>Choose a word to see its sounds.</p>;
     const { parts, ipa, link, muted, beforeSucre, notes, source } = reading;
@@ -39,10 +41,15 @@ export default function SoundPanel({ word, lang, next, phrase, practice, gloss }
             {parts.map((part, i) => part.separator ?
                 <span key={i} aria-hidden="true">{part.letters}</span> :
                 <button key={i} type="button" className={part.sound ? 'pair' : 'pair quiet'}
-                    data-stress={part.stress} data-liaison={part.link} aria-pressed={i === active}
+                    data-stress={part.stress} data-liaison={part.link}
+                    data-active={i === active} aria-pressed={i === chosen}
                     data-vowel-partner={activePair && (i===activePair.start || i===activePair.start+1) && i!==active}
-                    onPointerEnter={e => { if (e.pointerType === 'mouse') setActive(i); }}
-                    onFocus={() => setActive(i)} onClick={() => setActive(i)}>
+                    onPointerMove={e => { if (e.pointerType === 'mouse' && chosen === null) setPreview(i); }}
+                    onFocus={() => { if (chosen === null) setPreview(i); }}
+                    onClick={() => {
+                        setChosen(i === chosen ? null : i);
+                        setPreview(null);
+                    }}>
                     <b lang={lang}>{part.letters}</b>
                     <span className="ipa">{part.sound ? part.sounds.map(sound => '/' + sound + '/').join(' ') : 'silent'}</span>
                     {part.link && <span className="sr-only">links to the next word</span>}
@@ -54,13 +61,13 @@ export default function SoundPanel({ word, lang, next, phrase, practice, gloss }
             {selected ? selected.sound ? selected.sounds.map((sound, i) =>
                 <p key={i}><strong className="ipa">/{sound}/</strong> {soundTip(sound)}</p>) :
                 <p>The letters <strong>{selected.letters}</strong> are silent in this word.</p>
-                : <p>Choose a letter group for a sound tip. {lang === 'es'
+                : <p>Select a group to keep its tip. Select again to clear. {lang === 'es'
                     ? 'The underline marks the stressed vowel. The ˈ sign comes before the stressed syllable.'
                     : 'Letters in the same box work together.'}</p>}
         </div>
         {similar.length>0 && <div className="sound-comparisons">
             <span>{selected.sound ? 'Same sound' : 'Also silent'}</span>
-            {similar.map(ex=><button key={ex.word} type="button" lang={lang} onClick={()=>listen(.92,ex.word)}>
+            {similar.map(ex=><button key={ex.word} type="button" lang={lang} aria-label={ex.word} onClick={()=>listen(.92,ex.word)}>
                 <Volume2 size={14}/><span>{ex.before}<b>{ex.letters}</b>{ex.after}</span>
             </button>)}
         </div>}
