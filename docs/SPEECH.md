@@ -53,6 +53,8 @@ The [set of 76 words](../src/learning/data/trySounds.js) covers the eight French
 
 Matching an example is a guided choice. You can get one right by guessing. The game does not listen to you, diagnose an accent or change progress from this result. For a separate check, try a different word later without the models. Say it in a short message to someone who cannot see it. Ask what they understood before you show them the spelling.
 
+To check these recordings without the text, create [private listening forms](SOUND_REVIEW.md) with `node scripts/sound-review.mjs /tmp`. Choose a different output folder if you prefer. The command prints the new folder path. It writes 15 independent sets for a listener and a separate key. No service is involved.
+
 ### Can I hear it in another word?
 
 Try **ch** in French *sandwich*. Play *match* to hear the same sequence in **tch**. Each group shows both /t/ and /ʃ/. In a three-letter name like *TGV*, a single letter can also stand for multiple sounds. Tap **V** for /v/ followed by /e/. The other examples include *VTT*, a mountain bike. For *SVP* we spell the message aloud. Use *s’il vous plaît* to make a polite request.

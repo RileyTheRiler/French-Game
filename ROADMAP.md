@@ -5,6 +5,7 @@
 - [x] P0 · Compare a new word against sound models already in the reader. Leave out the original word and visible hints. Cover all 13 spellings and 76 practice words.
 - [x] P0 · Offer a fresh set from **Sound key** without revealing future clues. Restore the story and its open model after practice. Leave both profiles alone.
 - [x] P0 · Correct the isolated *giro* and verify the original question separately. Keep the other 4,960 primary Spanish clips unchanged.
+- [x] P1 · Prepare [separate, unlabelled word and sentence forms](docs/SOUND_REVIEW.md) for all practice clips, including the revised *giro* and the original question.
 - [ ] P1 · Ask fluent French and Spanish listeners about the isolated takes, particularly the quiet vowels, glides, silent endings and initial consonants. Include different accents.
 - [ ] P1 · Try [an unaided delayed comparison](docs/LEARNING_EVIDENCE.md#can-i-predict-a-sound-from-a-spelling). Keep reading, hearing an unfamiliar speaker and conveying meaning separate.
 - [ ] P1 · Have someone try long words at their normal text size with a screen reader and on a physical phone. Check which word they expect each speaker to play.
