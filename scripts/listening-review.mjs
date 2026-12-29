@@ -128,8 +128,8 @@ export function reviewerHTML({id,lang,rows,desk,travel,instructions},stamp) {
 <title>LingoLift · ${name[lang]} · ${id}</title>
 <style>
 *{box-sizing:border-box}
-body{margin:auto;max-width:52rem;background:#fbfaf4;color:#163d34;font:1rem/1.5 system-ui,sans-serif;padding:1rem}
-h1{font:700 2rem/1.1 Georgia,serif;margin:.5rem 0} header{padding-bottom:.7rem}
+body{margin:auto;max-width:52rem;background:#fbfaf4;color:#163d34;font:1rem/1.5 system-ui,sans-serif;padding:min(1rem,5vw);overflow-wrap:anywhere}
+h1{font:700 clamp(1.5rem,7vw,2rem)/1.15 Georgia,serif;margin:.5rem 0} header{padding-bottom:.7rem}
 small{font-weight:700;letter-spacing:.04em}
 section{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap;border-top:1px solid #acbbae;padding:.75rem 0;break-inside:avoid}
 audio{max-width:100%;width:min(100%,30rem)} b{font-variant-numeric:tabular-nums}a{color:#065548}
