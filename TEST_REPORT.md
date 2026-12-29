@@ -773,7 +773,7 @@ Both Vercel deployments of `f69b542` succeeded. [Run 52447099134](https://github
 ### What the numbers describe
 
 - Checked the [source tables](docs/GROWTH.md#one-word-on-two-checklists) against the pinned inputs with `scripts/check-development.py --github`. Eight nouns in each language have separate counts for understanding and speaking at 12 months, plus 48 production counts at 18, 24 and 30 months. For example, *pelota* appears in 100 of 126 reports at 24 months and 224 of 297 at 30 months. The denominators changed.
-- The 24-month grammar samples contain 36 reports in France and 89 in Mexico. In those samples 18 and 28, respectively, marked none of the more complex alternatives. Five and 21 marked more than half. The observations cannot assign a learner a developmental age, test a grammar production or infer how one child changed.
+- **Correction on 29 December.** The description of the French grammar figures in this section has been withdrawn. The book’s summary contains the rows but the authors’ analysis excludes them. See the [source audit](docs/GROWTH.md#how-much-grammar-can-the-same-age-include). The vocabulary counts use a different source.
 - The sixteen prompts reuse complete recordings, including *Le livre est sur la table.* and *¿Quieres una manzana?* Comparing the two generated speech catalogs gave identical ordered lists of 7,561 French and 4,820 Spanish main-voice entries. The original course and speech files did not change.
 
 ### Tests before the comparison fix
@@ -817,3 +817,31 @@ A fresh checkout from the archive at `90b684b` passed 960 tests across 86 files,
 Two complete journeys finished all 48 missions and practised all 960 core cards. A repeat of the 768-state walk survey on the final client found no issues. The scripted journeys use known answers. The automated accessibility checks and phone profiles cannot stand in for people using assistive technology or testing physical devices.
 
 The [main workflow](https://github.com/RileyTheRiler/French-Game/actions/workflows/ci.yml?query=branch%3Amain) checks the final published revision. This build lists 533 browser checks and 126 compatibility cases. The production check opens a walk in each language and verifies the spelling comparison and audio against the release.
+
+## 29 December · Two words on one checklist
+
+Both Vercel deployments for the preceding `a9d39ea` succeeded. [Run 52460177812](https://github.com/RileyTheRiler/French-Game/actions/runs/52460177812) reported 533 Chromium passes and 126 compatibility passes. The [test job](https://github.com/RileyTheRiler/French-Game/actions/runs/52460177812/job/162286911068) checked the production revision, course, recordings and both sound walks. The new release adds a journal exercise and revises the evidence about early language.
+
+### Checking the interpretation
+
+We previously quoted French complexity counts from a book summary. We could reproduce the counts, but [the authors’ code](https://github.com/langcog/wordbank-book/blob/859392a25660f7253c5f4b9ec1f1efc3eb4409b7/013-grammar.Rmd#L23-L30) leaves France French out of this analysis. We withdrew those figures. The exclusion does not establish why the summary contained those entries. The [revised account](docs/GROWTH.md#which-words-appear-on-the-same-checklist) keeps the Spanish question on word combinations distinct from the word checklists.
+
+- Recounted eight nouns in each language at 18, 24 and 30 months, restricting the denominator to reports where the word items under comparison have data. Compared each noun with the verb “to want” on the same checklist. Queried the original inputs again with independent SQLite joins on report ID. All 48 paired counts and denominators agreed. All eight French counts with *je* at 24 months also agreed.
+- Example at 24 months · 35 of 193 French reports marked both *ballon* and *vouloir*. Of these, 12 also marked *je*. In Mexican Spanish 51 of 126 marked both *pelota* and *querer*. The separate word combination question had 79 positive answers out of 89. No joined individual records are distributed.
+- Two tests exposed missing counts before the change. The two language-specific browser cases initially had no **Noun and verb** control. The checks now exercise the selection, hidden model, all eight requests in each language, audio, another picture, keyboard focus and unchanged learning profile. The examples belong to a story and the checklists cannot supply a sentence or a learner age.
+
+### Pronunciation and upgrades
+
+- Decoded all 12,535 primary and alternate speech clips. Both packs of seven additions preserve all 163 earlier primary packs and 12,416 positions. The new French file contains 34,610 bytes and the Spanish file 32,913. The installed app adds 20 separate starter clips. One of them, *quiero*, no longer needs room in the comparison pack. The preloaded speech files went from 4,404,330 to 4,493,605 bytes.
+- Checked 6,040 written forms including capitals, 37,669 groups and 111,914 pronunciation comparisons. Fourteen French and one Spanish spoken groups had no comparison example. The two infinitives matched the reference readings. For 3,740 French words the check returned 2,839 exact matches, 362 vowel differences, 15 other differences and 524 unlisted forms. Of 2,778 Spanish words, 2,696 had entries. There were 92 differences in sound and one difference in 424 comparable stress positions. The same two syllabifications agreed with 709 displayed hints. See [speech](docs/SPEECH.md) for limits. Neither audio integrity nor dictionary matches demonstrate intelligibility.
+- Rehearsed upgrades from both `a9d39ea` and `b030541`. Three and five new packs were requested respectively. The app kept both learning profiles, the draft and all existing recordings. Journal requests, comparisons, partner turns and both plans worked offline.
+
+### Local production checks
+
+A clean installation from the Git archive at `5ccc1e6` passed 965 tests across 87 files, 18 Python tests, all 38 focused browser checks, 42 Chromium phone checks and 14 offline checks. Lint reported 51 existing warnings and zero errors. The first local release check contacted the preceding preview on port 4173. It correctly rejected the mismatched audio index. Repeated the check on an isolated server after verifying the release marker. Both languages passed.
+
+Two scripted journeys completed all 48 missions and practised 960 core cards. An additional journal survey covered 1,088 states at eight widths from 320 to 1,280 pixels with normal text, extra spacing, double text size and both together. Its first count assertion still expected 576 states. After counting the additional panels explicitly, the complete run reported no layout issues or browser errors.
+
+All 179 entries in the course layout suite passed. These cover 1,074 page states and 358 automated accessibility scans. Browser profiles and scans do not replace testing on a physical phone, with a screen reader or with a speaker of the language. The scripted journeys use known answers. No learning trial or independent listening panel is included.
+
+The [main workflow](https://github.com/RileyTheRiler/French-Game/actions/workflows/ci.yml?query=branch%3Amain) checks the public release after promotion. The release script now opens the two word counts, plays the verb and request, checks the next picture and verifies that the first example has closed.
