@@ -1,149 +1,142 @@
-import React, { useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, Network } from 'lucide-react';
 import { SENTENCE_BLUEPRINTS } from '../data/sentenceBlueprints';
-import { motion, AnimatePresence } from 'framer-motion';
+import { stopExample } from '../learning/courseAudio';
+import Words from '../pronunciation/Words';
+import FrenchAudioButton from './FrenchAudioButton';
+import './GrammarTreeVisualizer.css';
 
-const TreeNode = ({ node, depth = 0 }) => {
-    const isLeaf = !node.children || node.children.length === 0;
+// Mark only the French fragments in an English explanation for the word inspector.
+function Note({ children }) {
+    return children.split(/‹([^›]+)›/u).map((text, i) => i % 2
+        ? <strong key={i}><Words>{text}</Words></strong>
+        : text);
+}
 
-    // Color mapping
-    const colorClasses = {
-        indigo: 'bg-indigo-100 text-indigo-800 border-indigo-200',
-        rose: 'bg-rose-100 text-rose-800 border-rose-200',
-        amber: 'bg-amber-100 text-amber-800 border-amber-200',
-        emerald: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-        slate: 'bg-slate-100 text-slate-800 border-slate-200',
-        purple: 'bg-purple-100 text-purple-800 border-purple-200',
-        red: 'bg-red-100 text-red-800 border-red-200',
-    };
+function Tree({ structure }) {
+    // Keep the same reading order when the branches turn into a vertical tree.
+    return <section className="bp-tree" aria-label="Sentence structure">
+        <h3>{structure.label}</h3>
+        <ol role="list" className="bp-branches">
+            {structure.children.map(group => (
+                <li key={group.type} className="bp-group" data-tone={group.color}>
+                    <h4>{group.label}</h4>
+                    <ol role="list" aria-label={group.label}>
+                        {group.children.map((part, index) => (
+                            <li className="bp-piece" key={index} data-tone={part.color}>
+                                <span className="bp-tag">{part.label}</span>
+                                <strong><Words>{part.text}</Words></strong>
+                                {part.note && <span className="bp-detail"><Note>{part.note}</Note></span>}
+                            </li>
+                        ))}
+                    </ol>
+                </li>
+            ))}
+        </ol>
+    </section>;
+}
 
-    const baseClass = colorClasses[node.color] || colorClasses.slate;
-
-    return (
-        <div className="flex flex-col items-center">
-            {/* The Node Itself */}
-            <motion.div
-                initial={{ opacity: 0, scale: 0.9, y: 10 }}
-                animate={{ opacity: 1, scale: 1, y: 0 }}
-                transition={{ delay: depth * 0.1 }}
-                className={`flex flex-col items-center p-3 rounded-xl border-2 shadow-sm ${baseClass} min-w-[100px] relative hover:shadow-md transition-shadow cursor-default`}
-            >
-                <div className="text-xs font-bold uppercase tracking-wider opacity-70 mb-1">{node.label}</div>
-                {node.text && (
-                    <div className="text-lg font-bold font-serif">{node.text}</div>
-                )}
-                {node.note && (
-                    <div className="absolute -top-2 -right-2 bg-yellow-300 text-yellow-900 text-[10px] px-2 py-0.5 rounded-full shadow-sm font-bold animate-bounce z-10">
-                        !
-                        <div className="hidden group-hover:block absolute top-full left-1/2 -translate-x-1/2 mt-1 w-32 bg-slate-800 text-white text-xs p-2 rounded z-20">
-                            {node.note}
-                        </div>
-                    </div>
-                )}
-            </motion.div>
-
-            {/* Connecting Lines & Children */}
-            {!isLeaf && (
-                <div className="flex flex-col items-center w-full">
-                    {/* Vertical Line Down */}
-                    <div className="h-6 w-0.5 bg-slate-300"></div>
-
-                    {/* Horizontal Connector Bar */}
-                    <div className="relative w-full flex justify-center">
-                        {/* Only show horizontal bar if more than 1 child */}
-                        {node.children.length > 1 && (
-                            <div className="absolute top-0 left-[calc(50%/var(--child-count)+10px)] right-[calc(50%/var(--child-count)+10px)] h-0.5 bg-slate-300"
-                                style={{
-                                    left: `calc(${100 / node.children.length / 2}% + 1px)`,
-                                    right: `calc(${100 / node.children.length / 2}% + 1px)`
-                                }}
-                            ></div>
-                        )}
-
-                        {/* Children Container */}
-                        <div className="flex justify-center gap-4 pt-0 w-full">
-                            {node.children.map((child, index) => (
-                                <div key={index} className="flex flex-col items-center flex-1 relative">
-                                    {/* Vertical Line to Child */}
-                                    <div className="h-6 w-0.5 bg-slate-300 absolute -top-0"></div>
-                                    <div className="mt-6 w-full flex justify-center">
-                                        <TreeNode node={child} depth={depth + 1} />
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            )}
+function Model({ example, headingRef }) {
+    return <div className="bp-model">
+        <div className="bp-line">
+            <h2 ref={headingRef} tabIndex="-1" lang="fr"><Words>{example.sentence}</Words></h2>
+            <FrenchAudioButton text={example.sentence} label="Listen to the sentence" />
         </div>
-    );
-};
+        <p>{example.translation}</p>
+    </div>;
+}
 
-const GrammarTreeVisualizer = () => {
-    const [selectedId, setSelectedId] = useState(SENTENCE_BLUEPRINTS[0].id);
-    const selectedBlueprint = SENTENCE_BLUEPRINTS.find(b => b.id === selectedId);
+function focusLine(element) {
+    element.focus({preventScroll:true});
+    element.scrollIntoView({block:'start'});
+}
 
-    return (
-        <div className="max-w-6xl mx-auto p-6">
-            <header className="mb-8">
-                <h2 className="text-3xl font-bold text-slate-800 mb-2 font-serif flex items-center gap-3">
-                    <span className="text-4xl">🏗️</span> Sentence Architects
-                </h2>
-                <p className="text-slate-600">Visualize the hidden structure of French sentences.</p>
-            </header>
+function TryChange({ change, headingRef, onBack }) {
+    const [show, setShow] = useState(false);
+    const answer = useRef(null);
+    const prompt = useRef(null);
+    useLayoutEffect(() => {
+        if (show) focusLine(answer.current);
+    }, [show]);
 
-            <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-                {/* Sidebar: Sentence Selector */}
-                <div className="lg:col-span-1 space-y-4">
-                    <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
-                        <h3 className="font-bold text-slate-700 mb-4">Blueprints</h3>
-                        <div className="space-y-2">
-                            {SENTENCE_BLUEPRINTS.map(bp => (
-                                <button
-                                    key={bp.id}
-                                    onClick={() => setSelectedId(bp.id)}
-                                    className={`w-full text-left p-3 rounded-lg text-sm transition-all ${selectedId === bp.id
-                                            ? 'bg-indigo-50 border-indigo-200 border-2 text-indigo-700 shadow-sm'
-                                            : 'bg-slate-50 border border-transparent hover:bg-slate-100 text-slate-600'
-                                        }`}
-                                >
-                                    <div className="font-medium truncate">{bp.sentence}</div>
-                                    <div className="text-xs opacity-70 mt-1">{bp.translation}</div>
-                                </button>
-                            ))}
-                        </div>
-                    </div>
+    return <section className="bp-try" aria-labelledby="bp-turn">
+        <h2 id="bp-turn" tabIndex="-1" ref={headingRef}>{change.title}</h2>
+        <p>{change.prompt}</p>
+        <details>
+            <summary>Word help</summary>
+            {change.hints.map(([word, meaning]) => <p key={word}><strong><Words>{word}</Words></strong> · {meaning}</p>)}
+        </details>
+        <label htmlFor="bp-draft">Say your line, or write it here</label>
+        <textarea ref={prompt} id="bp-draft" lang="fr" rows={2} autoComplete="off" spellCheck={false}
+            aria-describedby="bp-private" />
+        <p id="bp-private">Your draft clears when you leave this turn. There’s no score.</p>
+        {!show && <button type="button" className="bp-act" onClick={() => setShow(true)}>Show an example</button>}
+        {show && <>
+            <Model example={change} headingRef={answer} />
+            <p className="bp-note">{change.check} You may have found another way to say it.</p>
+            <button className="bp-link" type="button" onClick={() => {
+                stopExample();
+                setShow(false);
+                focusLine(prompt.current);
+            }}>Cover the example and edit</button>
+        </>}
+        <button type="button" className="bp-link" onClick={onBack}>
+            <ArrowLeft aria-hidden="true" size={18} /> Back to the tree
+        </button>
+    </section>;
+}
+
+export default function GrammarTreeVisualizer() {
+    const [view,setView] = useState({item:SENTENCE_BLUEPRINTS[0],trying:false});
+    const {item,trying} = view;
+    const heading = useRef(null);
+    const selected = useRef(null);
+    const move = useRef(false);
+    useLayoutEffect(() => {
+        if (move.current) {
+            move.current=false;
+            focusLine(heading.current);
+        }
+    },[view]);
+    useEffect(() => () => stopExample(),[]);
+
+    function open(next, practice = false) {
+        stopExample();
+        move.current=true;
+        setView({item:next, trying:practice});
+    }
+
+    return <main id="main-content" tabIndex="-1" className="bp-lab" data-explicit-words="">
+        <header>
+            <h1><Network aria-hidden="true" /> Sentence Architects</h1>
+            {!trying && <p>Choose a line to see how it fits together. Select a French word for its sounds.</p>}
+        </header>
+        {!trying && <div className="bp-picker" role="group" aria-label="Blueprints">
+            {SENTENCE_BLUEPRINTS.map((choice,i) => (
+                <button type="button" key={choice.id} ref={item===choice ? selected : null}
+                    aria-pressed={item===choice}
+                    aria-labelledby={choice.id+'-phrase'} aria-describedby={choice.id+'-meaning'}
+                    onClick={() => open(choice)}>
+                    <span className="bp-count">{i+1} · {choice.level}</span>
+                    <strong lang="fr" id={choice.id+'-phrase'}><Words interactive={false}>{choice.sentence}</Words></strong>
+                    <span id={choice.id+'-meaning'}>{choice.translation}</span>
+                </button>
+            ))}
+        </div>}
+        {trying ? <TryChange change={item.change} headingRef={heading} onBack={() => open(item)} /> :
+            <article key={item.id} className="bp-study">
+                <Model example={item} headingRef={heading} />
+                <Tree structure={item.structure} />
+                <p className="bp-note"><Note>{item.explanation}</Note></p>
+                <div className="bp-actions">
+                    <button type="button" className="bp-act" onClick={() => open(item,true)}>
+                        Try a new line <ArrowRight aria-hidden="true" size={18}/>
+                    </button>
+                    <button type="button" className="bp-link" onClick={() => focusLine(selected.current)}>
+                        Choose another sentence
+                    </button>
                 </div>
-
-                {/* Main Stage: Tree View */}
-                <div className="lg:col-span-3">
-                    <div className="bg-white rounded-3xl shadow-lg border border-slate-200 p-8 min-h-[500px] flex flex-col overflow-x-auto">
-                        <div className="mb-8 text-center">
-                            <h3 className="text-2xl font-bold text-slate-800 font-serif mb-2">
-                                {selectedBlueprint.sentence}
-                            </h3>
-                            <p className="text-slate-500 italic">{selectedBlueprint.translation}</p>
-                        </div>
-
-                        {/* Tree Container */}
-                        <div className="flex-1 flex justify-center items-start pt-4 overflow-x-auto pb-12">
-                            <div className="min-w-max px-8">
-                                <TreeNode node={selectedBlueprint.structure} />
-                            </div>
-                        </div>
-
-                        {/* Explanation Footer */}
-                        <div className="bg-amber-50 rounded-xl p-4 border border-amber-100 flex items-start gap-3 mt-auto">
-                            <span className="text-2xl">💡</span>
-                            <div>
-                                <h4 className="font-bold text-amber-900 text-sm">Architect's Note</h4>
-                                <p className="text-amber-800 text-sm">{selectedBlueprint.explanation}</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    );
-};
-
-export default GrammarTreeVisualizer;
+            </article>
+        }
+    </main>;
+}
