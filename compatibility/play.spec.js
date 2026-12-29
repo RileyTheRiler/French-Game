@@ -1018,3 +1018,35 @@ test('use a picture phrase, then read the later reports without gaining a second
     await fits(page);
     expect(await record()).toBe(saved);
 });
+
+test('open a spelling comparison, play its last word and select a different sound',async({page})=>{
+    await page.setViewportSize({width:320,height:680});
+    await page.goto('/sounds');
+    await page.evaluate(()=>{
+        window.plays=0;
+        const play=HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play=async function(){
+            await play.call(this);
+            window.plays++;
+        };
+    });
+    for (const [lang,last,symbol,count] of [['fr','deux','silent',1],['es','conexión','/k/ /s/',2]]) {
+        await page.getByLabel('Learning language').selectOption(lang);
+        await press(page.locator('.ll-spelling-prompt [data-pronounce]'));
+        const panel=page.getByRole('dialog');
+        const tiles=panel.locator('.pair');
+        const x=tiles.filter({has:page.getByText('x',{exact:true})});
+        await press(x);
+        const pattern=panel.locator('.sound-pattern');
+        await press(pattern.locator('summary'));
+        const example=button(pattern,last);
+        await expect(example.locator('.ipa')).toHaveText(symbol);
+        await press(example);
+        await expect.poll(()=>page.evaluate(()=>window.plays)).toBe(count);
+        await expect(x).toHaveAttribute('aria-pressed','true');
+        await fits(page);
+        await press(tiles.first());
+        await expect(pattern.locator('summary').filter({hasText:'Compare x'})).toHaveCount(0);
+        await press(button(panel,'Close pronunciation'));
+    }
+});

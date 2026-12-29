@@ -4,6 +4,7 @@ import { comparisons } from './comparisons';
 import { useState } from 'react';
 import { Volume2, Turtle } from 'lucide-react';
 import SpanishVowelGuide from './SpanishVowelGuide';
+import SpellingPattern from './SpellingPattern';
 import { analyzeWord, soundTip } from './analyze';
 import { playExample } from '../learning/courseAudio';
 
@@ -66,11 +67,12 @@ export default function SoundPanel({ word, lang, next, phrase, practice, gloss }
                     : 'Letters in the same box work together.'}</p>}
         </div>
         {similar.length>0 && <div className="sound-comparisons">
-            <span>{selected.sound ? 'Same sound' : 'Also silent'}</span>
+            <span>{!selected.sound ? 'Also silent' : selected.sounds.length>1 ? 'Same sounds' : 'Same sound'}</span>
             {similar.map(ex=><button key={ex.word} type="button" lang={lang} aria-label={ex.word} onClick={()=>listen(.92,ex.word)}>
                 <Volume2 size={14}/><span>{ex.before}<b>{ex.letters}</b>{ex.after}</span>
             </button>)}
         </div>}
+        {selected && <SpellingPattern key={active} lang={lang} part={selected} play={example=>listen(.92,example)}/>}
         {group && <Link to={'/sounds/practice?focus='+group.id} className="ll-link">
             Practise /{group.sounds.join('/ and /')}/ →
         </Link>}

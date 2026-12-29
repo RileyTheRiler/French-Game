@@ -88,3 +88,27 @@ button.sound-word { scroll-margin-block-start:14px }
 }
 .sound-vowels p[data-highlight=true]>b { background:#194f48; color:white }
 .sound-parts .pair[data-vowel-partner=true] { border-color:#286c60; box-shadow:inset 0 0 0 1px #286c60 }
+
+.sound-pattern {
+  min-width:0; background:#f0f4ef; color:#174c43;
+  font-size:.84rem; border:1px solid #cddfd6; border-radius:14px;
+}
+.sound-pattern summary {
+  display:flex; cursor:pointer; align-items:center; justify-content:space-between; list-style:none;
+  min-height:44px; gap:8px; padding:8px 12px; font-weight:750; border-radius:14px;
+}
+.sound-pattern summary::-webkit-details-marker { display:none }
+.sound-pattern summary svg { flex:none }
+.sound-pattern[open] summary svg { transform:rotate(180deg) }
+.sound-pattern-body { display:grid; gap:6px; padding:0 8px 10px }
+.sound-pattern-body button {
+  display:flex; flex-wrap:wrap; align-items:center; gap:4px 10px; border:1px solid #dbe4dc;
+  background:#fffefa; min-height:46px; border-radius:10px; padding:6px 10px;
+  font-weight:650; text-align:left; font-size:.97rem; color:#194f48; overflow-wrap:anywhere;
+}
+.sound-pattern-body button:is(:hover,:focus-visible) { border-color:#357365 }
+.sound-pattern-body button span { min-width:0 }
+.sound-pattern-body .ipa { margin-inline-start:auto; font-weight:600; font-size:.94rem; color:#39555a }
+.sound-pattern-body p { padding:4px 4px 0; color:#324e49 }
+.sound-pattern b { background:#ffe5a9; color:#663810; border-radius:3px; font-weight:850 }
+.sound-pattern summary b { padding:0 4px }

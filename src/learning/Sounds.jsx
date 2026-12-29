@@ -46,6 +46,9 @@ export default function Sounds() {
                         </div>
                     </form>
                     {notice && <p className="ll-warning" role="alert">{notice}</p>}
+                    <p className="ll-spelling-prompt">
+                        Open <Line>{lang==='fr'?'taxi':'México'}</Line>. Select <b>x</b>, then <b>Compare x across words</b>.
+                    </p>
                     <SoundPanel key={word} word={word} lang={lang} practice/>
                 </section>
                 {lang === 'fr' && <FrenchEndings/>}
