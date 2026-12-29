@@ -511,3 +511,9 @@
 ### Hear the same number in a different setting
 
 Select **x** in French *six* or *dix* to hear the number alone, in a clock time and before a consonant. The six recordings work offline. The word guide now chooses alternatives after applying the neighbouring word. This avoids offering the same reading twice in contexts such as *six heures*, *huit jours* and *quatre-vingt-dix ans*. It also keeps the compass reading of *est* out of *c’est*.
+
+## 29 December 2026 · The other n
+
+- Fixed a gap in [Letters & sounds](https://french-game-beryl.vercel.app/sounds). The Spanish guide could explain *nunca* without having the recording on a first offline visit. The first install now includes that word.
+- In the *pingüino* guide, open **Which n in nunca?**. Try a position, or skip to the comparison. Play *noche*, *nunca* and *cinco* and use the underlined words to inspect their sounds. Try telling a friend one thing you never do.
+- The choice stays in the open exercise. Closing it clears the choice. Reviewing either position leaves progress alone.

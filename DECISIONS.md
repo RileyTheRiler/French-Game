@@ -707,3 +707,11 @@ Keep the previous eleven offline comparison files intact. A small twelfth file s
 ### Comparing a word with itself
 
 While checking the French correction for card B, we saw /siz/ in two places. The heading correctly showed the pronunciation in *six heures*. The tip still treated that as an alternative. Choose alternatives after the final sound is known, including the last component of a compound. The [three-way number comparison](docs/FRENCH_SOUNDS.md#one-ending-in-three-settings) uses whole recorded phrases. Keep a different control for comparing **x** across isolated words. The prediction game still uses isolated examples only.
+
+## 29 December 2026 · A different letter position
+
+The two **n** letters of *pingüino* and *nunca* illustrate the same contrast in opposite orders. Ask the learner to predict which position in *nunca* can sound like the one in *cinco*. Keep the full target-word inspector behind a reveal. A learner can also open the comparison directly. Keep the symbol /n/ in the word guide. The brackets in a tip describe one common way to make the sound in that position.
+
+A prediction can reflect the spelling, a remembered answer, chance or a listener’s experience of the sound. There is no microphone check or score for this task. Ask what the other person understood in a new message before making claims about communication.
+
+The complete catalog already held the recording. A fresh offline installation had the spelling and tongue cues but lacked the clip. Put an identical MP3 at the path already used by topic downloads. This leaves the twelve installed comparison packs and the full language downloads intact. Check the slice on the new worker before refreshing optional audio. A cached full course can conceal missing starter files.

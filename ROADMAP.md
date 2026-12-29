@@ -1,5 +1,13 @@
 # Prioritized backlog
 
+## The two n letters in nunca · 29 December
+
+- [x] P0 · Restore the missing Spanish example on a first offline visit. Compare every earlier speech file with the previous release.
+- [x] P1 · Give the player a chance to predict the new position from *pingüino*. Support a direct comparison and a spoken task. Keep the choice outside the learner profile.
+- [x] P1 · Check the examples and both n positions with touch and keyboard input. Check visibility at twice the default text size.
+- [ ] P1 · Ask independent listeners about the naturalness and intelligibility of *nunca* in isolation and in a phrase. Check the accessibility labels with VoiceOver and TalkBack on physical phones.
+- [ ] P2 · After a delay, ask about a new word before offering two choices. Keep the [articulation cue](docs/SPEECH.md#two-positions-in-the-same-word) separate from whether a partner understood a sentence.
+
 ## Lantern Night · 29 December
 
 - [x] P0 · Offer a listener a first try without a list of places or hours. Keep both notes off the profile, clear them between languages and allow paper instead.
