@@ -62,7 +62,7 @@ export function extract(pack, from, size) {
 
 export const comparisonPath = '/speech/comparisons.json';
 let examples;
-let recordings;
+const recordings=new Map();
 
 // Only inspect the installed copy. On a page without a service worker,
 // or with an interrupted install, the original course packs still work.
@@ -71,18 +71,22 @@ async function comparison(path, size) {
     if (!examples) {
         const index = await match(comparisonPath);
         if (!index) return;
-        examples = await index.json();
+        const first = await index.json();
+        examples = [first,...(Array.isArray(first.additions) ? first.additions : [])];
     }
-    const start = examples.offsets?.[path];
-    if (!Number.isSafeInteger(start) || start < 0 || start + size > examples.bytes) return;
-    if (!recordings) {
-        const response = await match(examples.file);
+    const group = examples.find(g=>Object.hasOwn(g?.offsets??{},path));
+    if (!group || !/^\/speech\/comparisons-[a-f0-9]{12}\.bin$/.test(group.file)) return;
+    const start = group.offsets[path];
+    if (!Number.isSafeInteger(start) || start < 0 || start + size > group.bytes) return;
+    let pack = recordings.get(group.file);
+    if (!pack) {
+        const response = await match(group.file);
         if (!response) return;
-        const pack = await response.blob();
-        if (pack.size !== examples.bytes) return;
-        recordings = pack;
+        pack = await response.blob();
+        if (pack.size !== group.bytes) return;
+        recordings.set(group.file,pack);
     }
-    return extract(recordings, start, size);
+    return extract(pack, start, size);
 }
 
 export async function readClip(name, from, size, offlineOnly) {

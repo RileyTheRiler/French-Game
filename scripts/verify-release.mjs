@@ -75,13 +75,14 @@ async function publicURL() {
         console.log('Confirmed production alias for commit', sha);
     }
     // The browser walk below deliberately bypasses the service worker.
-    // Verify the two files used by a new installation independently, so
+    // Verify every comparison pack used by a new installation, so
     // a fallback page at a missing asset URL cannot pass with HTTP 200.
     const index=await readFile(new URL('../dist'+comparisonPath,import.meta.url));
-    const {file}=JSON.parse(index);
-    assert.match(file,/^\/speech\/comparisons-[a-f0-9]{12}\.bin$/);
-    for(const path of [comparisonPath,file]) {
-        const expected=path===comparisonPath ? index : await readFile(new URL('../dist'+file,import.meta.url));
+    const first=JSON.parse(index);
+    const files=[first,...first.additions].map(group=>group.file);
+    for(const file of files) assert.match(file,/^\/speech\/comparisons-[a-f0-9]{12}\.bin$/);
+    for(const path of [comparisonPath,...files]) {
+        const expected=path===comparisonPath ? index : await readFile(new URL('../dist'+path,import.meta.url));
         const source=await fetch(address+path,{redirect:'error',signal:AbortSignal.timeout(15000)});
         assert.equal(source.status,200,'Missing '+path);
         assert(expected.equals(new Uint8Array(await source.arrayBuffer())),'Unexpected comparison data in '+path);

@@ -150,9 +150,17 @@ async function check(context,switchSite,entry,packs) {
     assert(saved.fr && saved.es && saved.fr!==saved.es);
     const prior=await original.evaluate(async()=>{
         const cache=await caches.open('lingolift-speech-v1');
-        return (await cache.keys()).map(item=>new URL(item.url).pathname);
+        const saved=(await cache.keys()).map(item=>new URL(item.url).pathname);
+        const installed=await caches.match('/speech/comparisons.json',{ignoreSearch:true});
+        if (installed) {
+            const first=await installed.json();
+            for(const {file} of [first,...(first.additions??[])]) {
+                if(await caches.match(file,{ignoreSearch:true})) saved.push(file);
+            }
+        }
+        return saved;
     });
-    assert(prior.length>0,'No downloaded audio found before update');
+    assert(prior.some(path=>/^\/speech\/(fr|es)-/.test(path)),'No downloaded audio found before update');
     await finishOldVersion(context,original,switchSite,saved);
 
     // Reopen the installed game with no network. Its first page must already
@@ -169,6 +177,15 @@ async function check(context,switchSite,entry,packs) {
         await language(page,lang);
         await saveAudio(page);
     }
+    const shared=prior.filter(path=>path.startsWith('/speech/comparisons-'));
+    const available=await page.evaluate(async paths=>{
+        const kept=[];
+        for(const path of paths) {
+            if(await caches.match(path,{ignoreSearch:true})) kept.push(path);
+        }
+        return kept;
+    },shared);
+    console.log('Reused installed comparison packs:',available);
     const repeated=packs.filter(path=>prior.includes(path));
     assert.deepEqual(repeated,[],'Unchanged downloaded audio was requested again');
     console.log('No previously saved speech packs fetched again. New pack requests:',packs.length);

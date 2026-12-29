@@ -21,6 +21,8 @@ starterSpeech().generateBundle.call({
     }
 });
 const index = JSON.parse(assets.get(comparisonPath));
+const groups=[index,...(index.additions??[])];
+const paths=groups.flatMap(group=>Object.keys(group.offsets));
 const read = path => readFileSync(new URL(path,import.meta.url));
 const sample = (lang,voice='speech') => JSON.parse(read('./data/'+lang+'-'+voice+'.json'));
 const full = name => read('../../public/speech/'+name);
@@ -75,7 +77,7 @@ it('covers the comparison lists and sound walks with the exact installed recordi
                 const [pack,start,size] = clips[word];
                 const name=files[pack];
                 const path=slicePath(name,start,size);
-                if (Object.hasOwn(index.offsets,path)) {
+                if (paths.includes(path)) {
                     expect(assets.has(path),word).toBe(false);
                     visited.add(path);
                 }
@@ -87,8 +89,11 @@ it('covers the comparison lists and sound walks with the exact installed recordi
             }
         }
     }
-    expect(visited).toEqual(new Set(Object.keys(index.offsets)));
-    expect(match.mock.calls.filter(([path])=>path===index.file)).toHaveLength(1);
+    expect(visited).toEqual(new Set(paths));
+    expect(visited.size).toBe(paths.length);
+    for(const group of groups){
+        expect(match.mock.calls.filter(([path])=>path===group.file)).toHaveLength(1);
+    }
     expect(fetch).not.toHaveBeenCalled();
 });
 
@@ -106,5 +111,39 @@ it.each(['absent','truncated','malformed','older'])('uses the original saved aud
     data.set(packPath(name),pack);
     const clip=await readClip(name,start,size,true);
     expect(Buffer.from(await clip.arrayBuffer()).equals(pack.subarray(start,start+size))).toBe(true);
+    expect(fetch).not.toHaveBeenCalled();
+});
+
+it('retains the installed rehearsal pack and keeps every file below the worker limit',()=>{
+    expect(index.file).toBe('/speech/comparisons-d5938756e0f8.bin');
+    expect(index.bytes).toBe(1744402);
+    expect(groups.length).toBeGreaterThan(1);
+    for(const {file,bytes} of groups){
+        expect(assets.get(file).length).toBe(bytes);
+        expect(bytes).toBeGreaterThan(0);
+        expect(bytes).toBeLessThanOrEqual(2*1024*1024);
+    }
+});
+
+it.each(['previous layout','missing addition','truncated addition','bad position'])('can still play the first pack with a %s',async fault=>{
+    const {readClip}=await import('./speechPacks');
+    const old={file:index.file,bytes:index.bytes,offsets:index.offsets};
+    const {files,clips}=sample('fr');
+    const [n,start,size]=clips.vtt;
+    const name=files[n];
+    const path=slicePath(name,start,size);
+    const group=groups.slice(1).find(g=>Object.hasOwn(g.offsets,path));
+    expect(group).toBeDefined();
+    if(fault==='previous layout')data.set(comparisonPath,JSON.stringify(old));
+    if(fault==='missing addition')data.delete(group.file);
+    if(fault==='truncated addition')data.set(group.file,assets.get(group.file).subarray(0,-1));
+    if(fault==='bad position')data.set(comparisonPath,JSON.stringify({...old,additions:[{...group,offsets:{[path]:-1}}]}));
+    await expect(readClip(name,start,size,true)).rejects.toThrow('Lesson audio not downloaded');
+    const [i,offset,length]=clips.bonjour;
+    const known=await readClip(files[i],offset,length,true);
+    expect(Buffer.from(await known.arrayBuffer())).toEqual(full(files[i]).subarray(offset,offset+length));
+    data.set(packPath(name),full(name));
+    const restored=await readClip(name,start,size,true);
+    expect(Buffer.from(await restored.arrayBuffer())).toEqual(full(name).subarray(start,start+size));
     expect(fetch).not.toHaveBeenCalled();
 });

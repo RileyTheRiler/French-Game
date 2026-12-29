@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { contrastClip } from '../src/learning/data/contrasts.js';
 import { firstWords } from '../src/learning/data/first.js';
-import { soundExamples } from '../src/learning/data/patterns.js';
+import { catalogExamples, soundExamples } from '../src/learning/data/patterns.js';
 import { requestLines } from '../src/learning/growth/requests.js';
 import { pictureLines } from '../src/learning/growth/picturePhrases.js';
 import { stickerLines } from '../src/learning/stickers/lines.js';
@@ -38,15 +38,13 @@ export function starterSpeech() {
         apply:'build',
         generateBundle() {
             const samples=JSON.parse(readFileSync(new URL('../src/learning/growth/firstReports.json',import.meta.url),'utf8'));
-            // The buttons below a letter can point into dozens of different
-            // packs. Combine just those recordings into one additional file.
-            const extra=[], offsets={};
-            let bytes=0;
-            function include(clip) {
-                if (!clip || Object.hasOwn(offsets,clip.path)) return;
-                offsets[clip.path]=bytes;
-                extra.push(clip.source);
-                bytes+=clip.source.length;
+            // Preserve the order and content digest of the installed set.
+            // New lessons can reuse earlier clips without sending them again.
+            const installed=[], additions=[], included=new Set();
+            function include(clip,group) {
+                if (!clip || included.has(clip.path)) return;
+                included.add(clip.path);
+                group.push(clip);
             }
             for (const lang of ['fr','es']) {
                 const packs = new Map();
@@ -69,33 +67,50 @@ export function starterSpeech() {
                     const entry=clip(key);
                     if (entry) this.emitFile({ type:'asset', fileName:entry.path.slice(1), source:entry.source });
                     const alternate=contrastClip(lang,key);
-                    if (alternate) include(other.clip(alternate.toLowerCase()));
+                    if (alternate) include(other.clip(alternate.toLowerCase()),installed);
                 }
                 // Walks use words from several units. Keep the optional
                 // speaker and only the connected readings the panel plays.
-                const examples=new Set(soundExamples[lang].map(s=>s.toLowerCase()));
-                for (const line of [...walkLines(lang), ...orderLines(lang), ...rehearsalLines(lang), ...travelLines(lang), ...lookupModels[lang]]) {
-                    examples.add(line.toLowerCase());
-                    for (const {word,next,phrase} of phraseTokens(line.toLowerCase())) {
-                        examples.add(word);
-                        const reading=analyzeWord(word,lang,next,phrase);
-                        if (reading.link || reading.muted || reading.beforeEt || reading.beforeSucre) {
-                            examples.add(word+' '+next);
+                function addLesson(group,words,lines) {
+                    const examples=new Set(words.map(s=>s.toLowerCase()));
+                    for (const line of lines) {
+                        examples.add(line.toLowerCase());
+                        for (const {word,next,phrase} of phraseTokens(line.toLowerCase())) {
+                            examples.add(word);
+                            const reading=analyzeWord(word,lang,next,phrase);
+                            if (reading.link || reading.muted || reading.beforeEt || reading.beforeSucre) {
+                                examples.add(word+' '+next);
+                            }
                         }
                     }
+                    for (const key of examples) {
+                        if (keys.has(key)) continue;
+                        include(clip(key),group);
+                        const alternate=contrastClip(lang,key);
+                        if (alternate) include(other.clip(alternate.toLowerCase()),group);
+                    }
                 }
-                for (const key of examples) {
-                    if (keys.has(key)) continue;
-                    include(clip(key));
-                    const alternate=contrastClip(lang,key);
-                    if (alternate) include(other.clip(alternate.toLowerCase()));
-                }
+                addLesson(installed,catalogExamples[lang],[
+                    ...walkLines(lang), ...orderLines(lang), ...rehearsalLines(lang), ...lookupModels[lang]
+                ]);
+                addLesson(additions,soundExamples[lang],travelLines(lang));
             }
-            const source=Buffer.concat(extra);
-            const digest=createHash('sha256').update(source).digest('hex').slice(0,12);
-            const file='/speech/comparisons-'+digest+'.bin';
-            this.emitFile({type:'asset', fileName:file.slice(1), source});
-            this.emitFile({type:'asset', fileName:comparisonPath.slice(1), source:JSON.stringify({file,bytes,offsets})});
+            const emit=group=>{
+                const offsets={};
+                let bytes=0;
+                for (const clip of group) {
+                    offsets[clip.path]=bytes;
+                    bytes+=clip.source.length;
+                }
+                const source=Buffer.concat(group.map(clip=>clip.source));
+                const digest=createHash('sha256').update(source).digest('hex').slice(0,12);
+                const file='/speech/comparisons-'+digest+'.bin';
+                this.emitFile({type:'asset', fileName:file.slice(1), source});
+                return {file,bytes,offsets};
+            };
+            // The original fields also work for clients with a single pack.
+            const index={...emit(installed),additions:[emit(additions)]};
+            this.emitFile({type:'asset', fileName:comparisonPath.slice(1), source:JSON.stringify(index)});
         }
     };
 }
