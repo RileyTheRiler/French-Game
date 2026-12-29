@@ -6,15 +6,8 @@ import './i18n';
 import App from './learning/LingoLift.jsx';
 import { registerSW } from 'virtual:pwa-register';
 
-registerSW({
-  immediate: true,
-  onNeedRefresh() {
-    // console.log('App updated. Refresh to see new version.');
-  },
-  onOfflineReady() {
-    // console.log('App ready to work offline');
-  },
-});
+// Allow downloads during play. Never force a new worker over an active turn.
+registerSW({ immediate: true });
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

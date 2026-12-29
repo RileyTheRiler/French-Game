@@ -26,7 +26,9 @@ export default defineConfig({
       }
     },
     VitePWA({
-      registerType: 'autoUpdate',
+      // An open tab still needs the lazy chunks from its own build. Let
+      // the browser activate updates after the final old client closes.
+      registerType: 'prompt',
       includeAssets: ['lingolift.svg', 'apple-touch-icon.png', 'ipa-dict-LICENSE.txt', 'speech-credits.txt', ...starterPacks],
       manifest: {
         name: 'LingoLift · French and Spanish',
