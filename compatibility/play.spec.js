@@ -755,9 +755,11 @@ test('choose a Spanish mix, inspect a reason, switch to French and opt for B1 on
 });
 
 test('use sticker phrases, swap roles and place a sticker by touch or pointer',async({page})=>{
+    const trace=[];
+    page.on('console',m=>{ if(m.text().startsWith('AUDIO ')) trace.push(m.text().slice(6)); });
     await page.addInitScript(()=>{
         window.events=[];
-        const msg=t=>window.events.push(Math.round(performance.now())+' '+t);
+        const msg=t=>{window.events.push(Math.round(performance.now())+' '+t); console.log('AUDIO '+window.events.at(-1));};
         for(const kind of ['touchstart','touchend','click']) document.addEventListener(kind,e=>{
             const b=e.target.closest('button');
             msg(kind+' '+(b?.getAttribute('aria-label')||b?.textContent?.trim().slice(0,20)||e.target.nodeName));
@@ -767,7 +769,7 @@ test('use sticker phrases, swap roles and place a sticker by touch or pointer',a
             msg('play '+this.playbackRate);
             const result=play.call(this);
             result.then(()=>msg('started'),error=>msg('failure '+error.message));
-            for (const k of ['canplay','playing','ended','pause','error'])this.addEventListener(k,()=>msg(k+' '+(this.error?.message??'')));
+            for (const k of ['loadstart','loadedmetadata','canplay','playing','ended','pause','error'])this.addEventListener(k,()=>msg(k+' '+(this.error?.message??'')));
             return result;
         };
     });
@@ -797,8 +799,7 @@ test('use sticker phrases, swap roles and place a sticker by touch or pointer',a
         try{
             await expect(pins).toHaveCount(4);
         }finally{
-            const diagnostic=await page.evaluate(()=>({events:window.events.slice(-17),turn:document.querySelector('.sb-turn')?.innerText.slice(0,260).replaceAll('\n',' '),active:document.activeElement?.id,width:innerWidth,scrollY}));
-            console.log('::notice title=Sticker diagnostics '+lang+'::'+JSON.stringify(diagnostic));
+            console.log('::notice title=Sticker diagnostics '+lang+'::'+JSON.stringify(trace.slice(-17)));
         }
         await press(button(page,'Read clue'));
         const line=await page.locator('.sb-speech .sb-line').textContent();
