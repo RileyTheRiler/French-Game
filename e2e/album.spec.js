@@ -116,3 +116,29 @@ test('original trivia credits one round, shows facts and restarts in place',asyn
     await expect(button(page,'Read message')).toBeEnabled();
     expect(await saved(page)).toEqual({...before,xp:before.xp+60});
 });
+
+test('at 200% text a hover preview leaves baguette clickable in the message',async({page})=>{
+    await button(page,'Read message').click();
+    await enlargeText(page,'main');
+    const word=page.locator('[data-passage] [data-pronounce="baguette"]').first();
+    const panel=page.getByRole('dialog',{name:'Pronunciation of baguette'});
+    for(const [width,height,position] of [[320,720,.5],[568,320,.5],[360,780,.24],[820,740,.75]]) {
+        await page.setViewportSize({width,height});
+        await page.mouse.move(1,1);
+        await word.evaluate((el,position)=>{
+            const rect=el.getBoundingClientRect();
+            window.scrollBy(0,rect.top+rect.height/2-innerHeight*position);
+        },position);
+        await word.hover();
+        await expect(panel).toContainText('/bagɛt/');
+        const target=await word.boundingBox();
+        const preview=await panel.boundingBox();
+        const separated=preview.y+preview.height<=target.y||preview.y>=target.y+target.height;
+        expect(separated,JSON.stringify({width,height,target,preview})).toBe(true);
+        await word.click();
+        await expect(panel).toBeFocused();
+        await page.keyboard.press('Escape');
+        await expect(word).toBeFocused();
+        await expect(panel).toHaveCount(0);
+    }
+});

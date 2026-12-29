@@ -59,12 +59,21 @@ function Popover({ entry, close, hold, leave, move }) {
             element.style.removeProperty('max-height');
             const rect = element.getBoundingClientRect();
             const left = Math.max(10, Math.min(innerWidth - rect.width - 10, anchor.left + (anchor.width - rect.width) / 2));
-            const above = anchor.top - rect.height - 9;
-            const top = anchor.bottom + rect.height + 19 > innerHeight && above >= 10 ? above : anchor.bottom + 9;
             element.style.left = left + 'px';
-            const y = Math.max(10, Math.min(innerHeight - rect.height - 10, top));
+            const spaceAbove = anchor.top - 19;
+            const spaceBelow = innerHeight - anchor.bottom - 19;
+            // Hover must leave the word available for the click that pins it.
+            // Reserve the gap even as more letters or tips open inside the card.
+            // On click or Enter the pinned dialog can use the entire viewport.
+            const above = rect.height > spaceBelow &&
+                (rect.height <= spaceAbove || (!pinned && spaceAbove > spaceBelow));
+            const space = above ? spaceAbove : spaceBelow;
+            const height = pinned ? rect.height : Math.min(rect.height, Math.max(0,space));
+            const top = above ? anchor.top - height - 9 : anchor.bottom + 9;
+            const y = Math.max(10, Math.min(innerHeight - height - 10, top));
+            const edge = !pinned && above ? Math.min(innerHeight - 10,anchor.top - 9) : innerHeight - 10;
             element.style.top = y + 'px';
-            element.style.maxHeight = 'calc(100dvh - ' + (y + 10) + 'px)';
+            element.style.maxHeight = 'min(' + Math.max(0,edge-y) + 'px, calc(100dvh - ' + (y + 10) + 'px))';
         }
         place();
         if (pinned) element.focus({ preventScroll: true });
