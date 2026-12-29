@@ -10,6 +10,19 @@ class SpanishReading(unittest.TestCase):
         self.assertEqual("".join(actual), expected)
         self.assertEqual(carrier, long)
 
+    def test_y_at_the_end_of_a_short_clip(self):
+        for word, source in [
+            ("hoy", "ˈoɪ"), ("voy", "bˈoɪ"), ("soy", "sˈoɪ"), ("doy", "dˈoɪ"),
+            ("Estoy", "estˈoɪ"), ("muy", "mˈuj"), ("El tiempo de hoy", "el tjˈempo ðe ˈoɪ")
+        ]:
+            self.assertReading(word, source, source+"?", True)
+        self.assertReading("ley", "lˈeɪ", "lˈei.", True)
+        self.assertReading("La ley", "la lˈeɪ", "la lˈei.", True)
+        self.assertReading("Voy al parque.", "bˈoɪ al pˈaɾke.", "bˈoɪ al pˈaɾke.")
+        self.assertReading("¿Qué le doy?", "kˈe le ðˈoɪ?", "kˈe le ðˈoɪ?")
+        self.assertReading("pay", "pˈaɪ", "pˈaɪ")
+        self.assertEqual(spanish_reading("soy", list("sˈoɪ"), primary=False), (list("sˈoɪ"), False))
+
     def test_a_tap_and_a_trill(self):
         self.assertReading("coro", "kˈoɾo", "kˈoɾo.", True)
         self.assertReading("corro", "kˈoro", "kˈorro.", True)

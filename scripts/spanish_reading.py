@@ -13,6 +13,8 @@ BEFORE_GLIDE = {"r": "ɾrj", "l": "llj", "ɾ": "ɾj"}
 # adjust the duration in this voice model only.
 ISOLATED = {
     "gira": ("xˈiɾa", "xxˈiɾa"),
+    "ley": ("lˈeɪ", "lˈei"),
+    "la ley": ("la lˈeɪ", "la lˈei"),
     "litote": ("litˈote", "llitˈote"),
     "litotes": ("litˈotes", "llitˈotes"),
     "río": ("rˈio", "ɾrˈio"),
@@ -25,6 +27,11 @@ ISOLATED = {
     "propugnar": ("pɾˌopuɡnˈaɾ", "pɾˌopuɡɡnˈaɾ"),
     "intercambiar": ("ˌinteɾkambjˈaɾ", "ˌinteɾɾkambjˈaɾ"),
 }
+# A slight pitch rise at the end keeps the two vowels audible together.
+# These are synthesis cues for the davefx voice. The same words in a
+# complete sentence already have natural phrasing and keep their melody.
+RISING_Y = {"hoy", "voy", "soy", "doy", "estoy", "muy", "el tiempo de hoy"}
+
 # In the bakery order a longer carrier also keeps Una clear at the onset.
 LONG_CUE = {"coro", "corro", "criterio", "habilidad", "una manzana y un bolillo, por favor."} | ISOLATED.keys()
 
@@ -56,6 +63,8 @@ def spanish_reading(text, phonemes, primary):
         value = value.replace("ðɾiʲo", "ðɾio")  # vidrio
         value = GLIDE.sub(lambda m: BEFORE_GLIDE[m[1]], value)
     word = text.lower()
+    if word in RISING_Y:
+        return list(value + "?"), True
     # This voice can shorten the trill in corro to a tap or a stop.
     # Hold the trill for longer, preserving the single tap in coro.
     if re.search(r"\bcorro\b", word):

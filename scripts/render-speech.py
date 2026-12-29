@@ -92,6 +92,7 @@ def pack():
     lookup, blobs = {}, []
     core = 0
     starts = set()
+    existing = 0
     if args.pack_like:
         # A small re-recording near the beginning would otherwise shift
         # every subsequent pack. Keep later boundaries even when one
@@ -99,12 +100,16 @@ def pack():
         previous = json.loads(args.pack_like.read_text())["clips"]
         if list(previous) != [line.lower() for line in lines[:len(previous)]]:
             parser.error("The previous catalog must be an exact prefix of the new one")
+        existing = len(previous)
         starts = {n for n, (_, offset, _) in enumerate(previous.values()) if offset == 0}
     for n, text in enumerate(lines):
         data = cache_path(text).read_bytes()
         if n == 80 and not args.contrasts:  # eight nursery prompts, 24 listening texts and 48 model utterances
             core = len(blobs)
-        if not blobs or n in starts or (n==80 and not args.contrasts) or len(blobs[-1])+len(data)>512000:
+        # New groups target 512 kB. Reserve the small margin up to
+        # 512 KiB for changing the duration of an existing recording.
+        limit = 512 * 1024 if n < existing else 512000
+        if not blobs or n in starts or (n==80 and not args.contrasts) or len(blobs[-1])+len(data)>limit:
             blobs.append(bytearray())
         lookup[text.lower()] = [len(blobs)-1,len(blobs[-1]),len(data)]
         blobs[-1].extend(data)

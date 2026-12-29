@@ -3,6 +3,7 @@ import { contrastClip, contrasts } from '../learning/data/contrasts';
 import { comparisons } from './comparisons';
 import { useState } from 'react';
 import { Volume2, Turtle } from 'lucide-react';
+import SpanishVowelGuide from './SpanishVowelGuide';
 import { analyzeWord, soundTip } from './analyze';
 import { playExample } from '../learning/courseAudio';
 
@@ -11,11 +12,11 @@ export default function SoundPanel({ word, lang, next, phrase, practice, gloss }
     const [active, setActive] = useState(null);
     const [notice, setNotice] = useState('');
     if (!reading) return <p>Choose a word to see its sounds.</p>;
-    const { parts, ipa, link, muted, notes, source } = reading;
-    const beforeSucre = lang==='fr' && /^sans$/i.test(word) && /^sucre$/i.test(next);
+    const { parts, ipa, link, muted, beforeSucre, notes, source } = reading;
     const contextual = phrase || link || muted || reading.beforeEt || beforeSucre;
     const optionalLink = link && /^(?:c[’']est|c[’']était|est|suis|bien|plusieurs|prêts|faut)$/i.test(word);
     const selected = parts[active];
+    const activePair=reading.vowels?.pairs.find(({start})=>active===start || active===start+1);
     const group = practice && selected && contrasts[lang].find(item=>item.sounds.includes(selected.sound));
     const similar = comparisons(selected,word,lang);
     const alternate = !contextual && contrastClip(lang,word);
@@ -39,6 +40,7 @@ export default function SoundPanel({ word, lang, next, phrase, practice, gloss }
                 <span key={i} aria-hidden="true">{part.letters}</span> :
                 <button key={i} type="button" className={part.sound ? 'pair' : 'pair quiet'}
                     data-stress={part.stress} data-liaison={part.link} aria-pressed={i === active}
+                    data-vowel-partner={activePair && (i===activePair.start || i===activePair.start+1) && i!==active}
                     onPointerEnter={e => { if (e.pointerType === 'mouse') setActive(i); }}
                     onFocus={() => setActive(i)} onClick={() => setActive(i)}>
                     <b lang={lang}>{part.letters}</b>
@@ -47,6 +49,7 @@ export default function SoundPanel({ word, lang, next, phrase, practice, gloss }
                     {part.stress && <span className="sr-only">stressed vowel</span>}
                 </button>)}
         </div>
+        {reading.vowels && <SpanishVowelGuide vowels={reading.vowels} parts={parts} activePair={activePair}/>}
         <div aria-live="polite" className="sound-tip">
             {selected ? selected.sound ? selected.sounds.map((sound, i) =>
                 <p key={i}><strong className="ipa">/{sound}/</strong> {soundTip(sound)}</p>) :

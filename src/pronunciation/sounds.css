@@ -66,3 +66,18 @@ button.sound-word { scroll-margin-block-start:14px }
 }
 .sound-keys kbd::before { content:attr(data-key) }
 .sound-keys>span::after { content:attr(data-label) }
+
+.sound-vowels {
+  background:#f0f4ec; color:#234841; border-radius:13px; padding:10px 12px;
+  display:grid; gap:6px; font-size:.84rem; line-height:1.42;
+}
+.sound-vowels>div { display:flex; gap:2px 9px; align-items:baseline; flex-wrap:wrap }
+.sound-vowels>div strong { font-size:1.05rem; letter-spacing:.02em; overflow-wrap:anywhere }
+.sound-vowels>div span { font-size:.77rem; color:#425c56 }
+.sound-vowels p { display:flex; align-items:baseline; gap:9px; margin:0 }
+.sound-vowels p>b {
+  text-align:center; border-radius:7px; padding:2px 4px; min-width:36px;
+  color:#633b15; background:#ffe5a9; font-size:.97rem;
+}
+.sound-vowels p[data-highlight=true]>b { background:#194f48; color:white }
+.sound-parts .pair[data-vowel-partner=true] { border-color:#286c60; box-shadow:inset 0 0 0 1px #286c60 }

@@ -11,6 +11,14 @@ const weak = letter => /^[iuüy]$/.test(letter);
 const accent = letter => /^[áéíóú]$/.test(letter);
 const vowel = part => /^[aeiou]$/.test(part.sound);
 
+// The stress sign and the syllable guide must use the same onset.
+function onset(parts,nuclei,n) {
+    const boundary = n ? nuclei[n - 1].last + 1 : 0;
+    let start = Math.max(boundary, nuclei[n].first - 1);
+    if (start > boundary && /^(pl|pɾ|bl|bɾ|kl|kɾ|gl|gɾ|fl|fɾ|tɾ|dɾ|tl)$/.test(parts[start - 1].sound + parts[start].sound)) start--;
+    return start;
+}
+
 function markStress(parts, word) {
     const nuclei = [];
     for (let i = 0; i < parts.length; i++) {
@@ -42,14 +50,48 @@ function markStress(parts, word) {
         const regular = /[aeiouáéíóúü]$|[aeiouáéíóúü][ns]$/.test(word);
         n = Math.max(0, nuclei.length - (regular ? 2 : 1));
     }
-    const { first, peak } = nuclei[n];
-    parts[peak].stress = true;
-    if (nuclei.length < 2) return;
-    // Maximal onset, allowing Spanish stop + liquid clusters.
-    const boundary = n ? nuclei[n - 1].last + 1 : 0;
-    let onset = Math.max(boundary, first - 1);
-    if (onset > boundary && /^(pl|pɾ|bl|bɾ|kl|kɾ|gl|gɾ|fl|fɾ|tɾ|dɾ|tl)$/.test(parts[onset - 1].sound + parts[onset].sound)) onset--;
-    parts[onset].accent = true;
+    parts[nuclei[n].peak].stress = true;
+    if (nuclei.length>1) parts[onset(parts,nuclei,n)].accent = true;
+    return nuclei;
+}
+
+// Depending on the speaker and tempo these can have a further vowel
+// break or a contraction. Keep the broad IPA, but skip the syllable hint.
+const variable = new Set((
+    'sustituir incluido construir prioridad confiado enviar cliente disminuido atribuir enviaron enviará concluir confiar '+
+    'acentuar evaluaría distribuir incluirá insinuaría veintiocho dieciocho enviaré enviarnos enviarán confianza insinuar '+
+    'disminuir fiable confiable guion guión oaxaca reunión reunirse reunir reunirte reunió reunirme reutilizar'
+).split(' '));
+
+function vowelTile(part) {
+    return part && (/^[aeiouáéíóúü]$/.test(part.letters) || (part.letters==='y' && part.sound==='i'));
+}
+
+// A pair is two adjacent spoken vowels, never the u in qu or silent gu.
+// Stay conservative about longer sequences, silent h and doubled vowels.
+function vowelGroups(word,parts,nuclei) {
+    if (!nuclei || variable.has(word) || /[aeiouáéíóúü]h[aeiouáéíóúü]/.test(word)) return;
+    const pairs=[];
+    for(let i=0; i<parts.length-1; i++) {
+        const a=parts[i], b=parts[i+1];
+        if (!vowelTile(a) || !vowelTile(b)) continue;
+        if (vowelTile(parts[i+2]) || a.sound===b.sound) return;
+        const joined=nuclei.some(group=>group.first===i && group.last===i+1);
+        const kind=joined
+            ? b.letters==='y' ? 'finalY' : /^[jw]$/.test(a.sound) ? 'glide' : 'tail'
+            : /[íú]/.test(a.letters+b.letters) ? 'accent' : 'open';
+        pairs.push({start:i, kind});
+    }
+    if (!pairs.length) return;
+    // Syllables follow the writing. In « escenario » the s and c are
+    // on opposite sides of a boundary but share one /s/ sound tile.
+    const starts=nuclei.map((_,i)=>{
+        if (!i) return 0;
+        const index=onset(parts,nuclei,i);
+        const split=/^[sx]c$/.test(parts[index].letters);
+        return parts.slice(0,index).reduce((n,p)=>n+p.letters.length,split?1:0);
+    });
+    return {pairs, starts};
 }
 
 export function spanish(word) {
@@ -80,6 +122,7 @@ export function spanish(word) {
         parts.push({ letters, sound });
         i += letters.length;
     }
+    let nuclei;
     // The adjectival base of an adverb in -mente keeps its stress.
     if (/(?:a|e|l|r|z|s)mente$/.test(word) && word.length>7) {
         const base = parts.slice(0,-5);
@@ -88,6 +131,6 @@ export function spanish(word) {
         markStress(suffix, 'mente');
         const start = base.find(p=>p.accent) ?? base[0];
         start.secondary = true;
-    } else markStress(parts, word);
-    return { parts, source: word === 'alex' ? 'Festival name' : 'Spanish spelling rules' };
+    } else nuclei = markStress(parts, word);
+    return { parts, vowels:vowelGroups(word,parts,nuclei), source: word === 'alex' ? 'Festival name' : 'Spanish spelling rules' };
 }

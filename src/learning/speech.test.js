@@ -43,7 +43,7 @@ for (const [lang,course] of Object.entries(courses)) {
                 if (reading.approximate) estimates.add(word);
                 if (!Object.hasOwn(clips, word)) missed.add(word);
                 const linked = word+' '+next;
-                if ((reading.link || reading.muted || reading.beforeEt) && !Object.hasOwn(clips, linked)) missed.add(linked);
+                if ((reading.link || reading.muted || reading.beforeEt || reading.beforeSucre) && !Object.hasOwn(clips, linked)) missed.add(linked);
             }
         }
         expect([...missed]).toEqual([]);

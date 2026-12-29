@@ -39,7 +39,7 @@ export function analyzeWord(input, lang, next, phrase) {
     const parts = [];
     const notes = [];
     const segments = word.split(/([’'‐‑-])/u);
-    let source;
+    let source, vowels;
     let approximate = false;
     let offset = 0;
     for (const [i, piece] of segments.entries()) {
@@ -56,6 +56,11 @@ export function analyzeWord(input, lang, next, phrase) {
             const letters = word.slice(offset, offset + part.letters.length);
             offset += letters.length;
             parts.push({ ...part, letters, sounds: splitSounds(part.sound) });
+        }
+        if (reading.vowels && segments.length===1) {
+            const {starts,pairs}=reading.vowels;
+            const syllables=starts.map((start,i)=>word.slice(start,starts[i+1]));
+            vowels={syllables,pairs};
         }
         if (lang === 'fr' && lower === 'est' && segments.length===1) notes.push('As a verb, est is /ɛ/. The compass direction east is /ɛst/.');
         else if (lang === 'fr' && lower === 'plus') notes.push('Plus may also be /plys/ or /plyz/ depending on meaning and the next sound.');
@@ -108,7 +113,12 @@ export function analyzeWord(input, lang, next, phrase) {
         if (/^[áa]lex$/i.test(word)) notes.push('In the festival, Álex and Alex refer to the same person. Both use a stressed first vowel here.');
         if (/^oaxaca$/i.test(word)) notes.push('The x sounds like Spanish j. The first two vowels can blend to /wa/ in speech.');
         if (/ll/i.test(word)) notes.push('This model uses the same sound for ll and consonant y. Regional accents vary.');
-    } else if (!muted && parts.at(-1)?.sound === '') notes.push('The grey ending is silent in this reading.');
+    }
+    const et = lang==='fr' && beforeEt(word,next);
+    const beforeSucre = lang==='fr' && /^sans$/i.test(word) && /^sucre$/i.test(next);
+    if (lang==='fr' && !muted && !et && !beforeSucre && parts.at(-1)?.sound==='') {
+        notes.push('The grey ending is silent in this reading.');
+    }
     const ipa = formatIPA(parts);
-    return { word, parts, ipa, link, muted, beforeEt:lang==='fr' && beforeEt(word,next), notes, source: approximate ? 'Spelling estimate' : source, approximate };
+    return { word, parts, ipa, vowels, link, muted, beforeEt:et, beforeSucre, notes, source: approximate ? 'Spelling estimate' : source, approximate };
 }
