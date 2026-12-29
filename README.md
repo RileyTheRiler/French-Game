@@ -93,6 +93,8 @@ For shorter French rounds, [build a sentence](https://french-game-beryl.vercel.a
 
 ## Offline and privacy
 
+For a single file you can take with you, go to [Three short games](https://french-game-beryl.vercel.app/progress#offline-games) and choose **Download games**. Open the saved HTML in a browser with JavaScript enabled. Choose French or Spanish, then try a scene about a ball, a sound challenge or a two-person conversation. [How to play](NOW.md#three-games-to-take-with-you). The file works without a connection, microphone or profile. Download a new copy to get updates. The optional observation sheet also works offline. Its notes stay in memory unless you copy or print them.
+
 Open the game online once to cache the app and starter audio. Use your browser’s install or Add to Home Screen command where supported. Visit Sounds to save the rest of a language’s audio for offline use. The bundled examples use synthesized speech. Microphone practice is optional. Local recordings are kept in memory for playback and released when you leave the exercise. Optional browser dictation can use a remote speech service.
 
 The browser downloads updates in the background when you open the game online. Finish your turn, close all LingoLift tabs and app windows, then open it again to start the new version. A refresh while the game is still open in another tab can keep the existing version.
@@ -146,6 +148,8 @@ For a broader screen and accessibility check, run `npm run test:layouts` after b
 Course editors can compare [French](docs/FRENCH_SOUNDS.md) and [Spanish](docs/SPEECH.md#checking-spanish-word-stress) readings with pinned dictionaries or [prepare a blind listening review](docs/VALIDATION.md). These checks run outside the learning app.
 
 The main branch workflow verifies the Vercel deployment for the pushed revision, checks the public release marker, and plays through mobile Chrome at the permanent address.
+
+The two HTML downloads are built from [the portable player and sheet](scripts/portable) into `dist/downloads/`. Run `npx playwright test e2e/portable.spec.js` to exercise the saved documents with networking disabled. The installed-app test checks that installation skips both downloads. The public release check verifies the attachment names and compares both files with the build.
 
 ## Where to work
 

@@ -8,6 +8,16 @@ Choose French or Spanish at the top of the game. **First time here?** Point to a
 
 [Evidence](#why-these-activities) · [Progress](#reading-your-results) · [Release checks](#release-status) · [What to test next](#next) · [Continuing development](#continuing-development)
 
+## Three games to take with you
+
+[Open Three short games](https://french-game-beryl.vercel.app/progress#offline-games) while connected. Choose **Download games**. Open the saved HTML file in a browser with JavaScript enabled. If your phone shows a preview, try **Open with** and choose a browser. Pick a language at the top. This file uses the game’s synthetic voices and keeps no profile.
+
+- In **Follow the ball**, listen at moment 1. Hide the words. At 6, ask for the ball. At 7, ask where it went. Say each line before you check it against the model.
+- In French, choose **Three ways to read x**. In Spanish, try **Which n is it?** What can you predict about a second word? Tap a word to inspect it or use the arrow keys and Enter in a line. Escape closes the guide.
+- For **Lantern Night**, play with someone. One person gets a change of plan. The other writes down what they heard before asking a question. Can they meet in time?
+
+To see where a new player needs help, choose **Get the optional sheet** while connected. With their agreement, select **Live site** or **Offline file** and a scene. Let them make their first attempt before offering help. Use the preset choices to keep the first attempt and any improvement separate. Clear the sheet on a shared device. It sends nothing. Copies you print or put on the clipboard remain yours.
+
 ## First words and growing up
 
 [Watch the character grow](https://french-game-beryl.vercel.app). Under **Growing up**, choose **Preview all ages**. Move the slider from the first toy to the last kite. At the ball, listen to the family’s question. Later, ask for the ball and then ask where it went. Choose **Hide the words** before moving on. Can you say the next message from the situation alone? **Why this age?** shows how we chose the scene. **Back to now** returns to the current moment.

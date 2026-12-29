@@ -715,3 +715,11 @@ The two **n** letters of *pingüino* and *nunca* illustrate the same contrast in
 A prediction can reflect the spelling, a remembered answer, chance or a listener’s experience of the sound. There is no microphone check or score for this task. Ask what the other person understood in a new message before making claims about communication.
 
 The complete catalog already held the recording. A fresh offline installation had the spelling and tongue cues but lacked the clip. Put an identical MP3 at the path already used by topic downloads. This leaves the twelve installed comparison packs and the full language downloads intact. Check the slice on the new worker before refreshing optional audio. A cached full course can conceal missing starter files.
+
+## 2026-12-29 · A file for practice and a separate file for observation
+
+A learner can have the game on one device and want to try one scene on another. Build three small activities from the same scene, pronunciation and conversation components as the full game. Replace the network audio, routing and profile only inside the portable build. Embed the selected clips, fonts and notices. Include the build revision so someone can identify a copy that needs an update. The app and its service worker can update. An exported file stays as it was when downloaded.
+
+Offer the files on request and exclude both from installation and the app’s navigation fallback. A service worker should never return the shell as the contents of a download. A direct link must work when the Progress page loads late or is already available. Check the bytes and suggested names, including on the public site.
+
+Keep the observation sheet optional. A willing observer can note the first response, help and subsequent response without writing down anyone’s message, name or voice. The sheet makes no network requests while in use. Following an explicit link to the site opens the live game separately. One successful exchange cannot establish retention or a learner’s developmental age. Try a different plan with an unfamiliar partner later. See [the proposed comparison](docs/LEARNING_EVIDENCE.md#what-if-the-activity-suggests-the-answer).

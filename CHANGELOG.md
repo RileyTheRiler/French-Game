@@ -517,3 +517,10 @@ Select **x** in French *six* or *dix* to hear the number alone, in a clock time 
 - Fixed a gap in [Letters & sounds](https://french-game-beryl.vercel.app/sounds). The Spanish guide could explain *nunca* without having the recording on a first offline visit. The first install now includes that word.
 - In the *pingüino* guide, open **Which n in nunca?**. Try a position, or skip to the comparison. Play *noche*, *nunca* and *cinco* and use the underlined words to inspect their sounds. Try telling a friend one thing you never do.
 - The choice stays in the open exercise. Closing it clears the choice. Reviewing either position leaves progress alone.
+
+## 29 December 2026 · Three short games to take away
+
+- On [Progress](https://french-game-beryl.vercel.app/progress#offline-games), save **Follow the ball**, a sound challenge and **Lantern Night** together in a single HTML file. Choose French or Spanish inside the file. Explore the letters, hear the words or try a line before revealing a model.
+- To help someone observe a first attempt, save the optional worksheet separately. It uses preset choices and offers a local summary to copy, print or clear.
+- Fixed two problems seen in testing. The direct link now brings the download section into view after the page loads. In the downloaded sound game, changing languages and selecting a letter no longer moves that letter during the tap.
+- The installed app skips the downloads. Each release builds the files from source and checks the two attachments at the public address.
