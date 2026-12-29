@@ -1,16 +1,13 @@
 // Export only the audio and a blank response sheet to each reviewer.
 // The coordinator keeps separate keys. No external service or grading.
-import {createHash} from 'node:crypto';
-import {mkdirSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
-import {dirname,join,resolve} from 'node:path';
+import {mkdtempSync} from 'node:fs';
+import {join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {ordered,reviewCatalog,reviewerHTML} from './listening-review.mjs';
+import {ordered,reviewCatalog,writeForms} from './listening-review.mjs';
 import {rehearsal,callAt,rehearsalLines} from '../src/learning/data/rehearsal.js';
 import {lookupModels} from '../src/learning/data/patterns.js';
 import {phraseTokens} from '../src/pronunciation/tokenize.js';
 import {analyzeWord} from '../src/pronunciation/analyze.js';
-
-const source=path=>readFileSync(join(dirname(fileURLToPath(import.meta.url)),'..',path));
 
 function heldWords(lang) {
     const words=new Map(),lines=new Map();
@@ -52,27 +49,12 @@ export function rehearsalForms(lang) {
 }
 
 export function makeRehearsalReview(base) {
-    const dir=mkdtempSync(join(base,'backstage-review-'));
-    const credits=source('public/speech-credits.txt');
-    const key=['version\tcode\tevent\tpass_information\tmodel_or_possible_texts\tclip_sha256'];
-    for(const sheet of ['fr','es'].flatMap(rehearsalForms)) {
-        const {id,rows,desk}=sheet;
-        const version=createHash('sha256').update(rows.map(r=>r.sha256).join(' ')).digest('hex').slice(0,12);
-        const form=join(dir,id);
-        const columns=['version','code','first_hearing',...(desk?['passes_1_2_E_or_?']:['uncertain']),'after_replay','audio_issue'];
-        const responses=[columns.join('\t')];
-        for(const row of rows) {
-            key.push([version,row.code,row.event,row.number,row.possible??row.text,row.sha256].join('\t'));
-            responses.push([version,row.code,...columns.slice(2).map(()=>'')].join('\t'));
-        }
-        mkdirSync(form);
-        writeFileSync(join(form,'listen.html'),reviewerHTML(sheet,version));
-        writeFileSync(join(form,'credits.txt'),credits);
-        writeFileSync(join(form,'responses.tsv'),responses.join('\n')+'\n');
-    }
-    writeFileSync(join(dir,'coordinator-key.tsv'),key.join('\n')+'\n');
-    writeFileSync(join(dir,'Read first.md'),source('docs/BACKSTAGE.md'));
-    return dir;
+    return writeForms(mkdtempSync(join(base,'backstage-review-')),['fr','es'].flatMap(rehearsalForms),{
+        guide:'docs/BACKSTAGE.md',
+        keyColumns:['version','code','event','pass_information','model_or_possible_texts','clip_sha256'],
+        answer:row=>[row.event,row.number,row.possible??row.text,row.sha256],
+        fields:({desk})=>['version','code','first_hearing',desk?'passes_1_2_E_or_?':'uncertain','after_replay','audio_issue']
+    });
 }
 
 if(process.argv[1] && fileURLToPath(import.meta.url)===resolve(process.argv[1])) {

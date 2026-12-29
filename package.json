@@ -13,6 +13,7 @@
     "check:spanish": "node scripts/check-spanish.mjs",
     "check:positions": "node scripts/check-spanish-positions.mjs",
     "review:passes": "node scripts/rehearsal-review.mjs",
+    "review:travel": "node scripts/travel-review.mjs",
     "review:voices": "node scripts/listening-review.mjs",
     "review:pictures": "node scripts/partner-review.mjs",
     "review:vocabulary": "node scripts/vocabulary-review.mjs",

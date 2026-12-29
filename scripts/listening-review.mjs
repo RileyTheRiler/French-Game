@@ -115,7 +115,7 @@ export function reviewLists(lang) {
     });
 }
 
-export function reviewerHTML({id,lang,rows,desk},stamp) {
+export function reviewerHTML({id,lang,rows,desk,travel},stamp) {
     // All dynamic values here are codes, static language names and
     // base64-encoded audio. Target text goes in the separate key only.
     return `<!doctype html>
@@ -134,7 +134,8 @@ audio{max-width:100%;width:min(100%,30rem)} b{font-variant-numeric:tabular-nums}
 </style>
 <header><small>LINGOLIFT · FORM ${id} · ${stamp}</small>
 <h1>${name[lang]} listening review</h1>
-${desk?
+${travel?
+    '<p>Two guests ask for help. Listen once to each message. On paper or on the separate sheet, write what you would do for that person and the other detail they told you. Use your own words in any language. Mark “?” for anything unclear. You may pause or skip any item. Save both first responses before replaying either message. You can then note any changes or audio problems.</p>':desk?
     '<p>Lina is bringing one sister or both to rehearsal. She left you four independent messages. You are reserving a pass for each sister. Ignore Lina herself when you count.</p><p>Play each message once. Write the words you heard. Enter 1 or 2 if the number is clear. Write E if you heard the words but either number fits. Write ? if the sound was unclear or you are unsure. You may skip any item. Keep your first response before replaying. After all four, you can listen again and report any problems.</p>':
     '<p>Play each recording once. Write exactly what you heard on paper or in the separate response sheet. If more than one spelling fits, give both. Mark uncertainty before replaying. Note any clipping, unexpected sounds or unclear words after a second listen. You may pause or skip any item.</p>'}
 ${id==='es-3'?'<p>For the first six items, record which syllable sounded stronger on first hearing. Write 1 for the first, 2 for the second, or ? if unsure. Leave it blank if you skipped the item.</p>':''}
@@ -145,10 +146,10 @@ ${id==='es-6'?'<p>After writing each item, describe its very last sound in your 
 </html>\n`;
 }
 
-export function makeReview(directory) {
-    const lists=['fr','es'].flatMap(reviewLists);
-    const folder=mkdtempSync(join(directory,'listening-review-'));
-    const key=['form_version\tcode\tvoice\tintended_text\tclip_sha256\tintended_stress\tintended_boundary'];
+// The version follows the exact ordered audio. Never write key columns
+// or suggested answers into a listener's page or response sheet.
+export function writeForms(folder,lists,{keyColumns,answer,fields,guide}) {
+    const key=[keyColumns.join('\t')];
     for(const list of lists) {
         const {id,rows}=list;
         const stamp=digest(rows.map(row=>row.sha256).join(' ')).slice(0,12);
@@ -156,19 +157,32 @@ export function makeReview(directory) {
         mkdirSync(dir);
         writeFileSync(join(dir,'listen.html'),reviewerHTML(list,stamp));
         writeFileSync(join(dir,'credits.txt'),read('public/speech-credits.txt'));
-        const columns=['form_version','code','first_hearing','uncertain','after_replay','audio_issue'];
-        if(id==='es-3') columns.push('first_stress');
-        if(id==='fr-7') columns.push('heard_boundary');
-        if(id==='es-6') columns.push('heard_ending');
+        const columns=fields(list);
         const sheet=[columns.join('\t')];
         for(const row of rows) {
-            key.push([stamp,row.code,row.voice,row.text,row.sha256,row.stress,row.boundary].join('\t'));
+            key.push([stamp,row.code,...answer(row)].join('\t'));
             sheet.push([stamp,row.code,...columns.slice(2).map(()=>'')].join('\t'));
         }
         writeFileSync(join(dir,'responses.tsv'),sheet.join('\n')+'\n');
     }
     writeFileSync(join(folder,'coordinator-key.tsv'),key.join('\n')+'\n');
+    if(guide)writeFileSync(join(folder,'Read first.md'),read(guide));
     return folder;
+}
+
+export function makeReview(directory) {
+    const lists=['fr','es'].flatMap(reviewLists);
+    return writeForms(mkdtempSync(join(directory,'listening-review-')),lists,{
+        keyColumns:['form_version','code','voice','intended_text','clip_sha256','intended_stress','intended_boundary'],
+        answer:row=>[row.voice,row.text,row.sha256,row.stress,row.boundary],
+        fields:({id})=>{
+            const columns=['form_version','code','first_hearing','uncertain','after_replay','audio_issue'];
+            if(id==='es-3') columns.push('first_stress');
+            if(id==='fr-7') columns.push('heard_boundary');
+            if(id==='es-6') columns.push('heard_ending');
+            return columns;
+        }
+    });
 }
 
 if(process.argv[1] && fileURLToPath(import.meta.url)===resolve(process.argv[1])) {
