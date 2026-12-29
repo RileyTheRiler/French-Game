@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, ChevronDown, RefreshCcw, Trees } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronDown, RefreshCcw, Trees } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLearner } from '../useLearner';
 import { LensSwitch } from '../Elements';
@@ -37,6 +37,7 @@ function Finish({state,again}) {
         </div>
         <div className="kt-actions">
             <button type="button" className="ll-btn" onClick={again}><RefreshCcw size={18}/>Try another change</button>
+            <Link to="/book-exchange" className="ll-link"><BookOpen size={18}/> Try the book exchange</Link>
             <Link to="/garden" className="ll-link"><Trees size={18}/> Visit the garden</Link>
         </div>
     </>;

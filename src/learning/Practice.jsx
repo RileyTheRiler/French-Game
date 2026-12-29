@@ -55,6 +55,10 @@ export default function Practice() {
                     <Link to="/stickers/together" className="ll-link"><Users size={17}/> Play together</Link>
                 </div>
             </div>
+            <Link to="/book-exchange" className="ll-mode">
+                <div className="ll-mode-icon ll-colour-0"><BookOpenText/></div>
+                <div><strong>The book exchange</strong><p>Pass on a change of plan, solo or with a partner.</p></div>
+            </Link>
             <Link to="/messages" className="ll-mode">
                 <div className="ll-mode-icon ll-colour-2"><Mails/></div>
                 <div><strong>Festival messages</strong><p>Use a familiar phrase in a new situation.</p></div>
