@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { contrastClip } from '../src/learning/data/contrasts.js';
+import { familyLines } from '../src/learning/data/family.js';
 import { firstWords } from '../src/learning/data/first.js';
 import { catalogExamples, soundExamples } from '../src/learning/data/patterns.js';
 import { requestLines } from '../src/learning/growth/requests.js';
@@ -40,7 +41,7 @@ export function starterSpeech() {
             const samples=JSON.parse(readFileSync(new URL('../src/learning/growth/firstReports.json',import.meta.url),'utf8'));
             // Preserve the order and content digest of the installed set.
             // New lessons can reuse earlier clips without sending them again.
-            const installed=[], additions=[], included=new Set();
+            const installed=[], additions=[], family=[], included=new Set();
             function include(clip,group) {
                 if (!clip || included.has(clip.path)) return;
                 included.add(clip.path);
@@ -94,6 +95,7 @@ export function starterSpeech() {
                     ...walkLines(lang), ...orderLines(lang), ...rehearsalLines(lang), ...lookupModels[lang]
                 ]);
                 addLesson(additions,soundExamples[lang],travelLines(lang));
+                addLesson(family,[],familyLines(lang));
             }
             const emit=group=>{
                 const offsets={};
@@ -109,7 +111,7 @@ export function starterSpeech() {
                 return {file,bytes,offsets};
             };
             // The original fields also work for clients with a single pack.
-            const index={...emit(installed),additions:[emit(additions)]};
+            const index={...emit(installed),additions:[emit(additions),emit(family)]};
             this.emitFile({type:'asset', fileName:comparisonPath.slice(1), source:JSON.stringify(index)});
         }
     };
