@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { ArrowLeft, BookOpen, ChevronDown, Footprints, Trees } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, ChevronDown, Footprints, Trees } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLearner } from '../useLearner';
 import { Line, Listen } from '../Elements';
@@ -128,6 +128,9 @@ function Field() {
                 <Round key={game.phase} game={game} words={words} send={send} hero={hero} next={again}/>
             </div>
         </div>
+        {game.phase==='together' && <Link className="ll-link" to="/picnic/kite">
+            <ArrowRight size={17}/> Help Lina collect the missing kite
+        </Link>}
         <Checklist words={words} object={game.selected||game.target}/>
         <div className="gd-footer">
             <p>Play as a family at any story age. This game leaves your story and practice level unchanged.</p>

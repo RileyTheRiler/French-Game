@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Check, ChevronDown, PencilLine, RotateCcw, Send } from 'lucide-react';
 import { useLearner } from '../useLearner';
 import { Line, Listen } from '../Elements';
@@ -154,7 +155,8 @@ export function Debrief({plan,english,act}) {
                     <Line>{lines[lang].market[0]}</Line></p>
             </details>
         </div>
-        <button type="button" className="ll-btn" onClick={()=>act({type:'again'})}>
+        <Link className="ll-btn" to="/picnic/kite">Sam found your kite <ArrowRight size={17}/></Link>
+        <button type="button" className="ll-btn secondary" onClick={()=>act({type:'again'})}>
             <RotateCcw size={17}/> Try the other plan</button>
     </>;
 }

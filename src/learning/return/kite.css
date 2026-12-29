@@ -1,0 +1,100 @@
+.kt-page { max-width:1100px; margin-inline:auto; container-type:inline-size }
+.kt-heading,.kt-actions,.kt-footer,.kt-itinerary p,.kt-itinerary span,
+.kt-speaker,.kt-speaker strong,.kt-example>div,.kt-page summary,.kt-ask {
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+}
+.kt-heading,.kt-footer { justify-content:space-between }
+.kt-heading .ll-link { padding-inline:0 }
+.kt-layout { display:grid; align-items:start; gap:clamp(16px,2.4vw,32px); grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) }
+.kt-layout>* { min-width:0 }
+.kt-map { border-radius:24px; overflow:hidden; background:#e4f1db; box-shadow:var(--ll-shadow) }
+.kt-scenery { position:relative; aspect-ratio:640/392; background:#c5e7eb }
+.kt-valley { width:100%; display:block }
+.kt-site,.kt-pin { position:absolute; transform:translate(-50%,-50%); display:block }
+.kt-site .map-landmark { width:100%; max-width:100%; height:auto; display:block; overflow:visible }
+.kt-site.kt-station { left:50%; top:23%; width:26% }
+.kt-site.kt-bakery { left:20%; top:66%; width:28% }
+.kt-site.kt-market { left:80%; top:66%; width:28% }
+.kt-pin {
+    border-radius:50%; border:clamp(2px,.6vw,4px) solid white; background:#ffd796; width:13%;
+    aspect-ratio:1; box-shadow:0 2px 5px #173c3a55; transition:top .75s ease-in-out,left .75s ease-in-out;
+    top:42%; left:50%;
+}
+.kt-pin[data-who=Lina] { background:#bce4db; left:50%; }
+.kt-pin[data-who=Lina][data-where=station] { top:82% }
+.kt-pin[data-where=bakery] { top:83%; left:13% }
+.kt-pin[data-where=market] { top:83%; left:73% }
+.kt-pin[data-who=Lina][data-where=bakery] { left:27% }
+.kt-pin[data-who=Lina][data-where=market] { left:87% }
+.kt-pin .town-person { width:100%; height:100%; display:block; border-radius:50% }
+.kt-signs { display:flex; flex-wrap:wrap; align-items:stretch; padding:6px; background:#fff5d9 }
+.kt-signs>div {
+    display:flex; align-items:center; justify-content:center; gap:4px; font-weight:780;
+    color:#174a42; flex-wrap:wrap; flex:1 1 128px; min-width:0; padding:2px;
+}
+.kt-signs>div>svg { color:#a43c20 }
+.kt-signs>div:first-child { border-right:1px solid #d5c9a9 }
+.kt-speaker .town-person,.kt-pin .town-person { overflow:hidden }
+.kt-itinerary { background:#164f45; color:#fffef6; padding:14px 20px; display:grid; gap:10px }
+.kt-itinerary p { font-size:.96rem; line-height:1.45; font-weight:680; gap:7px 13px }
+.kt-itinerary strong { min-width:4ch; color:#ffdfa5 }
+.kt-itinerary span:last-child { gap:6px; margin-left:auto; white-space:nowrap }
+.kt-card,.kt-compose,.kt-compose form,.kt-example,.kt-note { display:grid; min-width:0; gap:14px }
+.kt-card h2 { scroll-margin:16px; outline-offset:3px }
+.kt-card>* { min-width:0 }
+.kt-card .ll-label { color:#1d6b56; letter-spacing:.06em }
+.kt-card details,.kt-note strong,.kt-compose form p,.kt-footer { color:#405f58 }
+.kt-note { background:#eaf4ed; border-radius:18px; padding:12px 16px; gap:6px }
+.kt-speaker strong { gap:9px; margin-right:auto; color:#153d35 }
+.kt-speaker .town-person { width:38px; height:38px; background:#fee5b6; border-radius:50%; display:block }
+.kt-text { font-size:1.2rem; font-weight:750; color:var(--ll-ink); line-height:1.55 }
+.kt-page summary {
+    color:var(--ll-teal); cursor:pointer; font-size:.95rem; font-weight:780; padding:6px 0; min-height:44px;
+    width:fit-content; max-width:100%; list-style:none; gap:7px
+}
+.kt-page summary::-webkit-details-marker { display:none }
+.kt-page details[open]>summary .lucide-chevron-down { transform:rotate(180deg) }
+.kt-page summary:hover { text-decoration:underline; text-underline-offset:4px }
+.kt-page details .kt-note { margin-top:9px }
+.kt-card .kt-questions,.kt-models { border-top:1px solid #d0ddd6; padding-top:6px }
+.kt-ask { align-items:stretch; gap:10px; margin:8px 0 }
+.kt-example { flex:1 1 160px; padding:12px; background:#fbf3df; border-radius:16px; gap:8px; align-content:space-between }
+.kt-example>div { color:var(--ll-ink); font-size:1.04rem; font-weight:760; gap:4px }
+.kt-example>div .ll-play { margin-left:auto }
+.kt-example .ll-btn { padding:8px 12px }
+.kt-compose form { gap:9px }
+.kt-compose form p { font-size:.94rem }
+.kt-compose label { font-weight:780; color:var(--ll-ink) }
+.kt-compose form input {
+    border:1.5px solid #679089; background:white; border-radius:14px; font-size:1.06rem;
+    padding:13px 14px; width:100%; min-width:0; color:var(--ll-ink)
+}
+.kt-compose form .kt-unclear,.kt-kept { background:#fff2d0; padding:12px 15px; color:#664320; border-radius:12px }
+.kt-actions .ll-btn { flex:1 1 auto }
+.kt-recall { background:#fff4d9; color:#413621; padding:16px; border-radius:16px }
+.kt-footer { margin:14px auto; font-size:.9rem; gap:6px 20px }
+.kt-page :is(.kt-ask,.kt-actions,.kt-speaker,.kt-itinerary,.kt-footer)>* { max-width:100%; min-width:0 }
+.kt-page .kt-speaker .ll-play,.kt-page .kt-speaker .ll-icon { min-width:44px }
+@container (max-width:850px) {
+    .kt-layout { grid-template-columns:1fr; gap:14px; width:min(100%,620px); margin-inline:auto }
+    .kt-heading { margin-inline:auto; width:min(100%,620px) }
+    .kt-map { max-width:470px; width:100%; margin-inline:auto }
+}
+@container (max-width:425px) {
+    .kt-map { border-radius:18px }
+    .kt-signs>div { font-size:.94rem }
+    .kt-signs>div>svg { display:none }
+    .kt-signs>div:first-child { border:none }
+    .kt-itinerary { padding:11px 14px; gap:6px }
+    .kt-itinerary p { font-size:.92rem }
+    .kt-card.ll-panel { padding:16px; gap:10px }
+    .kt-heading h1 { font-size:1.9rem }
+    .kt-note { padding:10px 12px }
+    .kt-speaker,.kt-speaker strong { gap:5px }
+    .kt-text { font-size:1.08rem }
+    .kt-page .ll-link,.kt-page .ll-btn,.kt-page .ll-lens { max-width:100% }
+}
+@media (min-width:980px) and (min-height:600px) {
+    .kt-map { position:sticky; top:12px }
+}
+@media (prefers-reduced-motion:reduce) { .kt-pin { transition:none } }
