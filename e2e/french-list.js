@@ -1,5 +1,5 @@
 import {expect} from '@playwright/test';
-import {lookupWord} from './letter-position';
+import {lookupWord} from './letter-position.js';
 
 // Vite development serves a small JS module exporting the URL first.
 // Only intercept the request for the actual JSON, including a cache key.

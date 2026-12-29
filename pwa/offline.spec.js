@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { hearPair, pickOrder } from '../e2e/order';
 import { compareNasals, lookupWord } from '../e2e/letter-position';
+import { hearCall } from '../e2e/rehearsal';
 import { useFrenchList } from '../e2e/french-list';
 import { firstStop } from '../e2e/walk-through';
 import { compareX } from '../e2e/compare-x';
@@ -603,6 +604,19 @@ test('the French dictionary opens on a first search made completely offline',asy
     await useFrenchList(page.locator('.ll-lookup'));
     await page.reload();
     await useFrenchList(page.locator('.ll-lookup'));
+    expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
+    expect(await page.pageErrors()).toEqual([]);
+});
+
+test('reserve backstage passes, ask for clarification and write both notes on a first offline visit',async({page,context})=>{
+    await page.setViewportSize({width:360,height:760});
+    await install(page);
+    await context.setOffline(true);
+    await page.goto('/sounds/rehearsal');
+    for (const lang of ['fr','es']) {
+        await page.getByLabel('Learning language').selectOption(lang);
+        await hearCall(page,lang,await recordingCheck(page,lang));
+    }
     expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
     expect(await page.pageErrors()).toEqual([]);
 });
