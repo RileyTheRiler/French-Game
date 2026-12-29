@@ -10,7 +10,7 @@ function capital(text) {
 
 const copy={
     fr:{
-        point:'Là !',
+        point:'Là !', callPoint:'Là, maman !', callAsk:'Où, maman ?',
         ask:'Où ?',
         empty:'Je ne le vois pas.',
         found:'Je l’ai trouvé !',
@@ -21,7 +21,7 @@ const copy={
         seat:'sur le banc', below:'sous le banc', tree:'derrière l’arbre'
     },
     es:{
-        point:'¡Ahí!',
+        point:'¡Ahí!', callPoint:'¡Ahí, mamá!', callAsk:'¿Dónde, mamá?',
         ask:'¿Dónde?',
         empty:'No veo nada aquí.',
         found:'¡Aquí está!',
@@ -49,7 +49,7 @@ export function gardenWords(lang) {
         question:id=>lines.question(noun(id)),
         report:(id,place)=>lines.report(noun(id),lines[place]),
         tell:place=>capital(lines[place])+'.',
-        point:lines.point,ask:lines.ask,
+        point:lines.point,ask:lines.ask,callPoint:lines.callPoint,callAsk:lines.callAsk,
         empty:lines.empty,found:lines.found,lang,
         emptyMeaning:lang==='fr'?'I can’t see it.':'I can’t see anything here.',
         foundMeaning:lang==='fr'?'I found it!':'Here it is!'
@@ -66,6 +66,7 @@ export function gardenLines(lang) {
             game.noun(id),game.cue(id),game.identify(id),game.question(id),
             ...places.map(place=>game.report(id,place))
         ]),
-        ...objects.flatMap(id=>[game.bare(id),game.mine(id),game.want(id)])
+        ...objects.flatMap(id=>[game.bare(id),game.mine(id),game.want(id)]),
+        game.callPoint,game.callAsk
     ])];
 }
