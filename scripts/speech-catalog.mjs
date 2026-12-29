@@ -288,6 +288,8 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
         appendBatch();
     }
     if (lang==='fr') {
+        // Keep Sans sucre last with the other authored examples. It has
+        // no liaison but can be played both ways like Sans alcool.
         add(...coursePairs, ...frenchJoinExamples.map(([line])=>line));
         appendBatch();
     }

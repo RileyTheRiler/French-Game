@@ -1,5 +1,5 @@
 import { getVocabularyByCategory } from '../data/vocabulary';
-import { contextualEnding, liaisonSound, phraseTokens } from '../pronunciation/tokenize';
+import { beforeEt, beforeSucre, contextualEnding, liaisonSound, phraseTokens } from '../pronunciation/tokenize';
 import { extract, manifest, slicePath, topicSource } from '../learning/speechPacks';
 
 const cacheName = (category) => 'lingolift-topic-fr-' + category;
@@ -16,7 +16,8 @@ export async function categoryClips(category) {
             texts.add(line);
             for (const { word: token, next } of phraseTokens(line)) {
                 texts.add(token);
-                if (contextualEnding(token, next) || liaisonSound(token, next)) texts.add(token + ' ' + next);
+                if (contextualEnding(token, next) || liaisonSound(token, next) ||
+                    beforeEt(token, next) || beforeSucre(token, next)) texts.add(token + ' ' + next);
             }
         }
     }

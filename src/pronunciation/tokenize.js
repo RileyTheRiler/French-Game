@@ -103,6 +103,12 @@ export function beforeEt(word,next) {
     return next?.toLowerCase()==='et' && /^(heures|fruits|lait|française|baguette)$/i.test(word);
 }
 
+// This contrast has no liaison. Let the learner compare /s/ at the
+// beginning of sucre with the link /z/ in the companion example.
+export function beforeSucre(word,next) {
+    return /^sans$/i.test(word) && /^sucre$/i.test(next);
+}
+
 // Include frequent links before a vowel or a known mute h. A space with
 // punctuation, an aspirated h or a protected word breaks the link.
 export function liaisonSound(word, next) {
