@@ -1,5 +1,15 @@
 # Prioritized backlog
 
+## Reading a passage · 29 December
+
+- [x] P0 · Keep pasted text out of network speech requests. Support reading even when only a remote voice is available.
+- [x] P0 · Restore keyboard focus after an attempt and a reveal. Keep long captions and enlarged text usable on narrow screens.
+- [x] P1 · Connect pronunciation, exact recall and all 48 course readings. Preserve the opt-in French vocabulary importer.
+- [x] P1 · Supply both bakery recordings on installation. Verify the other readings with downloaded voices.
+- [ ] P1 · Play an outdoor search with two speakers. Turn a misunderstood direction into a visible change and an opportunity to try again.
+- [ ] P1 · Try [a second meeting note](docs/READER.md#a-small-test-with-a-willing-partner) with independent readers. Can a new partner follow the message a day later?
+- [ ] P2 · Check installed voice selection on physical phones with a screen reader, including focus after restoring the printed word.
+
 ## Our picture book · 29 December
 
 - [x] P0 · Reproduce both first-frame contrast failures in the hosted picture-book check. Extend the fix to the equivalent market order control and keep the motion-enabled regression cases.
@@ -9,7 +19,7 @@
 - [x] P0 · Keep the page on a switch of roles. Keep the next action clear of the mobile navigation bar and focused after a turn.
 - [x] P1 · Package the new audio for offline play. Give volunteer listeners short independent forms in either language. [Guide](docs/PICTURE_BOOK.md)
 - [ ] P1 · Check whether adults who pick **Grown-up** understand their role and whether they can use the same distinction with a new partner. Record who asked for a repetition and whether the correct person got the picture.
-- [ ] P1 · Extend private reading and pronunciation to pasted French and Spanish. Test device voice availability, recovery after a misspelling and keyboard access to a long text.
+- [x] P1 · Extend private reading and pronunciation to pasted French and Spanish. Test device voice availability, recovery after a misspelling and keyboard access to a long text.
 - [ ] P1 · Bring a familiar person and a meaningful choice into the next trip outside. Reuse one phrase in a different relationship. Make the destination depend on what was understood.
 
 ## Conversations, photos and stories · 29 December
@@ -22,7 +32,7 @@
 - [x] P1 · Check blank forms, keyed clips and playback for [all four listening sets](docs/FRENCH_STORIES.md). Run the existing lint rules with no warnings.
 - [ ] P1 · Observe willing listeners with one form each. Distinguish hearing a word from using it. Keep first responses separate from revisions. Flag confusing requests and voice pairs for editing.
 - [x] P1 · Give beginners the choice of helping a child or playing as the child at home in either language. Let them ask for information, act on the reply and correct a misunderstanding. Keep both routes open without an age test.
-- [ ] P1 · Finish the importer’s keyboard and tap interactions. Let both languages use the same word and pronunciation controls on a learner’s own passage. Keep personal text private and corrections reversible.
+- [x] P1 · Finish the importer’s keyboard and tap interactions. Let both languages use the same word and pronunciation controls on a learner’s own passage. Keep personal text private and corrections reversible.
 - [ ] P1 · Check installation, offline wake, dictation cancellation and sound-card focus on a real phone with a screen reader. Use the existing opt-in protocol for learner sessions.
 
 ## Travel desk and sound examples · 29 December

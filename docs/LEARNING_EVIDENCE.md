@@ -102,6 +102,10 @@ The [wording comparison](GROWTH.md#two-ways-to-ask-for-the-same-thing) is one ap
 - [Original French reminders](../src/utils/srs.js) use a separate history. New words are available for practice without being counted as due. Scheduled words come first, ordered by due time. Self-ratings can influence dates. There is no validated recall probability or target date for fluency.
 - [Speech production](SPEECH.md) documents voices, coverage, timing and offline constraints. Pronunciation support includes estimates and synthetic audio. Automated decoding cannot check a speaker’s accent, comprehensibility or prosody.
 
+### Reading something from outside the course
+
+In the [reader](READER.md), a word can be familiar when pointed out and hard to produce a moment later. Try the cover exercise after reading for meaning. Accept other suitable phrasings in the partner task. In the printed-word exercise, compare the spelling with the original. Record any letter or sound clue separately from an unaided attempt. See the [research and proposed comparison](READER.md#what-supports-the-design).
+
 ## How we would find out whether it works
 
 The following study is proposed. No participants have been recruited, and the game adds no analytics or research uploads. The [validation guide](VALIDATION.md) includes the offline listening materials, calibration examples and a comparison protocol.

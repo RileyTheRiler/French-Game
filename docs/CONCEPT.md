@@ -153,6 +153,7 @@ Collect the breakdowns too. Which instructions confused people? Did help teach a
 
 The independent AI critique considered the brief above. These later changes have a separate test record and have yet to be evaluated by learners.
 
+- The [reader](READER.md) brings a new note or a course passage into the same game. Tap a word, examine its letter groups, then cover every occurrence on the current page and try to restore it. The friends in one note mention a café, the park and a market. Can the reader direct a partner to the agreed meeting place? Remembering exactly what the writer said and finding the right place are two different outcomes.
 - [Lina’s picnic](https://french-game-beryl.vercel.app/picnic) gives the player a reason to arrange a time and a place. A second person acts on that information. If they have the wrong time, the player can correct them. Lina can ask for a missing detail.
 - In [Lina’s sticker book](https://french-game-beryl.vercel.app/stickers), only one person can see the finished garden picture. Saying “the bench” leaves two possible spots. Lina can ask which one and move the toy where she understood. Then the player needs to ask the question. The second picture changes both the answer and the role.
 - [The journal](https://french-game-beryl.vercel.app/grow) brings back lines from earlier chapters. Compare your way of asking with another way to say it. The first-word guide separates understanding from speaking in two caregiver samples. These counts describe groups of children in specific settings.

@@ -2,6 +2,8 @@
 
 [Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
 
+[Read a passage](https://french-game-beryl.vercel.app/sounds/read). Choose a reading or paste a private note. Tap a word, explore its sounds, then choose **Cover in the text**. Type the word or compare your idea with the original. Try the [meeting note](docs/READER.md) and tell someone where to go. The [French importer](https://french-game-beryl.vercel.app/smart-import) can still save a word you choose.
+
 [Make a picture book](https://french-game-beryl.vercel.app/). In the playroom, choose **Grown-up**. Ask Mum who wants the picture. If she says *pour moi*, which page gets it? When she checks the book, listen for the object, point it out and tell her who it’s for. Try changing places with her in Spanish, too. Switch to **Child** to try the same pictures with fewer words. If you’re already in town, choose **Baby** under **Growing up**, then **Visit**.
 
 [Spend a day with Pierre](https://french-game-beryl.vercel.app/game/sentence-builder/pierre). Type or arrange the tiles for each line. Listen to Lina at the café, then to the server. If you have to split the bill by item, which amount belongs to Lina? Ask for two coffees before you open the example.
@@ -137,6 +139,8 @@ The live-site check runs against the public address and verifies the revision in
 For the optional review, see [how to compare an independent translation with the answer list](docs/VALIDATION.md#vocabulary-review), [how to check Spanish word stress](docs/VALIDATION.md#listening-protocol) and [how to repeat the screen checks](README.md#verify-changes).
 
 ## Next
+
+Try the same phrase with a new purpose. Hide a toy outdoors, ask about its location, then change roles. Follow the words even if they send you to the wrong spot. Check whether a second message makes the destination clear.
 
 Try the [picture-book listening check](docs/PICTURE_BOOK.md) before showing the game. Follow it with a fresh object and a real partner. Can they agree on who gets it? Keep “me” and “you” in the record along with the person who received the picture.
 

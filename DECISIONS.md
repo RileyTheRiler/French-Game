@@ -593,3 +593,13 @@ Distribute the added lines as a third small starter file with both languages and
 ## 2026-12-29 · Contrast while a control changes
 
 A button may turn into a link after opening its panel. Text and background have to change in the same frame to keep contrast high. Extend the pressed-button rule to controls with expanded states. Preserve movement, border changes and reduced-motion settings. A slow animation or a delayed accessibility scan could hide the cause. Check for independent colour transitions as soon as a disclosure changes state.
+
+## 2026-12-29 · Reading a message before resolving a word
+
+Give readers a reason to read the whole message. In the course texts, ask for a detail or an inference and reveal one answer on demand. Reuse the same 48 texts, answer notes and recordings as the course. Keep a draft intact while trying a sample.
+
+A preview should never change which word a reader is trying to learn. Pin a word or choose it explicitly from the list. Only the original text can settle which spelling occurred. A correct paraphrase may fail this comparison, so the result has no bearing on a profile. Hide all matches on this page while keeping *où* distinct from *ou* and *como* from *cómo*. See [the reasons and proposed test](docs/READER.md).
+
+Put the common controls in the [reader](src/learning/reader). Let the restored French importer supply its own vocabulary and form. Confirm a new entry explicitly. Keep the text ephemeral, even in French. The privacy rule follows the passage into audio prompts, word previews, the pronunciation panel and the comparison after a reveal. Block fallback to an unverified or remote voice. The browser's local-service flag is the boundary we can enforce.
+
+A recording can be present inside a saved pack yet inaccessible on first use if only other clips in that pack have been installed. Include the two bakery readings and the missing words in the starter manifest. Preserve old pack digests so an existing install only retrieves the new material.

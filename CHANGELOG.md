@@ -430,3 +430,11 @@
 ### 29 December 2026 · Keep the replies readable
 
 - Switch text and background together when showing or hiding picture-book replies and opening or closing Lina’s market order. Keyboard and touch actions stay the same.
+
+## 29 December 2026 · Read a passage
+
+- Open any of the 48 course readings or bring a short French or Spanish text to [Sounds](https://french-game-beryl.vercel.app/sounds/read). Inspect a word and cover it directly from the pronunciation card.
+- Try to recover a word from context. Use a first letter, replay, accent key or reveal. Repeated spellings on the same page stay hidden together.
+- Keep new passages in the tab. Pasted text uses cached audio or a browser voice identified as local. Reading still works without either.
+- Use the same word controls in the French importer. Review matching senses before choosing whether to add a new entry.
+- Hear the first bakery reading in each language after installing the game. Save the language audio for the other passages.
