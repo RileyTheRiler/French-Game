@@ -464,3 +464,9 @@
 - Turn the phone over to a partner without showing the clues. Say the message aloud or write a short note. Mark uncertain details and compare what changed before and after a clarification.
 - Revisit the picnic or kite with more ways to say where someone is waiting. A correction can use “at the same time” without repeating the hour when both people already know it.
 - The eight bookings in each language use two times and two places independently. All the story messages, questions and recordings work offline. The [partner kit](docs/EXCHANGE.md) also works on paper.
+
+## 29 December 2026 · Predict a sound
+
+- After comparing a spelling, say another word and choose a matching example. Hear the new word and the two examples side by side if you chose a different one.
+- Open **Sound key** during a walk to try any of the 13 spellings. Its 50 practice words leave the story’s clues for later. The word inspector draws from all 76 words and leaves out examples it just showed.
+- Improved the initial sound in the Spanish recording of *giro*. Added 11 existing voice clips to the starter download so all the new comparisons work offline.

@@ -102,6 +102,16 @@ The [wording comparison](GROWTH.md#two-ways-to-ask-for-the-same-thing) is one ap
 - [Original French reminders](../src/utils/srs.js) use a separate history. New words are available for practice without being counted as due. Scheduled words come first, ordered by due time. Self-ratings can influence dates. There is no validated recall probability or target date for fluency.
 - [Speech production](SPEECH.md) documents voices, coverage, timing and offline constraints. Pronunciation support includes estimates and synthetic audio. Automated decoding cannot check a speaker’s accent, comprehensibility or prosody.
 
+### Can I predict a sound from a spelling?
+
+Try [one spelling with different readings](SPEECH.md#predict-a-sound). Listen to *fille* and *ville*, then say *vanille* before making a choice. Hearing a contrast, matching a printed word to a model and producing an understandable word are different tasks.
+
+- The [beginner French corpus](https://aclanthology.org/2020.lrec-1.815/) documents some learners’ difficulty identifying the words of a spoken model when trying to adapt a dialogue. This is a reason to make text and replay available. The study did not test our matching activity.
+- The [review of pronunciation instruction](https://doi.org/10.1111/appl.12098) and the perception studies in the table motivate trying focused comparisons. Our exact words, voices, grouping and amount of practice are design decisions. The spelling can be a clue, an unfamiliar distraction or a shortcut. A word may have multiple regional readings. Accept intelligible alternatives when talking to another person.
+- For a small pilot, match practice time and words across conditions. Alternate which spellings people compare first and which they simply hear. Later, give a fresh set with no highlighted letters or answer choices. Record prior familiarity and use a listener who has no access to the text. Separately check recognition from a new voice, reading a new word and conveying a message using that word. Ask listeners to write what they heard before seeing the intended message. Include repeats, changes of wording and requests for help in the notes. Keep learner recordings private and optional. Use independent speakers for dialect review.
+
+A correct choice alone earns no progress toward an age, skill or level. We have no trial results for this exercise.
+
 ### What does a correct direction show?
 
 A listener can choose a bench from a toy name without knowing the words for “under” or “on”. In [Hide and seek](GARDEN.md) the family rearranges the scene before asking the player to look. All three spots remain plausible. When the player hides another toy, Lina follows the place named in the message even if it is empty. The player can watch what happened and try a correction. An unclear written response gets another chance and an optional example. A missing written accent can be addressed separately from a direction that was clear.

@@ -20,6 +20,16 @@ Use the story menu to switch walks in the same language. The game keeps your pla
 - **Give a clue.** Say or write a reply to the situation. Open **Show a phrase** if you want a model. You can hear the line, inspect individual words or move on without opening it.
 - **Answer someone.** Try the final question before opening **Show replies**. Use the meaning or look back at a clue when you need help. After sending the message, try the changed situation. An answer you set aside can now be useful.
 
+## Can you carry a sound into a message?
+
+In [Letters & sounds](https://french-game-beryl.vercel.app/sounds) look up *gente* and compare **g** with *gato*. Select **Predict a sound** to try a few words. The [word inspector](SPEECH.md#predict-a-sound) can also open on a clue in a story. The selected word and the examples shown beside it are left out of that round.
+
+For a shortcut, select **Sound key** during the walk. Choose a spelling, listen to the models, then choose **Predict a sound**. Here the game keeps all 26 story words out of practice. Try the remaining 50 words across the two languages. Select **Back to the walk** to resume the story. **Cover sound key** hides both readings and the practice round.
+
+In **Music by the river**, pause at the fork before opening the model. Imagine you are lost. Ask where to turn. After trying, compare your question with *¿Dónde giro?* Which word has the sound you just explored? In **The runaway ball**, try giving a new instruction about the ball. Compare the **ll** of *ballon* and *fille*. Other wordings can get the job done too. A partner can follow the request even when one sound is unexpected.
+
+Try three checks separately. Can you choose an example while the spelling is visible? Can someone who has never seen the prompt understand your request? Can you make a similar request next time at a different intersection? The first check is a supported comparison. The other two need another listener and a fresh situation.
+
 ## Read the result carefully
 
 The signs test whether you can match one marked group across two different written words, with help if you want it. A player could use a spelling rule, listen, inspect the IPA, remember a previous trial or guess. The game does not distinguish those routes to the answer. Hearing a model gives no evidence that someone can say it.

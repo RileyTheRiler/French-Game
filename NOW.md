@@ -2,6 +2,10 @@
 
 [Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
 
+[Predict a sound](https://french-game-beryl.vercel.app/sounds/walk). Open **Sound key**. Choose **ll** in French or **g** in Spanish. Play the examples, choose **Predict a sound** and say the new word before matching it. If you change your mind after hearing the contrast, try the next word. **Back to the walk** takes you back to your last clue.
+
+Try it from the [word inspector](https://french-game-beryl.vercel.app/sounds) too. Select *taxi* or *México*, choose **x**, then **Compare x across words**. Now you can predict a sound in a different word. This practice leaves your profile and story age alone.
+
 [Collect a book](https://french-game-beryl.vercel.app/book-exchange). Did Alex change the place or the time? Choose **Play solo** and write a short note to Noa, or choose **Play together** and pass a phone to a friend. Tell them where to go and when. They can ask for a detail they missed. Compare what they first understood with what changed after the question.
 
 **A route for two players.** Start at [the picnic](https://french-game-beryl.vercel.app/picnic) and find the kite. Leave the book errand for later. Give your partner the complete plan without showing them the messages. If you want to try without any destination choices, use [the two private pages](docs/EXCHANGE.md#can-a-new-partner-act-without-seeing-choices) before either player sees the in-game listener screen.
