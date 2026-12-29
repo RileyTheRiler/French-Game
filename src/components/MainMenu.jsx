@@ -323,7 +323,7 @@ const MainMenu = () => {
             icon: Book,
             color: 'text-emerald-400',
             borderColor: 'border-l-emerald-500',
-            minLevel: 3,
+            minLevel: 1,
             path: '/game/story'
         },
         {

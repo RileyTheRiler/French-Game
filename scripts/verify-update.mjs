@@ -9,6 +9,8 @@ import { chromium, expect } from '@playwright/test';
 import { useLaterSample } from '../e2e/first-requests.js';
 import { playPartnerPage } from '../e2e/stickers.js';
 import { hearCall } from '../e2e/rehearsal.js';
+import { readBook } from '../e2e/six-stories.js';
+import { STORIES } from '../src/data/stories.js';
 import { checkWords, helpGuest } from '../e2e/travel.js';
 import { useFrenchList } from '../e2e/french-list.js';
 import { pickOrder } from '../e2e/order.js';
@@ -232,6 +234,10 @@ async function check(context,switchSite,entry,packs) {
         assert.deepEqual(await profiles(page),saved);
     }
     console.log('Extra French spellings and both rehearsals worked offline after the update.');
+    await page.goto('/game/story');
+    await readBook(page,STORIES[4],await recordingCheck(page,'fr'),true);
+    assert.deepEqual(await profiles(page),saved);
+    console.log('The new French library passage played offline after the update.');
     let records=saved;
     for(const task of tasks) records=await resume(page,task,records);
     assert.equal(await page.evaluate(()=>navigator.onLine),false);

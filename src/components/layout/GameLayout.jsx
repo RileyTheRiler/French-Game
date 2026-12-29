@@ -13,7 +13,7 @@ export const GameLayout = ({
 }) => {
     const reduceMotion = useReducedMotion();
     return (
-        <div className="min-h-screen flex flex-col p-4 md:p-8 max-w-7xl mx-auto w-full">
+        <div className="collection-page min-h-screen flex flex-col p-4 md:p-8 max-w-7xl mx-auto w-full">
             {/* Header */}
             <motion.header
                 initial={reduceMotion ? false : { y: -8 }}
@@ -33,8 +33,8 @@ export const GameLayout = ({
                             <ArrowLeft size={20} aria-hidden="true" />
                         </Button>
                     )}
-                    <div>
-                        <h1 className="text-xl md:text-3xl font-bold break-words bg-clip-text text-transparent bg-gradient-to-r from-violet-400 to-pink-400">
+                    <div className="min-w-0 [overflow-wrap:anywhere]">
+                        <h1 className="text-xl md:text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-violet-400 to-pink-400">
                             {title}
                         </h1>
                         {subtitle && <p className="text-slate-400 text-sm hidden md:block">{subtitle}</p>}

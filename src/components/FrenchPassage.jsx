@@ -18,7 +18,7 @@ export function ReadingStep({ label, children }) {
         return () => stopExample();
     }, []);
     return (
-        <div data-explicit-words className="max-w-2xl mx-auto pb-24">
+        <div data-explicit-words className="reading-page max-w-2xl mx-auto pb-24">
             <Card initial={false} className="p-4 sm:p-7 bg-slate-950/80 space-y-5">
                 <h2 tabIndex={-1} ref={heading} className="outline-none font-bold text-cyan-200">
                     {label}
@@ -36,7 +36,7 @@ export function FrenchPassage({ content, speaker }) {
         <div className="space-y-3">
             <div className="flex justify-between items-center gap-1 flex-wrap text-sm text-slate-300">
                 <span>{speaker && speaker !== 'Narrator' ? <Words>{speaker}</Words> : 'Read or listen'}</span>
-                <div className="flex items-center gap-1">
+                <div className="reading-listen flex items-center gap-1">
                     <button
                         type="button"
                         aria-pressed={slow}
@@ -51,7 +51,7 @@ export function FrenchPassage({ content, speaker }) {
                     <FrenchAudioButton text={text} label="Listen to passage" rate={slow ? 0.68 : 0.92} />
                 </div>
             </div>
-            <p className="text-xl sm:text-2xl leading-loose text-white font-serif" data-passage="">
+            <p className="text-xl sm:text-2xl leading-loose text-white font-serif whitespace-pre-line" data-passage="">
                 <Words glosses={passageGlosses(content)}>{text}</Words>
             </p>
             <p className="text-sm text-slate-300">Choose a word for its meaning and sounds.</p>
@@ -83,7 +83,7 @@ export function FrenchQuestion({ quiz, questionInFrench = true, evidence, onCont
     return (
         <>
             {quiz.questionEn && <p className="text-slate-300">{quiz.questionEn}</p>}
-            <div className="flex items-center gap-2 justify-between">
+            <div className="reading-listen flex items-center gap-2 justify-between">
                 <h3 className="text-xl font-bold text-white">
                     {questionInFrench ? <Words>{quiz.question}</Words> : quiz.question}
                 </h3>
@@ -91,7 +91,7 @@ export function FrenchQuestion({ quiz, questionInFrench = true, evidence, onCont
             </div>
             <div className="space-y-2" ref={answers}>
                 {quiz.options.map((option, i) => (
-                    <div key={i} className="flex items-center gap-1">
+                    <div key={i} className="reading-listen flex items-center gap-1">
                         <Button
                             variant="outline"
                             disabled={answered}
@@ -128,10 +128,10 @@ export function FrenchQuestion({ quiz, questionInFrench = true, evidence, onCont
                             {quiz.feedback ? quiz.feedback[correct ? 'correct' : 'incorrect'] : quiz.clue}
                         </p>
                         {evidence && (
-                            <div className="mt-3 rounded-xl p-3 bg-slate-900 flex items-center gap-3 justify-between">
+                            <div className="reading-listen mt-3 rounded-xl p-3 bg-slate-900 flex items-center gap-3 justify-between">
                                 <div>
                                     <span className="text-xs font-bold text-cyan-200">
-                                        Listen again · line {evidence.id}
+                                        {evidence.label ?? ('Listen again · line ' + evidence.id)}
                                     </span>
                                     {correct && (
                                         <>

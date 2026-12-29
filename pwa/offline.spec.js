@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { readBook, savedBookStats } from '../e2e/six-stories';
+import { STORIES } from '../src/data/stories';
 import { hearPair, pickOrder } from '../e2e/order';
 import { compareNasals, lookupWord } from '../e2e/letter-position';
 import { hearCall } from '../e2e/rehearsal';
@@ -270,6 +272,27 @@ test('optional course packs can be saved, verified and used offline',async({page
     await page.locator('[data-pronoun="vous"]').getByRole('button',{name:/^Hear /}).click();
     await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(1);
     await playOfflineKite(page,'fr');
+});
+
+test('read all six original French books for the first time with only the saved voice',async({page,context})=>{
+    test.setTimeout(120_000);
+    await install(page);
+    await page.goto('/sounds');
+    await page.getByRole('button',{name:/Save audio/}).click();
+    await expect(page.getByText('Audio saved',{exact:true})).toBeVisible({timeout:30000});
+    await page.evaluate(()=>localStorage.setItem('frenchApp_progress',JSON.stringify({xp:400})));
+    const before = await page.evaluate(()=>localStorage.getItem('lingolift.v1.fr'));
+    await context.setOffline(true);
+    await page.goto('/game/story');
+    const listen = await recordingCheck(page,'fr');
+    for (const [index,story] of STORIES.entries()) {
+        await readBook(page,story,listen,index===1);
+    }
+    await page.reload();
+    await expect(page.locator('[data-book]')).toHaveCount(6);
+    expect((await savedBookStats(page)).storiesCompleted).toBe(6);
+    expect(await page.evaluate(()=>localStorage.getItem('lingolift.v1.fr'))).toBe(before);
+    expect(await page.pageErrors()).toEqual([]);
 });
 
 test('Spanish audio resumes after a network interruption, including consonant comparisons offline',async({page,context})=>{

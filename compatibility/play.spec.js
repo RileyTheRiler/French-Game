@@ -1186,3 +1186,23 @@ test('read two travel requests, compare the guest’s words and open a reply',as
     }
     expect(await page.pageErrors()).toEqual([]);
 });
+
+test('in Luc’s library read a letter, inspect the whole expression and reply',async({page})=>{
+    await page.addInitScript(()=>localStorage.setItem('frenchApp_progress',JSON.stringify({xp:400})));
+    await page.goto('/game/story');
+    const letter=page.locator('[data-book=story6]');
+    await press(letter);
+    await press(page.locator('[data-passage] [data-pronounce=manques]'));
+    const panel=page.getByRole('dialog',{name:'Pronunciation of manques'});
+    await expect(panel).toContainText('tu me manques · I miss you');
+    await page.keyboard.press('Escape');
+    await press(button(page,'Check understanding'));
+    await press(button(page,'Triste mais heureux'));
+    await press(button(page,'Finish reading'));
+    await press(button(page,'Show an example'));
+    await expect(page.locator('#story-example')).toContainText('Tu me manques aussi.');
+    await fits(page);
+    await press(button(page,'Back to Library'));
+    await expect(letter).toBeVisible();
+    expect(await page.pageErrors()).toEqual([]);
+});

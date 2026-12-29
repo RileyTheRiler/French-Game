@@ -332,3 +332,40 @@ body.high-contrast .glass-panel {
   background: #475569;
   /* slate-600 */
 }
+/* When the navigation needs more than a line it scrolls with the page.
+   Long headings and the words in them share the available width. */
+.collection-nav { overflow-wrap: anywhere; }
+.collection-nav > div { padding-inline: min(3.5vw, 24px); }
+.collection-nav .legacy-lens { max-width: 100%; }
+@media (max-width: 640px), (max-height: 480px) {
+  .collection-nav { position: relative; }
+}
+
+.collection-page { padding-inline: clamp(12px, 3.5vw, 32px); }
+.collection-page > header button.sound-word,
+.reading-page button.sound-word {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.collection-page > header > div:first-child { flex-wrap: wrap; }
+.collection-page > header > div:first-child > div { flex: 1 1 7em; }
+
+.book-shelf {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: min(5vw, 20px);
+}
+.book-shelf [data-book] > span { padding: clamp(12px, 4vw, 20px); }
+.reading-page, .book-shelf { overflow-wrap: anywhere; }
+.reading-page .glass-panel { padding: clamp(12px, 4vw, 28px); }
+.reading-page [data-passage] { hyphens: manual; }
+.reading-page .reading-listen { flex-wrap: wrap; max-width: 100%; }
+.reading-listen > :first-child { min-width: 0; flex: 1 1 6em; }
+.reading-listen > [data-lens-control] { margin-left: auto; }
+.reading-listen > [data-lens-control] > button { width: 44px; height: 44px; padding: 0; }
+.reading-page button:not(.sound-word) { overflow-wrap: anywhere; max-width: 100%; }
+.reading-page button:not(.sound-word) svg { flex-shrink: 0; }
+.reading-page [data-reading-notices] > div > div { min-width: 0; width: min(100%, 24rem); }
+[data-reading-notices] button { margin: 0; padding: 4px; min-width: 32px; min-height: 32px; }
+[data-reading-notices] .pointer-events-auto { padding: 12px; }
+[data-reading-notices] .pointer-events-auto > div { gap: 8px; }

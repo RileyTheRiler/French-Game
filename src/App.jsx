@@ -118,8 +118,8 @@ const AppRoutes = () => {
     <div className="min-h-screen bg-slate-950 text-slate-50 overflow-x-clip">
       <SkipLink />
       <CollectionWarning />
-      <nav data-lens-control aria-label="French collection" className="sticky top-0 z-40 bg-slate-950 border-b border-white/10">
-        <div className="max-w-7xl mx-auto flex items-center gap-4 px-3 sm:px-6 py-2 text-sm">
+      <nav data-lens-control aria-label="French collection" className="collection-nav sticky top-0 z-40 bg-slate-950 border-b border-white/10">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center gap-x-3 gap-y-1 px-3 sm:px-6 py-2 text-sm">
           <Link className="font-bold text-teal-200 py-2" to="/">World</Link>
           <Link className="mr-auto text-slate-200 py-2" to="/french">French collection</Link>
           <SoundLens legacy key={location.pathname}/>

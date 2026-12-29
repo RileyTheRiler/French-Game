@@ -1,28 +1,37 @@
-import { useState, useCallback, useMemo } from 'react';
-import { ToastContext } from './ToastContext';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Award, X, Check, AlertCircle, Info } from 'lucide-react';
+import { useState, useCallback, useEffect, useMemo, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import { ToastContext, useToast } from './ToastContext';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { X, Check, AlertCircle, Info } from 'lucide-react';
 
 let toastId = 0;
 
 export const ToastProvider = ({ children }) => {
     const [toasts, setToasts] = useState([]);
+    const [target, setTarget] = useState(null);
+    const timers = useRef(new Map());
+
+    useEffect(() => {
+        const running = timers.current;
+        return () => {
+            running.forEach(timer => clearTimeout(timer));
+            running.clear();
+        };
+    }, []);
+
+    const removeToast = useCallback((id) => {
+        clearTimeout(timers.current.get(id));
+        timers.current.delete(id);
+        setToasts(prev => prev.filter(t => t.id !== id));
+    }, []);
 
     const addToast = useCallback((toast) => {
         const id = toastId++;
         setToasts(prev => [...prev, { id, ...toast }]);
 
-        // Auto-remove after duration
-        setTimeout(() => {
-            setToasts(prev => prev.filter(t => t.id !== id));
-        }, toast.duration || 4000);
-
+        timers.current.set(id, setTimeout(() => removeToast(id), toast.duration || 4000));
         return id;
-    }, []);
-
-    const removeToast = useCallback((id) => {
-        setToasts(prev => prev.filter(t => t.id !== id));
-    }, []);
+    }, [removeToast]);
 
     // Helper functions
     const showAchievement = useCallback((achievement) => {
@@ -51,6 +60,7 @@ export const ToastProvider = ({ children }) => {
     // Optimize context value to prevent unnecessary re-renders
     const contextValue = useMemo(() => ({
         addToast,
+        setNotificationTarget: setTarget,
         showToast: (message, type = 'info') => addToast({ message, type }),
         removeToast,
         showAchievement,
@@ -62,24 +72,35 @@ export const ToastProvider = ({ children }) => {
     return (
         <ToastContext.Provider value={contextValue}>
             {children}
-            <ToastContainer toasts={toasts} removeToast={removeToast} />
+            {target ? createPortal(<ToastContainer inline toasts={toasts} removeToast={removeToast}/>, target)
+                : <ToastContainer toasts={toasts} removeToast={removeToast}/>}
         </ToastContext.Provider>
     );
 };
 
-const ToastContainer = ({ toasts, removeToast }) => {
+// A reading view can reserve space after the last action. Even two
+// simultaneous achievements then leave the controls and text available.
+export function ReadingNotices() {
+    const { setNotificationTarget } = useToast();
+    return <div data-reading-notices="" ref={setNotificationTarget}/>;
+}
+
+const ToastContainer = ({ toasts, removeToast, inline }) => {
+    const still = useReducedMotion() || inline;
     return (
-        <div aria-live="polite" aria-relevant="additions" className="fixed bottom-4 right-4 z-[100] flex flex-col gap-3 pointer-events-none max-w-[calc(100vw-2rem)]">
+        <div aria-live="polite" aria-relevant="additions" className={inline
+            ? "flex flex-col gap-2 items-center"
+            : "fixed bottom-4 right-4 z-[100] flex flex-col gap-3 pointer-events-none max-w-[calc(100vw-2rem)]"}>
             <AnimatePresence>
                 {toasts.map(toast => (
-                    <Toast key={toast.id} toast={toast} onClose={() => removeToast(toast.id)} />
+                    <Toast key={toast.id} still={still} toast={toast} onClose={() => removeToast(toast.id)} />
                 ))}
             </AnimatePresence>
         </div>
     );
 };
 
-const Toast = ({ toast, onClose }) => {
+const Toast = ({ toast, onClose, still }) => {
     const getStyles = () => {
         switch (toast.type) {
             case 'achievement':
@@ -108,10 +129,10 @@ const Toast = ({ toast, onClose }) => {
 
     return (
         <motion.div
-            initial={{ opacity: 0, x: 100, scale: 0.9 }}
+            initial={still ? false : { opacity: 0, x: 100, scale: 0.9 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
-            exit={{ opacity: 0, x: 100, scale: 0.9 }}
-            className={`pointer-events-auto min-w-[min(280px,100%)] max-w-sm p-4 rounded-2xl border backdrop-blur-xl shadow-2xl ${getStyles()}`}
+            exit={still ? undefined : { opacity: 0, x: 100, scale: 0.9 }}
+            className={`pointer-events-auto min-w-[min(280px,100%)] max-w-full sm:max-w-sm p-4 [overflow-wrap:anywhere] rounded-2xl border backdrop-blur-xl shadow-2xl ${getStyles()}`}
         >
             <div className="flex items-start gap-3">
                 <div className="shrink-0 mt-0.5">
