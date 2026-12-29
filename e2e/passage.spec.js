@@ -153,3 +153,28 @@ test('cover a word from its sound card on a phone, then try another after going 
         expect(await page.pageErrors()).toEqual([]);
     } finally { await page.close(); }
 });
+
+test.describe('direct word practice by touch',()=>{
+    test.use({hasTouch:true,reducedMotion:'reduce'});
+    for (const [width,height] of [[320,680],[568,320]]) {
+        test('cover from the pronunciation card at 200% text · '+width+' × '+height,async({page})=>{
+            await page.setViewportSize({width,height});
+            await page.goto('/sounds/read');
+            await page.locator('textarea').fill('Où est la bibliothèque ? La bibliothèque est là.');
+            await button(page,'Read my text').tap();
+            await enlargeText(page);
+            await page.locator('.rp-lines [data-pronounce="bibliothèque"]').first().tap();
+            const panel=page.getByRole('dialog',{name:'Pronunciation of bibliothèque'});
+            await expect(panel).toBeVisible();
+            const action=button(panel,'Cover in the text');
+            await action.scrollIntoViewIfNeeded();
+            await expect(action).toBeInViewport();
+            expect(await panel.evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1);
+            await action.tap();
+            await expect(panel).toHaveCount(0);
+            await expect(page.locator('.rp-lines')).toHaveText('Où est la ____ ? La ____ est là.');
+            await expect(page.locator('.rp-main h2')).toBeFocused();
+            await audit(page);
+        });
+    }
+});
