@@ -14,7 +14,7 @@ const tags = ['wcag2a','wcag2aa','wcag21a','wcag21aa'];
 // and compatibility handle interactions, keyboard order and later screens.
 function entries(lang) {
     return [
-        '/', '/map', '/grow', '/grow/moves', '/grow/hello', '/picnic', '/stickers', '/practice', '/progress', '/check-in', '/sounds',
+        '/', '/map', '/grow', '/grow/moves', '/grow/hello', '/picnic', '/stickers', '/stickers/together', '/practice', '/progress', '/check-in', '/sounds',
         '/sounds/practice?voices=mixed', '/lessons', '/spelling', '/work', '/relay',
         '/messages', '/messages/bakery', '/messages/meet', '/mission/bakery',
         '/scenes', '/scenes/cafe_order', '/evidence',

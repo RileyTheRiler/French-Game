@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { playStickerBook } from '../e2e/stickers';
+import { playPartnerPage, playStickerBook } from '../e2e/stickers';
 import { stickerLines } from '../src/learning/stickers/lines';
 import { phraseTokens } from '../src/pronunciation/tokenize';
 import { analyzeWord } from '../src/pronunciation/analyze';
@@ -435,6 +435,22 @@ test('use the sticker book with only the starter download, including individual 
         await playStickerBook(page,lang,async scope=>{
             const before=await page.evaluate(()=>window.started.length);
             await scope.getByRole('button',{name:'Listen',exact:true}).click();
+            await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(before+1);
+        });
+    }
+    expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
+    expect(await page.pageErrors()).toEqual([]);
+});
+
+test('pass the device and use the question and clue examples offline in each language',async({page,context})=>{
+    await install(page);
+    await context.setOffline(true);
+    await page.goto('/stickers/together');
+    for(const lang of ['fr','es']) {
+        await page.getByLabel('Learning language').selectOption(lang);
+        await playPartnerPage(page,lang,async scope=>{
+            const before=await page.evaluate(()=>window.started.length);
+            await scope.getByRole('button',{name:'Listen slowly'}).click();
             await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(before+1);
         });
     }

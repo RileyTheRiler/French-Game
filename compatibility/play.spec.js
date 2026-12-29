@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { firstSticker, heading, reply, secondSticker } from '../e2e/stickers';
+import { firstSticker, heading, hiddenSticker, noLocation, privatePlace, reply, secondSticker } from '../e2e/stickers';
 import { direction, places } from '../src/learning/stickers/lines';
 import { seedMix } from '../e2e/mix';
 import { finishGreeting } from '../e2e/first-requests';
@@ -808,4 +808,30 @@ test('follow two French words and compare a linked consonant with a silent endin
     await fits(page);
     await press(button(panel,'Close pronunciation'));
     await expect(panel).toHaveCount(0);
+});
+
+test('play a two-person sticker turn and ask for the private picture again',async({page})=>{
+    await page.goto('/stickers/together');
+    await page.getByLabel('Learning language').selectOption('es');
+    const tap=name=>press(button(page,name));
+    await tap('Start with Sun');
+    const {thing}=await hiddenSticker(page,'es');
+    await tap('Pass to Moon');
+    await tap('Moon, open your picture');
+    const place=await privatePlace(page,thing);
+    await tap('Help with my clue');
+    await expect(page.locator('.pt-model')).toHaveText(direction('es',thing,place).text);
+    await tap('Hide and pass to Sun');
+    await noLocation(page);
+    await tap('Ask for another clue');
+    await expect(page.locator('.sb-scene,.pt-sample')).toHaveCount(0);
+    await tap('Moon, open your picture');
+    expect(await privatePlace(page,thing)).toBe(place);
+    await tap('Hide and pass to Sun');
+    await press(page.locator('.sb-pin').nth(places.indexOf(place)));
+    await tap('Check together');
+    await expect(page.locator('#pt-heading')).toHaveText('Same spot!');
+    await fits(page);
+    await tap('Swap roles');
+    await expect(page.locator('#pt-heading')).toContainText('Moon');
 });

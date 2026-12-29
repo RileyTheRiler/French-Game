@@ -58,3 +58,48 @@ export async function playStickerBook(page,lang,listen) {
     await page.locator('.sb-question summary').click();
     await listen(page.locator('.sb-question .sb-example').first(),second.line);
 }
+
+export async function hiddenSticker(page,lang) {
+    const name=await page.locator('.pt-book .sb-turn p strong').textContent();
+    const thing=objects.find(t=>objectLabel[t]===name);
+    expect(thing,name).toBeTruthy();
+    return {thing,line:question(lang,thing).text};
+}
+
+export async function privatePlace(page,thing) {
+    const img=page.locator('.pt-book .sb-scene [role=img]');
+    const label=await img.getAttribute('aria-label');
+    const place=places.find(p=>label.includes(`The ${objectLabel[thing]} is ${placeLabel[p]}.`));
+    expect(place,label).toBeTruthy();
+    return place;
+}
+
+export async function noLocation(page) {
+    await expect(page.locator('.sb-scene [role=img]')).not.toHaveAccessibleName(/ is (on|under|behind|in front)/);
+    await expect(page.locator('.pt-sample,.sb-landed,.sound-popover')).toHaveCount(0);
+    await expect(page.locator('.sb-pin')).toHaveCount(4);
+}
+
+// Share the same real click sequence between the production and installed
+// builds. Only the person holding the private picture can read the answer.
+export async function playPartnerPage(page,lang,listen) {
+    const turn=page.locator('.pt-book .sb-turn');
+    const tap=name=>button(page,name).click();
+    await tap('Start with Sun');
+    const {thing,line}=await hiddenSticker(page,lang);
+    await tap('How to ask');
+    await listen(turn,line);
+    await tap('Pass to Moon');
+    await expect(page.locator('.sb-scene,.pt-sample')).toHaveCount(0);
+    await tap('Moon, open your picture');
+    const place=await privatePlace(page,thing);
+    await tap('Help with my clue');
+    await listen(turn,direction(lang,thing,place).text);
+    await tap('Hide and pass to Sun');
+    await noLocation(page);
+    await page.locator('.sb-pin').nth(places.indexOf(place)).click();
+    await tap('Check together');
+    await expect(page.locator('#pt-heading')).toHaveText('Same spot!');
+    await tap('Swap roles');
+    await expect(page.locator('#pt-heading')).toContainText('Moon');
+}

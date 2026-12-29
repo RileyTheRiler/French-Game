@@ -6,7 +6,7 @@ import { chromium } from '@playwright/test';
 import { GRAMMAR_DRILLS, grammarExamples } from '../src/data/grammar.js';
 import { sentences } from '../src/systems/ExerciseGenerator.js';
 import { french } from '../src/learning/data/fr.js';
-import { playStickerBook } from '../e2e/stickers.js';
+import { playPartnerPage, playStickerBook } from '../e2e/stickers.js';
 import { askForWater } from '../e2e/first-requests.js';
 
 const repository = 'RileyTheRiler/French-Game';
@@ -674,8 +674,13 @@ async function checkGame(baseURL) {
             await practise.getByLabel('Learning language').selectOption(lang);
             await playStickerBook(practise,lang,await recordingCheck(practise,lang));
         }
+        await practise.goto('/stickers/together');
+        for (const lang of ['fr','es']) {
+            await practise.getByLabel('Learning language').selectOption(lang);
+            await playPartnerPage(practise,lang,await recordingCheck(practise,lang));
+        }
         assert.deepEqual(errors, []);
-        const checks = 'French and Spanish practice, gradual growth, caregiver reports, park moves, Lina’s picnic, both sticker pages, world travel, story choices, word inspection, ' +
+        const checks = 'French and Spanish practice, gradual growth, caregiver reports, park moves, Lina’s picnic, both sticker pages, two-player handoffs, world travel, story choices, word inspection, ' +
             'audio including exact recordings for French glides, liaison, verb endings, Spanish vowels and final y, the picnic, accepted vocabulary variants and story wordings, draft revision, messages, relay, ' +
             'grammar, workplace tasks, practice by activity, progress, the evidence guide and the original French collection';
         console.log('Verified '+checks+' on '+baseURL);
