@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { numberPattern } from './spellingPatterns';
 import { analyzeWord } from './analyze';
 import { phraseTokens } from './tokenize';
 import primary from '../learning/data/fr-speech.json';
@@ -61,5 +62,31 @@ describe('French endings in context',()=>{
         expect(touched).toContain('six siz');
         expect(touched).toContain('dix-neuf nœv');
         expect(touched).toContain('plus plys');
+    });
+});
+
+describe('the same spelling in three recordings',()=>{
+    it.each([
+        ['SIX','six heures','six pommes'],
+        ['dix','dix heures','dix minutes']
+    ])('lets the learner switch contexts from any x in %s',(word,clock,group)=>{
+        for(const next of [undefined,'heures',group.split(' ')[1]]) {
+            const selected=analyzeWord(word,'fr',next).parts.at(-1);
+            const {models}=numberPattern('fr',word,selected);
+            expect(models.map(m=>m.word)).toEqual([word.toLowerCase(),clock,group]);
+            expect(models.map(m=>m.sounds)).toEqual([['s'],['z'],[]]);
+            for(const {word:text,before,letters,after} of models){
+                expect(letters).toBe('x');
+                expect(before+letters+after).toBe(text);
+                expect(primary.clips[text]).toBeDefined();
+            }
+        }
+    });
+    it('leaves other x spellings and other letters alone',()=>{
+        const {parts}=analyzeWord('six','fr');
+        expect(numberPattern('fr','six',parts[0])).toBeUndefined();
+        expect(numberPattern('fr','quatre-vingt-dix',parts[2])).toBeUndefined();
+        expect(numberPattern('fr','prix',parts[2])).toBeUndefined();
+        expect(numberPattern('es','six',parts[2])).toBeUndefined();
     });
 });

@@ -1,7 +1,7 @@
 import SoundPrediction from './SoundPrediction';
 import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { ChevronDown, Volume2 } from 'lucide-react';
-import { spellingPattern } from './spellingPatterns';
+import { numberPattern, spellingPattern } from './spellingPatterns';
 
 // Keep the tiles still during previews. Only a deliberate expansion
 // should bring more of the comparison into view.
@@ -20,20 +20,19 @@ function reveal(currentTarget) {
     panel.scrollTop+=Math.max(0,Math.min(room,below));
 }
 
-export default function SpellingPattern({lang,part,play,source,nearby}) {
+function Examples({lang,pattern,play,source,nearby}) {
     const id=useId();
     const [expanded,toggle]=useState(false);
     const group=useRef(null);
-    const pattern=spellingPattern(lang,part);
     useLayoutEffect(()=>{
         if (expanded && group.current) reveal(group.current);
     },[expanded]);
-    if (!pattern) return null;
-    const {letters,models,note}=pattern;
+    const {letters,models,note,number}=pattern;
     return <div ref={group} className="sound-study">
-    <details className="sound-pattern" onToggle={e=>toggle(e.currentTarget.open)}>
+    <details className={number?'sound-number':'sound-pattern'} onToggle={e=>toggle(e.currentTarget.open)}>
         <summary>
-            <span>Compare <b lang={lang}>{letters}</b> across words</span>
+            {number ? <span>Hear <b lang="fr">{number}</b> three ways</span> :
+                <span>Compare <b lang={lang}>{letters}</b> across words</span>}
             <ChevronDown size={17} aria-hidden="true"/>
         </summary>
         <div className="sound-pattern-body">
@@ -50,6 +49,15 @@ export default function SpellingPattern({lang,part,play,source,nearby}) {
             <p>{note}</p>
         </div>
     </details>
-    {expanded && <SoundPrediction lang={lang} source={source} nearby={nearby} pattern={pattern} play={play}/>}
+    {expanded && !number && <SoundPrediction lang={lang} source={source} nearby={nearby} pattern={pattern} play={play}/>}
     </div>;
+}
+
+export default function SpellingPattern({lang,part,play,source,nearby}) {
+    const ending=numberPattern(lang,source,part);
+    const across=spellingPattern(lang,part);
+    return <>
+        {ending && <Examples pattern={ending} lang={lang} play={play}/>}
+        {across && <Examples pattern={across} lang={lang} play={play} source={source} nearby={nearby}/>}
+    </>;
 }

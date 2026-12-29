@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { Buffer } from 'node:buffer';
 import { starterSpeech } from '../../scripts/starter-speech.mjs';
 import { phraseTokens } from '../pronunciation/tokenize';
+import { numberExamples } from '../pronunciation/spellingPatterns';
 import { analyzeWord } from '../pronunciation/analyze';
 import { contrastClip } from './data/contrasts';
 import { orderLines } from './data/orders.js';
@@ -57,6 +58,7 @@ afterEach(()=>vi.unstubAllGlobals());
 // word cannot substitute for an audible liaison or a different speaker.
 function needed(lang) {
     const speech = new Set(soundExamples[lang].map(s=>s.toLowerCase()));
+    if (lang==='fr') for (const line of numberExamples) speech.add(line);
     for (const {word} of predictionWords(lang)) speech.add(word.toLowerCase());
     // The explanation compares the positive article with the negative form.
     const syntax = lang==='fr' ? [...blueprintLines(), 'la'] : [];

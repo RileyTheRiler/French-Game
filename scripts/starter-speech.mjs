@@ -22,6 +22,7 @@ import { travelLines } from '../src/learning/data/travel.js';
 import { lookupModels } from '../src/learning/data/patterns.js';
 import { predictionWords } from '../src/learning/data/trySounds.js';
 import { walkLines } from '../src/learning/data/soundWalks.js';
+import { numberExamples } from '../src/pronunciation/spellingPatterns.js';
 import { analyzeWord } from '../src/pronunciation/analyze.js';
 import { phraseTokens } from '../src/pronunciation/tokenize.js';
 import { comparisonPath, slicePath } from '../src/learning/speechPacks.js';
@@ -118,6 +119,7 @@ export function starterSpeech() {
                 if (lang==='fr') addLesson(syntax,['la'],blueprintLines());
                 addLesson(corrections,[],correctionLines(lang));
                 addLesson(lantern,[],lanternLines(lang));
+                if (lang==='fr') addLesson(lantern,numberExamples,[]);
             }
             const emit=group=>{
                 const offsets={};

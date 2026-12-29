@@ -82,3 +82,28 @@ export function spellingPattern(lang,part) {
     if (models.some(model=>!model) || !models.some(model=>model.sound===part.sound)) return;
     return {letters,models,note:set.note};
 }
+
+// A word can have several endings. These are recordings of whole
+// phrases, so the player hears the following word with the number.
+const counted = {
+    six: ['six', 'six heures', 'six pommes'],
+    dix: ['dix', 'dix heures', 'dix minutes']
+};
+export const numberExamples = Object.values(counted).flat();
+
+export function numberPattern(lang, source, part) {
+    if (lang !== 'fr' || part?.letters.toLowerCase() !== 'x') return;
+    const number = source.toLowerCase();
+    if (!Object.hasOwn(counted, number)) return;
+    const models = counted[number].map(word => {
+        const next = word.split(' ')[1];
+        const reading = analyzeWord(number, 'fr', next);
+        const final = reading.parts.at(-1);
+        return { word, before:number.slice(0,-1), after:word.slice(number.length), ...final };
+    });
+    const last = number === 'six' ? 'counting apples' : 'counting minutes';
+    return {
+        number, models,
+        note:'Listen to the x when counting, telling the time and '+last+'. What sound comes after the number?'
+    };
+}
