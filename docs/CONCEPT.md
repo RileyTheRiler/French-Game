@@ -173,3 +173,11 @@ The [two counts](GROWTH.md#which-words-appear-on-the-same-checklist) below each 
 In [Lina’s order](https://french-game-beryl.vercel.app/sounds) a school fair introduces movement between two people. Lina stays at her stall. The player takes her order to another seller. On the way she asks to swap the toy or change its colour. Ask the seller before seeing a written example. In French, a Christmas market puts two similar spellings into the same order. *Du maïs, mais sans sel, s’il te plaît.* Which word names the food? Open the message and tap either word.
 
 The player can do this at any story age. Selecting a picture gives a chance to check what changed. Only a listener can tell us whether they could fill the order from the player’s request. [Try a different order with a partner](VALIDATION.md#one-change-at-the-market).
+
+### Festival weekend
+
+In [Backstage passes](NARRATIVE.md#backstage-passes) Lina’s sisters are coming to rehearsal. A French message about dancing sounds identical for one sister or two. A guess could give Sam the wrong count. The player can ask Lina, listen to the reply and decide what to write.
+
+At the [travel desk](NARRATIVE.md#a-journey-to-rehearsal), a request may arrive before or after the guest explains what they already have. A player sees a mountain bike and a ticket, chooses what to book and tries a reply. In Spanish, they work out which direction to drive between a meeting and a campsite. After four notes the player becomes the person asking for help.
+
+These are short scenes that work at any story age. They connect listening, sound lookup and a reason to speak. An answer selected from two pictures cannot establish whether the learner could make a similar request later. The [listener forms and follow-up tasks](TRAVEL.md) separate those questions.

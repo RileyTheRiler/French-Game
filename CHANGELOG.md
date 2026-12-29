@@ -402,3 +402,10 @@
 - [Backstage passes](https://french-game-beryl.vercel.app/sounds/rehearsal) lets you hear a message, ask how many people to expect, reserve the right passes and leave a note for Sam. Each of four calls in each language works by sound or text. Compare both versions at the end.
 - [Letters & sounds](https://french-game-beryl.vercel.app/sounds) includes 13 recorded French spelling examples and 38,062 more dictionary forms. Try *août*, *œufs*, *crayon*, *album* or *eurent*. Search stays local. The dictionary file can be used after installation without a connection.
 - Added 47 recordings across the two languages and replaced the isolated French *attendent* and *dehors*. The original 14 listening review forms still reproduce. Eight additional [rehearsal forms](docs/BACKSTAGE.md) keep the answer key separate.
+
+## 2026-12-29 · From a booking to a request
+
+- Open [Travel desk](https://french-game-beryl.vercel.app/sounds/travel) to book a ticket or a bicycle in French, or drive a guest to the right place in Spanish. The question may come first or last. Try confirming each plan and switch to the guest’s role.
+- Choose a pronounced letter group in a recorded single word to hear it in another example. Try *TGV* and *VTT*, *match* and *sandwich*, or Spanish *marketing* and *camping*. Compare **ou** in French *louer* and *loue*.
+- Added 24 speech clips. The offline update can reuse the earlier file of 458 comparison recordings. When one comparison file is unavailable the app can still use the other and any saved full audio.
+- [A new listening review](docs/TRAVEL.md) asks for the requested action before supplying choices. Listeners can give the meaning in their own words and mark the other detail separately.

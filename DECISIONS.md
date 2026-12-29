@@ -549,3 +549,15 @@ Use [independent forms](docs/BACKSTAGE.md) to find out whether people interpret 
 A trial with a broader set of dictionary entries displaced some readings that already matched the separate reference. Limit the optional file to full, unambiguous alignments in known spelling families. Take existing course entries and reviewed overrides first. The [comparison](docs/FRENCH_SOUNDS.md#what-changed-in-the-comparison) shows what happened on these deliberately selected forms. Words with a different meaning or pronunciation can still need context.
 
 The app asks for one static file when it needs an extra French entry. This keeps a word out of the request and allows the installed app to use the same list offline. The spelling panel discards late results when the target changes. A failed request leaves an estimate and a later word can retry. Device speech is a separate service controlled by the browser or operating system. A transcription alone supplies no recorded performance.
+
+## 2026-12-29 · Give the same information two jobs
+
+When a message only names the correct picture, recognising one noun can be enough. In [Travel desk](docs/NARRATIVE.md#a-journey-to-rehearsal) a guest mentions two plans. One tells you what they already have or where they are leaving from. The other tells you what to arrange. Give each request one turn in each sentence position. Keep controls, picture order and scenery constant. Shuffle the four messages and retell them from a different role at the end.
+
+The learner can hear a complete note at either speed or open the text. If the recording fails, the same decisions work through text. Keep the reply out of view until requested. These are unscored scenes. A selected picture tells us little about how a learner would speak to another person. Use the [new prompts](docs/TRAVEL.md#a-separate-test-with-learners) to investigate that question after a delay.
+
+## 2026-12-29 · Preserve both the spelling and the recordings
+
+Pair **tch** in French *match* with **ch** in *sandwich*. Each still shows /t/ and /ʃ/. Keep letter names intact in abbreviations. The spelling **V** in *TGV* stands for /ve/ when the letters are spoken. Explain the full polite phrase alongside the spelling of *SVP*. The selected pronunciation for a borrowed word belongs to that example and speaker. Use a local override for *camping* in Spanish, as for *marketing*. A nasal consonant in *pingüino* needs its own position cue.
+
+A trial build grew the one offline comparison file to 2,014,633 bytes, close to Workbox’s 2 MiB default. Preserve the original file, offset map and reading order and append another indexed file. Keep each clip in one place. Check sizes at build time in the asset test and verify every file in the production playthrough. Confirm reuse on upgrade with the server log. If a pack is affected by an intentional recording correction, recheck its contents, digest and upgrade behaviour.

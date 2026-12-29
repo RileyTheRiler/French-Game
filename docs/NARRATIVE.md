@@ -94,3 +94,13 @@ A ticket desk is a small setting with two people to answer to. Lina knows who is
 4. **What else could it have meant?** Replay the notes and the individual verbs. Compare the end of the French verb in *Elles dansent souvent* with the end of the next word. Tap **ent** in the verb and **en** in the adverb. Can you predict which letters will be quiet?
 
 [Madureira and Schlangen (2023)](https://aclanthology.org/2023.eacl-main.169/) analysed when people ask for clarification in a collaborative task. This scene draws on the observed use of a question to resolve uncertainty. There is no experimental result here about LingoLift’s effect. The first and third French calls use the same recording for one or two guests. A player could learn when to press **Ask how many** just by remembering the order. The [listening check and the library task](BACKSTAGE.md) separate recording quality, appropriate use of a question and transfer to a new situation. None of the rehearsals changes the avatar, placement or review dates.
+
+## A journey to rehearsal
+
+[Travel desk](https://french-game-beryl.vercel.app/sounds/travel) introduces four festival guests before the rehearsal. In French, Nora might say *J’ai déjà mon billet de TGV. Tu peux me louer un VTT ?* If you book a ticket, she still needs a bike. Another guest already has the bike and needs a ticket. In Spanish, a ride from the meeting to the campsite and a ride the other way have the same two places in them.
+
+The guest may ask first or last. Across four messages, each goal occurs once in each position. Someone who always chooses the last object would answer two of four correctly. The guest list changes order on replay. The picture stays the same when the goal changes.
+
+Once you choose a plan, tell the guest what you will do. Check a reply and compare the original words. Sam gets the list and the last prompt puts you in the guest’s role. The model uses a request heard earlier. It is supported practice even if the speaker does it from memory.
+
+The character, setting and outcome give the request a purpose. Whether that helps someone reuse the construction is a [separate question for a delayed task](TRAVEL.md#a-separate-test-with-learners). The [listening check](TRAVEL.md#reading-the-responses) first asks if people can understand the voices without the game’s help.

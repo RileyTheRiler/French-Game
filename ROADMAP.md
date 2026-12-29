@@ -1,5 +1,15 @@
 # Prioritized backlog
 
+## Travel desk and sound examples · 29 December
+
+- [x] P1 · Close the 15 gaps in spoken examples. Compare the exact letters and the full sound group. Check *match*, *sandwich*, sizes, French letter names and borrowed endings in both languages.
+- [x] P1 · Cross the requested plan with sentence order. Use audio, optional text and a chance to try a reply before a model. Give the learner a turn in the other role.
+- [x] P1 · Retain the installed comparison file when adding the new speech. Check the byte content and the first offline visit, including a damaged second file in the fallback tests.
+- [x] P1 · Prepare the [independent listening check](docs/TRAVEL.md) without showing two options. Keep the action and the other detail separate on each blank form.
+- [ ] P1 · Ask willing listeners to use the forms before playing. Check whether listeners recover the three letters of *VTT* and *TGV* in connected speech and whether any Spanish syllable stress or ending obscures the request.
+- [ ] P1 · Try the changed role in an unfamiliar situation with a different partner. Keep the partner’s first interpretation and the outcome after clarification. Check both languages and count all supports.
+- [ ] P2 · Investigate recurring pronunciation disagreements against another reference. Prioritise differences that could change a word or a guest’s plan.
+
 ## Backstage passes and French lookup · 29 December
 
 - [x] P0 · Keep the number hidden when it cannot be heard. Use the same recording for both counts. Offer a real choice to ask when a clue is audible. Give the player a second task in writing.
@@ -8,7 +18,6 @@
 - [x] P1 · Check the new models and retakes. Separate first hearing, missing information, audio uncertainty and replay in a [blind check](docs/BACKSTAGE.md).
 - [ ] P1 · Ask independent speakers to try one desk form each. Investigate repeated confusion about the number, especially near the French linking consonant and Spanish final n. Check the same paths with physical touch and a screen reader.
 - [ ] P1 · Try the unprompted library task after a delay. Check whether the listener chooses to ask whenever information is missing. Also test a clear message and track unnecessary questions.
-- [ ] P2 · Fill the remaining 15 gaps in spoken examples where a genuine comparison is available. Keep letter names, sounds in loanwords and word boundaries distinct.
 - [ ] P2 · Review remaining spelling cases with a second source, prioritising frequent inflections and the difference between vowels and glides. Keep unsupported readings labelled.
 
 ## Two positions in a Spanish word · 29 December

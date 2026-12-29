@@ -8,6 +8,9 @@ Read [the game concept](docs/CONCEPT.md) for a walk through the first day, the c
 
 ## Start playing
 
+- **[Travel desk](https://french-game-beryl.vercel.app/sounds/travel)** brings four festival guests to your desk. Listen or open **Read message**. In French, book what the guest still needs. In Spanish, decide where to take them. Try replying before you check the model, then take a guest’s role.
+- **[Hear another example](https://french-game-beryl.vercel.app/sounds)** by choosing **V** in *TGV*, **tch** in *match* or **ng** in Spanish *camping*. The matching letters can move or change spelling. The audio plays the whole word.
+
 - **[Backstage passes](https://french-game-beryl.vercel.app/sounds/rehearsal)** puts you on the rehearsal desk. Is Lina bringing one sister or both? Listen or read, ask for missing information, then leave a written note for Sam. In French, tap *dansent* and compare it with *souvent*. In Spanish, listen to *baila* and *bailan* before a vowel.
 - **[Look up a French word](https://french-game-beryl.vercel.app/sounds)** and open **Try a tricky French spelling**. Play *œuf* and *œufs*. Use the search box for *adoptent*. The optional [dictionary](docs/FRENCH_SOUNDS.md#looking-up-another-word) supplies 38,062 additional transcriptions. Other words can still have a labelled estimate or use the device voice.
 - **World** opens in the playroom. Listen to the prompt and tap a picture or press 1, 2 or 3. Find five different objects to walk to the bakery. Follow the story and handle practical situations to unlock more of the neighbourhood. Older characters can run errands, cycle, take the tram and travel farther.
@@ -78,6 +81,8 @@ npm run test:upgrade -- ../previous/dist
 The check serves each build in turn on a temporary loopback address. It makes a correction due in each language, starts two different picnic plans and saves the audio. It opens another tab while the update installs and leaves a draft in the first tab. With the network off, it checks the draft and opens Practice and Progress before closing the last tab. It then relaunches the new version offline, checks both records and reconnects to check for additional audio packs. Every unchanged pack must be reused. With the network and device voice disabled it checks the audio bytes in both partner games, completes both plans and checks each profile again. It uses a fresh Chromium context. The check has no access to your browser profile.
 
 ## Verify changes
+
+To check what a listener understands without seeing either illustrated choice, run `npm run review:travel`. Give each speaker one folder. Keep the [key and guide](docs/TRAVEL.md) separate. A second activity for learners changes the people, task and vocabulary.
 
 For the extra offline listening check, run `npm run review:passes`. Keep the key private and assign each listener one folder. Read the [guide](docs/BACKSTAGE.md) for what an ambiguous message can tell you.
 

@@ -2,6 +2,10 @@
 
 [Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
 
+[Join the festival travel desk](https://french-game-beryl.vercel.app/sounds/travel). Listen or open **Read message**. In French, choose what to book. In Spanish, work out which place to drive to. Try a reply before opening **Show a reply**. At the end take the guest’s role. Answering these messages leaves your practice level and character age alone.
+
+[Look up *TGV*](https://french-game-beryl.vercel.app/sounds) in French. Select **V** and listen for that letter name at the beginning of *VTT*. Then compare **ou** in *louer* and *loue*, or **ch** in *sandwich* with **tch** in *match*. In Spanish try **ng** in *camping* and *marketing*. The other example plays the entire word. A tap on a letter group keeps it selected as you move to the speaker button.
+
 [Reserve the backstage passes](https://french-game-beryl.vercel.app/sounds/rehearsal). Lina is bringing one sister or both. Give yourself a chance to ask before opening **Show a question**. Reserve the passes, tell Sam what to write and choose a note. In French, compare *Elle danse* with *Elles dansent*. In Spanish, listen to the ends of *baila* and *bailan*. What can you tell from the voice alone? Each language has four calls. You can replay, read, slow the recording or inspect any word without changing your progress.
 
 [Look up a French word](https://french-game-beryl.vercel.app/sounds). Open **Try a tricky French spelling**, choose *œuf* and listen. Say the plural and try *œufs*. Then search for *adoptent* and select **ent**. The [larger dictionary](docs/FRENCH_SOUNDS.md#looking-up-another-word) includes 38,062 additional spellings. Words outside the voice catalog can use a device voice. Unknown spellings are marked as estimates.
@@ -124,7 +128,9 @@ For the optional review, see [how to compare an independent translation with the
 
 ## Next
 
-First check whether a listener can tell when Lina leaves out the number. Keep [the answer key](docs/BACKSTAGE.md) separate. With a different group, try the library task after a gap. Track whether they ask a useful question without a prompt and whether their partner understands.
+Test the [travel notes](docs/TRAVEL.md) before showing anyone the two choices. Keep the requested action separate from the other information, then try a new task after a delay. Check whether the guest or driver knows where to go. The original messages are practice material.
+
+Check whether a listener can tell when Lina leaves out the number. Keep [the answer key](docs/BACKSTAGE.md) separate. With a different group, try the library task after a gap. Track whether they ask a useful question without a prompt and whether their partner understands.
 
 Check whether independent partners can understand each other using [fresh pictures](docs/PARTNERS.md). Use [the new listening forms](docs/VALIDATION.md#1-listen-without-seeing-the-intended-word) to compare short words and phrases. Check whether new players can explain the character’s age and use their own words with Lina. Check speech, installation, recording and interrupted playback on physical iOS and Android devices. Arrange independent review of both languages, including dialect choices and the leap from guided listening to unscripted speech. Streaks and cross-device sessions are deferred. Learners can play without signing up.
 

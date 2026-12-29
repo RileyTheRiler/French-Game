@@ -160,4 +160,12 @@ The following table compares the same 38,062 forms with and without the extra di
 
 Of the 16,102 that could be compared, the one exact match stayed exact. The reference does not settle every contrast, such as a glide versus a full vowel. A test that all 38,062 forms reconstruct the original spelling and IPA checks internal consistency. It cannot establish that a speaker would use that reading.
 
-Separately, the main French audio catalog now contains 3,758 isolated forms. Lexique gives 2,857 exact matches, 362 differences in the vowel group and 15 other differences. Another 524 have no entry. The 16 additional isolated forms all matched. See [the review procedure](BACKSTAGE.md) for testing the audio without showing the spelling first.
+At the release of Backstage passes, the main French audio catalog contained 3,758 isolated forms. Lexique gives 2,857 exact matches, 362 differences in the vowel group and 15 other differences. Another 524 have no entry. The 16 additional isolated forms all matched. See [the review procedure](BACKSTAGE.md) for testing the audio without showing the spelling first.
+
+## At the travel desk
+
+Tap *louer* in a guest’s request. The **ou** makes a glide /w/ in /lwe/. Tap *loue* after opening the example reply. The same letters make the vowel /u/ in /lu/. Both readings agree with IPA Dict and Lexique. Some speakers can separate the vowels in careful speech. Compare the two complete utterances in [Travel desk](TRAVEL.md).
+
+Try **um** in *album* and *forum*. For *forum* the guide follows the voice and Lexique with /foʁɔm/. It also shows /fɔʁɔm/ from IPA Dict. The [special spellings](../src/pronunciation/french.js) keep **tch** together in *match* and give the letters in *VTT*, *LGV* and *SVP* their French names.
+
+Including the nine new recorded words takes the French comparison to 3,767 forms. There are 2,862 exact matches, 362 differences grouped by vowels, 15 other differences and 528 unlisted forms. The extra lookup list and its results above are unchanged. A match in an isolated form still leaves the sound and timing in a complete sentence to check.
