@@ -1,5 +1,5 @@
 .ll-book { max-width:1088px; min-width:0 }
-.story-tools { display:flex; gap:14px; align-items:center; min-width:0 }
+.story-tools { display:flex; flex-wrap:wrap; gap:14px; align-items:center; min-width:0 }
 .story-selector { position:relative; overflow:hidden; min-width:0; display:flex; align-items:center; justify-content:space-between; gap:10px; color:var(--ll-ink); font-size:.91rem; font-weight:730; background:var(--ll-paper); border:1px solid #b8ccc0; border-radius:14px; padding:10px 12px; min-height:46px; max-width:300px }
 .story-selector>span { text-overflow:ellipsis; overflow:hidden; white-space:nowrap }
 .story-selector svg { flex-shrink:0 }
@@ -59,7 +59,7 @@
 }
 @media(max-width:590px) {
   .ll-session.ll-book { max-width:100% }
-  .story-tools { flex:1; gap:8px; justify-content:flex-end }
+  .story-tools { flex:1 1 auto; gap:8px; justify-content:flex-end }
   .story-selector { padding:7px 9px; min-height:42px; font-size:1rem; gap:5px }
   .story-selector>span>span { display:none }
   .ll-book .ll-lens { min-height:42px; padding:7px 10px; font-size:.83rem; gap:6px }

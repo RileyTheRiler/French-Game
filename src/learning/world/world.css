@@ -1,17 +1,20 @@
 .ll-world-title h1 { display:flex; align-items:flex-start }
 .ll-world-title h1 svg { width:.72em; height:.72em; margin-left:4px; margin-top:-2px }
+.ll-world-title .ll-kicker { flex-wrap:wrap }
 .ll-world-title .ll-kicker span { margin:0 3px; opacity:.55 }
 .ll-world { display:grid; grid-template-columns:minmax(0,1fr) minmax(296px,30%); gap:24px; align-items:start }
 .ll-room { border-radius:26px; box-shadow:var(--ll-shadow); overflow:hidden; background:var(--ll-paper); border:1px solid var(--ll-border) }
+.ll-nursery { container:ll-nursery / inline-size }
 .ll-playroom { position:relative; width:100%; min-width:0; max-width:100%; aspect-ratio:900 / 510; min-height:376px; isolation:isolate; background:#b0dac8; overflow:hidden }
 .ll-scenery { position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none }
 .ll-bubble {
   position:absolute; top:7%; left:50%; transform:translateX(-50%); display:flex; align-items:center;
   background:#fffdf2; box-shadow:0 4px 0 #17433520,0 5px 24px #183d3029;
-  border-radius:24px; padding:14px 28px 14px 15px; gap:14px; white-space:nowrap;
+  border-radius:24px; padding:14px 28px 14px 15px; gap:14px; width:max-content; max-width:94%;
   font-size:clamp(1.15rem,2.2vw,1.8rem); font-weight:650; letter-spacing:-.035em; z-index:3;
 }
 .ll-bubble::after { content:''; position:absolute; bottom:-13px; left:48%; width:30px; height:15px; background:#fffdf2; clip-path:polygon(0 0,100% 0,50% 100%) }
+.ll-bubble>div { min-width:0 }
 .ll-bubble strong { color:#0a6a58; font-weight:800 }
 .ll-bubble .ll-icon { background:#d8eee3; color:#08574c }
 .ll-bubble .ll-icon:hover { color:white }
@@ -35,7 +38,7 @@
 .ll-map-link svg:last-child { margin-left:-4px }
 .ll-map-link:hover,.ll-map-link:focus-visible { background:var(--ll-mint) }
 .ll-room-feedback { display:flex; gap:10px; align-items:center; justify-content:center; padding:13px 20px; min-height:70px; text-align:center; color:var(--ll-muted); font-weight:650; font-size:.925rem }
-.ll-room-feedback.picked { justify-content:space-between; text-align:left; color:var(--ll-ink); padding-block:11px }
+.ll-room-feedback.picked { flex-wrap:wrap; justify-content:space-between; text-align:left; color:var(--ll-ink); padding-block:11px }
 .ll-room-feedback .ll-btn { flex:none; min-height:44px; padding:10px 16px }
 .ll-room-feedback kbd { padding:1px 6px; border:1px solid #ccd8ce; border-bottom-width:2px; border-radius:6px; font-size:.8rem; background:#f8f8f1; color:#42655b }
 .ll-identity { display:flex; flex-direction:column; gap:16px }
@@ -221,4 +224,16 @@
 }
 @media(max-width:360px) {
   .ll-app .ll-world-title { column-gap:3px }
+}
+
+/* At large text sizes the prompt can occupy several lines. Let it
+   determine the toys' position and keep a strip of floor for the avatar. */
+@container ll-nursery (max-width:18rem) {
+  .ll-playroom { aspect-ratio:auto; padding-block:16px min(23cqi,110px) }
+  .ll-bubble { position:relative; inset:auto; transform:none; margin:0 auto }
+  .ll-toys { position:relative; inset:auto; margin:24px 3% 8px; min-height:112px }
+  .ll-toy span { min-width:1.35em; min-height:1.5em }
+}
+@container ll-nursery (max-width:12rem) {
+  .ll-bubble { flex-direction:column; text-align:center; gap:3px; padding-inline:8px }
 }

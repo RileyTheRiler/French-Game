@@ -9,7 +9,7 @@
 .pt-role { display:inline-flex; flex:none; align-items:center; justify-content:center; gap:6px; padding:7px 12px; background:#ffeab6; color:#6d3a11; font:820 1rem/1.26 Manrope,sans-serif; border-radius:50px }
 .pt-role[data-player=Moon] { color:#32387b; background:#e4e3ff }
 .pt-book .pt-role svg { width:19px; height:19px; color:inherit; background:none; padding:0 }
-.pt-cover { padding-bottom:14px; position:relative; margin-bottom:14px }
+.pt-cover { container:ll-album / inline-size; padding-bottom:14px; position:relative; margin-bottom:14px }
 .pt-cover .sb-garden { filter:saturate(.92) }
 .pt-scraps { display:flex; justify-content:center; position:absolute; inset:auto 7% 23%; gap:2% }
 .pt-scraps span { width:21%; padding:1.2%; background:#fffcf1; border:1px solid #e1ca9d; box-shadow:1px 5px 0 #56381340; transform:rotate(-11deg); border-radius:19% }
@@ -19,6 +19,8 @@
 .pt-team,.pt-records { padding:0; list-style:none; display:grid; gap:13px }
 .pt-team li,.pt-records li { display:flex; gap:12px; align-items:flex-start; font-size:.96rem; line-height:1.5 }
 .pt-team .pt-role { min-width:95px }
+.pt-team li { flex-wrap:wrap }
+.pt-team li>span:last-child { flex:1 1 8rem }
 .pt-card,.pt-private { display:flex; flex-direction:column; place-content:center; text-align:center; align-items:center; gap:24px; border-radius:23px; position:relative; min-height:clamp(270px,27vw,380px); overflow:hidden; padding:27px 18px }
 .pt-card { background:radial-gradient(#eac983 1.15px,transparent 1.3px) 0 0 /18px 18px,#fff0ce; border:1px solid #ebd59d }
 .pt-private { color:#fcf9e9; background:repeating-linear-gradient(-42deg,#194d48 0 10px,#154844 10px 20px) }
@@ -69,4 +71,10 @@
   .pt-private .pt-role { padding:6px 7px; font-size:.8rem; gap:4px }
   .pt-book .sb-turn h2 { font-size:1.29rem }
   .pt-book .sb-spread { gap:15px }
+}
+
+/* The angled title is part of the cover art. The page name above it
+   remains ordinary text and scales with the reader's font. */
+@container ll-album (max-width:18rem) {
+  .pt-label { font-size:6cqi }
 }

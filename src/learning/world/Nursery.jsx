@@ -75,7 +75,7 @@ export default function Nursery({ goOut }) {
     }, [picked]);
     useEffect(() => () => clearTimeout(timer.current), []);
 
-    return <section aria-label="First words game" className="ll-room">
+    return <section aria-label="First words game" className="ll-room ll-nursery">
         <div className="ll-playroom">
             <Room lang={lang} />
             <div className="ll-bubble">

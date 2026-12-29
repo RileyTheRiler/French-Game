@@ -11,13 +11,14 @@
 .ll-check .ll-kicker,.ll-study .ll-kicker { margin-bottom:-10px }
 .ll-check-list,.ll-options { display:grid; gap:11px; width:100% }
 .ll-check-list { grid-template-columns:1fr 1fr }
+.ll-options { grid-template-columns:minmax(0,1fr) }
 .ll-choice {
   display:flex; width:100%; align-items:center; gap:16px; border:1.5px solid #ceddd0;
   color:var(--ll-ink); background:#fffefa; text-align:left; border-radius:17px; padding:14px 16px;
   font-size:1.03rem; line-height:1.5; font-weight:660; box-shadow:0 2px 0 #294c3612
 }
 .ll-choice>b { display:grid; place-items:center; min-width:32px; height:32px; border-radius:10px; background:#eaf1e8; color:#255d50; font-size:.88rem; font-weight:800 }
-.ll-choice>span { flex:1 }
+.ll-choice>span { flex:1; min-width:0 }
 .ll-choice>svg { color:#477569 }
 .ll-choice:hover,.ll-choice:focus-visible { border-color:#277961; background:#eff8f1; box-shadow:0 3px 7px #183e3924 }
 .ll-check-list .ll-choice { gap:11px; font-size:.91rem; padding:14px }
@@ -53,13 +54,17 @@
 .ll-session .ll-help { border-top:1px solid var(--ll-border); padding-top:10px; width:100%; justify-content:space-between }
 .ll-question .ll-link:disabled { opacity:.55 }
 .ll-question .ll-link { font-size:.91rem }
-.ll-response { width:100%; display:grid; gap:11px }
+/* An input's default 20-character width can outgrow a narrow exercise. */
+.ll-response { width:100%; display:grid; grid-template-columns:minmax(0,1fr); gap:11px }
 .ll-response label { color:#355a4f; font-size:.9rem; font-weight:740 }
-.ll-answer-line { display:flex; gap:12px }
-.ll-answer-line input { flex:1; min-width:0; padding:12px 15px; font-size:1.12rem; border-radius:14px; border:1.5px solid #9db5a5; background:white }
+.ll-answer-line { display:flex; flex-wrap:wrap; gap:12px; container:ll-answer / inline-size }
+.ll-answer-line input { flex:1; width:0; min-width:0; padding:12px 15px; font-size:1.12rem; border-radius:14px; border:1.5px solid #9db5a5; background:white }
+@container ll-answer (max-width:14rem) {
+  .ll-answer-line input,.ll-answer-line .ll-btn { flex:1 1 100% }
+}
 .ll-answer-line input:focus { outline:2px solid #277c62; outline-offset:1px }
 .ll-accents,.ll-pool,.ll-built { display:flex; gap:7px; flex-wrap:wrap; align-items:center }
-.ll-accents button { flex:1; min-width:34px; max-width:45px; height:42px; font-size:1.07rem; font-weight:700; border-radius:10px; background:#f0f2e9 }
+.ll-accents button { flex:1; min-width:34px; max-width:45px; min-height:1.5em; height:42px; font-size:1.07rem; font-weight:700; border-radius:10px; background:#f0f2e9 }
 .ll-accents button:hover { background:#dae7da }
 .ll-tiles { display:grid; gap:19px; width:100% }
 .ll-built { background:#eff4eb; min-height:89px; border-radius:16px; padding:14px; border:1.5px dashed #b8cdbc }
