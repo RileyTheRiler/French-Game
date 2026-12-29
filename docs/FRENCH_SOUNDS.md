@@ -169,3 +169,9 @@ Tap *louer* in a guest’s request. The **ou** makes a glide /w/ in /lwe/. Tap *
 Try **um** in *album* and *forum*. For *forum* the guide follows the voice and Lexique with /foʁɔm/. It also shows /fɔʁɔm/ from IPA Dict. The [special spellings](../src/pronunciation/french.js) keep **tch** together in *match* and give the letters in *VTT*, *LGV* and *SVP* their French names.
 
 Including the nine new recorded words takes the French comparison to 3,767 forms. There are 2,862 exact matches, 362 differences grouped by vowels, 15 other differences and 528 unlisted forms. The extra lookup list and its results above are unchanged. A match in an isolated form still leaves the sound and timing in a complete sentence to check.
+
+## In the French collection
+
+Try *Que vois-je à Paris ?* in the library. The full form *je* has /ʒə/ in isolation. In *vois-je* the model ends with the consonant /ʒ/, giving /vwaʒ/. In the letter, compare *tu me manques* and *tu me manques aussi*. This reading leaves the final **s** silent. In Pierre’s day, listen across the word boundaries of *dix heures* and *deux euros*. Both use /z/. The recorded *allons à* also has a linking /z/. These observations refer to the selected voices and phrases. A speaker may choose another reading for an optional link.
+
+At this point the isolated-form comparison with Lexique covers 3,785 French forms. Of those, 2,876 match exactly, 360 differ in the vowel group above, 15 have other differences and 534 are unlisted. The comparison only checks the transcriptions. The 38,062-form supplementary lookup is unchanged. See [the listening check](FRENCH_STORIES.md) for recordings.

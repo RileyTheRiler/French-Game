@@ -104,3 +104,11 @@ The guest may ask first or last. Across four messages, each goal occurs once in 
 Once you choose a plan, tell the guest what you will do. Check a reply and compare the original words. Sam gets the list and the last prompt puts you in the guest’s role. The model uses a request heard earlier. It is supported practice even if the speaker does it from memory.
 
 The character, setting and outcome give the request a purpose. Whether that helps someone reuse the construction is a [separate question for a delayed task](TRAVEL.md#a-separate-test-with-learners). The [listening check](TRAVEL.md#reading-the-responses) first asks if people can understand the voices without the game’s help.
+
+## When both nouns appear
+
+In [Lina’s album](FRENCH_STORIES.md), a photo is missing. The learner knows the two possible subjects. A useful message must settle which picture to send. Listen to *J’ai déjà la photo de la baguette. Envoie-moi celle du croissant.* Then compare the version asking for the baguette. Recognising *croissant* alone can lead to the wrong choice. The time expressions in the river scene give a second route to the same reasoning. A listener has to connect “today’s photo” to the river visited today.
+
+Pierre’s café conversation relies on two pieces of information from different speakers. Lina orders coffee. The server gives both prices. Later the bill gives the total. A player can listen to the relevant lines again before deciding which amount Lina owes. The move from remembering a word to making a decision is deliberate. Whether a learner can use it elsewhere remains an empirical question.
+
+One comparison would keep the pictures, wording, opportunities to respond and feedback constant. One group puts together an album for Lina. The other handles five unrelated photo requests. Later give both groups an unfamiliar shopping errand involving both an item already in a bag and the one still needed. Compare the first item selected and any clarification, blind to group. Keep enjoyment, recall of Lina and success on the errand separate.

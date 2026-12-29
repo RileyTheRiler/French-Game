@@ -115,9 +115,12 @@ export function reviewLists(lang) {
     });
 }
 
-export function reviewerHTML({id,lang,rows,desk,travel},stamp) {
-    // All dynamic values here are codes, static language names and
-    // base64-encoded audio. Target text goes in the separate key only.
+function escapeText(text) {
+    return text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+}
+
+export function reviewerHTML({id,lang,rows,desk,travel,instructions},stamp) {
+    // Keep target wording, voices and answers in the separate key.
     return `<!doctype html>
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -134,7 +137,7 @@ audio{max-width:100%;width:min(100%,30rem)} b{font-variant-numeric:tabular-nums}
 </style>
 <header><small>LINGOLIFT · FORM ${id} · ${stamp}</small>
 <h1>${name[lang]} listening review</h1>
-${travel?
+${instructions ? '<p>'+escapeText(instructions)+'</p>' : travel?
     '<p>Two guests ask for help. Listen once to each message. On paper or on the separate sheet, write what you would do for that person and the other detail they told you. Use your own words in any language. Mark “?” for anything unclear. You may pause or skip any item. Save both first responses before replaying either message. You can then note any changes or audio problems.</p>':desk?
     '<p>Lina is bringing one sister or both to rehearsal. She left you four independent messages. You are reserving a pass for each sister. Ignore Lina herself when you count.</p><p>Play each message once. Write the words you heard. Enter 1 or 2 if the number is clear. Write E if you heard the words but either number fits. Write ? if the sound was unclear or you are unsure. You may skip any item. Keep your first response before replaying. After all four, you can listen again and report any problems.</p>':
     '<p>Play each recording once. Write exactly what you heard on paper or in the separate response sheet. If more than one spelling fits, give both. Mark uncertainty before replaying. Note any clipping, unexpected sounds or unclear words after a second listen. You may pause or skip any item.</p>'}
@@ -142,7 +145,7 @@ ${id==='es-3'?'<p>For the first six items, record which syllable sounded stronge
 ${id==='fr-7'?'<p>After writing each pair, note any consonant sounds between the last vowel of the first word and the first vowel of the second. Use your own spelling, “none” for no consonant, or “?” for unclear.</p>':''}
 ${id==='es-6'?'<p>After writing each item, describe its very last sound in your own spelling. Mark “?” if the ending is unclear.</p>':''}
 <p>The voices are synthetic. This page sends nothing and saves no responses. Omit names and personal information. See the accompanying <a href="credits.txt">speech credits</a>.</p></header>
-<main>${rows.map(({code,clip})=>`<section><b>${code}</b><audio controls preload="none" aria-label="Recording ${code}" src="data:audio/mpeg;base64,${clip.toString('base64')}"></audio></section>`).join('\n')}</main>
+<main>${rows.map(({code,clip,speaker})=>`<section><b>${code}${speaker?' · '+escapeText(speaker):''}</b><audio controls preload="none" aria-label="Recording ${code}" src="data:audio/mpeg;base64,${clip.toString('base64')}"></audio></section>`).join('\n')}</main>
 </html>\n`;
 }
 
@@ -166,7 +169,11 @@ export function writeForms(folder,lists,{keyColumns,answer,fields,guide}) {
         writeFileSync(join(dir,'responses.tsv'),sheet.join('\n')+'\n');
     }
     writeFileSync(join(folder,'coordinator-key.tsv'),key.join('\n')+'\n');
-    if(guide)writeFileSync(join(folder,'Read first.md'),read(guide));
+    if(guide) {
+        const manual=read(guide).toString('utf8').replace(/\]\(([A-Z_]+\.md(?:#[\w-]+)?)\)/g,
+            '](https://github.com/RileyTheRiler/French-Game/blob/main/docs/$1)');
+        writeFileSync(join(folder,'Read first.md'),manual);
+    }
     return folder;
 }
 

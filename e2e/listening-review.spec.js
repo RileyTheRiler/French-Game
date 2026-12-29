@@ -1,17 +1,31 @@
 import { test, expect } from '@playwright/test';
-import { readFileSync, rmSync } from 'node:fs';
+import { readdirSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { makeReview } from '../scripts/listening-review.mjs';
+import { makeRehearsalReview } from '../scripts/rehearsal-review.mjs';
+import { makeTravelReview } from '../scripts/travel-review.mjs';
+import { makeFrenchStoryReview } from '../scripts/french-stories-review.mjs';
 
-test('unlabelled listening packets play without a server or device voice',async({page,context})=>{
-    const folder=makeReview(tmpdir());
+const packets = [
+    ['Word and phrase review',makeReview,14,412],
+    ['Backstage passes',makeRehearsalReview,8,101],
+    ['Travel desk',makeTravelReview,10,77],
+    ['French stories',makeFrenchStoryReview,15,160]
+];
+
+for (const [label,make,forms,count] of packets) test(label+' · unlabelled listening packets play without a server or device voice',async({page,context})=>{
+    test.setTimeout(120_000);
+    const folder=make(tmpdir());
     try {
         await context.setOffline(true);
         await page.setViewportSize({width:320,height:710});
         const external=[];
         page.on('request',req=>{if(/^https?:/.test(req.url()))external.push(req.url());});
-        for(const id of ['es-1','es-2','es-3','es-4','es-5','fr-1','fr-2','fr-3','fr-4','fr-5']) {
+        const folders = readdirSync(folder,{withFileTypes:true}).filter(item=>item.isDirectory());
+        expect(folders).toHaveLength(forms);
+        let played=0;
+        for(const {name:id} of folders) {
             // Use each complete HTML file in a blank document. This also
             // works in managed browsers that restrict file:// navigation.
             await page.setContent(readFileSync(join(folder,id,'listen.html'),'utf8'));
@@ -25,10 +39,12 @@ test('unlabelled listening packets play without a server or device voice',async(
                 }
                 return results;
             });
+            played+=started.length;
             expect(started.length).toBeGreaterThan(0);
             expect(started.every(Boolean)).toBe(true);
             expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
         }
+        expect(played).toBe(count);
         expect(external).toEqual([]);
         expect((await page.pageErrors()).map(error=>error.message)).toEqual([]);
     } finally {rmSync(folder,{recursive:true});}
