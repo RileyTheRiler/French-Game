@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { playPartnerPage, playStickerBook } from '../e2e/stickers';
+import { pictureLines, picturePhrase } from '../src/learning/growth/picturePhrases';
+import { recordingCheck } from '../scripts/recording-check.mjs';
 import { stickerLines } from '../src/learning/stickers/lines';
 import { phraseTokens } from '../src/pronunciation/tokenize';
 import { analyzeWord } from '../src/pronunciation/analyze';
@@ -373,6 +375,30 @@ test('playroom samples and all 16 picture labels work offline with the starter a
     expect(await page.pageErrors()).toEqual([]);
 });
 
+for(const lang of ['fr','es']) {
+    test(lang+' · hear a new picture phrase and its words with only the starter audio offline',async({page,context})=>{
+        await install(page);
+        await context.setOffline(true);
+        await page.getByLabel('Learning language').selectOption(lang);
+        const scope=page.locator('.ll-nursery');
+        const press=name=>scope.getByRole('button',{name,exact:true}).click();
+        const listen=await recordingCheck(page,lang);
+        for (const picture of ['ball','milk']) {
+            await press(picture);
+            await press('Try a phrase');
+            await press('Show an example');
+            await listen(scope.locator('.phrase-model'),picturePhrase(lang,picture).line,'Listen slowly');
+            const word=scope.locator('.phrase-text [data-pronounce]').last();
+            await word.click();
+            await listen(page.getByRole('dialog'),await word.getAttribute('data-pronounce'));
+            await page.keyboard.press('Escape');
+            await press('Next');
+        }
+        expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
+        expect(await page.pageErrors()).toEqual([]);
+    });
+}
+
 test('choose targeted practice offline and keep a one-level round separate',async({page,context})=>{
     const p=await seedMix(page,'fr',{position:0});
     await install(page);
@@ -393,7 +419,7 @@ test('choose targeted practice offline and keep a one-level round separate',asyn
     expect(await page.pageErrors()).toEqual([]);
 });
 
-test('use the sticker book with only the starter download, including individual sounds and words',async({page,context})=>{
+test('use the sticker book and verify picture phrases and word sounds in the starter download',async({page,context})=>{
     await install(page);
     await context.setOffline(true);
     await page.goto('/stickers');
@@ -402,7 +428,7 @@ test('use the sticker book with only the starter download, including individual 
         const root=cwd();
         const index=JSON.parse(await readFile(root+'/src/learning/data/'+lang+'-speech.json','utf8'));
         const needed=new Set();
-        for(const sentence of stickerLines(lang)) {
+        for(const sentence of [...stickerLines(lang),...pictureLines(lang)]) {
             const line=sentence.toLowerCase();
             needed.add(line);
             for(const {word,next,phrase} of phraseTokens(line)) {

@@ -7,7 +7,7 @@ import { GRAMMAR_DRILLS, grammarExamples } from '../src/data/grammar.js';
 import { sentences } from '../src/systems/ExerciseGenerator.js';
 import { french } from '../src/learning/data/fr.js';
 import { playPartnerPage, playStickerBook } from '../e2e/stickers.js';
-import { askForWater } from '../e2e/first-requests.js';
+import { askForWater, useLaterSample } from '../e2e/first-requests.js';
 import { enlargeText, findBird } from '../e2e/reading.js';
 
 const repository = 'RileyTheRiler/French-Game';
@@ -368,21 +368,9 @@ async function tryGrowingUp(page) {
     await page.reload();
     await page.getByRole('link',{name:'Growth journal',exact:true}).click();
     const journal=page.locator('.kite-journal');
-    const chart=journal.locator('.kite-reports');
-    await journal.locator('.kite-about summary').click();
-    await click('Reports for apple');
-    await chart.getByText('44 of 89',{exact:true}).waitFor();
-    await chart.getByText('1 of 89',{exact:true}).waitFor();
-    const apple=await recordingCheck(page,'es');
-    await apple(chart,'la manzana');
+    await useLaterSample(page,'es',await recordingCheck(page,'es'));
     await page.getByLabel('Learning language').selectOption('fr');
-    await journal.locator('.ll-kicker').filter({hasText:'French'}).waitFor();
-    await journal.locator('.kite-about summary').click();
-    await click('Reports for book');
-    await chart.getByText('56 of 99',{exact:true}).waitFor();
-    await chart.getByText('22 of 99',{exact:true}).waitFor();
-    const book=await recordingCheck(page,'fr');
-    await book(chart,'le livre');
+    await useLaterSample(page,'fr',await recordingCheck(page,'fr'));
     await page.getByLabel('Learning language').selectOption('es');
     await journal.locator('.ll-kicker').filter({hasText:'Spanish'}).waitFor();
     await page.getByRole('link',{name:'Play in the park'}).click();
@@ -661,7 +649,7 @@ async function checkGame(baseURL) {
             await findBird(practise,lang,control=>control.click(),await recordingCheck(practise,lang));
         }
         assert.deepEqual(errors, []);
-        const checks = 'French and Spanish practice, gradual growth, caregiver reports, park moves, Lina’s picnic, both sticker pages, two-player handoffs, world travel, story choices, large-text word navigation and letter groups, ' +
+        const checks = 'French and Spanish practice, gradual growth, caregiver reports, later word counts and recorded picture phrases, park moves, Lina’s picnic, both sticker pages, two-player handoffs, world travel, story choices, large-text word navigation and letter groups, ' +
             'audio including exact recordings for French glides, liaison, verb endings, Spanish vowels and final y, the picnic, accepted vocabulary variants and story wordings, draft revision, messages, relay, ' +
             'grammar, workplace tasks, practice by activity, progress, the evidence guide and the original French collection';
         console.log('Verified '+checks+' on '+baseURL);

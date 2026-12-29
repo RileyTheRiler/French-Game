@@ -40,3 +40,23 @@ export async function askForWater(page) {
     await click(page,'Next turn');
     await write(page,'Yo quiero agua');
 }
+
+// The current and installed releases should use the same two examples,
+// including the word recordings and counts from the second checklist.
+export async function useLaterSample(page,lang,listen) {
+    const journal=page.locator('.kite-journal');
+    const chart=journal.locator('.kite-reports');
+    const word=lang==='fr'?'book':'apple';
+    const counts=lang==='fr'?['56 of 99','22 of 99','134 of 193']:['44 of 89','1 of 89','84 of 126'];
+    await journal.locator('.ll-kicker').filter({hasText:lang==='fr'?'French':'Spanish'}).waitFor();
+    await journal.locator('.kite-about summary').click();
+    await click(chart,'Reports for '+word);
+    await chart.getByText(counts[0],{exact:true}).waitFor();
+    await chart.getByText(counts[1],{exact:true}).waitFor();
+    await listen(chart,lang==='fr'?'le livre':'la manzana');
+    await click(chart,'18 to 30 months');
+    await chart.locator('.kite-later').getByText(counts[2],{exact:true}).waitFor();
+    await click(chart,'Try a phrase');
+    await click(chart,'Show an example');
+    await listen(chart.locator('.phrase-model'),lang==='fr'?'Le livre est sur la table.':'¿Quieres una manzana?');
+}

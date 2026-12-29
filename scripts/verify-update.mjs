@@ -6,6 +6,7 @@ import { createServer } from 'node:http';
 import { extname, join, resolve } from 'node:path';
 import { argv, env } from 'node:process';
 import { chromium, expect } from '@playwright/test';
+import { useLaterSample } from '../e2e/first-requests.js';
 import { playPartnerPage } from '../e2e/stickers.js';
 import { recordingCheck } from './recording-check.mjs';
 
@@ -150,6 +151,13 @@ async function check(context,switchSite,entry,packs) {
         await playPartnerPage(page,lang,await recordingCheck(page,lang));
         assert.deepEqual(await profiles(page),saved);
     }
+    await page.goto('/grow');
+    for(const {lang} of tasks) {
+        await language(page,lang);
+        await useLaterSample(page,lang,await recordingCheck(page,lang));
+        assert.deepEqual(await profiles(page),saved);
+    }
+    console.log('Both picture phrases and later word samples worked offline after the update.');
     let records=saved;
     for(const task of tasks) records=await resume(page,task,records);
     assert.equal(await page.evaluate(()=>navigator.onLine),false);

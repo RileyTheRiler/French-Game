@@ -918,3 +918,40 @@ test('large text keeps the choice and the listening control together in a conver
         await fits(page);
     }
 });
+
+test('use a picture phrase, then read the later reports without gaining a second match',async({page})=>{
+    await page.setViewportSize({width:320,height:730});
+    await page.goto('/');
+    const nursery=page.locator('.ll-nursery');
+    await expect(button(nursery,'Try a phrase')).toHaveCount(0);
+    await press(button(nursery,'ball'));
+    const record=()=>page.evaluate(()=>localStorage.getItem('lingolift.v1.fr'));
+    const saved=await record();
+    expect(saved).toBeTruthy();
+    await press(button(nursery,'Try a phrase'));
+    await press(button(nursery,'Show an example'));
+    await expect(nursery.locator('.phrase-text')).toHaveText('Il est où, mon ballon ?');
+    await press(nursery.locator('[data-pronounce="ballon"]').last());
+    await expect(page.locator('.sound-heading strong')).toHaveText('ballon');
+    await press(button(page.getByRole('dialog'),'Close pronunciation'));
+    await press(button(nursery,'Next'));
+    await expect(nursery.locator('.picture-phrase')).toHaveCount(0);
+    await page.goto('/grow');
+    await enlargeText(page);
+    await press(page.locator('.kite-about summary'));
+    const chart=page.locator('.kite-reports');
+    await press(button(chart,'18 to 30 months'));
+    await expect(chart.locator('.kite-later dd')).toHaveText(['26 of 64','162 of 193','77 of 82']);
+    await fits(page);
+    expect(await record()).toBe(saved);
+    await page.getByLabel('Learning language').selectOption('es');
+    await press(page.locator('.kite-about summary'));
+    await expect(button(chart,'18 to 30 months')).toHaveAttribute('aria-expanded','false');
+    await press(button(chart,'18 to 30 months'));
+    await expect(chart.locator('.kite-later dd')).toHaveText(['43 of 75','100 of 126','224 of 297']);
+    await press(button(chart,'Try a phrase'));
+    await press(button(chart,'Show an example'));
+    await expect(chart.locator('.phrase-text')).toHaveText('¿Dónde está mi pelota?');
+    await fits(page);
+    expect(await record()).toBe(saved);
+});
