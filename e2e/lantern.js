@@ -1,3 +1,4 @@
+import { hearNumber } from './number-sounds.js';
 import { expect } from '@playwright/test';
 import { deal, examples, labels, question } from '../src/learning/lantern/plans.js';
 
@@ -87,6 +88,18 @@ export async function lantern(page,lang,{
         } else await listen?.(panel,word);
         await press(panel.getByRole('button',{name:'Close pronunciation'}));
         await expect(panel).toBeHidden();
+        if(lang==='fr' && card.id==='B'){
+            await press(game.locator('[data-pronounce="six"]'));
+            await expect(panel.locator('.sound-heading .ipa')).toHaveText(i?'/sis/':'/siz/');
+            await expect(panel.locator('.pair .ipa').last()).toHaveText(i?'/s/':'/z/');
+            if(!i) {
+                await listen?.(panel,'six heures');
+                await listen?.(panel,'six','Word alone');
+            } else await listen?.(panel,'six');
+            await hearNumber(panel,'six',{press,listen,check:()=>check?.(page)});
+            await press(panel.getByRole('button',{name:'Close pronunciation'}));
+            await expect(panel).toBeHidden();
+        }
         await check?.(page);
         await act(i?'Cover model':'Try the other order');
         await expect(game.locator('.ln-words')).toHaveCount(0);

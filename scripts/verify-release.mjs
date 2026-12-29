@@ -7,6 +7,7 @@ import { previewGrowth } from '../e2e/preview-growth.js';
 import { predict } from '../e2e/prediction.js';
 import { changeLine } from '../e2e/syntax.js';
 import { sayChange } from '../e2e/corrections.js';
+import { compareNumbers } from '../e2e/number-sounds.js';
 import { lantern } from '../e2e/lantern.js';
 import { exchange } from '../e2e/exchange.js';
 import { returnKite } from '../e2e/return-kite.js';
@@ -157,6 +158,7 @@ async function checkFrenchEndings(page) {
     await page.goto('/sounds');
     const listen=await recordingCheck(page,'fr');
     await compareX(page,'fr',listen);
+    await compareNumbers(page,{listen});
     await predict(page,'fr',{listen});
     await pickOrder(page,'fr',listen);
     await firstStop(page,'fr',listen);

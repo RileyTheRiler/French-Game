@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { recordingCheck } from '../scripts/recording-check.mjs';
 import { patternSets } from '../src/pronunciation/spellingPatterns';
+import { compareNumbers } from './number-sounds';
 import { compareX } from './compare-x';
 import { start, audit } from './recordedExamples';
 import { enlargeText } from './reading';
@@ -89,3 +90,21 @@ for (const lang of ['fr','es']) {
         await expect(page.locator('.ll-spelling-prompt button')).toBeFocused();
     });
 }
+
+test('compare the x in six and dix under keyboard control and hear every example',async({page})=>{
+    test.setTimeout(60_000);
+    await page.setViewportSize({width:330,height:680});
+    await start(page,'fr','/sounds','.ll-lookup');
+    await enlargeText(page,'.ll-lookup');
+    const before=await profile(page);
+    await compareNumbers(page,{
+        press:b=>b.press('Enter'),
+        listen:await recordingCheck(page,'fr'),
+        check:()=>audit(page)
+    });
+    expect(await profile(page)).toEqual(before);
+    await expect(page.locator('.ll-lookup .sound-pattern summary')).toHaveText('Compare x across words');
+    await page.locator('.ll-lookup .pair').first().press('Enter');
+    await expect(page.locator('.sound-number')).toHaveCount(0);
+    expect(await page.pageErrors()).toEqual([]);
+});

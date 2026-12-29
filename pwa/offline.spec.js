@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { previewGrowth } from '../e2e/preview-growth';
 import { changeLine } from '../e2e/syntax.js';
+import { compareNumbers } from '../e2e/number-sounds.js';
 import { lantern } from '../e2e/lantern.js';
 import { exchange } from '../e2e/exchange';
 import { returnKite } from '../e2e/return-kite';
@@ -604,6 +605,7 @@ test('compare four French and two Spanish readings of x after installing only th
     for (const lang of ['fr','es']) {
         await page.getByLabel('Learning language').selectOption(lang);
         await compareX(page,lang,await recordingCheck(page,lang));
+        if(lang==='fr') await compareNumbers(page,{listen:await recordingCheck(page,lang)});
         await predict(page,lang,{listen:await recordingCheck(page,lang),all:true});
     }
     expect(await page.evaluate(()=>navigator.onLine)).toBe(false);

@@ -20,6 +20,7 @@ import { pickOrder } from '../e2e/order.js';
 import { previewGrowth } from '../e2e/preview-growth.js';
 import { predict } from '../e2e/prediction.js';
 import { changeLine } from '../e2e/syntax.js';
+import { compareNumbers } from '../e2e/number-sounds.js';
 import { lantern } from '../e2e/lantern.js';
 import { exchange } from '../e2e/exchange.js';
 import { returnKite } from '../e2e/return-kite.js';
@@ -228,6 +229,7 @@ async function check(context,switchSite,entry,packs) {
     console.log('Both market orders played the expected recordings offline.');
     await language(page,'fr');
     await useFrenchList(page.locator('.ll-lookup'));
+    await compareNumbers(page,{listen:await recordingCheck(page,'fr')});
     for (const {lang} of tasks) {
         await language(page,lang);
         await predict(page,lang,{listen:await recordingCheck(page,lang)});
