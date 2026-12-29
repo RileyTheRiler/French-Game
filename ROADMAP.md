@@ -6,6 +6,7 @@
 - [x] P1 · Build the in-person game around a single phone. Include speech models, a written alternative and a way to hide a private drawing before changing hands.
 - [x] P1 · Test both roles and languages by touch, keyboard and offline. Check how replay handles both language profiles.
 - [x] P1 · Create two fresh picture tasks for people who want to try giving directions to a new partner. Keep the answers off the listener’s sheet.
+- [x] P1 · Make a repeatable upgrade check against an earlier installed version. Preserve both profiles and their scheduled corrections, check the new entry file and verify downloaded speech and unfinished plans offline.
 - [ ] P2 · With consent, compare what listeners did on hearing the first direction and after any clarification. Check whether either partner gives away a cue unintentionally.
 
 ## Spoken forms · 29 December

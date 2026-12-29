@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
-import { appendFile, readFile } from 'node:fs/promises';
-import { createHash } from 'node:crypto';
+import { appendFile } from 'node:fs/promises';
+import { recordingCheck } from './recording-check.mjs';
 import { setTimeout as wait } from 'node:timers/promises';
 import { chromium } from '@playwright/test';
 import { GRAMMAR_DRILLS, grammarExamples } from '../src/data/grammar.js';
@@ -49,7 +49,9 @@ async function deploymentURL() {
 const canonical = 'https://french-game-beryl.vercel.app';
 
 async function publicURL() {
-    const address = production ? canonical : 'http://localhost:4173';
+    const port = Number(process.argv.find(arg=>arg.startsWith('--port='))?.slice(7) ?? 4173);
+    assert(Number.isInteger(port) && port>0 && port<=65535,'Specify a local port between 1 and 65535');
+    const address = production ? canonical : 'http://localhost:'+port;
     const response = await fetch(address + '/manifest.webmanifest', {
         redirect: 'manual', signal: AbortSignal.timeout(15000)
     });
@@ -113,34 +115,6 @@ async function playRestaurantModel(page) {
         await page.getByRole('button',{name:remaining.size ? 'Next' : 'See results',exact:true}).click();
     }
     await page.getByRole('heading',{name:'Practice complete'}).waitFor();
-}
-
-async function recordingCheck(page,lang) {
-    // Check exactly which sound arrived, even when both takes would play.
-    await page.evaluate(()=>{
-        // A language switch can keep the same document. Install the recorder once.
-        if (window.heard) {
-            window.heard.length = 0;
-            return;
-        }
-        const play = HTMLMediaElement.prototype.play;
-        window.heard = [];
-        HTMLMediaElement.prototype.play = async function(){
-            const bytes = await (await fetch(this.src)).arrayBuffer();
-            const sum = new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
-            await play.call(this);
-            window.heard.push(Array.from(sum,n=>n.toString(16).padStart(2,'0')).join(''));
-        };
-    });
-    const data = JSON.parse(await readFile(new URL('../src/learning/data/'+lang+'-speech.json',import.meta.url),'utf8'));
-    return async function listen(scope,text,action='Listen') {
-        const [file,start,size] = data.clips[text.toLowerCase()];
-        const pack = await readFile(new URL('../public/speech/'+data.files[file],import.meta.url));
-        const digest = createHash('sha256').update(pack.subarray(start,start+size)).digest('hex');
-        await scope.getByRole('button',{name:action,exact:true}).click();
-        await page.waitForFunction(()=>window.heard.length>0);
-        assert.equal(await page.evaluate(()=>window.heard.shift()),digest,'Unexpected recording for '+text);
-    };
 }
 
 async function checkFrenchEndings(page) {

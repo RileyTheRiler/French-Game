@@ -1,0 +1,192 @@
+// Serve two trusted local production builds on a single, temporary origin.
+// Usage after npm run build: npm run test:upgrade -- ../previous/dist
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { createServer } from 'node:http';
+import { extname, join, resolve } from 'node:path';
+import { argv, env } from 'node:process';
+import { chromium, expect } from '@playwright/test';
+import { playPartnerPage } from '../e2e/stickers.js';
+import { recordingCheck } from './recording-check.mjs';
+
+const contentTypes={
+    '.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript',
+    '.woff2':'font/woff2','.webmanifest':'application/manifest+json','.svg':'image/svg+xml',
+    '.png':'image/png','.mp3':'audio/mpeg','.json':'application/json',
+    '.bin':'application/octet-stream','.txt':'text/plain'
+};
+
+function build(directory) {
+    const files=new Map();
+    function list(folder,prefix) {
+        for(const entry of readdirSync(folder,{withFileTypes:true})) {
+            if(entry.name.startsWith('.')) continue;
+            const file=join(folder,entry.name);
+            const path=prefix+'/'+entry.name;
+            if(entry.isDirectory()) list(file,path);
+            if(entry.isFile() && contentTypes[extname(path)]) files.set(path,file);
+        }
+    }
+    list(resolve(directory),'');
+    assert(files.has('/sw.js') && files.has('/index.html'),'Expected an existing LingoLift dist folder');
+    const html=readFileSync(files.get('/index.html'),'utf8');
+    const entry=html.match(/src="(\/assets\/index-[\w-]+\.js)"/)?.[1];
+    assert(files.has(entry),'Missing application bundle in '+directory);
+    return {files,entry};
+}
+
+const tasks=[
+    {lang:'fr',band:'B1',plan:'À la bibliothèque à 16h.',place:'library',reply:'Pas à cinq heures, à quatre heures !'},
+    {lang:'es',band:'B2',plan:'En el mercado a las cinco',place:'market',reply:'En el mercado, no en la biblioteca.'}
+];
+const button=(page,name)=>page.getByRole('button',{name,exact:true});
+const language=(page,lang)=>page.getByLabel('Learning language').selectOption(lang);
+const profiles=page=>page.evaluate(()=>Object.fromEntries(['fr','es'].map(lang=>
+    [lang,localStorage.getItem('lingolift.v1.'+lang)])));
+const phase=(page,name)=>page.locator('.pc-grid[data-phase='+name+']').waitFor();
+async function send(page,text) {
+    await page.locator('#pc-message').fill(text);
+    await page.locator('#pc-message').press('Enter');
+}
+
+async function saveAudio(page) {
+    const saved=page.getByText('Audio saved',{exact:true});
+    const save=page.getByRole('button',{name:/Save audio/});
+    await expect(save.or(saved).first()).toBeVisible({timeout:30_000});
+    if(await save.isVisible()) await save.click();
+    await saved.waitFor({timeout:90_000});
+}
+
+async function learn(page,{lang,plan,place,band}) {
+    // Go through the public controls, so this also catches changes to
+    // how the preceding release really wrote a learner's local records.
+    await page.goto('/practice');
+    await language(page,lang);
+    await button(page,band).click();
+    await page.goto('/practice/fix');
+    await page.locator('#response').fill('x');
+    await button(page,'Check').click();
+    await button(page,'Next').waitFor();
+    await page.goto('/picnic');
+    await phase(page,'ask');
+    const choice=page.locator('.pc-choice .ll-btn').first();
+    await choice.click();
+    await button(page,'Write to Lina').click();
+    await send(page,plan);
+    await phase(page,'confirm');
+    await choice.click();
+    await phase(page,'meet');
+    const data=JSON.parse((await profiles(page))[lang]);
+    assert.deepEqual(data.picnic,{place,settled:false});
+    assert.equal(data.level,band);
+    assert(Object.values(data.records).some(r=>r.level===band && r.latest==='missed' && r.srs.dueDate),
+        'Expected a scheduled correction in '+lang);
+    await page.goto('/sounds');
+    await saveAudio(page);
+}
+
+async function resume(page,{lang,place,reply},before) {
+    const other=lang==='es'?'fr':'es';
+    await page.goto('/picnic');
+    await language(page,lang);
+    await phase(page,'meet');
+    await button(page,'Read Sam’s message').click();
+    await send(page,reply);
+    await phase(page,'done');
+    await page.reload();
+    await phase(page,'done');
+    const after=await profiles(page);
+    assert.deepEqual(JSON.parse(after[lang]),{...JSON.parse(before[lang]),picnic:{place,settled:true}});
+    assert.equal(after[other],before[other]);
+    return after;
+}
+
+async function check(context,switchSite,entry,packs) {
+    const original=await context.newPage();
+    await original.goto('/');
+    await original.evaluate(()=>navigator.serviceWorker.ready.then(()=>true));
+    await original.reload();
+    await original.waitForFunction(()=>navigator.serviceWorker.controller!==null);
+    for(const task of tasks) await learn(original,task);
+    const saved=await profiles(original);
+    assert(saved.fr && saved.es && saved.fr!==saved.es);
+    const prior=await original.evaluate(async()=>{
+        const cache=await caches.open('lingolift-speech-v1');
+        return (await cache.keys()).map(item=>new URL(item.url).pathname);
+    });
+    assert(prior.length>0,'No downloaded audio found before update');
+    switchSite();
+    await original.evaluate(async()=>{await (await navigator.serviceWorker.ready).update();});
+    const page=await context.newPage();
+    // The old controller may still serve a valid page while the new worker
+    // installs. Check the actual entry script before continuing offline.
+    await expect.poll(async()=>{
+        try {
+            await page.goto('/',{waitUntil:'domcontentloaded'});
+            return await page.locator('script[type=module]').first().getAttribute('src');
+        } catch(error) {
+            if(/context was destroyed|interrupted by another navigation/.test(error.message)) return null;
+            throw error;
+        }
+    },{timeout:120_000,intervals:[500,1000,2000]}).toBe(entry);
+    await original.close();
+    await page.getByLabel('Learning language').waitFor({state:'attached'});
+    assert.deepEqual(await profiles(page),saved);
+    await page.goto('/sounds');
+    for(const {lang} of tasks) {
+        await language(page,lang);
+        await saveAudio(page);
+    }
+    const repeated=packs.filter(path=>prior.includes(path));
+    assert.deepEqual(repeated,[],'Unchanged downloaded audio was requested again');
+    console.log('No previously saved speech packs fetched again. New pack requests:',packs.length);
+
+    await context.setOffline(true);
+    const response=await page.goto('/stickers/together');
+    assert(response.fromServiceWorker(),'Expected the installed copy of the new game');
+    assert.equal(await page.locator('script[type=module]').first().getAttribute('src'),entry);
+    for(const {lang} of tasks) {
+        await language(page,lang);
+        await playPartnerPage(page,lang,await recordingCheck(page,lang));
+        assert.deepEqual(await profiles(page),saved);
+    }
+    let records=saved;
+    for(const task of tasks) records=await resume(page,task,records);
+    assert.equal(await page.evaluate(()=>navigator.onLine),false);
+    console.log('Both profiles survived. Private turns played the expected audio and both plans finished offline.');
+}
+
+async function run() {
+    assert(argv[2],'Pass the previous trusted build, e.g. npm run test:upgrade -- ../previous/dist');
+    let site=build(argv[2]);
+    const next=build('dist');
+    assert.notEqual(site.entry,next.entry,'Use two different application builds');
+    const packs=[],errors=[];
+    const server=createServer((req,res)=>{
+        const path=req.url.split('?')[0];
+        const route=req.headers['sec-fetch-mode']==='navigate' && !extname(path);
+        const name=route?'/index.html':path;
+        const file=site.files.get(name);
+        if(!file) return res.writeHead(404).end();
+        if(site===next && path.startsWith('/speech/') && path.endsWith('.bin')) packs.push(path);
+        res.writeHead(200,{'Content-Type':contentTypes[extname(name)],'Cache-Control':'no-store'});
+        res.end(readFileSync(file));
+    });
+    await new Promise((ok,fail)=>server.once('error',fail).listen(0,'127.0.0.1',ok));
+    let browser;
+    try {
+        browser=await chromium.launch({executablePath:env.CHROMIUM_PATH});
+        const context=await browser.newContext({baseURL:'http://127.0.0.1:'+server.address().port,
+            viewport:{width:375,height:812},reducedMotion:'reduce'});
+        context.setDefaultTimeout(45_000);
+        context.on('weberror',failure=>errors.push(failure.error().message));
+        await context.addInitScript(()=>Object.defineProperty(window,'speechSynthesis',{value:undefined}));
+        await check(context,()=>{site=next;},next.entry,packs);
+        assert.deepEqual(errors,[]);
+    } finally {
+        await browser?.close();
+        server.close();
+    }
+}
+
+await run();
