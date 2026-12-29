@@ -8,6 +8,7 @@ import { pictureLines } from '../src/learning/growth/picturePhrases.js';
 import { stickerLines } from '../src/learning/stickers/lines.js';
 import { orderLines } from '../src/learning/data/orders.js';
 import { rehearsalLines } from '../src/learning/data/rehearsal.js';
+import { travelLines } from '../src/learning/data/travel.js';
 import { lookupModels } from '../src/learning/data/patterns.js';
 import { walkLines } from '../src/learning/data/soundWalks.js';
 import { analyzeWord } from '../src/pronunciation/analyze.js';
@@ -73,7 +74,7 @@ export function starterSpeech() {
                 // Walks use words from several units. Keep the optional
                 // speaker and only the connected readings the panel plays.
                 const examples=new Set(soundExamples[lang].map(s=>s.toLowerCase()));
-                for (const line of [...walkLines(lang), ...orderLines(lang), ...rehearsalLines(lang), ...lookupModels[lang]]) {
+                for (const line of [...walkLines(lang), ...orderLines(lang), ...rehearsalLines(lang), ...travelLines(lang), ...lookupModels[lang]]) {
                     examples.add(line.toLowerCase());
                     for (const {word,next,phrase} of phraseTokens(line.toLowerCase())) {
                         examples.add(word);

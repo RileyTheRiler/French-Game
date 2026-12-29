@@ -168,6 +168,10 @@ def french_reading(text, phonemes):
     if text.lower() in FR_SINGLE:
         return list(FR_SINGLE[text.lower()])
     value = "".join(phonemes)
+    # Each travel note contains two sentences. Keep the initials clear
+    # in either order, with the original question and statement pauses.
+    if "VTT" in text and "TGV" in text:
+        value = value.replace("vˌetˌetˈe", "vˈe tˈe tˈe").replace("tˌeʒˌevˈe", "tˈe ʒˈe vˈe")
     for source, target in GRAMMAR_READINGS.get(text.lower(), ()):
         value = value.replace(source, target)
     for source, target in FR_SOUNDS.items():

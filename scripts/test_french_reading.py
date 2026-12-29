@@ -9,6 +9,14 @@ def render(text, source):
 
 
 class FrenchReading(unittest.TestCase):
+    def test_travel_guest_can_ask_first_or_last(self):
+        for text in [
+            "J’ai déjà mon VTT. Tu peux me réserver un billet de TGV ?",
+            "Tu peux me réserver un billet de TGV ? J’ai déjà mon VTT.",
+        ]:
+            self.assertEqual(render(text, "mɔ̃ vˌetˌetˈe."), "mɔ̃ vˈe tˈe tˈe.")
+            self.assertEqual(render(text, "də- tˌeʒˌevˈe?"), "də- tˈe ʒˈe vˈe?")
+
     def test_comparison_words_in_isolation(self):
         self.assertEqual(render("parking", "pˈɑːkɪŋ"), "paʁkˈiŋ")
         self.assertEqual(render("SVP", "silvuːplˈɛ"), "ˈɛs vˈe pˈe.")

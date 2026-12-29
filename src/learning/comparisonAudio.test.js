@@ -8,6 +8,7 @@ import { analyzeWord } from '../pronunciation/analyze';
 import { contrastClip } from './data/contrasts';
 import { orderLines } from './data/orders.js';
 import { rehearsalLines } from './data/rehearsal.js';
+import { travelLines } from './data/travel.js';
 import { lookupModels } from './data/patterns.js';
 import { walkLines } from './data/soundWalks';
 import { soundExamples } from './data/patterns';
@@ -44,7 +45,7 @@ afterEach(()=>vi.unstubAllGlobals());
 function needed(lang) {
     const speech = new Set(soundExamples[lang].map(s=>s.toLowerCase()));
     const contrasts = new Set(lang==='fr' ? ['tu','du','sur','ton','sous'] : ['la palabra es una.']);
-    for (const line of [...walkLines(lang), ...orderLines(lang), ...rehearsalLines(lang), ...lookupModels[lang]]) {
+    for (const line of [...walkLines(lang), ...orderLines(lang), ...rehearsalLines(lang), ...travelLines(lang), ...lookupModels[lang]]) {
         speech.add(line.toLowerCase());
         for (const {word,next,phrase} of phraseTokens(line.toLowerCase())) {
             speech.add(word);
