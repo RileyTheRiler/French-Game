@@ -57,6 +57,12 @@ The game uses seven neighbourhood stages, with more frequent changes during earl
 | Adult | Coordinate travel and deliveries | Represent concerns and settle conditions |
 | Mentor | Return to the community | Read between the lines, adapt a metaphor and guide someone new |
 
+### A look at the whole life
+
+From **Growing up**, choose **Preview all ages**. A baby hears *¿Ves la pelota?* Later, the character can say *Quiero la pelota.* When the ball rolls away the question becomes *¿Dónde está mi pelota?* The picture, movement and person speaking change together. The same comparison works in French. Cover the words and try a message for the new situation before listening. Inspect a word to see why it sounds the way it does.
+
+The player can compare any two of 21 moments, including a future tram ride and a mentor’s invitation, without completing a scene. **Why this age?** explains [what was observed and what the writer chose](GROWTH.md#why-this-age). The app does not affect a player’s starting check, practice record or travel permissions when they look ahead.
+
 ### How the next area opens
 
 After the playroom, complete the local scenes in order and handle two situations at the neighbourhood’s practice band. A typical situation requires four different independently answered tasks, including a conversational or story response and at least one construction or recall task. At the final stage the goal is four situations. Optional help stays available. A guided story turn can advance the plot while a guided practice answer still needs an independent attempt for the local goal.

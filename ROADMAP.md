@@ -1,5 +1,14 @@
 # Prioritized backlog
 
+## Preview all ages · 29 December
+
+- [x] P0 · Make the change in movement, independence and language visible from the start. Keep practice, story progress and both profiles independent of any preview.
+- [x] P0 · Let the player hear a line, cover the words before changing scenes and inspect any word. Distinguish who speaks in the first three examples.
+- [x] P1 · Give the source, relevant sample and limit of early observations. Explain later responsibilities as choices in the story.
+- [ ] P1 · Have someone try the ball sequence. Ask them to make a new request for a book without the model. Repeat later with a different item. Note whether the listener brought the item or told them where to find it.
+- [ ] P1 · Ask players what they thought their character’s age meant. If anyone thinks it is a measured age or a limit on their language, revise the wording and repeat the check.
+- [ ] P2 · Compare movement with reduced motion and keyboard access on a physical phone. Ask a fluent speaker in each language to review the route from request to question.
+
 ## The missing kite · 29 December
 
 - [x] P0 · Follow both picnic endings into a second encounter. Give someone who arrives directly an opening that stands on its own.

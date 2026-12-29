@@ -8,6 +8,8 @@ Read [the game concept](docs/CONCEPT.md) for a walk through the first day, the c
 
 ## Start playing
 
+- **[Preview all ages](https://french-game-beryl.vercel.app/)** under **Growing up**. Hear what the family says to a baby and how the character later asks for a toy, makes plans and gives a younger friend a turn. Move through all 21 moments, cover the words or tap one to see its sounds. [Why these ages?](docs/GROWTH.md#why-this-age)
+
 - **[The missing kite](https://french-game-beryl.vercel.app/picnic/kite)** follows Lina’s picnic. Agree on a meeting with Sam. Listen for the one detail that changes and pass the whole arrangement to Lina. Try [a different errand with a partner](docs/KITE.md) later.
 
 - **[Hide and seek](https://french-game-beryl.vercel.app/garden)** takes you to the bakery garden. Ask where Mum put a toy, find it and hide another one for Lina. She goes to the place you name. You can help her try again. Point, choose a phrase or write your own short direction. Try [a different hiding place with a partner](docs/GARDEN.md).

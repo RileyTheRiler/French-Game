@@ -623,3 +623,13 @@ The friend who changed the plan can leave out an unchanged detail. A second frie
 Use the existing picnic interpreter with a separate venue list for this encounter. Keep a correctly understood time or place when the player supplies a replacement for the other. Unrecognised language keeps the draft available. Confirm the calendar before acting on it. A narrow interpreter can miss an appropriate sentence. Offer examples and a new try without judging the learner.
 
 Release the new French and Spanish voices in separate files and build one more starter pack. Preserve all five installed comparison files. The [review forms](docs/KITE.md) keep the first and second message in order but separate hearings of isolated sounds from the follow-up story.
+
+## A look ahead without a placement decision
+
+The character can be an infant while the player is able to discuss a railway timetable. Show a sample of every stage from the first visit. Give the family the first three lines. Later, give the character a reason to speak and someone to address. Use the same ball first as an object to recognise, then as something to ask for, then as something to find. The recurring object gives players a way to compare the messages. The model, audio, movement and word inspector use existing course material.
+
+Use the current fraction of the character’s growth when the preview reaches the present. Keep the selected moment and whether the words are hidden in the component. Previewing a formal request cannot unlock a trip or satisfy a practice target. Keep previously visited scenes available separately.
+
+[The age notes](docs/GROWTH.md#why-this-age) use aggregate Wordbank data for a specific word or pair when it fits the situation. Where the data does not address a construction or an age, explain why the writer chose the scene. A mention on a form cannot establish a grammar milestone. Keep the counts out of the learner model. A word missing from an inventory has no sample there.
+
+Give the movement and note different React keys so that each remounts once when the player changes moments. Retain the main slider, the cover preference and the button used. A changing title can displace the focused control when text is enlarged, so bring that control into view after the change.

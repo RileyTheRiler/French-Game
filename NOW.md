@@ -2,6 +2,8 @@
 
 [Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
 
+[Watch the character grow](https://french-game-beryl.vercel.app). Under **Growing up**, choose **Preview all ages**. Move the slider from the first toy to the last kite. At the ball, listen to the family’s question. Later, ask for the ball and then ask where it went. Choose **Hide the words** before moving on. Can you say the next message from the situation alone? **Why this age?** shows how we chose the scene. **Back to now** returns to the current moment.
+
 [Find your red kite](https://french-game-beryl.vercel.app/picnic/kite). First, make a plan with Sam. Listen to his update and send Lina both details. What happens if you give her the original time and place? Choose **Try another change** to hear the other kind of update. To find out how Sam found the kite, start at [the picnic](https://french-game-beryl.vercel.app/picnic) and answer his follow-up.
 
 [Play hide and seek](https://french-game-beryl.vercel.app/garden). Help Mum find a toy by the bakery. Can you find it after she moves it? Take a different toy and tell Lina where it is. If she looks in the wrong place, try a clearer message. Open **Why point before asking?** and choose **Mum** to see how often the words for “Mum” and “where” appear on the same checklist.

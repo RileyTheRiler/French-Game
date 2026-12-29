@@ -450,3 +450,10 @@
 - The picnic has a second chapter. Where you ate changes how Sam finds the red kite. You can also start at [the message](https://french-game-beryl.vercel.app/picnic/kite) and play both variations without a picnic.
 - Tell Sam where to meet and when. He changes one detail. Send the new plan to Lina, compare the two calendars and correct a misunderstanding. Inspect the spelling on the shop signs or in the messages.
 - Added offline recordings and [listening tasks](docs/KITE.md) in French and Spanish. The phone view keeps the detail Sam understood in focus after a short answer.
+
+## 29 December 2026 · Preview all ages
+
+- On the home screen, preview 21 moments from reaching for a toy to helping a new kite maker. A slider and two buttons let you compare nearby moments or return to the present.
+- Ask for the same ball and later ask where it went. Cover the words, watch the movement and try a line from memory, then hear it and inspect the spelling. Keep the preview available offline in both languages.
+- Give the source and limits behind the early examples in **Why this age?**. Explain how changing responsibilities shaped later scenes. The first neighbourhood now reads **Early years** because it spans the toddler and preschool chapters.
+- Keep keyboard focus above the phone bar at large text sizes. Replace the action and its explanatory note together on every move.
