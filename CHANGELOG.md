@@ -370,3 +370,10 @@
 - Hover over a spelling group or focus it to preview the sound. Click, tap or press Enter to keep that group selected while moving to a comparison. Select another group to change it or select the same one again to clear.
 - A longer pronunciation note can scroll inside the panel without moving the letters under the pointer. Each comparison button announces the whole word even when it highlights a few letters.
 - After installation, hear every comparison word even without a system voice or a full language download. Try **R** in *Regarde* or **M** in *Mira*. The starter audio includes a second voice for six words from the opening activities.
+
+## 29 December 2026 · One spelling, several sounds
+
+- Select **x** in *taxi* or *México*. Choose **Compare x across words** and play each example. The new panel covers eight French and five Spanish spellings. It opens within the word panel and makes room for the last example on a phone.
+- The letter tiles can now compare groups that carry several sounds, such as **oin** in *point*. Searching for *españa* or *méxico* no longer suggests the same word with different capitals. The reading for *soleil* puts the vowel in the recording first and keeps the other reading visible.
+- Try [Sound walks](https://french-game-beryl.vercel.app/sounds/walk). Help Lina find a ball, plan a boat trip, get to a party or describe missing luggage. There are 26 short exchanges and four final messages. **Sound key** lets you check a different pattern without giving up your turn.
+- The four walks include recordings, spelling help and a change of plan to try aloud. All work after installation. The game leaves your level and learning profile unchanged. [Try a new message with a listener](docs/SOUND_WALKS.md#try-a-new-message).

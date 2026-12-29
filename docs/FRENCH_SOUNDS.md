@@ -94,3 +94,9 @@ node scripts/check-french-glides.mjs "$reference/pylexique/Lexique383/Lexique383
 | Lexique383.txt | `fe2cb931f774d4c44abb92fa785a8425b74f668373012ad22e3980fb1bfea0de` |
 
 For the Spanish comparison, see [Checking Spanish word stress](SPEECH.md#checking-spanish-word-stress). For what practice results can tell a learner, see [Learning evidence](LEARNING_EVIDENCE.md).
+
+## The sun on the river
+
+*Le soleil brille.* In the river walk, the **e** of *soleil* is /ɛ/. When checking this example we found a separate difference on the first vowel. Lexique 3.83 gives /solɛj/ for *soleil* and *soleils*. The primary voice takes /o/ there in *soleil* and in the line. The guide now puts /solɛj/ first for both spellings. It keeps /sɔlɛj/ from IPA Dict visible as an alternative. Neither reading changes the final /j/.
+
+With the new walk lines included, the comparison still covers 3,739 isolated forms. It returned 2,838 exact matches, 362 differences in the vowel group, 15 other differences and 524 without a usable entry. The plural has a guide reading but does not add a separate recorded key here. This compares the displayed transcription to a written source. The voice input and the sound a listener perceives can differ.

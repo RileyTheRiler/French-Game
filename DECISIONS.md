@@ -487,3 +487,21 @@ After installing the game, a player could listen to the whole picture phrase, in
 Use the same recorded clips. Reuse the 18 examples that are already in the starter files. Put 202 more words and six extra voice samples in one small binary file with an index. This adds two requests during installation. The existing slice names contain a digest of the original pack as well as the offset and length. Reusing them ensures a changed recording cannot accidentally match an old entry. A missing index or partial pack still allows a saved language download to play. Keep all remaining full-course and alternate voice downloads optional.
 
 The offline test controls the device speech fallback and confirms the actual bytes heard. The public check verifies the hosted files separately, since that browser uses the public site without a worker.
+
+## 2026-12-29 · Let the reader compare in both directions
+
+The same sound can have different spellings. A single spelling can also change with context. Keep **Same sound** for the first question. Use **Compare x across words** and the other 12 spelling sets for the second. Keep the full group together, including /k/ and /s/ for a single x. Match a silent group by its letters. Normalise case and Unicode only for selection, so accents, proper names and displayed recordings stay intact.
+
+Read every example with the same analyser used by the inspector. Do not force examples where there is no good match. Skip a liaison tile when the model would omit the next word. The group buttons play the whole recording. Timing boundaries for isolated phonemes would need a separate alignment and listening review.
+
+## 2026-12-29 · A sound walk ends with a message
+
+A listener might need a time, a place, a quantity or a description. Give the player that detail during the walk and a reason to recall it. Keep the meaning, phrase model, reply choices and earlier clue available on request. Change the problem after the reply, so the other choice can become a useful answer. The extra turn addresses the risk of treating a valid sentence as universally wrong.
+
+Use every spelling with a different clue and a different answer in the second story. Reuse the selected sound key and word panel, including the letters that work together. Learners can see the answer, listen to every choice or guess. A click cannot establish what someone heard or said. Exclude the entire walk from placement, error history, review scheduling and avatar growth. Keep the current stop for each story in the mounted activity. A language change starts the other language with fresh turns.
+
+### Audio through a version change
+
+The four walks use clips spread across the course. Include just those lines, model words, alternates and the links needed by the inspector in the starter download. The combined comparison pack and index cost about 1.17 MB across two requests. Reuse installed clips wherever possible. The question about the next train already uses the first Spanish listening pack.
+
+Start appended clips at a new pack boundary when rebuilding against an existing manifest. This leaves the last old file intact. Two new packs, totalling 183,636 bytes, hold the 35 new primary clips. An unchanged earlier recording should cost no additional download in the full-language collection. Test that separately from the shared starter file.

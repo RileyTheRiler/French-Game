@@ -2,6 +2,12 @@
 
 [Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
 
+[Take a sound walk](https://french-game-beryl.vercel.app/sounds/walk). In French, help Lina find her ball. Does **ll** in *ballon* sound like *ville* or *fille*? In Spanish, meet Lina by the river. Compare **x** in *Oaxaca*, *México* and *conexión*. The speaker plays the word. Tap the spelling to see all its sounds. **Match** chooses your answer. Open **Sound key** to try a different spelling, then return to the same turn.
+
+Say your own line before opening **Show a phrase**. At the end of the walk, try answering the message before you see the replies. Change the plan after you send it. What happens to your answer? There are [two different walks per language](docs/SOUND_WALKS.md). Language changes start a new walk. The story menu inside a walk remembers the current stop until you leave. Neither matching letters nor hearing a model changes your level.
+
+On [Letters & sounds](https://french-game-beryl.vercel.app/sounds), open *taxi* or *México*. Tap **x** and open **Compare x across words**. In French, play *dix* and *deux*. Then listen for **x** in *dix heures*. The numbers can change in a phrase.
+
 [Find the ball](https://french-game-beryl.vercel.app/). Choose **Try a phrase** just below the feedback. Ask where your ball is before you show the example. In French, listen for *mon ballon*. In Spanish, listen for *mi pelota*. Tap a word to see how its letters fit the sounds. **Next** still takes you to another picture. The phrase is optional.
 
 In the [Growth journal](https://french-game-beryl.vercel.app/grow), open **What do the ages mean?** and choose the glass of water. **18 to 30 months** shows three separate sets of reports and what caregivers marked on a grammar checklist at 24 months. In French, compare *l’eau* in the picture label with *eau* by itself below. Both have their own recordings. The counts describe groups of children. Your character follows a story and your own practice results stay separate.

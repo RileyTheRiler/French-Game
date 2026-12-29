@@ -1,11 +1,21 @@
 # Prioritized backlog
 
+## Sound walks · 29 December
+
+- [x] P1 · Use every spelling in two situations. Check that the comparison word is different and only one option matches the highlighted sound. Test the reading inside the phrase as well.
+- [x] P1 · Give each walk a message that needs an earlier detail. Let the learner change the answer when the situation changes. Keep speaking, reading a model and choosing a reply separate from placement.
+- [x] P1 · Test each reply with audio on and off, the first two choices above the phone menu, the return from the sound key and punctuation at 200% text size.
+- [x] P1 · Keep existing speech packs intact when adding clips. Check the first walk in both languages from a new installation with no network or system voice.
+- [ ] P2 · Ask a new listener to use the [follow-up prompts](docs/SOUND_WALKS.md#try-a-new-message). Record what the listener understood on the first attempt and after a clarification. Cover both languages and accept regional forms.
+- [ ] P2 · Review the model for *Oaxaca*, the onset of *giro*, the vowel in *devant* and spoken numbers with proficient listeners. Check that a different accent or a shorter vowel never gets called a mistake.
+- [ ] P2 · Observe a reader using the sound key during a walk. Distinguish predictions they make before playback from answers after hearing a model. Test the same interaction with a screen reader.
+
 ## Reading one sound at a time · 29 December
 
 - [x] P1 · Reproduce the change from **R** to silent **e** on a 375-pixel screen and add checks for a stationary pointer, physical keyboard navigation and choosing a comparison word.
 - [x] P1 · Keep the panel steady when an explanation grows. Let the reader hold a letter group while reaching the comparison words. Test selecting another group and returning to previews.
 - [x] P1 · Include the examples offered by the letter tiles in the starter audio. Check playback in both languages without a device voice or full language download. Verify that the files on the public site match the built files during the release check.
-- [ ] P1 · Exclude the selected word when its spelling has a capital letter. Check the comparison coverage of **ti** in *attention*, **x** in *conexión* and other groups with more than one sound.
+- [x] P1 · Exclude the selected word when its spelling has a capital letter. Check the comparison coverage of **ti** in *attention*, **x** in *conexión* and other groups with more than one sound.
 - [ ] P2 · Watch a new player find **oi** and **eau** in *oiseau* or compare the vowels in *mediodía*. Can they reach the examples, tell which group is selected and clear it without coaching? Include keyboard-only users and people who use screen readers.
 
 ## A word to use · 29 December

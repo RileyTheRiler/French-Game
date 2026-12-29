@@ -71,3 +71,9 @@ This draws on a real feature of collaborative tasks. [Madureira & Schlangen (202
 When a second person is available, [Play together](https://french-game-beryl.vercel.app/stickers/together) passes the question to them. Moon looks at a drawing that Sun cannot see. Sun can check a clue before committing to a spot. The game hides the solution after an unsuccessful guess, so Moon still has something useful to say. Sun can also choose to see the picture and move on. The next page reverses the roles.
 
 To try this away from the original garden, [Lost & found](PARTNERS.md) uses the same four objects with new landmarks at a market or station. The listener can preserve an initial interpretation even if the pair later resolve a misunderstanding. One missing detail gives the learner a reason to ask a follow-up question. Whether they can supply the detail to a different person after a delay is a separate question. No learner outcome has been measured yet.
+
+## A clue in the sound of a word
+
+In [Sound walks](SOUND_WALKS.md), a marked spelling leads to a word, then to a line a character could use. At the park, *six* has the same final sound as *dix* when both are spoken alone. The learner can try saying how many people are playing. A friend later asks how many drinks to bring. After two friends leave, the answer changes. Each walk ends with a different situation where the earlier alternative makes sense.
+
+The listener needs the number of people. The spelling task alone cannot establish whether the player learned how to ask or reply. In a follow-up, change both the number and the requested item, put the written choices away and have a new listener set out the drinks. For a comparison, keep the words, time to respond, number of attempts, feedback and voices comparable across linked and independent prompts. Change which version comes first across participants. Record what the listener understood before and after any clarification.
