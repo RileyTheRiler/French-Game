@@ -755,6 +755,22 @@ test('choose a Spanish mix, inspect a reason, switch to French and opt for B1 on
 });
 
 test('use sticker phrases, swap roles and place a sticker by touch or pointer',async({page})=>{
+    await page.addInitScript(()=>{
+        window.events=[];
+        const msg=t=>window.events.push(Math.round(performance.now())+' '+t);
+        for(const kind of ['touchstart','touchend','click']) document.addEventListener(kind,e=>{
+            const b=e.target.closest('button');
+            msg(kind+' '+(b?.getAttribute('aria-label')||b?.textContent?.trim().slice(0,20)||e.target.nodeName));
+        }, true);
+        const play=HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play=function(){
+            msg('play '+this.playbackRate);
+            const result=play.call(this);
+            result.then(()=>msg('started'),error=>msg('failure '+error.message));
+            for (const k of ['canplay','playing','ended','pause','error'])this.addEventListener(k,()=>msg(k+' '+(this.error?.message??'')));
+            return result;
+        };
+    });
     await page.goto('/stickers');
     for(const lang of ['fr','es']) {
         await page.getByLabel('Learning language').selectOption(lang);
@@ -778,7 +794,12 @@ test('use sticker phrases, swap roles and place a sticker by touch or pointer',a
         await press(button(page,'Send'));
         await press(button(page,'Listen slowly'));
         const pins=page.locator('.sb-pin');
-        await expect(pins).toHaveCount(4);
+        try{
+            await expect(pins).toHaveCount(4);
+        }finally{
+            const diagnostic=await page.evaluate(()=>({events:window.events.slice(-17),turn:document.querySelector('.sb-turn')?.innerText.slice(0,260).replaceAll('\n',' '),active:document.activeElement?.id,width:innerWidth,scrollY}));
+            console.log('::notice title=Sticker diagnostics '+lang+'::'+JSON.stringify(diagnostic));
+        }
         await press(button(page,'Read clue'));
         const line=await page.locator('.sb-speech .sb-line').textContent();
         const spot=places.findIndex(p=>direction(lang,next.thing,p).text===line);
