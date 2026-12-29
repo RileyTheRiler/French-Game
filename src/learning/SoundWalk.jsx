@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, Footprints, MailOpen, RotateCcw, Volume2 } from 'lucide-react';
-import { markedReading, spellingPattern } from '../pronunciation/spellingPatterns';
+import { ArrowLeft, ArrowRight, AudioLines, Check, Footprints, MailOpen, RotateCcw, Volume2 } from 'lucide-react';
+import { markedReading, patternSets, spellingPattern } from '../pronunciation/spellingPatterns';
 import { playExample, stopExample } from './courseAudio';
 import { walks } from './data/soundWalks';
 import { shuffle } from './model';
@@ -175,7 +175,49 @@ function Message({story,again,other}) {
     </>;
 }
 
-export default function SoundWalk() {
+// Keep the current clue mounted while the learner checks a different
+// spelling. Opening or covering this guide never changes a choice.
+function SoundKey({initial,close}) {
+    const {lang,language}=useLearner();
+    const [letters,select]=useState(initial);
+    const [covered,cover]=useState(false);
+    const bank=patternSets[lang];
+    const model=markedReading(bank[letters].words[0],lang,letters);
+    const {models,note}=spellingPattern(lang,model);
+    const title=useRef(null);
+    useEffect(()=>{
+        title.current.focus({preventScroll:true});
+        title.current.scrollIntoView({block:'start'});
+    },[]);
+    return <section className="walk-key">
+        <div className="walk-top">
+            <h1 tabIndex={-1} ref={title}>One spelling, several sounds</h1>
+            <button type="button" className="ll-btn" onClick={close}><ArrowLeft size={17}/> Back to the walk</button>
+        </div>
+        <p>Say the marked part of each word. Use the speaker to listen. Select a word to explore all its sounds.</p>
+        <div className="walk-spellings" role="group" aria-label={language.name+' spellings'}>
+            {Object.keys(bank).map(key=><button type="button" key={key} lang={lang} className="ll-btn secondary"
+                aria-pressed={letters===key} onClick={()=>{stopExample();select(key);}}>{key}</button>)}
+        </div>
+        <div className="ll-panel">
+            <div className="walk-top">
+                <h2 aria-live="polite">Listen for <b lang={lang}>{letters}</b></h2>
+                <button type="button" className="ll-link" onClick={()=>cover(!covered)}>
+                    {covered?'Show sound key':'Cover sound key'}
+                </button>
+            </div>
+            <div className="walk-recordings" key={letters}>
+                {models.map(m=><div className="walk-line" key={m.word}>
+                    <Play text={m.word}/><Marked entry={m}/>
+                    {!covered && <span className="walk-reading"><Sound model={m}/></span>}
+                </div>)}
+            </div>
+            <p>{covered?'Try it yourself, then show the sound key to compare.':note}</p>
+        </div>
+    </section>;
+}
+
+export default function SoundWalk({returnLink=true}) {
     const {lang}=useLearner();
     const routes=walks[lang];
     const [index,select]=useState(0);
@@ -183,6 +225,8 @@ export default function SoundWalk() {
     const story=routes[index];
     const pos=positions[index],total=story.steps.length;
     const current=story.steps[pos];
+    const [showKey,openKey]=useState(false);
+    const keyButton=useRef(null);
     const heading=useRef(null);
     const navigating=useRef(false);
     function go(i,step=positions[i]) {
@@ -193,36 +237,50 @@ export default function SoundWalk() {
         select(i);
     }
     useEffect(()=>{
-        if (navigating.current) {
+        if (navigating.current && !showKey) {
             navigating.current=false;
             heading.current.focus({preventScroll:true});
             heading.current.scrollIntoView({block:'start'});
         }
-    },[index,pos]);
+    },[index,pos,showKey]);
+    function closeKey() {
+        stopExample();
+        openKey(false);
+        requestAnimationFrame(()=>{
+            keyButton.current?.focus({preventScroll:true});
+            keyButton.current?.scrollIntoView({block:'start'});
+        });
+    }
     return <div className="walk" data-explicit-words="" aria-label="Sound walk" role="region">
-        <div className="walk-top">
-            <Link className="ll-link" to="/sounds"><ArrowLeft size={17}/> Sounds</Link>
-            <label><span className="sr-only">Story</span>
-                <select value={index} onChange={event=>go(Number(event.target.value))}>
-                    {routes.map(({id,title},i)=><option value={i} key={id}>{title}</option>)}
-                </select>
-            </label>
-        </div>
-        <div className="walk-board ll-panel" data-story={story.id} key={story.id+pos}>
-            <div className="walk-place">
-                <WalkScene story={story.id}/>
-                <div className="ll-kicker"><Footprints size={17}/> {story.place}
-                    <span className="walk-step">{current?'Stop '+(pos+1)+' of '+total:'Final message'}</span>
-                </div>
-                <h1 tabIndex={-1} ref={heading}>{story.title}
-                    <span className="sr-only"> {current?'Stop '+(pos+1)+' of '+total:'Final message'}</span>
-                </h1>
-                <div className="walk-track" aria-hidden="true">
-                    {story.steps.map(([letters],i)=><span key={letters} data-past={i<pos} data-here={i===pos}>{letters}</span>)}
-                </div>
+        {showKey && <SoundKey initial={current?.[0]??'x'} close={closeKey}/>}
+        <div hidden={showKey}>
+            <div className="walk-top">
+                <button className="ll-link" type="button" ref={keyButton} onClick={()=>{stopExample();openKey(true);}}>
+                    <AudioLines size={17}/> Sound key
+                </button>
+                <label><span className="sr-only">Story</span>
+                    <select value={index} onChange={event=>go(Number(event.target.value))}>
+                        {routes.map(({id,title},i)=><option value={i} key={id}>{title}</option>)}
+                    </select>
+                </label>
             </div>
-            {current?<Sign step={current} last={pos===total-1} advance={()=>go(index,pos+1)}/>:
-                <Message story={story} again={()=>go(index,0)} other={()=>go(1-index,0)}/>}
+            <div className="walk-board ll-panel" data-story={story.id} key={story.id+pos}>
+                <div className="walk-place">
+                    <WalkScene story={story.id}/>
+                    <div className="ll-kicker"><Footprints size={17}/> {story.place}
+                        <span className="walk-step">{current?'Stop '+(pos+1)+' of '+total:'Final message'}</span>
+                    </div>
+                    <h1 tabIndex={-1} ref={heading}>{story.title}
+                        <span className="sr-only"> {current?'Stop '+(pos+1)+' of '+total:'Final message'}</span>
+                    </h1>
+                    <div className="walk-track" aria-hidden="true">
+                        {story.steps.map(([letters],i)=><span key={letters} data-past={i<pos} data-here={i===pos}>{letters}</span>)}
+                    </div>
+                </div>
+                {current?<Sign step={current} last={pos===total-1} advance={()=>go(index,pos+1)}/>:
+                    <Message story={story} again={()=>go(index,0)} other={()=>go(1-index,0)}/>}
+            </div>
+            {returnLink && <Link className="ll-link walk-home" to="/sounds"><ArrowLeft size={17}/> Letters &amp; sounds</Link>}
         </div>
         <p className="walk-help">Select a word for its sounds. The speaker plays the whole word or phrase. These walks use synthetic voices. Playing leaves your level and journal unchanged.</p>
     </div>;

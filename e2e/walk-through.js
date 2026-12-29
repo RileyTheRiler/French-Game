@@ -23,6 +23,6 @@ export async function firstStop(page,lang,listen,press=button=>button.click()) {
     else await button('Play '+line).waitFor();
     await press(button('Next stop'));
     await sign.locator('[data-pronounce="'+next+'"]').waitFor();
-    await press(page.locator('.walk-top a'));
+    await press(page.locator('.walk-home'));
     await page.locator('.ll-lookup').waitFor();
 }

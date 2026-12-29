@@ -137,3 +137,29 @@
     .walk-response { padding:12px }
     .walk-model .walk-line { padding-inline:5px }
 }
+
+.walk-top > .ll-link { scroll-margin-top:14px }
+.walk-home { margin-top:14px }
+.walk-key .walk-top { flex-wrap:wrap; gap:10px 16px }
+.walk-key > .walk-top h1 { flex:1 1 15em }
+.walk-key p { max-width:66ch; line-height:1.6 }
+.walk-spellings { display:flex; flex-wrap:wrap; margin:18px 0; gap:8px }
+.walk-spellings button.ll-btn { padding:10px; font-size:1.2rem; flex:1 1 54px }
+.walk-spellings .ll-btn.secondary[aria-pressed=true],
+.walk-spellings .ll-btn.secondary[aria-pressed=true]:hover {
+    color:#fff; background:#155d50; border-color:#155d50;
+    text-decoration:underline; text-underline-offset:.2em;
+}
+.walk-recordings {
+    display:grid; gap:12px; margin-block:18px;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+}
+.walk-recordings .walk-line { background:#f3f6eb; min-width:0; padding:12px; gap:10px }
+.walk-recordings .sound-word {
+    font:680 clamp(1.5rem,3vw,1.85rem)/1.2 Fraunces,Georgia,serif;
+    flex:0 1 auto; min-height:44px;
+}
+.walk-reading { font-weight:750; color:#21564b; font-size:1.15rem; margin-left:auto }
+@media (max-width:780px) {
+    .walk-recordings { grid-template-columns:1fr }
+}

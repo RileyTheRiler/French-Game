@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { start, audit } from './recordedExamples';
 import { enlargeText } from './reading';
+import { patternSets } from '../src/pronunciation/spellingPatterns';
 import { walks } from '../src/learning/data/soundWalks';
 import { recordingCheck } from '../scripts/recording-check.mjs';
 
@@ -146,5 +147,49 @@ for (const [lang,stories] of Object.entries(walks)) {
             await read();
         }
         expect(errors).toEqual([]);
+    });
+}
+
+for(const lang of ['fr','es']) {
+    test(lang+' · explore the sound key without losing the phrase or changing a profile',async({page})=>{
+        test.setTimeout(60000);
+        await page.setViewportSize({width:320,height:720});
+        await start(page,lang,'/sounds/walk','.walk-sign');
+        const record=await beforeAndAfter(page);
+        const listen=await recordingCheck(page,lang);
+        const {id,steps}=walks[lang][0];
+        await button(page,'Match '+matches[id][0]).press('Enter');
+        await page.locator('.walk-model summary').press('Enter');
+        await button(page,'Sound key').press('Enter');
+        const key=page.locator('.walk-key');
+        await expect(key.locator('h1')).toBeFocused();
+        await expect(key.locator('.walk-spellings button[aria-pressed=true]')).toHaveText(steps[0][0]);
+        await expect(page.locator('.walk-board')).toBeHidden();
+        await button(key,'Cover sound key').press('Space');
+        for (const [letters,{words}] of Object.entries(patternSets[lang])) {
+            await button(key,letters).press('Enter');
+            await expect(key.locator('.walk-reading')).toHaveCount(0);
+            await expect(key.locator('.walk-line .sound-word')).toHaveText(words);
+            await button(key,'Show sound key').press('Enter');
+            await expect(key.locator('.walk-reading')).toHaveCount(words.length);
+            await listen(key,words[0],'Play '+words[0]);
+            await button(key,'Cover sound key').press('Enter');
+        }
+        await button(key,'x').press('Enter');
+        await button(key,'Show sound key').press('Enter');
+        const last=patternSets[lang].x.words.at(-1);
+        await button(key,last).press('Enter');
+        const panel=page.getByRole('dialog');
+        await expect(panel.locator('.sound-heading strong')).toHaveText(last);
+        await listen(panel,last);
+        await page.keyboard.press('Escape');
+        await expect(button(key,last)).toBeFocused();
+        await enlargeText(page);
+        await audit(page);
+        await button(key,'Back to the walk').press('Enter');
+        await expect(button(page,'Sound key')).toBeFocused();
+        await expect(page.locator('.walk-model')).toHaveAttribute('open','');
+        await expect(page.locator('.walk-model .walk-quote strong')).toHaveText(steps[0][4]);
+        expect(await beforeAndAfter(page)).toEqual(record);
     });
 }
