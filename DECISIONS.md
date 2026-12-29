@@ -473,3 +473,17 @@ Keep a picture match playable with a single tap. Put the invitation to use a phr
 Show positive production marks and the size of each sample for the same nouns at 18, 24 and 30 months. Preserve the observed bars even if a share decreases. Match inventory items by picture and noun, checking the category of *eau*. Keep the 12-month understanding and production figures together. The second inventory has a different question. The grammar summary has its own sample, language-specific pairs and a separate denominator. No interpolation, age test or CEFR conversion uses these counts.
 
 Reuse the recorded words and full lines. The later French checklist says *eau*. The opening picture uses *l’eau*. A listener needs both. Include every standalone noun, model and linked word needed for this short exchange in the starter download. Leave all earlier speech packs at their existing addresses.
+
+## 2026-12-29 · Keep the letters and the listening example together
+
+A reader may have to cross several letters to reach a spoken comparison. Previously, crossing a letter changed the answer. A resize could also move the next letter under a stationary pointer. On *Regarde* this changed the first example from *bonjour* to *chaise* before the learner could listen.
+
+Use the position of the word and the viewport to place the pronunciation panel. Let extra content scroll within that space. Mouse movement and keyboard focus can preview a group. Selecting it holds the choice, exposes the pressed state and keeps its comparison words available as the reader moves. Selecting the group again clears the choice. A change of word starts fresh. A sound preview or a recording never counts as producing that sound.
+
+### Giving the comparison buttons sound offline
+
+After installing the game, a player could listen to the whole picture phrase, inspect a word and then hear nothing from its comparison buttons without a network or system voice. Those examples were scattered through optional course packs.
+
+Use the same recorded clips. Reuse the 18 examples that are already in the starter files. Put 202 more words and six extra voice samples in one small binary file with an index. This adds two requests during installation. The existing slice names contain a digest of the original pack as well as the offset and length. Reusing them ensures a changed recording cannot accidentally match an old entry. A missing index or partial pack still allows a saved language download to play. Keep all remaining full-course and alternate voice downloads optional.
+
+The offline test controls the device speech fallback and confirms the actual bytes heard. The public check verifies the hosted files separately, since that browser uses the public site without a worker.

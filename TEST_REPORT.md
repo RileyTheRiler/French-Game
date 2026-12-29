@@ -763,3 +763,30 @@ The check leaves `¿Dónde está mi pelota?` unsent during the update. It verifi
 ### Final local checks after both fixes
 
 A clean archive of `454e602` matched the local production build. All 39 Chromium phone cases and all eight installed-app tests passed on that build. The Spanish download interruption and recovery finished in 36.2 seconds. The first and last launch checks passed from both `ed79857` and `7c5ca0e`, with zero and 32 new pack requests respectively. Both plans finished offline after each upgrade. The release script passed against the local production server. An additional 128 word panel checks found no layout, scroll reset or browser errors.
+
+### Public release of the reading and update fixes
+
+Both Vercel deployments of `f69b542` succeeded. [Run 52447099134](https://github.com/RileyTheRiler/French-Game/actions/runs/52447099134) matched the public revision and completed the mobile production walk. GitHub reported 505 browser tests and 117 compatibility tests passed. The latter used 39 scenarios on Chromium and WebKit phone settings and desktop Firefox.
+
+## 2026-12-29 · A picture, a phrase and a second checklist
+
+### What the numbers describe
+
+- Checked the [source tables](docs/GROWTH.md#one-word-on-two-checklists) against the pinned inputs with `scripts/check-development.py --github`. Eight nouns in each language have separate counts for understanding and speaking at 12 months, plus 48 production counts at 18, 24 and 30 months. For example, *pelota* appears in 100 of 126 reports at 24 months and 224 of 297 at 30 months. The denominators changed.
+- The 24-month grammar samples contain 36 reports in France and 89 in Mexico. In those samples 18 and 28, respectively, marked none of the more complex alternatives. Five and 21 marked more than half. The observations cannot assign a learner a developmental age, test a grammar production or infer how one child changed.
+- The sixteen prompts reuse complete recordings, including *Le livre est sur la table.* and *¿Quieres una manzana?* Comparing the two generated speech catalogs gave identical ordered lists of 7,561 French and 4,820 Spanish main-voice entries. The original course and speech files did not change.
+
+### Tests before the comparison fix
+
+A Node test first failed to import a JSON fixture. A cold development run timed out in the French checklist, and an existing compatibility assertion found three extra counts in a closed panel. Corrected the import, removed the collapsed sample rows from the DOM and exercised all seven picture and checklist cases on the production build. A separate pass at enlarged sizes checked 576 display states. The original 510 Chromium cases passed on `7d4b1bf`. Both scripted language journeys completed the 48 missions and 960 core cards. The equivalent build at `4378ecb` passed 177 layout entries including 354 automated accessibility scans.
+
+### Two different failures when comparing letter groups
+
+1. At 375 × 810 the first letter of *Regarde* offered *bonjour*. Displaying the longer explanation shifted the panel 76.7 pixels and brought the silent **e** under the pointer. Its example *chaise* replaced *bonjour*. Before the fix all three tests in [sound-choice.spec.js](e2e/sound-choice.spec.js) failed, including the keyboard case in Spanish. With `cd95480` all three passed. In 21 further trials at seven widths from 320 to 1200 pixels the first **R** and *bonjour* stayed selected through playback. A separate check of 128 word and viewport states found no overflow or lost scroll resets.
+2. With a fresh installation and system speech disabled, *bonjour* and *llamar* both showed “Audio unavailable” offline. The new comparison pack includes 202 additional words and six second-voice prompts. The other 18 comparison words already had starter clips. The pack and index add 660,308 bytes in two requests. Checked all comparison words and additional takes against their original MP3 bytes. Tried a missing index, truncation, invalid JSON and an older index with no matching key. The first cache fixture omitted the audio media type on previously installed MP3s. Corrected the response header in that fixture.
+
+### After both fixes
+
+A fresh archive at `2727c14` matched the app files used to retest the two failures. All 930 tests across 82 Vitest files passed. Eighteen Python speech tests passed. Lint reported zero errors and 51 existing warnings. The built game passed all 26 focused browser cases, 40 Chromium phone scenarios, 12 installed-app cases and the 128 reading checks. Both offline comparison tests included playback of a second speaker, *ton* and *La palabra es una.* The local production walk checked both new files byte for byte and played all four comparison words. Two upgrades from `f69b542` and `ed79857` each requested only the one new speech pack. Unsent text survived the background installation, both profiles survived the upgrade and both picnic plans finished offline.
+
+The checks cover interface behaviour, recorded examples and software consistency. They cannot establish effectiveness or replace independent linguistic review, use with assistive technology or trials on physical phones.

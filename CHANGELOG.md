@@ -364,3 +364,9 @@
 - Once you have chosen a picture, try a short line in your own words. Listen to one possible answer at two speeds and explore its letter groups. All sixteen examples are available offline with the starter audio.
 - Open the growth journal to try a phrase again or compare reports across four ages. Choose the noun beside the later samples to hear it on its own.
 - Each language has its own 24-month grammar example. The checklists never set the stage or activity level.
+
+## 29 December 2026 · Keep a sound selected
+
+- Hover over a spelling group or focus it to preview the sound. Click, tap or press Enter to keep that group selected while moving to a comparison. Select another group to change it or select the same one again to clear.
+- A longer pronunciation note can scroll inside the panel without moving the letters under the pointer. Each comparison button announces the whole word even when it highlights a few letters.
+- After installation, hear every comparison word even without a system voice or a full language download. Try **R** in *Regarde* or **M** in *Mira*. The starter audio includes a second voice for six words from the opening activities.
