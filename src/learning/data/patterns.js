@@ -36,6 +36,11 @@ export const frenchJoinExamples = [
 // These newer examples already had recordings later in the French course.
 // Keep their original catalog positions when adding more sound tiles.
 export const soundExamples = {
-    ...starterExamples,
-    fr: [...starterExamples.fr, 'conseil', 'sommeil', 'feuille', 'travaille', 'détail', 'tranquille', 'réveille', 'ratatouille']
+    fr: [
+        ...starterExamples.fr, 'conseil', 'sommeil', 'feuille', 'travaille', 'détail', 'tranquille', 'réveille', 'ratatouille',
+        'oui', 'genou', 'attention', 'option', 'réservation', 'taxi', 'fixé', 'accepte', 'exemple', 'existe',
+        'point', 'loin', 'voyage', 'moyen', 'rayon', 'essayer', 'essayons', 'pays', 'paysages',
+        'calendrier', 'oublié', 'discours', 'discussion', 'dix', 'six'
+    ],
+    es: [...starterExamples.es, 'conexión', 'próximo', 'exacto']
 };

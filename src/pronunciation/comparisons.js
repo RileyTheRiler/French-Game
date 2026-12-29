@@ -2,13 +2,14 @@ import { soundExamples } from '../learning/data/patterns';
 import { analyzeWord } from './analyze';
 
 const examples = {};
+const fold = text => text.normalize('NFC').toLowerCase();
 function buildExamples(lang) {
     const bank = new Map();
     for (const word of new Set(soundExamples[lang])) {
         const { parts, approximate } = analyzeWord(word,lang);
         if (approximate) continue;
         parts.forEach(({ sound, letters },index)=>{
-            const key = sound || 'silent:'+letters;
+            const key = sound || 'silent:'+fold(letters);
             if (!bank.has(key)) bank.set(key,[]);
             const group = bank.get(key);
             if (group.some(ex=>ex.word===word)) return;
@@ -27,9 +28,12 @@ function buildExamples(lang) {
 export function comparisons(part, word, lang) {
     if (!part || part.link || part.separator) return [];
     const bank = examples[lang] ??= buildExamples(lang);
-    const letters = part.letters.toLowerCase();
-    const all = (bank.get(part.sound || 'silent:'+letters) ?? []).filter(ex=>ex.word!==word.toLowerCase());
-    const same = all.filter(ex=>ex.letters===letters);
-    const other = all.filter(ex=>ex.letters!==letters);
+    // Match España and México regardless of how the learner typed them,
+    // retaining the original spelling and accents on the audio buttons.
+    const letters = fold(part.letters);
+    const current = fold(word);
+    const all = (bank.get(part.sound || 'silent:'+letters) ?? []).filter(ex=>fold(ex.word)!==current);
+    const same = all.filter(ex=>fold(ex.letters)===letters);
+    const other = all.filter(ex=>fold(ex.letters)!==letters);
     return [...same.slice(0,2),...other,...same.slice(2)].slice(0,3);
 }
