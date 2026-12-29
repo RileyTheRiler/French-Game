@@ -28,6 +28,7 @@ SOURCE = {
 # Item IDs and the questions asked differ between the two inventories.
 DATA = Path(__file__).resolve().parents[1] / 'src/learning/growth/firstReports.json'
 PICTURES = json.loads(DATA.read_text(encoding='utf-8'))
+GARDEN = json.loads((DATA.parent.parent / 'garden/locationReports.json').read_text(encoding='utf-8'))
 # Different item IDs, same nouns. Pair by the picture key and check the
 # exact inventory term on both forms. The grammar sample is separate.
 LATER = json.loads(DATA.with_name('laterReports.json').read_text(encoding='utf-8'))
@@ -121,6 +122,31 @@ def same_reports(ws, code, words):
                 check(f"fr · {noun}, vouloir and je at {age} mo", len(joint & pronouns), record['withJeAt24'])
 
 
+def where_reports(ws, code):
+    """Compare the same valid reports. A pair need not have been uttered together."""
+    guide = GARDEN[code]
+    if guide['reports'] != LATER[code]['reports']:
+        raise ValueError('The garden and journal use the same denominators')
+    for month, total in guide['reports'].items():
+        sample = selected(ws, age=int(month))
+        complete = None
+        marked = {}
+        for name, item in guide['items'].items():
+            rows = item_at(sample, item['id'], item['word'], int(month))
+            present, marked[name] = production_marks(rows)
+            if complete is None:
+                complete = present
+            if present != complete or len(present) != total:
+                raise ValueError(f'Unmatched reports for {name} at {month} months')
+            check(f"{code} · {item['word']} at {month} mo · said", len(marked[name]), item['said'][month])
+        for key in ('ball', 'book', 'bear'):
+            item = guide['items'][key]
+            for other, field in [('point', 'withPlace'), ('ask', 'withQuestion')]:
+                label = guide['items'][other]['word']
+                check(f"{code} · {item['word']} and {label} at {month} mo",
+                      len(marked[key] & marked[other]), item[field][month])
+
+
 def words(path, lang):
     cols = ['age', 'item_id', 'item_definition', 'produces']
     wg = pq.read_table(source(path, lang + '_wg.parquet'), columns=cols + ['understands'])
@@ -137,6 +163,7 @@ def words(path, lang):
     del wg
     ws = pq.read_table(source(path, lang + '_ws.parquet'), columns=cols + ['category', 'data_id'])
     same_reports(ws, code, sample['items'])
+    where_reports(ws, code)
     later = LATER[code]
     check(f'{lang} WS · pictured nouns', sorted(later['items']), sorted(sample['items']))
     for picture, earlier in sample['items'].items():
