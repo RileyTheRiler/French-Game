@@ -67,15 +67,17 @@
 .ll-trail { margin-top:34px }
 .ll-trail h2 { font-size:1.8rem }
 .ll-stages { margin-top:14px; padding:15px 20px 0 }
-.ll-trail-items { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px }
-.ll-trail-items button { display:grid; justify-items:center; position:relative; padding:10px 0 12px; border-radius:17px; background:transparent }
+.ll-trail-items { position:relative; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:6px }
+.ll-trail-items button { display:grid; align-content:start; justify-items:center; position:relative; padding:10px 0 12px; border-radius:17px; background:transparent }
 .ll-trail-items button[aria-pressed=true] { background:#e5f3e9 }
 .ll-trail-items button:hover { background:#f5f2e1 }
 .ll-stage-figure { display:grid; align-items:end; height:95px; width:78px }
 .ll-stage-figure svg { width:100%; max-height:94px }
 .ll-trail-items button[data-unlocked=false] .ll-stage-figure { filter:saturate(.53); opacity:.8 }
-.ll-stage-state { position:relative; display:grid; place-items:center; height:24px; width:24px; margin:7px 0; font-size:.79rem; border-radius:50%; color:#385a50; background:#e2ece7 }
-.ll-trail-items button:not(:last-child)::after { content:''; position:absolute; border-top:2px dashed #ccd6c9; top:124px; left:calc(50% + 21px); width:calc(100% - 36px) }
+.ll-stage-state { position:relative; z-index:2; display:grid; place-items:center; height:24px; width:24px; margin:7px 0; font-size:.79rem; border-radius:50%; color:#385a50; background:#e2ece7 }
+/* The line joins seven centred badges. The gap between two ages is never
+   part of either button's hit area. */
+.ll-trail-items::before { content:''; position:absolute; pointer-events:none; z-index:1; inset:124px calc(100% / 14) auto; border-top:2px dashed #ccd6c9 }
 .ll-trail-items [data-unlocked=true] .ll-stage-state { color:white; background:var(--ll-teal) }
 .ll-trail-items strong { font-size:.93rem }
 .ll-trail-items button>span:last-child { font-size:.78rem; color:var(--ll-muted); font-weight:700 }
@@ -115,7 +117,7 @@
   .ll-check-link>div { display:flex; align-items:center; justify-content:space-between; width:100%; gap:10px }
   .ll-trail-items { grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px }
   .ll-trail-items button { padding:6px 0 }
-  .ll-trail-items button::after { display:none }
+  .ll-trail-items::before { display:none }
   .ll-trail-items strong { font-size:.76rem; letter-spacing:-.025em }
   .ll-stage-figure { height:70px; width:59px }
   .ll-stage-figure svg { max-height:70px }

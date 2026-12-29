@@ -114,3 +114,35 @@ test('an earlier visit, a preview and changing languages leave a partly complete
     expect(await getProfile(page,'fr')).toEqual(saved);
     expect(await getProfile(page,'es')).toBeNull();
 });
+
+test('punctuation stays on the card and the line between ages does not extend a button',async({page})=>{
+    await page.setViewportSize({width:320,height:665});
+    await start(page,'fr','/','.ll-trail');
+    await enlargeText(page);
+    await button(page,'Preview all ages').tap();
+    const slider=page.getByRole('slider',{name:'Story moment'});
+    await slider.fill(String(moves.findIndex(m=>m.id==='list')+1));
+    const last=page.locator('.age-model .sound-ending');
+    await expect(last).toHaveText('pique-nique.');
+    const excess=await last.evaluate(el=>el.getBoundingClientRect().right-el.closest('.age-model').getBoundingClientRect().right);
+    expect.soft(excess).toBeLessThanOrEqual(1);
+    await last.locator('.sound-word').tap();
+    await expect(page.getByRole('dialog')).toHaveAccessibleName('Pronunciation of pique-nique');
+    await page.keyboard.press('Escape');
+    await page.setViewportSize({width:1041,height:720});
+    const row=page.locator('.ll-trail-items');
+    await row.scrollIntoViewIfNeeded();
+    const {connectors,overlaps}=await row.evaluate(el=>{
+        const buttons=[...el.querySelectorAll('button')];
+        const [a,b]=buttons.slice(0,2).map(e=>e.getBoundingClientRect());
+        const point=buttons[0].querySelector('.ll-stage-state').getBoundingClientRect();
+        const x=(a.right+b.left)/2;
+        const obstacles=[];
+        for(let y=point.top;y<point.bottom;y++){
+            if(document.elementFromPoint(x,y)?.closest('button')) obstacles.push(y);
+        }
+        return {connectors:obstacles,overlaps:buttons.filter(b=>b.scrollWidth>b.clientWidth+1).map(b=>b.textContent)};
+    });
+    expect.soft(connectors).toEqual([]);
+    expect(overlaps).toEqual([]);
+});

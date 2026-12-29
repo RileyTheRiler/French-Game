@@ -61,6 +61,8 @@
 .age-meaning { color:var(--ll-muted); margin-top:4px }
 .age-answer { min-width:0 }
 .age-model { font-size:clamp(1.17rem,2.3vw,1.46rem); font-weight:800; line-height:1.65 }
+.age-model .sound-ending { display:inline-flex; align-items:last baseline; max-width:100%; white-space:pre }
+.age-model .sound-ending .sound-word { min-width:0 }
 .age-model [data-word-state=pattern] { text-decoration:underline; text-underline-offset:.2em; text-decoration-color:#ac5111; text-decoration-thickness:.1em }
 .age-note { padding:11px 15px; margin-top:13px; background:#e7f4ec; border-radius:4px 15px 15px 15px }
 .age-speech .age-cover { justify-self:start }
