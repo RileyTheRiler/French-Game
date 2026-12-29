@@ -29,19 +29,27 @@ export function correctionPair(lang,target,change,old) {
     ];
 }
 
-export function correctionLines(lang){
-    const lines=[];
-    const pair=(target,change,old)=>lines.push(...correctionPair(lang,target,change,old));
+// The recording builder and the separate listener forms share the same
+// facts. Preserve this order to keep previously downloaded audio valid.
+export function correctionCases(lang){
+    const cases=[];
+    function pair(scene,target,change,old) {
+        cases.push({scene,target,change,old,lines:correctionPair(lang,target,change,old)});
+    }
     // Sam mistook the hour for the library and the destination for the market.
-    pair({place:'library',time:'four'},'time','five');
-    pair({place:'market',time:'five'},'place','library');
-    function collect(places,times){
+    pair('picnic',{place:'library',time:'four'},'time','five');
+    pair('picnic',{place:'market',time:'five'},'place','library');
+    function collect(scene,places,times){
         for(const place of places)for(const time of times) {
-            pair({place,time},'place',places.find(p=>p!==place));
-            pair({place,time},'time',times.find(t=>t!==time));
+            pair(scene,{place,time},'place',places.find(p=>p!==place));
+            pair(scene,{place,time},'time',times.find(t=>t!==time));
         }
     }
-    collect(['bakery','market'],['four','five']);
-    collect(['station','park'],['two','three']);
-    return lines;
+    collect('kite',['bakery','market'],['four','five']);
+    collect('book',['station','park'],['two','three']);
+    return cases;
+}
+
+export function correctionLines(lang){
+    return correctionCases(lang).flatMap(item=>item.lines);
 }
