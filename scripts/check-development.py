@@ -126,7 +126,7 @@ def where_reports(ws, code):
     """Compare the same valid reports. A pair need not have been uttered together."""
     guide = GARDEN[code]
     if guide['reports'] != LATER[code]['reports']:
-        raise ValueError('The garden and journal use the same denominators')
+        raise ValueError('Garden and journal denominators differ')
     for month, total in guide['reports'].items():
         sample = selected(ws, age=int(month))
         complete = None
@@ -139,7 +139,7 @@ def where_reports(ws, code):
             if present != complete or len(present) != total:
                 raise ValueError(f'Unmatched reports for {name} at {month} months')
             check(f"{code} · {item['word']} at {month} mo · said", len(marked[name]), item['said'][month])
-        for key in ('ball', 'book', 'bear'):
+        for key in ('ball', 'book', 'bear', 'mum'):
             item = guide['items'][key]
             for other, field in [('point', 'withPlace'), ('ask', 'withQuestion')]:
                 label = guide['items'][other]['word']
