@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { ChevronLeft, RotateCw } from 'lucide-react';
 import { useVocabulary } from '../context/VocabularyContext';
 import { useProgress } from '../context/ProgressContext';
-import { getDifficultyConfig } from './ui/DifficultyDial';
+import { getDifficultyConfig } from './ui/difficulty';
 import { Button } from './ui/Button';
 import { ReviewNote, ReviewWord } from './FrenchReview';
 import { FrenchTerms, SpokenForm } from './FrenchForm';

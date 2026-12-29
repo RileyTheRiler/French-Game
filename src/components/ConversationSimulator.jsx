@@ -10,7 +10,7 @@ import { Button } from './ui/Button';
 import { Badge } from './ui/Badge';
 import SoundManager from '../utils/SoundManager';
 import { npcSystem } from '../systems/NPCSystem';
-import { getDifficultyConfig } from './ui/DifficultyDial';
+import { getDifficultyConfig } from './ui/difficulty';
 import { withExamples } from '../learning/lessonNotes';
 import Explanation from '../pronunciation/Explanation';
 import { SCENARIOS } from '../data/conversationScenarios';

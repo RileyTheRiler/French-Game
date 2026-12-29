@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, BookOpen, ChevronLeft, ChevronRight, Lightbulb } from 'lucide-react';
 import { GRAMMAR_TIPS } from '../data/grammar';

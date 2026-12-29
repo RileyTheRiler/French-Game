@@ -3,13 +3,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Check, Circle, Sparkles, Trophy, Target } from 'lucide-react';
 import { useProgress } from '../context/ProgressContext';
 
+const NO_SESSIONS = [];
 const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 const WeeklyGoalTracker = ({ compact = false }) => {
     const { weeklyGoal, isWeeklyGoalMet } = useProgress();
 
     const sessionsPerWeek = weeklyGoal?.sessionsPerWeek || 3;
-    const sessionsThisWeek = weeklyGoal?.sessionsThisWeek || [];
+    const sessionsThisWeek = weeklyGoal?.sessionsThisWeek || NO_SESSIONS;
     const sessionsCompleted = sessionsThisWeek.length;
     const goalMet = isWeeklyGoalMet();
 

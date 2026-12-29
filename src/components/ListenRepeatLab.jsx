@@ -10,7 +10,7 @@ import { Button } from './ui/Button';
 import { Card } from './ui/Card';
 import { useNavigate } from 'react-router-dom';
 import SoundManager from '../utils/SoundManager';
-import { getDifficultyConfig } from './ui/DifficultyDial';
+import { getDifficultyConfig } from './ui/difficulty';
 import { GameLayout } from './layout/GameLayout';
 import { playExample, stopExample } from '../learning/courseAudio';
 

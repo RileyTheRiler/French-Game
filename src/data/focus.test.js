@@ -4,7 +4,7 @@ import { vocabularyList as deck } from './vocabulary';
 import { focusSummary,focusTurns,sprintResult } from './focus';
 import { makeSpeedQuestion } from '../utils/practiceQueue';
 import { makeDailyMix } from '../utils/dailyMix';
-import { getDifficultyConfig } from '../components/ui/DifficultyDial';
+import { getDifficultyConfig } from '../components/ui/difficulty';
 import { normalize } from '../learning/model';
 
 it('selects ten distinct complete grammar items and keeps the existing data intact',()=>{

@@ -14,7 +14,7 @@ import { Badge } from '../ui/Badge';
 import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { GameLayout } from '../layout/GameLayout';
-import { getDifficultyConfig } from '../ui/DifficultyDial';
+import { getDifficultyConfig } from '../ui/difficulty';
 import { calculateRewards } from '../../utils/rewardSystem';
 import DifficultySlider from '../ui/DifficultySlider';
 import { playExample, stopExample } from '../../learning/courseAudio';

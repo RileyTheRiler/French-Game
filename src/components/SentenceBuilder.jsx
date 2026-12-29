@@ -8,7 +8,7 @@ import { useNavigate } from 'react-router-dom';
 import SoundManager from '../utils/SoundManager';
 import { Button } from './ui/Button';
 import { checkGrammar } from '../data/grammarTips';
-import { getDifficultyConfig } from './ui/DifficultyDial';
+import { getDifficultyConfig } from './ui/difficulty';
 import { sentenceRound } from '../systems/ExerciseGenerator';
 import { builderRound, newBuilderRound, checkSentence, hintTile } from '../systems/builderRound';
 import { SentenceLevel, SpokenForm, VerbAccents, VerbInput } from './FrenchForm';

@@ -6,7 +6,7 @@ import { Card } from './ui/Card';
 import { Button } from './ui/Button';
 import { Badge } from './ui/Badge';
 import { useProgress } from '../context/ProgressContext';
-import { getDifficultyConfig } from './ui/DifficultyDial';
+import { getDifficultyConfig } from './ui/difficulty';
 import { generatePodcastPlaylist, PLAYBACK_SPEEDS, SESSION_TYPES, SESSION_TEMPLATES } from '../data/podcastData';
 import { CATEGORIES } from '../data/vocabulary';
 import { playExample, stopExample, hasActiveExample } from '../learning/courseAudio';

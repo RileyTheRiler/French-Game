@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { Clock, Play, CheckCircle, Sparkles, BookOpen, Gamepad2 } from 'lucide-react';
 import { useProgress } from '../context/ProgressContext';
-import { useConfetti, CONFETTI_PRESETS } from './ui/ConfettiEffect';
+import ConfettiEffect from './ui/ConfettiEffect';
+import { useConfetti, CONFETTI_PRESETS } from './ui/useConfetti';
 import { Badge } from './ui/Badge';
 
 const QUICK_ACTIVITIES = [
@@ -32,7 +33,7 @@ const QUICK_ACTIVITIES = [
 const QuickSessionCard = () => {
     const navigate = useNavigate();
     const { stats, addXP, incrementStreak } = useProgress();
-    const { triggerConfetti, ConfettiComponent } = useConfetti();
+    const { triggerConfetti, confettiProps } = useConfetti();
     const [selectedActivity, setSelectedActivity] = useState(null);
     const [isActive, setIsActive] = useState(false);
     const [timeElapsed, setTimeElapsed] = useState(0);
@@ -101,7 +102,7 @@ const QuickSessionCard = () => {
 
     return (
         <>
-            <ConfettiComponent />
+            <ConfettiEffect {...confettiProps} />
             <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}

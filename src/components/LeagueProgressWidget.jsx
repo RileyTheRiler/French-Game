@@ -6,7 +6,7 @@ import { getLeagueByXP, getLeagueProgress, getXPToNextLeague, getNextLeague } fr
 import { Badge } from './ui/Badge';
 
 const LeagueProgressWidget = ({ onClick }) => {
-    const { stats, getWeeklySummary } = useProgress();
+    const { getWeeklySummary } = useProgress();
 
     // Calculate weekly XP from the summary
     const weeklyData = getWeeklySummary ? getWeeklySummary() : [];

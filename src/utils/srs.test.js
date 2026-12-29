@@ -26,6 +26,11 @@ describe('SRS Logic', () => {
         });
     });
 
+    it('uses the same passing boundary for named, numeric and boolean reviews', () => {
+        for (const grade of [3, 'hard', 'GOOD', 'easy', true]) expect(isPassingGrade(grade)).toBe(true);
+        for (const grade of [2, 'again', 'forgot', false, 'unknown']) expect(isPassingGrade(grade)).toBe(false);
+    });
+
     describe('normalizeGrade', () => {
         it('handles numeric grades', () => {
             expect(normalizeGrade(5)).toBe(5);

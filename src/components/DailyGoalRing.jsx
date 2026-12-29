@@ -2,11 +2,12 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Target, Zap, Check, Flame } from 'lucide-react';
 import { useProgress } from '../context/ProgressContext';
-import { useConfetti, CONFETTI_PRESETS } from './ui/ConfettiEffect';
+import ConfettiEffect from './ui/ConfettiEffect';
+import { useConfetti, CONFETTI_PRESETS } from './ui/useConfetti';
 
 const DailyGoalRing = () => {
     const { stats } = useProgress();
-    const { triggerConfetti, ConfettiComponent } = useConfetti();
+    const { triggerConfetti, confettiProps } = useConfetti();
     const [justCompleted, setJustCompleted] = useState(false);
 
     // Get today's XP from dailyStats
@@ -58,7 +59,7 @@ const DailyGoalRing = () => {
 
     return (
         <>
-            <ConfettiComponent />
+            <ConfettiEffect {...confettiProps} />
             <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}

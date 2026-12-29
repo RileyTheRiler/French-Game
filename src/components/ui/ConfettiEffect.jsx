@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 // Main confetti effect component
@@ -29,7 +29,7 @@ const Burst = ({
     }, [duration, onComplete]);
 
     return createPortal(
-        <div className="fixed inset-0 pointer-events-none z-[9999] overflow-hidden">
+        <div aria-hidden="true" className="fixed inset-0 pointer-events-none z-[9999] overflow-hidden">
             {particles.map((particle) => (
                 <div
                     key={particle.id}
@@ -57,52 +57,6 @@ const Burst = ({
         </div>,
         document.body
     );
-};
-
-// Custom hook for triggering confetti
-export const useConfetti = () => {
-    const [isActive, setIsActive] = useState(false);
-    const [config, setConfig] = useState({});
-
-    const triggerConfetti = useCallback((options = {}) => {
-        setConfig(options);
-        setIsActive(true);
-    }, []);
-
-    const handleComplete = useCallback(() => {
-        setIsActive(false);
-        setConfig({});
-    }, []);
-
-    const ConfettiComponent = useCallback(() => (
-        <ConfettiEffect
-            active={isActive}
-            onComplete={handleComplete}
-            {...config}
-        />
-    ), [isActive, config, handleComplete]);
-
-    return { triggerConfetti, ConfettiComponent, isActive };
-};
-
-// Preset confetti configurations
-export const CONFETTI_PRESETS = {
-    streak: {
-        colors: ['#F97316', '#FB923C', '#FDBA74', '#FED7AA', '#FFEDD5'],
-        particleCount: 60,
-    },
-    levelUp: {
-        colors: ['#8B5CF6', '#A78BFA', '#C4B5FD', '#DDD6FE', '#EDE9FE'],
-        particleCount: 80,
-    },
-    goal: {
-        colors: ['#10B981', '#34D399', '#6EE7B7', '#A7F3D0', '#D1FAE5'],
-        particleCount: 50,
-    },
-    achievement: {
-        colors: ['#F59E0B', '#FBBF24', '#FCD34D', '#FDE68A', '#FEF3C7'],
-        particleCount: 70,
-    },
 };
 
 export default ConfettiEffect;

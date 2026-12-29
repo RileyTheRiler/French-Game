@@ -5,7 +5,7 @@ import { GameLayout } from './layout/GameLayout';
 import { Card } from './ui/Card';
 import { Button } from './ui/Button';
 import { useProgress } from '../context/ProgressContext';
-import { getDifficultyConfig } from './ui/DifficultyDial';
+import { getDifficultyConfig } from './ui/difficulty';
 import { ACCENT_CHARACTERS, TRACE_WORDS } from '../data/tracing';
 import FrenchAudioButton from './FrenchAudioButton';
 import Words from '../pronunciation/Words';
