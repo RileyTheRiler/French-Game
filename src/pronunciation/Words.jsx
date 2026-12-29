@@ -27,11 +27,12 @@ function moveWord(event) {
 // Keep punctuation and spacing intact for screen readers, copy and paste.
 // In an existing button, hover still works. The sound lens switches taps
 // from the game's normal action to word inspection.
-export default function Words({ children, lang = 'fr', interactive = true, glosses }) {
+export default function Words({ children, lang = 'fr', interactive = true, glosses, includeWord, wordState }) {
     const [cursor,setCursor] = useState(null);
     if (typeof children !== 'string') return children;
     const Tag = interactive ? 'button' : 'span';
-    const words = phraseTokens(children);
+    const parts = phraseTokens(children);
+    const words = includeWord ? parts.filter(part=>includeWord(part.word)) : parts;
     const group = interactive && words.length>1;
     const current = cursor?.text===children ? cursor : null;
     const active = current?.index ?? 0;
@@ -47,7 +48,8 @@ export default function Words({ children, lang = 'fr', interactive = true, gloss
             /^(?:[.,…]+|[ \u00a0\u202f]*[?!;:»”)]+)+/u : /^[.,…?!;:»”)]+/u)?.[0] ?? '';
         const token = <Tag type={interactive ? 'button' : undefined} className="sound-word" lang={lang}
             tabIndex={group ? (tokens.length===active ? 0 : -1) : undefined}
-            data-pronounce={word} data-next={neighbour} data-reading={lang==='fr' ? phrase : undefined} data-gloss={glosses?.[tokens.length]} aria-haspopup={interactive ? 'dialog' : undefined}>{word}</Tag>;
+            data-word-state={wordState?.(word)} data-pronounce={word}
+            data-next={neighbour && (!includeWord || includeWord(neighbour)) ? neighbour : undefined} data-reading={lang==='fr' ? phrase : undefined} data-gloss={glosses?.[tokens.length]} aria-haspopup={interactive ? 'dialog' : undefined}>{word}</Tag>;
         tokens.push(<Fragment key={index}>
             {between.slice(0,between.length-opening.length)}
             {opening || closing ? <span className="sound-ending">{opening}{token}{closing}</span> : token}

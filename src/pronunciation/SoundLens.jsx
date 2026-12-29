@@ -97,7 +97,8 @@ function Popover({ entry, close, hold, leave, move }) {
         }}>
         <button className="sound-close" type="button" aria-label="Close pronunciation" onClick={() => close(true)}><X /></button>
         <SoundPanel key={word + lang + next + target.dataset.reading} word={word} lang={lang} next={next}
-            phrase={target.dataset.reading} gloss={target.dataset.gloss} />
+            phrase={target.dataset.reading} gloss={target.dataset.gloss}
+            offlineOnly={Boolean(target.closest('[data-private-reading]'))} />
         {line && <div className="sound-navigate">
             <button type="button" aria-label="Previous word" aria-keyshortcuts="ArrowLeft"
                 disabled={line.index===0} onClick={()=>move(-1)}><ArrowLeft size={17}/> Previous</button>

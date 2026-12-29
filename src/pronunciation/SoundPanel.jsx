@@ -11,7 +11,7 @@ import { analyzeWord, soundTip } from './analyze';
 import { frenchLookup } from './lookup';
 import { playExample } from '../learning/courseAudio';
 
-export default function SoundPanel({ word, lang, next, phrase, practice, gloss }) {
+export default function SoundPanel({ word, lang, next, phrase, practice, gloss, offlineOnly=false }) {
     const [extraFrench,setExtraFrench]=useState();
     const reading = analyzeWord(word, lang, next, phrase, extraFrench);
     const lookUp=lang==='fr' && reading?.approximate && extraFrench===undefined;
@@ -45,9 +45,10 @@ export default function SoundPanel({ word, lang, next, phrase, practice, gloss }
         const onError = event => {
             if (['canceled','interrupted'].includes(event?.error)) return;
             setNotice(secondVoice?'The second voice is unavailable. Try Listen or download the full audio in Sounds.':
-                'Audio unavailable. Enable sound and install a voice for this language.');
+                offlineOnly?'This word needs a downloaded recording or a voice installed on this device.':
+                    'Audio unavailable. Enable sound and install a voice for this language.');
         };
-        playExample(example ?? phrase ?? (contextual ? word + ' ' + next : word), lang, { rate, onError, secondVoice });
+        playExample(example ?? phrase ?? (contextual ? word + ' ' + next : word), lang, { rate, onError, secondVoice, offlineOnly });
     }
     return <div className="sound-panel">
         <div className="sound-heading">

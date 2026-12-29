@@ -4,19 +4,12 @@ import { shuffle } from '../model';
 import { articleCue } from '../recallCue';
 import { sentenceWords } from '../course';
 import { useLearner } from '../useLearner';
+import AccentKeys from './AccentKeys';
 import { Line } from '../Elements';
-
-const accents = {
-    fr: 'éèêëàâçîïôùûüœ’',
-    es: 'áéíóúñü¿¡'
-};
 
 export function AccentButtons({ insert }) {
     const { lang } = useLearner();
-    return <div className="ll-accents" data-language={lang} role="group" aria-label="Accented characters">
-        {[...accents[lang]].map(letter => <button type="button" lang={lang} key={letter}
-            onPointerDown={e => e.preventDefault()} onClick={() => insert(letter)}>{letter}</button>)}
-    </div>;
+    return <AccentKeys lang={lang} insert={insert}/>;
 }
 
 export function ResponseField({ item, submit }) {
