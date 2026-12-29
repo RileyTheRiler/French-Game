@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { returnKite } from '../e2e/return-kite';
 import { findToy } from '../e2e/garden';
 import { shareBook } from '../e2e/family';
 import { playReader } from '../e2e/passage';
@@ -1288,6 +1289,16 @@ for (const lang of ['fr','es']) {
         await page.goto('/garden');
         await page.getByLabel('Learning language').selectOption(lang);
         await findToy(page,lang,{press,check:fits,examples:true,spot:'below'});
+        await fits(page);
+        expect(await page.pageErrors()).toEqual([]);
+    });
+}
+
+for (const lang of ['fr','es']) {
+    test(lang+' · pass a change of time or place to Lina, then revise one detail on the map',async({page})=>{
+        await page.goto('/picnic/kite');
+        await page.getByLabel('Learning language').selectOption(lang);
+        await returnKite(page,lang,{models:true,press,check:fits});
         await fits(page);
         expect(await page.pageErrors()).toEqual([]);
     });
