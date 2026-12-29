@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { appendFile, readFile } from 'node:fs/promises';
 import { comparisonPath } from '../src/learning/speechPacks.js';
 import { hearCall } from '../e2e/rehearsal.js';
+import { startDay } from '../e2e/pierre.js';
 import { helpLina } from '../e2e/album.js';
 import { readBook } from '../e2e/six-stories.js';
 import { STORIES } from '../src/data/stories.js';
@@ -658,6 +659,8 @@ async function checkGame(baseURL) {
         await readBook(page,STORIES[0],await recordingCheck(page,'fr'),true);
         await page.goto('/game/culture-quest');
         await helpLina(page,0,await recordingCheck(page,'fr'),{retry:true,checkOptions:true});
+        await page.goto('/game/sentence-builder/pierre');
+        await startDay(page);
         await page.goto('/reading-room');
         await page.locator('main button').filter({hasText:'Le petit lapin blanc'}).click();
         await page.evaluate(() => {
@@ -707,7 +710,7 @@ async function checkGame(baseURL) {
         assert.deepEqual(errors, []);
         const checks = 'French and Spanish practice, gradual growth, caregiver reports, later word counts and recorded picture phrases, joint vocabulary marks and family requests, travel arrangements and letter comparisons, backstage passes and note repair in both languages, French dictionary lookups, two changing market orders, spelling comparisons in both languages, six different examples of x, sound walks in both languages, park moves, Lina’s picnic, both sticker pages, two-player handoffs, world travel, story choices, large-text word navigation and letter groups, ' +
             'audio including exact recordings for French glides, liaison, verb endings, Spanish vowels, final y and both n letters in pingüino, the picnic, accepted vocabulary variants and story wordings, draft revision, messages, relay, ' +
-            'grammar, workplace tasks, practice by activity, progress, the evidence guide, Luc’s library, Lina’s photo album and the original French collection';
+            'grammar, workplace tasks, practice by activity, progress, the evidence guide, Luc’s library, Lina’s photo album, two French voices in A day with Pierre and the original French collection';
         console.log('Verified '+checks+' on '+baseURL);
         if (production) console.log('::notice title=Playable LingoLift::'+baseURL+' passed the mobile production checks');
         if (process.env.GITHUB_STEP_SUMMARY) {

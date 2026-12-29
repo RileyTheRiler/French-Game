@@ -37,6 +37,7 @@ const LessonCreator = lazy(() => import('./components/LessonCreator'));
 const FallingWordsGame = lazy(() => import('./components/FallingWords/FallingWordsGame'));
 const Neighborhood = lazy(() => import('./components/Hub/Neighborhood'));
 const ConversationSimulator = lazy(() => import('./components/ConversationSimulator'));
+const Pierre = lazy(() => import('./games/SentenceBuilder/SentenceBuilderGame'));
 const SentenceBuilderGame = lazy(() => import('./components/SentenceBuilder'));
 const StudySession = lazy(() => import('./components/Study/StudySession'));
 const DailyMix = lazy(() => import('./components/DailyMix'));
@@ -175,6 +176,9 @@ const AppRoutes = ({ installation }) => {
           } />
           <Route path="/neighborhood" element={
             <LazyRoute><Neighborhood /></LazyRoute>
+          } />
+          <Route path="/game/sentence-builder/pierre" element={
+            <LazyRoute><Pierre /></LazyRoute>
           } />
           <Route path="/game/sentence-builder" element={
             <LazyRoute><SentenceBuilderGame /></LazyRoute>

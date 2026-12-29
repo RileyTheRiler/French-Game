@@ -9,6 +9,7 @@ import { chromium, expect } from '@playwright/test';
 import { useLaterSample } from '../e2e/first-requests.js';
 import { playPartnerPage } from '../e2e/stickers.js';
 import { hearCall } from '../e2e/rehearsal.js';
+import { startDay } from '../e2e/pierre.js';
 import { helpLina } from '../e2e/album.js';
 import { readBook } from '../e2e/six-stories.js';
 import { STORIES } from '../src/data/stories.js';
@@ -243,6 +244,10 @@ async function check(context,switchSite,entry,packs) {
     await helpLina(page,0,await recordingCheck(page,'fr'),{checkOptions:true});
     assert.deepEqual(await profiles(page),saved);
     console.log('The new French photo album played offline after the update.');
+    await page.goto('/game/sentence-builder/pierre');
+    await startDay(page);
+    assert.deepEqual(await profiles(page),saved);
+    console.log('Pierre and Lina played offline with separate voices after the update.');
     let records=saved;
     for(const task of tasks) records=await resume(page,task,records);
     assert.equal(await page.evaluate(()=>navigator.onLine),false);

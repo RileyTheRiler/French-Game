@@ -4,7 +4,7 @@ import { Check, X, RotateCcw, Timer, Zap, Lightbulb, Pause, Play, ArrowRight } f
 import { useProgress } from '../context/ProgressContext';
 import { GameLayout } from './layout/GameLayout';
 import { Card } from './ui/Card';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import SoundManager from '../utils/SoundManager';
 import { Button } from './ui/Button';
 import { checkGrammar } from '../data/grammarTips';
@@ -47,13 +47,14 @@ function LearningMoment({ error, dismiss }) {
             aria-label="Grammar help"
             className="space-y-2 rounded-xl p-4 text-left bg-indigo-950 text-indigo-50 break-words"
         >
-            <div className="flex items-start justify-between gap-2">
-                <h3 className="font-bold pt-2">{lesson.title}</h3>
+            <div className="flex flex-wrap items-start justify-between gap-2">
+                <h3 className="min-w-0 flex-1 font-bold pt-2 [overflow-wrap:anywhere]">{lesson.title}</h3>
                 <Button
                     type="button"
                     size="icon"
                     variant="ghost"
                     onClick={dismiss}
+                    className="w-[44px] h-[44px] shrink-0"
                     aria-label="Close grammar help"
                 >
                     <X size={18} />
@@ -105,7 +106,7 @@ function AgreementHint({ words, delay }) {
 
 // One mounted puzzle owns both drafts. Changing modes leaves each draft
 // intact. Advancing replaces only this panel, with no pending redirects.
-function Puzzle({ round, typing, setTyping, delay, solve, next }) {
+export function Puzzle({ round, typing, setTyping, delay, solve, next, practiceOnly = false, Model = SpokenForm, children }) {
     const puzzle = round.deck[round.index];
     const { stats, consumeItem, logConceptAttempt } = useProgress();
     const [builtSentence, setBuiltSentence] = useState([]);
@@ -124,7 +125,7 @@ function Puzzle({ round, typing, setTyping, delay, solve, next }) {
     const availableWords = puzzle.scrambled.filter((word) => !builtSentence.includes(word));
     const playing = round.phase === 'playing';
     const canCheck = typing ? !!typedAnswer.trim() : !availableWords.length;
-    const credits = stats.inventory?.hint_token || 0;
+    const credits = practiceOnly ? 0 : stats.inventory?.hint_token || 0;
     const guided = usedHint || misses > 0;
     const correct = round.phase === 'correct';
     const feedback = useRef(null);
@@ -192,7 +193,7 @@ function Puzzle({ round, typing, setTyping, delay, solve, next }) {
         SoundManager.playMiss();
         setMisses((n) => n + 1);
         setResult(response);
-        if (response.error && !round.timed) logConceptAttempt(response.error.ruleId, false);
+        if (response.error && !round.timed && !practiceOnly) logConceptAttempt(response.error.ruleId, false);
         if (typing && !round.timed && misses === 2) {
             setTyping(false);
             setMessage('Try the tiles for a clue. Your typed answer is still available.');
@@ -210,6 +211,7 @@ function Puzzle({ round, typing, setTyping, delay, solve, next }) {
     return (
         <Card initial={false} className="p-4 sm:p-6 space-y-4">
             <div>
+                {puzzle.turn && <p className="mb-3 text-slate-200">{puzzle.turn.context}</p>}
                 <p className="text-teal-200 text-sm font-semibold mb-2">
                     {typing ? 'Translate into French' : 'Build the French sentence'}
                 </p>
@@ -221,15 +223,15 @@ function Puzzle({ round, typing, setTyping, delay, solve, next }) {
                 <div ref={feedback} tabIndex={-1} className="space-y-4 outline-none">
                     <p className="text-teal-100 font-bold flex items-center gap-2">
                         <Check size={18} />
-                        {guided ? 'Solved with help' : 'Right on the first try'}
+                        {practiceOnly ? 'Pierre’s line' : guided ? 'Solved with help' : 'Right on the first try'}
                     </p>
                     <div className="rounded-xl bg-teal-950 text-lg p-3">
-                        <SpokenForm text={puzzle.targetFrench} />
+                        <Model text={puzzle.targetFrench} />
                     </div>
-                    <Button className="w-full" onClick={next}>
+                    {children ?? <Button className="w-full" onClick={next}>
                         {round.index === round.deck.length - 1 ? 'Finish round' : 'Next sentence'}
                         <ArrowRight size={18} aria-hidden="true" />
-                    </Button>
+                    </Button>}
                 </div>
             ) : (
                 <form className="space-y-4" onSubmit={checkAnswer} hidden={!playing}>
@@ -351,7 +353,7 @@ function Puzzle({ round, typing, setTyping, delay, solve, next }) {
                     {reveal ? (
                         <div className="space-y-1 rounded-xl p-3 bg-slate-900">
                             <p className="text-sm text-slate-300">Use this model, then try it yourself.</p>
-                            <SpokenForm text={puzzle.targetFrench} />
+                            <Model text={puzzle.targetFrench} />
                             <Button
                                 variant="ghost"
                                 onClick={() => {
@@ -470,6 +472,7 @@ export default function SentenceBuilder() {
                                 Speed Run
                             </Button>
                         </div>
+                        <Link to="/game/sentence-builder/pierre" className="block py-3 text-teal-200 underline">A day with Pierre</Link>
                         <Button variant="ghost" onClick={leave}>
                             French collection
                         </Button>
@@ -524,6 +527,11 @@ export default function SentenceBuilder() {
                                 </>
                             )}
                         </div>
+                        {!timed && phase === 'playing' && index === 0 && (
+                            <Link to="/game/sentence-builder/pierre" className="inline-block py-2 text-teal-200 underline">
+                                A day with Pierre
+                            </Link>
+                        )}
                         {timed && (
                             <p className="text-sm text-slate-300">
                                 {paused

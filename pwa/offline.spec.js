@@ -1,4 +1,6 @@
 import { expect, test } from '@playwright/test';
+import { playStop, dayVoices } from '../e2e/pierre';
+import { stops } from '../src/games/SentenceBuilder/scenarios';
 import { fillAlbum } from '../e2e/album';
 import { readBook, savedBookStats } from '../e2e/six-stories';
 import { STORIES } from '../src/data/stories';
@@ -675,6 +677,24 @@ test('fill both versions of the photo album on a first offline visit',async({pag
     await page.getByRole('button',{name:'Try five different requests'}).click();
     const other=await fillAlbum(page,listen,false);
     expect(first.every((label,i)=>label!==other[i])).toBe(true);
+    expect(await page.evaluate(()=>localStorage.getItem('lingolift.v1.fr'))).toBe(before);
+    expect(await page.pageErrors()).toEqual([]);
+});
+
+test('hear both voices in every Pierre conversation on the first offline visit',async({page,context})=>{
+    test.setTimeout(120_000);
+    await install(page);
+    await page.goto('/sounds');
+    await page.getByRole('button',{name:/Save audio/}).click();
+    await expect(page.getByText('Audio saved',{exact:true})).toBeVisible({timeout:30000});
+    const before = await page.evaluate(()=>localStorage.getItem('lingolift.v1.fr'));
+    await context.setOffline(true);
+    await page.goto('/game/sentence-builder/pierre');
+    const voices=await dayVoices(page);
+    for(const stop of stops) {
+        await playStop(page,stop,voices,{typing:true,review:stop.id==='cafe'});
+        await page.getByRole('button',{name:'All three stops'}).click();
+    }
     expect(await page.evaluate(()=>localStorage.getItem('lingolift.v1.fr'))).toBe(before);
     expect(await page.pageErrors()).toEqual([]);
 });

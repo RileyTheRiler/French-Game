@@ -1229,3 +1229,33 @@ test('hear a photo request and choose the other pastry after a correction',async
     await fits(page);
     expect(await page.pageErrors()).toEqual([]);
 });
+
+test('at the station play Pierre’s line and inspect Lina’s question',async({page})=>{
+    await page.goto('/game/sentence-builder/pierre');
+    await press(button(page,'The late arrival'));
+    for(const tile of ['Je','m’appelle','Pierre.'])await press(button(page,'Add word '+tile));
+    await press(button(page,'Check answer'));
+    await page.evaluate(()=>{
+        window.conversation=[];
+        const play=HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play=async function(){
+            await play.call(this);
+            window.conversation.push(this.src.startsWith('blob:'));
+        };
+    });
+    await press(button(page,'Listen to Pierre'));
+    await expect.poll(()=>page.evaluate(()=>window.conversation)).toEqual([true]);
+    await press(button(page,'Listen to Lina’s reply'));
+    await expect.poll(()=>page.evaluate(()=>window.conversation)).toEqual([true,true]);
+    await press(page.locator('[data-reply] [data-pronounce=parles]'));
+    const panel=page.getByRole('dialog',{name:'Pronunciation of parles'});
+    await expect(panel).toContainText('/paʁl/');
+    await press(button(page,'Close pronunciation'));
+    await press(button(page,'Show meaning'));
+    await expect(page.getByText('I’m Lina. Do you speak English?')).toBeVisible();
+    await fits(page);
+    await press(button(page,'Continue the conversation'));
+    await expect(page.getByRole('heading',{name:'Do you speak French?'})).toBeVisible();
+    await fits(page);
+    expect(await page.pageErrors()).toEqual([]);
+});
