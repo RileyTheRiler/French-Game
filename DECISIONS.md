@@ -409,3 +409,23 @@ Check generated speech inputs, inspector readings, actual audio and listener jud
 ## 2026-12-29 · Test touch playback on current WebKit
 
 On the hosted WebKit 26.0 runner, some slow clips started loading and never reported metadata. Changing the timing of the speed setting failed to fix all affected flows. The standard player passed the repeated tests with Playwright 1.66.1 and WebKit 27.2. Keep the standard player and the new test dependency, retain the written clue and clear a previous audio warning after a successful retry. Keep physical iOS and Android in the manual test plan. The runner cannot establish the cause on a particular phone.
+
+## 2026-12-29 · Let a real partner interpret a clue
+
+A scripted character recognises a limited set of directions. Two people can ask their own questions and explain something in another way. Reuse the existing four objects, drawings, speech models and letter guide. Keep the solo route. A second player can join at any age on a single device.
+
+Give the listener a real reason to ask. Only the speaker opens the drawing. Removing the picture on handoff also removes the English description and any example. A listener can check their understanding aloud before committing to a spot. A missed location leaves the answer hidden so that another clue can matter. Comparing the drawings without guessing is always possible. The [narrative notes](docs/NARRATIVE.md#linas-sticker-book) explain the link to research on clarification.
+
+Each player asks twice and describes twice. Choose each new destination independently. Reorder the other three stickers to avoid identical pictures. The turn summary describes observed actions. It has no access to either person’s explanation. It cannot distinguish an unaided direction from a gesture, a tap on a model, an accidental disclosure or a lucky guess. Keep the summary on the page and leave profiles, recommendations, age and achievements unchanged.
+
+## 2026-12-29 · Preserve the first interpretation in the follow-up
+
+[Lost & found](docs/PARTNERS.md) gives a new partner a different setting. The station and market each have a table and a suitcase. Keep the noun labels available so players can concentrate on describing a relationship. Change who asks for each object between settings. Vary which direction begins with a missing detail. Allow a distinct unsure response and a blank for a skipped turn.
+
+The sheets can be printed or displayed independently. Send each player only their own role. The generated HTML contains only that role’s two pictures, no answer to its listening turns and no scripts. The key stays with the facilitator. The observer compares first and final choices and records any requests for detail separately. This is a limited check on familiar words in a new arrangement. It cannot establish an effect on learning.
+
+## 2026-12-29 · Check a real installed upgrade
+
+A fresh offline visit alone cannot reveal a lost profile, a stale worker or a repeated download after a release. Keep [one optional check](scripts/verify-update.mjs) for two local production builds on the same origin. Populate the old version through its public controls. Wait until the installed page references the new bundle, compare both profile strings, look for redundant pack requests and play the installed game with the network and system voice disabled. Share the byte comparison with the public production check.
+
+The script requires different application bundles. A build of the same code with only a different release marker would make the result uninformative. Use the previous published version and a candidate with application changes. An explicit migration of saved data may require a different equality check.

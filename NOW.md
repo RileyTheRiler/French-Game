@@ -2,6 +2,10 @@
 
 [Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
 
+Want to play with someone beside you? Open [Play together](https://french-game-beryl.vercel.app/stickers/together). Pick Sun and Moon. Sun asks about a sticker, then looks away. Moon checks a private picture and gives a clue. Hide the picture and pass the screen back. Try **How to check** before confirming where you put the sticker. You can ask again, change your mind or compare without guessing. The four pages end with a reminder of what you did together.
+
+Try [Lost & found](docs/PARTNERS.md) off screen. Use one station or market page each. Keep the first idea and the final choice separate. If you plan to observe a starting attempt, use one of those settings **before** showing the garden and save the other for a new partner.
+
 On [Letters & sounds](https://french-game-beryl.vercel.app/sounds), select French. Play *Sans sucre* and *Sans alcool*. Tap *Sans* in each one, then try **Word alone**. In *Trois heures et demie*, compare the last letter of *Trois* with the end of *heures*. The first s makes /z/, the second stays silent.
 
 Choose Spanish on the same page and look up *mediodía*. Try the two different i tiles. The first glides into o. The stressed í starts its own syllable. Try *hoy* and listen for the vowel at the end. The guide skips syllable breaks when the reading can vary, as in *cliente*.
@@ -84,7 +88,7 @@ For the optional review, see [how to compare an independent translation with the
 
 ## Next
 
-Use [the new listening forms](docs/VALIDATION.md#1-listen-without-seeing-the-intended-word) to compare short words and phrases. Check whether new players can explain the character’s age and use their own words with Lina. Check speech, installation, recording and interrupted playback on physical iOS and Android devices. Arrange independent review of both languages, including dialect choices and the leap from guided listening to unscripted speech. Streaks and cross-device sessions are deferred. Learners can play without signing up.
+Check whether independent partners can understand each other using [fresh pictures](docs/PARTNERS.md). Use [the new listening forms](docs/VALIDATION.md#1-listen-without-seeing-the-intended-word) to compare short words and phrases. Check whether new players can explain the character’s age and use their own words with Lina. Check speech, installation, recording and interrupted playback on physical iOS and Android devices. Arrange independent review of both languages, including dialect choices and the leap from guided listening to unscripted speech. Streaks and cross-device sessions are deferred. Learners can play without signing up.
 
 [Backlog](ROADMAP.md) · [Narrative research](docs/NARRATIVE.md) · [Change log](CHANGELOG.md) · [Decisions](DECISIONS.md)
 

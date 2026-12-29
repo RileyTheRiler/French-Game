@@ -82,6 +82,10 @@ Use a speaker who knows the local variety well and an educator familiar with dev
 
 A separate learner test could compare hearing one model with hearing two forms and a note, keeping practice time constant. A week later, change the object, the listener and what they already know. Does the learner make the request clear, for example by naming the object when a pronoun would be ambiguous? Judge the communicative outcome before checking whether a particular form appeared.
 
+### Two people and a fresh picture
+
+The [partner guide](PARTNERS.md) describes a small usability exercise with a speaker, a listener and an unseen arrangement. Keep initial choices, later choices, requests for detail and skipped turns separate. Check image interpretation before treating a mix-up as a language issue. The speaker’s sheet is the reference for the listener’s choices. A follow-up question prompted by an intentionally incomplete direction has a different meaning from an unprompted one.
+
 ## 3. Test a learning claim
 
 Start with **one** question. Does adapting a familiar request in a new message help a person make a different request a week later? The game currently records a form match and whether the activity was finished. Neither provides that answer.

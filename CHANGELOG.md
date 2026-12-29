@@ -337,3 +337,10 @@
 - See syllable divisions in 709 recorded Spanish words. Tap a vowel in *mediodía* to highlight its neighbour and see how the two sounds fit together.
 - Added 49 short French recordings and replaced 39 French and nine Spanish clips. Existing full audio downloads can reuse 129 of the 161 primary packs. The four new listening review forms keep individual words separate from context.
 - Lina’s sticker game clears the audio warning once a retry starts successfully. If playback is blocked, **Read clue** remains available.
+
+## 29 December 2026 · Play together
+
+- Open **Play together** from Practice or the sticker book. Two people can ask, describe, check a guess and give another clue across four fresh garden pictures in either language.
+- A private drawing appears only after the player opens it. Hiding it removes the drawing, its description and the example. The listener can choose by text or picture, make a correction or compare without a guess.
+- Text view, normal and slow speech, the pronunciation panel and keyboard controls work offline. The album summary sits on the open page. A new game starts with new pictures and leaves both learning profiles alone.
+- [Lost & found](docs/PARTNERS.md) adds 32 separate role sheets for a station and a market. Mark an initial idea and final choice on paper or in an offline browser. The generator can also produce tagged A4 PDFs.

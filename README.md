@@ -11,6 +11,7 @@ Read [the game concept](docs/CONCEPT.md) for a walk through the first day, the c
 - **World** opens in the playroom. Listen to the prompt and tap a picture or press 1, 2 or 3. Find five different objects to walk to the bakery. Follow the story and handle practical situations to unlock more of the neighbourhood. Older characters can run errands, cycle, take the tram and travel farther.
 - **[Lina’s picnic](https://french-game-beryl.vercel.app/picnic)** is open from the start. Ask about the group or the bus. Suggest a time and place together or in two messages. If the reply is unclear, change the wording or build it with phrases. Confirm the plan, see who comes, then fix Sam’s misunderstanding. Play in either language without changing your character or scores.
 - **[Lina’s sticker book](https://french-game-beryl.vercel.app/stickers)** brings back four familiar playroom objects. Tell Lina where a sticker goes. She will put it where she thinks you meant. Give a new direction if needed. On the second page only Lina knows the answer. Ask where your sticker belongs and use her clue to place it. Text view, phrases, individual word sounds and recorded examples work offline after installation.
+- **[Play together](https://french-game-beryl.vercel.app/stickers/together)** lets two people share one screen. Ask about a sticker, describe the private picture, hide it and see what your partner understood. Either person can ask for another clue. Try the [station and market](docs/PARTNERS.md) on separate screens or on paper.
 - **[Growth journal](https://french-game-beryl.vercel.app/grow)** follows a child from first words to a festival in 18 scenes. Listen for a cat, call for a parent, ask for a drink, then use language to plan and negotiate with friends. Try the character’s current move in **[Play in the park](https://french-game-beryl.vercel.app/grow/moves)**. In **How familiar words grow**, recall what the character said about a ball at different ages, then compare the words and sounds. Each language has its own story and progress. Open **What do the ages mean?** and pick a picture to compare understanding and speaking in [the early samples](docs/GROWTH.md#what-the-observations-support).
 - **[Two ways to ask](docs/GROWTH.md#two-ways-to-ask-for-the-same-thing)** lets you compare your wording with the story model. At the end of the first French scene, try *De l’eau !* Later, in Spanish, try *Yo quiero agua.* You can play both versions, slow them down and inspect any word.
 - **[Town map](https://french-game-beryl.vercel.app/map)** shows the seven places in Bellevue or Villa Sol. Select a sign to hear it, see the residents and find out how to travel there. You can still read a delivery clue while choosing a destination.
@@ -58,11 +59,22 @@ npm run dev
 
 The development server normally opens at [localhost:5173](http://localhost:5173). A clean production build is served by `npm run build` followed by `npm run preview`.
 
+## Test an installed update
+
+Run `npm run build` in a current checkout and keep the previous production build in a separate directory. Use a trusted local build of LingoLift that already has the picnic, practice levels and offline downloads. The sticker release `7c5ca0e` and the pronunciation release `3c54acc` both work as a starting point. The two builds must have different app entry files.
+
+```sh
+npm run test:upgrade -- ../previous/dist
+```
+
+The check serves each build in turn on a temporary loopback address. It makes a correction due in each language, starts two different picnic plans and saves the audio. It verifies that the newly installed app keeps both records and reuses unchanged optional packs. With the network and device voice disabled it checks the audio bytes in both partner games, completes both plans and checks each profile again. It uses a fresh Chromium context. The check has no access to your browser profile.
+
 ## Verify changes
 
 ```sh
 npm run lint
 npm test
+python3 -m unittest scripts.test_french_reading scripts.test_spanish_reading
 npx playwright install chromium firefox webkit
 npm run test:e2e
 npm run build
@@ -70,7 +82,7 @@ npm run test:offline
 npm run test:compat
 ```
 
-Set `CHROMIUM_PATH` to a local Chrome or Chromium executable to use an existing installation. With `npm run preview` running on port 4173, run `node scripts/verify-release.mjs` to exercise a production build. The compatibility suite uses Chromium and WebKit phone profiles and desktop Firefox. On Linux, Playwright may also need its recommended OS dependencies. For a longer release audit, run `npm run test:journey` after a production build. Two fresh browsers travel from the playroom to the theatre, complete all 72 growth turns and 24 missions per language and answer every core card through the interface.
+Set `CHROMIUM_PATH` to a local Chrome or Chromium executable to use an existing installation. Start `npm run preview` and run `node scripts/verify-release.mjs` in another shell. The default port is 4173. If Vite selected a different local port, supply it explicitly, for example `node scripts/verify-release.mjs --port=4178`. The compatibility suite uses Chromium and WebKit phone profiles and desktop Firefox. On Linux, Playwright may also need its recommended OS dependencies. For a longer release audit, run `npm run test:journey` after a production build. Two fresh browsers travel from the playroom to the theatre, complete all 72 growth turns and 24 missions per language and answer every core card through the interface.
 
 For a broader screen and accessibility check, run `npm run test:layouts` after building. Chromium opens each entry on a fresh profile in French and Spanish. It checks for overflow, visible controls, unnamed buttons and loading errors at 320, 568, 768 and 1440 pixels. It also runs axe on the smallest and largest layouts. Interaction flows and assistive technology still need separate testing.
 
@@ -84,7 +96,8 @@ The main branch workflow verifies the Vercel deployment for the pushed revision,
 - `src/data/videoContent.js`, `mediaClips.js` and `scenesEs.js` hold the scene scripts. The player and both captioned collections use the same transcript and question format.
 - `src/pronunciation` maps spelling to sound and provides the interactive inspector.
 - `src/App.jsx` and the original game modules serve the French collection.
-- [Independent review](docs/VALIDATION.md) describes the local listening kit, bilingual calibration examples and a proposed delayed communication study. Run `npm run review:voices` for ten offline listening forms. Run `npm run review:vocabulary` for 12 [translation sheets](docs/VALIDATION.md#vocabulary-review) with a separate answer key.
+- [Independent review](docs/VALIDATION.md) describes the local listening kit, bilingual calibration examples and a proposed delayed communication study. Run `npm run review:voices` for 14 offline listening forms. Run `npm run review:vocabulary` for 12 [translation sheets](docs/VALIDATION.md#vocabulary-review) with a separate answer key.
+- [Private role sheets](docs/PARTNERS.md) give a listener separate first and final choices. Use `npm run review:pictures` to generate 32 HTML pages, or `npm run review:pictures -- --pdf` for the printable copies too.
 - [Narrative design and evidence](docs/NARRATIVE.md) and [audio production and credits](docs/SPEECH.md) document the content pipeline.
 - [Current work](NOW.md) · [Roadmap](ROADMAP.md) · [Change history](CHANGELOG.md) · [Decisions](DECISIONS.md) · [Test report](TEST_REPORT.md)
 
