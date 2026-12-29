@@ -8,6 +8,7 @@ import { french } from '../src/learning/data/fr.js';
 import { spanish } from '../src/learning/data/es.js';
 import { firstWords } from '../src/learning/data/first.js';
 import { catalogExamples, soundExamples } from '../src/learning/data/patterns.js';
+import { previewLines } from '../src/learning/growth/preview.js';
 import { requestLines } from '../src/learning/growth/requests.js';
 import { pictureLines } from '../src/learning/growth/picturePhrases.js';
 import { stickerLines } from '../src/learning/stickers/lines.js';
@@ -45,7 +46,7 @@ export function starterSpeech() {
             const samples=JSON.parse(readFileSync(new URL('../src/learning/growth/firstReports.json',import.meta.url),'utf8'));
             // Preserve the order and content digest of the installed set.
             // New lessons can reuse earlier clips without sending them again.
-            const installed=[], additions=[], family=[], reading=[], garden=[], handoff=[], included=new Set();
+            const installed=[], additions=[], family=[], reading=[], garden=[], handoff=[], ages=[], included=new Set();
             function include(clip,group) {
                 if (!clip || included.has(clip.path)) return;
                 included.add(clip.path);
@@ -106,6 +107,7 @@ export function starterSpeech() {
                 addLesson(reading,[],[course.find(unit=>unit.id==='bakery').read[0]]);
                 addLesson(garden,[],gardenLines(lang));
                 addLesson(handoff,[],handoffLines(lang));
+                addLesson(ages,[],previewLines(lang));
             }
             const emit=group=>{
                 const offsets={};
@@ -121,7 +123,7 @@ export function starterSpeech() {
                 return {file,bytes,offsets};
             };
             // The original fields also work for clients with a single pack.
-            const index={...emit(installed),additions:[emit(additions),emit(family),emit(reading),emit(garden),emit(handoff)]};
+            const index={...emit(installed),additions:[emit(additions),emit(family),emit(reading),emit(garden),emit(handoff),emit(ages)]};
             this.emitFile({type:'asset', fileName:comparisonPath.slice(1), source:JSON.stringify(index)});
         }
     };
