@@ -6,7 +6,8 @@ import readings from './fr.json';
 
 describe('French glides after a vowel',()=>{
     it.each([
-        ['soleil','sɔlɛj','s o l e il'], ['Soleil','sɔlɛj','S o l e il'],
+        ['soleil','solɛj','s o l e il'], ['Soleil','solɛj','S o l e il'],
+        ['soleils','solɛj','s o l e il s'],
         ['conseils','kɔ̃sɛj','c on s e il s'], ['bouteille','butɛj','b ou t e ill e'],
         ['réveil','ʁevɛj','r é v e il'], ['réveille','ʁevɛj','r é v e ill e'],
         ['abeilles','abɛj','a b e ill es'], ['oreille','ɔʁɛj','o r e ill e'],

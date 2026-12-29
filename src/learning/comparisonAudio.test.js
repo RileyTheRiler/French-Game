@@ -3,8 +3,12 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { Buffer } from 'node:buffer';
 import { starterSpeech } from '../../scripts/starter-speech.mjs';
+import { phraseTokens } from '../pronunciation/tokenize';
+import { analyzeWord } from '../pronunciation/analyze';
+import { contrastClip } from './data/contrasts';
+import { walkLines } from './data/soundWalks';
 import { soundExamples } from './data/patterns';
-import { comparisonPath, slicePath } from './speechPacks';
+import { comparisonPath, packPath, slicePath } from './speechPacks';
 
 const assets = new Map();
 starterSpeech().generateBundle.call({
@@ -32,15 +36,37 @@ beforeEach(()=>{
 });
 afterEach(()=>vi.unstubAllGlobals());
 
-it('covers both comparison lists, reuses starter slices and preserves every installed recording byte',async()=>{
+// Build the expected word list from the inspector's actual rules. An isolated
+// word cannot substitute for an audible liaison or a different speaker.
+function needed(lang) {
+    const speech = new Set(soundExamples[lang].map(s=>s.toLowerCase()));
+    const contrasts = new Set(lang==='fr' ? ['tu','du','sur','ton','sous'] : ['la palabra es una.']);
+    for (const line of walkLines(lang)) {
+        speech.add(line.toLowerCase());
+        for (const {word,next,phrase} of phraseTokens(line.toLowerCase())) {
+            speech.add(word);
+            const reading=analyzeWord(word,lang,next,phrase);
+            if (reading.beforeEt || reading.beforeSucre || reading.link || reading.muted) speech.add(word+' '+next);
+        }
+    }
+    for (const word of speech) {
+        const alternate=contrastClip(lang,word);
+        if (alternate) contrasts.add(alternate.toLowerCase());
+    }
+    return {speech,contrasts};
+}
+
+it('covers the comparison lists and sound walks with the exact installed recordings',async()=>{
     const {readClip} = await import('./speechPacks');
     const visited = new Set();
     const original = new Map();
     for (const lang of ['fr','es']) {
         for (const voice of ['speech','contrasts']) {
-            const {files,clips} = sample(lang,voice);
-            const words = voice==='speech' ? new Set(soundExamples[lang].map(s=>s.toLowerCase())) :
-                lang==='fr' ? ['tu','du','sur','ton','sous'] : ['la palabra es una.'];
+            const {files,clips,core} = sample(lang,voice);
+            // Vite also installs the first listening and speaking packs.
+            // The train question already belongs to the first Spanish pack.
+            for (const name of files.slice(0,core)) data.set(packPath(name),full(name));
+            const words=needed(lang)[voice];
             for (const word of words) {
                 const [pack,start,size] = clips[word];
                 const name=files[pack];

@@ -43,6 +43,7 @@ import { signs } from '../src/learning/data/signs.js';
 import { SHADOWING_PHRASES } from '../src/data/shadowingData.js';
 import { vocabularyList } from '../src/data/vocabulary.js';
 import { prosodyDrills, rhythmWords } from '../src/data/speechDrills.js';
+import { walkLines } from '../src/learning/data/soundWalks.js';
 import { errands } from '../src/learning/data/errands.js';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -300,6 +301,12 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     // even if the activity that introduced one of these lines changes.
     add(...pictureLines(lang), ...Object.values(sampleWords[lang].items).map(item=>item.word));
     appendBatch();
+    add(...walkLines(lang));
+    appendBatch();
+    if (lang==='fr') {
+        add(...endings,...compoundNumbers,...plusLinks,...verbLinks,...relayLinks,...estLinks,...coursePairs);
+        appendBatch();
+    }
     const list = [...unique.values()];
     if (lang==='fr') {
         const links = [];

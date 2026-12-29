@@ -96,12 +96,14 @@ def pack():
     if args.pack_like:
         # A small re-recording near the beginning would otherwise shift
         # every subsequent pack. Keep later boundaries even when one
-        # group grows enough to split. New lines can still fill the tail.
+        # group grows enough to split. Start additions in a new pack so
+        # devices that have the last pack can keep it through an update.
         previous = json.loads(args.pack_like.read_text())["clips"]
         if list(previous) != [line.lower() for line in lines[:len(previous)]]:
             parser.error("The previous catalog must be an exact prefix of the new one")
         existing = len(previous)
         starts = {n for n, (_, offset, _) in enumerate(previous.values()) if offset == 0}
+        starts.add(existing)
     for n, text in enumerate(lines):
         data = cache_path(text).read_bytes()
         if n == 80 and not args.contrasts:  # eight nursery prompts, 24 listening texts and 48 model utterances

@@ -5,6 +5,8 @@ import { firstWords } from '../src/learning/data/first.js';
 import { soundExamples } from '../src/learning/data/patterns.js';
 import { pictureLines } from '../src/learning/growth/picturePhrases.js';
 import { stickerLines } from '../src/learning/stickers/lines.js';
+import { walkLines } from '../src/learning/data/soundWalks.js';
+import { analyzeWord } from '../src/pronunciation/analyze.js';
 import { phraseTokens } from '../src/pronunciation/tokenize.js';
 import { comparisonPath, slicePath } from '../src/learning/speechPacks.js';
 
@@ -64,9 +66,24 @@ export function starterSpeech() {
                     const alternate=contrastClip(lang,key);
                     if (alternate) include(other.clip(alternate.toLowerCase()));
                 }
-                for (const word of soundExamples[lang]) {
-                    const key=word.toLowerCase();
-                    if (!keys.has(key)) include(clip(key));
+                // Walks use words from several units. Keep the optional
+                // speaker and only the connected readings the panel plays.
+                const examples=new Set(soundExamples[lang].map(s=>s.toLowerCase()));
+                for (const line of walkLines(lang)) {
+                    examples.add(line.toLowerCase());
+                    for (const {word,next,phrase} of phraseTokens(line.toLowerCase())) {
+                        examples.add(word);
+                        const reading=analyzeWord(word,lang,next,phrase);
+                        if (reading.link || reading.muted || reading.beforeEt || reading.beforeSucre) {
+                            examples.add(word+' '+next);
+                        }
+                    }
+                }
+                for (const key of examples) {
+                    if (keys.has(key)) continue;
+                    include(clip(key));
+                    const alternate=contrastClip(lang,key);
+                    if (alternate) include(other.clip(alternate.toLowerCase()));
                 }
             }
             const source=Buffer.concat(extra);

@@ -22,6 +22,9 @@ const matches = {
 for (const letter of 'bdfgmnprtz') matches[letter + letter] = matches[letter];
 const groups = Object.fromEntries(Object.entries(matches).map(([key, value]) => [key, value.split('|')]));
 const preferred = {
+    // Match the SIWIS model and Lexique 3.83. Keep the more open first
+    // vowel from ipa-dict visible as an alternative in the panel.
+    soleil:'solɛj', soleils:'solɛj',
     // In these future and conditional examples the e before r drops.
     publierons:'pybliʁɔ̃', vérifierons:'veʁifiʁɔ̃', justifierait:'ʒystifiʁɛ',
     // In the cluster + ions forms here, i represents a vowel and glide.
