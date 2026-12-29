@@ -1,4 +1,5 @@
 import { firstWords } from '../data/first.js';
+import { familyRequest } from '../growth/requests.js';
 
 export const objects=['ball','book','bear'];
 export const places=['seat','below','tree'];
@@ -38,8 +39,11 @@ export function gardenWords(lang) {
     const words=firstWords(lang).filter(item=>objects.includes(item.object));
     const noun=id=>words.find(item=>item.object===id).answer;
     const name=id=>words.find(item=>item.object===id).meaning;
+    const bare=id=>noun(id).split(' ').at(-1);
     return {
-        noun,name,
+        noun,name,bare,
+        mine:id=>lang==='fr'?'Mon '+bare(id)+' !':'¡Mi '+bare(id)+'!',
+        want:id=>familyRequest(lang,id).line,
         cue:id=>lines.cue(noun(id)),
         identify:id=>lines.identify(noun(id)),
         question:id=>lines.question(noun(id)),
@@ -61,6 +65,7 @@ export function gardenLines(lang) {
         ...objects.flatMap(id=>[
             game.noun(id),game.cue(id),game.identify(id),game.question(id),
             ...places.map(place=>game.report(id,place))
-        ])
+        ]),
+        ...objects.flatMap(id=>[game.bare(id),game.mine(id),game.want(id)])
     ])];
 }
