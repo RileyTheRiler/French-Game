@@ -1,0 +1,64 @@
+import { firstWords } from '../data/first.js';
+
+export const objects=['ball','book','bear'];
+export const places=['seat','below','tree'];
+
+const copy={
+    fr:{
+        point:'Là !',
+        ask:'Où ?',
+        empty:'Je ne le vois pas.',
+        found:'Je l’ai trouvé !',
+        cue:noun=>'Tu vois '+noun+' ?',
+        identify:noun=>'C’est '+noun+'.',
+        question:noun=>'Où est '+noun+' ?',
+        report:(noun,place)=>capital(noun)+' est '+place+'.',
+        seat:'sur le banc', below:'sous le banc', tree:'derrière l’arbre'
+    },
+    es:{
+        point:'¡Ahí!',
+        ask:'¿Dónde?',
+        empty:'No veo nada aquí.',
+        found:'¡Aquí está!',
+        cue:noun=>'¿Ves '+noun+'?',
+        identify:noun=>'Es '+noun+'.',
+        question:noun=>'¿Dónde está '+noun+'?',
+        report:(noun,place)=>capital(noun)+' está '+place+'.',
+        seat:'encima de la banca', below:'debajo de la banca', tree:'detrás del árbol'
+    }
+};
+function capital(text) {
+    return text[0].toUpperCase()+text.slice(1);
+}
+
+export const locationNames={seat:'on the bench',below:'under the bench',tree:'behind the tree'};
+
+export function gardenWords(lang) {
+    const lines=copy[lang];
+    const words=firstWords(lang).filter(item=>objects.includes(item.object));
+    const noun=id=>words.find(item=>item.object===id).answer;
+    const name=id=>words.find(item=>item.object===id).meaning;
+    return {
+        noun,name,
+        cue:id=>lines.cue(noun(id)),
+        identify:id=>lines.identify(noun(id)),
+        question:id=>lines.question(noun(id)),
+        report:(id,place)=>lines.report(noun(id),lines[place]),
+        tell:place=>capital(lines[place])+'.',
+        point:lines.point,ask:lines.ask,
+        empty:lines.empty,found:lines.found
+    };
+}
+
+// Keep the recorded phrases and clickable elements in a single inventory.
+export function gardenLines(lang) {
+    const game=gardenWords(lang);
+    return [...new Set([
+        game.point,game.ask,game.empty,game.found,
+        ...places.map(game.tell),
+        ...objects.flatMap(id=>[
+            game.noun(id),game.cue(id),game.identify(id),game.question(id),
+            ...places.map(place=>game.report(id,place))
+        ])
+    ])];
+}

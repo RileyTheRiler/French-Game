@@ -9,6 +9,14 @@ def render(text, source):
 
 
 class FrenchReading(unittest.TestCase):
+    def test_the_last_s_in_nounours_is_already_spoken_before_est(self):
+        for place in ("sur le banc", "sous le banc", "derrière l’arbre"):
+            with self.subTest(place=place):
+                for end in ("ʁz", "ʁ", "ʁs", "ʁsz"):
+                    source = f"lə- nunˈu{end} ɛ"
+                    self.assertEqual(render(f"Le nounours est {place}.", source), "lə- nunˈuʁs ɛ")
+        self.assertEqual(render("Les arbres.", "lez ˈaʁbʁ"), "lez ˈaʁbʁ")
+
     def test_pierre_uses_the_time_and_amount_links_but_no_false_endings(self):
         cases = [
             ("Moi, c’est Lina. Tu parles anglais ?", "ty pˈaʁlz ɑ̃ɡlˈɛ?", "ty pˈaʁl ɑ̃ɡlˈɛ?"),

@@ -209,6 +209,9 @@ def french_reading(text, phonemes):
         value = value.replace(source, target)
     for source, target in FR_SOUNDS.items():
         value = value.replace(source, target)
+    # Nounours ends in one /s/ even before est. The voice can add a
+    # spurious /z/ here and the spelling rule above supplies the /s/.
+    value = re.sub(r"nunˈuʁs+z?(?= ɛ\b)", "nunˈuʁs", value)
     # The final c of convainc is silent. The infinitive convaincre
     # keeps both consonants in /kʁ/.
     value = re.sub(r"kɔ̃vˈɛ̃k(?=$|[ .,!?])", "kɔ̃vˈɛ̃", value)
