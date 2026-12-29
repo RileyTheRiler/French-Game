@@ -45,7 +45,6 @@ export const hasActiveExample = () => Boolean(active);
 function releaseClip(take) {
     if (take.audio) {
         take.audio.onended = null;
-        take.audio.onplaying = null;
         take.audio.pause();
         take.audio.removeAttribute('src');
         take.audio = null;
@@ -110,18 +109,7 @@ export async function playExample(text, lang, { rate=0.92, offlineOnly=false, se
             take.audio = new Audio(take.url);
         }
         const player = take.audio;
-        const speed = Math.max(.5,Math.min(1.5,rate/.92));
-        // Setting a non-default rate while WebKit is still opening an
-        // MP3 can stall the media pipeline. Wait until the player is running.
-        if (speed!==1 && player.readyState===0) {
-            player.onplaying = () => {
-                if (active!==take) return;
-                player.onplaying = null;
-                player.playbackRate = speed;
-            };
-        } else {
-            player.playbackRate = speed;
-        }
+        player.playbackRate = Math.max(.5,Math.min(1.5,rate/.92));
         player.preservesPitch = true;
         player.onended = end;
         await player.play();
