@@ -723,3 +723,9 @@ A learner can have the game on one device and want to try one scene on another. 
 Offer the files on request and exclude both from installation and the app’s navigation fallback. A service worker should never return the shell as the contents of a download. A direct link must work when the Progress page loads late or is already available. Check the bytes and suggested names, including on the public site.
 
 Keep the observation sheet optional. A willing observer can note the first response, help and subsequent response without writing down anyone’s message, name or voice. The sheet makes no network requests while in use. Following an explicit link to the site opens the live game separately. One successful exchange cannot establish retention or a learner’s developmental age. Try a different plan with an unfamiliar partner later. See [the proposed comparison](docs/LEARNING_EVIDENCE.md#what-if-the-activity-suggests-the-answer).
+
+## 2026-12-29 · Keep each downloaded document independent
+
+Each file allows its own embedded script by hash. In the [WebKit comparison](https://github.com/RileyTheRiler/French-Game/actions/runs/52634068053), reusing a page through `about:blank` and injecting the second document left the first script policy in effect. The worksheet script was blocked. A new tab, a worksheet opened first and a normal document navigation all worked. Keep the script restrictions and use independent tabs in the main test. Check startup errors and external requests on both pages, then switch back and verify the language and the instructions.
+
+The hosted [direct file check](https://github.com/RileyTheRiler/French-Game/blob/cef47e8/compatibility/portable-trail.spec.js) also opens the built HTML files by path in the runner’s clean checkout. It covers same-tab navigation as well as separate tabs. An actual phone’s file viewer can still behave differently.

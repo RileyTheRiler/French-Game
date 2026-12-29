@@ -16,7 +16,7 @@ Choose French or Spanish at the top of the game. **First time here?** Point to a
 - In French, choose **Three ways to read x**. In Spanish, try **Which n is it?** What can you predict about a second word? Tap a word to inspect it or use the arrow keys and Enter in a line. Escape closes the guide.
 - For **Lantern Night**, play with someone. One person gets a change of plan. The other writes down what they heard before asking a question. Can they meet in time?
 
-To see where a new player needs help, choose **Get the optional sheet** while connected. With their agreement, select **Live site** or **Offline file** and a scene. Let them make their first attempt before offering help. Use the preset choices to keep the first attempt and any improvement separate. Clear the sheet on a shared device. It sends nothing. Copies you print or put on the clipboard remain yours.
+To see where a new player needs help, choose **Get the optional sheet** while connected. Keep the game open in one tab and open the sheet in another. With their agreement, select **Live site** or **Offline file** and a scene. Let them make their first attempt before offering help. Use the preset choices to keep the first attempt and any improvement separate. Clear the sheet on a shared device. It sends nothing. Copies you print or put on the clipboard remain yours.
 
 ## First words and growing up
 
@@ -187,6 +187,8 @@ Open [How practice works](https://french-game-beryl.vercel.app/evidence) from Pr
 The red kite connects [18 scenes within the existing neighbourhoods](docs/GROWTH.md). Each character keeps access to previously unlocked places. The early scenes draw on parent reports for French and Mexican Spanish. The ages are a fictional timeline, and a learner can choose any course band in Practice.
 
 ## Release status
+
+The [hosted file checks](https://github.com/RileyTheRiler/French-Game/actions/runs/52634487312) opened the saved documents offline in Chromium, WebKit and Firefox. The [test report](TEST_REPORT.md#29-december-2026--a-game-and-a-worksheet-in-separate-tabs) explains why the main compatibility check also keeps both tabs open.
 
 To check the new handoff locally after a build, run `node scripts/verify-lantern.mjs`. It takes both roles across all eight plans in each language. It checks which letters, recordings and notes a listener can access offline. The [playtest](docs/EXCHANGE.md#lantern-night) checks what a person takes away from the same scene.
 

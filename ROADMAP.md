@@ -5,6 +5,7 @@
 - [x] P0 · Save a playable bilingual file directly from Progress. Keep both downloads out of installation and verify files against each build.
 - [x] P0 · Fix focus on the direct link and the moving letter target after a language change. Exercise a real download with the network turned off during play.
 - [x] P1 · Give an observer a private way to distinguish the first attempt, the response after a question and an uncertain outcome.
+- [x] P0 · Open the two saved files directly in the hosted browsers. Exercise both tabs without carrying the first page’s security policy into the second one.
 - [ ] P1 · Try opening the saved file from Files and Downloads on physical iOS and Android phones. Check the letter guide with a hardware keyboard, VoiceOver and TalkBack. Record the browser or viewer and where each person needed help.
 - [ ] P1 · With permission, try one scene with a new player. Compare a first listen with a clarification and check the intelligibility of the voices with independent fluent listeners. Keep these results separate.
 - [ ] P1 · Later, change the partner and the message. Can the listener act on a new time and place without seeing a model? Treat results as observations until a suitable comparison study is in place.

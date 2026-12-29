@@ -524,3 +524,8 @@ Select **x** in French *six* or *dix* to hear the number alone, in a clock time 
 - To help someone observe a first attempt, save the optional worksheet separately. It uses preset choices and offers a local summary to copy, print or clear.
 - Fixed two problems seen in testing. The direct link now brings the download section into view after the page loads. In the downloaded sound game, changing languages and selecting a letter no longer moves that letter during the tap.
 - The installed app skips the downloads. Each release builds the files from source and checks the two attachments at the public address.
+
+## 29 December 2026 · Using the worksheet beside the game
+
+- Clarified how to keep the optional worksheet in a separate tab while someone plays. The compatibility check now switches back to the game, checks the language and returns to the selected instructions.
+- Checked the actual files offline in three browser engines. Earlier downloads from `23e795a` have the same games, audio and worksheet. The files identify the revision they came from.
