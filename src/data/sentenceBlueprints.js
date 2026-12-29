@@ -10,18 +10,18 @@ export const SENTENCE_BLUEPRINTS = [
             children: [
                 {
                     type: 'subject_group',
-                    label: 'Subject Group (Who?)',
+                    label: 'Who?',
                     color: 'indigo',
                     children: [
                         { type: 'article', label: 'Article', text: 'Le', color: 'slate' },
-                        { type: 'adjective', label: 'Adj (Size)', text: 'petit', color: 'emerald' },
+                        { type: 'adjective', label: 'Size adjective', text: 'petit', color: 'emerald' },
                         { type: 'noun', label: 'Noun', text: 'chat', color: 'indigo' },
-                        { type: 'adjective', label: 'Adj (Color)', text: 'noir', color: 'emerald' }
+                        { type: 'adjective', label: 'Color adjective', text: 'noir', color: 'emerald' }
                     ]
                 },
                 {
                     type: 'verb_group',
-                    label: 'Verb (Action)',
+                    label: 'What happens?',
                     color: 'rose',
                     children: [
                         { type: 'verb', label: 'Verb', text: 'dort', color: 'rose' }
@@ -29,17 +29,25 @@ export const SENTENCE_BLUEPRINTS = [
                 },
                 {
                     type: 'complement',
-                    label: 'Location (Where?)',
+                    label: 'Where?',
                     color: 'amber',
                     children: [
-                        { type: 'preposition', label: 'Prep', text: 'sur', color: 'slate' },
+                        { type: 'preposition', label: 'Preposition', text: 'sur', color: 'slate' },
                         { type: 'article', label: 'Article', text: 'le', color: 'slate' },
                         { type: 'noun', label: 'Noun', text: 'canapé', color: 'amber' }
                     ]
                 }
             ]
         },
-        explanation: 'Notice how the adjectives sandwich the noun here. "Petit" (BANGS) comes before, "Noir" (Color) comes after.'
+        explanation: 'Here the size comes before the noun and the color follows it. Read the three words together.',
+        change: {
+            title: 'Help Lina find her dog',
+            prompt: 'Lina is looking for her little white dog. Tell her that the little white dog is asleep on the sofa.',
+            hints: [['chien', 'dog'], ['blanc', 'white']],
+            sentence: 'Le petit chien blanc dort sur le canapé.',
+            translation: 'The little white dog is sleeping on the sofa.',
+            check: 'Where did you put the size and the color? Listen for the noun between them.'
+        }
     },
     {
         id: 'sb2',
@@ -60,12 +68,12 @@ export const SENTENCE_BLUEPRINTS = [
                 },
                 {
                     type: 'verb_group',
-                    label: 'Verb Group (Negative)',
+                    label: 'Negative verb group',
                     color: 'rose',
                     children: [
-                        { type: 'negation', label: 'Neg 1', text: 'ne', color: 'red' },
+                        { type: 'negation', label: 'Negation', text: 'ne', color: 'red' },
                         { type: 'verb', label: 'Verb', text: 'mange', color: 'rose' },
-                        { type: 'negation', label: 'Neg 2', text: 'pas', color: 'red' }
+                        { type: 'negation', label: 'Negation', text: 'pas', color: 'red' }
                     ]
                 },
                 {
@@ -73,18 +81,26 @@ export const SENTENCE_BLUEPRINTS = [
                     label: 'Object',
                     color: 'amber',
                     children: [
-                        { type: 'partitive', label: 'Partitive', text: 'de', color: 'slate', note: 'Becomes "de" in negative' },
+                        { type: 'partitive', label: 'After negation', text: 'de', color: 'slate', note: 'Here ‹de la viande› becomes ‹de viande› in the negative.' },
                         { type: 'noun', label: 'Noun', text: 'viande', color: 'amber' }
                     ]
                 }
             ]
         },
-        explanation: 'The "ne...pas" structure hugs the verb. Also, "du/de la" changes to just "de" after a negative!'
+        explanation: 'In this written negative, ‹ne› and ‹pas› go on either side of the verb. You may hear people leave out ‹ne› in conversation.',
+        change: {
+            title: 'Order lunch',
+            prompt: 'A server offers you salmon. Write a full sentence to tell them you don’t eat fish.',
+            hints: [['poisson', 'fish']],
+            sentence: 'Je ne mange pas de poisson.',
+            translation: 'I don’t eat fish.',
+            check: 'How did you make the verb negative? What word comes just before the food?'
+        }
     },
     {
         id: 'sb3',
         sentence: "Elle lui a donné une fleur.",
-        translation: "She gave him/her a flower.",
+        translation: "She gave him or her a flower.",
         level: 'A2',
         structure: {
             type: 'root',
@@ -100,17 +116,17 @@ export const SENTENCE_BLUEPRINTS = [
                 },
                 {
                     type: 'verb_group',
-                    label: 'Compound Verb w/ Object',
+                    label: 'Verb group',
                     color: 'rose',
                     children: [
-                        { type: 'pronoun_object', label: 'Indirect Obj', text: 'lui', color: 'purple' },
-                        { type: 'auxiliary', label: 'Auxiliary', text: 'a', color: 'rose' },
-                        { type: 'participle', label: 'Participle', text: 'donné', color: 'rose' }
+                        { type: 'pronoun_object', label: 'Indirect object', text: 'lui', color: 'purple' },
+                        { type: 'auxiliary', label: 'Auxiliary verb', text: 'a', color: 'rose' },
+                        { type: 'participle', label: 'Past participle', text: 'donné', color: 'rose' }
                     ]
                 },
                 {
                     type: 'object',
-                    label: 'Direct Object',
+                    label: 'Direct object',
                     color: 'amber',
                     children: [
                         { type: 'article', label: 'Article', text: 'une', color: 'slate' },
@@ -119,6 +135,16 @@ export const SENTENCE_BLUEPRINTS = [
                 }
             ]
         },
-        explanation: 'Indirect object "lui" must come BEFORE the auxiliary verb "a".'
+        explanation: 'Here ‹lui› tells us who received the flower. It can mean “to him” or “to her”. It comes just before the auxiliary verb ‹a›.',
+        change: {
+            title: 'Tell a friend about a gift',
+            prompt: 'Lina gave Max a book. Tell a friend what she gave him without repeating either name.',
+            hints: [['un livre', 'a book']],
+            sentence: 'Elle lui a donné un livre.',
+            translation: 'She gave him a book.',
+            check: 'Which word tells your friend who received the book? Did you put it before the auxiliary verb?'
+        }
     }
 ];
+
+export const blueprintLines = () => SENTENCE_BLUEPRINTS.flatMap(item => [item.sentence, item.change.sentence]);

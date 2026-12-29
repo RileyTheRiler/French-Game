@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { contrastClip } from '../src/learning/data/contrasts.js';
+import { blueprintLines } from '../src/data/sentenceBlueprints.js';
 import { swapLines } from '../src/learning/exchange/lines.js';
 import { handoffLines } from '../src/learning/return/lines.js';
 import { gardenLines } from '../src/learning/garden/lines.js';
@@ -48,7 +49,7 @@ export function starterSpeech() {
             const samples=JSON.parse(readFileSync(new URL('../src/learning/growth/firstReports.json',import.meta.url),'utf8'));
             // Preserve the order and content digest of the installed set.
             // New lessons can reuse earlier clips without sending them again.
-            const installed=[], additions=[], family=[], reading=[], garden=[], handoff=[], ages=[], swap=[], predictions=[], included=new Set();
+            const installed=[], additions=[], family=[], reading=[], garden=[], handoff=[], ages=[], swap=[], predictions=[], syntax=[], included=new Set();
             function include(clip,group) {
                 if (!clip || included.has(clip.path)) return;
                 included.add(clip.path);
@@ -112,6 +113,7 @@ export function starterSpeech() {
                 addLesson(ages,[],previewLines(lang));
                 addLesson(swap,[],swapLines(lang));
                 addLesson(predictions,predictionWords(lang).map(item=>item.word),[]);
+                if (lang==='fr') addLesson(syntax,['la'],blueprintLines());
             }
             const emit=group=>{
                 const offsets={};
@@ -127,7 +129,7 @@ export function starterSpeech() {
                 return {file,bytes,offsets};
             };
             // The original fields also work for clients with a single pack.
-            const index={...emit(installed),additions:[emit(additions),emit(family),emit(reading),emit(garden),emit(handoff),emit(ages),emit(swap),emit(predictions)]};
+            const index={...emit(installed),additions:[emit(additions),emit(family),emit(reading),emit(garden),emit(handoff),emit(ages),emit(swap),emit(predictions),emit(syntax)]};
             this.emitFile({type:'asset', fileName:comparisonPath.slice(1), source:JSON.stringify(index)});
         }
     };
