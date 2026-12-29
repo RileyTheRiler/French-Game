@@ -1,5 +1,6 @@
 import { french, liaison } from './french.js';
 import { spanish } from './spanish.js';
+import { variantTips } from './spanishPosition.js';
 import { formatIPA } from './ipa.js';
 
 import { beforeEt, beforeSucre, contextualEnding, wordPattern } from './tokenize.js';
@@ -29,7 +30,8 @@ const sounds = {
     ŋ: 'The final sound of “sing”.'
 };
 export const splitSounds = value => value.match(/t͡ʃ|\P{M}\p{M}*/gu) ?? [];
-export function soundTip(sound) {
+export function soundTip(sound,variant) {
+    if (variant && Object.hasOwn(variantTips,variant)) return variantTips[variant];
     return sounds[sound] ?? 'Listen to the word and compare this sound with its neighbours.';
 }
 

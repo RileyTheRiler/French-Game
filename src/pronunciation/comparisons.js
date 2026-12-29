@@ -3,13 +3,21 @@ import { analyzeWord } from './analyze';
 
 const examples = {};
 const fold = text => text.normalize('NFC').toLowerCase();
+// Keep the two n letters in pingüino in separate comparison sets. The
+// spelling and phoneme agree while the tongue position changes.
+function groupKey({sound,letters,variant}) {
+    if (!sound) return 'silent:'+fold(letters);
+    return variant ? sound+':'+variant : sound;
+}
+
 function buildExamples(lang) {
     const bank = new Map();
     for (const word of new Set(soundExamples[lang])) {
         const { parts, approximate } = analyzeWord(word,lang);
         if (approximate) continue;
-        parts.forEach(({ sound, letters },index)=>{
-            const key = sound || 'silent:'+fold(letters);
+        parts.forEach((part,index)=>{
+            const {letters}=part;
+            const key = groupKey(part);
             if (!bank.has(key)) bank.set(key,[]);
             const group = bank.get(key);
             if (group.some(ex=>ex.word===word)) return;
@@ -32,7 +40,7 @@ export function comparisons(part, word, lang) {
     // retaining the original spelling and accents on the audio buttons.
     const letters = fold(part.letters);
     const current = fold(word);
-    const all = (bank.get(part.sound || 'silent:'+letters) ?? []).filter(ex=>fold(ex.word)!==current);
+    const all = (bank.get(groupKey(part)) ?? []).filter(ex=>fold(ex.word)!==current);
     const same = all.filter(ex=>fold(ex.letters)===letters);
     const other = all.filter(ex=>fold(ex.letters)!==letters);
     return [...same.slice(0,2),...other,...same.slice(2)].slice(0,3);

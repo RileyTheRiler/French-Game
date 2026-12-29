@@ -36,7 +36,7 @@ for (const [lang,{clips}] of [['fr',french],['es',spanish]]) {
                     });
                     if (fold(word)===fold(example.word) || !marked || other.approximate ||
                         before+letters+after!==example.word || letters!==marked.letters ||
-                        marked.sound!==part.sound || (!part.sound && fold(letters)!==fold(part.letters))) {
+                        marked.sound!==part.sound || marked.variant!==part.variant || (!part.sound && fold(letters)!==fold(part.letters))) {
                         failures.push({word,part,example});
                     }
                 }

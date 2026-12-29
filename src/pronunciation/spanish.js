@@ -1,3 +1,5 @@
+import { spanishVariant } from './spanishPosition.js';
+
 // Broad Latin American Spanish with seseo and yeísmo. The spelling view
 // groups digraphs and treats on-glides as /j, w/. Phones such as [β] are
 // contextual variants of one phoneme, so b and v both point to /b/.
@@ -132,5 +134,9 @@ export function spanish(word) {
         const start = base.find(p=>p.accent) ?? base[0];
         start.secondary = true;
     } else nuclei = markStress(parts, word);
+    parts.forEach((part,index)=>{
+        const variant=spanishVariant(parts,index);
+        if (variant) part.variant=variant;
+    });
     return { parts, vowels:vowelGroups(word,parts,nuclei), source: word === 'alex' ? 'Festival name' : 'Spanish spelling rules' };
 }

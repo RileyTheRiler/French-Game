@@ -42,5 +42,9 @@ export const soundExamples = {
         'point', 'loin', 'voyage', 'moyen', 'rayon', 'essayer', 'essayons', 'pays', 'paysages',
         'calendrier', 'oublié', 'discours', 'discussion', 'dix', 'six'
     ],
-    es: [...starterExamples.es, 'conexión', 'próximo', 'exacto']
+    es: [
+        ...starterExamples.es, 'conexión', 'próximo', 'exacto',
+        'tengo', 'banco', 'domingo', 'enviar', 'invitación', 'conviene', 'conmigo',
+        'confirmar', 'confianza', 'confusión', 'dado', 'vaso'
+    ]
 };
