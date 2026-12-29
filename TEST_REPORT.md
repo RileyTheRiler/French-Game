@@ -890,3 +890,30 @@ The clean build at `aac6cb7` passed the production exercise and upgrades from `0
 All 16 offline checks passed on that build, including the correct recordings for both **n** positions and *enviar*. All 50 focused browser checks, 44 Chromium phone checks and the two complete course journeys passed. The journeys used known answers for 48 missions and 960 cards. The unit and component suite passed 1,023 checks in 91 files. The Python suite passed 20 checks. Lint found no errors and 51 existing warnings.
 
 The 179 layout entries on the built app passed across six reading settings, giving 1,074 views and 358 automated accessibility scans. These checks leave physical phones, screen readers, independent listeners and transfer to new situations open.
+
+## 2026-12-29 · Public verification of the Spanish position guide
+
+[Main at 7e11ee5](https://github.com/RileyTheRiler/French-Game/actions/runs/52480239382) passed 546 Chromium checks and 132 compatibility checks. Vercel reported success for preview 8925469448 and production 8925550617. The public smoke test matched the build marker and played both positions in *pingüino*. The previous release, [0c4c3ce](https://github.com/RileyTheRiler/French-Game/commit/0c4c3ce), had also passed the touch fix and both order changes.
+
+## 2026-12-29 · Backstage passes and the French word guide
+
+### Reproducing the readings
+
+- [The French comparison](docs/FRENCH_SOUNDS.md#looking-up-another-word) reran on 3,758 course forms. All 16 additional isolated forms matched Lexique. In the optional list 12,736 of the 16,102 comparable forms matched exactly. One matched with the previous estimates. No exact matches were lost. Another 21,960 entries have no reference. The 3,202 vowel differences and 164 other differences remain editorial questions.
+- Rebuilt the 38,062 additional forms from the pinned dictionary. Checked the IPA and spelling reconstructed from every tile. The separate guide for *avoir* includes 14 forms with /y/. The dictionary reports only one possible reading for each selected entry. That does not prove a single possible meaning.
+- Compared 2,785 Spanish single words with the Mexican reference. Of the 2,703 with an entry, 92 had a sound difference and one of 424 comparable stress marks differed. The two syllable settings agreed with all 713 hints displayed. They disagreed on 28 words. The [position check](docs/SPEECH.md#two-positions-in-the-same-word) covered 1,486 cues including 376 dental positions without a separate mark in the reference.
+- The example test checked 112,236 suggestions across 37,785 groups in 6,065 French and Spanish forms, including spellings with different capitalisation. Fourteen French and one Spanish spoken group had no matching example from another word.
+
+### Audio, gameplay and independent review
+
+- Decoded 12,613 clips across both voices. The 47 additions occupy two packs. In the main voices, 12,459 earlier clips remained byte-identical. Two isolated French words were replaced. The build’s comparison pack contains 458 recordings, 1,744,402 bytes plus a 27,000-byte index. The service worker lists 165 speech resources totalling 5,097,278 bytes.
+- On a clean install of the source archive at `85865d0`, the build and mobile production exercise passed. Verified the exact recordings used for both desk counts, note alternatives, clarification and retry, and every extra French spelling button. Tested unavailable audio, language changes, silent play, keyboard selection and late or failed dictionary requests. All 45 Chromium phone tests and 18 offline cases passed.
+- Upgraded from `7e11ee5` and `0c4c3ce` on a temporary local origin. Each upgrade requested five new packs and reused the existing saved ones. Both profiles and an open draft survived. The new French dictionary and rehearsals, earlier market orders and two private practice plans worked offline.
+- Both scripted journeys finished all 48 missions and practised 960 cards with known answers. A focused sweep covered 1,746 rehearsal and spelling views, including both counts, narrow and landscape sizes, text at 200% and changed spacing. No browser errors, page overhang or undersized standalone targets were found in that sweep.
+- At `316aeed`, the [new blind review](docs/BACKSTAGE.md) produced eight folders. Verified the blank sheets and private key, all 85 distinct clips including both retakes, 101 playback starts, 64 layouts and 16 automated accessibility checks without a network request. The 14 original forms and key rebuilt byte for byte. These are software checks. No independent listeners or learners took part.
+
+All 60 focused checks ran against the built app with no retries. They cover the four rehearsal calls with both counts in both languages, word selection, delayed lookup, missing audio, keyboard navigation, touch, the sound walks and the market.
+
+The route sweep passed all 181 entries in both languages across six reading settings, including 200% text with wider spacing. It covered 1,086 views with 362 automated accessibility scans. The suite cannot verify the experience of a screen reader user or how the installed app behaves on a physical phone.
+
+The full test pass at `316aeed` ran 1,078 unit and component checks in 95 files, plus 23 Python speech checks. Lint reported zero errors and the same 51 warnings in the earlier collection. The check against `85865d0` rebuilt all 14 earlier listening forms, credits, blank sheets and key identically.

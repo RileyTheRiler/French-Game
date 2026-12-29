@@ -396,3 +396,9 @@
 - Compare the two **n** letters in *pingüino*, the two **v** letters in *vivir* or the two **b** letters in *bebé*. The highlighted letter shows which one to try next. Use touch, mouse or keyboard.
 - Learn how the next consonant can change the way you say an **n**. Try a different degree of lip or tongue contact in *beber*, *dado* and *agua*. Each tip keeps the word’s broad transcription and offers examples of the same pronunciation pattern.
 - Play twelve more of the existing Spanish recordings in the starter download. The new examples add 43,560 bytes across the two comparison files. No microphone, score or profile change is involved.
+
+## 29 December 2026 · A message for the rehearsal desk
+
+- [Backstage passes](https://french-game-beryl.vercel.app/sounds/rehearsal) lets you hear a message, ask how many people to expect, reserve the right passes and leave a note for Sam. Each of four calls in each language works by sound or text. Compare both versions at the end.
+- [Letters & sounds](https://french-game-beryl.vercel.app/sounds) includes 13 recorded French spelling examples and 38,062 more dictionary forms. Try *août*, *œufs*, *crayon*, *album* or *eurent*. Search stays local. The dictionary file can be used after installation without a connection.
+- Added 47 recordings across the two languages and replaced the isolated French *attendent* and *dehors*. The original 14 listening review forms still reproduce. Eight additional [rehearsal forms](docs/BACKSTAGE.md) keep the answer key separate.

@@ -535,3 +535,17 @@ The two **n** letters in *pingüino* have the same phoneme. The first usually mo
 For a selected consonant, match both its phoneme and its variant. If the example has two possible positions, highlight the one that fits. Keep fewer examples when the alternative would be a mismatch. Offer the direct switch only when the same letter occurs exactly twice with the same phoneme and contrasting tips. A learner can still inspect any tile in any other word. Keep the switch above the changing explanation so it stays under the pointer or finger.
 
 The reference check compares an entire aligned word and reports the transcription at the selected position. We count unmarked dental contact, unaligned forms and unavailable entries separately. A difference may reflect transcription detail or actual variation. We need listeners to check intelligibility and independent learners to test the value of the cue.
+
+## 2026-12-29 · Give the listener a reason to ask
+
+A desk worker can reserve the wrong number of passes even after understanding every sound. The [rehearsal](docs/NARRATIVE.md#backstage-passes) distinguishes an ambiguous message from an incorrect answer. A shared recording accepts neither guess until Lina clarifies. The French transcript shows both possible spellings. The Spanish time announcement leaves the number open. With an audible clue the learner can act immediately or ask anyway. The next decision uses written number marking. Replaying one of the four situations changes no course credit, age, placement or schedule.
+
+The rendered note and the source message have different jobs. For an ambiguous French message the first recording is identical for either count, including on a slow replay. The two desk notes have separate examples. We check both the clip used and the corresponding text. We keep a text route even without audio. Choosing to ask triggers a scripted reply, with no evaluation of speech.
+
+Use [independent forms](docs/BACKSTAGE.md) to find out whether people interpret the audio that way. Keep one speaker’s first transcription, their judgement that both numbers fit and any reported uncertainty separate. The recording check, a correct note and an independent spoken request answer different questions.
+
+## 2026-12-29 · Keep spelling lookup local
+
+A trial with a broader set of dictionary entries displaced some readings that already matched the separate reference. Limit the optional file to full, unambiguous alignments in known spelling families. Take existing course entries and reviewed overrides first. The [comparison](docs/FRENCH_SOUNDS.md#what-changed-in-the-comparison) shows what happened on these deliberately selected forms. Words with a different meaning or pronunciation can still need context.
+
+The app asks for one static file when it needs an extra French entry. This keeps a word out of the request and allows the installed app to use the same list offline. The spelling panel discards late results when the target changes. A failed request leaves an estimate and a later word can retry. Device speech is a separate service controlled by the browser or operating system. A transcription alone supplies no recorded performance.

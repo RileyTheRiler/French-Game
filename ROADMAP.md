@@ -1,5 +1,16 @@
 # Prioritized backlog
 
+## Backstage passes and French lookup · 29 December
+
+- [x] P0 · Keep the number hidden when it cannot be heard. Use the same recording for both counts. Offer a real choice to ask when a clue is audible. Give the player a second task in writing.
+- [x] P0 · Preserve local profiles, drafts and saved clips across the update. Test with the network and device voice off. Keep an equivalent text path when playback fails.
+- [x] P1 · Add local spellings beyond the recorded words. Verify the letter groups against every new dictionary entry, compare with a separate lexicon and mark estimates. Retry interrupted requests.
+- [x] P1 · Check the new models and retakes. Separate first hearing, missing information, audio uncertainty and replay in a [blind check](docs/BACKSTAGE.md).
+- [ ] P1 · Ask independent speakers to try one desk form each. Investigate repeated confusion about the number, especially near the French linking consonant and Spanish final n. Check the same paths with physical touch and a screen reader.
+- [ ] P1 · Try the unprompted library task after a delay. Check whether the listener chooses to ask whenever information is missing. Also test a clear message and track unnecessary questions.
+- [ ] P2 · Fill the remaining 15 gaps in spoken examples where a genuine comparison is available. Keep letter names, sounds in loanwords and word boundaries distinct.
+- [ ] P2 · Review remaining spelling cases with a second source, prioritising frequent inflections and the difference between vowels and glides. Keep unsupported readings labelled.
+
 ## Two positions in a Spanish word · 29 December
 
 - [x] P0 · Keep the spelling, stress and phonemes stable when offering a more precise consonant tip. Separate the two **n** letters in *pingüino* and *nunca*.
