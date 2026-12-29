@@ -453,3 +453,11 @@ Use the same first page of *The Paper Bird* in local browser tests and the publi
 ### Stacked answers at higher text sizes
 
 The shared answer form wraps when the field and button would compete for space. Two activities also stack the controls on narrow screens. Once the controls are in a column, allow that column to grow vertically and turn off wrapping. Otherwise, a browser can move the button into a new column outside the screen. Verify the position before tapping. A mobile browser can pan to a control during a tap.
+
+## 2026-12-29 · The player can say more than the character
+
+Keep a picture match playable with a single tap. Put the invitation to use a phrase below the result. The example stays hidden until the player asks for it. Any player can try, skip or repeat it while the character points. The app cannot know what someone said or whether they tried. It awards no credit, changes no reminder and records no speech for this activity.
+
+Show positive production marks and the size of each sample for the same nouns at 18, 24 and 30 months. Preserve the observed bars even if a share decreases. Match inventory items by picture and noun, checking the category of *eau*. Keep the 12-month understanding and production figures together. The second inventory has a different question. The grammar summary has its own sample, language-specific pairs and a separate denominator. No interpolation, age test or CEFR conversion uses these counts.
+
+Reuse the recorded words and full lines. The later French checklist says *eau*. The opening picture uses *l’eau*. A listener needs both. Include every standalone noun, model and linked word needed for this short exchange in the starter download. Leave all earlier speech packs at their existing addresses.

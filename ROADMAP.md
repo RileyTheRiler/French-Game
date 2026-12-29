@@ -1,5 +1,14 @@
 # Prioritized backlog
 
+## A word to use · 29 December
+
+- [x] P1 · Let the player try a phrase while the character still points. Cover the eight playroom objects in both languages. Keep hearing a model separate from producing a reply.
+- [x] P1 · Verify the second checklist for every noun at 18, 24 and 30 months. Show the numerator and denominator in every bar. Explain why the share for a word such as *pelota* can go down.
+- [x] P1 · Use each language’s own grammar sample. Keep picture matches, checklists, speaking prompts and growth in the story distinct.
+- [x] P1 · Check the isolated nouns as well as the phrases and earlier article forms offline. Keep the existing controls and audio paths available.
+- [ ] P2 · Ask players what they think a bar measures. Ask them to try a phrase before opening its example. Observe whether it interrupts a first visit or helps someone use the picture word.
+- [ ] P2 · With consent, try the same question later with a different toy and location. Record what the listener understood before and after asking for another clue. Check spoken and written replies separately.
+
 ## Reading on a small screen · 29 December
 
 - [x] P1 · Keep language selection, the main menu and every practice level reachable with large or widely spaced text.

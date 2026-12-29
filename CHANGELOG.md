@@ -353,3 +353,9 @@
 - When you scroll down to **Next** or **Previous**, the new word now opens at its spelling and pronunciation. On a small screen these buttons fit on separate rows.
 - In conversations, the listening control stays beside or directly below the line it plays. The spelling exercise keeps a full-width answer field when the input and button are stacked.
 - Correct a spelling or practise a grammar form with doubled text and extra spacing. On a narrow phone the button now stays in the same column as the answer.
+
+## 29 December 2026 · Try a phrase
+
+- Once you have chosen a picture, try a short line in your own words. Listen to one possible answer at two speeds and explore its letter groups. All sixteen examples are available offline with the starter audio.
+- Open the growth journal to try a phrase again or compare reports across four ages. Choose the noun beside the later samples to hear it on its own.
+- Each language has its own 24-month grammar example. The checklists never set the stage or activity level.
