@@ -54,7 +54,7 @@ export default function Sounds() {
                     </form>
                     {notice && <p className="ll-warning" role="alert">{notice}</p>}
                     <p className="ll-spelling-prompt">
-                        Open <Line>{lang==='fr'?'taxi':'México'}</Line>. Select <b>x</b>, then <b>Compare x across words</b>.
+                        Open <Line>{lang==='fr'?'taxi':'México'}</Line>. Select <b>x</b>, then <b>Compare x across words</b>. Listen to the examples and choose <b>Predict a sound</b> to try a new word.
                     </p>
                     {lang==='fr'&&<details className="ll-spelling-models">
                         <summary>Try a tricky French spelling</summary>

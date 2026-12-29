@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, AudioLines, Check, Footprints, MailOpen, RotateCcw, Volume2 } from 'lucide-react';
 import { markedReading, patternSets, spellingPattern } from '../pronunciation/spellingPatterns';
+import SoundPrediction from '../pronunciation/SoundPrediction';
 import { playExample, stopExample } from './courseAudio';
 import { walks } from './data/soundWalks';
 import { shuffle } from './model';
@@ -10,17 +11,25 @@ import { Line } from './Elements';
 import WalkScene from './WalkScene';
 import './soundWalk.css';
 
-function Play({text}) {
+function useWalkAudio(){
     const {lang}=useLearner();
     const [error,fail]=useState(false);
+    function play(text){
+        fail(false);
+        playExample(text,lang,{rate:.92,onError:event=>{
+            if (!['canceled','interrupted'].includes(event?.error)) fail(true);
+        }});
+    }
+    return {play,notice:error&&<small role="status">No audio available. Select a word to see its sounds.</small>};
+}
+
+function Play({text}) {
+    const {play,notice}=useWalkAudio();
     return <>
-        <button type="button" className="ll-icon" aria-label={'Play '+text} onClick={()=>{
-            fail(false);
-            playExample(text,lang,{rate:.92,onError:event=>{
-                if (!['canceled','interrupted'].includes(event?.error)) fail(true);
-            }});
-        }}><Volume2 size={20}/></button>
-        {error && <small role="status">No audio available. Select a word to see its sounds.</small>}
+        <button type="button" className="ll-icon" aria-label={'Play '+text} onClick={()=>play(text)}>
+            <Volume2 size={20}/>
+        </button>
+        {notice}
     </>;
 }
 
@@ -183,7 +192,11 @@ function SoundKey({initial,close}) {
     const [covered,cover]=useState(false);
     const bank=patternSets[lang];
     const model=markedReading(bank[letters].words[0],lang,letters);
-    const {models,note}=spellingPattern(lang,model);
+    const pattern=spellingPattern(lang,model);
+    const {models,note}=pattern;
+    const {play,notice}=useWalkAudio();
+    // Leave both stories' clue words for the walk itself.
+    const clues=walks[lang].flatMap(story=>story.steps.map(([,word])=>({word})));
     const title=useRef(null);
     useEffect(()=>{
         title.current.focus({preventScroll:true});
@@ -202,7 +215,7 @@ function SoundKey({initial,close}) {
         <div className="ll-panel">
             <div className="walk-top">
                 <h2 aria-live="polite">Listen for <b lang={lang}>{letters}</b></h2>
-                <button type="button" className="ll-link" onClick={()=>cover(!covered)}>
+                <button type="button" className="ll-link" onClick={()=>{stopExample();cover(!covered);}}>
                     {covered?'Show sound key':'Cover sound key'}
                 </button>
             </div>
@@ -213,6 +226,9 @@ function SoundKey({initial,close}) {
                 </div>)}
             </div>
             <p>{covered?'Try it yourself, then show the sound key to compare.':note}</p>
+            {!covered && <SoundPrediction key={'try-'+letters} source="" nearby={clues} lang={lang}
+                pattern={pattern} play={play}/>}
+            {notice}
         </div>
     </section>;
 }

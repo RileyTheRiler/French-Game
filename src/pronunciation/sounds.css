@@ -130,3 +130,47 @@ button.sound-word { scroll-margin-block-start:14px }
 }
 .sound-popover .sound-recall:hover { background:#124c40 }
 .sound-popover .sound-recall svg { flex:none }
+
+/* A prediction is optional and stays inside the active word. */
+.sound-study { min-width:0; scroll-margin-block:12px var(--ll-clearance,12px) }
+.sound-try-box { min-width:0; margin-top:8px }
+.sound-try-box button {
+  display:flex; flex-wrap:wrap; justify-content:center; align-items:center;
+  min-width:0; min-height:44px; padding:8px 12px; gap:4px 8px; border-radius:11px;
+  border:1px solid #a4c9bc; background:#fff; color:#104b41;
+  font:inherit; font-size:.91rem; font-weight:750; overflow-wrap:anywhere;
+}
+.sound-try-box button:hover { border-color:#107b60; background:#e6f6ed }
+.sound-try-box button:focus-visible, .sound-try:focus-visible { outline:3px solid #9c4413; outline-offset:2px }
+.sound-try-box .sound-try-open {
+  background:#e4f5ec; width:100%; padding-block:10px;
+}
+.sound-try-box .sound-try-open[aria-expanded=true] { background:#fffefa }
+.sound-try {
+  display:grid; gap:10px; border-radius:14px; border:1px solid #d8c59e; color:#263e39;
+  min-width:0; margin:9px 0 2px; padding:12px;
+  font-size:.91rem; line-height:1.5; scroll-margin:10px;
+  background:#fff5df; overflow-wrap:anywhere;
+}
+.sound-try { scroll-margin-bottom:var(--ll-clearance,10px) }
+.sound-try>* { min-width:0 }
+.sound-panel .sound-source {
+  display:flex; gap:3px 10px; flex-wrap:wrap; align-items:baseline;
+  margin:14px 0 -7px; padding-top:10px; border-top:1px solid #ccdbd3;
+  color:#4b5f5a; font-size:.86rem; overflow-wrap:anywhere;
+}
+.sound-source strong { font-size:1rem; color:#1c443c }
+.sound-try svg { flex:none; vertical-align:middle }
+.sound-try [lang] b {
+  color:#572a00; background:#ffde8e; text-decoration:underline; text-underline-offset:.15em;
+  border-radius:3px; font-weight:850;
+}
+.sound-try-word { display:flex; gap:3px 12px; flex-wrap:wrap; align-items:baseline }
+.sound-try-word span { min-width:0 }
+.sound-try-word span:first-child { font-size:1.34rem; font-weight:800; color:#123e37 }
+.sound-try-word span+span { font-size:.84rem; color:#5d5444 }
+.sound-try-options { display:flex; gap:7px; flex-wrap:wrap }
+.sound-try-options button { flex:1 1 auto; max-width:100%; font-size:1rem; padding:8px 10px }
+.sound-try-options button span { min-width:0 }
+.sound-try-box .sound-try-next { color:white; background:#12594c; border-color:transparent }
+.sound-try-box .sound-try-next:hover { background:#0b463b }

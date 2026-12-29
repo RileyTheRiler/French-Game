@@ -114,7 +114,7 @@ export default function SoundPanel({ word, lang, next, phrase, practice, gloss, 
                 <Volume2 size={14}/><span>{ex.before}<b>{ex.letters}</b>{ex.after}</span>
             </button>)}
         </div>}
-        {selected && <SpellingPattern key={active} lang={lang} part={selected} play={example=>listen(.92,example)}/>}
+        {selected && <SpellingPattern key={active} lang={lang} part={selected} source={word} nearby={similar} play={example=>listen(.92,example)}/>}
         {group && <Link to={'/sounds/practice?focus='+group.id} className="ll-link">
             Practise /{group.sounds.join('/ and /')}/ →
         </Link>}

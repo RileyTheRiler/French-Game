@@ -1,11 +1,11 @@
-import { useId } from 'react';
+import SoundPrediction from './SoundPrediction';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { ChevronDown, Volume2 } from 'lucide-react';
 import { spellingPattern } from './spellingPatterns';
 
 // Keep the tiles still during previews. Only a deliberate expansion
 // should bring more of the comparison into view.
-function reveal({currentTarget}) {
-    if (!currentTarget.open) return;
+function reveal(currentTarget) {
     const panel=currentTarget.closest('.sound-popover');
     if (!panel) {
         currentTarget.scrollIntoView({block:'nearest',inline:'nearest'});
@@ -20,12 +20,18 @@ function reveal({currentTarget}) {
     panel.scrollTop+=Math.max(0,Math.min(room,below));
 }
 
-export default function SpellingPattern({lang,part,play}) {
+export default function SpellingPattern({lang,part,play,source,nearby}) {
     const id=useId();
+    const [expanded,toggle]=useState(false);
+    const group=useRef(null);
     const pattern=spellingPattern(lang,part);
+    useLayoutEffect(()=>{
+        if (expanded && group.current) reveal(group.current);
+    },[expanded]);
     if (!pattern) return null;
     const {letters,models,note}=pattern;
-    return <details className="sound-pattern" onToggle={reveal}>
+    return <div ref={group} className="sound-study">
+    <details className="sound-pattern" onToggle={e=>toggle(e.currentTarget.open)}>
         <summary>
             <span>Compare <b lang={lang}>{letters}</b> across words</span>
             <ChevronDown size={17} aria-hidden="true"/>
@@ -43,5 +49,7 @@ export default function SpellingPattern({lang,part,play}) {
             )}
             <p>{note}</p>
         </div>
-    </details>;
+    </details>
+    {expanded && <SoundPrediction lang={lang} source={source} nearby={nearby} pattern={pattern} play={play}/>}
+    </div>;
 }
