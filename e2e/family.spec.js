@@ -67,7 +67,9 @@ for (const lang of ['fr','es']) {
         }
         await expect(page.getByRole('heading',{name:'Toddler'})).toBeVisible();
         await choose('Grown-up');
-        await choose('Use an example');
+        // The ball is already pasted. Mum volunteers the second recipient.
+        await expect(page.locator('.family-picture')).toContainText('Picture 2 of 4');
+        await expect(button(page,'Use an example')).toHaveCount(0);
         await choose('Read answer');
         await choose((await answer.textContent())===family[lang].mum.answer?'Mum’s page':'Baby’s page');
         await expect(page.locator('.family-table')).toContainText('First steps!');
