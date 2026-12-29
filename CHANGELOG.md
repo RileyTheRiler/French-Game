@@ -426,3 +426,7 @@
 - Compare *pour moi* with *pour toi*, or *para mí* with *para ti*. Try a spoken question, check a typed one or use an example. Listen at either speed, read the answer or open a word to explore its sounds.
 - Change roles mid-book. A missing sticker and a repeated fifth picture after the last page were fixed. Phone players can reach the next action without the navigation bar covering it.
 - Add 39 synthetic recordings without changing old file locations. Keep both roles playable offline and prepare six short [listening forms](docs/PICTURE_BOOK.md) per language.
+
+### 29 December 2026 · Keep the replies readable
+
+- Switch text and background together when showing or hiding picture-book replies and opening or closing Lina’s market order. Keyboard and touch actions stay the same.

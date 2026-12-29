@@ -14,7 +14,7 @@
 .ll-app :where(button:not(.sound-word),a) { transition:background-color .17s,border-color .17s,transform .17s,box-shadow .17s }
 /* A toggle can swap light and dark text. Change the background in the same
    frame so the two colours never pass through an unreadable combination. */
-.ll-app button[aria-pressed] { transition-property:border-color,transform }
+.ll-app button:is([aria-pressed],[aria-expanded]) { transition-property:border-color,transform }
 .ll-app :focus-visible,.sound-popover :focus-visible { outline:3px solid #ad4800; outline-offset:3px }
 .ll-app :where(h1,h2,h3) { font-family:Fraunces,Georgia,serif; font-weight:650; line-height:1.16; letter-spacing:-.035em; text-wrap:pretty }
 .ll-app h1 { font-size:clamp(2.1rem,4vw,3rem) }
