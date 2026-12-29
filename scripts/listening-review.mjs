@@ -18,17 +18,35 @@ const name={fr:'French',es:'Spanish'};
 
 // Content-based ordering makes it possible to rebuild a form from the
 // same revision. The two forms use different orders and speakers.
-function ordered(items,label) {
+export function ordered(items,label) {
     return items.map(item=>({item,order:digest(label+' '+item.text)}))
         .sort((a,b)=>a.order.localeCompare(b.order)).map(row=>row.item);
 }
 
-export function reviewLists(lang) {
-    if (!name[lang]) throw new Error('Review language must be fr or es');
+export function reviewCatalog(lang) {
+    if (!Object.hasOwn(name,lang)) throw new Error('Review language must be fr or es');
     const index={};
     for(const [voice,pack] of [['A','speech'],['B','contrasts']]) {
         index[voice]=JSON.parse(read('src/learning/data/'+lang+'-'+pack+'.json'));
     }
+    const packs=new Map();
+    function record(id,trial,i) {
+        const {text,voice}=trial;
+        const catalog=index[voice];
+        const key=text.normalize('NFC').trim().toLowerCase();
+        if(!Object.hasOwn(catalog.clips,key)) throw new Error('Missing recording for '+key);
+        const [file,offset,size]=catalog.clips[key];
+        const filename=catalog.files[file];
+        if(!packs.has(filename)) packs.set(filename,read('public/speech/'+filename));
+        const clip=packs.get(filename).subarray(offset,offset+size);
+        if(!size||clip.length!==size) throw new Error('Incomplete clip in '+filename);
+        return {...trial,code:id+'-'+String(i+1).padStart(3,'0'),clip,sha256:digest(clip)};
+    }
+    return {index,record};
+}
+
+export function reviewLists(lang) {
+    const {index,record}=reviewCatalog(lang);
     const contrasts=ordered(contrastRecordings(lang).map(text=>({text})),'assignment');
     const sets=[0,1].map(n=>contrasts.map((row,i)=>({...row,voice:(i+n)%2?'A':'B'})));
     const messages=notes[lang].flatMap(note=>note.turns.map(turn=>turn.text));
@@ -84,7 +102,6 @@ export function reviewLists(lang) {
         ];
         for (const list of [short,phrases]) sets.push(list.map(text=>({text,voice:'A'})));
     }
-    const packs=new Map();
     return sets.map((set,n)=>{
         const id=lang+'-'+(n+1);
         const trials=ordered(set,id);
@@ -94,21 +111,11 @@ export function reviewLists(lang) {
             const stressWords=[['pícnic',1],['Álex',1],['mesa',1],['hotel',2],['café',2],['menú',2]];
             trials.unshift(...ordered(stressWords.map(([text,stress])=>({text,stress,voice:'A'})),id));
         }
-        return {id,lang,rows:trials.map(({text,voice,stress,boundary},i)=>{
-            const catalog=index[voice];
-            const key=text.normalize('NFC').trim().toLowerCase();
-            if(!Object.hasOwn(catalog.clips,key)) throw new Error('Missing recording for '+key);
-            const [file,offset,size]=catalog.clips[key];
-            const filename=catalog.files[file];
-            if(!packs.has(filename)) packs.set(filename,read('public/speech/'+filename));
-            const clip=packs.get(filename).subarray(offset,offset+size);
-            if(!size||clip.length!==size) throw new Error('Incomplete clip in '+filename);
-            return {code:id+'-'+String(i+1).padStart(3,'0'),text,voice,stress,boundary,clip,sha256:digest(clip)};
-        })};
+        return {id,lang,rows:trials.map((trial,i)=>record(id,trial,i))};
     });
 }
 
-function reviewerHTML({id,lang,rows},stamp) {
+export function reviewerHTML({id,lang,rows,desk},stamp) {
     // All dynamic values here are codes, static language names and
     // base64-encoded audio. Target text goes in the separate key only.
     return `<!doctype html>
@@ -127,7 +134,9 @@ audio{max-width:100%;width:min(100%,30rem)} b{font-variant-numeric:tabular-nums}
 </style>
 <header><small>LINGOLIFT · FORM ${id} · ${stamp}</small>
 <h1>${name[lang]} listening review</h1>
-<p>Play each recording once. Write exactly what you heard on paper or in the separate response sheet. If more than one spelling fits, give both. Mark uncertainty before replaying. Note any clipping, unexpected sounds or unclear words after a second listen. You may pause or skip any item.</p>
+${desk?
+    '<p>Lina is bringing one sister or both to rehearsal. She left you four independent messages. You are reserving a pass for each sister. Ignore Lina herself when you count.</p><p>Play each message once. Write the words you heard. Enter 1 or 2 if the number is clear. Write E if you heard the words but either number fits. Write ? if the sound was unclear or you are unsure. You may skip any item. Keep your first response before replaying. After all four, you can listen again and report any problems.</p>':
+    '<p>Play each recording once. Write exactly what you heard on paper or in the separate response sheet. If more than one spelling fits, give both. Mark uncertainty before replaying. Note any clipping, unexpected sounds or unclear words after a second listen. You may pause or skip any item.</p>'}
 ${id==='es-3'?'<p>For the first six items, record which syllable sounded stronger on first hearing. Write 1 for the first, 2 for the second, or ? if unsure. Leave it blank if you skipped the item.</p>':''}
 ${id==='fr-7'?'<p>After writing each pair, note any consonant sounds between the last vowel of the first word and the first vowel of the second. Use your own spelling, “none” for no consonant, or “?” for unclear.</p>':''}
 ${id==='es-6'?'<p>After writing each item, describe its very last sound in your own spelling. Mark “?” if the ending is unclear.</p>':''}
