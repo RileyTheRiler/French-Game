@@ -1,19 +1,21 @@
+import { shuffle } from '../learning/model.js';
+
 export const CULTURE_QUESTIONS = [
     {
         id: 'c1',
         category: 'Gastronomy',
-        question: "Which pastry is shaped like a crescent moon?",
+        question: "Which French pastry takes its name from a crescent moon?",
         options: ["Baguette", "Croissant", "Éclair", "Macaron"],
         answer: "Croissant",
-        fact: "The croissant actually originated in Austria as the 'Kipferl' before becoming a French staple."
+        fact: "The French name also describes the curved shape of a young moon. Some bakeries sell straight versions too."
     },
     {
         id: 'c2',
         category: 'Geography',
-        question: "What is the longest river in France?",
+        question: "Which river has the longest course in France?",
         options: ["Seine", "Rhône", "Loire", "Garonne"],
         answer: "Loire",
-        fact: "The Loire Valley is famous for its châteaux and vineyards along the river."
+        fact: "The Loire runs past castles and vineyards on its way to the Atlantic."
     },
     {
         id: 'c3',
@@ -21,7 +23,7 @@ export const CULTURE_QUESTIONS = [
         question: "Who was known as the 'Sun King'?",
         options: ["Louis XIV", "Napoleon", "Charlemagne", "Louis XVI"],
         answer: "Louis XIV",
-        fact: "Louis XIV built the Palace of Versailles to centralize power and keep nobles close."
+        fact: "Louis XIV expanded the palace at Versailles and moved his court there in 1682."
     },
     {
         id: 'c4',
@@ -29,7 +31,7 @@ export const CULTURE_QUESTIONS = [
         question: "Which museum is home to the Mona Lisa?",
         options: ["Musée d'Orsay", "The Louvre", "Centre Pompidou", "Rodin Museum"],
         answer: "The Louvre",
-        fact: "The Louvre is the world's largest art museum and a historic monument in Paris."
+        fact: "The Louvre was once a royal palace. Leonardo da Vinci painted the Mona Lisa."
     },
     {
         id: 'c5',
@@ -37,7 +39,7 @@ export const CULTURE_QUESTIONS = [
         question: "On which date is Bastille Day celebrated?",
         options: ["July 4", "July 14", "June 6", "August 15"],
         answer: "July 14",
-        fact: "It commemorates the Storming of the Bastille on 14 July 1789, a turning point of the French Revolution."
+        fact: "France’s national holiday recalls the storming of the Bastille in 1789 and a festival of unity one year later. Both took place on 14 July."
     }
 ];
 
@@ -133,6 +135,7 @@ export const CULTURE_ARTICLES = [
     }
 ];
 
-export const getCultureSession = (count = 5) => {
-    return CULTURE_QUESTIONS.sort(() => Math.random() - 0.5).slice(0, count);
-};
+export function getCultureSession(count = 5, random = Math.random) {
+    return shuffle(CULTURE_QUESTIONS, random).slice(0, count)
+        .map(item => ({ ...item, options: shuffle(item.options, random) }));
+}

@@ -9,6 +9,13 @@ def render(text, source):
 
 
 class FrenchReading(unittest.TestCase):
+    def test_album_keeps_both_elisions_and_the_subject_link(self):
+        for spelling in ["d’aujourd’hui", "d'aujourd'hui"]:
+            self.assertEqual(render(spelling, "dˈɔːdʒədhjˌuːi"), "doʒuʁdyˈi")
+        message = "Hier, on était au bord de la Seine. Je veux la photo d’aujourd’hui."
+        self.assertEqual(render(message, "ɔ̃n etˈɛt o bˈɔʁ"), "ɔ̃n etˈɛ o bˈɔʁ")
+        self.assertEqual(render(message, "fotˈo dˈɔːdʒədhjˌuːi."), "fotˈo doʒuʁdyˈi.")
+
     def test_readers_use_the_links_shown_on_the_page(self):
         self.assertEqual(render("Tu me manques aussi.", "ty mə- mˈɑ̃kz osˈi."), "ty mə- mˈɑ̃k osˈi.")
         self.assertEqual(render("Le voyage dure trois heures.", "tʁwˈaz ˈœʁ."), "tʁwˈaz ˈœʁ.")

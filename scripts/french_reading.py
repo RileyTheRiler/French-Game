@@ -161,6 +161,13 @@ def connected_speech(text, value):
         ending = BEFORE_ET.get(word)
         if ending:
             value = re.sub(r"(?<!\S)" + re.escape(ending) + r"(?= [ˈˌ]?e(?:\s|$))", ending[:-1], value)
+    # Two elisions in d’aujourd’hui can trigger an English guess. Keep
+    # the same French ui as in aujourd’hui and the n in on était. In this
+    # message the speaker doesn't use the optional t before au bord.
+    if "d'aujourd'hui" in text.lower().replace("’", "'"):
+        value = value.replace("dˈɔːdʒədhjˌuːi", "doʒuʁdyˈi")
+    if text.lower().startswith("hier, on était au bord de la seine."):
+        value = value.replace("ɔ̃n etˈɛt o bˈɔʁ", "ɔ̃n etˈɛ o bˈɔʁ")
     # The short possessive example already contains this link. In a
     # complete sentence the phonemizer can switch to the noun for "sound".
     value = value.replace("sˈɔ̃ ɛ̃tɑ̃sjˈɔ̃", "sˈɔ̃n ɛ̃tɑ̃sjˈɔ̃")

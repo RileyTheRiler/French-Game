@@ -15,6 +15,7 @@ import { growthLines } from '../src/learning/growth/content.js';
 import { riverStops } from '../src/learning/data/spanishVowels.js';
 import { spellingLines } from '../src/learning/spelling/notes.js';
 import { relayLines } from '../src/learning/relay/content.js';
+import { albumLines } from '../src/data/album.js';
 import { storyLines } from '../src/data/stories.js';
 import { writingSpeech } from '../src/data/writingSpeech.js';
 import { usageSpeech } from '../src/learning/usage/collections.js';
@@ -330,6 +331,8 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     appendBatch();
     if (lang==='fr') {
         add(...storyLines());
+        appendBatch();
+        add(...albumLines());
         appendBatch();
     }
     const list = [...unique.values()];

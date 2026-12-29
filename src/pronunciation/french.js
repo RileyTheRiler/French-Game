@@ -22,6 +22,10 @@ const matches = {
 for (const letter of 'bdfgmnprtz') matches[letter + letter] = matches[letter];
 const groups = Object.fromEntries(Object.entries(matches).map(([key, value]) => [key, value.split('|')]));
 const preferred = {
+    // The river Seine has the same vowel as scène. The Orsay in the
+    // museum name ends in /ɛ/. Match the photo vowels used in the album.
+    seine:'sɛn', longe:'lɔ̃ʒ', sombre:'sɔ̃bʁ', voulais:'vulɛ',
+    défilé:'defile', photo:'foto', photos:'foto',
     // The final s distinguishes maïs /mais/ from the conjunction mais /mɛ/.
     // Keep the two vowels on separate tiles, also in Noël.
     maïs:'mais',
@@ -220,13 +224,14 @@ function compoundForm(word, before, after, base) {
     if (word === 'dix' && after === 'sept') return 'di';
 }
 
-const invalidVariants = new Set(['euro','euros','texte','fera','ferai','feras','ferez','feront','enverra','enverrai','enverront','gourmet','marketing','rappellerai','marc','fassent','fassiez','fassions','souviennent','rejoignent','faisons','faisait','faisais','faisiez','faisions','faisaient','faisant']);
+const invalidVariants = new Set(['seine','euro','euros','texte','fera','ferai','feras','ferez','feront','enverra','enverrai','enverront','gourmet','marketing','rappellerai','marc','fassent','fassiez','fassions','souviennent','rejoignent','faisons','faisait','faisais','faisiez','faisions','faisaient','faisant']);
 
 // In loanwords and initialisms a spelling may have a unique correspondence.
 // Keep these localized to the word, without changing the general aligner.
 const email = [['e','i'],['m','m'],['ai','ɛ'],['l','l']];
 const match = [['m','m'],['a','a'],['tch','tʃ']];
 const specialSpellings = {
+    orsay: [['o','ɔ'],['r','ʁ'],['s','s'],['ay','ɛ']],
     match, matchs: [...match,['s','']],
     août: [['a',''],['oû','u'],['t','t']],
     aout: [['a',''],['ou','u'],['t','t']],
