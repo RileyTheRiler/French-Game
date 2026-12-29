@@ -67,7 +67,9 @@ function Reply({ scene, node, lang, choose, play, listening, dictate, compose, s
                     <ChevronRight size={18}/>
                 </button>
                 <button type="button" data-lens-control className="ll-icon" aria-label={'Listen to reply '+(i+1)}
-                    disabled={listening} onClick={()=>play(choice.text)}><Volume2 size={19}/></button>
+                    disabled={listening} onClick={()=>play(choice.text)}>
+                    <Volume2 size={19}/><span className="town-play-label">Listen</span>
+                </button>
             </div>)}
         </div>}
     </div>;
