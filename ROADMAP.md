@@ -10,6 +10,7 @@
 - [x] P1 · Keep the listening button with each possible reply, including the French directions and pharmacy scenes and the Spanish market.
 - [x] P1 · Verify the space inside the field while editing a spelling correction. Check a small screen with the form stacked and try the same edit in the browser compatibility suite.
 - [x] P1 · Include letter groups, back and forward word navigation and the sound of both story birds in the release check.
+- [x] P1 · Keep **Check** with the field in a single column on small screens. Reproduce both the French spelling and Spanish grammar failures and submit a word with an accent in each.
 - [ ] P2 · Check a narrow physical phone with enlarged system text and the keyboard open. Try dictation, a cursor edit with an accent, changing chapters and reaching the last action above the menu. Repeat with a screen reader.
 
 ## A partner in the garden · 29 December

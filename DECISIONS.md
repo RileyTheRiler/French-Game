@@ -449,3 +449,7 @@ In a town conversation, listening is a separate action from choosing the reply. 
 A field can have a border, padding and a visible rectangle while leaving no room for text. Let the input fill its column. Check its usable width after removing the padding and try a real edit to **où**. Respect the actual cursor position when inserting a mark.
 
 Use the same first page of *The Paper Bird* in local browser tests and the public playthrough. Follow *un* to the word for the bird. Check the sounds under **eau** and **j**. On deployment also verify the exact recordings for *oiseau* and *pájaro* against the local speech files.
+
+### Stacked answers at higher text sizes
+
+The shared answer form wraps when the field and button would compete for space. Two activities also stack the controls on narrow screens. Once the controls are in a column, allow that column to grow vertically and turn off wrapping. Otherwise, a browser can move the button into a new column outside the screen. Verify the position before tapping. A mobile browser can pan to a control during a tap.
