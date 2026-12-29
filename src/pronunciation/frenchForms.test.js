@@ -5,6 +5,8 @@ import {lookupModels} from '../learning/data/patterns.js';
 import {readFileSync} from 'node:fs';
 
 it.each([
+    ['bibliothèque','biblijotɛk','b i b l i o th è qu e','b i b l ij o t ɛ k -'],
+    ['boulangerie','bulɑ̃ʒʁi','b ou l an ge r i e','b u l ɑ̃ ʒ ʁ i -'],
     ['août','ut','a oû t','- u t'],
     ['aout','ut','a ou t','- u t'],
     ['aoûtien','ausjɛ̃','a oû ti en','a u sj ɛ̃'],
@@ -67,4 +69,14 @@ it('keeps /y/ throughout the eu and eû forms of avoir',()=>{
     for(const word of ['jeûne','peu','eux','euh','heure','leurs']) {
         expect(analyzeWord(word,'fr').notes.join(' ')).not.toContain('avoir');
     }
+});
+
+it('explains two alternative vowel readings without adding sounds to the model',()=>{
+    const library=analyzeWord('Bibliothèque','fr');
+    expect(library.parts[5]).toMatchObject({letters:'o',sounds:['o']});
+    expect(library.notes.join(' ')).toContain('/ɔ/');
+    const bakery=analyzeWord('BOULANGERIE','fr');
+    expect(bakery.parts[4]).toMatchObject({letters:'GE',sounds:['ʒ']});
+    expect(bakery.notes.join(' ')).toContain('/ə/');
+    expect(bakery.ipa).not.toContain('ə');
 });

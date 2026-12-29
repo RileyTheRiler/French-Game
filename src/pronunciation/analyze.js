@@ -71,6 +71,12 @@ export function analyzeWord(input, lang, next, phrase, extraFrench) {
         else if (lang==='fr' && /^(?:v|cr|env|prév)oy(?:ions|iez)$/u.test(lower)) {
             notes.push('Say the glide in oy and the glide in i together. In faster speech you may hear just one /j/.');
         }
+        else if (lang==='fr' && lower==='bibliothèque') {
+            notes.push('Here the o is /o/. You may also hear a more open /ɔ/. The second i carries a short glide into the o.');
+        }
+        else if (lang==='fr' && lower==='boulangerie') {
+            notes.push('Here ge gives /ʒ/ and the r follows straight away. Some speakers add a short /ə/ before the r.');
+        }
         else if (lang==='fr' && lower==='ferment') {
             notes.push('As a verb meaning “they close”, the ending is silent. The noun for a ferment or leaven is /fɛʁmɑ̃/.');
         }

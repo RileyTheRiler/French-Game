@@ -31,6 +31,19 @@ export async function sayChange(page,lang,card,{press=el=>el.click(),listen,chec
         expect(lineWidth,'punctuation fits beside the words').toBeLessThanOrEqual(1);
         await check?.(page);
         await listen?.(wrap,text,i?'Listen slowly':'Listen');
+        if(i===0 && lang==='fr' && ['library','bakery'].includes(target.place)){
+            const library=target.place==='library';
+            const venue=library?'bibliothèque':'boulangerie';
+            await press(model.locator('[data-pronounce="'+venue+'"]'));
+            const panel=page.locator('.sound-popover');
+            await expect(panel.locator('.sound-heading strong')).toHaveText(venue);
+            const tile=panel.locator('.pair').filter({has:page.getByText(library?'o':'ge',{exact:true})});
+            await press(tile);
+            await expect(tile.locator('.ipa')).toHaveText(library?'/o/':'/ʒ/');
+            await expect(panel).toContainText(library?'more open /ɔ/':'short /ə/');
+            await press(panel.getByRole('button',{name:'Close pronunciation'}));
+            await expect(panel).toBeHidden();
+        }
         const word=lang==='fr'?(i?'mais':'pas'):(i?'sino':'no');
         await press(model.locator('[data-pronounce="'+word+'"]'));
         const panel=page.locator('.sound-popover');

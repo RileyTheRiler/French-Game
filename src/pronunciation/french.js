@@ -22,6 +22,9 @@ const matches = {
 for (const letter of 'bdfgmnprtz') matches[letter + letter] = matches[letter];
 const groups = Object.fromEntries(Object.entries(matches).map(([key, value]) => [key, value.split('|')]));
 const preferred = {
+    // Lexique and the course voice use /o/. Keep the IPA Dict variant
+    // in the explanation rather than changing every written o.
+    bibliothèque:'biblijotɛk',
     // The river Seine has the same vowel as scène. The Orsay in the
     // museum name ends in /ɛ/. Match the photo vowels used in the album.
     surprise:'syʁpʁiz', seine:'sɛn', longe:'lɔ̃ʒ', sombre:'sɔ̃bʁ', voulais:'vulɛ',
