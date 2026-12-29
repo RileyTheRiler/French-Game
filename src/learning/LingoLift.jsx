@@ -27,6 +27,7 @@ const Progress = lazy(() => import('./Progress'));
 const SoundPractice = lazy(() => import('./SoundPractice'));
 const SoundWalk = lazy(() => import('./SoundWalk'));
 const Rehearsal = lazy(() => import('./Rehearsal'));
+const Travel = lazy(() => import('./Travel'));
 const Sounds = lazy(() => import('./Sounds'));
 const Together = lazy(() => import('./stickers/Together.jsx'));
 const StickerBook = lazy(() => import('./stickers/StickerBook'));
@@ -112,6 +113,7 @@ export default function LingoLift() {
                 <Route path="progress" element={<Progress/>}/>
                 <Route path="sounds/walk" element={<SoundWalk/>}/>
                 <Route path="sounds/rehearsal" element={<Rehearsal/>}/>
+                <Route path="sounds/travel" element={<Travel/>}/>
                 <Route path="sounds/practice" element={<SoundPractice/>}/>
                 <Route path="sounds" element={<Sounds/>}/>
                 <Route path="check-in" element={<CheckIn/>}/>

@@ -2,7 +2,8 @@ import {useId,useLayoutEffect,useRef,useState} from 'react';
 import {Link} from 'react-router-dom';
 import {ArrowLeft,ArrowRight,Check,MessageCircle,PencilLine,RotateCcw,Send,Ticket} from 'lucide-react';
 import {useLearner} from './useLearner';
-import {Line,Listen} from './Elements';
+import {Line} from './Elements';
+import {GuestAudio,Heard} from './GuestAudio';
 import {stopExample} from './courseAudio';
 import {callAt,rehearsal,reserve} from './data/rehearsal';
 import Stage,{Passes} from './Stage';
@@ -12,20 +13,11 @@ const quantity=n=>n===1?'One pass':'Two passes';
 const headings={message:'A voice note from Lina',question:'Check with Lina',reply:'Lina replies',
     note:'Leave a note for Sam',done:'On the rehearsal list'};
 
-function Heard({text}) {
-    return <div className="cast-phrase"><strong><Line>{text}</Line></strong>
-        <Listen compact text={text}/></div>;
-}
-
 function Incoming({call,lang,reply,advance}) {
-    const id=useId();
-    const [heard,setHeard]=useState(false);
-    const [open,show]=useState(false);
-    const [tried,setTried]=useState(false);
+    const [canPick,unlock]=useState(false);
     const [failed,report]=useState(false);
     const [hint,setHint]=useState('');
     const message=reply?call.reply:call.message;
-    const canPick=heard || tried;
     const ambiguous=!reply && lang==='fr' && call.shared;
     function choose(n) {
         stopExample();
@@ -41,22 +33,14 @@ function Incoming({call,lang,reply,advance}) {
         }
     }
     return <>
-        <div className="cast-audio">
-            <Listen text={message} onPlay={()=>setHeard(true)} unavailable={()=>report(true)}/>
-            <Listen text={message} slow onPlay={()=>setHeard(true)} unavailable={()=>report(true)}/>
-            <button type="button" className="ll-link" aria-expanded={open} aria-controls={id}
-                onClick={()=>{show(!open);setTried(true);}}>
-                {open?'Hide message':'Read message'}
-            </button>
-        </div>
-        <div id={id} className="cast-transcript" hidden={!open}>
-            {open&&(ambiguous ? <>
+        <GuestAudio text={message} ready={()=>unlock(true)} failed={()=>report(true)}>
+            {ambiguous && <>
                 <p>Either spelling fits what you hear.</p>
                 <strong><Line>{call.notes[0]}</Line></strong>
                 <span>or</span>
                 <strong><Line>{call.notes[1]}</Line></strong>
-            </> : <strong><Line>{message}</Line></strong>)}
-        </div>
+            </>}
+        </GuestAudio>
         <p className="cast-hint" role="status">{hint||(canPick?'How many passes will you set aside?':failed?
             'Audio unavailable. Open Read message to continue.':'Listen or read before choosing.')}</p>
         <div role="group" aria-label="Reserve passes" className="cast-amount">

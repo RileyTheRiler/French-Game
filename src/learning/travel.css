@@ -1,0 +1,21 @@
+.trip-page .cast-event { background:#fff2cd; color:#42331c }
+.trip-page .cast-event-text .ll-kicker { color:#70531a }
+.trip-page .cast-confirm svg { flex:none }
+.trip-page .cast-compare .cast-phrase:last-child { margin-bottom:14px }
+.trip-list {
+    margin:0; padding:0; list-style:none; border-block:1px solid #cfdbd4;
+    display:grid; grid-template-columns:minmax(0,1fr); gap:0;
+}
+.trip-list li { display:flex; align-items:center; gap:4px 12px; flex-wrap:wrap; padding:6px 0 }
+.trip-list li+li { border-top:1px dashed #cfdbd4 }
+.trip-list .cast-pass { width:52px }
+.trip-list li span { color:#305f59; margin-left:auto }
+.trip-response .cast-phrase { gap:4px 8px }
+.trip-response .cast-phrase strong { line-height:1.5 }
+@container rehearsal (max-width:15rem) {
+    .trip-list .cast-pass { display:none }
+    .trip-list li { display:grid; grid-template-columns:minmax(0,1fr); padding:10px 0 }
+    .trip-list li span { margin-left:0 }
+    .trip-list li strong { font-size:.9rem }
+    .trip-page .cast-confirm { padding:10px }
+}

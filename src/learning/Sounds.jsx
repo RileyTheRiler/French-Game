@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AudioLines, ArrowRight, Ear, Footprints, Search, Ticket } from 'lucide-react';
+import { AudioLines, ArrowRight, Ear, Footprints, MapPinned, Search, Ticket } from 'lucide-react';
 import SoundPanel from '../pronunciation/SoundPanel';
 import { wordPattern } from '../pronunciation/analyze';
 import { useLearner } from './useLearner';
@@ -36,6 +36,7 @@ export default function Sounds() {
                 <p>Hover or tap a word to see its sounds. On a keyboard, Tab to a phrase, use the left and right arrows to pick a word and press Enter. Turn on Word sounds to inspect an answer before you select it.</p>
             </div>
             <div className="ll-row">
+                <Link to="/sounds/travel" className="ll-btn secondary"><MapPinned size={19}/>Travel desk</Link>
                 <Link to="/sounds/rehearsal" className="ll-btn secondary"><Ticket size={19}/>Backstage passes</Link>
                 <Link to="/sounds/walk" className="ll-btn"><Footprints size={18}/> Take a sound walk</Link>
             </div>
