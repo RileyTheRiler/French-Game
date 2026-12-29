@@ -505,3 +505,13 @@ Use every spelling with a different clue and a different answer in the second st
 The four walks use clips spread across the course. Include just those lines, model words, alternates and the links needed by the inspector in the starter download. The combined comparison pack and index cost about 1.17 MB across two requests. Reuse installed clips wherever possible. The question about the next train already uses the first Spanish listening pack.
 
 Start appended clips at a new pack boundary when rebuilding against an existing manifest. This leaves the last old file intact. Two new packs, totalling 183,636 bytes, hold the 35 new primary clips. An unchanged earlier recording should cost no additional download in the full-language collection. Test that separately from the shared starter file.
+
+## 2026-12-29 · One checklist, two questions
+
+**Decision.** Use the two flags on the same form to ask whether a caregiver reported both words. Use an authored line to try a request. Keep recognition, speech, combining words and the player’s reply distinct.
+
+We checked the source analysis as well as the stored summary. The Wordbank book’s code [filters out the French (France) inventory](https://github.com/langcog/wordbank-book/blob/859392a25660f7253c5f4b9ec1f1efc3eb4409b7/013-grammar.Rmd#L23-L30) for the complexity analysis. We previously treated totals in that summary as evidence to show in the game. The extract still contains the rows. We cannot establish the authors’ reason for leaving them out. Remove the French figures from the interface and keep an explicit correction in [the research note](docs/GROWTH.md#how-much-grammar-can-the-same-age-include).
+
+Use the same completed forms for each noun and verb within a month. Never multiply two separate percentages to estimate joint use. Match the form IDs in memory and publish only totals. Distinguish the Spanish combining-words question from the vocabulary form with a separate sample size. A check mark for *vouloir* cannot establish a particular inflection. Three ticks for *je*, *vouloir* and *ballon* cannot establish a phrase.
+
+Present direct requests among family and friends. Make the choice concrete, for example by offering two stickers. Keep the reply hidden until requested, including after **Another picture**. Avoid recording a voluntary attempt in the practice or growth record. For a more polite example, switch to the milk picture and use **Try a phrase**. Physical abilities and story ages remain illustrations.

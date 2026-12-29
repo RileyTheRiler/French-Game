@@ -1,5 +1,13 @@
 # Prioritized backlog
 
+## Ask for a picture · 29 December
+
+- [x] P0 · Withdraw the French grammar figures excluded by the source analysis. Recount the reported noun and verb together, using one checklist per match. Include separate evidence and limitations for each language.
+- [x] P1 · Let someone try asking for each of the eight objects before seeing a model. Show how the first person works in each language. Keep the examples out of placement and progress.
+- [x] P1 · Check all 16 models in the journal at narrow widths and enlarged text. Verify spoken and silent groups and preserve downloaded audio on upgrade.
+- [ ] P1 · Ask a reader what a count of two words tells them about sentences and what a story birthday means. Revise if either suggests an age score. Use the [review questions](docs/VALIDATION.md#what-do-the-numbers-mean).
+- [ ] P2 · Ask a listener which object a player requests in a new setting without seeing the picture. Accept different articles, regional vocabulary and indirect or polite requests. Record when a clarification helps.
+
 ## Sound walks · 29 December
 
 - [x] P1 · Use every spelling in two situations. Check that the comparison word is different and only one option matches the highlighted sound. Test the reading inside the phrase as well.

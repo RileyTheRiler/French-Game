@@ -116,22 +116,50 @@ The [Wordbank book’s grammar analysis](https://github.com/langcog/wordbank-boo
 
 Some sources include longitudinal and bilingual samples. Observations across ages may concern the same child. Country, language exposure, reporting practices and inventory design affect the counts. Reports are neither a census nor individual developmental targets. We drew on the relative ordering for particular tasks and wrote new dialogue. No raw child records are distributed with the game.
 
+### Which words appear on the same checklist?
+
+In the [journal](https://french-game-beryl.vercel.app/grow), choose **What do the ages mean?**, a picture and **18 to 30 months**. Compare **Noun** and **Noun and verb**. For the French ball at 24 months, 162 reports mark *ballon* and 37 mark *vouloir*. Those totals alone cannot tell us the overlap. Matching responses from the same form gives 35 with both marks. Of those, 12 also mark *je*.
+
+Select **Show request** after you have tried to answer. For the ball, listen to *Je veux le ballon.* In Spanish compare the inventory form *querer* and the line *Quiero la pelota.* **Another picture** hides the answer and gives you a different choice. For a change in register, compare asking for milk at home with the café prompt under **Try a phrase**.
+
+Below, the numerator counts forms on which both the noun and the verb “to want” have a positive production flag. In French, the last column shows how many of those reports also marked *je* at 24 months. The Mexican Spanish request can omit the subject pronoun. Each row is about separate entries on a checklist. The data cannot tell us whether a child used these words together, chose a particular inflection or could change the sentence for a new situation.
+
+| Inventory and noun | Both at 18 months | Both at 24 months | Both at 30 months | Also *je* at 24 months |
+| --- | ---: | ---: | ---: | ---: |
+| French *ballon* | 1/64 | 35/193 | 35/82 | 12 of 35 |
+| French *lait* | 1/64 | 33/193 | 35/82 | 12 of 33 |
+| French *eau* | 1/64 | 35/193 | 35/82 | 12 of 35 |
+| French *livre* | 1/64 | 33/193 | 35/82 | 12 of 33 |
+| French *chat* | 1/64 | 37/193 | 35/82 | 12 of 37 |
+| French *nounours* | 1/64 | 25/193 | 32/82 | 8 of 25 |
+| French *pomme* | 1/64 | 30/193 | 33/82 | 11 of 30 |
+| French *soleil* | 1/64 | 29/193 | 33/82 | 12 of 29 |
+| Mexican Spanish *pelota* | 11/75 | 51/126 | 167/297 | — |
+| Mexican Spanish *leche* | 11/75 | 52/126 | 183/297 | — |
+| Mexican Spanish *agua* | 11/75 | 53/126 | 196/297 | — |
+| Mexican Spanish *manzana* | 10/75 | 49/126 | 153/297 | — |
+| Mexican Spanish *gato* | 9/75 | 53/126 | 176/297 | — |
+| Mexican Spanish *osito* | 9/75 | 45/126 | 136/297 | — |
+| Mexican Spanish *libro* | 4/75 | 37/126 | 154/297 | — |
+| Mexican Spanish *sol* | 9/75 | 45/126 | 162/297 | — |
+
+The [reproduction script](../scripts/check-development.py) matches the form ID, language, age and two item IDs. It verifies the same non-missing responses for both items and only emits totals. It checks for duplicate form IDs within each item and month. In Mexican Spanish at 30 months, 11 of the 308 entries per item are blank. The same 297 forms have values for the selected nouns and verb. A blank never counts as a negative response. French *vouloir* is item 614 and *je* is item 672. Spanish *querer* is item 431. The counts reflect the wording and coverage of these inventories. Different samples and checklists make a direct comparison of language development unsafe.
+
 ### How much grammar can the same age include?
 
-The grammar chapter also reports the number of items on which a caregiver selected the more complex of two forms. Even among children of exactly the same age in months, counts varied considerably. The two language inventories use different items and different scales. Here “over half” is just a way to show the spread within an inventory.
+**Source correction, 29 December 2026.** A previous version described the French complexity counts in a summary file as if they were part of the book’s analysis. The [summary file](https://github.com/langcog/wordbank-book/blob/859392a25660f7253c5f4b9ec1f1efc3eb4409b7/data/grammar/grammar_summary.feather) includes 119 French (France) complexity rows. The authors [exclude that inventory when constructing the morphosyntax dataset](https://github.com/langcog/wordbank-book/blob/859392a25660f7253c5f4b9ec1f1efc3eb4409b7/013-grammar.Rmd#L23-L30). Their code does not establish a reason for that choice. We withdrew our French complexity chart and the corresponding interpretation. This filter concerns the grammar analysis. It does not change the vocabulary figures from the separate Wordbank page data.
 
-| Inventory | Month | Reports | Zero complex options marked | Over half marked |
-| --- | ---: | ---: | ---: | ---: |
-| French, 16 pairs | 16 | 41 | 40 | 1 |
-| French, 16 pairs | 23 | 33 | 25 | 2 |
-| French, 16 pairs | 24 | 36 | 18 | 5 |
-| Mexican Spanish, 37 pairs | 18 | 63 | 53 | 1 |
-| Mexican Spanish, 37 pairs | 24 | 89 | 28 | 21 |
-| Mexican Spanish, 37 pairs | 30 | 62 | 7 | 27 |
+For Mexican Spanish the summary file includes a separate item on combining words. Among the 89 reports at 24 months, 79 were positive. This is a different sample from the 126 vocabulary checklists shown above. We cannot link a positive report of combining words to a specific noun or sentence. The journal gives the two questions separate denominators.
 
-For example, at 24 months 18 of 36 French reports had zero of the 16 more complex options marked. Five had at least nine. Both appear at the same age. A zero is a value in this dataset. It cannot show that the child has no grammar. The summary cannot tell us whether this particular child would say *Je veux le ballon.* Production of a familiar phrase can also precede flexible use of its parts.
+The same book snapshot includes a count of more complex forms selected from 37 pairs in Mexican Spanish. We calculated the following distribution from the [coded summary](https://github.com/langcog/wordbank-book/blob/859392a25660f7253c5f4b9ec1f1efc3eb4409b7/_grammar.Rmd#L88-L124). “Over half” is a descriptive choice here. It is not a published pass mark.
 
-The French summary includes just one complexity report at 18 months, so we have left that month out of this table. The other rows are descriptive snapshots. Reports may repeat across ages. The instruments, caregivers and samples differ and the item sets tap different constructions. Comparing French and Spanish percentages would not tell us which language is acquired faster.
+| Month | Reports | Zero complex options marked | Over half marked |
+| ---: | ---: | ---: | ---: |
+| 18 | 63 | 53 | 1 |
+| 24 | 89 | 28 | 21 |
+| 30 | 62 | 7 | 27 |
+
+At 24 months the summary contains both zero and high positive counts. A zero cannot show that a child has no grammar. Using a familiar phrase can precede flexible use of its parts. Some participants may occur at multiple ages. We cannot determine individual change from these totals.
 
 In the game, the bakery chapter includes pointing, adding a word and making a full request. The player can use help throughout the story. Five picture matches open the bakery. They measure task completion only. We avoid inferring a vocabulary size or requiring a sentence length or number of inflections for a birthday.
 

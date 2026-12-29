@@ -99,4 +99,10 @@ For the Spanish comparison, see [Checking Spanish word stress](SPEECH.md#checkin
 
 *Le soleil brille.* In the river walk, the **e** of *soleil* is /ɛ/. When checking this example we found a separate difference on the first vowel. Lexique 3.83 gives /solɛj/ for *soleil* and *soleils*. The primary voice takes /o/ there in *soleil* and in the line. The guide now puts /solɛj/ first for both spellings. It keeps /sɔlɛj/ from IPA Dict visible as an alternative. Neither reading changes the final /j/.
 
-With the new walk lines included, the comparison still covers 3,739 isolated forms. It returned 2,838 exact matches, 362 differences in the vowel group, 15 other differences and 524 without a usable entry. The plural has a guide reading but does not add a separate recorded key here. This compares the displayed transcription to a written source. The voice input and the sound a listener perceives can differ.
+With the walk lines included, the comparison still covers 3,739 isolated forms. It returned 2,838 exact matches, 362 differences in the vowel group, 15 other differences and 524 without a usable entry. The plural has a guide reading but does not add a separate recorded key here. This compares the displayed transcription to a written source. The voice input and the sound a listener perceives can differ.
+
+## Ask for an object
+
+The [family requests](GROWTH.md#which-words-appear-on-the-same-checklist) add *vouloir* /vulwaʁ/ to the recorded headwords. The journal lets the learner inspect the **ou** and **oi** in *vouloir* alongside the **eu** of *veux*. Saying the first line of the request aloud is optional. There is no speech grade.
+
+The same check with the new list has 3,740 forms and 2,839 exact matches. The 362 vowel differences, 15 other differences and 524 unlisted forms remain. A match for the infinitive says nothing about whether listeners recognise *veux* in the middle of a sentence.

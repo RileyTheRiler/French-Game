@@ -86,6 +86,16 @@ A separate learner test could compare hearing one model with hearing two forms a
 
 The [partner guide](PARTNERS.md) describes a small usability exercise with a speaker, a listener and an unseen arrangement. Keep initial choices, later choices, requests for detail and skipped turns separate. Check image interpretation before treating a mix-up as a language issue. The speaker’s sheet is the reference for the listener’s choices. A follow-up question prompted by an intentionally incomplete direction has a different meaning from an unprompted one.
 
+### What do the numbers mean?
+
+Open [Growth journal](https://french-game-beryl.vercel.app/grow), choose **What do the ages mean?**, then **18 to 30 months** and **Noun and verb**. Ask without telling the participant what to look for.
+
+1. “What did those families report? Can you give me an example of something you can’t tell from this screen?”
+2. “Who wrote the line under Show request? Which part tells you who is asking?”
+3. “What would you know about a player's French or Spanish if you saw their character had just had a birthday?”
+
+Listen for the distinction between marking two words and hearing a sentence. Check whether the player thinks a birthday gives them a real age or a CEFR score. Record the wording that led them there, revise that wording, then try with a new reader. Keep this check of understanding separate from an assessment of speaking.
+
 ## 3. Test a learning claim
 
 Start with **one** question. Does adapting a familiar request in a new message help a person make a different request a week later? The game currently records a form match and whether the activity was finished. Neither provides that answer.

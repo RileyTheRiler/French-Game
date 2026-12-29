@@ -377,3 +377,9 @@
 - The letter tiles can now compare groups that carry several sounds, such as **oin** in *point*. Searching for *españa* or *méxico* no longer suggests the same word with different capitals. The reading for *soleil* puts the vowel in the recording first and keeps the other reading visible.
 - Try [Sound walks](https://french-game-beryl.vercel.app/sounds/walk). Help Lina find a ball, plan a boat trip, get to a party or describe missing luggage. There are 26 short exchanges and four final messages. **Sound key** lets you check a different pattern without giving up your turn.
 - The four walks include recordings, spelling help and a change of plan to try aloud. All work after installation. The game leaves your level and learning profile unchanged. [Try a new message with a listener](docs/SOUND_WALKS.md#try-a-new-message).
+
+## 29 December 2026 · Asking for something at home
+
+- Choose **Noun and verb** in the growth journal to count forms marking both the picture noun and the verb “to want”. All eight pictures in each language have a new prompt, a recorded model and a chance to change the request. A new picture hides the previous answer.
+- Added fourteen recordings and reused four existing lines. Individual words, requests, normal speed and slower playback work with the starter download. The previous primary audio packs keep their addresses.
+- Withdrew the French grammar comparison from the journal after checking the analysis code. The book excludes France French from that analysis. Kept the separate combining-words item in Mexican Spanish. The [source note](docs/GROWTH.md#how-much-grammar-can-the-same-age-include) describes the correction.

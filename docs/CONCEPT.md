@@ -161,3 +161,9 @@ The independent AI critique considered the brief above. These later changes have
 - [Sound walks](SOUND_WALKS.md) let the player predict how a marked spelling sounds and use its word in a message. In the park, a group of six needs drinks. Later, two leave. A reply that would have been wrong a minute ago is now useful. The sound key keeps the current story open while the player tries another spelling.
 
 The most useful next test concerns communication. A week after playing, can the learner describe a new picture to a person they have never practised with? Score where the listener puts the object, which details the learner supplies and whether the pair can repair a misunderstanding. Record which supports they used. Compare with the learner’s own starting performance and with equal practice time on a similar task. See the [evaluation plan](VALIDATION.md) for the difference between a playtest and a study of learning.
+
+### From a word to a request
+
+Lina has a skipping rope and a ball. Tell her which one you want. In the [journal](https://french-game-beryl.vercel.app/grow), choose **What do the ages mean?** and **18 to 30 months**. Open **Show request** when you have an answer. Switch pictures. Which words can you keep? The noun changes. French keeps *je veux*. Spanish keeps *quiero*. Both can change the article when the object changes.
+
+The [two counts](GROWTH.md#which-words-appear-on-the-same-checklist) below each picture show how many forms marked the noun and how many marked both the noun and the verb. The person using the game can practise both, even while the character still points. The model sentences belong to the story. The reports cannot establish an age of mastery.
