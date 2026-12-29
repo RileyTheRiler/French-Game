@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { analyzeWord } from '../src/pronunciation/analyze.js';
 import { walks } from '../src/learning/data/soundWalks.js';
 import { markedReading, patternSets } from '../src/pronunciation/spellingPatterns.js';
 
@@ -9,6 +10,25 @@ export async function lookUp(box,word){
     await field.fill(word);
     await field.press('Enter');
     await box.locator('.sound-heading').getByText(word,{exact:true}).waitFor();
+}
+
+export async function checkMap(scope,lang,word,letters){
+    const {ipa,parts}=analyzeWord(word,lang);
+    const expected=parts.map(part=>[
+        part.letters,part.sounds.length?part.sounds.map(s=>'/'+s+'/').join(' '):'silent',
+        String(part.letters.toLowerCase()===letters),part.stress===true
+    ]);
+    const result=await scope.locator('.sound-try-map').evaluate(node=>({
+        word:node.querySelector('div > strong').textContent,
+        ipa:node.querySelector('div > .ipa').textContent,
+        groups:[...node.querySelectorAll('li')].map(tile=>[
+            tile.querySelector('strong').textContent,tile.querySelector('span').textContent,tile.dataset.match,tile.dataset.stress==='true'
+        ])
+    }));
+    assert.deepEqual(result,{word,ipa:'/'+ipa+'/',groups:expected});
+    if(lang==='es'&&/y$/i.test(word)){
+        assert.match(await scope.locator('.sound-try-map small').textContent(),/same syllable/);
+    }
 }
 
 async function tryWords(box,lang,{used,words,letters,press,listen,check,all,source}){
@@ -33,7 +53,7 @@ async function tryWords(box,lang,{used,words,letters,press,listen,check,all,sour
         assert(right);
         const guess=attempt%2===0?words.find(word=>word!==right):right;
         assert.deepEqual((await options.getByRole('button').allTextContents()).sort(),[...words].sort());
-        assert.equal(await section.locator('.ipa').count(),0);
+        assert.equal(await section.locator('.ipa,.sound-try-map').count(),0);
         assert(await section.evaluate(n=>n===document.activeElement));
         if (check) await check(page,section);
         await press(button(options,guess));
@@ -47,7 +67,16 @@ async function tryWords(box,lang,{used,words,letters,press,listen,check,all,sour
         const clips=[...new Set([target,right,guess])];
         assert.equal(await options.getByRole('button').count(),clips.length);
         if (check) await check(page,section);
-        if (listen) for(const word of clips) await listen(options,word,'Hear '+word);
+        await checkMap(section,lang,target,letters);
+        if (listen) {
+            for(const word of clips){
+                await listen(options,word,'Hear '+word);
+                await checkMap(section,lang,word,letters);
+            }
+        } else {
+            await press(button(options,'Hear '+guess));
+            await checkMap(section,lang,guess,letters);
+        }
         const end=await button(section,'Finish').count()>0;
         if (end||all) await press(button(section,end?'Finish':'Another word'));
         else await press(button(box,'Close prediction'));

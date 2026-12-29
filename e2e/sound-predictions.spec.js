@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { patternSets } from '../src/pronunciation/spellingPatterns';
 import { recordingCheck } from '../scripts/recording-check.mjs';
 import { audit, start } from './recordedExamples';
-import { predict, predictFromKey } from './prediction';
+import { checkMap, predict, predictFromKey } from './prediction';
 import { predictionWords } from '../src/learning/data/trySounds';
 import { enlargeText } from './reading';
 
@@ -79,3 +79,32 @@ for(const lang of ['fr','es']){
         expect(await profiles(page)).toEqual(before);
     });
 }
+
+test('compare a full word by hover, by press and by keyboard without playing on hover',async({page})=>{
+    await start(page,'fr','/sounds/walk','.walk-sign');
+    await page.getByRole('button',{name:'Sound key',exact:true}).click();
+    const panel=page.locator('.walk-key');
+    const button=name=>panel.getByRole('button',{name,exact:true});
+    await button('Predict a sound').click();
+    const word=await panel.locator('.sound-try-word [lang]').textContent();
+    await panel.locator('.sound-try-options button').first().click();
+    const example=panel.locator('.sound-try-options button').nth(1);
+    const other=await example.locator('[lang]').textContent();
+    await checkMap(panel,'fr',word,'ll');
+    await example.hover();
+    await checkMap(panel,'fr',other,'ll');
+    const tiles=panel.locator('.sound-try-map li');
+    await expect(tiles.locator('strong')).toHaveText(other==='ville'?['v','i','ll','e']:['f','i','ll','e']);
+    await expect(tiles.locator('span').filter({hasText:'silent'})).toHaveCount(1);
+    await expect(tiles.nth(2)).toContainText(other==='ville'?'/l/':'/j/');
+    await panel.locator('.sound-try-word').hover();
+    await checkMap(panel,'fr',word,'ll');
+    expect(await page.evaluate(()=>window.played)).toEqual([]);
+    await (await recordingCheck(page,'fr'))(panel,other,'Hear '+other);
+    await panel.locator('.sound-try-word').hover();
+    await checkMap(panel,'fr',other,'ll');
+    await page.keyboard.press('Shift+Tab');
+    await expect(button('Hear '+word)).toBeFocused();
+    await checkMap(panel,'fr',word,'ll');
+    expect(await page.evaluate(()=>window.played.length)).toBe(1);
+});

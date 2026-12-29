@@ -174,3 +174,24 @@ button.sound-word { scroll-margin-block-start:14px }
 .sound-try-options button span { min-width:0 }
 .sound-try-box .sound-try-next { color:white; background:#12594c; border-color:transparent }
 .sound-try-box .sound-try-next:hover { background:#0b463b }
+
+.sound-try-options button[data-selected=true] { border-color:#19735c; box-shadow:inset 0 0 0 1px #19735c; background:#e6f6ed }
+.sound-try-map { padding:10px; border-radius:12px; background:#fffefa; border:1px solid #eadbbd }
+.sound-try-map>div {
+  display:flex; align-items:baseline; justify-content:space-between;
+  gap:4px 10px; flex-wrap:wrap; font-size:.97rem; color:#163e36;
+}
+.sound-try-map ul { display:flex; gap:5px; flex-wrap:wrap; list-style:none; padding:0; margin:8px 0 0 }
+.sound-try-map li {
+  display:grid; grid-template-rows:auto 1fr; min-width:0; padding:4px 7px; border-radius:7px;
+  color:#144e44; background:#e6f3ed; text-align:center; line-height:1.35;
+}
+.sound-try-map li>span { font-size:.87rem }
+.sound-try-map li[data-silent=true] { background:#eff0ec; color:#4c5350 }
+.sound-try-map li[data-match=true] {
+  color:#5b3207; background:#ffdfa0; box-shadow:inset 0 -3px #a9590e;
+}
+.sound-try-map li[data-silent=true] strong { text-decoration:line-through; text-decoration-thickness:1px }
+.sound-try-map :is(li>span,li>strong,div>*) { min-width:0; max-width:100% }
+.sound-try-map li[data-stress=true] strong { text-decoration:underline 2px #a54b13; text-underline-offset:2px }
+.sound-try-map small { display:block; margin-top:8px; font-size:.85rem; color:#4b5753 }
