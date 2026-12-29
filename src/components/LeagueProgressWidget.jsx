@@ -82,10 +82,10 @@ const LeagueProgressWidget = ({ onClick }) => {
                         />
                     </div>
                     <div className="flex justify-between mt-1">
-                        <span className="text-[10px] text-slate-500">
+                        <span className="text-xs text-slate-300">
                             {currentLeague.icon} {currentLeague.minXP} XP
                         </span>
-                        <span className="text-[10px] text-slate-500">
+                        <span className="text-xs text-slate-300">
                             {nextLeague.icon} {nextLeague.minXP} XP
                         </span>
                     </div>

@@ -81,7 +81,7 @@ const StreakCard = () => {
                     </motion.div>
                     <div>
                         <div className="flex items-baseline gap-1">
-                            <span className={`text-3xl font-black ${streak > 0 ? 'text-orange-400' : 'text-slate-500'}`}>
+                            <span className={`text-3xl font-black ${streak > 0 ? 'text-orange-400' : 'text-slate-300'}`}>
                                 {streak}
                             </span>
                             <span className="text-sm text-slate-400">
@@ -122,10 +122,10 @@ const StreakCard = () => {
                             />
                         </div>
                         <div className="flex justify-between mt-1">
-                            <span className="text-[10px] text-slate-500">
+                            <span className="text-xs text-slate-300">
                                 +{nextMilestone.xpBonus} XP
                             </span>
-                            <span className="text-[10px] text-slate-500">
+                            <span className="text-xs text-slate-300">
                                 +{nextMilestone.coinBonus} 💰
                             </span>
                         </div>

@@ -146,7 +146,7 @@ const DailyGoalRing = () => {
                                 <span className={`text-2xl font-black ${colors.text}`}>
                                     {dailyXP}
                                 </span>
-                                <span className="text-slate-500">/ {dailyGoal} XP</span>
+                                <span className="text-slate-300">/ {dailyGoal} XP</span>
                             </div>
 
                             <motion.p

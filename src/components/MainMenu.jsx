@@ -220,21 +220,6 @@ const MainMenu = () => {
         return actions.slice(0, 3);
     }, [CATEGORIES, dueCount, navigate, targetLevel, toughestCategory]);
 
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1
-            }
-        }
-    };
-
-    const itemVariants = {
-        hidden: { y: 20, opacity: 0 },
-        visible: { y: 0, opacity: 1 }
-    };
-
     const menuItems = [
         {
             id: 'neighborhood',
@@ -664,10 +649,10 @@ const MainMenu = () => {
                 <Button variant="ghost" size="sm" aria-label="Settings" title="Settings" onClick={() => setShowSettings(true)} className="rounded-full h-12 w-12 p-0">
                     <Settings size={20} className="text-slate-400" />
                 </Button>
-                <Button variant="ghost" size="sm" aria-label="Shop" title="Shop" onClick={() => setShowShop(true)} className="rounded-full h-12 w-12 p-0 relative">
+                <Button variant="ghost" size="sm" aria-label="Shop" aria-description={formatNumber(stats.coins) + (stats.coins === 1 ? " coin" : " coins")} title="Shop" onClick={() => setShowShop(true)} className="rounded-full h-12 w-12 p-0 relative">
                     <ShoppingBag size={20} className="text-amber-400" />
                     {stats.coins > 0 && (
-                        <span className="absolute -top-1 -right-1 bg-amber-500 text-white text-[10px] px-1.5 py-0.5 rounded-full font-bold">
+                        <span className="absolute -top-1 -right-1 bg-amber-400 text-slate-950 text-xs px-1.5 py-0.5 rounded-full font-bold">
                             {formatNumber(stats.coins)}
                         </span>
                     )}
@@ -925,7 +910,7 @@ const MainMenu = () => {
                             className="absolute top-0 left-0 h-full bg-gradient-to-r from-violet-500 to-fuchsia-500"
                         />
                     </div>
-                    <div className="flex justify-between mt-2 text-xs text-slate-500">
+                    <div className="flex justify-between mt-2 text-xs text-slate-300">
                         <span>{formatNumber(Math.floor(progressToNextLevel))}% {t('menu.to_level')} {level + 1}</span>
                     </div>
                 </Card>
@@ -990,30 +975,25 @@ const MainMenu = () => {
                 </div>
             </motion.div>
 
-            {/* Game Grid */}
-            <motion.div
-                variants={containerVariants}
-                initial="hidden"
-                animate="visible"
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full"
-            >
+            {/* These controls are focusable as soon as the menu opens. */}
+            <section aria-label="French activities" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
                 {
                     menuItems.map((item) => (
-                        <motion.div key={item.id} variants={itemVariants}>
+                        <div key={item.id}>
                             <button
                                 onClick={() => item.minLevel <= level && navigate(item.path)}
                                 disabled={item.minLevel > level}
                                 className={`w-full text-left group relative overflow-hidden rounded-2xl p-6 transition-all duration-300 glass-panel
                                 ${item.minLevel <= level
                                         ? 'hover:bg-white/5 hover:border-white/20 hover:shadow-2xl hover:shadow-indigo-500/10 hover:-translate-y-1'
-                                        : 'opacity-50 cursor-not-allowed grayscale'
+                                        : 'cursor-not-allowed grayscale'
                                     }`
                                 }
                             >
                                 <div className={`absolute top-0 left-0 w-1 h-full ${item.minLevel <= level ? item.color.replace('text', 'bg') : 'bg-slate-700'}`} />
 
                                 <div className="flex justify-between items-start mb-4">
-                                    <div className={`p-3 rounded-xl bg-white/5 ${item.minLevel <= level ? item.color : 'text-slate-500'}`}>
+                                    <div className={`p-3 rounded-xl bg-white/5 ${item.minLevel <= level ? item.color : 'text-slate-400'}`}>
                                         <item.icon size={24} />
                                     </div>
                                     {item.minLevel > level && (
@@ -1023,10 +1003,10 @@ const MainMenu = () => {
                                     )}
                                 </div>
 
-                                <h3 className={`text-xl font-bold mb-2 ${item.minLevel <= level ? 'text-slate-100 group-hover:text-white' : 'text-slate-500'}`}>
+                                <h3 className={`text-xl font-bold mb-2 ${item.minLevel <= level ? 'text-slate-100 group-hover:text-white' : 'text-slate-300'}`}>
                                     {item.title}
                                     {item.id === 'studySession' && dueCount > 0 && (
-                                        <Badge variant="destructive" className="ml-2 animate-pulse">
+                                        <Badge variant="warning" className="ml-2">
                                             {dueCount} Due
                                         </Badge>
                                     )}
@@ -1035,10 +1015,10 @@ const MainMenu = () => {
                                     {item.description}
                                 </p>
                             </button>
-                        </motion.div>
+                        </div>
                     ))
                 }
-            </motion.div >
+            </section>
 
             {/* Modals */}
             < AnimatePresence >

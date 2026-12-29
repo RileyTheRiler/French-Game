@@ -159,7 +159,7 @@ const DailyChallengeWidget = () => {
                                                     Claim!
                                                 </button>
                                             ) : (
-                                                <span className="text-xs text-slate-500 font-mono">
+                                                <span className="text-xs text-slate-300 font-mono">
                                                     {progress}/{challenge.target}
                                                 </span>
                                             )}

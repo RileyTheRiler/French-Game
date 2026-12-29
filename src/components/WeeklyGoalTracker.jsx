@@ -4,7 +4,7 @@ import { Check, Circle, Sparkles, Trophy, Target } from 'lucide-react';
 import { useProgress } from '../context/ProgressContext';
 
 const NO_SESSIONS = [];
-const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
 const WeeklyGoalTracker = ({ compact = false }) => {
     const { weeklyGoal, isWeeklyGoalMet } = useProgress();
@@ -117,7 +117,7 @@ const WeeklyGoalTracker = ({ compact = false }) => {
                                         ? 'bg-emerald-500 text-white'
                                         : d.isToday
                                             ? 'bg-indigo-500/30 border border-indigo-400 text-indigo-300'
-                                            : 'bg-white/10 text-slate-500'
+                                            : 'bg-white/10 text-slate-300'
                                     }`}
                             >
                                 {d.isCompleted ? <Check className="w-2.5 h-2.5" /> : d.day[0]}
@@ -131,7 +131,7 @@ const WeeklyGoalTracker = ({ compact = false }) => {
 
     return (
         <div className="glass-panel p-5">
-            <div className="flex items-start gap-4">
+            <div className="flex flex-wrap items-center justify-center gap-4">
                 {/* Progress Ring */}
                 <div className="relative w-24 h-24 flex-shrink-0">
                     <svg className="w-full h-full transform -rotate-90">
@@ -193,8 +193,8 @@ const WeeklyGoalTracker = ({ compact = false }) => {
                     </div>
                 </div>
 
-                {/* Content */}
-                <div className="flex-1 min-w-0">
+                {/* Leave enough room for seven weekday names before sharing a row with the ring. */}
+                <div className="grow basis-60 min-w-0">
                     <div className="flex items-center gap-2 mb-1">
                         <Target className="w-4 h-4 text-indigo-400" />
                         <h3 className="font-bold">Weekly Goal</h3>
@@ -202,31 +202,24 @@ const WeeklyGoalTracker = ({ compact = false }) => {
 
                     <p className="text-sm text-slate-300 mb-3">{getMessage()}</p>
 
-                    {/* Day Tracker */}
-                    <div className="flex gap-1.5">
-                        {dayStatus.map((d, i) => (
-                            <motion.div
-                                key={i}
-                                initial={{ scale: 0.8, opacity: 0 }}
-                                animate={{ scale: 1, opacity: 1 }}
-                                transition={{ delay: i * 0.05 }}
-                                className={`flex-1 h-8 rounded-lg flex items-center justify-center text-xs font-medium transition-all ${d.isCompleted
-                                        ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
-                                        : d.isToday
-                                            ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 ring-2 ring-indigo-500/20'
-                                            : d.isPast
-                                                ? 'bg-white/5 text-slate-600'
-                                                : 'bg-white/5 text-slate-400'
-                                    }`}
+                    <ul aria-label="This week" className="flex flex-wrap gap-1.5">
+                        {dayStatus.map(d => (
+                            <li key={d.date} aria-current={d.isToday ? 'date' : undefined}
+                                className={`flex-1 min-w-[2.25em] min-h-8 rounded-lg flex items-center justify-center text-xs font-medium ${d.isCompleted
+                                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                                    : d.isToday
+                                        ? 'bg-indigo-500/20 text-indigo-200 border border-indigo-400 ring-2 ring-indigo-500/20'
+                                        : d.isPast
+                                            ? 'bg-white/5 text-slate-400'
+                                            : 'bg-white/5 text-slate-200'
+                                }`}
                             >
-                                {d.isCompleted ? (
-                                    <Check className="w-4 h-4" />
-                                ) : (
-                                    d.day
-                                )}
-                            </motion.div>
+                                <span className="sr-only">{d.day}{d.isCompleted && ', completed'}</span>
+                                {d.isCompleted ? <Check className="w-4 h-4" aria-hidden="true" /> :
+                                    <span aria-hidden="true">{d.day.slice(0, 3)}</span>}
+                            </li>
                         ))}
-                    </div>
+                    </ul>
                 </div>
             </div>
 

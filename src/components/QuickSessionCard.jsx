@@ -176,7 +176,7 @@ const QuickSessionCard = () => {
                                         </div>
                                         <p className="text-xs text-slate-400 mb-2">{activity.description}</p>
                                         <div className="flex items-center justify-between">
-                                            <span className="text-[10px] text-slate-500">{activity.duration}</span>
+                                            <span className="text-xs text-slate-300">{activity.duration}</span>
                                             <Badge variant="outline" className="text-[10px] bg-violet-500/10 border-violet-500/30 text-violet-300">
                                                 +{activity.xpReward} XP
                                             </Badge>
@@ -190,7 +190,7 @@ const QuickSessionCard = () => {
                     {/* Encouragement message */}
                     {!isActive && (
                         <div className="mt-3 text-center">
-                            <p className="text-xs text-slate-500">
+                            <p className="text-xs text-slate-300">
                                 Even 5 minutes of practice builds lasting habits 💪
                             </p>
                         </div>
