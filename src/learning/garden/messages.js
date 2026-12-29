@@ -6,24 +6,35 @@ import { gardenWords, objects, places } from './lines.js';
 // Never grade a learner's grammar on the basis of a keyword.
 const folded=value=>value.normalize('NFD').replace(/[\u0300\u0301\u0302\u0308]/gu,'');
 
+// Report the spelling of the affected words from the matched phrase.
+// A shorter paraphrase may omit them. Never echo a free-form answer.
+function editedWords(value,model) {
+    const given=value.split(' ');
+    return model.split(' ').filter((word,i)=>given[i]!==word).join(', ');
+}
+
 export function askFor(lang,target,input) {
     const value=normalizeText(input);
-    if (!value) return 'empty';
-    const {noun}=gardenWords(lang);
+    if (!value) return {status:'empty'};
+    const {noun,mine,bare,want,callAsk}=gardenWords(lang);
     function questions(id) {
         const item=noun(id);
+        const owned=normalizeText(mine(id));
         return lang==='fr'?
-            ['où','où ça','où est-il','il est où','où est '+item,item+' est où',
+            [normalizeText(callAsk),'maman où','où est '+owned,'il est où '+owned,'où','où ça','où est-il','il est où','où est '+item,item+' est où',
                 'il est où '+item,item+' il est où','où est-ce que tu as mis '+item,
                 'tu as mis '+item+' où','où as-tu mis '+item,'où tu as mis '+item]:
-            ['dónde','dónde está','en dónde','en dónde está','dónde está '+item,
+            [normalizeText(callAsk),'mamá dónde','dónde está '+owned,owned+' dónde está','dónde','dónde está','en dónde','en dónde está','dónde está '+item,
                 'en dónde está '+item,item+' dónde está','dónde pusiste '+item,
                 'dónde dejaste '+item,'dónde escondiste '+item];
     }
-    if (questions(target).includes(value)) return 'asked';
-    if (questions(target).some(text=>folded(text)===folded(value))) return 'accent';
-    if (objects.some(id=>questions(id).includes(value))) return 'other';
-    return 'unknown';
+    const names=id=>[bare(id),noun(id),normalizeText(mine(id)),normalizeText(want(id))];
+    if (names(target).includes(value)) return {status:'named'};
+    if (questions(target).includes(value)) return {status:'asked'};
+    const model=questions(target).find(text=>folded(text)===folded(value));
+    if (model) return {status:'accent',correction:editedWords(value,model)};
+    if (objects.some(id=>questions(id).includes(value)||names(id).includes(value))) return {status:'other'};
+    return {status:'unknown'};
 }
 
 function locations(lang,id) {
@@ -53,7 +64,7 @@ export function tellLina(lang,id,input) {
     // A missing accent is actionable in context. Show the standard
     // spelling with the actor's response and leave the words editable.
     const accents=table.find(row=>folded(value)===folded(row.text));
-    if (accents) return {status:'marks',place:accents.place};
+    if (accents) return {status:'marks',place:accents.place,correction:editedWords(value,accents.text)};
     if (objects.some(other=>locations(lang,other).some(row=>row.text===value))) return {status:'other'};
     return {status:'unknown'};
 }

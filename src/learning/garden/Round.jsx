@@ -1,9 +1,10 @@
-import { ArrowRight, Move, RotateCcw } from 'lucide-react';
+import { ArrowRight, Hand, Move, RotateCcw } from 'lucide-react';
 import { Prop } from '../world/Props';
 import { Line, Listen } from '../Elements';
 import { numberFor, positionOf } from './game';
 import { locationNames, objects } from './lines';
-import { Message, SaySomething } from './Speech';
+import { AccentFeedback, Message, SaySomething } from './Speech';
+import { storyRequest } from './storyRole';
 
 const titles={
     point:'What can Mum see?',
@@ -26,13 +27,18 @@ const directions={
     together:'Lina followed your directions. Now switch roles and ask her the question.'
 };
 
-export function Prompt({game,heading}) {
+export function Prompt({game,hero,heading}) {
     const {phase,attempt}=game;
     const repair=phase==='direct' && Boolean(attempt);
+    const early=hero.role!=='question';
+    const note=phase==='ask'&&early?'Mum moved the toys. Play as your character or speak for a family member.':
+        phase==='direct'&&early?'Lina has opened her eyes. Can you help her find the toy?':directions[phase];
+    const title=game.pointing?'Point for Lina':repair?'Lina tried that spot':titles[phase];
     return <>
         <div className="ll-label">Part {numberFor(phase)} of 3</div>
-        <h2 ref={heading} tabIndex={-1}>{repair?'Lina tried that spot':titles[phase]}</h2>
-        <p>{repair?'She couldn’t find it. Look at the picture, then guide her to a different place.':directions[phase]}</p>
+        <h2 ref={heading} tabIndex={-1}>{title}</h2>
+        <p>{game.pointing?'Touch the toy or another place. Lina will look where you point.':
+            repair?'She couldn’t find it. Look at the picture, then guide her to a different place.':note}</p>
     </>;
 }
 
@@ -44,9 +50,37 @@ function PictureName({id,words}) {
     </div>;
 }
 
+function FamilyTurn({words,game,send,hero}) {
+    const asking=game.phase==='ask';
+    const {line,button,prompt}=storyRequest(words,hero.role,game.target);
+    return <>
+        <div className="gd-family">
+            <strong>{hero.name} · {hero.age}</strong>
+            {asking?<>
+                <p>{prompt}</p>
+                {line && <div className="gd-last"><Line>{line}</Line><Listen compact text={line}/></div>}
+                <button type="button" className="ll-btn" onClick={()=>send({type:'ask',guided:true})}>
+                    {button} <ArrowRight size={18}/>
+                </button>
+            </>:<>
+                <p>Point and Mum will tell Lina where to look.</p>
+                <button type="button" className="ll-btn" aria-pressed={game.pointing} onClick={()=>send({type:'gesture'})}>
+                    <Hand size={18}/>{game.pointing?'Stop pointing':'Point for Lina'}
+                </button>
+            </>}
+        </div>
+        <strong className="gd-other">Or speak for a family member</strong>
+    </>;
+}
+
 export default function Round({game,send,words,hero,next}) {
     const {phase,target,visible,concealed,attempt,selected,spot}=game;
     const name=words.name(target);
+    const early=hero.role!=='question';
+    const speak=<>
+        {early && <FamilyTurn words={words} game={game} hero={hero} send={send}/>}
+        <SaySomething game={game} send={send} words={words}/>
+    </>;
     const report=(id,place,by='Mum')=><Message text={words.report(id,place)} by={by}
         meaning={'The '+words.name(id)+' is '+locationNames[place]+'.'}/>;
     switch(phase){
@@ -61,7 +95,9 @@ export default function Round({game,send,words,hero,next}) {
             </>;
         case 'named':
             return <>
-                <Message text={words.point} by={hero.stage===0?'A word for your gesture':'You'} meaning="There!"/>
+                <Message text={hero.role==='pair'?words.callPoint:words.point}
+                    by={hero.stage===0?'A word for your gesture':'You'}
+                    meaning={hero.role==='pair'?'There, Mum!':'There!'}/>
                 {report(target,attempt)}
                 <button className="ll-btn" type="button" onClick={()=>send({type:'hide-again'})}>
                     Let Mum hide it <ArrowRight size={18}/>
@@ -70,7 +106,7 @@ export default function Round({game,send,words,hero,next}) {
         case 'ask':
             return <>
                 <PictureName id={target} words={words}/>
-                <SaySomething game={game} send={send} words={words}/>
+                {speak}
             </>;
         case 'search': {
             const goal=positionOf(concealed,target);
@@ -105,13 +141,13 @@ export default function Round({game,send,words,hero,next}) {
             return <>
                 {attempt && <div key={attempt} className="gd-repair">
                     <Message text={words.empty} by="Lina" meaning={words.emptyMeaning}/>
-                    <p>You sent her {locationNames[attempt]}.</p>
-                    {game.spelling && <p>Check the accents in the model.</p>}
+                    <p>{game.pointed?'You pointed ': 'You sent her '}{locationNames[attempt]}.</p>
+                    {game.correction && <p><AccentFeedback words={game.correction}/></p>}
                     <div className="gd-last"><Line>{words.tell(attempt)}</Line><Listen compact text={words.tell(attempt)}/></div>
                 </div>}
                 <Message text={words.question(selected)} by={attempt?'Her question':'Lina'}
                     meaning={'Where’s the '+words.name(selected)+'?'}/>
-                <SaySomething game={game} words={words} send={send}/>
+                {speak}
                 <button className="ll-link" type="button" onClick={()=>send({type:'move'})}>
                     <Move size={18}/>Choose a new place
                 </button>
@@ -119,14 +155,15 @@ export default function Round({game,send,words,hero,next}) {
         case 'together':
             return <>
                 <Message text={words.found} by="Lina" meaning={words.foundMeaning}/>
-                <p>Ask her about the {words.name(selected)}. Try a whole sentence before you open the example.</p>
+                {game.pointed && report(selected,spot,'Mum explains your gesture')}
+                <p>{early?'Now play another family member. ':''}Ask her about the {words.name(selected)}. Try a whole sentence before you open the example.</p>
                 <details className="gd-again">
                     <summary>Hear both parts</summary>
                     <Message text={words.question(selected)} by="Your question"
                         meaning={'Where’s the '+words.name(selected)+'?'}/>
                     {report(selected,spot,'Lina’s reply')}
                 </details>
-                {game.spelling && <p>Check the accents in Lina’s reply.{words.lang==='es'?' They show which syllables are stressed.':''}</p>}
+                {game.correction && <p><AccentFeedback words={game.correction}/></p>}
                 <button className="ll-btn" type="button" onClick={next}><RotateCcw size={18}/>Play again</button>
             </>;
     }

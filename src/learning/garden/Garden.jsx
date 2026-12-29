@@ -7,6 +7,7 @@ import { characterAt } from '../growth/steps';
 import { stopExample } from '../courseAudio';
 import { reveal } from '../world/playroomView';
 import { startGarden, visit } from './game';
+import { gardenRole } from './storyRole';
 import { gardenWords } from './lines';
 import GardenView from './GardenView';
 import Round, { Prompt } from './Round';
@@ -17,7 +18,8 @@ function Checklist({words,object}) {
     const {lang}=words;
     const {items,reports}=locations[lang];
     const [age,select]=useState('24');
-    const sample=items[object];
+    const [call,showCall]=useState(false);
+    const sample=items[call?'mum':object];
     const first=items.point.word;
     const question=items.ask.word;
     const tally=(term,n)=><div>
@@ -37,11 +39,24 @@ function Checklist({words,object}) {
                     <span><Line>{words.point}</Line><Listen text={words.point} compact/></span>
                     <span><Line>{words.ask}</Line><Listen text={words.ask} compact/></span>
                 </div>
-                <p>Try it with the {words.name(object)}. Place it in sight and point to it. Now have someone hide it. How can you ask for a clue?</p>
+                <p>Try it with the {words.name(object)}. Call Mum over and point. Then ask where it went.</p>
+                <div className="gd-words">
+                    <span><Line>{words.callPoint}</Line><Listen compact text={words.callPoint}/></span>
+                    <span><Line>{words.callAsk}</Line><Listen compact text={words.callAsk}/></span>
+                </div>
+                <details className="gd-owner">
+                    <summary>What if it’s yours? <ChevronDown size={16}/></summary>
+                    <div className="gd-last"><Line>{words.mine(object)}</Line><Listen compact text={words.mine(object)}/></div>
+                    <p>My {words.name(object)}! Try that with a different toy. This is an extra example, outside the checklist comparison.</p>
+                </details>
             </div>
             <div>
                 <h3>{lang==='fr'?'French in France':'Mexican Spanish'}</h3>
                 <p>How many caregivers marked both words as ones their child could say?</p>
+                <div className="gd-ages" role="group" aria-label="Compare words with">
+                    <button type="button" aria-pressed={!call} onClick={()=>showCall(false)}>The {words.name(object)}</button>
+                    <button type="button" aria-pressed={call} onClick={()=>showCall(true)}>Mum</button>
+                </div>
                 <div className="gd-ages" role="group" aria-label="Age in months">
                     {Object.keys(reports).map(month=><button type="button" key={month}
                         aria-pressed={month===age} onClick={()=>select(month)}>{month} months</button>)}
@@ -59,7 +74,7 @@ function Checklist({words,object}) {
 
 function Field() {
     const {profile,language,lang}=useLearner();
-    const hero=characterAt(profile);
+    const hero={...characterAt(profile),role:gardenRole(profile)};
     const [game,setGame]=useState(()=>startGarden());
     const words=gardenWords(lang);
     const heading=useRef(null);
@@ -98,13 +113,13 @@ function Field() {
         </div>
         <div className="gd-game" ref={area}>
             <div className="gd-turn">
-                <Prompt game={game} heading={heading}/>
+                <Prompt game={game} hero={hero} heading={heading}/>
             </div>
             <div className="gd-illustration">
                 <GardenView lang={lang} words={words} game={game} send={send} hero={hero}/>
                 <div className="gd-road">
                     <Footprints size={18}/>
-                    <span>{game.phase==='together'?'Lina found the '+words.name(game.selected)+'!':lina?'Lina is looking for the '+words.name(game.selected)+'.':
+                    <span>{game.pointing?'Point to a place. Mum will say it for you.':game.phase==='together'?'Lina found the '+words.name(game.selected)+'!':lina?'Lina is looking for the '+words.name(game.selected)+'.':
                         hero.stage===0?'Your character points. Mum helps with the search.':
                         hero.stage===1?'You and Mum are exploring together.':'You can lead the search.'}</span>
                 </div>

@@ -15,15 +15,15 @@ function Spot({place,state,send,name}) {
     const correct=state.phase==='named' || state.phase==='found' || state.phase==='together';
     const action=state.phase==='point'?'point':
         state.phase==='search'&&!thing?'look':
-        state.phase==='hide'?'hide':null;
-    const icon=thing?<Prop name={thing}/>:action==='hide'?<MapPin aria-hidden="true"/>:
+        state.phase==='hide'?'hide':state.pointing?'show':null;
+    const icon=thing?<Prop name={thing}/>:action==='hide' || action==='show'?<MapPin aria-hidden="true"/>:
         action==='look'?<Search aria-hidden="true"/>:null;
     const label=action==='point'?'Point to the '+name(thing):
-        action==='look'?'Look '+where:'Hide it '+where;
-    const feedback=picked && correct?'match':picked?'miss':chosen?'chosen':undefined;
+        action==='look'?'Look '+where:action==='show'?'Point '+where:'Hide it '+where;
+    const feedback=state.pointing?undefined:picked && correct?'match':picked?'miss':chosen?'chosen':undefined;
     const className='gd-spot gd-'+place;
     const content=<>{icon}{picked && correct && <span className="gd-tick"><Check aria-hidden="true"/></span>}</>;
-    if(action) return <button type="button" className={className} data-do={action}
+    if(action) return <button type="button" className={className} data-do={action} data-picture={thing?true:undefined}
         data-result={feedback} aria-label={label} onClick={()=>send({type:action,place})}>
         {content}
     </button>;
@@ -40,7 +40,7 @@ export default function GardenView({game,send,words,hero,lang}) {
     const [moving,walk]=useState(false);
     const lina=['direct','together'].includes(game.phase);
     const visit=lina||hero.stage>0;
-    const spot=visit ? game.attempt??(game.phase==='hide'?game.spot:null) : null;
+    const spot=visit&&!game.pointing ? game.attempt??(game.phase==='hide'?game.spot:null) : null;
     const x=stops[spot]??(lina?91:10);
     return <div className="gd-scene" role="group" aria-label="Garden by the bakery">
         <Orchard lang={lang}/>

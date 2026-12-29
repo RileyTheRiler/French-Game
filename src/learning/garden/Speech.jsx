@@ -50,6 +50,10 @@ function Examples({asking,words,game,send}) {
     </div>;
 }
 
+export function AccentFeedback({words}) {
+    return <>Check the accents. Compare with <strong><Line>{words}</Line></strong>.</>;
+}
+
 export function SaySomething({game,send,words}) {
     const {lang,language}=useLearner();
     const asking=game.phase==='ask';
@@ -59,8 +63,6 @@ export function SaySomething({game,send,words}) {
     const id=asking?game.target:game.selected;
     const notes={
         empty:asking?'Try a question, or ask with an example.':'Name a place, or choose a short message.',
-        accent:lang==='fr'?'Check the accent marks. The word for “where” takes a grave accent on the u.':
-            'Check the accent marks. The question word for “where” takes an accent on the o.',
         other:'This round is about the '+words.name(id)+'. Try again with that object.',
         unknown:asking?'Mum didn’t catch that. Try just the word for “where”, or see two examples.':
             'Lina is waiting. Try a short phrase with one place, or choose a message.'
@@ -78,14 +80,14 @@ export function SaySomething({game,send,words}) {
     function submit(event) {
         event.preventDefault();
         stopExample();
-        const result=asking?{status:askFor(lang,id,draft)}:tellLina(lang,id,draft);
-        if (result.status==='asked') {
-            send({type:'ask'});
+        const result=asking?askFor(lang,id,draft):tellLina(lang,id,draft);
+        if (result.status==='asked' || result.status==='named') {
+            send({type:'ask',guided:result.status==='named'});
         } else if (result.place) {
             feedback('');
-            send({type:'tell',place:result.place,spelling:result.status==='marks'});
+            send({type:'tell',place:result.place,correction:result.correction});
         } else {
-            feedback(notes[result.status]);
+            feedback(result.correction?<AccentFeedback words={result.correction}/>:notes[result.status]);
             input.current.focus();
         }
     }

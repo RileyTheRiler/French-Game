@@ -94,10 +94,15 @@ for(const lang of ['fr','es']){
 
     it(lang+' · the actors understand every model and check who it belongs to',()=>{
         for (const id of objects) {
-            expect(askFor(lang,id,words.ask)).toBe('asked');
-            expect(askFor(lang,id,words.question(id))).toBe('asked');
+            for(const form of [words.mine,words.bare,words.noun,words.want]){
+                expect(askFor(lang,id,form(id)).status).toBe('named');
+                expect(askFor(lang,id,form(objects.find(other=>other!==id))).status).toBe('other');
+            }
+            expect(askFor(lang,id,words.callAsk).status).toBe('asked');
+            expect(askFor(lang,id,words.ask).status).toBe('asked');
+            expect(askFor(lang,id,words.question(id)).status).toBe('asked');
             for(const other of objects.filter(item=>item!==id)){
-                expect(askFor(lang,id,words.question(other))).toBe('other');
+                expect(askFor(lang,id,words.question(other)).status).toBe('other');
                 expect(tellLina(lang,id,words.report(other,'seat')).status).toBe('other');
             }
             for(const place of places) {
@@ -128,11 +133,11 @@ for(const lang of ['fr','es']){
 }
 
 it('allows common variants but checks the accent on a one-word question',()=>{
-    expect(askFor('fr','ball','Il est où, le ballon ?')).toBe('asked');
-    expect(askFor('es','bear','¿En dónde está el osito?')).toBe('asked');
-    expect(askFor('fr','ball','ou')).toBe('accent');
-    expect(askFor('es','book','donde')).toBe('accent');
-    expect(tellLina('es','book','Detras del arbol')).toEqual({status:'marks',place:'tree'});
+    expect(askFor('fr','ball','Il est où, le ballon ?').status).toBe('asked');
+    expect(askFor('es','bear','¿En dónde está el osito?').status).toBe('asked');
+    expect(askFor('fr','ball','ou').status).toBe('accent');
+    expect(askFor('es','book','donde').status).toBe('accent');
+    expect(tellLina('es','book','Detras del arbol')).toEqual({status:'marks',place:'tree',correction:'detrás, árbol'});
     expect(tellLina('es','book','está bajo el banco')).toEqual({status:'sent',place:'below'});
     expect(tellLina('fr','book',"Regarde derrière l'arbre !")).toEqual({status:'sent',place:'tree'});
 });
@@ -143,8 +148,16 @@ it('waits when the player negates a location, gives alternatives or asks a diffe
         ['fr',["Ce n’est pas sur le banc",'sur ou sous le banc','sur le banc, non, dessous','Là-bas','Où est Lina ?']]
     ]) {
         for (const text of inputs) {
-            expect(askFor(lang,'ball',text)).toBe('unknown');
+            expect(askFor(lang,'ball',text).status).toBe('unknown');
             expect(tellLina(lang,'ball',text)).toEqual({status:'unknown'});
         }
     }
+});
+
+it('points out just the misspelled words, even when a different model has no verb',()=>{
+    expect(askFor('es','book','¿Donde esta mi libro?')).toEqual({status:'accent',correction:'dónde, está'});
+    expect(askFor('es','book','¿Dónde esta el libro?')).toEqual({status:'accent',correction:'está'});
+    expect(askFor('es','ball','¿Dónde, mama?')).toEqual({status:'accent',correction:'mamá'});
+    expect(tellLina('es','book','Esta bajo el banco.')).toEqual({status:'marks',place:'below',correction:'está'});
+    expect(tellLina('fr','book',"Derriere l'arbre.")).toEqual({status:'marks',place:'tree',correction:'derrière'});
 });
