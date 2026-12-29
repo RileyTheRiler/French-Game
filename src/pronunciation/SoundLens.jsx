@@ -162,7 +162,9 @@ export default function SoundLens({ lang = 'fr', legacy = false, enabled = false
             document.removeEventListener('pointerover', track, true);
         };
     }, []);
-    useEffect(() => {
+    // Keep the document listeners in sync with the visible panel before
+    // paint. Escape can arrive between inserting a word and a passive effect.
+    useLayoutEffect(() => {
         function resolve(event, includeButton=false) {
             const target = event.target;
             if (!target.closest || target.closest('.sound-popover, [data-lens-control], input, textarea, select')) return;
@@ -222,7 +224,14 @@ export default function SoundLens({ lang = 'fr', legacy = false, enabled = false
                 if (!event.repeat) event.target.click();
                 return;
             }
-            if (event.key !== 'Escape' || (!entry && !active)) return;
+            if (event.key !== 'Escape') return;
+            if (!entry && pending.current) {
+                hold();
+                dismissedAt.current = pointer.current;
+            }
+            // Don't swallow Escape from an enclosing dialog or activity
+            // when all we cancelled was a hover timer.
+            if (!entry && !active) return;
             event.stopPropagation();
             event.preventDefault();
             if (entry) close(true);

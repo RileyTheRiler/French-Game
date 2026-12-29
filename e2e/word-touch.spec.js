@@ -55,3 +55,38 @@ test('a mouse and a touchscreen can alternate without opening a word at the last
     await word.press('Enter');
     await expect(panel).toContainText('/lez/');
 });
+
+test('the first Escape after hover can dismiss the word at once',async({page})=>{
+    const {word,panel}=await openWords(page);
+    await page.evaluate(()=>{
+        const observer=new MutationObserver(()=>{
+            const card=document.querySelector('.sound-popover');
+            if(!card)return;
+            observer.disconnect();
+            // Exercise the very first moment a new panel is in the DOM.
+            // Sending Escape from the next test step can hide a stale listener.
+            document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true,cancelable:true}));
+            document.documentElement.dataset.escaped=card.getAttribute('aria-label');
+        });
+        observer.observe(document.body,{subtree:true,childList:true});
+    });
+    await word.dispatchEvent('pointermove',atRest);
+    await page.clock.fastForward(500);
+    await expect(page.locator('html')).toHaveAttribute('data-escaped','Pronunciation of Les');
+    await expect(panel).toHaveCount(0);
+    await expect(word).toBeFocused();
+    await word.press('Enter');
+    await expect(panel).toContainText('/lez/');
+});
+
+test('Escape cancels a pending hover and a stationary mouse cannot reopen it',async({page})=>{
+    const {word,panel}=await openWords(page);
+    await word.dispatchEvent('pointermove',atRest);
+    await page.keyboard.press('Escape');
+    await word.dispatchEvent('pointermove',atRest);
+    await page.clock.fastForward(500);
+    await expect(panel).toHaveCount(0,{timeout:500});
+    await word.dispatchEvent('pointermove',{...atRest,clientX:196,movementX:1});
+    await page.clock.fastForward(500);
+    await expect(panel).toBeVisible();
+});
