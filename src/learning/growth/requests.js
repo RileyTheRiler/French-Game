@@ -23,7 +23,7 @@ export const wantVerb = {fr:'vouloir',es:'querer'};
 
 export function familyRequest(lang,object) {
     const [prompt,thing,fr,es]=requests[object];
-    return {prompt,line:lang==='fr'?fr:es,meaning:'I want '+thing+'.'};
+    return {prompt,thing,line:lang==='fr'?fr:es,meaning:'I want '+thing+'.'};
 }
 
 export function requestLines(lang) {

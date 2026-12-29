@@ -4,6 +4,7 @@ import { enlargeText } from './reading';
 import { button, getProfile } from './helpers';
 import { playroomWords } from '../src/learning/data/first';
 import { picturePhrase } from '../src/learning/growth/picturePhrases';
+import { familyRequest, wantVerb } from '../src/learning/growth/requests';
 import { readFileSync } from 'node:fs';
 import { recordingCheck } from '../scripts/recording-check.mjs';
 
@@ -17,11 +18,11 @@ for (const lang of ['fr','es']) {
         await page.locator('.kite-about summary').press('Enter');
         const panel=page.locator('.kite-reports');
         const laterPanel=panel.locator('.kite-later');
-        const {reports,items,grammar}=later[lang];
+        const {reports,items}=later[lang];
         await expect(laterPanel.locator('dl')).toHaveCount(0);
         await button(panel,'18 to 30 months').press('Space');
-        await expect(laterPanel.locator('.kite-grammar-note')).toContainText(
-            `Of ${grammar.reports} reports, ${grammar.none} marked none`);
+        await expect(button(laterPanel,'Noun')).toHaveAttribute('aria-pressed','true');
+        await expect(laterPanel).not.toContainText('more complex options');
         const listen=await recordingCheck(page,lang);
         for (const {meaning,object} of playroomWords(lang)) {
             const {prompt,line}=picturePhrase(lang,object);
@@ -109,3 +110,52 @@ test('enlarged word reports and phrases stay readable and reset when switching l
         await audit(page);
     }
 });
+
+for (const lang of ['fr','es']) {
+    test(lang+' · compare the same checklists, change the request and keep it unscored',async({page})=>{
+        await start(page,lang,'/grow','.kite-about');
+        const profile=await getProfile(page,lang);
+        const hearClip=await recordingCheck(page,lang);
+        await page.locator('.kite-about summary').press('Enter');
+        const panel=page.locator('.kite-reports');
+        const laterPanel=panel.locator('.kite-later');
+        await button(panel,'18 to 30 months').press('Enter');
+        await button(laterPanel,'Noun and verb').press('Space');
+        await expect(button(laterPanel,'Noun and verb')).toHaveAttribute('aria-pressed','true');
+        await expect(laterPanel).toContainText('separate words');
+        await expect(laterPanel.locator('dd')).toHaveText(lang==='fr'?
+            ['1 of 64','35 of 193','35 of 82']:['11 of 75','51 of 126','167 of 297']);
+        await expect(laterPanel).toContainText(lang==='fr'?'12 of these 35':'79 of 89');
+        await expect(laterPanel).not.toContainText(lang==='fr'?'79 of 89':'12 of these 35');
+        const verb=laterPanel.locator('.kite-verb');
+        await hearClip(verb,wantVerb[lang]);
+        await verb.locator('[data-pronounce]').tap();
+        await expect(page.locator('.sound-heading strong')).toHaveText(wantVerb[lang]);
+        await hearClip(page.getByRole('dialog'),wantVerb[lang]);
+        await page.keyboard.press('Escape');
+        const request=laterPanel.locator('.kite-request');
+        const {reports,items}=later[lang];
+        const pictures=playroomWords(lang);
+        for (const [i,{meaning,object}] of pictures.entries()){
+            const {line,prompt}=familyRequest(lang,object);
+            await button(panel,'Reports for '+meaning).tap();
+            await expect(laterPanel.locator('dd')).toHaveText(
+                Object.entries(reports).map(([age,n])=>items[object].withVerb[age]+' of '+n));
+            await expect(request).toContainText(prompt);
+            await expect(request.locator('.request-line')).toHaveCount(0);
+            await button(request,'Show request').tap();
+            await expect(request.locator('.request-line')).toHaveText(line);
+            await hearClip(request,line,i%2===0?'Listen':'Listen slowly');
+            if(object==='ball')await audit(page);
+            await button(request,'Another picture').press('Enter');
+            await expect(request.locator('h4')).toBeFocused();
+            await expect(request.locator('.request-line')).toHaveCount(0);
+            await expect(request).toContainText(familyRequest(lang,pictures[(i+1)%pictures.length].object).prompt);
+        }
+        await button(laterPanel,'Noun').tap();
+        await expect(verb).toHaveCount(0);
+        await expect(laterPanel.locator('dd')).toHaveText(lang==='fr'?
+            ['26 of 64','162 of 193','77 of 82']:['43 of 75','100 of 126','224 of 297']);
+        expect(await getProfile(page,lang)).toEqual(profile);
+    });
+}

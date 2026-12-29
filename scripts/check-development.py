@@ -2,7 +2,8 @@
 
 Optional editorial tool. Use a directory of the five pinned files, or pass
 --github to read public Wordbank files in memory via gh. Requires pyarrow.
-No child IDs, learner data or individual responses are selected for output.
+Use form IDs only in memory to match two entries on the same checklist.
+Never print identifiers or individual responses.
 """
 import argparse
 import base64
@@ -80,6 +81,46 @@ def tally(rows, key):
     return pc.sum(rows[key]).as_py(), pc.count(rows[key]).as_py()
 
 
+def production_marks(rows):
+    """Return all form IDs with a response, and the subset marked as said."""
+    if rows['data_id'].null_count or pc.count_distinct(rows['data_id']).as_py() != len(rows):
+        raise ValueError('Need one entry per checklist and item')
+    complete = rows.filter(pc.is_valid(rows['produces']))
+    marked = complete.filter(pc.equal(complete['produces'], True))
+    return set(complete['data_id'].to_pylist()), set(marked['data_id'].to_pylist())
+
+
+def same_reports(ws, code, words):
+    # These are co-reported vocabulary entries. There is no observation of
+    # the words being combined or of an inflected verb such as "veux".
+    info = LATER[code]
+    verb = info['want']
+    for month, total in info['reports'].items():
+        age = int(month)
+        sample = selected(ws, age=age)
+        forms = item_at(sample, verb['id'], verb['word'], age)
+        complete, wants = production_marks(forms)
+        # 11 entries at 30 months in the Mexican Spanish extract are null
+        # for all of these items. Do not count them as negative responses.
+        missing = 11 if (code, age) == ('es', 30) else 0
+        check(f"{code} · {verb['word']} at {age} mo · marked / complete / missing",
+              (len(wants), len(complete), len(forms) - len(complete)), (verb['said'][month], total, missing))
+        if code == 'fr' and age == 24:
+            je_complete, pronouns = production_marks(item_at(sample, 672, 'je', age))
+            if je_complete != complete:
+                raise ValueError('French pronoun and verb samples differ')
+        for obj, record in info['items'].items():
+            noun = words[obj]['word']
+            forms = item_at(sample, record['id'], noun, age)
+            available, marked = production_marks(forms)
+            if available != complete or len(forms) - len(available) != missing:
+                raise ValueError(f'Unmatched responses for {noun} at {age} months')
+            joint = wants & marked
+            check(f"{code} · {noun} and {verb['word']} at {age} mo", len(joint), record['withVerb'][month])
+            if code == 'fr' and age == 24:
+                check(f"fr · {noun}, vouloir and je at {age} mo", len(joint & pronouns), record['withJeAt24'])
+
+
 def words(path, lang):
     cols = ['age', 'item_id', 'item_definition', 'produces']
     wg = pq.read_table(source(path, lang + '_wg.parquet'), columns=cols + ['understands'])
@@ -94,7 +135,8 @@ def words(path, lang):
               (tally(rows, 'understands'), tally(rows, 'produces'), len(both)),
               ((entry['understood'], n), (entry['said'], n), entry['said']))
     del wg
-    ws = pq.read_table(source(path, lang + '_ws.parquet'), columns=cols + ['category'])
+    ws = pq.read_table(source(path, lang + '_ws.parquet'), columns=cols + ['category', 'data_id'])
+    same_reports(ws, code, sample['items'])
     later = LATER[code]
     check(f'{lang} WS · pictured nouns', sorted(later['items']), sorted(sample['items']))
     for picture, earlier in sample['items'].items():
@@ -123,23 +165,22 @@ def combinations(path):
         sample = selected(grouped, age=age, language='Spanish (Mexican)')
         check(f'Spanish (Mexican) · positive combining report at {age} mo', tally(sample, 'positive'), expected)
 
-    # A complexity row aggregates a set of paired constructions. Check the
-    # published aggregates per inventory, never map a player's score to age.
+    check('Spanish (Mexican) · separate combining item shown in the journal',
+          LATER['es']['combinations'], dict(month=24, reported=79, reports=89))
+
+    # Reproduce the research note only. The authors explicitly filter France
+    # French out of grammar_morphosyntax in 013-grammar.Rmd. A summary file
+    # containing rows does not mean the analysis included them.
     complexity = selected(grammar, coded_type='complexity')
-    for code, lang, size, rows in [
-        ('fr', 'French (French)', 16, [(16, 41, 40, 1), (23, 33, 25, 2), (24, 36, 18, 5)]),
-        ('es', 'Spanish (Mexican)', 37, [(18, 63, 53, 1), (24, 89, 28, 21), (30, 62, 7, 27)])
-    ]:
-        for age, n, zero, majority in rows:
-            if age == 24:
-                check(f'{lang} · grammar counts shown in the journal', LATER[code]['grammar'],
-                      dict(month=age, pairs=size, reports=n, none=zero, overHalf=majority))
-            sample = selected(complexity, language=lang, age=age)
-            check(f'{lang} · items at {age} mo', pc.unique(sample['num_items']).to_pylist(), [size])
-            counts = sample['positive']
-            check(f'{lang} · reports / none / over half at {age} mo',
-                  (len(counts), pc.sum(pc.equal(counts, 0)).as_py(),
-                   pc.sum(pc.greater(counts, size // 2)).as_py()), (n, zero, majority))
+    french = selected(complexity, language='French (French)')
+    check('French summary rows excluded from the grammar analysis', len(french), 119)
+    for age, n, zero, majority in [(18, 63, 53, 1), (24, 89, 28, 21), (30, 62, 7, 27)]:
+        sample = selected(complexity, language='Spanish (Mexican)', age=age)
+        check(f'Spanish (Mexican) · items at {age} mo', pc.unique(sample['num_items']).to_pylist(), [37])
+        counts = sample['positive']
+        check(f'Spanish (Mexican) · reports / none / over half at {age} mo',
+              (len(counts), pc.sum(pc.equal(counts, 0)).as_py(),
+               pc.sum(pc.greater(counts, 18)).as_py()), (n, zero, majority))
 
 
 if __name__ == '__main__':

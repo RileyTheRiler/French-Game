@@ -4,7 +4,7 @@ import later from './laterReports.json';
 
 const ages=['18','24','30'];
 describe.each(['fr','es'])('%s · What families reported after the first birthday',lang=>{
-    const {reports,items,grammar}=later[lang];
+    const {reports,items}=later[lang];
 
     it('uses a separate sample size at each age and the second inventory for every picture',()=>{
         expect(Object.keys(reports)).toEqual(ages);
@@ -21,11 +21,19 @@ describe.each(['fr','es'])('%s · What families reported after the first birthda
             }
         }
     });
-    it('keeps the smaller grammar sample separate from noun production',()=>{
-        expect(grammar).toEqual(lang==='fr'?
-            {month:24,pairs:16,reports:36,none:18,overHalf:5}:
-            {month:24,pairs:37,reports:89,none:28,overHalf:21});
-        expect(grammar.reports).not.toBe(reports[grammar.month]);
+    it('separates entries on a checklist from direct reports of combining words',()=>{
+        expect(later[lang]).not.toHaveProperty('grammar');
+        if(lang==='fr'){
+            expect(later.fr).not.toHaveProperty('combinations');
+            expect(items.ball.withJeAt24).toBe(12);
+            for(const item of Object.values(items)){
+                expect(item.withJeAt24).toBeLessThanOrEqual(Math.min(29,item.withVerb[24]));
+                expect(item.withJeAt24).toBeGreaterThanOrEqual(0);
+            }
+        } else {
+            expect(later.es.combinations).toEqual({month:24,reported:79,reports:89});
+            expect(later.es.combinations.reports).not.toBe(reports[24]);
+        }
     });
 });
 
