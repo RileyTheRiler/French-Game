@@ -566,10 +566,14 @@ test('tap a Spanish syllable and compare its glide with the full vowel',async({p
     await page.getByLabel('Learning language').selectOption('es');
     const trip=page.getByRole('region',{name:'A day by the river'});
     await press(button(trip,'Town'));
-    for (const [word,ipa] of [['barrio','/ˈbarjo/'],['río','/ˈrio/']]) {
+    for (const [word,ipa,split] of [['barrio','/ˈbarjo/','ba·rrio'],['río','/ˈrio/','rí·o']]) {
         await press(trip.getByRole('group',{name:word,exact:true}).locator('.ll-river-syllables'));
         const dialog=page.getByRole('dialog');
         await expect(dialog.locator('.sound-heading .ipa')).toHaveText(ipa);
+        await expect(dialog.locator('.sound-vowels strong')).toHaveText(split);
+        await press(dialog.locator('.pair').last());
+        await expect(dialog.locator('[data-vowel-partner=true] b')).toHaveText(word==='río'?'í':'i');
+        await fits(page);
         await press(button(dialog,'Close pronunciation'));
     }
     await press(button(trip,'Check in English'));
@@ -788,4 +792,20 @@ test('use sticker phrases, swap roles and place a sticker by touch or pointer',a
         await expect(page.locator('.sb-question')).toContainText(next.line);
         await fits(page);
     }
+});
+
+test('follow two French words and compare a linked consonant with a silent ending',async({page})=>{
+    await page.goto('/sounds');
+    await press(page.locator('.ll-examples [data-pronounce="Trois"]'));
+    const panel=page.getByRole('dialog');
+    await expect(panel.locator('[data-liaison=true] b')).toHaveText('s');
+    await press(button(panel,'Listen'));
+    await press(button(panel,'Word alone'));
+    await press(button(panel,'Next word'));
+    await expect(panel.locator('.sound-example')).toContainText('no liaison before et');
+    await expect(panel.locator('.quiet').last().locator('b')).toHaveText('es');
+    await press(button(panel,'Slowly'));
+    await fits(page);
+    await press(button(panel,'Close pronunciation'));
+    await expect(panel).toHaveCount(0);
 });

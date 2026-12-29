@@ -133,11 +133,11 @@ async function recordingCheck(page,lang) {
         };
     });
     const data = JSON.parse(await readFile(new URL('../src/learning/data/'+lang+'-speech.json',import.meta.url),'utf8'));
-    return async function listen(scope,text) {
+    return async function listen(scope,text,action='Listen') {
         const [file,start,size] = data.clips[text.toLowerCase()];
         const pack = await readFile(new URL('../public/speech/'+data.files[file],import.meta.url));
         const digest = createHash('sha256').update(pack.subarray(start,start+size)).digest('hex');
-        await scope.getByRole('button',{name:'Listen',exact:true}).click();
+        await scope.getByRole('button',{name:action,exact:true}).click();
         await page.waitForFunction(()=>window.heard.length>0);
         assert.equal(await page.evaluate(()=>window.heard.shift()),digest,'Unexpected recording for '+text);
     };
@@ -146,6 +146,20 @@ async function recordingCheck(page,lang) {
 async function checkFrenchEndings(page) {
     await page.goto('/sounds');
     const listen=await recordingCheck(page,'fr');
+    const examples=page.locator('.ll-examples');
+    const guide=page.getByRole('dialog');
+    for (const [word,index,ipa,pair] of [
+        ['Sans',0,'/sɑ̃/','Sans sucre'], ['Sans',1,'/sɑ̃z/','Sans alcool'],
+        ['Trois',0,'/tʁwaz/','trois heures'], ['heures',0,'/œʁ/','heures et']
+    ]) {
+        await examples.locator('[data-pronounce="'+word+'"]').nth(index).click();
+        await guide.locator('.sound-heading .ipa').filter({hasText:ipa}).waitFor();
+        await listen(guide,pair);
+        await listen(guide,pair,'Slowly');
+        await listen(guide,word,'Word alone');
+        await page.keyboard.press('Escape');
+    }
+    await listen(examples.locator('div').filter({has:page.locator('[data-pronounce="Trois"]')}),'Trois heures et demie.');
     const endings=page.locator('.ll-endings');
     await listen(endings.getByRole('group',{name:'Word 1'}),'soleil');
     await listen(endings.getByRole('group',{name:'Word 2'}),'bouteille');
@@ -201,12 +215,21 @@ async function checkSpanishVowels(page) {
             await trip.locator('strong [data-pronounce="'+word+'"]').click();
             const dialog=page.getByRole('dialog');
             await dialog.locator('.sound-heading .ipa').filter({hasText:ipa}).waitFor();
+            const syllables=await trip.locator('.ll-river-syllables[data-pronounce="'+word+'"] span').textContent();
+            assert.equal(await dialog.locator('.sound-vowels strong').textContent(),syllables);
             const tile=dialog.locator('.pair').filter({has:page.getByText(letter,{exact:true})});
             assert.equal(await tile.locator('.ipa').textContent(),sound);
             await listen(dialog,word);
             await page.keyboard.press('Escape');
         }
         await listen(trip.getByRole('group',{name:reply,exact:true}),reply);
+    }
+    const lookup=page.locator('.ll-lookup');
+    for (const word of ['hoy','voy','soy','doy','estoy','muy','ley']) {
+        await lookup.getByRole('textbox').fill(word);
+        await lookup.getByRole('textbox').press('Enter');
+        await lookup.locator('.sound-vowels').filter({hasText:'final y'}).waitFor();
+        await listen(lookup,word);
     }
 }
 
@@ -653,7 +676,7 @@ async function checkGame(baseURL) {
         }
         assert.deepEqual(errors, []);
         const checks = 'French and Spanish practice, gradual growth, caregiver reports, park moves, Lina’s picnic, both sticker pages, world travel, story choices, word inspection, ' +
-            'audio including exact recordings for French glides, verb endings, Spanish vowels, the picnic, accepted vocabulary variants and story wordings, draft revision, messages, relay, ' +
+            'audio including exact recordings for French glides, liaison, verb endings, Spanish vowels and final y, the picnic, accepted vocabulary variants and story wordings, draft revision, messages, relay, ' +
             'grammar, workplace tasks, practice by activity, progress, the evidence guide and the original French collection';
         console.log('Verified '+checks+' on '+baseURL);
         if (production) console.log('::notice title=Playable LingoLift::'+baseURL+' passed the mobile production checks');
