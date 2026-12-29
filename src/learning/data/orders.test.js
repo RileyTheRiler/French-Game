@@ -30,6 +30,25 @@ for(const [lang,{clips}] of Object.entries({fr,es})){
         expect(final.size).toBe(4);
     });
 
+    it(lang+' · can also substitute the object while keeping the first salt or colour',()=>{
+        const original=orderAt(lang,0);
+        const seen=new Set();
+        for(let i=0;i<4;i++){
+            const order=orderAt(lang,i,true);
+            const other=orderAt(lang,i,false);
+            expect(order.opening).toBe(other.opening);
+            expect(order.object).not.toBe(order.selected);
+            expect(order.last).toBe(order.first);
+            expect(order.update).toBe(stall.replacements[order.selected]);
+            expect(order.label).toBe(stall.items[order.selected].labels[order.first]);
+            expect(order.request).not.toBe(other.request);
+            expect(order.update[0]).not.toMatch(/sel|azul|rojo|roja/);
+            seen.add(order.request);
+        }
+        expect(seen).toContain(original.request);
+        expect(seen.size).toBe(4);
+    });
+
     it(lang+' · covers every message, model, embedded example and word with a known reading and recording',()=>{
         const lines=orderLines(lang);
         const note=withExamples(stall,'note');
