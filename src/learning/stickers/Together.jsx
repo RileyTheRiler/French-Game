@@ -11,7 +11,7 @@ import { Prop } from '../world/Props';
 import { Garden } from './Garden';
 import Poster from './Poster';
 import { direction, echo, nouns, objectLabel, objects, placeLabel, question } from './lines';
-import { partnerGame, playerPage, takeTurn } from './together';
+import { partnerGame, playerPage, takeTurn } from './together.js';
 import '../session.css';
 import './stickers.css';
 import './together.css';

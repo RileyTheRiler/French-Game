@@ -26,7 +26,7 @@ const Guide = lazy(() => import('./Guide'));
 const Progress = lazy(() => import('./Progress'));
 const SoundPractice = lazy(() => import('./SoundPractice'));
 const Sounds = lazy(() => import('./Sounds'));
-const Together = lazy(() => import('./stickers/Together'));
+const Together = lazy(() => import('./stickers/Together.jsx'));
 const StickerBook = lazy(() => import('./stickers/StickerBook'));
 const Picnic = lazy(() => import('./picnic/Picnic'));
 const GrowingUp = lazy(() => import('./growth/GrowingUp'));
