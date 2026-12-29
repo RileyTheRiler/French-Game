@@ -918,3 +918,55 @@ test('large text keeps the choice and the listening control together in a conver
         await fits(page);
     }
 });
+
+test('a missing activity file offers a way home and a fresh load without losing progress',async({page})=>{
+    // No service worker in this suite. A player may still have an old page
+    // open when a deployment replaces one of its lazy activity bundles.
+    await page.setViewportSize({width:320,height:720});
+    await page.goto('/');
+    await press(button(page,'ball'));
+    await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow','1');
+    const profile=()=>page.evaluate(()=>localStorage.getItem('lingolift.v1.fr'));
+    const saved=await profile();
+    expect(saved).toBeTruthy();
+    const activity=/\/assets\/Practice-[\w-]+\.js$/;
+    let interrupted=0;
+    await page.route(activity,async route=>{
+        interrupted++;
+        await route.fulfill({status:404,contentType:'text/plain',body:'No longer available'});
+    });
+    const practice=page.getByRole('navigation',{name:'Main'}).getByRole('link',{name:'Practice'});
+    await press(practice);
+    const problem=page.getByRole('heading',{name:'This activity couldn’t open'});
+    await expect(problem).toBeVisible();
+    expect(interrupted).toBeGreaterThan(0);
+    await page.unroute(activity);
+    await enlargeText(page);
+    await fits(page);
+    await press(page.getByRole('link',{name:'Back to the world'}));
+    await expect(page.getByRole('progressbar')).toHaveAttribute('aria-valuenow','1');
+    await press(practice);
+    // The rejected lazy import stays in memory until the document reloads.
+    await expect(problem).toBeVisible();
+    await press(button(page,'Reload activity'));
+    await expect(button(page,'A1')).toBeVisible();
+    expect(await profile()).toBe(saved);
+});
+
+test('a missing French collection file can be retried on the original game route',async({page})=>{
+    await page.setViewportSize({width:320,height:720});
+    // A module preload and the actual import can be two separate requests.
+    const collection=/\/assets\/App-[\w-]+\.js$/;
+    await page.route(collection,route=>route.abort());
+    await page.goto('/game/falling-words');
+    await expect(page.getByRole('heading',{name:'This activity couldn’t open'})).toBeVisible();
+    await page.unroute(collection);
+    await enlargeText(page);
+    await fits(page);
+    const retry=button(page,'Reload activity');
+    await retry.focus();
+    await retry.press('Enter');
+    await expect(page.getByRole('timer')).toBeVisible();
+    await expect(page).toHaveURL(/\/game\/falling-words$/);
+    await press(button(page,'Pause'));
+});
