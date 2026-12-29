@@ -350,3 +350,4 @@
 - The main menu and practice levels can use two rows. The language name, mix size and level labels stay together.
 - At narrow widths, **Check** or **Send** can move below the text field. Accent keys grow vertically with the text.
 - The playroom leaves space for the full prompt and its speaker button above the toys. The partner cover, role descriptions and chapter selector adapt to the available space.
+- When you scroll down to **Next** or **Previous**, the new word now opens at its spelling and pronunciation. On a small screen these buttons fit on separate rows.

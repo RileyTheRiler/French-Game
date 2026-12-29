@@ -435,3 +435,9 @@ The script requires different application bundles. A build of the same code with
 The width of an exercise depends on the space left by other content. A phone with increased text and a desktop with a sidebar can give the answer box similar amounts of room. Use the width of that space and the reader’s text size to decide when controls should stack. Let a long prompt determine the position of the toys. Keep the decorative title on the partner cover within the art and the actual page name in resizable text.
 
 A page can fit from edge to edge while still hiding a word inside a picture. Check the speaker, prompt, toys, menu items and chapter label directly. Reproduce the reported problem using the previous release. Also try text enlargement together with the spacing overrides in [WCAG 2.2 text spacing](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html). These stress tests exercise specific interactions. They do not establish complete accessibility or substitute for testing the on-screen keyboard and assistive technology on real devices.
+
+## 2026-12-29 · Start each word at its spelling
+
+Readers often scroll to the bottom of the pronunciation panel to reach the next word. Keeping that position hides the new word and the sounds that explain it. Scroll back to the beginning when the reader changes the target word, including repeated occurrences of the same spelling. Keep the current scroll position when someone selects another sound in that word. This also preserves the audio, focus and timing behavior of the existing panel.
+
+Render all 32 private sheets with one test for each sheet, identified by language, scene and role code. The previous single test did 32 renders and 32 HTML parses under one time limit. Independent cases retain that limit and the original checks for hidden answers and blank marks.
