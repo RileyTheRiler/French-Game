@@ -78,7 +78,7 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,mp3,wav,woff,woff2}', 'speech/comparisons.json', 'speech/comparisons-*.bin'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,mp3,wav,woff,woff2}', 'speech/comparisons.json', 'speech/comparisons-*.bin', 'assets/fr-lookup-*.json'],
         navigateFallback: 'index.html',
         navigateFallbackDenylist: [/^\/api/],
         cleanupOutdatedCaches: true,

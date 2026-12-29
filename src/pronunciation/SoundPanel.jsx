@@ -3,20 +3,32 @@ import { contrastClip, contrasts } from '../learning/data/contrasts';
 import { comparisons } from './comparisons';
 import { contrastingLetters } from './spanishPosition';
 import { canPreview } from './hover';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Volume2, Turtle } from 'lucide-react';
 import SpanishVowelGuide from './SpanishVowelGuide';
 import SpellingPattern from './SpellingPattern';
 import { analyzeWord, soundTip } from './analyze';
+import { frenchLookup } from './lookup';
 import { playExample } from '../learning/courseAudio';
 
 export default function SoundPanel({ word, lang, next, phrase, practice, gloss }) {
-    const reading = analyzeWord(word, lang, next, phrase);
+    const [extraFrench,setExtraFrench]=useState();
+    const reading = analyzeWord(word, lang, next, phrase, extraFrench);
+    const lookUp=lang==='fr' && reading?.approximate && extraFrench===undefined;
+    useEffect(()=>{
+        if (!lookUp) return;
+        let here=true;
+        // Download the entire static list, never an individual search term.
+        // Do not put a guess under the pointer while the spelling can change.
+        frenchLookup().then(entries=>{ if(here) setExtraFrench(entries); });
+        return ()=>{ here=false; };
+    },[lookUp]);
     const [preview, setPreview] = useState(null);
     const [chosen, setChosen] = useState(null);
     const active = chosen ?? preview;
     const [notice, setNotice] = useState('');
     if (!reading) return <p>Choose a word to see its sounds.</p>;
+    if (lookUp) return <p role="status">Looking up <strong lang="fr">{word}</strong>…</p>;
     const { parts, ipa, link, muted, beforeSucre, notes, source } = reading;
     const contextual = phrase || link || muted || reading.beforeEt || beforeSucre;
     const optionalLink = link && /^(?:c[’']est|c[’']était|est|suis|bien|plusieurs|prêts|faut)$/i.test(word);
@@ -42,6 +54,10 @@ export default function SoundPanel({ word, lang, next, phrase, practice, gloss }
             <strong lang={lang}>{word}</strong>
             <span className="ipa">/{ipa}/</span>
         </div>
+        {reading.approximate && <p className="sound-gloss" role="status">
+            <strong>Spelling estimate</strong> · {extraFrench===null ?
+                'The extra dictionary could not load.' : 'No exact reading here.'} Double-check this word with a speaker.
+        </p>}
         {gloss && <p className="sound-gloss"><strong>In this sentence</strong> · {gloss}</p>}
         <div className="sound-parts" aria-label="Letters and sounds">
             {parts.map((part, i) => part.separator ?

@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { hearPair, pickOrder } from '../e2e/order';
 import { compareNasals, lookupWord } from '../e2e/letter-position';
+import { useFrenchList } from '../e2e/french-list';
 import { firstStop } from '../e2e/walk-through';
 import { compareX } from '../e2e/compare-x';
 import { playPartnerPage, playStickerBook } from '../e2e/stickers';
@@ -590,6 +591,18 @@ test('hear the two n positions and a new lip position offline with starter audio
     await lookup.locator('.pair').filter({has:page.getByText('/n/',{exact:true})}).click();
     await expect(lookup.locator('.sound-tip')).toContainText('[m]');
     await listen(lookup.locator('.sound-comparisons'),'conviene','conviene');
+    expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
+    expect(await page.pageErrors()).toEqual([]);
+});
+
+test('the French dictionary opens on a first search made completely offline',async({page,context})=>{
+    await page.setViewportSize({width:360,height:740});
+    await install(page);
+    await context.setOffline(true);
+    await page.goto('/sounds');
+    await useFrenchList(page.locator('.ll-lookup'));
+    await page.reload();
+    await useFrenchList(page.locator('.ll-lookup'));
     expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
     expect(await page.pageErrors()).toEqual([]);
 });
