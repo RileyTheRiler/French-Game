@@ -16,6 +16,23 @@ A child spots a cat outside the bakery. Several years later, the same child can 
 - The separate town tasks let players try other roles. Local missions and The Paper Bird still require a range of unassisted answers. The world opens the next place when the current story scenes and local requirements are complete. A starting check can open an older role by choice. Earlier scenes remain playable without pretending they were solved.
 - Story turns, avatar size, activities, deliveries, elapsed time and birthdays never enter the course’s skill estimates. A player can keep a chosen practice level as the character grows. The age labels disappear in adulthood. Work, transport and mentoring are roles in the plot.
 
+### Our picture book
+
+In the [playroom](https://french-game-beryl.vercel.app/), choose **Grown-up** to help Mum put a book together. A baby and Mum each have a page. The player can ask who a picture is for, place it on a page and respond when Mum asks about it again. Two adults are speaking. The baby does not need to produce an adult sentence. The person at the keyboard can use either role at any starting level.
+
+| What you want to do | French | Spanish |
+| --- | --- | --- |
+| Find out who wants it | *Pour qui ?* | *¿Para quién?* |
+| Check whether it’s for Mum | *Pour toi ?* | *¿Para ti?* |
+| Hear Mum correct an assumption | *Non, pour le bébé.* | *No, para el bebé.* |
+| Listen for the object in a question | *C’est pour qui, le ballon ?* | *¿Para quién es la pelota?* |
+| Answer Mum when it’s hers | *Pour toi.* | *Para ti.* |
+| Hear Mum confirm the choice | *Oui, pour moi.* | *Sí, para mí.* |
+
+You can say your own question aloud, type a short one or ask with an example. A short list of [supported questions](../src/learning/data/family.js) covers several phrasings. An unfamiliar question can still be good French or Spanish. The activity keeps typed questions on the device, opens no microphone and gives no speaking score. It uses the same first picture match and the same five distinct objects as the child role. The questions and page choices have no effect on the age, the practice level or the spacing of reviews.
+
+A role switch keeps the current page while you stay in the playroom. You can take turns as a child between stickers. Leaving the room, changing languages or reloading ends that book. The word record still belongs to the language where you made the match.
+
 ### Using a picture word
 
 In the playroom, choose a picture and open **Try a phrase**. In the [journal](https://french-game-beryl.vercel.app/grow), open **What do the ages mean?** and select any picture to revisit its prompt. The player can use a sentence even if the story character is still pointing.
