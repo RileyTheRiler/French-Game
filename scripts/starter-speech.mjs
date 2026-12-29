@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { contrastClip } from '../src/learning/data/contrasts.js';
 import { firstWords } from '../src/learning/data/first.js';
 import { soundExamples } from '../src/learning/data/patterns.js';
+import { requestLines } from '../src/learning/growth/requests.js';
 import { pictureLines } from '../src/learning/growth/picturePhrases.js';
 import { stickerLines } from '../src/learning/stickers/lines.js';
 import { walkLines } from '../src/learning/data/soundWalks.js';
@@ -51,7 +52,7 @@ export function starterSpeech() {
                 // clip for “l’eau” does not cover the separate word “eau”.
                 const keys = new Set(Object.values(samples[lang].items).map(item=>item.word));
                 const labels=firstWords(lang).map(item=>item.answer);
-                for (const line of [...labels,...stickerLines(lang),...pictureLines(lang)]) {
+                for (const line of [...labels,...stickerLines(lang),...pictureLines(lang),...requestLines(lang)]) {
                     const key = line.toLowerCase();
                     keys.add(key);
                     for (const {word,next} of phraseTokens(key)) {
