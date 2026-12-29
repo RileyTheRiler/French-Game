@@ -53,11 +53,17 @@ const supports=Object.fromEntries(Object.entries(framingPhrases).map(([lang,phra
     lang,phrases.map(clean).sort((a,b)=>b.length-a.length)
 ]));
 
-function readDetail(lang, rest, venues) {
+function readDetail(lang, rest, venues, readHour) {
     for(const [place,pattern] of Object.entries(venues)) {
         const part=rest.match(pattern);
         if(part) return {n:part[0].length, place};
     }
+    return readHour(lang,rest);
+}
+
+// A different errand can have its own time window. Both the original
+// message and a contrastive repair must use the same set of hours.
+function picnicHour(lang,rest) {
     const hour=rest.match(times[lang]);
     if(hour) {
         const four=['quatre','seize','4','16','cuatro','dieciseis'].includes(hour[1]);
@@ -81,14 +87,14 @@ const contrasts={
     }
 };
 
-function contrast(lang,text,venues) {
+function contrast(lang,text,venues,readHour) {
     const {split,negative,positive}=contrasts[lang];
     const sides=text.split(split).map(clean);
     if(sides.length!==2 || negative.test(sides[0])===negative.test(sides[1])) return null;
     const rejected=negative.test(sides[0]) ? 0 : 1;
     const details=sides.map((side,i)=>{
         const value=side.replace(i===rejected ? negative : positive,'');
-        const detail=readDetail(lang,value,venues);
+        const detail=readDetail(lang,value,venues,readHour);
         return detail?.n===value.length ? detail : null;
     });
     const wanted=details[1-rejected];
@@ -99,7 +105,7 @@ function contrast(lang,text,venues) {
 }
 
 // Keep this pure. No draft or list of unmatched phrases enters the profile.
-export function readMessage(lang,text,repair=false,venues=locations[lang]) {
+export function readMessage(lang,text,repair=false,venues=locations[lang],readHour=picnicHour) {
     if(typeof text!=='string' || text.length>180 || (lang!=='fr' && lang!=='es')) return null;
     // A minus sign or range must not disappear as an ordinary hyphen.
     if (/[-‐‑‒–—−]\s*\d/u.test(text)) return null;
@@ -107,13 +113,13 @@ export function readMessage(lang,text,repair=false,venues=locations[lang]) {
     if(repair) {
         const interjection=lang==='fr'?/^non[,!.]+\s*/i:/^¡?no[,!.]+\s*/i;
         message=message.replace(interjection,'');
-        const correction=contrast(lang,message,venues);
+        const correction=contrast(lang,message,venues,readHour);
         if(correction) return correction;
     }
     let rest=clean(message);
     const found={};
     while(rest) {
-        const part=readDetail(lang,rest,venues);
+        const part=readDetail(lang,rest,venues,readHour);
         if(!part) {
             const phrase=supports[lang].find(s=>rest===s || rest.startsWith(s+' '));
             if(!phrase) return null;
