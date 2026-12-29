@@ -1,5 +1,5 @@
-.ll-levels { display:inline-flex; align-items:center; min-width:0; padding:4px; gap:3px; background:#eef0e7; border-radius:21px; border:1px solid var(--ll-border) }
-.ll-levels button { font-size:.92rem; line-height:1; font-weight:800; flex:1 1 auto; min-height:44px; min-width:min(48px,12vw); padding:6px 11px; border-radius:16px; color:#40625a }
+.ll-levels { display:inline-flex; flex-wrap:wrap; align-items:center; max-width:100%; padding:4px; gap:3px; background:#eef0e7; border-radius:21px; border:1px solid var(--ll-border) }
+.ll-levels button { font-size:.92rem; line-height:1; white-space:nowrap; font-weight:800; flex:1 1 auto; min-height:44px; min-width:min(48px,12vw); padding:6px 11px; border-radius:16px; color:#40625a }
 .ll-levels [aria-pressed=true] { background:var(--ll-teal); color:#fff }
 .ll-levels button:not([aria-pressed=true]):hover { background:#fff }
 .ll-practice-row,.ll-progress-grid,.ll-sounds-grid { display:grid; grid-template-columns:1.6fr 1fr; gap:22px }
@@ -71,7 +71,10 @@
 }
 @media (max-width:800px) {
   .ll-progress-grid,.ll-practice-row,.ll-sounds-grid { grid-template-columns:1fr }
-  .ll-levels { width:100% }
+  .ll-levels { width:100%; container:ll-bands / inline-size }
+  @container ll-bands (max-width:14rem) {
+    .ll-levels button { flex-basis:26% }
+  }
   .ll-mode { padding:16px; gap:12px }
   .ll-progress-grid>.ll-stack,.ll-progress-grid { gap:16px }
   .ll-suggest,.ll-stack .ll-panel,.ll-stack .ll-suggest { padding:21px }

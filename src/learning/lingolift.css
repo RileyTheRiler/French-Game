@@ -29,9 +29,12 @@
 .ll-skip:focus { transform:none }
 .ll-header { background:var(--ll-paper); border-bottom:1px solid var(--ll-border) }
 .ll-header .ll-wrap,.ll-nav,.ll-nav a,.ll-brand,.ll-language { display:flex; align-items:center }
-.ll-header .ll-wrap { justify-content:space-between; gap:20px; height:82px }
+/* Keep names and controls intact when people enlarge or space the text.
+   Let the header grow and wrap whole links before a word breaks. */
+.ll-header .ll-wrap { justify-content:space-between; flex-wrap:wrap; gap:8px 20px; min-height:82px; padding-block:8px }
+.ll-header :is(.ll-brand,.ll-language,.ll-nav a) { white-space:nowrap }
 .ll-brand { gap:9px; font:750 1.95rem/1 Fraunces,Georgia,serif; letter-spacing:-.05em }
-.ll-nav { gap:6px }
+.ll-nav { flex-wrap:wrap; justify-content:center; gap:6px }
 .ll-nav a { font-weight:750; font-size:.94rem; gap:8px; color:#46605b; padding:12px 18px; border-radius:30px }
 .ll-nav svg { width:21px; height:21px }
 .ll-nav a:hover,.ll-language:hover { background:#f2f6ed }
@@ -47,7 +50,7 @@
 .ll-flag.es { background:linear-gradient(#cf3f38 25%,#ffcf52 25%,#ffcf52 75%,#cf3f38 75%) }
 .ll-label,.ll-kicker { font-size:.76rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--ll-teal) }
 .ll-kicker { display:flex; align-items:center; gap:6px; margin-bottom:6px }
-.ll-heading { display:flex; gap:18px; justify-content:space-between; align-items:center; margin-bottom:24px }
+.ll-heading { display:flex; flex-wrap:wrap; gap:18px; justify-content:space-between; align-items:center; margin-bottom:24px }
 .ll-heading p { color:var(--ll-muted); margin-top:6px; max-width:62ch }
 .ll-heading h1 { text-wrap:balance }
 .ll-panel { background:var(--ll-paper); border:1px solid var(--ll-border); border-radius:24px; box-shadow:var(--ll-shadow); padding:24px; min-width:0 }
@@ -74,6 +77,14 @@
 .ll-subtle { color:var(--ll-muted); font-size:.91rem; line-height:1.6 }
 .ll-row { display:flex; flex-wrap:wrap; align-items:center; gap:12px }
 .ll-spread { justify-content:space-between }
+@media (min-width:801px) {
+  .ll-header .ll-wrap { container:ll-masthead / inline-size }
+  .ll-nav { flex:1 1 0 }
+  /* Let the menu use its own row when the labels need more room. */
+  @container ll-masthead (max-width:60rem) {
+    .ll-nav { order:1; flex:1 1 100% }
+  }
+}
 @media (max-width:970px) {
   .ll-wrap { width:94% }
   .ll-nav a { font-size:.87rem; padding:10px 11px; gap:5px }
@@ -81,18 +92,23 @@
   .ll-header .ll-wrap { gap:8px }
 }
 @media (max-width:800px) {
-  .ll-nav { position:fixed; z-index:100; background:var(--ll-paper); bottom:0; left:0; right:0; gap:5px;
+  .ll-nav { position:fixed; z-index:100; container:ll-menu / inline-size; background:var(--ll-paper); bottom:0; left:0; right:0; gap:5px;
     padding:7px max(9px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));
     border-top:1px solid var(--ll-border); box-shadow:0 -2px 15px #334a340a }
-  .ll-nav a { flex:1; flex-direction:column; padding:5px 2px; font-size:.73rem; gap:2px; line-height:1.4; min-height:48px; border-radius:16px; justify-content:center }
+  .ll-nav a { flex:1 1 0; flex-direction:column; padding:5px 2px; font-size:.73rem; gap:2px; line-height:1.4; min-height:48px; border-radius:16px; justify-content:center }
+  /* With large labels, arrange the four actions as two rows of two. */
+  @container ll-menu (max-width:18.75rem) {
+    .ll-nav a { flex-basis:40%; flex-direction:row; gap:5px }
+  }
   .ll-wrap { width:min(94%,680px) }
-  .ll-brand { font-size:1.65rem; gap:5px }
+  .ll-brand { font-size:min(1.65rem,7.5vw); gap:5px }
   .ll-brand img { width:31px }
-  .ll-header .ll-wrap { height:64px }
-  .ll-language { padding:6px 12px; gap:7px; font-size:.86rem }
-  .ll-main { padding:22px 0 calc(96px + env(safe-area-inset-bottom)) }
-  .ll-app * { scroll-margin-bottom:85px }
-  .ll-heading { margin-bottom:17px; gap:10px; flex-wrap:wrap }
+  .ll-header .ll-wrap { min-height:64px; gap:5px 8px }
+  .ll-language { padding:6px 10px; gap:5px; font-size:.86rem }
+  .ll-app { --ll-clearance:calc(clamp(96px,7rem,134px) + env(safe-area-inset-bottom)) }
+  .ll-main { padding:22px 0 var(--ll-clearance) }
+  .ll-app * { scroll-margin-bottom:var(--ll-clearance) }
+  .ll-heading { margin-bottom:17px; gap:10px }
   .ll-app h1 { font-size:1.95rem }
   .ll-kicker { font-size:.68rem }
   .ll-panel { border-radius:19px; padding:18px }
@@ -101,6 +117,9 @@
   .ll-lens[aria-pressed=true] { color:white; background:var(--ll-teal) }
 }
 @media (max-width:380px) {
+  .ll-header .ll-wrap { gap:5px }
+  .ll-language { padding-inline:8px; gap:4px }
+  .ll-flag { width:20px; height:15px }
   .ll-wrap { width:93% }
   .ll-app h1 { font-size:1.69rem }
   .ll-lens svg { display:none }

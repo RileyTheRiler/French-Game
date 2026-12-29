@@ -3,7 +3,7 @@
 .ll-practice-plan .ll-suggest h2 { margin:4px 0 }
 .mix-plan { padding:20px 26px 22px; border:1px solid var(--ll-border); border-radius:22px; background:var(--ll-paper); box-shadow:var(--ll-shadow); min-width:0 }
 .mix-title,.mix-adjustment,.mix-plan summary,.mix-actions,.mix-reason summary { display:flex; align-items:center; gap:10px }
-.mix-title { justify-content:space-between; margin-bottom:10px }
+.mix-title { justify-content:space-between; flex-wrap:wrap; margin-bottom:10px }
 .ll-app .mix-title h2 { font-size:1.58rem }
 .mix-title>span,.mix-reason summary>span { font-weight:760; color:#48625a; font-size:.85rem }
 .mix-plan p,.mix-reason p { color:#425f56; font-size:.91rem; max-width:62ch }
@@ -57,7 +57,7 @@
 .ll-practice-plan[data-primary=true] .mix-actions a:first-child { background:#ffcf70; color:#163d38 }
 .ll-practice-plan[data-primary=true] .mix-actions a:first-child:hover { background:#ffdc91 }
 .ll-practice-plan[data-primary=true] :focus-visible { outline-color:#ffcf70 }
-.mix-intro { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:12px }
+.mix-intro { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; margin-bottom:12px }
 .mix-intro .ll-label { color:#f9d890 }
 .mix-art { width:clamp(112px,34%,194px); max-height:104px; flex-shrink:0 }
 @media(max-width:365px) {
