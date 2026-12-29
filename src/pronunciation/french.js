@@ -24,7 +24,7 @@ const groups = Object.fromEntries(Object.entries(matches).map(([key, value]) => 
 const preferred = {
     // The river Seine has the same vowel as scène. The Orsay in the
     // museum name ends in /ɛ/. Match the photo vowels used in the album.
-    seine:'sɛn', longe:'lɔ̃ʒ', sombre:'sɔ̃bʁ', voulais:'vulɛ',
+    surprise:'syʁpʁiz', seine:'sɛn', longe:'lɔ̃ʒ', sombre:'sɔ̃bʁ', voulais:'vulɛ',
     défilé:'defile', photo:'foto', photos:'foto',
     // The final s distinguishes maïs /mais/ from the conjunction mais /mɛ/.
     // Keep the two vowels on separate tiles, also in Noël.

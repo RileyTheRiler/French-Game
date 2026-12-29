@@ -103,6 +103,17 @@ FR_SINGLE = {
 # examples. Limit these readings to their actual context. The same sound
 # sequences can represent required links in other phrases.
 GRAMMAR_READINGS = {
+    # Pierre's conversations. Keep the n in on avait, the z in nous
+    # attendent, dix heures and trois euros, and the ordinary verb stem
+    # consonants. Avoid reading inflections as extra consonants.
+    "moi, c’est lina. tu parles anglais ?": [("pˈaʁlz ɑ̃ɡl", "pˈaʁl ɑ̃ɡl")],
+    "il est dix heures et demie. on avait rendez-vous à dix heures.": [
+        ("ʁɑ̃dˈevuz a", "ʁɑ̃dˈevu a")],
+    "un thé pour toi, alors. moi, j’aimerais un café.": [("ʒɛmʁˈɛz œ̃", "ʒɛmʁˈɛ œ̃")],
+    "voilà, ça fait cinq euros en tout.": [("øʁˈoz ɑ̃", "øʁˈo ɑ̃")],
+    "ils nous attendent à la bibliothèque, c’est ça ?": [("atˈɑ̃dt a", "atˈɑ̃d a")],
+    "je vais au marché demain.": [("vˈɛz o", "vˈɛ o")],
+    "demain, je vais à la bibliothèque.": [("vˈɛz a", "vˈɛ a")],
     # Luc's short stories use conversational readings. Omit optional links
     # consistently in the passage and excerpt. The z after manques is spurious.
     "tu me manques aussi.": [("mˈɑ̃kz os", "mˈɑ̃k os")],
@@ -137,6 +148,7 @@ GRAMMAR_READINGS = {
 # Each entry has an exact spelling AND a phoneme suffix. A blanket change
 # from /z e/ or /t e/ would also silence part of française or baguette.
 BEFORE_ET = {
+    "frères": "fʁˈɛʁz",
     "cafés": "kafˈez", "annexes": "anˈɛksz", "heures": "ˈœʁz",
     "jours": "ʒˈuʁz", "conscients": "kɔ̃sjˈɑ̃z", "salaires": "salˈɛʁz",
     "mots": "mˈoz", "arrivent": "aʁˈivt", "minutes": "minˈytz",

@@ -78,6 +78,7 @@ export function relayLink(word,next) {
 // Restrict these links to examples from the recordings. Some (especially
 // after a verb or adverb) can vary with register and speed.
 const courseNeighbours = new Map([
+    ['allons', ['z', 'à']],
     ['dans', ['z', 'un une']],
     ['sans', ['z', 'y autre elles intérêt incidence engager imposer un en alcool accord accès']],
     ['sous', ['z', 'un']],

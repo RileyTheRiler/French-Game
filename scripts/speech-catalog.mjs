@@ -15,6 +15,7 @@ import { growthLines } from '../src/learning/growth/content.js';
 import { riverStops } from '../src/learning/data/spanishVowels.js';
 import { spellingLines } from '../src/learning/spelling/notes.js';
 import { relayLines } from '../src/learning/relay/content.js';
+import { pierreLines, pierreModels } from '../src/games/SentenceBuilder/scenarios.js';
 import { albumLines } from '../src/data/album.js';
 import { storyLines } from '../src/data/stories.js';
 import { writingSpeech } from '../src/data/writingSpeech.js';
@@ -334,6 +335,10 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
         appendBatch();
         add(...albumLines());
         appendBatch();
+        add(...pierreLines());
+        appendBatch();
+        add(...coursePairs);
+        appendBatch();
     }
     const list = [...unique.values()];
     if (lang==='fr') {
@@ -348,6 +353,8 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
         writeFileSync(join(process.argv[2], 'fr-links.json'), JSON.stringify(links,null,2));
     }
     writeFileSync(join(process.argv[2], lang+'.json'),JSON.stringify(list,null,2));
-    writeFileSync(join(process.argv[2], lang+'-contrasts.json'),JSON.stringify(contrastRecordings(lang),null,2));
+    const secondVoice = contrastRecordings(lang);
+    if (lang === 'fr') secondVoice.push(...pierreModels());
+    writeFileSync(join(process.argv[2], lang+'-contrasts.json'),JSON.stringify(secondVoice,null,2));
     console.log(lang,list.length,'clips');
 }

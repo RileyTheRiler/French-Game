@@ -9,6 +9,23 @@ def render(text, source):
 
 
 class FrenchReading(unittest.TestCase):
+    def test_pierre_uses_the_time_and_amount_links_but_no_false_endings(self):
+        cases = [
+            ("Moi, c’est Lina. Tu parles anglais ?", "ty pˈaʁlz ɑ̃ɡlˈɛ?", "ty pˈaʁl ɑ̃ɡlˈɛ?"),
+            ("Il est dix heures et demie. On avait rendez-vous à dix heures.",
+             "ɔ̃n avˈɛ ʁɑ̃dˈevuz a dˈiz ˈœʁ", "ɔ̃n avˈɛ ʁɑ̃dˈevu a dˈiz ˈœʁ"),
+            ("Un thé pour toi, alors. Moi, j’aimerais un café.", "ʒɛmʁˈɛz œ̃", "ʒɛmʁˈɛ œ̃"),
+            ("Deux euros pour le thé et trois euros pour le café.", "tʁwˈaz øʁˈo", "tʁwˈaz øʁˈo"),
+            ("Voilà, ça fait cinq euros en tout.", "øʁˈoz ɑ̃", "øʁˈo ɑ̃"),
+            ("J’ai deux frères et une sœur.", "fʁˈɛʁz e yn", "fʁˈɛʁ e yn"),
+            ("Ils nous attendent à la bibliothèque, c’est ça ?", "nuz atˈɑ̃dt a", "nuz atˈɑ̃d a"),
+            ("Je vais au marché demain.", "vˈɛz o", "vˈɛ o"),
+            ("Demain, je vais à la bibliothèque.", "vˈɛz a", "vˈɛ a")
+        ]
+        for text, source, expected in cases:
+            with self.subTest(text=text):
+                self.assertEqual(render(text, source), expected)
+
     def test_album_keeps_both_elisions_and_the_subject_link(self):
         for spelling in ["d’aujourd’hui", "d'aujourd'hui"]:
             self.assertEqual(render(spelling, "dˈɔːdʒədhjˌuːi"), "doʒuʁdyˈi")

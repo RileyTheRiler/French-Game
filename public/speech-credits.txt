@@ -12,7 +12,7 @@ https://datashare.is.ed.ac.uk/handle/10283/2353
 The model card lists Creative Commons Attribution 4.0 International.
 https://creativecommons.org/licenses/by/4.0/
 
-French contrast voice (B)
+French contrast and dialogue voice (B)
 fr_FR-upmc-medium, Pierre voice setting
 UPMC Pierre Voice Data, Pierre Chauvin, 2013
 https://github.com/marytts/upmc-pierre-data
@@ -21,8 +21,10 @@ https://github.com/marytts/upmc-jessica-data
 Institut des Systèmes Intelligents et de Robotique (ISIR),
 Université Pierre et Marie Curie (UPMC)
 The model card lists Creative Commons Attribution-ShareAlike 4.0.
-The separate French B recordings (speech/fr-a3a22e7438f5.bin) are also
-available under Creative Commons Attribution-ShareAlike 4.0 International.
+The separate French B recordings in these files are available under
+Creative Commons Attribution-ShareAlike 4.0 International.
+speech/fr-a3a22e7438f5.bin (sound contrasts)
+speech/fr-6cca3e2b1364.bin (Pierre’s dialogue and examples)
 https://creativecommons.org/licenses/by-sa/4.0/
 
 Spanish course voice (A)

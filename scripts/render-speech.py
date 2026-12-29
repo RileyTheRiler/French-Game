@@ -13,7 +13,7 @@ parser.add_argument("language", choices=["fr", "es"])
 parser.add_argument("--limit", type=int)
 parser.add_argument("--pack", action="store_true")
 parser.add_argument("--pack-like", type=Path, help="Retain pack boundaries from an earlier catalog index")
-parser.add_argument("--contrasts", action="store_true", help="Render the second voice for sound pairs only")
+parser.add_argument("--contrasts", action="store_true", help="Render the second voice for sound pairs and dialogue")
 args = parser.parse_args()
 if args.pack_like and not args.pack:
     parser.error("--pack-like requires --pack")
@@ -51,9 +51,16 @@ def make_voice(model_dir):
         voice.length_scale = 1.10
     if args.contrasts and lang == "fr":
         # Keep the short French syllables and their first consonants clear.
-        voice.prefix = voice.vowel_prefix
-        voice.length_scale = 1.17
-        voice.lead = 0.008
+        default_prefix = voice.prefix
+        def french_second(text):
+            # The two longer lines need a different carrier and a little
+            # more time to separate Pierre and thé from adjacent words.
+            careful = text in {"Je m’appelle Pierre.", "Je préfère le thé au café."}
+            voice.prefix = default_prefix if careful else voice.vowel_prefix
+            voice.length_scale = 1.21 if careful else 1.17
+            voice.lead = 0.016 if careful else 0.008
+            return voice.render(text)
+        return french_second
     if lang == "fr" and not args.contrasts:
         voice.verify_links(json.loads((root / "fr-links.json").read_text()))
     return voice.render

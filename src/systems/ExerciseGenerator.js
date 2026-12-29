@@ -48,7 +48,7 @@ export function errorPuzzle([sentence, translation, target, correction, explanat
     };
 }
 
-function buildTiles(sentence) {
+export function buildTiles(sentence) {
     if (!sentence) return null;
     const tokens = sentence.french.match(/\S+(?:\s+[?!;:»]+)?/gu).map((text, index) => {
         const cleanText = text.replace(/[.,!?]/g, '').trim();
