@@ -128,3 +128,13 @@
 .ll-spelling-prompt .sound-word {
   color:#154e45; font-weight:800; text-decoration:underline; text-underline-offset:.17em;
 }
+
+.ll-spelling-models { border-block:1px solid var(--ll-border); margin:0 0 17px }
+.ll-spelling-models summary { cursor:pointer; padding:12px 0; font-weight:780; color:#225445; line-height:1.45 }
+.ll-spelling-models p { line-height:1.5; margin:0 0 10px }
+.ll-spelling-models>div { display:flex; flex-wrap:wrap; gap:7px; margin-bottom:16px }
+.ll-spelling-models button {
+    max-width:100%; overflow-wrap:anywhere; border-radius:14px; color:#244c43; background:#e5f1e8;
+    font-weight:740; min-height:44px; padding:6px 12px; line-height:1.42;
+}
+.ll-spelling-models button:is(:hover,:focus-visible,[aria-pressed=true]) { color:white; background:#236455 }

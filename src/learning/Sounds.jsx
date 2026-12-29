@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AudioLines, ArrowRight, Ear, Footprints, Search } from 'lucide-react';
+import { AudioLines, ArrowRight, Ear, Footprints, Search, Ticket } from 'lucide-react';
 import SoundPanel from '../pronunciation/SoundPanel';
 import { wordPattern } from '../pronunciation/analyze';
 import { useLearner } from './useLearner';
@@ -12,7 +12,7 @@ import MarketOrder from './MarketOrder';
 import FrenchEndings from './FrenchEndings';
 import SpanishVowels from './SpanishVowels';
 import OfflineAudio from './components/OfflineAudio';
-import { examples, frenchJoinExamples } from './data/patterns';
+import { examples, frenchJoinExamples, lookupModels } from './data/patterns';
 
 export default function Sounds() {
     const { lang, language } = useLearner();
@@ -35,7 +35,10 @@ export default function Sounds() {
                 <h1>Letters & sounds</h1>
                 <p>Hover or tap a word to see its sounds. On a keyboard, Tab to a phrase, use the left and right arrows to pick a word and press Enter. Turn on Word sounds to inspect an answer before you select it.</p>
             </div>
-            <Link to="/sounds/walk" className="ll-btn"><Footprints size={18}/> Take a sound walk</Link>
+            <div className="ll-row">
+                <Link to="/sounds/rehearsal" className="ll-btn secondary"><Ticket size={19}/>Backstage passes</Link>
+                <Link to="/sounds/walk" className="ll-btn"><Footprints size={18}/> Take a sound walk</Link>
+            </div>
         </div>
         <div className="ll-sounds-grid">
             <div className="ll-sound-column">
@@ -51,6 +54,13 @@ export default function Sounds() {
                     <p className="ll-spelling-prompt">
                         Open <Line>{lang==='fr'?'taxi':'México'}</Line>. Select <b>x</b>, then <b>Compare x across words</b>.
                     </p>
+                    {lang==='fr'&&<details className="ll-spelling-models">
+                        <summary>Try a tricky French spelling</summary>
+                        <p>Compare <Line>œuf</Line> (one egg) and <Line>œufs</Line> (eggs). Which letters go quiet? Try <Line>dessinent</Line> (they draw) next.</p>
+                        <div>{lookupModels.fr.map(text=>
+                            <button key={text} type="button" lang="fr" aria-pressed={text===word}
+                                onClick={()=>{setNotice('');setWord(text);setValue(text);}}>{text}</button>)}</div>
+                    </details>}
                     <SoundPanel key={word} word={word} lang={lang} practice/>
                 </section>
                 <MarketOrder key={lang} lang={lang}/>

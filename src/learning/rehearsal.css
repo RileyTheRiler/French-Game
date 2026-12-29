@@ -1,0 +1,120 @@
+.cast-page {
+    width:min(100%,1024px);
+    margin:0 auto;
+    overflow-wrap:anywhere;
+    color:#173c3a;
+}
+.cast-top,.cast-top>span,.cast-row,.cast-audio,.cast-confirm { display:flex; align-items:center; flex-wrap:wrap; gap:6px 15px }
+.cast-top { justify-content:space-between; margin:0 0 18px }
+.cast-top>span { gap:8px; font-size:.91rem; color:#365951; font-weight:740 }
+.cast-desk { display:grid; grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr); gap:22px; align-items:start }
+.cast-event { background:#ffedc7; color:#42291e; overflow:hidden; min-width:0; border-radius:24px; box-shadow:var(--ll-shadow) }
+.cast-event-text { padding:24px 28px 29px }
+.cast-event-text .ll-kicker { color:#904020 }
+.cast-event-text p { margin:12px 0 0; max-width:42ch; line-height:1.62 }
+.cast-stage { display:block; width:100%; height:auto }
+.cast-card { padding:clamp(20px,3vw,36px); display:grid; grid-template-columns:minmax(0,1fr); gap:16px }
+.cast-card>h2 { scroll-margin-block:1.4rem }
+.cast-card>h2:focus { outline:none }
+.cast-card p { margin:0; line-height:1.6 }
+.cast-card button:not(.sound-word) { min-width:0; max-width:100%; overflow-wrap:anywhere }
+.cast-card .ll-btn,.cast-card .ll-link { justify-self:start; padding-inline:15px }
+.cast-card .ll-link { padding-inline:3px }
+.cast-card .cast-ask { justify-self:stretch }
+.cast-audio { gap:8px 12px }
+.cast-audio .ll-play { min-width:0 }
+.cast-audio .ll-btn { padding:11px 16px }
+.cast-transcript:not([hidden]) {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    border-left:4px solid #4d9584;
+    padding:13px 17px;
+    background:#eff7ee;
+    border-radius:3px 15px 15px 3px;
+    gap:6px;
+}
+.cast-transcript strong,.cast-phrase>strong { font-size:1.15rem; line-height:1.6 }
+.cast-transcript p,.cast-transcript>span { font-size:.91rem; color:#365951 }
+.cast-card .cast-hint { font-size:.94rem; color:#7c3c16; font-weight:720 }
+.cast-hint:empty { display:none }
+.cast-amount { display:grid; gap:12px; grid-template-columns:repeat(2,minmax(0,1fr)) }
+.cast-amount button {
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:18px 7px 17px;
+    line-height:1.35;
+    text-align:center;
+    gap:8px;
+    font-size:1rem;
+    font-weight:800;
+    border:1.5px solid #91b7a7;
+    border-radius:18px;
+    background:#fcfef7;
+    color:#14463f;
+}
+.cast-amount button:enabled:is(:focus-visible,:hover) { background:#e2f4e7; border-color:#0d6658; box-shadow:0 2px 0 #b8dec7 }
+.cast-amount button:disabled { background:#f6f5ee; border:1.5px dashed #bcbcae; color:#53635a }
+.cast-amount button:disabled svg { opacity:.66 }
+.cast-pass { max-width:100%; height:auto; flex:none }
+.cast-row { gap:12px }
+.cast-confirm {
+    padding:12px;
+    border-radius:15px;
+    background:#e7f6e8;
+    color:#1b5b44;
+    gap:7px 12px;
+}
+.cast-confirm .cast-pass { width:56px }
+.cast-confirm strong { flex:1 1 9em }
+.cast-phrase { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:7px 12px }
+.cast-phrase strong { flex:1 1 8em; min-width:0 }
+.cast-versions,.cast-words { display:grid; gap:12px }
+.cast-note { border-radius:16px; padding:13px 16px; border:1px solid #d6ddd2; display:grid; gap:12px; min-width:0 }
+.cast-compare { background:#f6f4ed; border:1px solid #dce0d2; border-radius:15px; padding:0 16px; min-width:0 }
+.cast-compare summary { padding:14px 0; cursor:pointer; color:#215d50; font-weight:800; line-height:1.45 }
+.cast-compare>p:last-child { margin:0 0 18px }
+.cast-words { margin:5px 0 13px; gap:5px }
+.cast-words .cast-phrase { border-top:1px solid #d3dbcd; padding:9px 0 3px }
+@media(max-width:820px) {
+    .cast-desk { grid-template-columns:minmax(0,1fr); gap:15px }
+    .cast-page { max-width:610px }
+    .cast-stage { width:min(38%,182px); float:left; margin:17px 18px 8px 17px; border-radius:14px }
+    .cast-event-text { padding:17px 18px }
+    .cast-event-text p { max-width:none; font-size:.95rem; margin-top:8px }
+    .cast-top { margin-bottom:12px }
+}
+@media(max-width:500px) {
+    .cast-top { gap:6px 12px }
+    .cast-top>span { font-size:.87rem }
+    .cast-stage { width:min(32%,118px); margin-right:14px }
+    .cast-event-text p { clear:both; padding-top:4px }
+    .cast-card { gap:13px; padding:18px }
+    .cast-card .ll-btn { padding:10px 12px }
+    .cast-amount { gap:9px }
+    .cast-amount button { padding:12px 6px }
+    .cast-card .cast-pass { width:min(64px,95%) }
+}
+@media(max-width:450px) {
+    .cast-audio .ll-link { flex-basis:100%; justify-content:flex-start }
+}
+.cast-lines { display:grid; gap:12px; margin:16px 0 }
+.cast-lines>div { border-top:1px solid #d3dbcd; padding:12px 0 0 }
+.cast-lines small { color:#215d50; font-weight:720 }
+
+.cast-page { container:rehearsal / inline-size }
+@container rehearsal (max-width:15rem) {
+    .cast-amount { grid-template-columns:minmax(0,1fr) }
+    .cast-amount button { flex-direction:row; flex-wrap:wrap; gap:7px; padding:9px }
+    .cast-card .cast-amount .cast-pass { width:44px }
+    .cast-event-text { padding:15px 12px }
+    .cast-stage { margin-inline:12px }
+    .ll-app .cast-event h1 { clear:both; font-size:1.28rem; padding-top:10px }
+    .ll-app .cast-card h2 { font-size:1.24rem }
+    .cast-note,.cast-compare { padding-inline:9px }
+    .cast-card { padding-inline:12px }
+    .cast-card .cast-phrase>strong,.cast-card .cast-transcript strong { font-size:1rem }
+    .cast-card .cast-confirm .cast-pass { display:none }
+    .cast-card .cast-hint { font-size:1rem }
+}
