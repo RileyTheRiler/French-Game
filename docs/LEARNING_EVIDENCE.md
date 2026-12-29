@@ -108,9 +108,28 @@ Try [one spelling with different readings](SPEECH.md#predict-a-sound). Listen to
 
 - The [beginner French corpus](https://aclanthology.org/2020.lrec-1.815/) documents some learners’ difficulty identifying the words of a spoken model when trying to adapt a dialogue. This is a reason to make text and replay available. The study did not test our matching activity.
 - The [review of pronunciation instruction](https://doi.org/10.1111/appl.12098) and the perception studies in the table motivate trying focused comparisons. Our exact words, voices, grouping and amount of practice are design decisions. The spelling can be a clue, an unfamiliar distraction or a shortcut. A word may have multiple regional readings. Accept intelligible alternatives when talking to another person.
-- For a small pilot, match practice time and words across conditions. Alternate which spellings people compare first and which they simply hear. Later, give a fresh set with no highlighted letters or answer choices. Record prior familiarity and use a listener who has no access to the text. Separately check recognition from a new voice, reading a new word and conveying a message using that word. Ask listeners to write what they heard before seeing the intended message. Include repeats, changes of wording and requests for help in the notes. Keep learner recordings private and optional. Use independent speakers for dialect review.
+- The [listening check](SOUND_REVIEW.md) asks what the recordings sound like to people who already speak the language. If volunteers hear an unexpected word, review the clip and the diagram before interpreting a learner’s answer.
 
 A correct choice alone earns no progress toward an age, skill or level. We have no trial results for this exercise.
+
+#### A test of prediction
+
+Which helps a learner read a different word a week later, **choosing a sound first** or **seeing the match first**? We prepared two short lessons per language. In both, say the word, make a selection and listen to the comparison. Both lessons play the same three recordings for each item, in the same order. Only the second version identifies the answer before the choice. The number of examples is fixed. The time, attention and effort people devote to them may differ.
+
+The following lists are for the organiser. Give each learner only their assigned lesson and keep the later words out of sight.
+
+| Language | Eight practice words | Eight words for the later reading |
+| --- | --- | --- |
+| French | cour, famille, oiseau, magasin, ici, soir, manger, ballon | soupe, ciel, pages, salle, garde, chemise, papillon, carte |
+| Spanish | calle, hora, voy, grande, centro, ayuda, giro, río | ritmo, ley, páginas, cama, desayuno, pera, cena, goma |
+
+Start by checking the instructions and controls with willing adults. Explain the follow-up and ask for consent. Anyone can skip an item or leave. Use anonymous codes and fictional situations. There is no need to record voices. For a comparison, assign the two versions by chance within each language. Arrange the same delay for both groups, for example seven days, and invite everyone back even if they stopped early.
+
+**Read.** Show the later words without highlights, answer choices or sound. Ask a new listener who knows neither the intended words nor the practice version to write down what they hear first. Check familiarity afterwards. A new item in this lesson can be familiar from other sources. Count recognisable words out of eight offered. Accept regional variants and homophones. Report skips, missed visits and audio problems separately. Someone can recognise a whole word from context even when one sound is unclear.
+
+**Send a message.** Use a separate group so that reading the list cannot supply the vocabulary. In French, report a lost item and the type of transport. In Spanish, ask a hotel to book a meal for a group. Give the listener a blank page. Did they get the item and vehicle, or the meal and group size? Keep the first plan and any correction after one question. A useful paraphrase counts. Success can rely on other words or gestures.
+
+Keep the outcomes, languages and channels separate. A usability trial can identify confusing examples. An effectiveness study would also need a planned sample size, a meaningful difference, a primary measure and rules for missing data. Eight words from one person are repeated observations. Shared listeners can also link the results. A test of understanding an unfamiliar voice would need its own speakers and materials.
 
 ### What does a correct direction show?
 

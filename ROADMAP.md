@@ -7,6 +7,7 @@
 - [x] P0 · Correct the isolated *giro* and verify the original question separately. Keep the other 4,960 primary Spanish clips unchanged.
 - [x] P1 · Expose the complete letter groups after a choice, mark silent letters and stress, and compare the readings to two word lists.
 - [x] P1 · Prepare [separate, unlabelled word and sentence forms](docs/SOUND_REVIEW.md) for all practice clips, including the revised *giro* and the original question.
+- [x] P1 · Prepare [a comparison of predicting and seeing the match](docs/LEARNING_EVIDENCE.md#a-test-of-prediction) with identical recordings, a separate reading list and private messages for another listener.
 - [ ] P1 · Ask fluent French and Spanish listeners about the isolated takes, particularly the quiet vowels, glides, silent endings and initial consonants. Include different accents.
 - [ ] P1 · Try [an unaided delayed comparison](docs/LEARNING_EVIDENCE.md#can-i-predict-a-sound-from-a-spelling). Keep reading, hearing an unfamiliar speaker and conveying meaning separate.
 - [ ] P1 · Have someone try long words at their normal text size with a screen reader and on a physical phone. Check which word they expect each speaker to play.

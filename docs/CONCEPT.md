@@ -218,3 +218,11 @@ Now hide the teddy bear for Lina. It is under the bench, but you tell her it’s
 Alex has your book. The afternoon meeting changes. You cannot go, so Noa offers to collect it. You heard *la même heure* or *la misma hora*. Noa didn’t get the first message. Can you give enough information for the collection? A friend can play Noa’s part with the same screen. Try a short note first and then clarify by speaking.
 
 The [book exchange](EXCHANGE.md) is a playable response to the critique’s request for a later, unfamiliar errand. It also has a stand-alone opening. A player can try it immediately. To test what carries over from the kite, keep the book task unseen until the follow-up and let the listener write their answer before seeing any choices. The scene gives us a testable question. We have yet to observe that transfer with learners.
+
+### What can you hear in a new word?
+
+In French, *ville* and *fille* both have **ill**. Say *vanille*. Which of the two words helps you read the end? Try the same game with the **g** in Spanish *giro* and *grande*. Then ask someone where to turn. Hearing *¿Dónde giro?* in a conversation gives the listener clues that the word on its own leaves out.
+
+During a [sound walk](SOUND_WALKS.md), a player can leave a clue open while trying a different word. After a choice, move between the speakers to compare the letters with their sounds. A tap plays the whole word. The player can go straight back to the clue. In the town, [the same tool](SPEECH.md#predict-a-sound) opens from a word in another scene.
+
+This follows the reviewer’s suggestion to keep pronunciation practice free of accent scores. A player can match words by looking alone. To find out what changes for a listener, the [pilot](LEARNING_EVIDENCE.md#a-test-of-prediction) separates reading an unfamiliar example from conveying a message to another person.

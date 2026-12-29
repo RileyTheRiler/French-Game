@@ -1065,3 +1065,17 @@ Vercel reported preview 8934000910 and production 8934422803 complete for `f7964
 ## 29 December 2026 · Preview all ages in production
 
 Vercel reported preview 8935205356 and production 8935377602 complete for `fd95cd2`. [Run 52558605124](https://github.com/RileyTheRiler/French-Game/actions/runs/52558605124) passed 671 Chromium and 177 compatibility cases, the offline suite and the live mobile production check. The latter checked the release marker and selected audio. The accompanying design kit passed verification of 72 documents and 73 start-page links.
+
+## 29 December 2026 · Collect a book in production
+
+Vercel reported preview 8936074480 and production 8936274367 complete for `0823621`. [Run 52565745370](https://github.com/RileyTheRiler/French-Game/actions/runs/52565745370) passed 682 Chromium cases, 183 compatibility cases and the 28 offline cases. The public mobile playthrough confirmed the expected revision and checked selected recordings. The accompanying design kit passed verification of 76 files and 78 links on the start page.
+
+## 29 December 2026 · Predict a sound
+
+- On `5328459`, all 1,339 unit and component cases in 126 files, 31 Python checks and lint passed. The focused browser suite passed 36 cases. It opens comparisons from the word inspector and the sound key, uses the keyboard to try all 76 words across 13 spellings and checks the selected audio against the catalog. Moving the pointer to a speaker previews its letter groups silently. An explicit choice plays the recording.
+- Both A1–C2 journeys practised every card. All 63 Chromium phone cases and 28 offline cases passed. A separate sweep covered 1,148 views, seven viewport sizes and 82 automated accessibility scans of the comparisons. It flagged no issues. This cannot establish screen reader usability.
+- The local production playthrough and upgrades from `0823621` and `fd95cd2` passed. Both profiles, a draft, two open picnic plans and saved recordings survived. Three and six new audio packs were fetched respectively. No unchanged packs were requested again.
+- The [reference comparison](docs/SPEECH.md#checking-the-words-on-the-prediction-cards) covered 70 French forms and 32 of 35 Spanish forms. Reviewed the unmarked French vowels and the notation of four Spanish glides separately. Replaced the single Spanish *giro* clip. All other primary Spanish recordings retained their bytes. The [listener checks](docs/SOUND_REVIEW.md) cover 105 words and 26 longer lines on 15 forms. All 131 recordings played in the blind forms, which passed 150 browser views and 15 automated scans.
+- The [pilot](docs/LEARNING_EVIDENCE.md#a-test-of-prediction) uses the same examples and recordings in the two practice versions. Four runs played 96 clips. The 200 views, 32 scans and 12 print sheets passed. No volunteers have tried the pilot or judged the voices.
+- The stand-alone edition rebuilt byte for byte. All 995 MP3s decoded. Checks included 244 playbacks across 50 new examples and 26 clue words, 48 in the book exchange, 120 in earlier scenes and 326 in the age preview. Direct local file navigation was restricted. Tests used blank browser pages with the network disabled. Mobile file handlers and physical devices remain untested.
+- Opening the 79 distinct game destinations linked from the project guides revealed an unrelated problem with the original French menu. The shop count and past weekdays had low contrast. Menu cards could also receive focus during a long fade. The following accessibility work tracks those cases.
