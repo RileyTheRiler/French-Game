@@ -1,0 +1,436 @@
+@font-face {
+    font-family: Fraunces;
+    src: url(data:font/woff2;base64,FRAUNCES_WOFF);
+    font-weight: 100 900;
+}
+@font-face {
+    font-family: Manrope;
+    src: url(data:font/woff2;base64,MANROPE_WOFF);
+    font-weight: 200 800;
+}
+* {
+    box-sizing: border-box;
+}
+:root {
+    --ink: #173937;
+    --muted: #425c59;
+    --teal: #116157;
+    --line: #c6d5cb;
+    --orange: #993d21;
+    --gold: #ffcb62;
+    --ivory: #fffef9;
+    --mint: #e5f3e9;
+    --face: Fraunces, Georgia, serif;
+}
+body {
+    margin: 0;
+    color: var(--ink);
+    background: #f6f3ea;
+    font:
+        535 1.025rem/1.55 Manrope,
+        sans-serif;
+    overflow-wrap: anywhere;
+}
+main {
+    max-width: 45rem;
+    margin: 0 auto;
+    padding: clamp(0.88rem, 4vw, 2rem);
+}
+header,
+.brand,
+footer,
+nav,
+.row,
+.pick {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+header,
+footer {
+    justify-content: space-between;
+}
+.brand,
+.record,
+h1,
+h2,
+.pick b {
+    font-family: var(--face);
+    letter-spacing: -0.028em;
+    font-weight: 655;
+    line-height: 1.13;
+}
+.brand {
+    font-size: 1.4rem;
+    gap: 0.35rem;
+}
+.brand svg {
+    width: 1.68em;
+}
+.record {
+    color: var(--teal);
+    font-size: 1.16rem;
+    font-style: italic;
+}
+#progress {
+    display: flex;
+    gap: 0.3rem;
+    margin: 1.05rem 0 1.65rem;
+}
+#progress i {
+    width: 25%;
+    height: 0.285rem;
+    background: #d6ded4;
+    border-radius: 0.2rem;
+}
+#progress .done {
+    background: var(--teal);
+}
+.hint {
+    color: var(--orange);
+    font-size: 0.81em;
+    font-weight: 810;
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+}
+h1,
+h2,
+p {
+    margin: 0;
+}
+h1 {
+    font-size: clamp(2.04rem, 5.8vw, 2.78rem);
+    margin: 0.45rem 0 0.63rem;
+}
+h2 {
+    font-size: 1.4rem;
+    margin: 0.2rem 0 0.5rem;
+}
+p + p {
+    margin-top: 0.78rem;
+}
+ul,
+ol {
+    margin: 0.35rem 0;
+    padding-left: 1.55rem;
+}
+li + li {
+    margin-top: 0.55rem;
+}
+li::marker {
+    font-weight: 800;
+    color: var(--teal);
+}
+sub,
+small,
+.small,
+footer,
+details,
+.tip {
+    font-size: 0.92rem;
+    line-height: 1.53;
+    color: var(--muted);
+}
+a,
+button,
+summary,
+label {
+    color: var(--teal);
+    font-weight: 760;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+a {
+    text-underline-offset: 0.2em;
+}
+button,
+a.open {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.9rem;
+    text-align: center;
+    border-radius: 0.82rem;
+    border: 1.5px solid var(--teal);
+    font: inherit;
+    font-weight: 760;
+    background: none;
+    padding: 0.62rem 1.06rem;
+}
+button.main,
+a.open {
+    color: white;
+    background: var(--teal);
+    text-decoration: none;
+}
+button,
+a {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+button.pick {
+    width: 100%;
+    text-align: left;
+    flex-wrap: nowrap;
+    gap: 1.1rem;
+    justify-content: flex-start;
+    padding: 1.05rem;
+    border: 1px solid var(--line);
+    border-radius: 1.18rem;
+    background: var(--ivory);
+    color: var(--ink);
+}
+.pick b {
+    display: block;
+    font-size: 1.29rem;
+    margin-bottom: 0.23rem;
+}
+.pick small {
+    font-weight: 545;
+    display: block;
+}
+.art {
+    display: block;
+    width: 4.6rem;
+    min-width: 4.6rem;
+}
+.art svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.stack {
+    display: grid;
+    gap: 0.76rem;
+    margin: 1.32rem 0;
+}
+.card,
+.advice {
+    padding: clamp(0.84rem, 4vw, 1.32rem);
+    border-radius: 1.08rem;
+    background: var(--ivory);
+    margin: 1.25rem 0;
+    border: 1px solid var(--line);
+}
+.advice {
+    background: var(--mint);
+    border-color: #c7e0d3;
+}
+fieldset {
+    padding: 0;
+    min-width: 0;
+    margin: 1.4rem 0 0;
+    border: none;
+}
+legend {
+    font-weight: 800;
+    margin: 0 0 0.45rem;
+    padding: 0;
+    font-size: 1.04em;
+}
+.row {
+    gap: 0.48rem;
+    align-items: stretch;
+}
+label {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    border: 1px solid #82968c;
+    background: var(--ivory);
+    font-size: 0.965em;
+    line-height: 1.36;
+    font-weight: 620;
+    padding: 0.62rem 0.78rem;
+    border-radius: 0.84rem;
+    min-height: 2.88rem;
+    color: var(--ink);
+}
+input {
+    flex: none;
+    width: 1.18rem;
+    height: 1.18rem;
+    margin: 0;
+    accent-color: var(--teal);
+}
+label:has(input:checked) {
+    border-color: var(--teal);
+    box-shadow: inset 0 0 0 1px var(--teal);
+    background: var(--mint);
+}
+nav {
+    margin-top: 1.48rem;
+}
+footer {
+    border-top: 1px solid var(--line);
+    margin: 1.9rem 0 0.35rem;
+    padding-top: 1rem;
+}
+#erase {
+    font-size: 0.945rem;
+    border: none;
+    text-decoration: underline;
+    text-underline-offset: 0.19rem;
+    padding: 0;
+}
+details p {
+    margin: 0.5rem 0;
+}
+summary {
+    padding: 0.62rem 0;
+    min-height: 2.85rem;
+}
+hr {
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 1rem 0;
+}
+#result {
+    white-space: pre-wrap;
+    user-select: text;
+    font:
+        580 1rem/1.6 Manrope,
+        sans-serif;
+    margin: 0.8rem 0;
+}
+#status {
+    margin: 0.55rem 0;
+    font-weight: 680;
+}
+:focus-visible,
+label:has(:focus-visible) {
+    outline: 3px solid #b6430f;
+    outline-offset: 3px;
+}
+h1:focus {
+    outline: none;
+}
+[hidden] {
+    display: none !important;
+}
+@media (hover: hover) {
+    button:hover,
+    a.open:hover,
+    button.pick:hover,
+    label:hover {
+        background: var(--mint);
+        color: var(--ink);
+        border-color: var(--teal);
+    }
+    button.main:hover,
+    a.open:hover {
+        background: #094940;
+        color: white;
+    }
+}
+@media (max-width: 28rem) {
+    .pick .art {
+        min-width: 3.5rem;
+        width: 3.5rem;
+    }
+    button.pick {
+        gap: 0.74rem;
+        padding: 0.92rem;
+    }
+    .row label {
+        flex: 1 0 min(100%, 8.4rem);
+    }
+}
+@media (max-width: 20.5rem) {
+    .pick .art {
+        display: none;
+    }
+    .row label {
+        flex-basis: 100%;
+    }
+}
+@media print {
+    @page {
+        size: A4;
+        margin: 16mm;
+    }
+    body {
+        font-size: 11pt;
+        background: white;
+    }
+    main {
+        max-width: none;
+        padding: 0;
+    }
+    #progress,
+    .tip,
+    #erase,
+    details,
+    nav,
+    #tools,
+    #status,
+    footer {
+        display: none;
+    }
+    .card,
+    .advice {
+        break-inside: avoid;
+        background: white;
+    }
+    .card {
+        padding: 0;
+        border: 0;
+    }
+    h1 {
+        font-size: 24pt;
+    }
+    header {
+        margin-bottom: 7mm;
+    }
+    #result {
+        font-size: 11pt;
+    }
+}
+h1,
+h2 {
+    text-wrap: balance;
+}
+.pick small,
+p,
+li {
+    text-wrap: pretty;
+}
+.open {
+    gap: 0.35em;
+}
+.open svg {
+    flex-shrink: 0;
+}
+#result .sheet,
+#result .reply,
+#result .fine {
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: baseline;
+}
+#result .sheet {
+    font-size: 0.93em;
+    color: var(--teal);
+    font-weight: 770;
+    line-height: 1.45;
+    margin-bottom: 0.55rem;
+}
+#result .reply {
+    font-weight: 800;
+    color: #105b53;
+    line-height: 1.4;
+    margin-bottom: 0.53rem;
+}
+#result .fine {
+    font-size: 0.88em;
+    font-weight: 540;
+    color: var(--muted);
+    line-height: 1.4;
+}
+@media print {
+    #result .sheet,
+    #result .reply {
+        margin-bottom: 0.3rem;
+    }
+}

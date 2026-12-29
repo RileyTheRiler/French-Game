@@ -1,3 +1,4 @@
+import { portableFiles } from './scripts/portable/index.mjs'
 import { starterSpeech } from './scripts/starter-speech.mjs'
 import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vite'
@@ -15,6 +16,7 @@ export default defineConfig({
   plugins: [
     react(),
     starterSpeech(),
+    portableFiles(),
     {
       name: 'lingolift-release',
       apply: 'build',
@@ -80,7 +82,10 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,mp3,wav,woff,woff2}', 'speech/comparisons.json', 'speech/comparisons-*.bin', 'assets/fr-lookup-*.json'],
         navigateFallback: 'index.html',
-        navigateFallbackDenylist: [/^\/api/],
+        // The game file and playtest sheet are opt-in downloads.
+        // Never install them automatically or serve the app shell in their place.
+        globIgnores: ['downloads/**'],
+        navigateFallbackDenylist: [/^\/api/, /^\/downloads\//],
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {

@@ -1,5 +1,5 @@
-import { soundExamples } from '../learning/data/patterns';
-import { analyzeWord } from './analyze';
+import { soundExamples } from '../learning/data/patterns.js';
+import { analyzeWord } from './analyze.js';
 
 const examples = {};
 const fold = text => text.normalize('NFC').toLowerCase();
