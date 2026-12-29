@@ -80,6 +80,12 @@ Bellevue and Villa Sol each have seven locations, twelve conversation partners a
 
 Today the world is a navigable map and a set of illustrated streets and scenes. Dialogue follows authored branches. Players can choose, type or, where supported, dictate and edit an answer. The game recognises a limited set of formulations. An unrecognised sentence can still be good French or Spanish. The useful response is a clarification, a model or another way through.
 
+### Play now · Sam finds your kite
+
+Finish [Lina’s picnic](https://french-game-beryl.vercel.app/picnic) and see how Sam finds the missing kite. The library and market endings give him different errands. Arrange to meet him at the bakery or market. When he has to change one detail, Lina offers to go instead. She has not heard the first message. “Same place” is no help to her. Put the missing detail back in, check where she is heading and sort out any mix-up. You can also [play the second chapter](https://french-game-beryl.vercel.app/picnic/kite) directly.
+
+Only the picnic outcome carries over. The second exchange is temporary. The [field exercise](KITE.md) tests whether a new listener can act on a similar message away from the screen.
+
 ### Proposal · Let the town remember
 
 When you first meet Lina she helps you find the ball. Years later, you are arranging a picnic. A train delay changes the plan. Telling Lina about it lets her bring the food to the new meeting point. Forget the time and she asks a follow-up question. Find another way to get there and you meet a different resident. The result should turn on the information you conveyed. The route and the relationship should survive a grammatical slip.

@@ -228,6 +228,10 @@ These are examples of what the character does **in this chapter**. Children can 
 
 The observation tables above inform the first words. Later groupings are based on the situations in the story. A six-year-old can make sophisticated requests at home. An adult may be learning the word for a ball in an additional language. Neither the [CEFR descriptors](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors) nor the sources below provide a table converting the two.
 
+### The same question in a different role
+
+In the [garden](GARDEN.md) the character may point or ask where the toy is. A later role is to look after another person’s plans. In [The missing kite](KITE.md) Sam asks the player to name a place and time. When Sam changes the meeting, the player has to work out what Lina still needs to know. The second exchange adds a listener with less information. It does not establish an age at which children can coordinate a meeting. Either role is available at any practice band.
+
 ### Why change what the player does?
 
 - [Hržica and colleagues, 2022](https://aclanthology.org/2022.lrec-1.506/) compared 249 child narratives across eight languages. In the abstract the authors report opposite directions for the younger and older French and Spanish groups on measures of morphological complexity. This cautions against making a single word-length or inflection score into a universal clock. The study does not show that French children lose skill.

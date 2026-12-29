@@ -444,3 +444,9 @@
 - Play hide and seek in both languages. Mum moves the toys. Use a picture, a question or a short request to find out where yours went. Hide a different toy and watch Lina follow your directions. Change the words when she reaches the wrong place.
 - See how your character takes part at different points in the story. Compare a noun or Mum with the words for “there” and “where” on matched forms from France and Mexico. The counts describe words people reported, never a learner’s age.
 - Keep the controls apart on small screens. Hear the calls, clues, word sounds and corrections on a first offline visit. The [guide](docs/GARDEN.md) includes a partner activity and a way to check the model voices without seeing the script.
+
+## 29 December 2026 · The missing kite
+
+- The picnic has a second chapter. Where you ate changes how Sam finds the red kite. You can also start at [the message](https://french-game-beryl.vercel.app/picnic/kite) and play both variations without a picnic.
+- Tell Sam where to meet and when. He changes one detail. Send the new plan to Lina, compare the two calendars and correct a misunderstanding. Inspect the spelling on the shop signs or in the messages.
+- Added offline recordings and [listening tasks](docs/KITE.md) in French and Spanish. The phone view keeps the detail Sam understood in focus after a short answer.

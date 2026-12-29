@@ -108,6 +108,12 @@ A listener can choose a bench from a toy name without knowing the words for “u
 
 This uses an information gap and a change of speaker. The [collaborative drawing study](https://aclanthology.org/2023.eacl-main.169/) illustrates why speakers might request more detail. The [review of transfer](https://doi.org/10.1037/bul0000151) gives a reason to check another setting after a delay. Neither investigated this game or its fictional ages. Following a direction, composing one and selecting a provided answer require different skills. The game leaves proficiency unchanged. The [partner task](GARDEN.md#will-the-directions-work-somewhere-else) varies both the objects and the setting. A result on an unfamiliar scene without help would address a different question from whether the same toy could be found twice.
 
+### What did the listener already know?
+
+In [The missing kite](KITE.md), a friend who knows the first meeting changes one detail. The player needs to include both details for a friend who missed it. This gives a reason to recall the unchanged detail, and a chance to retrieve it before reopening the note. Captions and replay remain available. The reasoning draws on the retrieval, interaction, caption and narrative work above. None tested this sequence.
+
+An agreement between the two calendars can come from recall, rereading, a chosen phrase or a repair. A delayed book exchange with new places and times is a closer check of transfer. Record how much help was used and whether the listener got each detail on the first attempt. A separate first-hearing exercise checks whether fluent listeners can interpret the sound files at all.
+
 ### Reading something from outside the course
 
 In the [reader](READER.md), a word can be familiar when pointed out and hard to produce a moment later. Try the cover exercise after reading for meaning. Accept other suitable phrasings in the partner task. In the printed-word exercise, compare the spelling with the original. Record any letter or sound clue separately from an unaided attempt. See the [research and proposed comparison](READER.md#what-supports-the-design).

@@ -613,3 +613,13 @@ Follow the place in a recognised message even if it is the wrong one. An empty s
 Use reported items on the same forms when describing two words. The [counts](docs/GROWTH.md#there-or-where) cannot establish when a child produced a question or a phrase. Keep the possessive as an optional model because grouped French forms and the Spanish pronoun *mí* cannot establish that particular determiner. Preserve the separate French and Spanish samples, keep only aggregates and link to the original studies.
 
 Add one starter download containing the missing garden audio and leave the other four unchanged. Verify both languages on a fresh offline visit and after each of two older installations updates. The listening check separates a word someone recognises from a direction they can act on. Speaker quality and learning outcomes require independent evidence.
+
+## One earlier decision and two calendars
+
+A settled picnic already records the venue and whether the problem was resolved. Read only that information for this language. Give a new player a neutral opening. The new chapter neither writes a transcript nor changes the earlier ending. Starting it, finishing it or asking for a model leaves the learner’s practice and age alone.
+
+The friend who changed the plan can leave out an unchanged detail. A second friend has no such background. This is why the player must communicate the whole arrangement. Keep the old plan behind a control, and show the friends’ calendars only after the player has drafted a reply. A marker represents where someone plans to go. They need not travel to the wrong part of town to reveal a misunderstanding.
+
+Use the existing picnic interpreter with a separate venue list for this encounter. Keep a correctly understood time or place when the player supplies a replacement for the other. Unrecognised language keeps the draft available. Confirm the calendar before acting on it. A narrow interpreter can miss an appropriate sentence. Offer examples and a new try without judging the learner.
+
+Release the new French and Spanish voices in separate files and build one more starter pack. Preserve all five installed comparison files. The [review forms](docs/KITE.md) keep the first and second message in order but separate hearings of isolated sounds from the follow-up story.

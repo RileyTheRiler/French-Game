@@ -2,6 +2,8 @@
 
 [Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
 
+[Find your red kite](https://french-game-beryl.vercel.app/picnic/kite). First, make a plan with Sam. Listen to his update and send Lina both details. What happens if you give her the original time and place? Choose **Try another change** to hear the other kind of update. To find out how Sam found the kite, start at [the picnic](https://french-game-beryl.vercel.app/picnic) and answer his follow-up.
+
 [Play hide and seek](https://french-game-beryl.vercel.app/garden). Help Mum find a toy by the bakery. Can you find it after she moves it? Take a different toy and tell Lina where it is. If she looks in the wrong place, try a clearer message. Open **Why point before asking?** and choose **Mum** to see how often the words for “Mum” and “where” appear on the same checklist.
 
 [Read a passage](https://french-game-beryl.vercel.app/sounds/read). Choose a reading or paste a private note. Tap a word, explore its sounds, then choose **Cover in the text**. Type the word or compare your idea with the original. Try the [meeting note](docs/READER.md) and tell someone where to go. The [French importer](https://french-game-beryl.vercel.app/smart-import) can still save a word you choose.

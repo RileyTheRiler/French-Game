@@ -1,11 +1,21 @@
 # Prioritized backlog
 
+## The missing kite · 29 December
+
+- [x] P0 · Follow both picnic endings into a second encounter. Give someone who arrives directly an opening that stands on its own.
+- [x] P0 · Play the second message without revealing the other detail. Keep text, slower playback, help and a way to reopen the earlier message available.
+- [x] P0 · Preserve a detail that reached the listener. Clarify unfamiliar wording. Keep the input and the listener’s reply usable with a keyboard and 200% text.
+- [x] P1 · Check where the calendar sends each person after a change of place or time. Include a fresh offline visit and an upgrade with a picnic still in progress.
+- [ ] P1 · Compare the [first and revised plans](docs/KITE.md#can-people-hear-the-change) with fluent listeners in each language. Look for a misheard change, a lost detail or an unclear model.
+- [ ] P1 · Test an unfamiliar venue with a partner. Count how often the partner could act on the first message and how often an extra question resolved a mix-up.
+- [ ] P2 · Observe whether new players can find a second visit in town and use an earlier choice to explain what happened. Compare with an independent opening before claiming a memory benefit.
+
 ## Hide and seek · 29 December
 
 - [x] P0 · Let a child point or speak and let another family member write a question. Keep both roles available without changing age or level.
 - [x] P0 · Check both languages on a phone, after a saved-audio update and in a fresh offline copy. Verify that a misunderstood clue sends Lina to the corresponding place.
 - [x] P1 · Compare location and question words on matched reports. Separate word counts from authored messages. Prepare [independent listening checks](docs/GARDEN.md).
-- [ ] P1 · Carry a changed plan across two parts of the town. Let a friend go where the player sent them, then fix a misunderstanding in the next scene.
+- [x] P1 · Carry a changed plan across two parts of the town. Let a friend go where the player sent them, then fix a misunderstanding in the next scene.
 - [ ] P1 · Run [a different search with a partner](docs/GARDEN.md#will-the-directions-work-somewhere-else). Measure first destination, repair and amount of help separately.
 - [ ] P2 · Verify the difference between an empty spot and a hidden toy with a screen reader on a physical phone.
 

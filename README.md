@@ -8,6 +8,8 @@ Read [the game concept](docs/CONCEPT.md) for a walk through the first day, the c
 
 ## Start playing
 
+- **[The missing kite](https://french-game-beryl.vercel.app/picnic/kite)** follows Lina’s picnic. Agree on a meeting with Sam. Listen for the one detail that changes and pass the whole arrangement to Lina. Try [a different errand with a partner](docs/KITE.md) later.
+
 - **[Hide and seek](https://french-game-beryl.vercel.app/garden)** takes you to the bakery garden. Ask where Mum put a toy, find it and hide another one for Lina. She goes to the place you name. You can help her try again. Point, choose a phrase or write your own short direction. Try [a different hiding place with a partner](docs/GARDEN.md).
 - **[Read a passage](https://french-game-beryl.vercel.app/sounds/read)** lets you choose a course text or paste your own in French or Spanish. Tap a word to see its letter groups and sounds. Select **Cover in the text**, then try to bring it back from memory. [Try a note about a meeting place](docs/READER.md).
 

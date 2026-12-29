@@ -128,3 +128,11 @@ Mum sees a toy. She asks if you see it too. You point. She names its location an
 Now you have a reason to ask. Mum gives you a short direction. You might find a different toy. She names what you found and where. When you succeed, take another toy and choose a hiding place. You now know something Lina needs. If you direct her under the bench while the toy is on it, she looks under it and reports back. Her next move depends on what you say next.
 
 Try hearing the exchange again with the speakers reversed. On another day, [give directions about different objects](GARDEN.md#will-the-directions-work-somewhere-else). A listener can copy a sound without understanding why the bench was empty. Keep the action, the explanation and the later attempt separate.
+
+## Who missed the first message?
+
+A [picnic decision](https://french-game-beryl.vercel.app/picnic) determines how Sam finds the player’s lost kite. If he took Léo home, he finds it in his car. If he collected two portions, he finds it on that errand. This tells the player that a character had a life between scenes. Starting at [the kite](https://french-game-beryl.vercel.app/picnic/kite) also works.
+
+The player and Sam agree on a meeting. Then the market closes, it rains or Sam’s train changes time. His message can use “the same place” or “the same time” because the player knows the original plan. Lina missed that conversation. Repeating Sam word for word would leave her short of one detail. She needs a destination and a time.
+
+After the player replies, two calendar entries and a map make a misunderstanding visible. The player can change a detail. Where the friends meet determines whether they fly the kite in the garden or show it at the market. The next question for [a partner](KITE.md) is whether the learner can still convey the plan when neither the kite nor the town is present.
