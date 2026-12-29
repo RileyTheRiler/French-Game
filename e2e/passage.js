@@ -5,7 +5,7 @@ import { phraseTokens } from '../src/pronunciation/tokenize.js';
 
 const button=(page,name)=>page.getByRole('button',{name,exact:true});
 
-export async function useReader(page,lang,{listen,press=control=>control.click(),check}={}) {
+export async function playReader(page,lang,{listen,press=control=>control.click(),check}={}) {
     const click=text=>press(button(page,text));
     const paper=page.locator('.rp-lines');
     const passage=lang==='fr'?'Où ? OU ? Où est mon ballon ?':'¿Cómo? Como. ¿Cómo está mi pelota?';

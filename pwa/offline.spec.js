@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { shareBook } from '../e2e/family';
 import { french } from '../src/learning/data/fr';
 import { spanish } from '../src/learning/data/es';
-import { useReader } from '../e2e/passage';
+import { playReader } from '../e2e/passage';
 import { playStop, dayVoices } from '../e2e/pierre';
 import { stops } from '../src/games/SentenceBuilder/scenarios';
 import { fillAlbum } from '../e2e/album';
@@ -742,7 +742,7 @@ test('read private text and play the first recorded passages on an initial offli
     await page.goto('/sounds/read');
     for (const lang of ['fr','es']) {
         await page.getByLabel('Learning language').selectOption(lang);
-        await useReader(page,lang,{listen:await recordingCheck(page,lang)});
+        await playReader(page,lang,{listen:await recordingCheck(page,lang)});
     }
     expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
     expect(await page.pageErrors()).toEqual([]);

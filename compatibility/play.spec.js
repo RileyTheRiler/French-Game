@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { shareBook } from '../e2e/family';
-import { useReader } from '../e2e/passage';
+import { playReader } from '../e2e/passage';
 import { checkAnswerSpace, enlargeText, findBird } from '../e2e/reading';
 import { firstSticker, heading, hiddenSticker, noLocation, privatePlace, reply, secondSticker } from '../e2e/stickers';
 import { direction, places } from '../src/learning/stickers/lines';
@@ -1276,7 +1276,7 @@ for (const lang of ['fr','es']) {
     test(lang+' · read, cover a repeated word and find a detail in a course passage',async({page})=>{
         await page.goto('/sounds/read');
         await page.getByLabel('Learning language').selectOption(lang);
-        await useReader(page,lang,{press,check:fits});
+        await playReader(page,lang,{press,check:fits});
         await fits(page);
         expect(await page.pageErrors()).toEqual([]);
     });

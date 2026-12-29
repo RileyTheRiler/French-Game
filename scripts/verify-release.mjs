@@ -3,7 +3,7 @@ import { appendFile, readFile } from 'node:fs/promises';
 import { comparisonPath } from '../src/learning/speechPacks.js';
 import { hearCall } from '../e2e/rehearsal.js';
 import { shareBook } from '../e2e/family.js';
-import { useReader } from '../e2e/passage.js';
+import { playReader } from '../e2e/passage.js';
 import { startDay } from '../e2e/pierre.js';
 import { helpLina } from '../e2e/album.js';
 import { readBook } from '../e2e/six-stories.js';
@@ -722,7 +722,7 @@ async function checkGame(baseURL) {
         await home.goto('/sounds/read');
         for (const lang of ['fr','es']) {
             await home.getByLabel('Learning language').selectOption(lang);
-            await useReader(home,lang,{listen:await recordingCheck(home,lang),press:control=>control.tap()});
+            await playReader(home,lang,{listen:await recordingCheck(home,lang),press:control=>control.tap()});
         }
         assert.deepEqual(errors, []);
         const checks = 'French and Spanish practice, gradual growth, caregiver reports, later word counts and recorded picture phrases, joint vocabulary marks and family requests, both roles in the picture book, bilingual reading and word recall, travel arrangements and letter comparisons, backstage passes and note repair in both languages, French dictionary lookups, two changing market orders, spelling comparisons in both languages, six different examples of x, sound walks in both languages, park moves, Lina’s picnic, both sticker pages, two-player handoffs, world travel, story choices, large-text word navigation and letter groups, ' +

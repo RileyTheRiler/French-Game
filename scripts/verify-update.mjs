@@ -6,7 +6,7 @@ import { createServer } from 'node:http';
 import { extname, join, resolve } from 'node:path';
 import { argv, env } from 'node:process';
 import { chromium, expect } from '@playwright/test';
-import { useReader } from '../e2e/passage.js';
+import { playReader } from '../e2e/passage.js';
 import { useLaterSample } from '../e2e/first-requests.js';
 import { playPartnerPage } from '../e2e/stickers.js';
 import { hearCall } from '../e2e/rehearsal.js';
@@ -252,7 +252,7 @@ async function check(context,switchSite,entry,packs) {
     await page.goto('/sounds/read');
     for (const lang of ['fr','es']) {
         await language(page,lang);
-        await useReader(page,lang,{listen:await recordingCheck(page,lang)});
+        await playReader(page,lang,{listen:await recordingCheck(page,lang)});
         assert.deepEqual(await profiles(page),saved);
     }
     console.log('Both bakery readings played offline. Word recall left the profiles unchanged.');

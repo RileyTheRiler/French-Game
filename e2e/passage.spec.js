@@ -1,5 +1,5 @@
 import {test,expect} from '@playwright/test';
-import { useReader } from './passage.js';
+import { playReader } from './passage.js';
 import { button } from './helpers.js';
 import { audit, start } from './recordedExamples.js';
 import { recordingCheck } from '../scripts/recording-check.mjs';
@@ -16,7 +16,7 @@ for (const [lang,units] of [['fr',french],['es',spanish]]) {
     test(lang+' · read a passage, inspect a word and recall exactly what the writer used',async({page})=>{
         await start(page,lang,'/sounds','.ll-lookup');
         await page.getByRole('link',{name:'Read a passage'}).click();
-        await useReader(page,lang,{listen:await recordingCheck(page,lang),check:audit});
+        await playReader(page,lang,{listen:await recordingCheck(page,lang),check:audit});
     });
 
     for(const level of ['A1','A2','B1','B2','C1','C2']) {
