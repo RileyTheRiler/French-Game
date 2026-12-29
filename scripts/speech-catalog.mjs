@@ -1,6 +1,7 @@
 // Generate a list of public course strings only. User input, private decks,
 // microphone recordings and language records do not enter the speech pack.
 import { soundedPlus, verbLink, relayLink, estLink, courseLink, beforeEt, phraseTokens, contextualEnding, liaisonSound, wordPattern } from '../src/pronunciation/tokenize.js';
+import { pictureLines } from '../src/learning/growth/picturePhrases.js';
 import { stickerLines } from '../src/learning/stickers/lines.js';
 import { picnicLines } from '../src/learning/picnic/lines.js';
 import { moveLines } from '../src/learning/growth/moves.js';
@@ -293,6 +294,10 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
         add(...coursePairs, ...frenchJoinExamples.map(([line])=>line));
         appendBatch();
     }
+    // The picture prompts reuse existing clips. Keep them in the catalog
+    // even if the activity that introduced one of these lines changes.
+    add(...pictureLines(lang));
+    appendBatch();
     const list = [...unique.values()];
     if (lang==='fr') {
         const links = [];

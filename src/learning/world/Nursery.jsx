@@ -6,6 +6,8 @@ import { Line, Listen } from '../Elements';
 import { characterAt } from '../growth/steps';
 import { Character } from './Avatar';
 import { Prop } from './Props';
+import PicturePhrase from '../growth/PicturePhrase';
+import { stopExample } from '../courseAudio';
 import Room from './Room';
 
 function round(first, profile) {
@@ -48,6 +50,7 @@ export default function Nursery({ goOut }) {
     }
 
     function another() {
+        stopExample();
         setPicked(null);
         setRound(round(course.first, profile));
         setGrew(false);
@@ -109,5 +112,6 @@ export default function Nursery({ goOut }) {
             </>}
             {profile.highest > 0 && !picked && <button className="ll-link" type="button" onClick={goOut}><KeyRound size={16}/> Go outside</button>}
         </div>
+        {picked && <PicturePhrase object={target.object}/>}
     </section>;
 }

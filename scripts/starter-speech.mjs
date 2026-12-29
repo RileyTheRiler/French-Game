@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { pictureLines } from '../src/learning/growth/picturePhrases.js';
 import { stickerLines } from '../src/learning/stickers/lines.js';
 import { phraseTokens } from '../src/pronunciation/tokenize.js';
 import { slicePath } from '../src/learning/speechPacks.js';
@@ -14,7 +15,7 @@ export function starterSpeech() {
                 const index = JSON.parse(readFileSync(new URL(`../src/learning/data/${lang}-speech.json`,import.meta.url),'utf8'));
                 const packs = new Map();
                 const keys = new Set();
-                for (const line of stickerLines(lang)) {
+                for (const line of [...stickerLines(lang),...pictureLines(lang)]) {
                     const key = line.toLowerCase();
                     keys.add(key);
                     for (const {word,next} of phraseTokens(key)) {

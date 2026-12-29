@@ -1,0 +1,15 @@
+.picture-phrase { border-top:1px solid #c6ddce; color:var(--ll-ink); overflow-wrap:anywhere }
+.ll-room>.picture-phrase { padding:4px clamp(14px,3vw,21px); background:#f0f7ee }
+.kite-reports>.picture-phrase { margin:9px 0; border-bottom:1px solid #c6ddce }
+.picture-phrase>.ll-link { font-size:.95rem; min-height:46px; text-align:left; justify-content:flex-start }
+.picture-phrase>.ll-link svg { flex:none }
+.picture-phrase>.ll-link[aria-expanded=true] svg:last-child { transform:rotate(180deg) }
+.picture-phrase>div { padding:3px 0 15px }
+.picture-phrase p { font-size:.95rem; font-weight:570; line-height:1.55; color:#40594d; margin:4px 0 }
+.picture-phrase .phrase-cue { margin:0; font-size:1.06rem; font-weight:780; color:var(--ll-ink) }
+.picture-phrase .ll-btn { max-width:100%; padding:10px 12px; margin-top:9px; min-height:44px; line-height:1.35 }
+.phrase-model { margin-top:14px; border-left:4px solid #e9ad54; padding-left:12px }
+.phrase-text { font-family:var(--ll-serif,Georgia,serif); font-size:1.32rem; font-weight:720; line-height:1.6 }
+.phrase-model .ll-row { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:9px }
+.phrase-model .ll-play { max-width:100% }
+.phrase-model .ll-btn { margin-top:5px }
