@@ -15,6 +15,7 @@ import { growthLines } from '../src/learning/growth/content.js';
 import { riverStops } from '../src/learning/data/spanishVowels.js';
 import { spellingLines } from '../src/learning/spelling/notes.js';
 import { relayLines } from '../src/learning/relay/content.js';
+import { handoffLines } from '../src/learning/return/lines.js';
 import { gardenLines } from '../src/learning/garden/lines.js';
 import { familyLines } from '../src/learning/data/family.js';
 import { pierreLines, pierreModels } from '../src/games/SentenceBuilder/scenarios.js';
@@ -345,6 +346,12 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     add(...familyLines(lang));
     appendBatch();
     add(...gardenLines(lang));
+    appendBatch();
+    if (lang==='fr') {
+        add(...endings,...compoundNumbers,...plusLinks,...verbLinks,...relayLinks,...estLinks,...coursePairs);
+        appendBatch();
+    }
+    add(...handoffLines(lang));
     appendBatch();
     if (lang==='fr') {
         add(...endings,...compoundNumbers,...plusLinks,...verbLinks,...relayLinks,...estLinks,...coursePairs);

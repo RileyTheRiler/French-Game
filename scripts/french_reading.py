@@ -103,6 +103,20 @@ FR_SINGLE = {
 # examples. Limit these readings to their actual context. The same sound
 # sequences can represent required links in other phrases.
 GRAMMAR_READINGS = {
+    # The kite pickup. Keep the final /s/ of passes, omit extra /z/
+    # after these verbs and the noun rendez-vous, and retain the links
+    # in deux adresses and deux horaires.
+    # Give the place vowel and the end of train enough time in this
+    # voice to keep the boundary clear.
+    "mon train arrive plus tôt. à quatre heures, au même endroit.": [("tʁˈɛ̃ aʁˈiv", "tʁˈɛ̃ː aʁˈiv")],
+    "mon train arrive plus tard. à cinq heures, au même endroit.": [("tʁˈɛ̃ aʁˈiv", "tʁˈɛ̃ː aʁˈiv")],
+    "je te le rapporte. on se retrouve où et à quelle heure ?": [("ʁətʁˈuv u e", "ʁətʁˈuv ˈu e")],
+    "tu passes où ?": [("pˈasz ˈu", "pˈas ˈu")],
+    "on a deux adresses différentes. je vais où ?": [("vˈɛz ˈu", "vˈɛ ˈu")],
+    "il pleut ! rendez-vous au marché, à la même heure.": [("ʁɑ̃dˈevuz o", "ʁɑ̃dˈevu ˈo")],
+    "le marché ferme. rendez-vous à la boulangerie, à la même heure.": [("ʁɑ̃dˈevuz a", "ʁɑ̃dˈevu a")],
+    "j’ai ramené léo. ton cerf-volant rouge était dans ma voiture !": [("ʁamnˈe", "ʁamənˈe")],
+    "ramené": [("ʁamnˈe", "ʁamənˈe")],
     # Pierre's conversations. Keep the n in on avait, the z in nous
     # attendent, dix heures and trois euros, and the ordinary verb stem
     # consonants. Avoid reading inflections as extra consonants.

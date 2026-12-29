@@ -9,6 +9,20 @@ def render(text, source):
 
 
 class FrenchReading(unittest.TestCase):
+    def test_kite_pickup_keeps_deux_linked_but_drops_the_extra_z_in_questions(self):
+        self.assertEqual(render("Tu passes où ?", "ty pˈasz ˈu?"), "ty pˈas ˈu?")
+        text = "On a deux adresses différentes. Je vais où ?"
+        self.assertEqual(render(text, "dˈøz adʁˈɛs difeʁˈɑ̃t. ʒə- vˈɛz ˈu?"),
+                         "dˈøz adʁˈɛs difeʁˈɑ̃t. ʒə- vˈɛ ˈu?")
+        self.assertEqual(render("Deux horaires", "dˈøz oʁˈɛʁ"), "dˈøz oʁˈɛʁ")
+        for text, start, target in (
+            ("Il pleut ! Rendez-vous au marché, à la même heure.", "o", "ˈo"),
+            ("Le marché ferme. Rendez-vous à la boulangerie, à la même heure.", "a", "a")
+        ):
+            self.assertEqual(render(text, "ʁɑ̃dˈevuz " + start), "ʁɑ̃dˈevu " + target)
+        text = "Mon train arrive plus tôt. À quatre heures, au même endroit."
+        self.assertEqual(render(text, "tʁˈɛ̃ aʁˈiv"), "tʁˈɛ̃ː aʁˈiv")
+
     def test_the_last_s_in_nounours_is_already_spoken_before_est(self):
         for place in ("sur le banc", "sous le banc", "derrière l’arbre"):
             with self.subTest(place=place):
