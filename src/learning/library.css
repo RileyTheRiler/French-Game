@@ -24,6 +24,10 @@
 .ll-mode:hover { box-shadow:0 4px 11px #183e391c; border-color:var(--ll-teal) }
 .ll-mode strong { font-size:1.05rem; letter-spacing:-.015em }
 .ll-mode p,.ll-examples .ipa { color:var(--ll-muted); font-size:.88rem; line-height:1.55; margin-top:3px }
+.ll-sticker-mode { position:relative; isolation:isolate }
+.ll-sticker-solo { display:block }
+.ll-sticker-solo::after { content:""; position:absolute; inset:0; border-radius:19px }
+.ll-sticker-mode .ll-link { position:relative; min-height:44px; gap:6px; font-size:.91rem; margin-bottom:-8px }
 .ll-mode-icon { display:grid; place-items:center; height:46px; flex:0 0 46px; border-radius:15px }
 .ll-colour-0 { background:#d7f0e7; color:#13765e }
 .ll-colour-1 { background:#ffebc2; color:#93530e }

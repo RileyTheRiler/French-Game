@@ -12,10 +12,11 @@ for(const lang of ['fr','es']) {
     test(lang+' · a pair can check a guess, give another clue and finish all four pages',async({page})=>{
         test.setTimeout(85_000);
         await page.setViewportSize(lang==='fr'?{width:1180,height:810}:{width:320,height:640});
-        await start(page,lang,'/stickers','.sb-book');
+        if(lang==='fr') await start(page,lang,'/stickers','.sb-book');
+        else await start(page,lang,'/practice','.ll-library');
         const saved=()=>Promise.all(['fr','es'].map(l=>getProfile(page,l)));
         const before=await saved();
-        await page.getByRole('link',{name:'Play together on one device'}).click();
+        await page.getByRole('link',{name:lang==='fr'?'Play together on one device':'Play together',exact:true}).click();
         const h=page.locator('#pt-heading');
         const area=page.locator('.pt-book .sb-turn');
         const press=name=>button(area,name).press('Enter');

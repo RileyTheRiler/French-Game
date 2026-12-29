@@ -3,7 +3,7 @@ import { People } from './town/People';
 import { StoryInvite } from './story/PaperBird';
 import { Link } from 'react-router-dom';
 import { BriefcaseBusiness, ArrowUpRight, AudioLines, Clapperboard, Blocks, BookOpenText, Bookmark, BookMarked, Boxes, ChevronRight, Clock3,
-    Gamepad2, GitBranch, Headphones, LetterText, ListChecks, Mails, MessagesSquare, MessageCircleMore, Mic, PenLine, ScanText, SpellCheck, Sticker, TimerReset } from 'lucide-react';
+    Gamepad2, GitBranch, Headphones, LetterText, ListChecks, Mails, MessagesSquare, MessageCircleMore, Mic, PenLine, ScanText, SpellCheck, Sticker, TimerReset, Users } from 'lucide-react';
 import { useLearner } from './useLearner';
 import { modes, stages, dueItems, needsWork } from './model';
 import { LevelSelector } from './Elements';
@@ -46,10 +46,15 @@ export default function Practice() {
                     <div><strong>{title}</strong><p>{copy}</p></div>
                 </Link>;
             })}
-            <Link to="/stickers" className="ll-mode">
+            <div className="ll-mode ll-sticker-mode">
                 <div className="ll-mode-icon ll-colour-1"><Sticker/></div>
-                <div><strong>Lina’s sticker book</strong><p>Describe a hiding spot, then find one in a new picture.</p></div>
-            </Link>
+                <div>
+                    <Link to="/stickers" className="ll-sticker-solo">
+                        <strong>Lina’s sticker book</strong><p>Describe a hiding spot and find one.</p>
+                    </Link>
+                    <Link to="/stickers/together" className="ll-link"><Users size={17}/> Play together</Link>
+                </div>
+            </div>
             <Link to="/messages" className="ll-mode">
                 <div className="ll-mode-icon ll-colour-2"><Mails/></div>
                 <div><strong>Festival messages</strong><p>Use a familiar phrase in a new situation.</p></div>
