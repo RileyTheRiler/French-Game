@@ -45,6 +45,7 @@ export const hasActiveExample = () => Boolean(active);
 function releaseClip(take) {
     if (take.audio) {
         take.audio.onended = null;
+        take.audio.onloadedmetadata = null;
         take.audio.pause();
         take.audio.removeAttribute('src');
         take.audio = null;
@@ -109,7 +110,18 @@ export async function playExample(text, lang, { rate=0.92, offlineOnly=false, se
             take.audio = new Audio(take.url);
         }
         const player = take.audio;
-        player.playbackRate = Math.max(.5,Math.min(1.5,rate/.92));
+        const speed = Math.max(.5,Math.min(1.5,rate/.92));
+        // Setting a non-default rate while WebKit is still opening an
+        // MP3 can stall the media pipeline before it reports metadata.
+        if (speed!==1 && player.readyState===0) {
+            player.onloadedmetadata = () => {
+                if (active!==take) return;
+                player.onloadedmetadata = null;
+                player.playbackRate = speed;
+            };
+        } else {
+            player.playbackRate = speed;
+        }
         player.preservesPitch = true;
         player.onended = end;
         await player.play();

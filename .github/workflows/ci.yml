@@ -27,9 +27,4 @@ jobs:
         run: |
           npm run build
           ./node_modules/.bin/playwright install --with-deps webkit
-          sudo apt-get install -y --no-install-recommends pulseaudio pulseaudio-utils
-          pulseaudio --start --exit-idle-time=-1
-          pactl load-module module-null-sink sink_name=lingolift
-          pactl set-default-sink lingolift
-          pactl get-default-sink
-          npm run test:compat -- --project="WebKit phone" --grep="sticker phrases|follow two French|Spanish syllable" --repeat-each=5 --retries=0 --reporter=list,github
+          npm run test:compat -- --project="WebKit phone" --grep="sticker phrases|two voices, inspect|follow two French" --repeat-each=5 --retries=0 --reporter=list,github
