@@ -9,6 +9,26 @@ def render(text, source):
 
 
 class FrenchReading(unittest.TestCase):
+    def test_readers_use_the_links_shown_on_the_page(self):
+        self.assertEqual(render("Tu me manques aussi.", "ty mə- mˈɑ̃kz osˈi."), "ty mə- mˈɑ̃k osˈi.")
+        self.assertEqual(render("Le voyage dure trois heures.", "tʁwˈaz ˈœʁ."), "tʁwˈaz ˈœʁ.")
+        self.assertEqual(render("Triste mais heureux", "tʁˈist mɛz øʁˈø"), "tʁˈist mɛ øʁˈø")
+
+    def test_full_passages_keep_their_own_readings(self):
+        market = ("Aujourd'hui, c'est samedi. Je vais au marché. J'achète des pommes rouges. "
+                  "J'achète aussi du fromage. Le fromage coûte cinq euros. Merci, au revoir !")
+        trip = ("Je suis à la gare. Le train arrive bientôt. J'ai mon billet et ma valise. "
+                "Le voyage dure deux heures. Je regarde par la fenêtre. Les champs sont verts et beaux.")
+        cat = ("Minou est un chat très curieux. Il voit un papillon dans le jardin. Le papillon est bleu. "
+               "Minou court après lui, mais il s'envole.")
+        feelings = "Je suis triste parce que tu me manques. Mais je suis aussi heureux."
+        letter = "Chère Marie,\n" + feelings + " Nous sommes amis pour la vie. J'espère te voir bientôt.\nTon ami, Pierre"
+        self.assertEqual(render(cat, "mɛz il"), "mɛ il")
+        self.assertEqual(render(market, "vˈɛz o"), "vˈɛ o")
+        self.assertEqual(render(trip, "syˌiz a dˈøz ˈœʁ"), "syˌi a dˈøz ˈœʁ")
+        self.assertEqual(render(feelings, "syˌiz osˌiʲ"), "syˌi osˌiʲ")
+        self.assertEqual(render(letter, "sɔmz amˈi tɔ̃n amˈi"), "sɔm amˈi tɔ̃n amˈi")
+
     def test_travel_guest_can_ask_first_or_last(self):
         for text in [
             "J’ai déjà mon VTT. Tu peux me réserver un billet de TGV ?",

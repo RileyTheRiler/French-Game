@@ -15,6 +15,7 @@ import { growthLines } from '../src/learning/growth/content.js';
 import { riverStops } from '../src/learning/data/spanishVowels.js';
 import { spellingLines } from '../src/learning/spelling/notes.js';
 import { relayLines } from '../src/learning/relay/content.js';
+import { storyLines } from '../src/data/stories.js';
 import { writingSpeech } from '../src/data/writingSpeech.js';
 import { usageSpeech } from '../src/learning/usage/collections.js';
 import { workplaceLines } from '../src/learning/work/content.js';
@@ -327,6 +328,10 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     appendBatch(soundExamples[lang]);
     add(...travelLines(lang));
     appendBatch();
+    if (lang==='fr') {
+        add(...storyLines());
+        appendBatch();
+    }
     const list = [...unique.values()];
     if (lang==='fr') {
         const links = [];

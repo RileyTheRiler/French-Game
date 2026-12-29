@@ -103,6 +103,20 @@ FR_SINGLE = {
 # examples. Limit these readings to their actual context. The same sound
 # sequences can represent required links in other phrases.
 GRAMMAR_READINGS = {
+    # Luc's short stories use conversational readings. Omit optional links
+    # consistently in the passage and excerpt. The z after manques is spurious.
+    "tu me manques aussi.": [("mˈɑ̃kz os", "mˈɑ̃k os")],
+    "triste mais heureux": [("mɛz øʁ", "mɛ øʁ")],
+    "je suis triste parce que tu me manques. mais je suis aussi heureux.": [("syˌiz os", "syˌi os")],
+    ("chère marie,\nje suis triste parce que tu me manques. mais je suis aussi heureux. "
+     "nous sommes amis pour la vie. j'espère te voir bientôt.\nton ami, pierre"): [
+        ("syˌiz os", "syˌi os"), ("sɔmz am", "sɔm am")],
+    ("aujourd'hui, c'est samedi. je vais au marché. j'achète des pommes rouges. "
+     "j'achète aussi du fromage. le fromage coûte cinq euros. merci, au revoir !"): [("vˈɛz o", "vˈɛ o")],
+    ("je suis à la gare. le train arrive bientôt. j'ai mon billet et ma valise. "
+     "le voyage dure deux heures. je regarde par la fenêtre. les champs sont verts et beaux."): [("syˌiz a", "syˌi a")],
+    ("minou est un chat très curieux. il voit un papillon dans le jardin. le papillon est bleu. "
+     "minou court après lui, mais il s'envole."): [("mɛz il", "mɛ il")],
     # Give the stop after saute enough time to be audible in this voice.
     "je saute parce qu’il y a de l’eau.": [("sˈot paʁs", "sˈot ppaʁs")],
     "je vais écrire un message avec le nom du téléphone utilisé.": [("vˈɛz ekʁ", "vˈɛ ekʁ")],

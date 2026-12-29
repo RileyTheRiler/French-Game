@@ -212,7 +212,7 @@ function compoundForm(word, before, after, base) {
     if (word === 'saint' && after === 'émilion') return 'sɛ̃t';
     if (word === 'sous' && after === 'entendu') return 'suz';
     if (word === 'puis' && after === 'je') return 'pɥi';
-    if (word === 'je' && ['puis','dois'].includes(before)) return 'ʒ';
+    if (word === 'je' && ['puis','dois','vois'].includes(before)) return 'ʒ';
     if (word === 'ce' && ['est','fût'].includes(before)) return 's';
     if (word === 'chef' && after === 'd') return 'ʃɛ';
     if (word === 'vingt' && before !== 'quatre' && /^(?:et|deux|trois|quatre|cinq|six|sept|huit|neuf)$/.test(after)) return 'vɛ̃t';

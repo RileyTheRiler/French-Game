@@ -5,8 +5,9 @@ import { wordPattern } from '../pronunciation/tokenize.js';
 export function passageText(content) {
     let open = false;
     return content
-        .map((entry) => entry.word)
+        .map((entry) => entry.word + (entry.paragraph ? '\n' : ''))
         .join(' ')
+        .replace(/\n /g, '\n')
         .replace(/ +([.,])/g, '$1')
         .replace(/"/g, () => {
             open = !open;
