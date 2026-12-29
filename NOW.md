@@ -4,6 +4,8 @@
 
 Using larger text? In [Practice](https://french-game-beryl.vercel.app/practice), look for all six level buttons. The four main destinations can move to two rows at the bottom of a narrow screen. In [Word recall](https://french-game-beryl.vercel.app/practice/recall), put the cursor inside a word and tap an accent key. **Check** moves below the answer when space is tight.
 
+Try a spelling correction with the text enlarged. Open [Which fountain?](https://french-game-beryl.vercel.app/spelling/meeting) in French. Try *Ou*, then revise it to *où* using the accent key. In Spanish, open [Asking questions](https://french-game-beryl.vercel.app/lessons?topic=questions) and try *Dónde* in the first gap. On a narrow screen **Check** should fit just below the answer.
+
 In [The Paper Bird](https://french-game-beryl.vercel.app/story/A1), tap *un* in *un oiseau*. Choose **Next**. Compare **oi** (two sounds) with **eau** (one sound). Tap **eau** and listen for it in *bateau*. In Spanish, find *un pájaro* and tap the **j**. Listen to *trabajo* and *gente*. The **g** of *gente* has the same sound in the model. To go back one word, use **Previous** or the left arrow key.
 
 Try a short exchange at [the pharmacy](https://french-game-beryl.vercel.app/meet/pharmacy) or [the market](https://french-game-beryl.vercel.app/meet/market_bag). **Listen** plays one possible reply. To say it to the other person, select the reply itself. On a small screen with larger text, the listening control can sit below the line it plays.
