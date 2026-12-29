@@ -2,6 +2,8 @@
 
 [Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
 
+Already playing an earlier version? Open it online to download the update. Finish your turn and close all LingoLift tabs and app windows. Reopen the game to use the new version. Keep your site data to retain progress and audio.
+
 Using larger text? In [Practice](https://french-game-beryl.vercel.app/practice), look for all six level buttons. The four main destinations can move to two rows at the bottom of a narrow screen. In [Word recall](https://french-game-beryl.vercel.app/practice/recall), put the cursor inside a word and tap an accent key. **Check** moves below the answer when space is tight.
 
 Try a spelling correction with the text enlarged. Open [Which fountain?](https://french-game-beryl.vercel.app/spelling/meeting) in French. Try *Ou*, then revise it to *où* using the accent key. In Spanish, open [Asking questions](https://french-game-beryl.vercel.app/lessons?topic=questions) and try *Dónde* in the first gap. On a narrow screen **Check** should fit just below the answer.

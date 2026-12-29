@@ -1,5 +1,12 @@
 # Prioritized backlog
 
+## Keeping an activity open during updates · 29 December
+
+- [x] P1 · Reproduce a blank Practice page in a second tab during an update. Download the new version while the old one can still open its activities.
+- [x] P1 · Test what happens to unsent text and both profiles, including a first launch of the new game with no network.
+- [x] P1 · Keep a route back to the world and a reload control available when a lesson file cannot load. Cover the bilingual game and the original French collection.
+- [ ] P2 · Test how a standalone installation and a browser tab share an update on a physical phone. Check background suspension, reopening after a long gap and the effect of any additional windows.
+
 ## Reading on a small screen · 29 December
 
 - [x] P1 · Keep language selection, the main menu and every practice level reachable with large or widely spaced text.

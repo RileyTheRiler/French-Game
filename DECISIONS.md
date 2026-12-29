@@ -453,3 +453,15 @@ Use the same first page of *The Paper Bird* in local browser tests and the publi
 ### Stacked answers at higher text sizes
 
 The shared answer form wraps when the field and button would compete for space. Two activities also stack the controls on narrow screens. Once the controls are in a column, allow that column to grow vertically and turn off wrapping. Otherwise, a browser can move the button into a new column outside the screen. Verify the position before tapping. A mobile browser can pan to a control during a tap.
+
+## 2026-12-29 · Keep the same version through an open turn
+
+An automatic takeover can catch a second tab between opening the old page and registering for the new worker’s events. That document still points at the old lesson files. Once activation removes the old cache, opening Practice can leave the page blank. A successful installation and one refreshed tab do not rule this out.
+
+Use the normal service worker life cycle. Download the replacement in the background and leave it waiting until the last controlled client closes. Avoid calling `skipWaiting`, refreshing a player’s page or copying a second set of resources into a permanent cache. Explain the short delay in Progress. A long-lived window can defer updates. Closing the window discards unsent text as usual. The game does not store that draft.
+
+Check two separate things in the [installed update test](scripts/verify-update.mjs). An older tab can finish a turn and a second one can open more activities with the network off. After both close, the very first offline launch uses the new entry file. Retain the profile, recording and pack checks across that boundary.
+
+### A recovery path for unavailable activities
+
+A page can be open across a deployment even in a browser where the offline worker is blocked. If the page requests a lesson file that is now missing, React can lose the whole screen. Give each activity its own error boundary. Leave the main navigation and learner state mounted. The older French collection has a separate shell and its own fallback. Offer a way home using the current document and an explicit reload of the failing address. The reload is useful after a connection returns because React remembers a failed import in the old document. Avoid a reload loop.
