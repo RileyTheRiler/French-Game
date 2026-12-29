@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { enlargeText } from '../e2e/reading';
+import { enlargeText, findBird } from '../e2e/reading';
 import { firstSticker, heading, hiddenSticker, noLocation, privatePlace, reply, secondSticker } from '../e2e/stickers';
 import { direction, places } from '../src/learning/stickers/lines';
 import { seedMix } from '../e2e/mix';
@@ -860,31 +860,32 @@ test('large text shows the word and its sounds after moving through a scrolled p
     await page.setViewportSize({width:320,height:670});
     await page.goto('/story/A1');
     await enlargeText(page);
-    const panel=page.locator('.sound-popover');
-    const heading=panel.locator('.sound-heading strong');
-    const first=page.locator('.ll-passage [data-pronounce]').first();
-    for (const lang of ['fr','es']) {
+    for (const lang of ['fr','es']) await findBird(page,lang,press);
+});
+
+test('large text keeps the choice and the listening control together in a conversation',async({page})=>{
+    await page.setViewportSize({width:320,height:720});
+    for (const [lang,id] of [['fr','directions'],['fr','pharmacy'],['es','market_bag']]) {
+        await page.goto('/meet/'+id);
         await page.getByLabel('Learning language').selectOption(lang);
-        await expect(first).toHaveAttribute('lang',lang);
-        const words=page.locator('.ll-passage [data-pronounce]');
-        const spelling=await words.evaluateAll(nodes=>nodes.slice(0,2).map(node=>node.dataset.pronounce));
-        await press(first);
-        await expect(heading).toHaveText(spelling[0]);
-        for (const [name,index] of [['Next word',1],['Previous word',0]]) {
-            const move=button(panel,name);
-            await move.scrollIntoViewIfNeeded();
-            const {offset,extra}=await panel.evaluate(el=>({offset:el.scrollTop,extra:el.scrollWidth-el.clientWidth}));
-            expect(offset).toBeGreaterThan(0);
-            expect(extra).toBeLessThanOrEqual(1);
-            await press(move);
-            await expect(heading).toHaveText(spelling[index]);
-            await expect.poll(()=>panel.evaluate(el=>[el.scrollLeft,el.scrollTop])).toEqual([0,0]);
-            const tile=panel.locator('.pair').first();
-            await press(tile);
-            await expect(tile).toHaveAttribute('aria-pressed','true');
-            await expect(tile.locator('.ipa')).toBeVisible();
-        }
-        await press(button(panel,'Close pronunciation'));
-        await expect(panel).toBeHidden();
+        await enlargeText(page);
+        const replies=page.locator('.town-choices');
+        await expect(replies).toBeVisible();
+        const choices=replies.locator('.town-choice');
+        await expect(choices).toHaveCount(2);
+        const outside=await replies.evaluate(group=>{
+            const r=group.getBoundingClientRect();
+            return [...group.querySelectorAll('button')].filter(node=>{
+                const box=node.getBoundingClientRect();
+                return box.left<r.left-1 || box.right>r.right+1 || node.scrollWidth>node.clientWidth+1;
+            }).map(node=>node.textContent);
+        });
+        expect(outside).toEqual([]);
+        const response=await choices.first().textContent();
+        await press(button(replies,'Listen to reply 1'));
+        await expect(choices.first()).toHaveText(response);
+        await press(choices.first());
+        await expect(page.locator('.town-previous')).toContainText(response);
+        await fits(page);
     }
 });

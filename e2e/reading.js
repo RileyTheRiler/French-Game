@@ -1,3 +1,5 @@
+import { expect } from '@playwright/test';
+
 // Stress both text resizing and the reader's spacing overrides. Keep the
 // SVG artwork intact, like a text-only browser preference would.
 export async function enlargeText(page) {
@@ -12,4 +14,37 @@ export async function enlargeText(page) {
         body p { margin-bottom:2em !important }
     `});
     await page.evaluate(()=>document.fonts.ready);
+}
+
+// The same exchange on the first page of The Paper Bird also exercises the
+// deployed build. There the optional listener checks the exact audio bytes.
+export async function findBird(page,lang,press,listen) {
+    const [name,letters,sound]=lang==='fr'?['oiseau','eau','/o/']:['pájaro','j','/x/'];
+    const panel=page.locator('.sound-popover');
+    const heading=panel.locator('.sound-heading strong');
+    const button=name=>panel.getByRole('button',{name,exact:true});
+    await page.getByLabel('Learning language').selectOption(lang);
+    const article=page.locator('.ll-passage [data-pronounce="un"]').first();
+    await expect(article).toHaveAttribute('lang',lang);
+    await press(article);
+    await expect(heading).toHaveText('un');
+    for (const [label,word] of [['Next word',name],['Previous word','un']]) {
+        const move=button(label);
+        await move.scrollIntoViewIfNeeded();
+        const {offset,extra}=await panel.evaluate(el=>({offset:el.scrollTop,extra:el.scrollWidth-el.clientWidth}));
+        expect(offset).toBeGreaterThan(0);
+        expect(extra).toBeLessThanOrEqual(1);
+        await press(move);
+        await expect(heading).toHaveText(word);
+        await expect.poll(()=>panel.evaluate(el=>[el.scrollLeft,el.scrollTop])).toEqual([0,0]);
+        if (word===name) {
+            const tile=panel.locator('.pair').filter({has:page.getByText(letters,{exact:true})});
+            await press(tile);
+            await expect(tile).toHaveAttribute('aria-pressed','true');
+            await expect(tile.locator('.ipa')).toHaveText(sound);
+            if (listen) await listen(panel,name);
+        }
+    }
+    await press(button('Close pronunciation'));
+    await expect(panel).toBeHidden();
 }
