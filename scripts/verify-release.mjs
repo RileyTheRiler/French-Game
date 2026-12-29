@@ -6,6 +6,7 @@ import { shareBook } from '../e2e/family.js';
 import { previewGrowth } from '../e2e/preview-growth.js';
 import { predict } from '../e2e/prediction.js';
 import { changeLine } from '../e2e/syntax.js';
+import { sayChange } from '../e2e/corrections.js';
 import { exchange } from '../e2e/exchange.js';
 import { returnKite } from '../e2e/return-kite.js';
 import { findToy } from '../e2e/garden.js';
@@ -374,10 +375,11 @@ async function tryPicnic(page) {
     await chat.getByRole('button',{name:'Read Sam’s message'}).waitFor();
     await page.reload();
     await chat.getByRole('button',{name:'Read Sam’s message'}).click();
-    await say('En el mercado, no en la biblioteca.','Send to Sam');
+    await say('A las cinco, no en la biblioteca, sino en el mercado.','Send to Sam');
     await page.locator('.pc-grid[data-phase="done"]').waitFor();
     const final=await recordingCheck(page,'es');
     await final(chat.locator('.pc-speech').first(),'¡Gracias! Leo ya llegó a casa.');
+    await sayChange(page,'es',{target:{place:'market',time:'five'},original:{place:'library',time:'five'},change:'place'},{listen:final});
     await page.getByLabel('Learning language').selectOption('fr');
     await page.locator('.pc-grid[data-phase="ask"]').waitFor();
     await page.getByLabel('Learning language').selectOption('es');
@@ -741,17 +743,17 @@ async function checkGame(baseURL) {
         await home.goto('/picnic/kite');
         for (const lang of ['fr','es']) {
             await home.getByLabel('Learning language').selectOption(lang);
-            await returnKite(home,lang,{listen:await recordingCheck(home,lang),press:control=>control.tap()});
+            await returnKite(home,lang,{full:true,listen:await recordingCheck(home,lang),press:control=>control.tap()});
         }
         await home.goto('/book-exchange');
         for (const lang of ['fr','es']) {
             await home.getByLabel('Learning language').selectOption(lang);
-            await exchange(home,lang,{pair:lang==='fr',listen:await recordingCheck(home,lang),press:control=>control.tap()});
+            await exchange(home,lang,{full:true,pair:lang==='fr',listen:await recordingCheck(home,lang),press:control=>control.tap()});
         }
         await home.goto('/lab/sentence-blueprint');
         await changeLine(home,1,{press:b=>b.tap(),listen:await recordingCheck(home,'fr')});
         assert.deepEqual(errors, []);
-        const checks = 'French and Spanish practice, spelling predictions and contrasts, French sentence trees, solo and paired book collections, a preview of the story ages, the missing kite and revised meeting, hidden toys and repaired directions, gradual growth, caregiver reports, later word counts and recorded picture phrases, joint vocabulary marks and family requests, both roles in the picture book, bilingual reading and word recall, travel arrangements and letter comparisons, backstage passes and note repair in both languages, French dictionary lookups, two changing market orders, spelling comparisons in both languages, six different examples of x, sound walks in both languages, park moves, Lina’s picnic, both sticker pages, two-player handoffs, world travel, story choices, large-text word navigation and letter groups, ' +
+        const checks = 'French and Spanish practice, spelling predictions and contrasts, French sentence trees, solo and paired book collections, both orders of the meeting corrections with word audio, a preview of the story ages, the missing kite and revised meeting, hidden toys and repaired directions, gradual growth, caregiver reports, later word counts and recorded picture phrases, joint vocabulary marks and family requests, both roles in the picture book, bilingual reading and word recall, travel arrangements and letter comparisons, backstage passes and note repair in both languages, French dictionary lookups, two changing market orders, spelling comparisons in both languages, six different examples of x, sound walks in both languages, park moves, Lina’s picnic, both sticker pages, two-player handoffs, world travel, story choices, large-text word navigation and letter groups, ' +
             'audio including exact recordings for French glides, liaison, verb endings, Spanish vowels, final y and both n letters in pingüino, the picnic, accepted vocabulary variants and story wordings, draft revision, messages, relay, ' +
             'grammar, workplace tasks, practice by activity, progress, the evidence guide, Luc’s library, Lina’s photo album, two French voices in A day with Pierre and the original French collection';
         console.log('Verified '+checks+' on '+baseURL);

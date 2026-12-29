@@ -1,6 +1,9 @@
 import { test, expect } from '@playwright/test';
 import { button, getProfile } from './helpers';
 import { start, hear, audit } from './recordedExamples';
+import { recordingCheck } from '../scripts/recording-check.mjs';
+import { sayChange } from './corrections';
+import { enlargeText } from './reading';
 import { initialProfile } from '../src/learning/model';
 import { lines } from '../src/learning/picnic/lines';
 import { slots } from '../src/learning/picnic/plans';
@@ -95,6 +98,13 @@ for (const lang of ['fr','es']) {
                 await hear(page,page.locator('.pc-recall .pc-speech'));
                 expect(await getProfile(page,lang)).toEqual({...initialProfile(),picnic:{place,settled:true}});
                 if(place==='library') await audit(page);
+                const change=slots[place].needed;
+                const target={place,time};
+                const original={...target,[change]:place==='library'?'five':'library'};
+                await sayChange(page,lang,{target,original,change},{
+                    press:b=>b.press('Enter'),listen:await recordingCheck(page,lang),check:audit
+                });
+                expect(await getProfile(page,lang)).toEqual({...initialProfile(),picnic:{place,settled:true}});
                 await button(page,'Try the other plan').click();
                 await phase(page,'ask');
                 expect(await page.evaluate(()=>JSON.stringify(localStorage))).not.toContain('private draft');
@@ -198,6 +208,37 @@ test.describe('Correcting a detail in the picnic',()=>{
             await phase(page,'done');
             expect(await getProfile(page,lang)).toEqual({...initialProfile(),picnic:{place,settled:true}});
             expect(await page.evaluate(()=>JSON.stringify(localStorage))).not.toContain(correction);
+        });
+    }
+});
+
+test.describe('Giving the whole revised plan',()=>{
+    test.use({viewport:{width:320,height:665},reducedMotion:'reduce',hasTouch:true});
+    for(const lang of ['fr','es']){
+        test(lang+' · correct Sam in one message and recall both orders at 200% text',async({page})=>{
+            test.setTimeout(60_000);
+            const fr=lang==='fr';
+            const place=fr?'market':'library';
+            await start(page,lang,'/picnic','.pc-chat');
+            await option(page,lines[lang].guests[0]).tap();
+            await button(page,'Write to Lina').tap();
+            await send(page,fr?'Au marché à cinq heures, pas à la bibliothèque.':
+                'En la biblioteca, no a las cinco, sino a las cuatro.');
+            await phase(page,'confirm');
+            await option(page,lines[lang].yes[0]).tap();
+            await button(page,'Read Sam’s message').tap();
+            await send(page,fr?'Au marché à cinq heures, pas au marché.':
+                'En la biblioteca a las cuatro, no a las cuatro.');
+            await phase(page,'repair');
+            await send(page,fr?'À cinq heures, pas à la bibliothèque mais au marché.':
+                'En la biblioteca a las cuatro, no a las cinco.');
+            await phase(page,'done');
+            const target={place,time:slots[place].time};
+            const change=slots[place].needed;
+            const original={...target,[change]:fr?'library':'five'};
+            await enlargeText(page);
+            await sayChange(page,lang,{target,original,change},{press:b=>b.tap(),check:audit});
+            expect(await getProfile(page,lang)).toEqual({...initialProfile(),picnic:{place,settled:true}});
         });
     }
 });

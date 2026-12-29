@@ -801,7 +801,7 @@ test('arrange a book collection with a partner and alone after a fresh install',
     await page.goto('/book-exchange');
     for(const lang of ['fr','es']){
         await page.getByLabel('Learning language').selectOption(lang);
-        await exchange(page,lang,{pair:lang==='es',listen:await recordingCheck(page,lang)});
+        await exchange(page,lang,{pair:lang==='es',full:true,listen:await recordingCheck(page,lang)});
     }
     expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
     expect(await page.pageErrors()).toEqual([]);

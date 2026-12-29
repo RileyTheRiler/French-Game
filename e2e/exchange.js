@@ -1,4 +1,6 @@
 import { expect } from '@playwright/test';
+import { correctionPair } from '../src/learning/picnic/corrections.js';
+import { sayChange } from './corrections.js';
 import { appointment, askAgain, hours, places, updateLine } from '../src/learning/exchange/lines.js';
 import { deal } from '../src/learning/exchange/round.js';
 
@@ -32,7 +34,7 @@ export async function getAssignment(page,lang,{pair=false,press=el=>el.click(),l
     return matching[0];
 }
 
-export async function exchange(page,lang,{pair=false,press=el=>el.click(),listen,check}={}) {
+export async function exchange(page,lang,{pair=false,full=false,press=el=>el.click(),listen,check}={}) {
     const game=page.locator('.bs-layout');
     const act=name=>press(control(game,name));
     const state=name=>expect(game).toHaveAttribute('data-phase',name);
@@ -89,6 +91,11 @@ export async function exchange(page,lang,{pair=false,press=el=>el.click(),listen
         await act('Set final plan');
         await cover('together');
         await act('See what happened');
+    } else if(full) {
+        const plans=correctionPair(lang,target,card.change,card.original[card.change]);
+        await write(plans[1]+(lang==='fr'?' Peut-être.':' Tal vez.'));
+        await state('repair');
+        await write(plans[1]);
     } else {
         const place=lang==='fr'?(target.place==='station'?'À la gare':'Au parc'):
             (target.place==='station'?'En la estación':'En el parque');
@@ -109,6 +116,7 @@ export async function exchange(page,lang,{pair=false,press=el=>el.click(),listen
     await expect(game).toContainText(pair?'written then spoken':'written then written');
     await expect(game).toContainText('text opened');
     await check?.(page);
+    await sayChange(page,lang,card,{press,listen,check});
     return card;
 }
 

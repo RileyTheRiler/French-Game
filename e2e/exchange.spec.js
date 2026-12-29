@@ -22,7 +22,7 @@ for(const lang of ['fr','es']){
         const press=el=>el.tap();
         const a=await exchange(page,lang,{pair:true,press,listen,check:audit});
         await control(page,'Another collection').tap();
-        const b=await exchange(page,lang,{listen,press});
+        const b=await exchange(page,lang,{listen,press,full:true});
         expect(a.change).not.toEqual(b.change);
         expect(a.target).not.toEqual(b.target);
         expect(await getProfile(page,lang)).toEqual(profile);

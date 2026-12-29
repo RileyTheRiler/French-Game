@@ -280,17 +280,18 @@ async function check(context,switchSite,entry,packs) {
     await page.goto('/picnic/kite');
     for (const lang of ['fr','es']) {
         await language(page,lang);
-        await returnKite(page,lang,{listen:await recordingCheck(page,lang)});
+        await returnKite(page,lang,{full:true,listen:await recordingCheck(page,lang)});
         assert.deepEqual(await profiles(page),saved);
     }
     console.log('The kite messages worked offline without replacing the two unfinished picnic plans.');
     await page.goto('/book-exchange');
     for (const lang of ['fr','es']) {
         await language(page,lang);
-        await exchange(page,lang,{pair:lang==='es',listen:await recordingCheck(page,lang)});
+        await exchange(page,lang,{pair:lang==='es',full:true,listen:await recordingCheck(page,lang)});
         assert.deepEqual(await profiles(page),saved);
     }
     console.log('The book exchange worked offline for two listeners without changing either profile.');
+    console.log('Both corrections, connected French words and Spanish contrasts played offline after the update.');
     await page.goto('/lab/sentence-blueprint');
     await changeLine(page,2,{listen:await recordingCheck(page,'fr')});
     assert.deepEqual(await profiles(page),saved);

@@ -18,7 +18,7 @@ for (const lang of ['fr','es']) {
         test.setTimeout(90_000);
         await start(page,lang,'/picnic/kite','.kt-card');
         const before=await getProfile(page,lang);
-        const first=await returnKite(page,lang,{listen:await recordingCheck(page,lang),press:el=>el.tap(),check:audit});
+        const first=await returnKite(page,lang,{full:true,listen:await recordingCheck(page,lang),press:el=>el.tap(),check:audit});
         await button(page,'Try another change').tap();
         const other=await returnKite(page,lang,{models:true});
         expect(first.moved).not.toBe(other.moved);

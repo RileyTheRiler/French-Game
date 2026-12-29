@@ -1,11 +1,13 @@
 import { expect } from '@playwright/test';
+import { correctionPair } from '../src/learning/picnic/corrections.js';
+import { sayChange } from './corrections.js';
 import { clocks, dialogue, names } from '../src/learning/return/lines.js';
 import { meeting } from '../src/learning/return/meeting.js';
 import { signs } from '../src/learning/data/signs.js';
 
 const control=(el,name)=>el.getByRole('button',{name,exact:true});
 
-export async function returnKite(page,lang,{listen,press=el=>el.click(),origin='new',models=false,check}={}) {
+export async function returnKite(page,lang,{listen,press=el=>el.click(),origin='new',models=false,full=false,check}={}) {
     const game=page.locator('.kt-layout');
     const act=name=>press(control(game,name));
     const state=step=>expect(game).toHaveAttribute('data-phase',step);
@@ -67,6 +69,12 @@ export async function returnKite(page,lang,{listen,press=el=>el.click(),origin='
     if(models) {
         await press(game.locator('.kt-models summary'));
         await act(moved?'Send market':'Send 16:00');
+    } else if(full) {
+        const change=moved?'place':'time';
+        const plans=correctionPair(lang,second,change,first[change]);
+        await write('Lina',plans[0]+(lang==='fr'?' Ou demain ?':' ¿O mañana?'));
+        await state('relay');
+        await write('Lina',plans[0]);
     } else await write('Lina',meeting(lang,moved?{place:'market'}:{time:'four'}));
     await state('check');
     await expect(notes.first().locator('.kt-text')).toHaveText(meeting(lang,second));
@@ -85,5 +93,6 @@ export async function returnKite(page,lang,{listen,press=el=>el.click(),origin='
     await press(game.locator('.kt-recall>details>summary'));
     await expect(game.locator('.kt-recall .kt-text')).toHaveText([meeting(lang,first),meeting(lang,second)]);
     await screen();
+    await sayChange(page,lang,{original:first,target:second,change:moved?'place':'time'},{press,listen,check});
     return {first,second,moved};
 }
