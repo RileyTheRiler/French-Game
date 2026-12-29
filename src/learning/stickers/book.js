@@ -2,7 +2,7 @@ import { shuffle } from '../model.js';
 import { objects, places } from './lines.js';
 import { hearLocation, hearQuestion, landmark } from './messages.js';
 
-function picture(layout, thing) {
+export function picture(layout, thing) {
     const items = Object.fromEntries(places.map((place,i)=>[place,layout[i]]));
     return {items, thing, place:places[layout.indexOf(thing)]};
 }
