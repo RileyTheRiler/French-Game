@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { enlargeText, findBird } from '../e2e/reading';
+import { checkAnswerSpace, enlargeText, findBird } from '../e2e/reading';
 import { firstSticker, heading, hiddenSticker, noLocation, privatePlace, reply, secondSticker } from '../e2e/stickers';
 import { direction, places } from '../src/learning/stickers/lines';
 import { seedMix } from '../e2e/mix';
@@ -522,8 +522,10 @@ test('compare two voices, inspect a word and repeat it slowly',async({page})=>{
 });
 
 test('use the touch keyboard to revise a spelling and inspect a linking consonant',async({page})=>{
+    await page.setViewportSize({width:320,height:735});
     await page.goto('/spelling/meeting');
     await page.getByRole('textbox').fill('Ou');
+    await checkAnswerSpace(page);
     await press(button(page,'Check'));
     await expect(page.locator('.sp-clue')).toBeVisible();
     await page.getByRole('textbox').fill('o');

@@ -58,7 +58,7 @@
 .ll-response { width:100%; display:grid; grid-template-columns:minmax(0,1fr); gap:11px }
 .ll-response label { color:#355a4f; font-size:.9rem; font-weight:740 }
 .ll-answer-line { display:flex; flex-wrap:wrap; gap:12px; container:ll-answer / inline-size }
-.ll-answer-line input { flex:1; width:0; min-width:0; padding:12px 15px; font-size:1.12rem; border-radius:14px; border:1.5px solid #9db5a5; background:white }
+.ll-answer-line input { flex:1; width:100%; min-width:0; padding:12px 15px; font-size:1.12rem; border-radius:14px; border:1.5px solid #9db5a5; background:white }
 @container ll-answer (max-width:14rem) {
   .ll-answer-line input,.ll-answer-line .ll-btn { flex:1 1 100% }
 }

@@ -16,6 +16,18 @@ export async function enlargeText(page) {
     await page.evaluate(()=>document.fonts.ready);
 }
 
+// Padding alone can make an input look "visible" to a browser test, even
+// when there is no space for the short word the learner needs to edit.
+export async function checkAnswerSpace(page) {
+    const collapsed=await page.locator('.ll-answer-line input').evaluateAll(inputs=>inputs.filter(input=>{
+        if (!input.getClientRects().length) return false;
+        const style=getComputedStyle(input);
+        const width=input.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+        return width<2*parseFloat(style.fontSize);
+    }).map(input=>input.id));
+    expect(collapsed,'answer fields with less than two em of typing space').toEqual([]);
+}
+
 // The same exchange on the first page of The Paper Bird also exercises the
 // deployed build. There the optional listener checks the exact audio bytes.
 export async function findBird(page,lang,press,listen) {

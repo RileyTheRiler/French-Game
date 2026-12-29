@@ -3,6 +3,7 @@ import { courses } from '../src/learning/course';
 import { initialProfile, DAY } from '../src/learning/model';
 import { notes } from '../src/learning/spelling/notes';
 import { audit, start, hear, simulatedMicrophone } from './recordedExamples';
+import { checkAnswerSpace } from './reading';
 import { button, cardId, complete, getProfile } from './helpers';
 
 async function write(page,word) {
@@ -109,6 +110,7 @@ test('phone · revise a French spelling, inspect a linked t and pass on the mess
     await start(page,'fr','/spelling/meeting','.sp-scene');
     const before=await getProfile(page,'fr');
     await audit(page);
+    await checkAnswerSpace(page);
     await write(page,'Ou');
     await expect(page.getByRole('status')).toContainText('word for a place');
     await page.getByRole('textbox').fill('o');

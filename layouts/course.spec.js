@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { enlargeText } from '../e2e/reading';
+import { checkAnswerSpace, enlargeText } from '../e2e/reading';
 import { levels, modes } from '../src/learning/model';
 import { notes } from '../src/learning/spelling/notes';
 import { residentsAt } from '../src/learning/data/residents';
@@ -51,6 +51,7 @@ async function checkLargeText(page,width,height) {
         return found;
     });
     expect.soft(problems).toEqual([]);
+    await checkAnswerSpace(page);
 }
 
 for (const lang of ['fr','es']) {
@@ -79,6 +80,7 @@ for (const lang of ['fr','es']) {
                     const overflow = await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
                     expect.soft(overflow,'horizontal overflow in pixels').toBeLessThanOrEqual(1);
                     await expect.soft(actions.first()).toBeVisible();
+                    await checkAnswerSpace(page);
                     await expect.soft(page.getByRole('button',{name:/^\s*$/u})).toHaveCount(0);
                     if (width===320 || width===1440) {
                         const {violations} = await new AxeBuilder({page}).withTags(tags).analyze();
