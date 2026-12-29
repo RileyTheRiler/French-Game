@@ -114,3 +114,50 @@ In *Du maïs, mais sans sel, s’il te plaît.*, **maïs** /mais/ has two vowels
 In Lexique 3.83, *maïs*, *Noël* and *naïf* have two syllables. The first vowel in *Noël* differs. Lexique gives /o/ where our model uses /ɔ/. Both give **ë** its own /ɛ/. Listen for both vowels. Leave room for regional variation in the first one. In *naïveté*, a speaker can also make the middle schwa audible.
 
 With the new headwords the comparison covers 3,742 forms. There are 2,841 exact matches, 362 vowel differences, 15 other differences and 524 unlisted forms. A caller who can say the word alone may still need to slow the request down to catch *sans sel*.
+
+## Looking up another word
+
+In [Letters & sounds](https://french-game-beryl.vercel.app/sounds), choose French and open **Try a tricky French spelling**. In *œuf* /œf/, the last letter is audible. In *œufs* /ø/, both final letters are silent and the vowel changes. Compare *dessinent* and *dansaient*. Enter *adoptent* and open **ent**. Next look up *souvent*. The spelling at the end is the same. The last three letters of the verb are silent. In the adverb, **en** represents /ɑ̃/ and the final **t** is silent.
+
+The core guide handles the 13 recorded examples and frequent exceptions without an extra request. It describes other readings for forms such as *août*, *couvent* and *ferment*. Try *eurent* /yʁ/. In the past forms of *avoir*, **eu** and **eû** correspond to /y/. In *jeûne*, **eû** corresponds to /ø/. These are choices for teaching an isolated form. The app cannot identify every meaning from the spelling.
+
+The optional list comes from the French file in [IPA Dict](https://github.com/open-dict-data/ipa-dict), version 1.0.3, under its [MIT licence](../public/ipa-dict-LICENSE.txt). An unrecognised word first gets a spelling estimate. If a known reading is available in the extra list, the panel uses it. The list is a single same-origin download, 1,240,748 bytes before transfer compression. The request contains no search term. A failed load leaves the estimate labelled and a later search can retry it. A different device voice or a new word outside the catalogue can sound different from the transcription.
+
+### Rebuilding the list
+
+The [selector](../scripts/french-lookup.mjs) rejects competing dictionary readings and requires a complete alignment of letters and sounds. It skips words already handled in the core guide. It selects forms that differ from the spelling estimate by more than a set of common vowel variants. The seven rows below follow the first matching rule, so a word is counted once.
+
+| Spelling near a known difficulty | Extra forms |
+| --- | ---: |
+| Silent verb ending *ent* | 13,765 |
+| Verb ending *aient* /ɛ/ | 9,579 |
+| *eu* or *œu* | 6,432 |
+| *ti* /sj/ | 4,677 |
+| *ay*, *oy* or initial *y* /j/ | 2,099 |
+| *cc* /ks/ or *sc* /s/ | 1,338 |
+| *um* /ɔm/ or *oê* /wa/ | 172 |
+| Total | 38,062 |
+
+A reproducible check uses the same `reference` directory as [the Lexique comparison](#reproduce-the-comparison). The reader checks the checksum before parsing the dictionary as data. The `--check` option compares the generated file with the committed version. Use `--write` when intentionally rebuilding it.
+
+```sh
+npm pack ipa-dict@1.0.3 --ignore-scripts --pack-destination "$reference"
+tar -xzf "$reference/ipa-dict-1.0.3.tgz" -C "$reference" package/lib/fr_FR.js
+npm run dictionary:french -- "$reference/package/lib/fr_FR.js" --check
+npm run check:french -- "$reference/pylexique/Lexique383/Lexique383.txt" --lookup --details
+```
+
+### What changed in the comparison
+
+The following table compares the same 38,062 forms with and without the extra dictionary. This selection deliberately targets problems with the old spelling estimates. It includes rare inflections. It gives no estimate of accuracy on typical learner searches. Lexique helped us identify cases for editorial review. The additional file contains IPA Dict readings only.
+
+| Compared with Lexique 3.83 | Estimate | Extra list |
+| --- | ---: | ---: |
+| Exact | 1 | 12,736 |
+| Difference in the vowel group described above | 1 | 3,202 |
+| Other difference to review | 16,100 | 164 |
+| No entry in the reference | 21,960 | 21,960 |
+
+Of the 16,102 that could be compared, the one exact match stayed exact. The reference does not settle every contrast, such as a glide versus a full vowel. A test that all 38,062 forms reconstruct the original spelling and IPA checks internal consistency. It cannot establish that a speaker would use that reading.
+
+Separately, the main French audio catalog now contains 3,758 isolated forms. Lexique gives 2,857 exact matches, 362 differences in the vowel group and 15 other differences. Another 524 have no entry. The 16 additional isolated forms all matched. See [the review procedure](BACKSTAGE.md) for testing the audio without showing the spelling first.

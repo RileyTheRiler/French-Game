@@ -33,6 +33,12 @@ For `es-6`, use `heard_ending` to distinguish an unclear ending, an extra sound 
 
 For the [Spanish vowel review](SPEECH.md#spanish-vowels-on-a-day-trip), assign `es-4` and `es-5` to different listeners. Collect a transcription before asking about possible problems. After that pass, record any extra sound between vowels or unclear glide in `audio_issue`. Keep the direction of the error, word, position and speaker variety. A listener can recognise the intended word despite an intrusive consonant. Report those cases separately. The six lines include the same words with more context. This is a pronunciation check. To evaluate the lesson itself, use unfamiliar words and another speaker.
 
+### A message with missing information
+
+Use [Backstage passes](BACKSTAGE.md) for a separate test of whether a listener can hear the number in a voice note. Run `npm run review:passes`. Keep the guide and key separate. Give one of the two four-message desk forms to each listener before showing the game or any spelling. A message can be perfectly clear and still fit either number. On the response sheet **E** records that judgement, **?** records uncertainty, and a blank means skipped. Each language has two further forms for checking isolated words and connected phrases. There are eight folders and 101 presentations in this set, covering 85 clips. They are separate from the 14 folders above.
+
+A second group can try a task with an information gap at a new location. Preserve the first response before showing a model. Record whether the listener asked a useful question, understood the reply and gave the next person a usable message. Compare the first attempt with an unprompted attempt after a gap. Self-report, selecting an option and producing a new message are different observations.
+
 ### Listening protocol
 
 1. Ask independent proficient listeners familiar with the intended language variety to use a quiet setting and a comfortable, fixed volume. Note the listening device and broad language variety where relevant, without collecting names. Keep reviewers unaware of the expected spelling, comparison word, model label and earlier reviews. They may hear that the speakers differ.
