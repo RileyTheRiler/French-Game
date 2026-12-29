@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { findToy } from '../e2e/garden';
 import { shareBook } from '../e2e/family';
 import { french } from '../src/learning/data/fr';
 import { spanish } from '../src/learning/data/es';
@@ -743,6 +744,19 @@ test('read private text and play the first recorded passages on an initial offli
     for (const lang of ['fr','es']) {
         await page.getByLabel('Learning language').selectOption(lang);
         await playReader(page,lang,{listen:await recordingCheck(page,lang)});
+    }
+    expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
+    expect(await page.pageErrors()).toEqual([]);
+});
+
+test('give clues and correct Lina on a first offline visit to the garden',async({page,context})=>{
+    test.setTimeout(90_000);
+    await install(page);
+    await context.setOffline(true);
+    await page.goto('/garden');
+    for (const lang of ['fr','es']) {
+        await page.getByLabel('Learning language').selectOption(lang);
+        await findToy(page,lang,{listen:await recordingCheck(page,lang),examples:true});
     }
     expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
     expect(await page.pageErrors()).toEqual([]);

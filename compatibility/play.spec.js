@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { findToy } from '../e2e/garden';
 import { shareBook } from '../e2e/family';
 import { playReader } from '../e2e/passage';
 import { checkAnswerSpace, enlargeText, findBird } from '../e2e/reading';
@@ -1277,6 +1278,16 @@ for (const lang of ['fr','es']) {
         await page.goto('/sounds/read');
         await page.getByLabel('Learning language').selectOption(lang);
         await playReader(page,lang,{press,check:fits});
+        await fits(page);
+        expect(await page.pageErrors()).toEqual([]);
+    });
+}
+
+for (const lang of ['fr','es']) {
+    test(lang+' · hide in the garden, ask for clues and give Lina new directions',async({page})=>{
+        await page.goto('/garden');
+        await page.getByLabel('Learning language').selectOption(lang);
+        await findToy(page,lang,{press,check:fits,examples:true,spot:'below'});
         await fits(page);
         expect(await page.pageErrors()).toEqual([]);
     });
