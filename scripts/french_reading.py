@@ -57,6 +57,7 @@ FR_SOUNDS = {
 FR_SINGLE = {
     # The short clips need an explicit end boundary. Without this cue
     # the voice may add a final hiss or drop the /t/ in ouverte.
+    "s’il te plaît": "sil tə- plˈɛ.",
     "est ouverte": "ɛt uvˈɛʁt.", "est au-dessus": "ɛt odəsˈy.",
     "est exclu": "ɛt ɛksklˈy.", "est exigée": "ɛt ɛɡziʒˈe.",
     "coute": "kˈut", "sure": "sˈyʁ",

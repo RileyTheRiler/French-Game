@@ -10,6 +10,11 @@ class SpanishReading(unittest.TestCase):
         self.assertEqual("".join(actual), expected)
         self.assertEqual(carrier, long)
 
+    def test_market_words(self):
+        self.assertReading("bilingüe", "bˌiliŋɡˈue", "bilˈiŋɡwe.", True)
+        self.assertReading("la guitarra", "la ɣitˈara", "la ɡitˈara.", True)
+        self.assertReading("pingüino", "pˌiŋɡuˈino", "pˌiŋɡuˈino")
+
     def test_y_at_the_end_of_a_short_clip(self):
         for word, source in [
             ("hoy", "ˈoɪ"), ("voy", "bˈoɪ"), ("soy", "sˈoɪ"), ("doy", "dˈoɪ"),

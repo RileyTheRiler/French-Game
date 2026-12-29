@@ -9,6 +9,10 @@ def render(text, source):
 
 
 class FrenchReading(unittest.TestCase):
+    def test_end_of_a_request(self):
+        self.assertEqual(render("S’il te plaît", "sil tə- plˈɛ"), "sil tə- plˈɛ.")
+        self.assertEqual(render("Du maïs, mais sans sel.", "dy maˈis, mɛ sɑ̃ sˈɛl."), "dy maˈis, mɛ sɑ̃ sˈɛl.")
+
     def test_a_time_with_two_different_boundaries(self):
         actual = render("Trois heures et demie.", "tʁwˈaz ˈœʁz e dəmˈi.")
         self.assertEqual(actual, "tʁwˈaz ˈœʁ e dəmˈi.")

@@ -6,6 +6,7 @@ import { starterSpeech } from '../../scripts/starter-speech.mjs';
 import { phraseTokens } from '../pronunciation/tokenize';
 import { analyzeWord } from '../pronunciation/analyze';
 import { contrastClip } from './data/contrasts';
+import { orderLines } from './data/orders.js';
 import { walkLines } from './data/soundWalks';
 import { soundExamples } from './data/patterns';
 import { comparisonPath, packPath, slicePath } from './speechPacks';
@@ -41,7 +42,7 @@ afterEach(()=>vi.unstubAllGlobals());
 function needed(lang) {
     const speech = new Set(soundExamples[lang].map(s=>s.toLowerCase()));
     const contrasts = new Set(lang==='fr' ? ['tu','du','sur','ton','sous'] : ['la palabra es una.']);
-    for (const line of walkLines(lang)) {
+    for (const line of [...walkLines(lang), ...orderLines(lang)]) {
         speech.add(line.toLowerCase());
         for (const {word,next,phrase} of phraseTokens(line.toLowerCase())) {
             speech.add(word);

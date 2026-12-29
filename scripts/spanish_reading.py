@@ -12,6 +12,9 @@ BEFORE_GLIDE = {"r": "ɾrj", "l": "llj", "ɾ": "ɾj"}
 # consonants clear on short, isolated recordings. Repeated phone symbols
 # adjust the duration in this voice model only.
 ISOLATED = {
+    # In bilingüe the stress falls on lin. The ü is the on-glide /w/.
+    "bilingüe": ("bˌiliŋɡˈue", "bilˈiŋɡwe"),
+    "la guitarra": ("la ɣitˈara", "la ɡitˈara"),
     "gira": ("xˈiɾa", "xxˈiɾa"),
     "ley": ("lˈeɪ", "lˈei"),
     "la ley": ("la lˈeɪ", "la lˈei"),

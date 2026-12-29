@@ -1,0 +1,80 @@
+import { notePhrases } from '../lessonNotes.js';
+
+// The second message changes one detail and leaves the object unsaid.
+// A listener must carry the object forward from Lina's first turn.
+export const stalls = {
+    fr: {
+        setting: 'Lina is saving your seats at the Christmas market. Pick up her snack.',
+        task: 'Choose her snack and check the salt.',
+        object: 'snack', detail: 'salt',
+        changed: 'Lina changes her mind about the salt. Which order do you need now?',
+        pair: [
+            ['maïs','corn','The a and ï give two separate vowels, /a/ and /i/. Pronounce the final s.'],
+            ['mais','but','The ai makes one vowel, /ɛ/. The s is silent.']
+        ],
+        transfer: ['Noël','Christmas','Try the two vowels in this word before you play it.'],
+        prompt: 'Order the snack for Lina. Use the polite form with the seller.',
+        note: 'Lina says ‹s’il te plaît› to a friend. You can use ‹s’il vous plaît› with the seller.',
+        updates: [
+            ['Finalement, sans sel.','No salt after all.'],
+            ['Finalement, avec du sel.','With salt after all.']
+        ],
+        items: [
+            {id:'corn', labels:['Corn without salt','Corn with salt'],
+                messages:['Du maïs, mais sans sel, s’il te plaît.', 'Du maïs avec du sel, s’il te plaît.'],
+                requests:['Du maïs sans sel, s’il vous plaît.', 'Du maïs avec du sel, s’il vous plaît.']},
+            {id:'fries',labels:['Fries without salt','Fries with salt'],
+                messages:['Des frites, mais sans sel, s’il te plaît.', 'Des frites avec du sel, s’il te plaît.'],
+                requests:['Des frites sans sel, s’il vous plaît.', 'Des frites avec du sel, s’il vous plaît.']}
+        ]
+    },
+    es: {
+        setting: 'Lina is running a stall at the school fair. Bring her a toy from the next stand.',
+        task: 'Choose the toy and its colour.',
+        object: 'toy', detail: 'colour',
+        changed: 'Lina wants a different colour. Which toy do you need now?',
+        pair: [
+            ['pingüino','penguin','The dots make the ü audible. Listen for /w/ between the g and the i.'],
+            ['guitarra','guitar','In gui, the u is silent. Go straight from /g/ to /i/.']
+        ],
+        transfer: ['bilingüe','bilingual','Try the sound between g and e before you play it.'],
+        prompt: 'Ask the seller for the toy. Remember its new colour.',
+        note: 'Use ‹rojo› with ‹el pingüino› and ‹roja› with ‹la guitarra›. The word ‹azul› fits both.',
+        updates: [
+            ['Mejor en rojo.','Red would be better.'],
+            ['Mejor en azul.','Blue would be better.']
+        ],
+        items: [
+            {id:'penguin',labels:['Red penguin','Blue penguin'],
+                messages:['¿Me traes el pingüino rojo?', '¿Me traes el pingüino azul?'],
+                requests:['El pingüino rojo, por favor.', 'El pingüino azul, por favor.']},
+            {id:'guitar',labels:['Red guitar','Blue guitar'],
+                messages:['¿Me traes la guitarra roja?', '¿Me traes la guitarra azul?'],
+                requests:['La guitarra roja, por favor.', 'La guitarra azul, por favor.']}
+        ]
+    }
+};
+
+// Begin with the dotted word. Across four orders each object is described
+// with both details, so the illustration alone cannot settle the answer.
+export function orderAt(lang,number) {
+    const stall=stalls[lang];
+    const object=number%2;
+    const item=stall.items[object];
+    const first=[0,1,1,0][number%4];
+    const last=1-first;
+    return {
+        object, first, last, item, opening:item.messages[first],
+        update:stall.updates[last], request:item.requests[last], label:item.labels[last]
+    };
+}
+
+export function orderLines(lang) {
+    const stall=stalls[lang];
+    return [
+        ...stall.pair.map(([word])=>word),stall.transfer[0],
+        ...stall.items.flatMap(item=>[...item.messages,...item.requests]),
+        ...stall.updates.map(([line])=>line),
+        ...notePhrases(stall.note)
+    ];
+}
