@@ -65,6 +65,12 @@ export function analyzeWord(input, lang, next, phrase, extraFrench) {
             vowels={syllables,pairs};
         }
         if (lang === 'fr' && lower === 'est' && segments.length===1) notes.push('As a verb, est is /ɛ/. The compass direction east is /ɛst/.');
+        else if (lang==='fr' && /^e(?:u(?:e?s?|t|rent|ss(?:e|es|ions|iez|ent))|û(?:mes|tes|t))$/u.test(lower)) {
+            notes.push('In these forms of the verb avoir, eu and eû have the same /y/ sound as the French letter u.');
+        }
+        else if (lang==='fr' && /^(?:v|cr|env|prév)oy(?:ions|iez)$/u.test(lower)) {
+            notes.push('Say the glide in oy and the glide in i together. In faster speech you may hear just one /j/.');
+        }
         else if (lang==='fr' && lower==='ferment') {
             notes.push('As a verb meaning “they close”, the ending is silent. The noun for a ferment or leaven is /fɛʁmɑ̃/.');
         }

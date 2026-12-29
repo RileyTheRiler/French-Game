@@ -49,6 +49,20 @@ const preferred = {
     ferment:'fɛʁm', couvent:'kuvɑ̃', œufs:'ø', oeuf:'œf', oeufs:'ø',
     boeuf:'bœf', boeufs:'bø', coeurs:'kœʁ', cœurs:'kœʁ', soeurs:'sœʁ',
     mesdames:'mɛdam',
+    // The past participle, literary past and imperfect subjunctive of
+    // avoir all keep /y/. Compare the spelling eû in jeûne.
+    eue:'y', eues:'y', eus:'y', eut:'y', eûmes:'ym', eûtes:'yt', eurent:'yʁ',
+    eusse:'ys', eusses:'ys', eussions:'ysjɔ̃', eussiez:'ysje', eussent:'ys',
+    jeûne:'ʒøn', jeûnes:'ʒøn', jeûner:'ʒøne', jeûnent:'ʒøn',
+    // Keep the stem vowel of appelle and enverra in the conditional.
+    appelleraient:'apɛləʁɛ', rappelleraient:'ʁapɛləʁɛ',
+    enverraient:'ɑ̃vɛʁɛ', renverraient:'ʁɑ̃vɛʁɛ', enverrez:'ɑ̃vɛʁe', enverrions:'ɑ̃vɛʁjɔ̃',
+    envoyât:'ɑ̃vwaja', renvoyât:'ʁɑ̃vwaja',
+    défaisaient:'defəzɛ', refaisaient:'ʁəfəzɛ', satisfaisaient:'satisfəzɛ', faisable:'fəzabl',
+    procureuse:'pʁɔkyʁøz', procureuses:'pʁɔkyʁøz', superordinateur:'sypɛʁɔʁdinatœʁ',
+    // A careful model with separate glides for y and i.
+    voyions:'vwajjɔ̃', voyiez:'vwajje', croyions:'kʁwajjɔ̃', croyiez:'kʁwajje',
+    envoyions:'ɑ̃vwajjɔ̃', envoyiez:'ɑ̃vwajje', prévoyions:'pʁevwajjɔ̃', prévoyiez:'pʁevwajje',
     six: 'sis', dix: 'dis', plus: 'ply', fils: 'fis', et: 'e', sept: 'sɛt', seconde: 'səgɔ̃d',
     hui: 'ɥi', aujourd: 'oʒuʁd', yeux: 'jø', oignon: 'ɔɲɔ̃', accueil: 'akœj', mille: 'mil', eux: 'ø',
     veut: 'vø', voulons: 'vulɔ̃', peuvent: 'pœv', as: 'a', ont: 'ɔ̃',
