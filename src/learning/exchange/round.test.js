@@ -117,6 +117,24 @@ for(const lang of ['fr','es']){
             expect(readMessage(lang,message(card.target))).toBeNull();
         }
     });
+    it(lang+' · can tell Noa both parts and then repeat the exact update without guessing',()=>{
+        for(const card of cards) {
+            const empty=pass(card,'solo');
+            const first=step(empty,send(message(card.original)));
+            const update=updateLine(lang,card)[0];
+            const revised=run(first,{type:'correct'},send(update));
+            expect(first.first).toEqual(card.original);
+            expect(revised.final).toEqual(card.target);
+            expect(interpret(lang,update)).toBeNull();
+            const key=card.change;
+            expect(interpret(lang,update,true)).toEqual({[key]:card.target[key]});
+            // An unknown detail stays unknown even if the speaker says "same".
+            const partial=step(empty,send('???'));
+            const result=run(partial,{type:'correct'},send(update));
+            expect(result.final).toEqual({[key]:card.target[key]});
+            expect(matches(result.final,card.target)).toBe(false);
+        }
+    });
     it(lang+' · gives the listener a chance to say when the message is unclear',()=>{
         const card=cards[0];
         const s=pass(card,'solo');

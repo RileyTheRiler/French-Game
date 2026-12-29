@@ -16,7 +16,7 @@ export const locations = {
     }
 };
 const times = {
-    fr: /^(?:a |pour )?(quatre|cinq|seize|dix sept|[45]|1[67])(?: ?(?:h(?: ?00)?|heures?|:00))?(?: de l apres midi| pile)?(?= |$)/,
+    fr: /^(?:a |pour )?(quatre|cinq|seize|dix sept|[45]|1[67])(?: ?(?:h(?: ?00)?|heures?|:00))?(?: de l apres midi| pile| precises?)?(?= |$)/,
     es: /^(?:a |para )?(?:las )?(cuatro|cinco|dieciseis|diecisiete|[45]|1[67])(?: ?(?:h|horas?|:00))?(?: de la tarde| ?p ?m| en punto)?(?= |$)/
 };
 
@@ -31,27 +31,40 @@ function clean(value) {
 // accepting the words separately would allow unintended messages too.
 const framingPhrases={
     fr:[
-        'salut','bonjour','coucou','Lina','Sam','merci','s’il te plaît','s’il vous plaît',
+        'salut','bonjour','coucou','merci','s’il te plaît','s’il vous plaît',
         'OK','oui','d’accord','plutôt','finalement','donc','aujourd’hui','alors','cet après-midi',
         'à tout à l’heure','à plus tard','à tout de suite','à tout','ça marche','ça marche pour moi',
         'c’est bon pour moi','c’est bon','ça me va','RDV','rendez-vous','le rendez-vous est',
         'on se donne rendez-vous','on se donne RDV','on se retrouve','on peut se retrouver',
         'on se voit','on peut se voir','on se rejoint','retrouvons-nous','retrouve-moi',
         'rejoins-moi','attends-moi','viens','viens me rejoindre','je t’attends','je te retrouve',
-        'je te rejoins','je serai','j’y serai','on sera','on va','ce sera','c’est'
+        'je te rejoins','je serai','j’y serai','on sera','on va','ce sera','c’est',
+        'parfait','super','confirmé','c’est confirmé','je confirme','changement de programme',
+        'changement de plan','va','vas-y','tu peux aller','il faut aller','tu dois aller'
     ],
     es:[
-        'hola','Lina','Sam','gracias','por favor','sale','OK','sí','de acuerdo','mejor',
+        'hola','gracias','por favor','sale','OK','sí','de acuerdo','mejor',
         'entonces','hoy','esta tarde','hasta luego','hasta al rato','al rato','me parece bien',
         'nos vemos','nos reunimos','nos juntamos','nos encontramos','nos podemos ver',
         'podemos vernos','nos podemos juntar','podemos juntarnos','vamos a vernos',
         'nos vamos a ver','quedamos','quedamos de vernos','te espero','te veo','te encuentro',
-        'espérame','encuéntrame','reúnete conmigo','voy a estar','estaré','la cita es','será','es'
+        'espérame','encuéntrame','reúnete conmigo','voy a estar','estaré','la cita es','será','es',
+        'perfecto','muy bien','confirmado','confirmada','te confirmo','cambio de planes',
+        've','puedes ir','hay que ir','tienes que ir'
     ]
 };
-const supports=Object.fromEntries(Object.entries(framingPhrases).map(([lang,phrases])=>[
-    lang,phrases.map(clean).sort((a,b)=>b.length-a.length)
-]));
+// "At the same time" tells a listener to reuse an earlier time. It cannot
+// introduce a time, resolve a conflict or stand in for a missing place.
+const unchanged={
+    fr:{
+        time:/^(?:toujours )?a la meme heure(?= |$)/,
+        place:/^(?:toujours )?au meme endroit(?= |$)/
+    },
+    es:{
+        time:/^a la misma hora(?= |$)/,
+        place:/^en el mismo (?:lugar|sitio)(?= |$)/
+    }
+};
 
 function readDetail(lang, rest, venues, readHour) {
     for(const [place,pattern] of Object.entries(venues)) {
@@ -76,12 +89,12 @@ function picnicHour(lang,rest) {
 // Each side must parse on its own. "Not at five" alone supplies no time.
 const contrasts={
     fr:{
-        split:/\s*(?:[,;]\s*(?:mais\b)?|\bmais\b|\bet\s+(?=non\b))\s*/iu,
+        split:/\s*(?:[,;]\s*(?:mais\b)?|\.\s+|\bmais\b|\bet\s+(?=non\b))\s*/iu,
         negative:/^(?:(?:ce n est |non )?pas |non )/,
         positive:/^(?:c est |ce sera |plutot )/
     },
     es:{
-        split:/\s*(?:[,;]\s*(?:sino\b)?|\bsino\b|\by\s+(?=no\b))\s*/iu,
+        split:/\s*(?:[,;]\s*(?:sino\b)?|\.\s+|\bsino\b|\by\s+(?=no\b))\s*/iu,
         negative:/^no (?:es |sera )?/,
         positive:/^(?:es |sera |mejor )/
     }
@@ -89,7 +102,7 @@ const contrasts={
 
 function contrast(lang,text,venues,readHour) {
     const {split,negative,positive}=contrasts[lang];
-    const sides=text.split(split).map(clean);
+    const sides=text.replace(/p\.\s*m\./giu,'pm.').split(split).map(clean);
     if(sides.length!==2 || negative.test(sides[0])===negative.test(sides[1])) return null;
     const rejected=negative.test(sides[0]) ? 0 : 1;
     const details=sides.map((side,i)=>{
@@ -105,7 +118,7 @@ function contrast(lang,text,venues,readHour) {
 }
 
 // Keep this pure. No draft or list of unmatched phrases enters the profile.
-export function readMessage(lang,text,repair=false,venues=locations[lang],readHour=picnicHour) {
+function decode(lang,text,repair,venues,readHour,phrases) {
     if(typeof text!=='string' || text.length>180 || (lang!=='fr' && lang!=='es')) return null;
     // A minus sign or range must not disappear as an ordinary hyphen.
     if (/[-‐‑‒–—−]\s*\d/u.test(text)) return null;
@@ -118,10 +131,18 @@ export function readMessage(lang,text,repair=false,venues=locations[lang],readHo
     }
     let rest=clean(message);
     const found={};
+    let same;
     while(rest) {
         const part=readDetail(lang,rest,venues,readHour);
         if(!part) {
-            const phrase=supports[lang].find(s=>rest===s || rest.startsWith(s+' '));
+            const reuse=repair && Object.entries(unchanged[lang]).find(([,pattern])=>pattern.test(rest));
+            if(reuse) {
+                if(same) return null;
+                same=reuse[0];
+                rest=rest.replace(reuse[1],'').trimStart();
+                continue;
+            }
+            const phrase=phrases.find(s=>rest===s || rest.startsWith(s+' '));
             if(!phrase) return null;
             rest=rest.slice(phrase.length).trimStart();
             continue;
@@ -132,8 +153,23 @@ export function readMessage(lang,text,repair=false,venues=locations[lang],readHo
         }
         rest=rest.slice(part.n).trimStart();
     }
+    if(same && found[same]) return null;
     return Object.keys(found).length ? found : null;
 }
+
+// Assemble a reader for one conversation. Shared greetings are useful
+// everywhere. People, activities and the available venues depend on the scene.
+export function arrangementReader(places,context,readHour=picnicHour) {
+    const phrases=Object.fromEntries(Object.entries(framingPhrases).map(([lang,items])=>[
+        lang,[...items,...context[lang]].map(clean).sort((a,b)=>b.length-a.length)
+    ]));
+    return (lang,text,repair=false)=>decode(lang,text,repair,places[lang],readHour,phrases[lang]);
+}
+
+export const readMessage=arrangementReader(locations,{
+    fr:['Lina','Sam','pique-nique','le pique-nique','le pique-nique est','le pique-nique sera','le pique-nique aura lieu'],
+    es:['Lina','Sam','picnic','el picnic','el picnic es','el picnic será','el picnic va a ser']
+});
 
 export function hearPlan(lang,input,previous={}) {
     const interpretation=readMessage(lang,input,Boolean(previous.place||previous.time));

@@ -4,7 +4,7 @@ import { start, audit } from './recordedExamples';
 import { getProfile } from './helpers';
 import { enlargeText } from './reading';
 import { recordingCheck } from '../scripts/recording-check.mjs';
-import { appointment, places, hours } from '../src/learning/exchange/lines';
+import { appointment, updateLine, places, hours } from '../src/learning/exchange/lines';
 
 test.use({viewport:{width:375,height:812},hasTouch:true,reducedMotion:'reduce'});
 test.afterEach(async({page})=>{
@@ -25,6 +25,32 @@ for(const lang of ['fr','es']){
         const b=await exchange(page,lang,{listen,press});
         expect(a.change).not.toEqual(b.change);
         expect(a.target).not.toEqual(b.target);
+        expect(await getProfile(page,lang)).toEqual(profile);
+    });
+
+    test(lang+' · pass on Alex’s original plan, then repair it with the exact follow-up',async({page})=>{
+        test.setTimeout(60_000);
+        await visit(page,lang);
+        const profile=await getProfile(page,lang);
+        const card=await getAssignment(page,lang);
+        const send=async text=>{
+            await page.locator('#bs-text').fill(text);
+            await control(page,'Send to Noa').tap();
+        };
+        const note=appointment(lang,card.original)[0].replace(
+            lang==='fr'?'On se retrouve':'Nos vemos',
+            lang==='fr'?'Noa, Alex t’attend':'Noa, Alex te espera');
+        await send(note);
+        const plan=page.locator('.bs-plan');
+        await expect(plan).toContainText(places[card.original.place]);
+        await expect(plan).toContainText(hours[card.original.time]);
+        await control(page,'Correct a detail').tap();
+        await send(lang==='fr'?'À trois heures, à la même heure.':'A las tres, a la misma hora.');
+        await expect(page.locator('#bs-text')).toBeFocused();
+        await expect(plan).toContainText(hours[card.original.time]);
+        await send(updateLine(lang,card)[0]);
+        await expect(page.locator('.bs-card')).toContainText('The book made it!');
+        await expect(page.locator('.bs-result').last().locator('[data-outcome=same]')).toHaveCount(2);
         expect(await getProfile(page,lang)).toEqual(profile);
     });
 

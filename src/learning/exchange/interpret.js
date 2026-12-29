@@ -1,4 +1,4 @@
-import { readMessage } from '../picnic/plans.js';
+import { arrangementReader } from '../picnic/plans.js';
 
 const venues={
     fr:{
@@ -12,7 +12,7 @@ const venues={
 };
 
 const clocks={
-    fr:/^(?:a |pour )?(deux|trois|quatorze|quinze|[23]|1[45])(?: ?(?:h(?: ?00)?|heures?|:00))?(?: de l apres midi| pile)?(?= |$)/,
+    fr:/^(?:a |pour )?(deux|trois|quatorze|quinze|[23]|1[45])(?: ?(?:h(?: ?00)?|heures?|:00))?(?: de l apres midi| pile| precises?)?(?= |$)/,
     es:/^(?:a |para )?(?:las )?(dos|tres|catorce|quince|[23]|1[45])(?: ?(?:h(?: ?00)?|horas?|:00))?(?: de la tarde| ?p ?m| en punto)?(?= |$)/
 };
 
@@ -25,4 +25,7 @@ function swapHour(lang,rest) {
 
 // Only the solo character uses this grammar. A real partner needs no parser.
 // One unknown detail never supplies the other by elimination.
-export const interpret=(lang,line,repair=false)=>readMessage(lang,line,repair,venues[lang],swapHour);
+export const interpret=arrangementReader(venues,{
+    fr:['Noa','Alex t’attend','Alex t’attendra','Alex sera','retrouve Alex','rejoins Alex'],
+    es:['Noa','Alex te espera','Alex te va a esperar','Alex estará','Alex va a estar','busca a Alex','reúnete con Alex']
+},swapHour);

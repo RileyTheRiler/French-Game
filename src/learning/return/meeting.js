@@ -1,4 +1,4 @@
-import { locations, readMessage } from '../picnic/plans.js';
+import { locations, arrangementReader } from '../picnic/plans.js';
 
 export const sites=['bakery','market'];
 export const times=['four','five'];
@@ -14,7 +14,10 @@ const phrases={
 
 // A different list of venues keeps the previous picnic's library out of this
 // exchange without changing how a learner can mention the time or repair it.
-export const readHandoff=(lang,draft,repair=false)=>readMessage(lang,draft,repair,venues[lang]);
+export const readHandoff=arrangementReader(venues,{
+    fr:['Sam','Lina','Sam t’attend','Sam t’attendra','Sam sera','retrouve Sam','rejoins Sam'],
+    es:['Sam','Lina','Sam te espera','Sam te va a esperar','Sam estará','Sam va a estar','busca a Sam','reúnete con Sam']
+});
 
 export function meeting(lang,{place,time}) {
     const phrase=phrases[lang];
