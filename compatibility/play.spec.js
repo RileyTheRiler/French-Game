@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { hearNumber } from '../e2e/number-sounds';
 import { tryNunca } from '../e2e/letter-position';
 import { predict } from '../e2e/prediction';
 import { previewGrowth } from '../e2e/preview-growth';
@@ -581,6 +582,36 @@ test('compare both n positions in nunca without making a guess',async({page})=>{
     await page.goto('/sounds');
     await page.getByLabel('Learning language').selectOption('es');
     await tryNunca(page.locator('.ll-lookup'),{press,answer:'Compare without choosing',check:()=>fits(page)});
+});
+
+test('switch language in the portable game and follow its offline directions',async({page,context,request})=>{
+    // Use the same payloads that a direct download serves. A browser or
+    // phone may have its own UI for opening a file from the Downloads folder.
+    const pages=[];
+    for(const name of ['LingoLift-three-games.html','LingoLift-one-turn.html']){
+        const response=await request.get('/downloads/'+name);
+        expect(response.status()).toBe(200);
+        expect(response.headers()['content-disposition']).toBe('attachment; filename="'+name+'"');
+        pages.push(await response.text());
+    }
+    await context.setOffline(true);
+    await page.setContent(pages[0]);
+    const language=page.getByLabel('Learning language');
+    await language.selectOption('es');
+    await press(button(page,'Which n is it?'));
+    const panel=page.locator('.ll-lookup');
+    await tryNunca(panel,{press,check:()=>fits(page)});
+    await language.selectOption('fr');
+    await hearNumber(panel,'six',{press,check:()=>fits(page)});
+    await press(button(page,'All games'));
+    await expect(language).toHaveValue('fr');
+    await page.goto('about:blank');
+    await page.setContent(pages[1]);
+    await press(page.getByLabel('Offline file',{exact:true}));
+    await press(page.getByRole('button',{name:/One letter in context/}));
+    await expect(page.locator('main')).toContainText('Show dix');
+    await expect(page.locator('a')).toHaveCount(0);
+    await fits(page);
 });
 
 test('tap a Spanish syllable and compare its glide with the full vowel',async({page})=>{

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { appendFile, readFile } from 'node:fs/promises';
+import { gamesFile, sheetFile, downloadPath } from '../src/learning/portable.js';
 import { comparisonPath } from '../src/learning/speechPacks.js';
 import { hearCall } from '../e2e/rehearsal.js';
 import { shareBook } from '../e2e/family.js';
@@ -104,6 +105,19 @@ async function publicURL() {
         assert(expected.equals(new Uint8Array(await source.arrayBuffer())),'Unexpected comparison data in '+path);
     }
     console.log('The installed spelling examples match the build.');
+    // Downloads are separate from the installation. A navigation fallback
+    // with status 200 or a file from a different release would both be broken.
+    for(const name of [gamesFile,sheetFile]) {
+        const path=downloadPath(name);
+        const source=await fetch(address+path,{redirect:'error',signal:AbortSignal.timeout(30000)});
+        assert.equal(source.status,200,'Missing '+name);
+        if(production) {
+            assert.equal(source.headers.get('content-disposition'),'attachment; filename="'+name+'"');
+        }
+        const expected=await readFile(new URL('../dist'+path,import.meta.url));
+        assert(expected.equals(new Uint8Array(await source.arrayBuffer())),'Unexpected download for '+name);
+    }
+    console.log('Both offline files match the build.');
     return address;
 }
 

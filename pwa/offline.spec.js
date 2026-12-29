@@ -836,3 +836,39 @@ test('first offline visit to Lantern Night keeps the plans covered and plays the
     expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
     expect(await page.pageErrors()).toEqual([]);
 });
+
+// The install must work without pulling down a second copy of the game.
+// An installed worker must still allow a requested attachment to leave the app.
+test('download the portable games on request after installation', async ({page,context})=>{
+    const requested = [];
+    context.on('request',r=>{if(new URL(r.url()).pathname.startsWith('/downloads/'))requested.push(r.url())});
+    await install(page);
+    await page.goto('/progress#offline-games');
+    const card=page.locator('#offline-games');
+    await expect(card).toBeFocused();
+    await expect(card.getByRole('link')).toHaveCount(2);
+    expect(requested).toEqual([]);
+    const inCache=()=>page.evaluate(async()=>{
+        const cachesByName=await Promise.all((await caches.keys()).map(key=>caches.open(key)));
+        const urls=(await Promise.all(cachesByName.map(c=>c.keys()))).flat();
+        return urls.filter(r=>new URL(r.url).pathname.startsWith('/downloads/')).map(r=>r.url);
+    });
+    expect(await inCache()).toEqual([]);
+    await context.setOffline(true);
+    await expect(card.getByRole('link')).toHaveCount(0);
+    await expect(card.getByRole('status')).toContainText('Connect to download');
+    await context.setOffline(false);
+    for(const [label,name] of [['Download games','LingoLift-three-games.html'],['Get the optional sheet','LingoLift-one-turn.html']]){
+        const link=card.getByRole('link',{name:label,exact:true});
+        await expect(link).toHaveAttribute('href','/downloads/'+name);
+        await expect(link).toHaveAttribute('download',name);
+        const [file]=await Promise.all([page.waitForEvent('download'),link.click()]);
+        expect(file.suggestedFilename()).toBe(name);
+        const actual=await readFile(await file.path());
+        const expected=await readFile('dist/downloads/'+name);
+        expect(actual.equals(expected)).toBe(true);
+        expect(actual.toString('utf8')).toContain('Content-Security-Policy');
+    }
+    await expect(page).toHaveURL(/\/progress#offline-games$/);
+    expect(await inCache()).toEqual([]);
+});
