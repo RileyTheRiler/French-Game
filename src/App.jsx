@@ -97,7 +97,7 @@ const LazyRoute = ({ children }) => {
   );
 };
 
-const AppRoutes = () => {
+const AppRoutes = ({ installation }) => {
   const location = useLocation();
   const { stats } = useProgress();
   const confettiRef = useRef(null);
@@ -125,8 +125,8 @@ const AppRoutes = () => {
           <SoundLens legacy key={location.pathname}/>
         </div>
       </nav>
-      <OfflineBanner />
-      <InstallPrompt />
+      {installation.offline && <OfflineBanner />}
+      {location.pathname === '/french' && <InstallPrompt installation={installation} />}
       <Confetti ref={confettiRef} />
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
@@ -261,7 +261,7 @@ const AppRoutes = () => {
   );
 };
 
-function App() {
+function App({ installation }) {
   return (
     <AuthProvider>
       <ToastProvider>
@@ -273,7 +273,7 @@ function App() {
                   <SocialProvider>
                     <CommunityProvider>
                       <MessagingProvider>
-                        <AppRoutes />
+                        <AppRoutes installation={installation} />
                       </MessagingProvider>
                     </CommunityProvider>
                   </SocialProvider>

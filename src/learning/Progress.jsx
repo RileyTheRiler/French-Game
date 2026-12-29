@@ -132,7 +132,8 @@ export default function Progress() {
                 </section>
                 <section className="ll-panel ll-current">
                     <h3>{installation.installed ? 'LingoLift is installed' : 'Take LingoLift with you'}</h3>
-                    {!installation.installed && (installation.install ?
+                    <div role="status">{installation.message}</div>
+                    {!installation.installed && !installation.waiting && (installation.install ?
                         <button type="button" className="ll-btn" onClick={installation.install}>Install LingoLift</button> :
                         <p className="ll-subtle">To install, look for Install app or Add to Home Screen in the browser menu. On iPhone and iPad, use Share in Safari.</p>)}
                     <p className="ll-subtle">Downloaded updates take effect when you close all LingoLift tabs and app windows, then reopen the game.</p>

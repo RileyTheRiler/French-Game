@@ -58,9 +58,8 @@ function Header() {
     </div></header>;
 }
 
-function Layout() {
+function Layout({ installation }) {
     const state = useLearningState();
-    const installation = useInstall();
     const { lang, language, error, inspect, toggle } = state;
     const { pathname } = useLocation();
     const main = useRef(null);
@@ -89,9 +88,10 @@ function Layout() {
 }
 
 export default function LingoLift() {
+    const installation = useInstall();
     return <Suspense fallback={<p role="status">Opening LingoLift…</p>}>
         <Routes>
-            <Route element={<Layout/>}>
+            <Route element={<Layout installation={installation}/>}>
                 <Route index element={<World/>}/>
                 <Route path="stickers" element={<StickerBook/>}/>
                 <Route path="stickers/together" element={<Together/>}/>
@@ -118,7 +118,7 @@ export default function LingoLift() {
                 <Route path="sounds" element={<Sounds/>}/>
                 <Route path="check-in" element={<CheckIn/>}/>
             </Route>
-            <Route path="*" element={<ActivityBoundary standalone><FrenchCollection/></ActivityBoundary>}/>
+            <Route path="*" element={<ActivityBoundary standalone><FrenchCollection installation={installation}/></ActivityBoundary>}/>
         </Routes>
     </Suspense>;
 }
