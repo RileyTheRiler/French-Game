@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, BookOpen, Check, ChevronLeft, Ear, Footprints, KeyRound, Keyboard, Lightbulb, LockKeyhole, Puzzle, RotateCcw } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, ChevronLeft, Ear, Footprints, KeyRound, Keyboard, Lightbulb, LockKeyhole, Puzzle, RotateCcw, Sticker } from 'lucide-react';
 import { useLearner } from '../useLearner';
 import { LensSwitch, Line, Listen } from '../Elements';
 import { useVoiceRecorder } from '../../hooks/useVoiceRecorder';
@@ -110,6 +110,7 @@ function Feedback({turn,story,scene,advance,returning,last,matched}) {
         </div>}
         {turn.kind==='build' && !matched && <p className="kite-tip"><Lightbulb size={19}/>{story.focus}</p>}
         {last?<><AfterScene scene={scene} returning={returning}/>
+            {scene.id==='where' && <Link to="/stickers" className="ll-link"><Sticker size={17}/> Help Lina with her sticker book</Link>}
             <Link to="/grow/moves" className="ll-link"><Footprints size={17}/> Try a move in the park</Link></>:
             <button className="ll-btn" type="button" onClick={advance}>Next turn <ArrowRight size={18}/></button>}
         {turn.kind!=='listen' && <details className="kite-record" onToggle={e=>{if(!e.currentTarget.open) voice.reset();}}>

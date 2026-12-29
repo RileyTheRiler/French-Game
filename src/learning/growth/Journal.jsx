@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { stopExample } from '../courseAudio';
-import { ArrowRight, BookOpen, Check, ChevronDown, Footprints, LockKeyhole, RotateCcw } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, ChevronDown, Footprints, LockKeyhole, RotateCcw, Sticker } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Line, Listen } from '../Elements';
 import { stages, growth, situationHandled } from '../model';
@@ -204,6 +204,7 @@ export default function Journal({missing=false}) {
                 <div className="ll-row">
                     <NextStop/>
                     <Link to="/grow/moves" className="ll-link"><Footprints size={17}/> Play in the park</Link>
+                    <Link to="/stickers" className="ll-link"><Sticker size={17}/> Lina’s sticker book</Link>
                 </div>
             </div>
         </section>

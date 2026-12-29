@@ -39,12 +39,12 @@ for(const lang of ['fr','es']) describe(lang+' · talking about the garden',()=>
     });
 
     const unclear=lang==='fr'?[
-        'sous','non','non sur le banc','entre le banc et l’arbre','Je ne sais pas','pas sur le banc',
+        'sous','non','non sur le banc','Il est sous le banc ?','entre le banc et l’arbre','Je ne sais pas','pas sur le banc',
         'Le livre est sous le banc.','Il n’est pas sous le banc.','sur ou sous le banc','Sur le banc ou devant l’arbre ?',
         'pas devant l’arbre, devant l’arbre','Je ne pense pas qu’il soit sur le banc',
         'Il est presque sous le banc.','Non, il n’est pas sous le banc !','Devant l’arbre et derrière l’arbre.'
     ]:[
-        'detrás','Tal vez delante del árbol','No está debajo de la banca','No debajo de la banca','No, no está debajo de la banca',
+        'detrás','¿Está debajo de la banca?','Tal vez delante del árbol','No está debajo de la banca','No debajo de la banca','No, no está debajo de la banca',
         'No sé si está en la banca.','Está en la banca o detrás del árbol','sobre o debajo de la banca',
         'No detrás del árbol, detrás del árbol','El libro está debajo de la banca.', 'Entre el árbol y la banca',
         'Quiero la pelota debajo de la banca y el libro encima.','Al lado de la banca','¿Delante o detrás?'

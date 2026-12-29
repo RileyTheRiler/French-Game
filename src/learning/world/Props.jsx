@@ -8,6 +8,10 @@ const drawings = {
     cat: <><path d="M7 33Q42 44 39 14" stroke="#c97836" strokeWidth="11" fill="none" strokeLinecap="round"/><ellipse cy="15" rx="21" ry="27" fill="#e99a43"/><path d="M-26-14L-27-40L-9-26Q0-29 11-25L26-39V-13Q28 8-1 10Q-29 8-26-14" fill="#f3ad51"/><path d="M-5-1Q0-8 5-1M-14-10H-8M8-10H14M-23-2L-34-4M23-2L34-4M-23 2L-34 5M23 2L34 5" stroke="#573324" strokeLinecap="round" strokeWidth="2.8"/><ellipse cy="26" rx="11" ry="14" fill="#ffe2ac"/></>,
     bear: <g fill="#ac6239"><ellipse cy="15" rx="24" ry="26"/>{[-1,1].map(dir=><g key={dir}><circle cx={20*dir} cy="-30" r="13"/><circle cx={dir*28} cy="12" r="10"/><ellipse cx={19*dir} cy="33" rx="14" ry="12"/><circle cx={dir*20} cy="-30" r="7" fill="#edb382"/></g>)}<circle cy="-13" r="26" fill="#cc824a"/><ellipse cy="-6" rx="14" ry="11" fill="#ffdfab"/><g fill="#34282a"><circle cx="-11" cy="-17" r="3"/><circle cx="11" cy="-17" r="3"/><ellipse cy="-9" rx="5" ry="3.5"/></g><path d="M0 8L-13 3V16L0 11L12 16V3Z" fill="#1f7f74"/></g>,
 };
+export function PropDrawing({ name }) {
+    return drawings[name];
+}
+
 export function Prop({ name }) {
-    return <svg aria-hidden="true" viewBox="-52 -52 104 104" className="prop">{drawings[name]}</svg>;
+    return <svg aria-hidden="true" viewBox="-52 -52 104 104" className="prop"><PropDrawing name={name}/></svg>;
 }

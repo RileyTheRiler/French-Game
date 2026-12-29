@@ -117,6 +117,7 @@ function stripSubject(lang,line,thing) {
 
 export function hearLocation(lang,input,thing,shared) {
     const text=fold(input);
+    if (/[?¿]/u.test(input)) return {clarify:detectLandmark(text)??'place'};
     const clean=lang==='fr' ? text.replace(/^(?:si |oui |lina )/,'').replace(/ (?:s il te plait|lina)$/,'') :
         text.replace(/^(?:si |lina )/,'').replace(/ (?:por favor|lina)$/,'');
     // In Spanish "No, está ..." and "No está ..." have opposite meanings.
