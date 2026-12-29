@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { previewGrowth } from '../e2e/preview-growth';
 import { returnKite } from '../e2e/return-kite';
 import { findToy } from '../e2e/garden';
 import { shareBook } from '../e2e/family';
@@ -771,6 +772,19 @@ test('find the missing kite and play Sam’s update on a first offline visit',as
     for (const lang of ['fr','es']) {
         await page.getByLabel('Learning language').selectOption(lang);
         await returnKite(page,lang,{models:true,listen:await recordingCheck(page,lang)});
+    }
+    expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
+    expect(await page.pageErrors()).toEqual([]);
+});
+
+test('inspect the story ages and hear a future line before going online',async({page,context})=>{
+    test.setTimeout(90_000);
+    await install(page);
+    await context.setOffline(true);
+    await page.goto('/');
+    for (const lang of ['fr','es']) {
+        await page.getByLabel('Learning language').selectOption(lang);
+        await previewGrowth(page,lang,{listen:await recordingCheck(page,lang)});
     }
     expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
     expect(await page.pageErrors()).toEqual([]);

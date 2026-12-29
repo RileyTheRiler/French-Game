@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { previewGrowth } from '../e2e/preview-growth';
 import { returnKite } from '../e2e/return-kite';
 import { findToy } from '../e2e/garden';
 import { shareBook } from '../e2e/family';
@@ -1301,5 +1302,15 @@ for (const lang of ['fr','es']) {
         await returnKite(page,lang,{models:true,press,check:fits});
         await fits(page);
         expect(await page.pageErrors()).toEqual([]);
+    });
+}
+
+for (const lang of ['fr','es']) {
+    test(lang+' · looking into the future keeps the current body and the same moves',async({page})=>{
+        await page.goto('/');
+        await page.getByLabel('Learning language').selectOption(lang);
+        await previewGrowth(page,lang,{press,check:fits});
+        await fits(page);
+        expect(await page.evaluate(l=>localStorage.getItem('lingolift.v1.'+l),lang)).toBeNull();
     });
 }
