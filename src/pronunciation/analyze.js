@@ -32,7 +32,7 @@ const sounds = {
 export const splitSounds = value => value.match(/t͡ʃ|\P{M}\p{M}*/gu) ?? [];
 export function soundTip(sound,variant) {
     if (variant && Object.hasOwn(variantTips,variant)) return variantTips[variant];
-    return sounds[sound] ?? 'Listen to the word and compare this sound with its neighbours.';
+    return Object.hasOwn(sounds,sound) ? sounds[sound] : 'Listen to the word and compare this sound with its neighbours.';
 }
 
 export function analyzeWord(input, lang, next, phrase, extraFrench) {
