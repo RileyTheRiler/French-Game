@@ -207,3 +207,19 @@ test('a Spanish reply can move Lina and show just the words that need an accent'
     await expect(page.locator('.gd-game h2')).toHaveText('Together again');
     await expect(page.locator('.gd-round>p [data-pronounce]')).toHaveText(['detrás','árbol']);
 });
+
+test('the three garden tap targets have separate edges at the narrowest phone sizes',async({page})=>{
+    await start(page,'fr','/garden','.gd-scene');
+    for(const width of [280,300,320,340,360,375,414,530]) {
+        await page.setViewportSize({width,height:695});
+        const dots=await page.locator('button.gd-spot').evaluateAll(nodes=>nodes.map(node=>{
+            const {top,bottom,width,height}=node.getBoundingClientRect();
+            return {top,bottom,width,height};
+        }));
+        expect(dots).toHaveLength(3);
+        for(const spot of dots) {
+            expect(Math.min(spot.width,spot.height)).toBeGreaterThanOrEqual(44);
+        }
+        expect.soft(dots[1].top-dots[0].bottom,'gap at '+width+' pixels').toBeGreaterThanOrEqual(4);
+    }
+});

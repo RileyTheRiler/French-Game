@@ -26,8 +26,8 @@
     border:3px solid white; box-shadow:0 2px 5px #30210455; z-index:1
 }
 .gd-spot .prop { width:98%; height:auto; filter:drop-shadow(0 2px 2px #78371438) }
-.gd-seat { top:43%; left:29% }
-.gd-below { top:66%; left:29% }
+.gd-seat { top:42%; left:29% }
+.gd-below { top:67%; left:29% }
 .gd-tree { top:55%; left:77.5% }
 .gd-trunk { position:absolute; inset:0; z-index:2; pointer-events:none; width:100%; clip-path:inset(38% 0 28%) }
 .gd-tree:focus-visible { z-index:3 }
@@ -140,9 +140,14 @@
     .gd-utterance { font-size:1.15rem }
     .gd-round { margin-top:10px }
 }
-@container (width < 295px) {
-    .gd-seat { top:42% }
+/* Preserve a visible gap as the scene shrinks but the targets keep
+   their 44px minimum. The hit boxes include the full painted outline. */
+@container (width < 345px) {
     .gd-below { top:68% }
+}
+@container (width < 290px) {
+    .gd-seat { top:40% }
+    .gd-below { top:70% }
 }
 @media (prefers-reduced-motion:reduce) {
     .gd-walker { transition:none }
