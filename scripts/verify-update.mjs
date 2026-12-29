@@ -116,10 +116,9 @@ async function finishOldVersion(context,original,switchSite,saved) {
     await other.goto('/');
     await other.getByLabel('Learning language').waitFor();
     // A failed install or an immediate takeover must not count as a wait.
-    await other.waitForFunction(async()=>{
-        const registration=await navigator.serviceWorker.ready;
-        return !registration.installing;
-    },null,{timeout:120_000});
+    await expect.poll(()=>other.evaluate(async()=>
+        Boolean((await navigator.serviceWorker.ready).installing)
+    ),{timeout:120_000}).toBe(false);
     const waiting=await other.evaluate(async()=>(await navigator.serviceWorker.ready).waiting?.state);
     assert.equal(waiting,'installed','The new version should wait until the last game tab closes');
     await context.setOffline(true);

@@ -7,6 +7,7 @@ import { languages } from './model';
 import { Learner, useLearner, useLearningState } from './useLearner';
 import SoundLens from '../pronunciation/SoundLens';
 import World from './world/World';
+import ActivityBoundary from './ActivityBoundary';
 import './lingolift.css';
 
 const FrenchCollection = lazy(() => import('../App'));
@@ -75,7 +76,9 @@ function Layout() {
                 {installation.offline && <p className="ll-warning" role="status">Offline · Your progress stays on this device. Saved audio is available.</p>}
                 {error && <p className="ll-warning" role="alert">{error}</p>}
                 <Suspense fallback={<p role="status">Opening {language.name}…</p>}>
-                    <Outlet key={lang + pathname} />
+                    <ActivityBoundary key={lang + pathname}>
+                        <Outlet />
+                    </ActivityBoundary>
                 </Suspense>
             </main>
         </div>
@@ -109,7 +112,7 @@ export default function LingoLift() {
                 <Route path="sounds" element={<Sounds/>}/>
                 <Route path="check-in" element={<CheckIn/>}/>
             </Route>
-            <Route path="*" element={<FrenchCollection/>}/>
+            <Route path="*" element={<ActivityBoundary standalone><FrenchCollection/></ActivityBoundary>}/>
         </Routes>
     </Suspense>;
 }
