@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { firstStop } from '../e2e/walk-through';
 import { compareX } from '../e2e/compare-x';
 import { playPartnerPage, playStickerBook } from '../e2e/stickers';
+import { requestLines, wantVerb, familyRequest } from '../src/learning/growth/requests';
 import { pictureLines, picturePhrase } from '../src/learning/growth/picturePhrases';
 import { recordingCheck } from '../scripts/recording-check.mjs';
 import { stickerLines } from '../src/learning/stickers/lines';
@@ -404,6 +405,14 @@ for(const lang of ['fr','es']) {
         const laterListen=await recordingCheck(page,lang);
         await chart.locator('.kite-later button[data-pronounce]').click();
         await laterListen(page.getByRole('dialog'),lang==='fr'?'eau':'agua');
+        await page.keyboard.press('Escape');
+        await chart.getByRole('button',{name:'Noun and verb'}).click();
+        await laterListen(chart.locator('.kite-verb'),wantVerb[lang]);
+        await chart.getByRole('button',{name:'Show request'}).click();
+        const request=chart.locator('.kite-request');
+        await laterListen(request,familyRequest(lang,'water').line,'Listen slowly');
+        await request.locator('.request-line [data-pronounce]').last().click();
+        await laterListen(page.getByRole('dialog'),lang==='fr'?'l’eau':'agua');
         expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
         expect(await page.pageErrors()).toEqual([]);
     });
@@ -439,7 +448,7 @@ test('use the sticker book and verify picture phrases and word sounds in the sta
         const index=JSON.parse(await readFile(root+'/src/learning/data/'+lang+'-speech.json','utf8'));
         const samples=JSON.parse(await readFile(root+'/src/learning/growth/firstReports.json','utf8'));
         const needed=new Set(Object.values(samples[lang].items).map(item=>item.word));
-        for(const sentence of [...stickerLines(lang),...pictureLines(lang)]) {
+        for(const sentence of [...stickerLines(lang),...pictureLines(lang),...requestLines(lang)]) {
             const line=sentence.toLowerCase();
             needed.add(line);
             for(const {word,next,phrase} of phraseTokens(line)) {

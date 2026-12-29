@@ -1006,6 +1006,16 @@ test('use a picture phrase, then read the later reports without gaining a second
     const chart=page.locator('.kite-reports');
     await press(button(chart,'18 to 30 months'));
     await expect(chart.locator('.kite-later dd')).toHaveText(['26 of 64','162 of 193','77 of 82']);
+    await press(button(chart,'Noun and verb'));
+    await expect(chart.locator('.kite-later dd')).toHaveText(['1 of 64','35 of 193','35 of 82']);
+    await press(button(chart,'Show request'));
+    await expect(chart.locator('.request-line')).toHaveText('Je veux le ballon.');
+    await fits(page);
+    await press(button(chart,'Another picture'));
+    await expect(chart.locator('.kite-request h4')).toBeFocused();
+    await expect(chart.locator('.request-line')).toHaveCount(0);
+    await press(button(chart,'Show request'));
+    await expect(chart.locator('.request-line')).toHaveText('Je veux du lait.');
     await fits(page);
     expect(await record()).toBe(saved);
     await page.getByLabel('Learning language').selectOption('es');
@@ -1013,6 +1023,11 @@ test('use a picture phrase, then read the later reports without gaining a second
     await expect(button(chart,'18 to 30 months')).toHaveAttribute('aria-expanded','false');
     await press(button(chart,'18 to 30 months'));
     await expect(chart.locator('.kite-later dd')).toHaveText(['43 of 75','100 of 126','224 of 297']);
+    await press(button(chart,'Noun and verb'));
+    await expect(chart.locator('.kite-later dd')).toHaveText(['11 of 75','51 of 126','167 of 297']);
+    await press(button(chart,'Show request'));
+    await expect(chart.locator('.request-line')).toHaveText('Quiero la pelota.');
+    await fits(page);
     await press(button(chart,'Try a phrase'));
     await press(button(chart,'Show an example'));
     await expect(chart.locator('.phrase-text')).toHaveText('¿Dónde está mi pelota?');

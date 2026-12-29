@@ -72,7 +72,15 @@ export async function useLaterSample(page,lang,listen) {
     await chart.getByText(counts[1],{exact:true}).waitFor();
     await listen(chart,lang==='fr'?'le livre':'la manzana');
     await click(chart,'18 to 30 months');
-    await chart.locator('.kite-later').getByText(counts[2],{exact:true}).waitFor();
+    const later=chart.locator('.kite-later');
+    await later.getByText(counts[2],{exact:true}).waitFor();
+    await click(later,'Noun and verb');
+    await later.getByText(lang==='fr'?'33 of 193':'49 of 126',{exact:true}).waitFor();
+    await listen(later.locator('.kite-verb'),lang==='fr'?'vouloir':'querer');
+    await click(later,'Show request');
+    await listen(later.locator('.kite-request'),lang==='fr'?'Je veux le livre.':'Quiero la manzana.');
+    await click(later,'Hide request');
+    await click(later,'Noun');
     await click(chart,'Try a phrase');
     await click(chart,'Show an example');
     await listen(chart.locator('.phrase-model'),lang==='fr'?'Le livre est sur la table.':'¿Quieres una manzana?');
