@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { enlargeText } from '../e2e/reading';
 import { firstSticker, heading, hiddenSticker, noLocation, privatePlace, reply, secondSticker } from '../e2e/stickers';
 import { direction, places } from '../src/learning/stickers/lines';
 import { seedMix } from '../e2e/mix';
@@ -834,4 +835,23 @@ test('play a two-person sticker turn and ask for the private picture again',asyn
     await fits(page);
     await tap('Swap roles');
     await expect(page.locator('#pt-heading')).toContainText('Moon');
+});
+
+test('large text leaves room to edit accented answers and submit them on a narrow screen',async({page})=>{
+    await page.setViewportSize({width:320,height:724});
+    await page.goto('/practice/recall');
+    await enlargeText(page);
+    const answer=page.locator('#response');
+    for (const [lang,accent] of [['fr','é'],['es','ñ']]) {
+        await page.getByLabel('Learning language').selectOption(lang);
+        await expect(answer).toHaveAttribute('lang',lang);
+        await fits(page);
+        await answer.fill('ab');
+        await answer.evaluate(field=>field.setSelectionRange(1,1));
+        await press(button(page,accent));
+        await expect(answer).toHaveValue('a'+accent+'b');
+        await press(button(page,'Check'));
+        await expect(button(page,'Next')).toBeVisible();
+        await fits(page);
+    }
 });
