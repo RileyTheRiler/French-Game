@@ -1,3 +1,4 @@
+import PortableGames from './components/PortableGames';
 import { MixPlan } from './components/MixPlan';
 import PatternList from './spelling/PatternList';
 import { Link } from 'react-router-dom';
@@ -139,6 +140,7 @@ export default function Progress() {
                     <p className="ll-subtle">Downloaded updates take effect when you close all LingoLift tabs and app windows, then reopen the game.</p>
                     <Link to="/sounds#offline-audio" className="ll-link">Manage offline audio <ChevronRight size={17}/></Link>
                 </section>
+                <PortableGames offline={installation.offline}/>
             </div>
         </div>
         <p className="ll-footnote ll-subtle">Your {language.name} progress is stored in this browser, separately from {lang==='fr' ? 'Spanish' : 'French'}. {lang==='fr' &&
