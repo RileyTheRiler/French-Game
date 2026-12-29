@@ -91,11 +91,15 @@ export function Reply({item,asking,feedback,onSend}) {
 
 export function Clue({line,show,onHear,onRead}) {
     const [failed,setFailed]=useState(false);
+    function heard() {
+        setFailed(false);
+        onHear();
+    }
     return <div className="sb-speech" role="group" aria-label="Lina’s clue">
         <div className="sb-byline">
             <Resident portrait person={{index:5}}/><span>Lina</span>
-            <Listen text={line.text} onPlay={onHear} unavailable={()=>setFailed(true)}/>
-            <Listen compact slow text={line.text} onPlay={onHear} unavailable={()=>setFailed(true)}/>
+            <Listen text={line.text} onPlay={heard} unavailable={()=>setFailed(true)}/>
+            <Listen compact slow text={line.text} onPlay={heard} unavailable={()=>setFailed(true)}/>
         </div>
         {failed && <p role="status" className="sb-audio-failed">Can’t play this clue here. You can read it below.</p>}
         <button className="ll-link" type="button" aria-expanded={show} onClick={onRead}>

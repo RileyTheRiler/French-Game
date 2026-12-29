@@ -2,7 +2,7 @@ import { french, liaison } from './french.js';
 import { spanish } from './spanish.js';
 import { formatIPA } from './ipa.js';
 
-import { beforeEt, contextualEnding, wordPattern } from './tokenize.js';
+import { beforeEt, beforeSucre, contextualEnding, wordPattern } from './tokenize.js';
 export { wordPattern };
 const sounds = {
     a: 'Open your mouth. Keep the vowel steady.', b: 'Bring the lips together. In Spanish, b and v share this sound.',
@@ -115,10 +115,10 @@ export function analyzeWord(input, lang, next, phrase) {
         if (/ll/i.test(word)) notes.push('This model uses the same sound for ll and consonant y. Regional accents vary.');
     }
     const et = lang==='fr' && beforeEt(word,next);
-    const beforeSucre = lang==='fr' && /^sans$/i.test(word) && /^sucre$/i.test(next);
-    if (lang==='fr' && !muted && !et && !beforeSucre && parts.at(-1)?.sound==='') {
+    const sucre = lang==='fr' && beforeSucre(word,next);
+    if (lang==='fr' && !muted && !et && !sucre && parts.at(-1)?.sound==='') {
         notes.push('The grey ending is silent in this reading.');
     }
     const ipa = formatIPA(parts);
-    return { word, parts, ipa, vowels, link, muted, beforeEt:et, beforeSucre, notes, source: approximate ? 'Spelling estimate' : source, approximate };
+    return { word, parts, ipa, vowels, link, muted, beforeEt:et, beforeSucre:sucre, notes, source: approximate ? 'Spelling estimate' : source, approximate };
 }
