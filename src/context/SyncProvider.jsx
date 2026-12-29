@@ -1,11 +1,10 @@
 import { validDecks, validVocabulary } from '../utils/legacyStorage';
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { SyncContext } from './SyncContext';
 import { useAuth } from './AuthContext';
 import { useProgress } from './ProgressContext';
 import { useVocabulary } from './VocabularyContext';
 import { exportPayload, loadRemoteState, mergeState, saveRemoteState } from '../services/cloudSync';
-
-const SyncContext = createContext();
 
 export const SyncProvider = ({ children }) => {
     const { user } = useAuth();
@@ -131,5 +130,3 @@ export const SyncProvider = ({ children }) => {
         </SyncContext.Provider>
     );
 };
-
-export const useSync = () => useContext(SyncContext);

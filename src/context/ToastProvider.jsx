@@ -1,8 +1,7 @@
-import React, { createContext, useContext, useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo } from 'react';
+import { ToastContext } from './ToastContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Award, X, Check, AlertCircle, Info } from 'lucide-react';
-
-export const ToastContext = createContext();
 
 let toastId = 0;
 
@@ -140,12 +139,4 @@ const Toast = ({ toast, onClose }) => {
             </div>
         </motion.div>
     );
-};
-
-export const useToast = () => {
-    const context = useContext(ToastContext);
-    if (!context) {
-        throw new Error('useToast must be used within a ToastProvider');
-    }
-    return context;
 };

@@ -1,9 +1,8 @@
 import { legacySlot, isObject } from '../utils/legacyStorage';
-import React, { createContext, useContext, useEffect, useMemo, useState, useCallback } from 'react';
+import { useEffect, useMemo, useState, useCallback } from 'react';
+import { AuthContext } from './AuthContext';
 import { nanoid } from '../utils/id';
 import { hashPassword, verifyPassword } from '../utils/crypto';
-
-const AuthContext = createContext();
 
 const STORAGE_KEY = 'frenchApp_user';
 const CREDENTIALS_KEY = 'frenchApp_credentials';
@@ -113,5 +112,3 @@ export const AuthProvider = ({ children }) => {
         </AuthContext.Provider>
     );
 };
-
-export const useAuth = () => useContext(AuthContext);

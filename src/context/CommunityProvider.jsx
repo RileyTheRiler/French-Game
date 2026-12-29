@@ -1,9 +1,9 @@
-import { createContext, useContext, useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import { CommunityContext } from './CommunityContext';
 import { isObject, legacySlot } from '../utils/legacyStorage';
 import { useProgress } from './ProgressContext';
 import { WRITING_PROMPTS, SAMPLE_SUBMISSIONS, COMMUNITY_XP } from '../data/communityWritings';
 
-const CommunityContext = createContext();
 const COMMUNITY_STORAGE_KEY = 'frenchApp_community';
 
 function valid(data) {
@@ -61,10 +61,4 @@ export function CommunityProvider({ children }) {
 
     const value = { myWritings, pendingWritings, myCorrections, communityStats, submitWriting, submitCorrection };
     return <CommunityContext.Provider value={value}>{children}</CommunityContext.Provider>;
-}
-
-export function useCommunity() {
-    const context = useContext(CommunityContext);
-    if (!context) throw new Error('useCommunity requires a CommunityProvider');
-    return context;
 }

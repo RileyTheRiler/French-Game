@@ -1,9 +1,8 @@
-import { createContext, useContext, useMemo } from 'react';
+import { useMemo } from 'react';
+import { LearningPathContext } from './LearningPathContext';
 import { useProgress } from './ProgressContext';
 import { useVocabulary } from './VocabularyContext';
 import { computeSkillProfile, generateInsights } from '../services/AdaptiveLearningEngine';
-
-const LearningPathContext = createContext();
 
 export function LearningPathProvider({ children }) {
     const { categoryStats } = useProgress();
@@ -21,11 +20,3 @@ export function LearningPathProvider({ children }) {
     },[categoryStats,vocabulary]);
     return <LearningPathContext.Provider value={value}>{children}</LearningPathContext.Provider>;
 }
-
-export function useLearningPath() {
-    const context = useContext(LearningPathContext);
-    if (!context) throw new Error('useLearningPath must be used within a LearningPathProvider');
-    return context;
-}
-
-export default LearningPathContext;

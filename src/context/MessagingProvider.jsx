@@ -1,9 +1,9 @@
-import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+import { MessagingContext } from './MessagingContext';
 import { isObject, legacySlot } from '../utils/legacyStorage';
 import { useProgress } from './ProgressContext';
 import { NATIVE_SPEAKERS } from '../data/nativeSpeakers';
 
-const MessagingContext = createContext();
 const MESSAGING_STORAGE_KEY = 'frenchApp_messaging';
 
 function valid(data) {
@@ -70,10 +70,4 @@ export function MessagingProvider({ children }) {
     return <MessagingContext.Provider value={{
         conversations,connectedPartners,getUnreadCount,connectWithPartner,markAsRead,saveReply
     }}>{children}</MessagingContext.Provider>;
-}
-
-export function useMessaging() {
-    const context=useContext(MessagingContext);
-    if (!context) throw new Error('useMessaging requires a MessagingProvider');
-    return context;
 }

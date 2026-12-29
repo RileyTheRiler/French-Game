@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
-import { ProgressProvider, useProgress } from './ProgressContext';
+import { ProgressProvider } from './ProgressProvider';
+import { useProgress } from './ProgressContext';
 import { ToastContext } from './ToastContext';
 
 // Mock ToastContext

@@ -1,5 +1,6 @@
 import { legacySlot, validDecks, validVocabulary } from '../utils/legacyStorage';
-import React, { createContext, useContext, useEffect, useMemo, useState, useCallback, useRef } from 'react';
+import { useEffect, useMemo, useState, useCallback, useRef } from 'react';
+import { VocabularyContext } from './VocabularyContext';
 import { useProgress } from './ProgressContext';
 import { vocabularyList, CATEGORIES, getVocabularyByCategory, getAllCategories } from '../data/vocabulary';
 import { sortByReviewPriority, calculateNextReview, getInitialState, holdSuccessfulReview, isPassingGrade, normalizeGrade } from '../utils/srs';
@@ -7,7 +8,6 @@ import { cacheVocabularyAudio } from '../utils/audio';
 import { playExample, stopExample } from '../learning/courseAudio';
 import { buildPracticeQueue } from '../utils/practiceQueue';
 
-export const VocabularyContext = createContext();
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const ensureSrsState = (state) => {
@@ -468,5 +468,3 @@ export const VocabularyProvider = ({ children }) => {
         </VocabularyContext.Provider>
     );
 };
-
-export const useVocabulary = () => useContext(VocabularyContext);

@@ -1,8 +1,8 @@
 import { render, act, screen } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import React, { useState, useEffect } from 'react';
-import { VocabularyProvider, useVocabulary } from './VocabularyContext';
-import { ProgressProvider } from './ProgressContext';
+import { VocabularyProvider } from './VocabularyProvider';
+import { useVocabulary } from './VocabularyContext';
 
 // Mock ProgressContext to avoid complex dependencies
 vi.mock('./ProgressContext', async () => {
@@ -12,8 +12,7 @@ vi.mock('./ProgressContext', async () => {
         ...actual,
         useProgress: () => ({
             addXP,
-        }),
-        ProgressProvider: ({ children }) => <div>{children}</div>
+        })
     };
 });
 

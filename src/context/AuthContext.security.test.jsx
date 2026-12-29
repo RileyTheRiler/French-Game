@@ -1,7 +1,8 @@
 
 import React from 'react';
-import { render, screen, waitFor, act } from '@testing-library/react';
-import { AuthProvider, useAuth } from './AuthContext';
+import { render, screen, waitFor } from '@testing-library/react';
+import { AuthProvider } from './AuthProvider';
+import { useAuth } from './AuthContext';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 

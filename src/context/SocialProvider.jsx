@@ -1,8 +1,7 @@
 import { legacySlot } from '../utils/legacyStorage';
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
+import { SocialContext } from './SocialContext';
 import { useProgress } from './ProgressContext';
-
-const SocialContext = createContext();
 
 const MOCK_NPCS = {
     'PIERRE': { id: 'npc_pierre', name: 'PolyglotPierre', level: 12, country: '🇫🇷', isNPC: true, avatar: '👨‍🎨' },
@@ -135,12 +134,4 @@ export const SocialProvider = ({ children }) => {
             {children}
         </SocialContext.Provider>
     );
-};
-
-export const useSocial = () => {
-    const context = useContext(SocialContext);
-    if (!context) {
-        throw new Error('useSocial must be used within a SocialProvider');
-    }
-    return context;
 };

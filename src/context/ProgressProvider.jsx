@@ -1,13 +1,12 @@
 import { calculateConceptNextReview, getWeakConcepts } from '../utils/srs';
 import { fillMissing, legacySlot, restoreProgress } from '../utils/legacyStorage';
 import { useLegacyState } from '../hooks/useLegacyState';
-import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useEffectEvent, useCallback, useMemo } from 'react';
+import { ProgressContext } from './ProgressContext';
 import { calculateLevel, getLevelProgress } from '../utils/gamificationUtils';
 import { ACHIEVEMENTS } from '../data/achievements';
 import { checkStreakMilestone } from '../data/leagues';
 import { useToast } from './ToastContext';
-
-export const ProgressContext = createContext();
 
 export const ProgressProvider = ({ children }) => {
     const { showAchievement, showSuccess } = useToast();
@@ -148,7 +147,7 @@ export const ProgressProvider = ({ children }) => {
     const toggleReducedMotion = useCallback(() => setReducedMotion(prev => !prev), [setReducedMotion]);
     const switchColorTheme = useCallback((theme) => setColorTheme(theme), [setColorTheme]);
 
-    const checkStreak = useCallback(() => {
+    const checkStreak = useEffectEvent(() => {
         const today = new Date().toDateString();
         const lastLogin = stats.lastLoginDate;
 
@@ -175,7 +174,7 @@ export const ProgressProvider = ({ children }) => {
             }
             setStats(prev => ({ ...prev, ...newStats, lastLoginDate: today, updatedAt: Date.now() }));
         }
-    }, [stats.lastLoginDate, stats.inventory]);
+    });
 
     // Check streak on mount - use timeout to avoid synchronous setState warning
     useEffect(() => {
@@ -207,7 +206,7 @@ export const ProgressProvider = ({ children }) => {
             ensureSeasonWindow();
         }, 0);
         return () => clearTimeout(timer);
-    }, []);
+    }, [ensureSeasonWindow]);
 
     const updateDailyStat = useCallback((statName, amount = 1, mode = 'add') => {
         setStats(prev => {
@@ -306,7 +305,6 @@ export const ProgressProvider = ({ children }) => {
         }, 0);
         return () => clearTimeout(timer);
     }, [stats.xp, stats.wordsLearned, stats.storiesCompleted, stats.conversationsCompleted, stats.streak, checkAchievements]);
-
 
     const addCoins = useCallback((amount) => {
         const today = new Date().toDateString();
@@ -908,5 +906,3 @@ export const ProgressProvider = ({ children }) => {
         </ProgressContext.Provider>
     );
 };
-
-export const useProgress = () => useContext(ProgressContext);
