@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { predict } from '../e2e/prediction';
 import { previewGrowth } from '../e2e/preview-growth';
 import { changeLine } from '../e2e/syntax.js';
+import { lantern } from '../e2e/lantern.js';
 import { exchange } from '../e2e/exchange';
 import { returnKite } from '../e2e/return-kite';
 import { findToy } from '../e2e/garden';
@@ -1344,3 +1345,12 @@ test('read a French tree, cover it and use the pattern for a different lunch ord
     await changeLine(page,1,{press,check:fits});
     expect(await page.pageErrors()).toEqual([]);
 });
+
+for(const lang of ['fr','es']){
+    test(lang+' · ask for clarification at Lantern Night without seeing the plan',async({page})=>{
+        await page.goto('/lantern-night');
+        await page.getByLabel('Learning language').selectOption(lang);
+        await lantern(page,lang,{press,check:fits});
+        await fits(page);
+    });
+}

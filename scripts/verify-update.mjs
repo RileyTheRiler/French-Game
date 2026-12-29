@@ -20,6 +20,7 @@ import { pickOrder } from '../e2e/order.js';
 import { previewGrowth } from '../e2e/preview-growth.js';
 import { predict } from '../e2e/prediction.js';
 import { changeLine } from '../e2e/syntax.js';
+import { lantern } from '../e2e/lantern.js';
 import { exchange } from '../e2e/exchange.js';
 import { returnKite } from '../e2e/return-kite.js';
 import { findToy } from '../e2e/garden.js';
@@ -296,6 +297,13 @@ async function check(context,switchSite,entry,packs) {
     await changeLine(page,2,{listen:await recordingCheck(page,'fr')});
     assert.deepEqual(await profiles(page),saved);
     console.log('The new French tree and changed message played offline.');
+    await page.goto('/lantern-night');
+    for(const lang of ['fr','es']){
+        await language(page,lang);
+        await lantern(page,lang,{code:lang==='fr'?'F':'G',listen:await recordingCheck(page,lang)});
+        assert.deepEqual(await profiles(page),saved);
+    }
+    console.log('Both Lantern Night handoffs played offline. Neither profile changed.');
     let records=saved;
     for(const task of tasks) records=await resume(page,task,records);
     assert.equal(await page.evaluate(()=>navigator.onLine),false);

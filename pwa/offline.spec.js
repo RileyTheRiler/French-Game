@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { previewGrowth } from '../e2e/preview-growth';
 import { changeLine } from '../e2e/syntax.js';
+import { lantern } from '../e2e/lantern.js';
 import { exchange } from '../e2e/exchange';
 import { returnKite } from '../e2e/return-kite';
 import { findToy } from '../e2e/garden';
@@ -814,6 +815,19 @@ test('hear both versions of all three French sentence trees after a fresh instal
     await page.goto('/lab/sentence-blueprint');
     const listen=await recordingCheck(page,'fr');
     for(const i of [0,1,2]) await changeLine(page,i,{listen});
+    expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
+    expect(await page.pageErrors()).toEqual([]);
+});
+
+test('first offline visit to Lantern Night keeps the plans covered and plays the two corrections',async({page,context})=>{
+    test.setTimeout(120_000);
+    await install(page);
+    await context.setOffline(true);
+    await page.goto('/lantern-night');
+    for(const lang of ['fr','es']){
+        await page.getByLabel('Learning language').selectOption(lang);
+        await lantern(page,lang,{code:lang==='fr'?'D':'A',listen:await recordingCheck(page,lang)});
+    }
     expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
     expect(await page.pageErrors()).toEqual([]);
 });
