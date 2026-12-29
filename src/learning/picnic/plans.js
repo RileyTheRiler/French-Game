@@ -85,7 +85,7 @@ function picnicHour(lang,rest) {
     return null;
 }
 
-// During a repair, allow a positive and a negative version of one detail.
+// A message can explicitly rule out one place or time.
 // Each side must parse on its own. "Not at five" alone supplies no time.
 const contrasts={
     fr:{
@@ -100,36 +100,7 @@ const contrasts={
     }
 };
 
-function contrast(lang,text,venues,readHour) {
-    const {split,negative,positive}=contrasts[lang];
-    const sides=text.replace(/p\.\s*m\./giu,'pm.').split(split).map(clean);
-    if(sides.length!==2 || negative.test(sides[0])===negative.test(sides[1])) return null;
-    const rejected=negative.test(sides[0]) ? 0 : 1;
-    const details=sides.map((side,i)=>{
-        const value=side.replace(i===rejected ? negative : positive,'');
-        const detail=readDetail(lang,value,venues,readHour);
-        return detail?.n===value.length ? detail : null;
-    });
-    const wanted=details[1-rejected];
-    const other=details[rejected];
-    if(!wanted || !other) return null;
-    const key=wanted.place?'place':'time';
-    return other[key] && other[key]!==wanted[key] ? {[key]:wanted[key]} : null;
-}
-
-// Keep this pure. No draft or list of unmatched phrases enters the profile.
-function decode(lang,text,repair,venues,readHour,phrases) {
-    if(typeof text!=='string' || text.length>180 || (lang!=='fr' && lang!=='es')) return null;
-    // A minus sign or range must not disappear as an ordinary hyphen.
-    if (/[-‐‑‒–—−]\s*\d/u.test(text)) return null;
-    let message=text.trimStart();
-    if(repair) {
-        const interjection=lang==='fr'?/^non[,!.]+\s*/i:/^¡?no[,!.]+\s*/i;
-        message=message.replace(interjection,'');
-        const correction=contrast(lang,message,venues,readHour);
-        if(correction) return correction;
-    }
-    let rest=clean(message);
+function affirmative(lang,rest,repair,venues,readHour,phrases) {
     const found={};
     let same;
     while(rest) {
@@ -155,6 +126,45 @@ function decode(lang,text,repair,venues,readHour,phrases) {
     }
     if(same && found[same]) return null;
     return Object.keys(found).length ? found : null;
+}
+
+function contrast(lang,text,repair,venues,readHour,phrases) {
+    const {split,negative,positive}=contrasts[lang];
+    const sides=text.replace(/p\.\s*m\./giu,'pm.').split(split).map(clean);
+    const refused=sides.filter(side=>negative.test(side));
+    if(sides.length<2 || refused.length!==1) return null;
+    const value=refused[0].replace(negative,'');
+    const other=readDetail(lang,value,venues,readHour);
+    if(!other || other.n!==value.length) return null;
+    const key=other.place?'place':'time';
+
+    // "At the station, not the park, at two." The affirmative words
+    // must supply both details independently, including a different value
+    // for the one just rejected. Never borrow a fact from the answer key.
+    const rest=sides.filter(side=>side!==refused[0]).join(' ');
+    const plan=affirmative(lang,rest,false,venues,readHour,phrases);
+    if(!plan?.[key] || plan[key]===other[key]) return null;
+    if(plan.place && plan.time) return plan;
+
+    // A short contrast ("at two, not three") still needs a prior turn.
+    if(!repair || sides.length!==2) return null;
+    const wanted=rest.replace(positive,'');
+    const one=readDetail(lang,wanted,venues,readHour);
+    return one?.n===wanted.length ? plan : null;
+}
+
+// Keep this pure. No draft or list of unmatched phrases enters the profile.
+function decode(lang,text,repair,venues,readHour,phrases) {
+    if(typeof text!=='string' || text.length>180 || (lang!=='fr' && lang!=='es')) return null;
+    // A minus sign or range must not disappear as an ordinary hyphen.
+    if (/[-‐‑‒–—−]\s*\d/u.test(text)) return null;
+    let message=text.trim();
+    if(repair) {
+        const interjection=lang==='fr'?/^non[,!.]+\s*/i:/^¡?no[,!.]+\s*/i;
+        message=message.replace(interjection,'');
+    }
+    return affirmative(lang,clean(message),repair,venues,readHour,phrases)
+        ?? contrast(lang,message,repair,venues,readHour,phrases);
 }
 
 // Assemble a reader for one conversation. Shared greetings are useful
