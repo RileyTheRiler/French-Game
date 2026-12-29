@@ -59,16 +59,16 @@ const PromptSelector = ({ onSelectPrompt }) => {
                 Write in French. Characters listen for key phrases. Try Helpful Vocabulary if a character misunderstands you.
             </p>
             {/* Difficulty Tabs */}
-            <div className="flex gap-1 sm:gap-2 justify-center">
+            <div className="flex flex-wrap gap-1 sm:gap-2 justify-center">
                 {difficulties.map((diff) => (
                     <button
                         key={diff}
                         aria-pressed={selectedDifficulty === diff}
                         onClick={() => setSelectedDifficulty(diff)}
-                        className={`px-2 sm:px-4 py-2 min-h-11 text-[13px] sm:text-base rounded-lg font-medium transition-all ${
+                        className={`max-w-full [overflow-wrap:anywhere] px-2 sm:px-4 py-2 min-h-11 text-sm sm:text-base rounded-lg font-medium transition-all ${
                             selectedDifficulty === diff
                                 ? 'bg-indigo-600 text-white'
-                                : 'bg-slate-800 text-slate-400 hover:bg-slate-700'
+                                : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                         }`}
                     >
                         {diff}
@@ -78,41 +78,36 @@ const PromptSelector = ({ onSelectPrompt }) => {
 
             {/* Prompt Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {filteredPrompts.map((prompt, idx) => (
-                    <motion.div
+                {filteredPrompts.map(prompt => (
+                    <Card
                         key={prompt.id}
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: idx * 0.1 }}
+                        initial={false}
+                        onClick={() => onSelectPrompt(prompt)}
+                        className="h-full min-w-0 p-4 sm:p-6 [overflow-wrap:anywhere] cursor-pointer hover:bg-white/5 hover:border-indigo-500/30 transition-colors group"
                     >
-                        <Card
-                            onClick={() => onSelectPrompt(prompt)}
-                            className="h-full cursor-pointer hover:bg-white/5 hover:border-indigo-500/30 transition-all group"
-                        >
-                            <div className="flex justify-between items-start mb-3">
-                                <span className="text-3xl">{prompt.icon}</span>
-                                <Badge variant="primary">+{prompt.xpReward} XP</Badge>
-                            </div>
+                        <div className="flex flex-wrap gap-2 justify-between items-start mb-3">
+                            <span className="text-3xl">{prompt.icon}</span>
+                            <Badge variant="primary" className="max-w-full">+{prompt.xpReward} XP</Badge>
+                        </div>
 
-                            <h3 className="text-lg font-bold text-white mb-1 group-hover:text-indigo-300 transition-colors">
-                                {prompt.title}
-                            </h3>
+                        <h3 className="text-lg font-bold text-white mb-1 group-hover:text-indigo-300 transition-colors">
+                            {prompt.title}
+                        </h3>
 
-                            <p className="text-slate-400 text-sm mb-3">{prompt.description}</p>
+                        <p className="text-slate-300 text-sm mb-3">{prompt.description}</p>
 
-                            <div className="flex items-center gap-2 text-xs text-slate-400">
-                                <MessageCircle size={12} />
-                                <span>Chat with {prompt.npcName}</span>
-                            </div>
+                        <div className="flex items-center gap-2 text-xs text-slate-300">
+                            <MessageCircle size={12} />
+                            <span>Chat with {prompt.npcName}</span>
+                        </div>
 
-                            <div className="mt-3 pt-3 border-t border-white/5">
-                                <p className="text-xs text-slate-400 flex items-center gap-1">
-                                    <Target size={12} />
-                                    <span className="break-words">{prompt.goal}</span>
-                                </p>
-                            </div>
-                        </Card>
-                    </motion.div>
+                        <div className="mt-3 pt-3 border-t border-white/5">
+                            <p className="text-xs text-slate-300 flex items-center gap-1">
+                                <Target size={12} />
+                                <span className="break-words">{prompt.goal}</span>
+                            </p>
+                        </div>
+                    </Card>
                 ))}
             </div>
         </div>

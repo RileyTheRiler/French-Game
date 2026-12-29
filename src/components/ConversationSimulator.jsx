@@ -216,39 +216,34 @@ const ConversationSimulator = () => {
                 subtitle="Real-world dialogues to improve your speaking skills."
                 onBack={onExit}
             >
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 p-4">
-                    {SCENARIOS.map((scenario, idx) => (
-                        <motion.div
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 px-1 sm:p-4">
+                    {SCENARIOS.map(scenario => (
+                        <Card
                             key={scenario.id}
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: idx * 0.1 }}
+                            initial={false}
+                            onClick={() => startScenario(scenario)}
+                            className="h-full min-w-0 p-4 sm:p-6 [overflow-wrap:anywhere] cursor-pointer hover:bg-white/5 hover:border-white/20 transition-colors group"
                         >
-                            <Card
-                                onClick={() => startScenario(scenario)}
-                                className="h-full cursor-pointer hover:bg-white/5 hover:border-white/20 transition-all group"
-                            >
-                                <div className="flex justify-between items-start mb-4">
-                                    <div className="p-3 bg-indigo-500/20 rounded-xl text-indigo-400 group-hover:bg-indigo-500 group-hover:text-white transition-colors">
-                                        <MessageCircle size={24} />
-                                    </div>
-                                    <Badge variant="primary">+{scenario.xpReward} XP</Badge>
+                            <div className="flex flex-wrap gap-2 justify-between items-start mb-4">
+                                <div className="p-3 bg-indigo-500/20 rounded-xl text-indigo-400 group-hover:bg-indigo-500 group-hover:text-white transition-colors">
+                                    <MessageCircle size={24} />
                                 </div>
-                                <h3 className="text-xl font-bold text-white mb-2">{scenario.title}</h3>
-                                <p className="text-slate-400 text-sm mb-4">{scenario.description}</p>
-                                <div className="mt-auto flex items-center justify-between">
-                                    <span className="text-xs uppercase tracking-wider font-bold text-slate-400 bg-slate-900/50 px-2 py-1 rounded">
-                                        {scenario.difficulty}
-                                    </span>
-                                    <Badge
-                                        variant="outline"
-                                        className="text-[10px] text-indigo-200 border-indigo-400/40"
-                                    >
-                                        {Object.keys(scenario.nodes).length} possible turns
-                                    </Badge>
-                                </div>
-                            </Card>
-                        </motion.div>
+                                <Badge variant="primary" className="max-w-full">+{scenario.xpReward} XP</Badge>
+                            </div>
+                            <h3 className="text-xl font-bold text-white mb-2">{scenario.title}</h3>
+                            <p className="text-slate-300 text-sm mb-4">{scenario.description}</p>
+                            <div className="mt-auto flex flex-wrap gap-2 items-center justify-between">
+                                <span className="max-w-full text-xs uppercase tracking-wider font-bold text-slate-300 bg-slate-900/50 px-2 py-1 rounded">
+                                    {scenario.difficulty}
+                                </span>
+                                <Badge
+                                    variant="outline"
+                                    className="max-w-full text-xs text-indigo-200 border-indigo-400/40"
+                                >
+                                    {Object.keys(scenario.nodes).length} possible turns
+                                </Badge>
+                            </div>
+                        </Card>
                     ))}
                 </div>
             </GameLayout>
