@@ -92,6 +92,7 @@ export default function Reader({ course, collection, level }) {
                         <BookOpen size={18}/>Open passage
                     </button>
                     <p className="rp-note">Read at any level. This practice leaves your progress unchanged.</p>
+                    <p className="rp-note">The bakery recording comes with the installed game. For every passage offline, choose <b>Save audio</b> in <Link className="ll-link" to="/sounds">Sounds</Link>.</p>
                     {!collection && lang==='fr' && <Link className="ll-link" to="/smart-import">Add French words in the importer <ArrowRight size={16}/></Link>}
                 </div>
             </div>}

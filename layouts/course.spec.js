@@ -16,6 +16,7 @@ const tags = ['wcag2a','wcag2aa','wcag21a','wcag21aa'];
 function entries(lang) {
     return [
         '/', '/map', '/grow', '/grow/moves', '/grow/hello', '/picnic', '/stickers', '/stickers/together', '/practice', '/progress', '/check-in', '/sounds',
+        '/sounds/read', ...(lang==='fr'?['/smart-import']:[]),
         '/sounds/walk', '/sounds/rehearsal', '/sounds/travel', '/sounds/practice?voices=mixed', '/lessons', '/spelling', '/work', '/relay',
         '/messages', '/messages/bakery', '/messages/meet', '/mission/bakery',
         '/scenes', '/scenes/cafe_order', '/evidence',
@@ -67,7 +68,11 @@ for (const lang of ['fr','es']) {
                 Object.defineProperty(window,'speechSynthesis',{value:undefined});
             },lang);
             await page.goto(route,{waitUntil:'domcontentloaded'});
-            await expect(page.getByLabel('Learning language')).toHaveValue(lang);
+            if (route==='/smart-import') {
+                await expect(page.getByRole('heading',{name:'Smart Content Importer'})).toBeVisible();
+            } else {
+                await expect(page.getByLabel('Learning language')).toHaveValue(lang);
+            }
             const main = page.getByRole('main');
             const actions = main.locator(':is(button,a[href],input,select,textarea):visible');
             await expect(actions.first()).toBeVisible();
@@ -88,7 +93,7 @@ for (const lang of ['fr','es']) {
                     }
                 });
             }
-            await enlargeText(page);
+            await enlargeText(page,'main');
             for (const [width,height] of [[320,736],[801,690]]) {
                 await test.step('200% text and wider spacing at '+width+' px',()=>checkLargeText(page,width,height));
             }

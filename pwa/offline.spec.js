@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { shareBook } from '../e2e/family';
+import { useReader } from '../e2e/passage';
 import { playStop, dayVoices } from '../e2e/pierre';
 import { stops } from '../src/games/SentenceBuilder/scenarios';
 import { fillAlbum } from '../e2e/album';
@@ -708,6 +709,18 @@ test('answer Mum about both pages on a first offline visit in both languages',as
     for (const lang of ['fr','es']) {
         await page.getByLabel('Learning language').selectOption(lang);
         await shareBook(page,lang,{listen:await recordingCheck(page,lang),repair:true});
+    }
+    expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
+    expect(await page.pageErrors()).toEqual([]);
+});
+
+test('read private text and play the first recorded passages on an initial offline visit',async({page,context})=>{
+    await install(page);
+    await context.setOffline(true);
+    await page.goto('/sounds/read');
+    for (const lang of ['fr','es']) {
+        await page.getByLabel('Learning language').selectOption(lang);
+        await useReader(page,lang,{listen:await recordingCheck(page,lang)});
     }
     expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
     expect(await page.pageErrors()).toEqual([]);
