@@ -1,11 +1,11 @@
 # Prioritized backlog
 
-## Lina’s sticker book · 28 December
+## Lina’s sticker book · 28–29 December
 
 - [x] P1 · Give each object a spoken question and each position a separate question and answer, with words available offline.
-- [ ] P1 · Let a player tell Lina where to put a sticker, see her interpretation and correct it. Let the pair switch roles with a different picture.
-- [ ] P1 · Check short answers, corrections, questions, ambiguity and regional alternatives in both languages. Keep an editable reply when Lina cannot follow it.
-- [ ] P1 · Test the album without audio, with the keyboard, offline, on small and large screens and after an update.
+- [x] P1 · Let a player tell Lina where to put a sticker, see her interpretation and correct it. Let the pair switch roles with a different picture.
+- [x] P1 · Check short answers, corrections, questions, ambiguity and regional alternatives in both languages. Keep an editable reply when Lina cannot follow it.
+- [x] P1 · Test the album without audio, with the keyboard, offline, on small and large screens and after an update.
 - [ ] P2 · Test with new speakers and a new picture a week later. Ask what the learner communicated and what support they used.
 
 ## Practice by activity · 28 December
@@ -14,7 +14,7 @@
 - [x] P1 · Recommend the activity the player found difficult, including the distinction between choosing a form and correcting a sentence.
 - [x] P1 · Preview the next mixed round, show why each card appears and offer a round at just the chosen level.
 - [x] P1 · Verify both languages on emulated phones and offline, including an update with existing learner records.
-- [ ] P1 · Give a familiar request a different listener and purpose. Let the player find out what their listener understood.
+- [x] P1 · Use a familiar location question for a new purpose and reverse roles. Let the player find out what their listener understood.
 - [ ] P2 · Test whether people understand the suggestions and can apply a familiar pattern independently after a gap.
 
 ## Other ways to say it · 28 December

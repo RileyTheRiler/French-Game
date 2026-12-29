@@ -57,3 +57,15 @@ A successful exchange in this story can still draw on the cards, previous messag
 After a trip to the market, Sam asks *¿Paso por la biblioteca?* A reply like *En el mercado, no en la biblioteca* fixes the pickup point. *No en la biblioteca, en el mercado* puts the rejection first. The same destination should emerge in either order. For the other ending, *À quatre heures, pas à cinq* fixes the time. A denial such as *Pas à cinq heures* leaves the time open. The game asks for a positive detail.
 
 The [regression examples](../src/learning/picnic/replies.test.js) exercise both orders and reject mixed, incomplete and contradictory corrections. They are examples that we wrote and used during development. For an independent check, invite speakers who have not seen the accepted forms to propose arrangements and fix misunderstandings. Ask a second person what each message means before revealing the software’s interpretation. Separate a missed usable reply, an unsafe guess and a genuinely ambiguous message. Keep the results out of learner records.
+
+## Lina’s sticker book
+
+A child and Lina look for a ball in [Where did it go?](https://french-game-beryl.vercel.app/grow/where). In [the sticker book](https://french-game-beryl.vercel.app/stickers), four objects from the playroom turn up in two pictures of that garden. Anyone can play without completing the story first.
+
+1. **Only you see the first picture.** Lina asks about one object. Two stickers share the bench. A reply that names just the bench invites a more specific question. *Sur ou sous le banc ?* or *¿Encima o debajo de la banca?*
+2. **The reply changes the page.** Lina acts on a direction she understands. If the book lands where the teddy should go, compare your picture with hers and explain where to move the book. Her response is evidence of how this scripted listener interpreted a message.
+3. **Only Lina sees the new picture.** All four stickers move. Ask about a different object. Lina answers a clear question about another object too. Place your sticker using the spoken clue or open its text. Then compare the two positions at the same landmark and try asking again aloud.
+
+This draws on a real feature of collaborative tasks. [Madureira & Schlangen (2023)](https://aclanthology.org/2023.eacl-main.169/) documented how people ask for clarification in a drawing game. The sticker task borrows the need for information and the chance to repair a misunderstanding. Whether this improves later French or Spanish use is an open question. Repeating the game can also train a player to recognise the four locations.
+
+A useful follow-up would give a learner and a new partner different pictures of a different place. Give the partner a reason to check one ambiguous instruction. Observe whether they can place an item, resolve the ambiguity and reverse roles without seeing the previous phrases. Record separately which clues they asked for. Use a fresh picture after a delay. A single completion on the original screen cannot answer the retention question.

@@ -1,6 +1,8 @@
-# LingoLift · 28 December 2026
+# LingoLift · 29 December 2026
 
 [Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
+
+Open [Lina’s sticker book](https://french-game-beryl.vercel.app/stickers). Lina wants to copy your picture. Try naming just the bench, *le banc* or *la banca*, to hear a follow-up. Give a direction or select **Choose a phrase**. If a sticker lands in the wrong place, use **See your picture** and send a correction. Swap roles, ask about the item in your hand and use Lina’s clue to place it. **Text view** works on both pages. When you finish, open **How to ask** or compare the two positions.
 
 Choose an activity level in [Practice](https://french-game-beryl.vercel.app/practice) and look at **Your next mix**. A player who misses three B1 sentence corrections and answers four B1 listening questions correctly across two units can try an A2 correction and a B2 listening question together. Select **Why this card?** to check what prompted each choice. **B1 only** keeps all eight cards at B1 for this round. Both options leave your setting alone.
 
@@ -78,7 +80,7 @@ For the optional review, see [how to compare an independent translation with the
 
 ## Next
 
-First, see whether new players can explain the character’s age and use their own words with Lina. Check speech, installation, recording and interrupted playback on physical iOS and Android devices. Arrange independent review of both languages, including dialect choices and the leap from guided listening to unscripted speech. Streaks and cross-device sessions are deferred. Learners can play without signing up.
+Check pronunciation differences in their actual contexts and compare the letter groups with the recorded instructions. Then see whether new players can explain the character’s age and use their own words with Lina. Check speech, installation, recording and interrupted playback on physical iOS and Android devices. Arrange independent review of both languages, including dialect choices and the leap from guided listening to unscripted speech. Streaks and cross-device sessions are deferred. Learners can play without signing up.
 
 [Backlog](ROADMAP.md) · [Narrative research](docs/NARRATIVE.md) · [Change log](CHANGELOG.md) · [Decisions](DECISIONS.md)
 

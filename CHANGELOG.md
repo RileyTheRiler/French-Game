@@ -322,3 +322,10 @@
 - Open **Why this card?** to see which cards were already due, which give a second try and which draw on recent attempts. The explanation stays tied to the start of that round.
 - Recommendations distinguish practising a correction from choosing a form. They also keep story questions separate from other reading.
 - Reuse existing card histories for each language. The change leaves the selected level, the character’s age, the schedule and the save format in place.
+
+## 29 December 2026 · Lina’s sticker book
+
+- Revisit the garden from **Where did it go?** through Practice, the growth journal or the end of the scene. The two-page game is open at any age.
+- Tell Lina where one of four familiar objects belongs. Compare her page with yours and correct a misunderstanding. Switch roles and use her clue to complete a new picture.
+- Type a reply or edit a phrase. Listen, read or use a text description and keyboard controls. Compare the two positions at either landmark. In French, hear two ways to ask the same question.
+- Added 40 recordings and included the lines and individual word clips in the offline installation. No additional account, saved drafts, microphone or change to a profile is needed.

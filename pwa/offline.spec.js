@@ -1,4 +1,12 @@
 import { expect, test } from '@playwright/test';
+import { playStickerBook } from '../e2e/stickers';
+import { stickerLines } from '../src/learning/stickers/lines';
+import { phraseTokens } from '../src/pronunciation/tokenize';
+import { analyzeWord } from '../src/pronunciation/analyze';
+import { slicePath } from '../src/learning/speechPacks';
+import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { cwd } from 'node:process';
 import { seedMix } from '../e2e/mix';
 import { askForWater, finishGreeting } from '../e2e/first-requests';
 
@@ -381,6 +389,55 @@ test('choose targeted practice offline and keep a one-level round separate',asyn
     await page.reload();
     await expect(page.locator('.mix-reason summary')).toContainText('B1 only');
     expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('lingolift.v1.fr')))).toEqual(p);
+    expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
+    expect(await page.pageErrors()).toEqual([]);
+});
+
+test('use the sticker book with only the starter download, including individual sounds and words',async({page,context})=>{
+    await install(page);
+    await context.setOffline(true);
+    await page.goto('/stickers');
+    for(const lang of ['fr','es']) {
+        await page.getByLabel('Learning language').selectOption(lang);
+        const root=cwd();
+        const index=JSON.parse(await readFile(root+'/src/learning/data/'+lang+'-speech.json','utf8'));
+        const needed=new Set();
+        for(const sentence of stickerLines(lang)) {
+            const line=sentence.toLowerCase();
+            needed.add(line);
+            for(const {word,next,phrase} of phraseTokens(line)) {
+                const sound=analyzeWord(word,lang,next,phrase);
+                expect(sound.approximate,word).toBe(false);
+                needed.add(word);
+                if(sound.link||sound.muted) needed.add(word+' '+next);
+            }
+        }
+        const clips=[];
+        for(const text of needed) {
+            const [i,offset,size]=index.clips[text];
+            if(i<index.core) continue;
+            const source=await readFile(root+'/public/speech/'+index.files[i]);
+            const hash=createHash('sha256').update(source.subarray(offset,offset+size)).digest('hex');
+            clips.push({path:slicePath(index.files[i],offset,size),text,hash});
+        }
+        // Read what was installed before the first visit to the game.
+        const wrong=await page.evaluate(async items=>{
+            const failed=[];
+            for(const {text,path,hash} of items) {
+                const file=await caches.match(path,{ignoreSearch:true});
+                if(!file) {failed.push(text);continue;}
+                const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+                if(Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')!==hash) failed.push(text);
+            }
+            return failed;
+        },clips);
+        expect(wrong).toEqual([]);
+        await playStickerBook(page,lang,async scope=>{
+            const before=await page.evaluate(()=>window.started.length);
+            await scope.getByRole('button',{name:'Listen',exact:true}).click();
+            await expect.poll(()=>page.evaluate(()=>window.started.length)).toBe(before+1);
+        });
+    }
     expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
     expect(await page.pageErrors()).toEqual([]);
 });

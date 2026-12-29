@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+import { firstSticker, heading, reply, secondSticker } from '../e2e/stickers';
+import { direction, places } from '../src/learning/stickers/lines';
 import { seedMix } from '../e2e/mix';
 import { finishGreeting } from '../e2e/first-requests';
 
@@ -746,4 +748,44 @@ test('choose a Spanish mix, inspect a reason, switch to French and opt for B1 on
     await fits(page);
     expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('lingolift.v1.es')))).toEqual(p);
     expect(await page.pageErrors()).toEqual([]);
+});
+
+test('use sticker phrases, swap roles and place a sticker by touch or pointer',async({page})=>{
+    await page.goto('/stickers');
+    for(const lang of ['fr','es']) {
+        await page.getByLabel('Learning language').selectOption(lang);
+        const first=await firstSticker(page,lang);
+        await fits(page);
+        await press(button(page,'Choose a phrase'));
+        const phrase=page.locator('.sb-option').filter({hasText:first.short}).locator('button').first();
+        await press(button(page,'Word sounds'));
+        await press(phrase.locator('[data-pronounce]').first());
+        const dialog=page.getByRole('dialog');
+        await expect(dialog.locator('.pair').first()).toBeVisible();
+        await page.keyboard.press('Escape');
+        await press(button(page,'Inspecting words'));
+        await expect(reply(page)).toHaveValue('');
+        await press(phrase);
+        await expect(reply(page)).toHaveValue(first.short);
+        await press(button(page,'Send'));
+        await press(button(page,'Swap roles'));
+        const next=await secondSticker(page,lang);
+        await reply(page).fill(next.line);
+        await press(button(page,'Send'));
+        await press(button(page,'Listen slowly'));
+        const pins=page.locator('.sb-pin');
+        await expect(pins).toHaveCount(4);
+        await press(button(page,'Read clue'));
+        const line=await page.locator('.sb-speech .sb-line').textContent();
+        const spot=places.findIndex(p=>direction(lang,next.thing,p).text===line);
+        expect(spot).toBeGreaterThanOrEqual(0);
+        await fits(page);
+        await press(pins.nth((spot+1)%4));
+        await expect(heading(page)).toHaveText('Look again');
+        await press(pins.nth(spot));
+        await expect(heading(page)).toHaveText('Book complete!');
+        await press(page.locator('.sb-question summary'));
+        await expect(page.locator('.sb-question')).toContainText(next.line);
+        await fits(page);
+    }
 });
