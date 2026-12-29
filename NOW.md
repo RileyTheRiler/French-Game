@@ -6,6 +6,8 @@
 
 In the [Growth journal](https://french-game-beryl.vercel.app/grow), open **What do the ages mean?** and choose the glass of water. **18 to 30 months** shows three separate sets of reports and what caregivers marked on a grammar checklist at 24 months. In French, compare *l’eau* in the picture label with *eau* by itself below. Both have their own recordings. The counts describe groups of children. Your character follows a story and your own practice results stay separate.
 
+Already playing an earlier version? Open it online to download the update. Finish your turn and close all LingoLift tabs and app windows. Reopen the game to use the new version. Keep your site data to retain progress and audio.
+
 Using larger text? In [Practice](https://french-game-beryl.vercel.app/practice), look for all six level buttons. The four main destinations can move to two rows at the bottom of a narrow screen. In [Word recall](https://french-game-beryl.vercel.app/practice/recall), put the cursor inside a word and tap an accent key. **Check** moves below the answer when space is tight.
 
 Try a spelling correction with the text enlarged. Open [Which fountain?](https://french-game-beryl.vercel.app/spelling/meeting) in French. Try *Ou*, then revise it to *où* using the accent key. In Spanish, open [Asking questions](https://french-game-beryl.vercel.app/lessons?topic=questions) and try *Dónde* in the first gap. On a narrow screen **Check** should fit just below the answer.

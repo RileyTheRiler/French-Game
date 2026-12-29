@@ -9,6 +9,13 @@
 - [ ] P2 · Ask players what they think a bar measures. Ask them to try a phrase before opening its example. Observe whether it interrupts a first visit or helps someone use the picture word.
 - [ ] P2 · With consent, try the same question later with a different toy and location. Record what the listener understood before and after asking for another clue. Check spoken and written replies separately.
 
+## Keeping an activity open during updates · 29 December
+
+- [x] P1 · Reproduce a blank Practice page in a second tab during an update. Download the new version while the old one can still open its activities.
+- [x] P1 · Test what happens to unsent text and both profiles, including a first launch of the new game with no network.
+- [x] P1 · Keep a route back to the world and a reload control available when a lesson file cannot load. Cover the bilingual game and the original French collection.
+- [ ] P2 · Test how a standalone installation and a browser tab share an update on a physical phone. Check background suspension, reopening after a long gap and the effect of any additional windows.
+
 ## Reading on a small screen · 29 December
 
 - [x] P1 · Keep language selection, the main menu and every practice level reachable with large or widely spaced text.

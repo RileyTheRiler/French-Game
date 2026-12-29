@@ -354,6 +354,11 @@
 - In conversations, the listening control stays beside or directly below the line it plays. The spelling exercise keeps a full-width answer field when the input and button are stacked.
 - Correct a spelling or practise a grammar form with doubled text and extra spacing. On a narrow phone the button now stays in the same column as the answer.
 
+## 29 December 2026 · Finish your turn before an update
+
+- A downloaded update waits for all LingoLift tabs and app windows to close. You can finish writing or open another activity in the current version. Close the game after your turn and open it again to start the update.
+- If an activity file cannot load, choose **Back to the world** or **Reload activity**. You can retry the original address in the older French collection too.
+
 ## 29 December 2026 · Try a phrase
 
 - Once you have chosen a picture, try a short line in your own words. Listen to one possible answer at two speeds and explore its letter groups. All sixteen examples are available offline with the starter audio.

@@ -47,6 +47,8 @@ For shorter French rounds, [build a sentence](https://french-game-beryl.vercel.a
 
 Open the game online once to cache the app and starter audio. Use your browser’s install or Add to Home Screen command where supported. Visit Sounds to save the rest of a language’s audio for offline use. The bundled examples use synthesized speech. Microphone practice is optional. Local recordings are kept in memory for playback and released when you leave the exercise. Optional browser dictation can use a remote speech service.
 
+The browser downloads updates in the background when you open the game online. Finish your turn, close all LingoLift tabs and app windows, then open it again to start the new version. A refresh while the game is still open in another tab can keep the existing version.
+
 Progress is stored on the current browser and origin. Clearing site data can remove it. The bilingual game needs no paid API or server credentials.
 
 ## Run locally
@@ -68,7 +70,7 @@ Run `npm run build` in a current checkout and keep the previous production build
 npm run test:upgrade -- ../previous/dist
 ```
 
-The check serves each build in turn on a temporary loopback address. It makes a correction due in each language, starts two different picnic plans and saves the audio. It verifies that the newly installed app keeps both records and reuses unchanged optional packs. With the network and device voice disabled it checks the audio bytes in both partner games, completes both plans and checks each profile again. It uses a fresh Chromium context. The check has no access to your browser profile.
+The check serves each build in turn on a temporary loopback address. It makes a correction due in each language, starts two different picnic plans and saves the audio. It opens another tab while the update installs and leaves a draft in the first tab. With the network off, it checks the draft and opens Practice and Progress before closing the last tab. It then relaunches the new version offline, checks both records and reconnects to check for additional audio packs. Every unchanged pack must be reused. With the network and device voice disabled it checks the audio bytes in both partner games, completes both plans and checks each profile again. It uses a fresh Chromium context. The check has no access to your browser profile.
 
 ## Verify changes
 

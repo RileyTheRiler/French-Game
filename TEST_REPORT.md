@@ -742,3 +742,24 @@ The same 288 form layouts changed from 36 failures to zero. The comparison cover
 - On that build, with four other browser workers active, seven of eight offline tests passed. The Spanish case finished a download after a deliberate interruption, reached the end of **My turn** and hit its 60-second test limit during slow playback. The entire offline suite passed when rerun with less concurrent work and the same time limits. The Spanish test completed in 30.3 seconds. No app, data or timeout changes were made between these two runs.
 - The update from `ed79857` kept both profiles and the saved speech packs. Both interrupted plans finished offline and the exact French and Spanish clues played. No speech packs needed to be fetched again.
 - All 177 layout cases passed on the same build across four standard viewports and two with 200% text and custom spacing. That run included 354 automated accessibility scans. No unhandled browser error or HTTP failure was recorded. Phone profiles and automated scans cannot establish how an operating system keyboard, switch control or screen reader behaves on a physical phone.
+
+### Updating with more than one tab open
+
+Two runs of the previous upgrade check from `ed79857` to `b9903be` exceeded 45 seconds when repeatedly navigating a second tab during installation. Two intervening attempts passed. Further logging changed the timing and five runs passed. We then removed manual refreshes from the experiment. The first tab automatically opened the new version. The second tab, opened during installation, still had the old entry two minutes later.
+
+In a separate reproduction we selected Practice in that tab as soon as the first tab had updated. The old script requested `Practice-Ct_Omxu2.js` and its dependencies. They returned 404, and the page no longer had a main region. This was an actual stale page even though the installation looked successful in the first tab. The new two-tab check failed against `b9903be`.
+
+The replacement worker now waits for the last client to close. During development, one test read the worker too early. Playwright’s in-page predicate returned a promise immediately. Polling its resolved value fixed the timing check. With the same release code and no retries the check passed twice from `ed79857`. It also passed from `3c54acc` and `7c5ca0e`. The first two versions reused all saved speech packs. From `7c5ca0e`, 32 new packs were requested and all unchanged ones were reused.
+
+The check leaves `¿Dónde está mi pelota?` unsent during the update. It verifies the draft before closing, opens Practice offline in a second tab and tests Progress after the original tab closes. The test closes both tabs and inspects the very first offline page on reopening. It must come from the new worker and use the new entry file. Both language profiles, recorded model bytes and interrupted picnic plans still have to pass. We make no promise that a draft survives closing its tab.
+
+### A missing file without an offline installation
+
+- Blocking the built Practice file with a 404 reproduced a failed dynamic import, an uncaught page error and no way back to the world. The new error boundary let the player return with the first French picture match intact. A reload after restoring the file opened Practice with the same profile.
+- The first Falling Words test interrupted only the preload. Browser request records showed a second, successful request for the same module. Keeping it unavailable until the recovery message appeared tested both paths. Retrying with Enter after the file became available opened the original route with a working timer and pause button.
+- Both cases passed three times each on a 320-pixel Chromium touch profile with enlarged and spaced text. The two new compatibility checks cover different application shells.
+- The 918 unit and component tests in 79 files and all 18 speech input tests passed. Lint reported zero errors and the same 51 warnings.
+
+### Final local checks after both fixes
+
+A clean archive of `454e602` matched the local production build. All 39 Chromium phone cases and all eight installed-app tests passed on that build. The Spanish download interruption and recovery finished in 36.2 seconds. The first and last launch checks passed from both `ed79857` and `7c5ca0e`, with zero and 32 new pack requests respectively. Both plans finished offline after each upgrade. The release script passed against the local production server. An additional 128 word panel checks found no layout, scroll reset or browser errors.
