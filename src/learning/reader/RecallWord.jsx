@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { ArrowRight, Eye } from 'lucide-react';
 import { compareRecall } from './passage';
 import Words from '../../pronunciation/Words';
@@ -18,6 +18,10 @@ export default function RecallWord({ word, lang, local, finish }) {
     const [result,report]=useState('');
     const [letter,show]=useState(false);
     const done=result==='same' || result==='reveal';
+    const outcome=useRef(null);
+    useLayoutEffect(()=>{
+        if (done) outcome.current?.focus();
+    },[done]);
     function edit(value) {
         report('');
         write(value);
@@ -39,7 +43,7 @@ export default function RecallWord({ word, lang, local, finish }) {
     return <div className="rp-side">
         <h2>What’s missing?</h2>
         {done?<div className="rp-result">
-            <p role="status">{result==='same'?'That’s the word on the page.':'Here’s the original word.'}</p>
+            <p role="status" ref={outcome} tabIndex={-1}>{result==='same'?'That’s the word on the page.':'Here’s the original word.'}</p>
             <strong className="rp-answer"><Words lang={lang}>{word}</Words></strong>
             {draft && result==='reveal' && <p>You wrote <b lang={lang}>{draft}</b></p>}
             <ReadAloud word text={word} lang={lang} local={local}/>

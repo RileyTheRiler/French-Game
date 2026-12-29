@@ -140,7 +140,7 @@ export default function Paper({ pages, index, sample, lang, collection, examples
         {hidden?<RecallWord word={focus} lang={lang} local={local} finish={()=>begin(false)}/> :
             <div className="rp-side">
                 {selected?<><label>Selected word
-                    <select lang={lang} value={selected} onChange={event=>choose(event.target.value)}>
+                    <select ref={collection?.selection} lang={lang} value={selected} onChange={event=>choose(event.target.value)}>
                         {choices.map(word=><option key={word} value={word}>{word}</option>)}
                     </select>
                 </label>
@@ -149,7 +149,7 @@ export default function Paper({ pages, index, sample, lang, collection, examples
                 </button>
                 <WordNotes lang={lang} word={focus} entries={listed.get(key)}
                     examples={examples.get(key)} add={collection?.add}/>
-                {collection?.notice}
+                {collection?.added===focus && collection?.notice}
                 </> : <p>No words to practise on this page. Try a word of up to 80 letters in the Latin alphabet.</p>}
             </div>}
     </div>;

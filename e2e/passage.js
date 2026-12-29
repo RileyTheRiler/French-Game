@@ -1,0 +1,54 @@
+import { expect } from '@playwright/test';
+import { french } from '../src/learning/data/fr.js';
+import { spanish } from '../src/learning/data/es.js';
+import { phraseTokens } from '../src/pronunciation/tokenize.js';
+
+const button=(page,name)=>page.getByRole('button',{name,exact:true});
+
+export async function useReader(page,lang,{listen,press=control=>control.click(),check}={}) {
+    const click=text=>press(button(page,text));
+    const paper=page.locator('.rp-lines');
+    const passage=lang==='fr'?'Où ? OU ? Où est mon ballon ?':'¿Cómo? Como. ¿Cómo está mi pelota?';
+    const word=lang==='fr'?'Où':'Cómo';
+    const profile=()=>page.evaluate(l=>localStorage.getItem('lingolift.v1.'+l),lang);
+    const before=await profile();
+    const edit=page.locator('.rp-reader textarea');
+    await edit.fill(passage);
+    await click('Read my text');
+    await expect(paper).toHaveText(passage);
+    await expect(paper.locator('button[data-pronounce]')).toHaveCount(phraseTokens(passage).length);
+    await press(paper.locator('button[data-pronounce]').first());
+    await expect(page.locator('.sound-heading strong')).toHaveText(word);
+    if(check) await check(page);
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.rp-side select')).toHaveValue(word);
+    await click('Cover this word');
+    await expect(paper).toHaveText(lang==='fr'?'____ ? OU ? ____ est mon ballon ?':'¿____? Como. ¿____ está mi pelota?');
+    await expect(paper.getByRole('button')).toHaveCount(0);
+    const answer=page.getByLabel('Your word',{exact:true});
+    await answer.fill(lang==='fr'?'ou':'como');
+    await click('Check word');
+    await expect(page.locator('.rp-side')).toContainText('accent marks');
+    await answer.fill(word);
+    await click('Check word');
+    await expect(page.locator('.rp-result')).toContainText('That’s the word on the page.');
+    await expect(page.locator('.rp-result [role=status]')).toBeFocused();
+    await click('Back to the page');
+    await click('Edit text');
+    await expect(edit).toHaveValue(passage);
+    await page.getByLabel('Choose a passage').selectOption('bakery');
+    await click('Open passage');
+    const [text,question,answerText]=(lang==='fr'?french:spanish)[0].read;
+    await expect(paper).toHaveText(text);
+    if (listen) await listen(page.locator('.rp-audio'),text,'Listen to page');
+    await expect(page.locator('.rp-prompt')).toContainText(question);
+    await expect(page.locator('.rp-prompt')).not.toContainText(answerText);
+    await click('Show an answer');
+    await expect(page.locator('.rp-prompt')).toContainText(answerText);
+    await expect(page.locator('.rp-prompt button[data-pronounce]').first()).toBeVisible();
+    await click('Choose text');
+    await expect(edit).toHaveValue(passage);
+    await click('Clear text');
+    await expect(edit).toHaveValue('');
+    expect(await profile()).toEqual(before);
+}

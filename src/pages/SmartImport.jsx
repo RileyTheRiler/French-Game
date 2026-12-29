@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useVocabulary } from '../context/VocabularyContext';
 import WordDetailModal from '../components/SmartImport/WordDetailModal';
 import Reader from '../learning/reader/Reader';
@@ -10,13 +10,19 @@ export default function SmartImport() {
     const [word,select]=useState('');
     const [added,confirm]=useState('');
     const [warning,warn]=useState(false);
+    // Saving removes the opener from the DOM. The native dialog
+    // can restore it only on dismissal without saving.
+    const selection=useRef(null);
+    useLayoutEffect(()=>{
+        if (added) selection.current?.focus();
+    },[added]);
     useEffect(()=>{
         const failed=()=>warn(true);
         window.addEventListener(saveWarning,failed);
         return ()=>window.removeEventListener(saveWarning,failed);
     },[]);
     const collection=useMemo(()=>({
-        vocabulary,
+        vocabulary,selection,added,
         add:select,
         notice:added && <p role="status" className="rp-note">
             {warning?'The browser reported a storage problem. Your new word may be temporary.':

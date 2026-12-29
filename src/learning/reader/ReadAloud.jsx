@@ -16,7 +16,7 @@ export default function ReadAloud({ text, lang, local, word=false }) {
         function read(index) {
             show(slow?'slow':'normal');
             playExample(lines[index],lang,{
-                offlineOnly:local, rate:slow?.62:.92,
+                offlineOnly:local, rate:slow ? .62 : .92,
                 onStop:()=>show(''),
                 onEnd:()=>{ if (index+1<lines.length) read(index+1); },
                 onError:()=>show('unavailable')
