@@ -11,6 +11,7 @@ import { growth, situationHandled, stages } from '../model';
 import { errands } from '../data/errands';
 import { Character, Cyclist, Vehicle } from './Avatar';
 import Block from './Block';
+import { Prop } from './Props';
 import './street.css';
 
 function Errand({ place }) {
@@ -174,6 +175,11 @@ export default function Street({ place, visit }) {
             <span className="ll-label">Town practice · {stages[place].level}</span>
             <p>Take another role to try longer conversations and missions. Your character’s own lines grow with the kite story.</p>
         </div>}
+        {place===1 && <Link to="/garden" className="ll-garden-link">
+            <Prop name="bear"/>
+            <span><strong>Hide and seek</strong>Find a toy in the bakery garden, then hide one for Lina.</span>
+            <ArrowRight size={22}/>
+        </Link>}
         <StoryInvite level={stages[place].level}/>
         <Errand place={place} key={place}/>
         <People place={place} lang={lang}/>

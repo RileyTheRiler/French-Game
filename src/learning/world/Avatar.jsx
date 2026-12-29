@@ -94,7 +94,7 @@ function Keepsake({stage,fraction,bodyLength}) {
     return null;
 }
 
-export function Character({ stage = 0, moving = false, portrait = false, facing = 1, fraction: progress = 0, motion }) {
+export function Character({ stage = 0, moving = false, portrait = false, facing = 1, fraction: progress = 0, motion, showBall = true }) {
     const {bodyLength,legLength,pose,height,fraction} = appearance(stage,progress);
     const shoulder = -legLength - bodyLength;
     const jacket = ['#2a8884','#ed663e','#367f82','#eb6751','#38627b','#bf563e','#3c7963'][stage];
@@ -105,7 +105,7 @@ export function Character({ stage = 0, moving = false, portrait = false, facing 
         </g> : <g transform={`translate(58 ${height}) scale(${facing} 1)`}>
             <ellipse cx="0" cy="0" rx={stage ? 28 : 40} ry="5" fill="#513830" opacity=".21"/>
             {!stage ? <Baby pose={pose} moving={moving} jacket={jacket} fraction={fraction} pull={motion?.pull??1}/> : <>
-                {!motion && stage===1 && fraction>=2/6 && fraction<3/6 && <g transform="translate(30 -11)">
+                {showBall && !motion && stage===1 && fraction>=2/6 && fraction<3/6 && <g transform="translate(30 -11)">
                     <circle r="11" fill="#ed6041"/>
                     <path d="M-10-4Q3-2 4 10M5-10Q1 3-10 5" fill="none" stroke="#ffe599" strokeWidth="4"/>
                 </g>}

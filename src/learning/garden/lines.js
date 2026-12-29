@@ -3,6 +3,10 @@ import { firstWords } from '../data/first.js';
 export const objects=['ball','book','bear'];
 export const places=['seat','below','tree'];
 
+function capital(text) {
+    return text[0].toUpperCase()+text.slice(1);
+}
+
 const copy={
     fr:{
         point:'Là !',
@@ -27,10 +31,6 @@ const copy={
         seat:'encima de la banca', below:'debajo de la banca', tree:'detrás del árbol'
     }
 };
-function capital(text) {
-    return text[0].toUpperCase()+text.slice(1);
-}
-
 export const locationNames={seat:'on the bench',below:'under the bench',tree:'behind the tree'};
 
 export function gardenWords(lang) {
@@ -46,7 +46,9 @@ export function gardenWords(lang) {
         report:(id,place)=>lines.report(noun(id),lines[place]),
         tell:place=>capital(lines[place])+'.',
         point:lines.point,ask:lines.ask,
-        empty:lines.empty,found:lines.found
+        empty:lines.empty,found:lines.found,lang,
+        emptyMeaning:lang==='fr'?'I can’t see it.':'I can’t see anything here.',
+        foundMeaning:lang==='fr'?'I found it!':'Here it is!'
     };
 }
 

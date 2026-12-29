@@ -15,8 +15,12 @@ export function startGarden(random=Math.random, remaining=[]) {
         visible:arrange(random), concealed:arrange(random),
         options:shuffle(places,random),
         spot:null, selected:null, attempt:null,
-        opened:[], guided:false
+        opened:[], guided:false,spelling:false
     };
+}
+
+export function numberFor(phase) {
+    return ['point','named'].includes(phase)?1:['ask','search','found'].includes(phase)?2:3;
 }
 
 export const positionOf=(layout,object)=>places.find(place=>layout[place]===object);
@@ -53,10 +57,10 @@ export function visit(state, event) {
             if (type==='hide' && location) return {...state,phase:'direct',spot:place};
             break;
         case 'direct':
-            if (type==='move') return {...state,phase:'hide',spot:null,attempt:null};
+            if (type==='move') return {...state,phase:'hide',spot:null,attempt:null,spelling:false};
             if (type==='tell' && location && selected) {
                 return {
-                    ...state,phase:place===spot?'together':'direct',attempt:place
+                    ...state,phase:place===spot?'together':'direct',attempt:place,spelling:event.spelling===true
                 };
             }
             break;
