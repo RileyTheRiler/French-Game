@@ -1,5 +1,6 @@
 import { legacySlot } from '../../utils/legacyStorage';
-import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { useTranscript } from '../../hooks/useTranscript';
+import { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mic, Volume2, Ghost, Swords, Clock, TrendingUp, Pause } from 'lucide-react';
@@ -87,11 +88,14 @@ const FallingWordsGame = () => {
     const [isZenMode, setIsZenMode] = useState(false);
     const [listenMode, setListenMode] = useState(false);
     const [shadowFeedback, setShadowFeedback] = useState(null);
-    const [isShadowing, setIsShadowing] = useState(false);
     const [notice, setNotice] = useState('');
     const spokenTargets = useRef(null);
     const onTranscript = useRef(null);
-    const canDictate = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+    const { supported:canDictate, listening:isShadowing, start:dictate, cancel:cancelDictation } = useTranscript(
+        'fr',
+        (heard) => onTranscript.current?.(heard),
+        () => setNotice('Could not hear a response. Check microphone access or use typing.')
+    );
     useEffect(() => () => stopExample(), []);
 
     // Ghost State
@@ -145,7 +149,6 @@ const FallingWordsGame = () => {
     const timeLeftRef = useRef(INITIAL_TIME_SECONDS);
     const bandRef = useRef(DIFFICULTY_BANDS[difficultySetting] || DIFFICULTY_BANDS[3]);
     const listenModeRef = useRef(false);
-    const recognitionRef = useRef(null);
     const lastHeardWordRef = useRef(null);
 
     const categoryPerformance = useMemo(() => stats?.categoryPerformance || {}, [stats?.categoryPerformance]);
@@ -214,43 +217,6 @@ const FallingWordsGame = () => {
         }, 1000);
         return () => clearInterval(interval);
     }, [isRivalsMode, gameOver, paused]);
-
-    // Init Speech Recognition
-    useEffect(() => {
-        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SpeechRecognition) return;
-
-        try {
-            recognitionRef.current = new SpeechRecognition();
-        } catch {
-            return;
-        }
-        recognitionRef.current.lang = 'fr-FR';
-        recognitionRef.current.interimResults = false;
-        recognitionRef.current.maxAlternatives = 1;
-
-        recognitionRef.current.onresult = (event) => {
-            const heard = event.results[0]?.[0]?.transcript;
-            if (heard) onTranscript.current?.(heard);
-            setIsShadowing(false);
-        };
-        recognitionRef.current.onerror = (event) => {
-            if (event.error === 'aborted') return;
-            setIsShadowing(false);
-            setNotice('Could not hear a response. Check microphone access or use typing.');
-        };
-        recognitionRef.current.onend = () => {
-            spokenTargets.current = null;
-            setIsShadowing(false);
-        };
-        return () => {
-            const engine = recognitionRef.current;
-            engine.onresult = null;
-            engine.onerror = null;
-            engine.onend = null;
-            engine.abort?.();
-        };
-    }, []);
 
     const getCategoryAccuracy = (category) => {
         if (!categoryPerformance[category]) return 0.85;
@@ -390,7 +356,7 @@ const FallingWordsGame = () => {
         cancelAnimationFrame(requestRef.current);
         stopExample();
         spokenTargets.current = null;
-        recognitionRef.current?.abort?.();
+        cancelDictation();
         setPaused(false);
         setGameOver(true);
         SoundManager.playGameOver();
@@ -407,10 +373,9 @@ const FallingWordsGame = () => {
         cancelAnimationFrame(requestRef.current);
         stopExample();
         spokenTargets.current = null;
-        recognitionRef.current?.abort?.();
-        setIsShadowing(false);
+        cancelDictation();
         setPaused(true);
-    }, []);
+    }, [cancelDictation]);
 
     function resume() {
         if (!paused || isPlayingRef.current) return;
@@ -610,7 +575,7 @@ const FallingWordsGame = () => {
     // Only accept a word which was on screen when the microphone was
     // started and is still visible. Recognition tests a transcript, not
     // the quality of the learner's pronunciation.
-    useEffect(() => {
+    useLayoutEffect(() => {
         onTranscript.current = (heard) => {
             const visible = spokenTargets.current;
             spokenTargets.current = null;
@@ -624,21 +589,14 @@ const FallingWordsGame = () => {
     });
 
     const startShadowing = () => {
-        if (!recognitionRef.current) return setNotice('Voice input is unavailable. Use typing to play.');
-        if (isShadowing) return;
+        if (!canDictate) return setNotice('Voice input is unavailable. Use typing to play.');
+        if (isShadowing) return cancelDictation();
         const targets = activeWordsRef.current.filter((word) => word.y >= 0);
         if (!targets.length) return setNotice('Wait for a word to appear.');
-        stopExample();
         setNotice('');
         spokenTargets.current = new Set(targets.map((word) => word.id));
         setShadowFeedback(null);
-        setIsShadowing(true);
-        try {
-            recognitionRef.current.start();
-        } catch {
-            setIsShadowing(false);
-            setNotice('Voice input could not start. Please use typing.');
-        }
+        dictate();
     };
 
     const restartGame = () => {
@@ -670,7 +628,7 @@ const FallingWordsGame = () => {
         currentSpawnIntervalRef.current = INITIAL_SPAWN_INTERVAL * (bandRef.current?.spawn || 1);
         currentFallSpeedRef.current = INITIAL_FALL_SPEED * (bandRef.current?.speed || 1);
         setShadowFeedback(null);
-        setIsShadowing(false);
+        cancelDictation();
 
         activeWordsRef.current = [];
         setRenderedWords([]);
@@ -1016,6 +974,7 @@ const FallingWordsGame = () => {
                             onChange={(event) => {
                                 setShadowFeedback(null);
                                 setNotice('');
+                                if (isShadowing) cancelDictation();
                                 submitWord(event.target.value);
                             }}
                             placeholder={listenMode ? 'Type what you hear...' : 'Type the French translation...'}
@@ -1045,13 +1004,11 @@ const FallingWordsGame = () => {
                                 size="sm"
                                 className="rounded-full flex items-center gap-2"
                                 onClick={startShadowing}
-                                disabled={gameOver || isShadowing}
-                                aria-describedby={
-                                    canDictate && !shadowFeedback && !notice ? 'speech-privacy' : undefined
-                                }
+                                disabled={gameOver}
+                                aria-describedby={canDictate ? 'speech-privacy' : undefined}
                             >
                                 <Mic size={16} />
-                                {isShadowing ? 'Listening…' : 'Speak the word'}
+                                {isShadowing ? 'Cancel dictation' : 'Speak the word'}
                             </Button>
                             {listenMode && (
                                 <Button
@@ -1066,9 +1023,9 @@ const FallingWordsGame = () => {
                                 </Button>
                             )}
                         </div>
-                        {canDictate && !shadowFeedback && !notice && (
+                        {canDictate && (
                             <p className="text-xs text-center text-slate-300" id="speech-privacy">
-                                Your browser’s speech service may process your audio.
+                                Dictation may send audio to your browser’s speech service.
                             </p>
                         )}
                         {notice && (

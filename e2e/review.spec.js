@@ -436,3 +436,39 @@ test('Falling Words accepts a matching transcript only while the same prompt is 
     await expect.poll(async () => (await saved(page))[0].reviewHistory.length).toBe(2);
     await fits(page);
 });
+
+test('Falling Words ignores a cancelled transcript after resuming the same drop', async ({page}) => {
+    await seed(page,['f5']);
+    await page.addInitScript(()=>{
+        window.takes=[];
+        window.SpeechRecognition=class {
+            start(){ window.takes.push(this); }
+            abort(){ this.aborted=true; this.onend?.(); }
+            say(){ this.onresult?.({results:[[{transcript:'Café.'}]]}); }
+        };
+    });
+    await page.clock.install();
+    await page.goto('/game/falling-words');
+    const input=page.getByRole('textbox',{name:'Type the matching French word'});
+    await expect(input).toBeVisible();
+    await page.clock.fastForward(4800);
+    await expect(page.locator('[data-drop]')).toContainText('coffee');
+    await input.fill('caf');
+    await click(page,'Speak the word');
+    await click(page,'Pause');
+    await click(page,'Resume');
+    await click(page,'Speak the word');
+    await page.evaluate(()=>window.takes[0].say());
+    await expect(input).toHaveValue('caf');
+    await expect(page.getByText('Score: 0')).toBeVisible();
+    await click(page,'Cancel dictation');
+    expect(await page.evaluate(()=>window.takes.map(t=>t.aborted))).toEqual([true,true]);
+    await click(page,'Speak the word');
+    await page.evaluate(()=>window.takes[1].say());
+    await expect(input).toHaveValue('caf');
+    await page.evaluate(()=>window.takes[2].say());
+    await expect(main(page)).toContainText('Caught!');
+    await expect(input).toHaveValue('');
+    await expect.poll(async ()=>(await saved(page))[0].reviewHistory.length).toBe(1);
+    await fits(page);
+});
