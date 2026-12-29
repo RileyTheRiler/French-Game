@@ -227,6 +227,14 @@ The [book exchange](EXCHANGE.md) is a playable response to the critique’s requ
 
 Imagine your friend heard both two and three o’clock. At the end of the picnic, kite or book exchange, try [Say what changed](EXCHANGE.md#say-what-changed). Can you explain where to go, keep one fact and clearly reject the other? Say it once, listen to an example, cover it and put the correction in the other order. The meeting stays the same. The practice gives you a reason to notice *pas* in French and *no* in Spanish. The outcome still belongs to the listener. The app makes no judgment about the voice or proficiency of the speaker.
 
+### When a listener has no list to choose from
+
+The square is getting dark. Lina knows the plan has changed, Sam is carrying the lanterns and they only have one phone. If a correction gets lost, the two of you have to find each other before the town can light up. This gives a reason to practise a very small distinction. Did you hear the time the speaker ruled out or the time they meant?
+
+In [Lantern Night](EXCHANGE.md#lantern-night) one player makes a message from a private card. The other writes what they understood and asks for clarification. Nobody sees a list of possible answers. Both players see what changed between the first and second attempts. They decide when the information is good enough to meet. A dim square can still be lit after a repair.
+
+The game uses the same characters and correction patterns as earlier meetings. Compare the new setting with the book exchange. The freedom to answer in any language on Sam’s turn reduces the need to produce a sentence while listening. Lina still has to get the idea across in French or Spanish. The story outcome stays apart from the avatar’s age. The players assess one conversation, and no one needs to record their voice.
+
 ### What can you hear in a new word?
 
 In French, *ville* and *fille* both have **ill**. Say *vanille*. Which of the two words helps you read the end? Try the same game with the **g** in Spanish *giro* and *grande*. Then ask someone where to turn. Hearing *¿Dónde giro?* in a conversation gives the listener clues that the word on its own leaves out.

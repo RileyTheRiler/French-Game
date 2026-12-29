@@ -32,6 +32,8 @@ Read [the game concept](docs/CONCEPT.md) for a walk through the first day, the c
 - **[Lina’s picnic](https://french-game-beryl.vercel.app/picnic)** is open from the start. Ask about the group or the bus. Suggest a time and place together or in two messages. If the reply is unclear, change the wording or build it with phrases. Confirm the plan, see who comes, then fix Sam’s misunderstanding. Play in either language without changing your character or scores.
 - **[The missing kite](https://french-game-beryl.vercel.app/picnic/kite)** follows Lina’s picnic. Agree on a meeting with Sam. Listen for the one detail that changes and pass the whole arrangement to Lina. Try [a different errand with a partner](docs/KITE.md) later.
 - **[The book exchange](https://french-game-beryl.vercel.app/book-exchange)** starts with two short messages from Alex. Give the final plan to a friend in French or Spanish. Play solo with Noa or pass one screen between two people. Try [the listener’s blank page](docs/EXCHANGE.md) for a round without answer choices.
+- **[Lantern Night](https://french-game-beryl.vercel.app/lantern-night)** gives a pair one screen. Only Lina sees what changed. Sam gives a first answer in any language, asks a question and tries again. Compare both answers on the screen or use paper. [How to play](docs/EXCHANGE.md#lantern-night).
+
 - **[Say what changed](docs/EXCHANGE.md#say-what-changed)** follows any of these three meetings. Tell a friend which detail to keep and which to rule out. Ask them where they would go. Compare your wording with the example, then try the other order. You can hear *pas à* with the linking sound or *pas* on its own.
 
 - **[Lina’s sticker book](https://french-game-beryl.vercel.app/stickers)** brings back four familiar playroom objects. Tell Lina where a sticker goes. She will put it where she thinks you meant. Give a new direction if needed. On the second page only Lina knows the answer. Ask where your sticker belongs and use her clue to place it. Text view, phrases, individual word sounds and recorded examples work offline after installation.
@@ -134,6 +136,8 @@ npm run build
 npm run test:offline
 npm run test:compat
 ```
+
+To walk every word in Lantern Night offline, build the game, then run `node scripts/verify-lantern.mjs`. It starts a temporary local server and tries each card in both languages. It checks what a listener can see before the reveal, follows each letter group and compares the audio bytes with the catalog. Use [the partner task](docs/EXCHANGE.md#lantern-night) to check what a person actually understands.
 
 Set `CHROMIUM_PATH` to a local Chrome or Chromium executable to use an existing installation. Start `npm run preview` and run `node scripts/verify-release.mjs` in another shell. The default port is 4173. If Vite selected a different local port, supply it explicitly, for example `node scripts/verify-release.mjs --port=4178`. The compatibility suite uses Chromium and WebKit phone profiles and desktop Firefox. On Linux, Playwright may also need its recommended OS dependencies. For a longer release audit, run `npm run test:journey` after a production build. Two fresh browsers travel from the playroom to the theatre, complete all 72 growth turns and 24 missions per language and answer every core card through the interface.
 

@@ -1,5 +1,15 @@
 # Prioritized backlog
 
+## Lantern Night · 29 December
+
+- [x] P0 · Offer a listener a first try without a list of places or hours. Keep both notes off the profile, clear them between languages and allow paper instead.
+- [x] P0 · Cover the card before the handoff. Make the pair’s decision visible in the square. Accept clarification without penalising the players.
+- [x] P1 · Check all eight cards in both languages. Offer two word orders, recordings and letter groups only after comparison. The question is available after Sam has given a first answer.
+- [x] P1 · Compare three readings of French **x** in the same number, and remove tips that repeat the current reading as an alternative.
+- [ ] P1 · Try a first visit on physical devices with a keyboard and screen reader. Check whether any part of Lina’s message remains audible or visible after handoff.
+- [ ] P1 · Ask willing fluent speakers to check the recordings independently, including *six* in both contexts and the timing around *sino*. Then ask unfamiliar partners for the first place and time with no suggested answers. Keep their revision separate.
+- [ ] P2 · If an effect of the question matters for a design decision, compare it with a second hearing and test delayed use on new material. [What to measure](docs/LEARNING_EVIDENCE.md#what-does-the-listener-understand-without-the-list).
+
 ## What changed in the meeting? · 29 December
 
 - [x] P0 · Accept an explicit correction inside a whole plan in the picnic, kite and book exchange. Cover both languages and both word orders. Keep declined, ambiguous and incomplete messages from supplying missing facts.

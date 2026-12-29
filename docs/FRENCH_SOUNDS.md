@@ -186,3 +186,21 @@ After [Say what changed](EXCHANGE.md#say-what-changed), tap a place name in the 
 | *boulangerie* | **ge** contributes /ʒ/ in /bulɑ̃ʒʁi/. The **r** comes next, as in the course voice and IPA Dict. | Lexique gives /bulɑ̃ʒəʁi/ with a short schwa before /ʁ/. |
 
 We compared the 15 different written words in the French correction messages using the [same method](#what-was-compared) as above. Fourteen now match a Lexique reading exactly. *Boulangerie* is the one remaining difference. These are isolated words. A liaison in *pas à* is a separate decision about two words together. The comparison cannot establish which variant is more frequent or easier to understand.
+
+## One ending in three settings
+
+In [Letters & sounds](https://french-game-beryl.vercel.app/sounds), look up *six* in French. Choose **x**, then **Hear six three ways**. Cover the pronunciation column with a finger and listen. Which recording seems to end with a hiss? Which joins the next word? Which leaves the **x** silent? Try the same thing with *dix*.
+
+| What are you doing? | Six | Ten | Sound of **x** in our examples |
+| --- | --- | --- | --- |
+| Counting | *six* | *dix* | /s/ |
+| Giving the hour | *six heures* | *dix heures* | /z/ before the vowel sound of *heures* |
+| Counting things | *six pommes* | *dix minutes* | Silent before /p/ or /m/ |
+
+The symbols in the table describe the final letter. The recordings play the whole example. In [Lantern Night](EXCHANGE.md#lantern-night), the same number can change sound within the two models for card B. Try explaining the change yourself, then listen to the two orders. The final **x** in *mais à six* has /s/. The **x** in *à six heures* has /z/. The second pronunciation can depend on what follows, even when the number and spelling are identical.
+
+### What supports the comparison?
+
+[IPA Dict](https://github.com/open-dict-data/ipa-dict) lists /sis/, /siz/, /si/ and /dis/, /diz/, /di/ in the French data we used. [Lexique 3.83](https://www.lexique.org/) gives the standalone number readings /sis/ and /dis/. We checked the six course recordings against the highlighted endings. An isolated entry cannot decide which reading is appropriate in a sentence. These examples do not predict every compound, dialect, pause or careful emphasis. Independent listening checks are still needed.
+
+The app used to list an isolated word’s variants before applying the effect of its neighbour. For example, a learner could see /siz/ as both the selected reading and an alternative. The [reader](../src/pronunciation/analyze.js) now checks the final sound first, including inside *quatre-vingt-dix ans*. The [regression checks](../src/pronunciation/otherReadings.test.js) also cover *huit*, *neuf*, *plus* and *tout*. The compass reading of *est* stays outside contractions like *c’est*.

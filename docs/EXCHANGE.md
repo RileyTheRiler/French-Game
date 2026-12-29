@@ -29,9 +29,25 @@ In these three scenes you can send a whole plan with one explicit contrast. In t
 
 This is a limited set of expressions. The characters can recognise a meaning even with some spelling or grammar mistakes. They may also ask for help with a perfectly natural sentence. A real partner may hear something else. For a separate check of how the **recordings** come across, use the [listening forms](MEETING_REVIEW.md).
 
+## Lantern Night
+
+[Play the evening delivery](https://french-game-beryl.vercel.app/lantern-night) from **Practice** or after the book exchange. You need two people. For a solo run, start with [the book exchange](https://french-game-beryl.vercel.app/book-exchange) and choose Noa.
+
+1. **Lina** takes the screen. Sam looks away. Read the old and new plans privately. Both meetings refer to this evening. In French or Spanish give the new place and time. Say which part of the earlier message to ignore. Choose **Cover the plan** and pass the screen to Sam.
+2. **Sam** gives a first answer without prompts about the possible places or hours. Include anything you think was ruled out. Any language will do. Paper works if you leave the box blank. Set the answer aside before asking a question.
+3. **Ask Lina to confirm.** Hear the question normally or slowly. A tap or hover shows how the letters and sounds fit together. Lina explains from memory. Sam gives the full plan again, even if nothing changed. The second answer can still be revised while the first stays covered.
+4. **Reveal together.** Compare each answer with the plan. Could you meet? Was one detail clear from the start? If you need another try, clarify before lighting the lanterns. If you had to guess, say so. The game accepts the pair’s decision. It has no automatic judge.
+5. **One plan, two ways.** Say the change before you show a model. Play it, inspect an unfamiliar word, cover the line and try the other order. The game offers examples. Other clear answers count. Clear the notes to play again.
+
+You can choose cards A–H. There are two places, two hours and two possible types of change. Every combination occurs once. The eight cards and their answers are the same in both languages. An automatic deal following a completed turn changes the final plan and the type of correction. An explicit choice can repeat any card. Partners can learn this small set quickly. Use new situations to check understanding later.
+
+**Privacy.** Use imaginary details. The game keeps the notes in memory during this turn. Ending it, changing language or leaving clears the notes. The app does not request a microphone or assign a score here. Your keyboard or browser can have its own history. Use paper if you prefer. This is a shared screen. Looking over a shoulder or sharing the screen with another app can reveal a plan.
+
+**One reason to play twice.** Becoming Sam after a turn as Lina can make a particular answer easier to guess. That is fine for rehearsal. A separate first try needs material neither partner has seen.
+
 ## Can a new partner act without seeing choices?
 
-For the organiser only. The in-game listener chooses among suggestions. The separate pages in this kit remove those suggestions. A listener can write anything, including uncertainty. Being able to do this with new plans after playing the kite story is a small test of transfer to a similar situation. The two tasks share a structure.
+For the organiser only. The listener in the original book exchange chooses among suggestions. The separate pages in this kit remove those suggestions. A listener can write anything, including uncertainty. Being able to do this with new plans after playing the kite story is a small test of transfer to a similar situation. The two tasks share a structure.
 
 **Prepare.** From the repository run `node scripts/exchange-review.mjs /path/to/an/existing/directory`. Or unzip the prepared kit. Use willing partners. Explain what you will note. Stop on request. Keep the key, this guide and the observations sheet with you. Collect no names, recordings, addresses or real plans. Agree on deletion before starting.
 

@@ -26,6 +26,8 @@ At 24 months, 35 of 193 French reports marked both *ballon* and *vouloir*. Twelv
 
 In the [Growth journal](https://french-game-beryl.vercel.app/grow), open **What do the ages mean?** and choose the glass of water. **18 to 30 months** shows the production marks for that word at three ages. Choose **Noun and verb** to count reports with both entries. In French, compare *l’eau* in the picture label with *eau* by itself below. Both have their own recordings. The counts describe groups of children. Your character follows a story and your own practice results stay separate.
 
+Try [three readings of the same x](https://french-game-beryl.vercel.app/sounds). In French, enter *six*, select the final **x** and open **Hear six three ways**. Listen to *six*, *six heures* and *six pommes*. Cover the symbols and repeat what you heard. Try *dix* next. [Where do the readings come from?](docs/FRENCH_SOUNDS.md#one-ending-in-three-settings)
+
 To compare two sounds, open the teddy bear in [the journal](https://french-game-beryl.vercel.app/grow). In French, choose **Try a phrase** and **Show an example**. Select *Regarde*, then **R**. Move the pointer over the other letters on your way to *bonjour*. Your selection should hold. Choose the last **e** to compare the silent ending in *chaise*. Choose it again to return to hover or keyboard previews. Enter and Space work too.
 
 Curious about the ages? Open **What do the ages mean?** in the [growth journal](https://french-game-beryl.vercel.app/grow). Pick the ball, listen and select a word. Then compare the book with the apple. The bars show what caregivers reported at 12 months in the selected language. These are sample counts. You can explore all eight pictures without completing a match.
@@ -33,6 +35,8 @@ Curious about the ages? Open **What do the ages mean?** in the [growth journal](
 Try the [growth journal](https://french-game-beryl.vercel.app/grow) to see how this character grows. In [Play in the park](https://french-game-beryl.vercel.app/grow/moves), start by reaching for the ball. Find five different objects in the playroom. Choose **Go outside** and start **First words**. Make four short replies to open **Two words together**. Use **Look back** in the journal to hear them again. As familiar words return, open **How familiar words grow** in the journal. Recall a line from the cue, reveal it and compare the sounds. Try water in Spanish, calling Mum in French or the ball and kite in either language.
 
 ## What did your friend understand?
+
+**Two people and one phone.** Try [Lantern Night](https://french-game-beryl.vercel.app/lantern-night) in French or Spanish. Sam looks away while Lina reads the delivery card. Lina explains the change out loud and covers the card. Sam writes a first answer, asks one question and writes the whole plan again. Paper works too. Compare together before you light the square. If you swap roles, let the game deal a different plan. [How the cards work](docs/EXCHANGE.md#lantern-night).
 
 To start with a conversation at any age, open [Lina’s picnic](https://french-game-beryl.vercel.app/picnic). Ask what time the bus leaves. In Spanish, try *En el mercado.* Wait for the question, then give a time. In French, try *À quatre heures.* Give the place when Lina asks. Both endings lead to another person who needs your help.
 
@@ -174,6 +178,8 @@ The red kite connects [18 scenes within the existing neighbourhoods](docs/GROWTH
 
 ## Release status
 
+To check the new handoff locally after a build, run `node scripts/verify-lantern.mjs`. It takes both roles across all eight plans in each language. It checks which letters, recordings and notes a listener can access offline. The [playtest](docs/EXCHANGE.md#lantern-night) checks what a person takes away from the same scene.
+
 The picture-book and market controls keep their label and background colours together while opening and closing. See [the first-frame test](e2e/disclosure.spec.js).
 
 The live-site check runs against the public address and verifies the revision in `/release.json`. The [latest main run](https://github.com/RileyTheRiler/French-Game/actions/workflows/ci.yml?query=branch%3Amain) also checks the production build with Chromium and WebKit phone settings and desktop Firefox. The [test report](TEST_REPORT.md) records local results, browser issues and previous public releases.
@@ -187,6 +193,8 @@ Start with a task in [the backlog](ROADMAP.md). For a bug, keep the language, sc
 For a teaching change, first identify which result would lead to a different decision. Someone can miss an hour because of a muffled recording, a confusing contrast, an unfamiliar number or an inaccessible control. Ask what they heard before showing the answer. Keep [a first listen](docs/MEETING_REVIEW.md) separate from [a new task after a delay](docs/EXCHANGE.md#a-short-follow-up). A green software check can confirm which clip played. Only the listener can tell us what they made of it.
 
 ## Next
+
+For the next conversation test, choose a new partner and an unfamiliar place and time. Can they say where to go on the first try? If the question helps, write down what changed. If the partner already knows the answer from playing either role, pick another plan. [What this can tell us](docs/LEARNING_EVIDENCE.md#what-if-the-activity-suggests-the-answer).
 
 Try one [listening form](docs/MEETING_REVIEW.md) with someone who has not seen the game. Where would they go and when? Record what they first understood before a replay. Keep the answer key separate. This is a check of the voice. For a later test of speaking, give other learners a new situation and a new partner.
 

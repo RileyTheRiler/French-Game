@@ -693,3 +693,17 @@ The [speaker](docs/SPEECH.md#listening-for-the-correction) uses /z/ in *pas à*,
 The picnic and kite can both lead to the market at five. We changed the [listening design](docs/MEETING_REVIEW.md) after an automated check found duplicate final plans. Six recordings share this outcome, so the no-repeat rule calls for at least six forms per language. Each person receives only one. This reduces immediate priming and keeps the exercise short. The effects on learning and communication still need human study.
 
 The [two place names](docs/FRENCH_SOUNDS.md#two-places-in-a-change-of-plan) illustrate how to handle more than one dictionary transcription. Use the vowel heard in this sample for the letter tiles. Put the other reading in a note. We adjusted *bibliothèque* and kept *boulangerie* as recorded. Neither difference justifies a new spelling rule across French.
+
+## 29 December 2026 · Two people and a changed delivery
+
+A listener could guess from the controls in the book exchange. Keep that supported activity, then offer a short [evening delivery](docs/EXCHANGE.md#lantern-night) with a free first response. An English card asks the speaker to find words. It also makes the activity depend on understanding the instructions. A partner can read the card privately to Lina. Mark that help if using this in a trial.
+
+Cross both places and both times with the kind of change. Every combination occurs once in [the deck](src/learning/lantern/plans.js). After a random deal, changing the type of correction on the next play provides variety. It also makes the sequence predictable. Do not use repeated rounds, card codes or the same deck in a second language to claim independent transfer.
+
+Reuse the correction builder and the sound inspector. Leave models hidden until after the pair has compared their answers. An optional paper response lets people play without entering text. The two notes stay in component state. The activity clears them on exit, on a language change and before a browser can put the page into the back/forward cache. No recording, grading, extra permission or account. The existing progress records need no migration.
+
+Keep the previous eleven offline comparison files intact. A small twelfth file supplies the new models, the French noun *cinéma* and the linked *six heures*. Include both languages on first install so partners can switch without planning a download.
+
+### Comparing a word with itself
+
+While checking the French correction for card B, we saw /siz/ in two places. The heading correctly showed the pronunciation in *six heures*. The tip still treated that as an alternative. Choose alternatives after the final sound is known, including the last component of a compound. The [three-way number comparison](docs/FRENCH_SOUNDS.md#one-ending-in-three-settings) uses whole recorded phrases. Keep a different control for comparing **x** across isolated words. The prediction game still uses isolated examples only.

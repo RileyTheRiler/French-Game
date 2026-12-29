@@ -501,3 +501,13 @@
 - Hear 72 full messages in French and Spanish after installing the game. Tap *pas* or *mais* before *à* or *au* in these lines to compare this speaker’s linking **s** with the word alone.
 - [Try six voice notes](docs/MEETING_REVIEW.md) with a fluent listener. The speaker’s script and the meeting answers stay in a separate file.
 - See why the recording uses /o/ in *bibliothèque* and goes straight from /ʒ/ to /ʁ/ in *boulangerie*. The word guide explains the other readings too.
+
+## 29 December 2026 · Lantern Night
+
+- Added [a two-person evening delivery](https://french-game-beryl.vercel.app/lantern-night) to Practice and the end of the book exchange. The listener can give two different answers, one before and one after asking a question. The pair can light the square or work out a misunderstanding together.
+- Added eight plans, paper play, 32 spoken corrections and two ways to say the same plan. French and Spanish share the deck and have their own language models and sound examples.
+- Kept the notes out of progress. Added checks for hidden information, language changes, keyboard and touch controls, word recordings, updates and a first visit offline.
+
+### Hear the same number in a different setting
+
+Select **x** in French *six* or *dix* to hear the number alone, in a clock time and before a consonant. The six recordings work offline. The word guide now chooses alternatives after applying the neighbouring word. This avoids offering the same reading twice in contexts such as *six heures*, *huit jours* and *quatre-vingt-dix ans*. It also keeps the compass reading of *est* out of *c’est*.
