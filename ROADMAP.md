@@ -2,6 +2,8 @@
 
 ## Our picture book · 29 December
 
+- [x] P0 · Reproduce both first-frame contrast failures in the hosted picture-book check. Extend the fix to the equivalent market order control and keep the motion-enabled regression cases.
+
 - [x] P1 · Let beginners play as the child or help another adult with the baby. Give both roles the same first eight words. Keep entry to practice and further play independent of the chosen role.
 - [x] P1 · Vary who asks for information. Let the learner check a guess, act on a reply and answer as the other speaker when Mum checks the completed book.
 - [x] P0 · Keep the page on a switch of roles. Keep the next action clear of the mobile navigation bar and focused after a turn.

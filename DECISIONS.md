@@ -589,3 +589,7 @@ Make the second conversation depend on the first. The album keeps the placements
 Keep unfinished books and typed questions in the room. Leaving it starts a fresh book and preserves existing word records. Record the accepted placement immediately, even if the player changes roles before the next turn. A completed album on return always leads to the check.
 
 Distribute the added lines as a third small starter file with both languages and the reused words. Keep old pack indices stable. Package the [listening forms](docs/PICTURE_BOOK.md) separately so that hearing an example in the game does not contaminate the first response.
+
+## 2026-12-29 · Contrast while a control changes
+
+A button may turn into a link after opening its panel. Text and background have to change in the same frame to keep contrast high. Extend the pressed-button rule to controls with expanded states. Preserve movement, border changes and reduced-motion settings. A slow animation or a delayed accessibility scan could hide the cause. Check for independent colour transitions as soon as a disclosure changes state.
