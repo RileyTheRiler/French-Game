@@ -57,6 +57,25 @@ We also checked the broader spelling family, including words someone might type.
 
 We used these examples while developing the rule. They include exceptions such as *cocktail*. This is a regression check. It cannot locate /j/ in a word with multiple glides, verify the letter boundaries, assess other sounds, or tell us how a new speaker will pronounce a word. There are still 811 whole-word differences. The app marks estimates, keeps vocabulary lookups separate from scores and ships no Lexique records. Dictionary entries for additional lookups come from the licensed IPA Dict package. A dictionary entry does not guarantee a recorded model.
 
+## What changes across a word boundary
+
+Choose French on [Letters & sounds](https://french-game-beryl.vercel.app/sounds). Play *Sans sucre* and *Sans alcool*. Select *Sans* in each line, then compare **Listen** with **Word alone**. In the second line the panel attaches /z/ to the written s, so a learner can see where the consonant comes from. In speech the consonant runs into the following vowel.
+
+| Example | Listen for |
+| --- | --- |
+| *sans sucre* | The s at the start of *sucre*. The last s in *sans* stays silent. |
+| *sans alcool*, *dans une* | A /z/ that disappears when the first word stands alone. |
+| *trois heures et demie* | /z/ before the mute h in *heures*. The word *heures* retains /ʁ/ before *et*, with no additional /z/. |
+| *française et*, *baguette et* | The /z/ and /t/ are already present in the words alone. This is a different pattern from liaison. |
+| *son intention*, *aucun engagement* | The nasal vowel remains. Listen for the following /n/. |
+| *c’est urgent* | This course speaker uses a linking /t/. The choice can vary with the speaker and the level of formality. |
+
+The [boundary list](../src/pronunciation/tokenize.js) and the audio builder use the same neighbours. We listened to the 49 new short examples and compared retakes with earlier recordings. The input check caught an alphabet reading of y in *sans y*. Listening caught a nearly inaudible *et* and a weak /z/ in two short combinations. Length cues in [the synthesis input](../scripts/french_reading.py) help this particular voice articulate the consonant. They do not prescribe a double consonant for learners.
+
+In *publierons*, *vérifierons* and *justifierait*, the model goes straight from /i/ to /ʁ/. The spelling preserves a grey e. In *devrions* and *maintiendrions*, the i of the ending has two parts, /i/ and /j/. Lexique lists the former. The latter follows the cluster in related forms such as *obtiendrions*. Other readings appear as variants in the inspector.
+
+The December 29 comparison uses the same 3,739 isolated forms before and after these five choices. Matches to Lexique went from 2,833 to 2,837, other differences from 19 to 15. Both runs gave 363 vowel differences and 524 unlisted forms. A reference match says nothing about the quality of a recording or a learner’s ability to hear an unfamiliar speaker. The [listening forms](VALIDATION.md) keep first hearings separate from spelling and context.
+
 ## Reproduce the comparison
 
 Use an external working directory. The script reads two columns and keeps the reference out of the web app. It verifies the SHA-256 digest of the pinned data file. Downloading the wheel does not install or run the wrapper.
