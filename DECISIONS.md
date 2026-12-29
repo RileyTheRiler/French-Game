@@ -523,3 +523,7 @@ Lina orders an object with a detail. She changes one of the two. Telling the sel
 Use different settings to bring out a useful language difference. In French the seller can hear *s’il vous plaît* where a friend used *s’il te plaît*. Changing toys in Spanish can also change the ending of *rojo* or *roja*. Include a colour that keeps its form. Keep the sound comparison available from the beginning, so someone can look up a word even if listening is difficult.
 
 The same written mark can serve two purposes across languages. In these French words the two vowels have separate syllables. In Spanish **güi** and **güe** include a glide. Link every example to the existing word panel. Keep whole-word playback and mark silent letters explicitly. A [separate listener task](docs/VALIDATION.md#one-change-at-the-market) checks whether a request was understood.
+
+### A tap can become a mouse event
+
+WebKit sometimes reports a mouse move at the last tap position after a page changes. If a new word occupies that space, the learner gets an unexpected panel. Check whether any input can hover before previewing a word or a letter group. On a device with both kinds of input, remember where the touch ended. Ignore the mouse move at that position and clear the guard as soon as the coordinates change. Tapping and keyboard selection continue to work. A delay could block a real mouse movement, and a longer test timeout cannot move the panel out of the way.

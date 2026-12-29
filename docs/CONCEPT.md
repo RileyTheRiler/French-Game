@@ -167,3 +167,9 @@ The most useful next test concerns communication. A week after playing, can the 
 Lina has a skipping rope and a ball. Tell her which one you want. In the [journal](https://french-game-beryl.vercel.app/grow), choose **What do the ages mean?** and **18 to 30 months**. Open **Show request** when you have an answer. Switch pictures. Which words can you keep? The noun changes. French keeps *je veux*. Spanish keeps *quiero*. Both can change the article when the object changes.
 
 The [two counts](GROWTH.md#which-words-appear-on-the-same-checklist) below each picture show how many forms marked the noun and how many marked both the noun and the verb. The person using the game can practise both, even while the character still points. The model sentences belong to the story. The reports cannot establish an age of mastery.
+
+### The second message
+
+In [Lina’s order](https://french-game-beryl.vercel.app/sounds) a school fair introduces movement between two people. Lina stays at her stall. The player takes her order to another seller. On the way she asks to swap the toy or change its colour. Ask the seller before seeing a written example. In French, a Christmas market puts two similar spellings into the same order. *Du maïs, mais sans sel, s’il te plaît.* Which word names the food? Open the message and tap either word.
+
+The player can do this at any story age. Selecting a picture gives a chance to check what changed. Only a listener can tell us whether they could fill the order from the player’s request. [Try a different order with a partner](VALIDATION.md#one-change-at-the-market).

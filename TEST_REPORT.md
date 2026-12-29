@@ -845,3 +845,30 @@ Two scripted journeys completed all 48 missions and practised 960 core cards. An
 All 179 entries in the course layout suite passed. These cover 1,074 page states and 358 automated accessibility scans. Browser profiles and scans do not replace testing on a physical phone, with a screen reader or with a speaker of the language. The scripted journeys use known answers. No learning trial or independent listening panel is included.
 
 The [main workflow](https://github.com/RileyTheRiler/French-Game/actions/workflows/ci.yml?query=branch%3Amain) checks the public release after promotion. The release script now opens the two word counts, plays the verb and request, checks the next picture and verifies that the first example has closed.
+
+## 29 December · A changing order and an unexpected tap
+
+### What the last release found
+
+Revision `afa965e` reached Vercel preview 8923853733 and production 8923901577. [GitHub run 52466587971](https://github.com/RileyTheRiler/French-Game/actions/runs/52466587971) passed 535 Chromium checks and verified both languages on the public site. The compatibility step failed. There were 124 clean passes. The Spanish grammar test passed on retry. The festival draft test stayed blocked. In both failures the tap target was under a pronunciation panel for a word that the script had never selected.
+
+- [Repeated both paths twelve times on WebKit](https://github.com/RileyTheRiler/French-Game/actions/runs/52471488286) with input logging on the two scripted prompts and a shorter tap timeout. Fifteen of 24 failed. The ten available input traces all showed a mouse move 108–125 ms after the button click at the same coordinates, with zero displacement. Six triggered *pies* after **Check draft**, four *cerrado* after **Next section**.
+- Reproduced the problem deterministically in Chromium for a new word on a phone, the first letter tile under a touch and the same position on a device with a mouse and touch input. All three checks failed before the change. They now pass with ten existing checks for hover, keyboard inspection, letter controls, comparisons and selection inside an answer.
+- [The same WebKit check](https://github.com/RileyTheRiler/French-Game/actions/runs/52472295370) passed all 24 runs after the change. The test did not dismiss a panel, force a click or turn off pronunciation. The logger was confined to the diagnostic branch.
+- Ran [36 more WebKit phone checks](https://github.com/RileyTheRiler/French-Game/actions/runs/52472736797) on the combined market and input changes using the original tap helper, normal timeouts and no event logger or retries. The pharmacy, grammar and market paths each passed twelve times.
+
+### The two spellings and the market
+
+- Six of nine spelling checks failed before the patch. The panel used one group for both vowels in *Noël*, gave *maïs* an estimated reading and lacked explanations for other words. The new tests check the reading and the position of every letter, including silent **s** and spoken **s**. [French](docs/FRENCH_SOUNDS.md#two-vowels-in-the-market) and [Spanish](docs/SPEECH.md#hear-the-difference-in-linas-order) have separate reference notes.
+- Initially, a repeated React key could leave two sets of pictures mounted on a message change. Reproduced in four tests. Each message now replaces its predecessor and exposes one transcript and four buttons. The Spanish *pingüino* appears in multiple activities. The browser check looks in the market comparison for the word used there.
+- Tested all 16 changes of order across three states, eight screen sizes and four combinations of enlarged text and spacing. On a 320-pixel screen **Finalement,** ran three pixels past its container in four cases. Reproduced with a focused check. After the fix the survey at `9d8d5ae` reported zero layout or browser errors in all 1,536 states. Focus moves to the new message.
+- The new primary packs hold 15 French clips in 129,956 bytes and 16 Spanish clips in 104,616 bytes. They preserve 165 primary packs and all 12,430 earlier positions. Decoded all 12,566 entries, including both alternate voices. Reviewed the new takes, adjusted the ending of *s’il te plaît*, the onset of *la guitarra* and the stress and glide in *bilingüe*. The comparison pack now contains 43 additional clips. The installed speech files grew from 4,493,605 to 4,765,489 bytes.
+- The comparison tests cover 6,044 written forms including capitalization, 37,692 groups and 111,984 suggestions. Thirteen spoken groups in French and one in Spanish lack a suitable example. The dictionary comparison found 2,841 exact matches in 3,742 French forms and 2,698 entries in 2,780 Spanish forms. The two syllabification settings agreed on all 711 displayed splits. Regional differences, dictionary coverage and human intelligibility need separate review.
+
+### Production build
+
+A clean Git archive at `84ced20` passed 981 unit and component checks across 89 files, 20 Python checks, all 44 focused browser cases and 43 Chromium phone cases. There were 51 existing lint warnings and no errors. The production script played both market orders and verified the original French collection. The two course journeys completed all 48 missions and practised all 960 core cards using known replies.
+
+After adding the touch fix we repeated the 1,536 market states with no overflow or browser errors. All 179 entries in the wider layout suite also passed, covering 1,074 reading states and 358 automated accessibility scans. All 15 offline checks passed. Upgrades over `afa965e` and `a9d39ea` requested three and five new packs respectively. Both profiles, an unfinished draft and the existing language audio survived. Both orders worked offline.
+
+All three browser profiles in the compatibility suite run against a built app. A browser profile cannot stand in for a physical phone, assistive technology or an independent listener. Software tests do not measure how many requests people remember or how well a seller understands them.

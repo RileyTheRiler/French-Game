@@ -2,9 +2,11 @@
 
 ## One change at the market · 29 December
 
+- [x] P0 · Reproduce the WebKit pronunciation panels that appeared after submitting a draft and changing a grammar section. Preserve tap, mouse and keyboard access to the same words.
 - [x] P0 · Separate the two vowels of *Noël*. Give *maïs* its own reading including the final consonant. Explain the audible glide in Spanish **güi** and **güe**.
 - [x] P1 · Give Lina a reason to change an order in two short messages. Keep the first one available. Vary which detail changes. Invite a fresh request before revealing the seller example.
 - [x] P1 · Check the two messages, four pictures, updated request and word tools in both languages, including offline, large text and a narrow screen.
+- [ ] P1 · Try the pharmacy draft and **Next section** on a physical iPhone, then attach a trackpad if available. Check that moving to a new word previews its sounds and tapping still pins a word.
 - [ ] P1 · Try [a fresh order](docs/VALIDATION.md#one-change-at-the-market) with a new listener. Check the changed detail separately from the remembered one. Keep illustrated choice, speaking and pronunciation separate.
 - [ ] P2 · Ask listeners to transcribe the first French order without seeing the two spellings. Have Spanish listeners try *bilingüe* before showing a transcript. Check the recordings with a phone speaker and headphones.
 

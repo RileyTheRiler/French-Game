@@ -386,6 +386,7 @@
 
 ## 29 December 2026 · One change at the market
 
+- Fixed a phone interaction where a new word under the last tap could open a pronunciation panel over the next action. You can still tap a word, move over it with a mouse or open it with a keyboard.
 - [Lina’s order](https://french-game-beryl.vercel.app/sounds) gives you a message, four pictures and a change of plan. Pick up the right order and ask the seller for it. The first message is always available. You can slow either message down, read it or inspect the sounds.
 - Try *maïs* and *mais*. The guide now shows both vowels and the final /s/ in *maïs*, and separate vowels in *Noël*. In Spanish compare the glide in *pingüino* with the silent **u** of *guitarra*. Try *bilingüe* next.
 - Added 31 recordings. Both market scenes and word examples play offline after installation. Retrying an order leaves the learner profile alone.
