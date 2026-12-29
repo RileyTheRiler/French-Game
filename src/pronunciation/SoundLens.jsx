@@ -36,6 +36,10 @@ function Popover({ entry, close, hold, leave, move }) {
     const { target, word, lang, next, pinned } = entry;
     const line = neighbours(target);
     useLayoutEffect(() => {
+        // Next and Previous reuse this dialog. Start at the spelling and IPA
+        // even when the reader scrolled to reach the word controls.
+        box.current.scrollTop = 0;
+        box.current.scrollLeft = 0;
         // Freeze clocks and captions before showing the word panel.
         target.dispatchEvent(new Event('lingolift:inspect', { bubbles: true }));
     }, [target]);

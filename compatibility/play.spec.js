@@ -855,3 +855,36 @@ test('large text leaves room to edit accented answers and submit them on a narro
         await fits(page);
     }
 });
+
+test('large text shows the word and its sounds after moving through a scrolled passage',async({page})=>{
+    await page.setViewportSize({width:320,height:670});
+    await page.goto('/story/A1');
+    await enlargeText(page);
+    const panel=page.locator('.sound-popover');
+    const heading=panel.locator('.sound-heading strong');
+    const first=page.locator('.ll-passage [data-pronounce]').first();
+    for (const lang of ['fr','es']) {
+        await page.getByLabel('Learning language').selectOption(lang);
+        await expect(first).toHaveAttribute('lang',lang);
+        const words=page.locator('.ll-passage [data-pronounce]');
+        const spelling=await words.evaluateAll(nodes=>nodes.slice(0,2).map(node=>node.dataset.pronounce));
+        await press(first);
+        await expect(heading).toHaveText(spelling[0]);
+        for (const [name,index] of [['Next word',1],['Previous word',0]]) {
+            const move=button(panel,name);
+            await move.scrollIntoViewIfNeeded();
+            const {offset,extra}=await panel.evaluate(el=>({offset:el.scrollTop,extra:el.scrollWidth-el.clientWidth}));
+            expect(offset).toBeGreaterThan(0);
+            expect(extra).toBeLessThanOrEqual(1);
+            await press(move);
+            await expect(heading).toHaveText(spelling[index]);
+            await expect.poll(()=>panel.evaluate(el=>[el.scrollLeft,el.scrollTop])).toEqual([0,0]);
+            const tile=panel.locator('.pair').first();
+            await press(tile);
+            await expect(tile).toHaveAttribute('aria-pressed','true');
+            await expect(tile.locator('.ipa')).toBeVisible();
+        }
+        await press(button(panel,'Close pronunciation'));
+        await expect(panel).toBeHidden();
+    }
+});
