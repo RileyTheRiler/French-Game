@@ -48,3 +48,10 @@ export const soundExamples = {
         'confirmar', 'confianza', 'confusión', 'dado', 'vaso'
     ]
 };
+
+// Additional recorded spelling models. Keep these in their own batch so
+// installing this lesson doesn't invalidate packs that learners saved.
+export const lookupModels={
+    fr:['août','crayon','paysage','album','poêle','œuf','œufs','dessinent','stylo','yaourt','dansaient','ferment','couvent'],
+    es:[]
+};

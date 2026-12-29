@@ -108,7 +108,11 @@ class CourseVoice:
 
 
 def short_vowel_word(lang, text):
-    if lang == "fr" and text.lower() in {"est ouverte", "est au-dessus", "est exclu", "est exigée"}:
+    # A longer carrier also avoids a spurious consonant at the start
+    # of attendent and keeps the vowel of ferment clear.
+    if lang == "fr" and text.lower() in {
+        "est ouverte", "est au-dessus", "est exclu", "est exigée", "attendent", "ferment"
+    }:
         return True
     if not text.isalpha() or len(text) > 6:
         return False

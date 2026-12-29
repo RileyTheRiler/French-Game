@@ -2,6 +2,8 @@
 // microphone recordings and language records do not enter the speech pack.
 import { soundedPlus, verbLink, relayLink, estLink, courseLink, beforeEt, phraseTokens, contextualEnding, liaisonSound, wordPattern } from '../src/pronunciation/tokenize.js';
 import { orderLines } from '../src/learning/data/orders.js';
+import { rehearsalLines } from '../src/learning/data/rehearsal.js';
+import { lookupModels } from '../src/learning/data/patterns.js';
 import { requestLines } from '../src/learning/growth/requests.js';
 import { pictureLines } from '../src/learning/growth/picturePhrases.js';
 import { stickerLines } from '../src/learning/stickers/lines.js';
@@ -318,6 +320,9 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
         add(...endings,...compoundNumbers,...plusLinks,...verbLinks,...relayLinks,...estLinks,...coursePairs);
         appendBatch();
     }
+    // Keep additions after the last released set of clips in both languages.
+    add(...rehearsalLines(lang), ...lookupModels[lang]);
+    appendBatch();
     const list = [...unique.values()];
     if (lang==='fr') {
         const links = [];

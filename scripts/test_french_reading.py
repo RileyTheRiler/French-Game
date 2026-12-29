@@ -9,6 +9,24 @@ def render(text, source):
 
 
 class FrenchReading(unittest.TestCase):
+    def test_rehearsal_keeps_only_the_pronoun_link(self):
+        self.assertEqual(render("Elles arrivent à midi.", "ɛlz aʁˈivt a midˈi."), "ɛlz aʁˈiv a midˈi.")
+        self.assertEqual(render("Elles arrivent", "ɛlz aʁˈiv"), "ɛlz aʁˈiv")
+        self.assertEqual(render("Elle arrive à midi.", "ɛl aʁˈiv a midˈi."), "ɛl aʁˈiv a midˈi.")
+
+    def test_two_beats_for_dehors_and_the_stop_in_attendent(self):
+        self.assertEqual(render("dehors", "dəˈɔʁ"), "də- ˈɔʁ.")
+        self.assertEqual(render("attendent", "atˈɑ̃d"), "atˈɑ̃d.")
+        self.assertEqual(render("Elle attend dehors.", ""), "ɛl atˈɑ̃ də- ˈɔʁ.")
+        self.assertEqual(render("Elles attendent dehors.", ""), "ɛlz atˈɑ̃d də- ˈɔʁ.")
+
+    def test_isolated_word_matches_the_sense_in_the_guide(self):
+        self.assertEqual(render("ferment", "fɛʁmˈɑ̃"), "fˈɛʁm")
+        self.assertEqual(render("couvent", "kˈuv"), "kuvˈɑ̃")
+        self.assertEqual(render("dessinent", "dɛsˈin"), "desˈin")
+        self.assertEqual(render("paysage", "pɛizˈaʒ"), "peizˈaʒ")
+        self.assertEqual(render("un ferment", "œ̃ fɛʁmˈɑ̃"), "œ̃ fɛʁmˈɑ̃")
+
     def test_end_of_a_request(self):
         self.assertEqual(render("S’il te plaît", "sil tə- plˈɛ"), "sil tə- plˈɛ.")
         self.assertEqual(render("Du maïs, mais sans sel.", "dy maˈis, mɛ sɑ̃ sˈɛl."), "dy maˈis, mɛ sɑ̃ sˈɛl.")

@@ -55,6 +55,17 @@ FR_SOUNDS = {
     "emanˈɑ̃": "emˈan", "divɛʁʒˈɑ̃": "divˈɛʁʒ", "kɔmˌɑ̃ alˈe": "kɔmˌɑ̃t alˈe",
 }
 FR_SINGLE = {
+    # The rehearsal contrasts the /z/ after elles with an unlinked
+    # pronoun. Keep the optional, more formal verb link out of this line.
+    "elles arrivent à midi.": "ɛlz aʁˈiv a midˈi.",
+    # In this voice, keeping the schwa separate avoids a one-syllable
+    # dehors. Give the isolated verb a sentence boundary as well.
+    "dehors": "də- ˈɔʁ.", "attendent": "atˈɑ̃d.",
+    "elle attend dehors.": "ɛl atˈɑ̃ də- ˈɔʁ.",
+    "elles attendent dehors.": "ɛlz atˈɑ̃d də- ˈɔʁ.",
+    # The word guide leads with the verb fermer and the noun couvent.
+    "ferment": "fˈɛʁm", "couvent": "kuvˈɑ̃",
+    "paysage": "peizˈaʒ", "dessinent": "desˈin",
     # The short clips need an explicit end boundary. Without this cue
     # the voice may add a final hiss or drop the /t/ in ouverte.
     "s’il te plaît": "sil tə- plˈɛ.",
