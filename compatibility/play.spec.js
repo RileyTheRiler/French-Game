@@ -1206,3 +1206,26 @@ test('in Luc’s library read a letter, inspect the whole expression and reply',
     await expect(letter).toBeVisible();
     expect(await page.pageErrors()).toEqual([]);
 });
+
+test('hear a photo request and choose the other pastry after a correction',async({page})=>{
+    await page.goto('/game/culture-quest');
+    await press(button(page,'Listen to message'));
+    await press(button(page,'Read message'));
+    const note=page.locator('[data-passage]');
+    await press(note.locator('[data-pronounce=celle]'));
+    const guide=page.getByRole('dialog',{name:'Pronunciation of celle'});
+    await expect(guide).toContainText('the one of the croissant');
+    await press(button(page,'Close pronunciation'));
+    const baguette=(await note.textContent()).startsWith('Envoie-moi');
+    const right=baguette?'La baguette':'Le croissant';
+    const other=baguette?'Le croissant':'La baguette';
+    await press(button(page,other));
+    await press(button(page,'Try again'));
+    await press(button(page,right));
+    await press(button(page,'Add to album'));
+    await expect(page.locator('figure figcaption')).toHaveText(other);
+    await press(button(page,'Show a request'));
+    await expect(page.locator('#album-example')).toContainText(baguette?'du croissant':'de la baguette');
+    await fits(page);
+    expect(await page.pageErrors()).toEqual([]);
+});

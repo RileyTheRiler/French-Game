@@ -359,6 +359,15 @@ body.high-contrast .glass-panel {
 .reading-page, .book-shelf { overflow-wrap: anywhere; }
 .reading-page .glass-panel { padding: clamp(12px, 4vw, 28px); }
 .reading-page [data-passage] { hyphens: manual; }
+/* Reserve the actual punctuation width when a word such as d’aujourd’hui.
+   occupies a whole line. Keep French spaces before a question mark. */
+.reading-page .sound-ending:has(> button) {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: last baseline;
+  white-space: pre;
+}
+.reading-page .sound-ending > button.sound-word { min-width: 0; }
 .reading-page .reading-listen { flex-wrap: wrap; max-width: 100%; }
 .reading-listen > :first-child { min-width: 0; flex: 1 1 6em; }
 .reading-listen > [data-lens-control] { margin-left: auto; }

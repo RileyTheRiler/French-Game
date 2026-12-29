@@ -1,166 +1,181 @@
-import React, { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Globe, BookOpen, Star, CheckCircle, XCircle } from 'lucide-react';
-import { useProgress } from '../context/ProgressContext';
-import { GameLayout } from '../components/layout/GameLayout';
-import { Card } from '../components/ui/Card';
-import { Button } from '../components/ui/Button';
-import { Badge } from '../components/ui/Badge';
-import { getCultureSession } from '../data/cultureData';
-import SoundManager from '../utils/SoundManager';
+import { useReducedMotion } from 'framer-motion';
+import { ArrowRight, Camera, Check } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { GameLayout } from '../components/layout/GameLayout';
+import { FrenchPassage, FrenchQuestion, ReadingStep } from '../components/FrenchPassage';
+import FrenchAudioButton from '../components/FrenchAudioButton';
+import { Button } from '../components/ui/Button';
+import { useProgress } from '../context/ProgressContext';
+import { ReadingNotices } from '../context/ToastProvider';
+import { getCultureSession } from '../data/cultureData';
+import { makeAlbum } from '../data/album';
+import { stopExample } from '../learning/courseAudio';
+import Words from '../pronunciation/Words';
+import SoundManager from '../utils/SoundManager';
+import AlbumPhoto from './AlbumPhoto';
+import './album.css';
 
-const CultureQuestGame = () => {
-    const navigate = useNavigate();
-    const { addXP } = useProgress();
+function OtherPhoto({ turn, onNext, last }) {
+    const [show, setShow] = useState(false);
+    const { id, change, quiz } = turn;
 
-    // Game State
-    const [questions, setQuestions] = useState([]);
-    const [currentIndex, setCurrentIndex] = useState(0);
-    const [score, setScore] = useState(0);
-    const [selectedOption, setSelectedOption] = useState(null);
-    const [isAnswered, setIsAnswered] = useState(false);
-    const [gameComplete, setGameComplete] = useState(false);
-
-    useEffect(() => {
-        // Wrap in setTimeout to prevent synchronous state update warning
-        setTimeout(() => {
-            setQuestions(getCultureSession());
-        }, 0);
-    }, []);
-
-    const currentQuestion = questions[currentIndex];
-
-    const handleAnswer = (option) => {
-        if (isAnswered) return;
-
-        setSelectedOption(option);
-        setIsAnswered(true);
-
-        if (option === currentQuestion.answer) {
-            SoundManager.playMatch();
-            setScore(s => s + 1);
-        } else {
-            SoundManager.playMiss();
-        }
-    };
-
-    const handleNext = () => {
-        if (currentIndex < questions.length - 1) {
-            setCurrentIndex(prev => prev + 1);
-            setIsAnswered(false);
-            setSelectedOption(null);
-        } else {
-            finishGame();
-        }
-    };
-
-    const finishGame = () => {
-        setGameComplete(true);
-        const xpEarned = score * 15; // 15 XP per correct answer
-        addXP(xpEarned);
-        if (score > questions.length / 2) {
-            SoundManager.playLevelUp();
-            confetti();
-        }
-    };
-
-    if (!currentQuestion) return <div>Loading...</div>;
-
-    if (gameComplete) {
-        return (
-            <GameLayout title="Culture Quest Complete" onBack={() => navigate('/french')}>
-                <div className="flex flex-col items-center justify-center h-[60vh] gap-6">
-                    <Globe size={80} className="text-cyan-400" />
-                    <h2 className="text-4xl font-black text-white">Quest Complete!</h2>
-                    <p className="text-2xl text-slate-300">You scored {score} / {questions.length}</p>
-                    <div className="flex gap-4">
-                        <Button onClick={() => navigate('/french')} variant="secondary">Return Home</Button>
-                        <Button onClick={() => window.location.reload()}>Play Again</Button>
-                    </div>
+    return <ReadingStep label="Your turn">
+        <p className="flex flex-wrap items-baseline gap-2 text-teal-200">
+            <Check size={16} aria-hidden="true"/> Added to Lina’s album
+            <Words>{quiz.correctAnswer}</Words>
+        </p>
+        <h3 className="text-xl font-bold text-white">Ask Lina for the other photo.</h3>
+        <figure className="album-print">
+            <AlbumPhoto id={id} label={change.label}/>
+            <figcaption><Words>{change.label}</Words></figcaption>
+        </figure>
+        <p>Try saying it in French before you check. Your voice stays private.</p>
+        <Button variant="outline" className="w-full min-h-12" aria-expanded={show}
+            aria-controls="album-example" onClick={() => { stopExample(); setShow(!show); }}>
+            {show ? 'Hide a request' : 'Show a request'}
+        </Button>
+        <div id="album-example" hidden={!show} className="space-y-2">
+            {show && <>
+                <div className="reading-listen flex items-center justify-between gap-2">
+                    <p className="text-xl font-semibold"><Words>{change.text}</Words></p>
+                    <FrenchAudioButton text={change.text} label="Listen to request"/>
                 </div>
-            </GameLayout>
-        );
+                <p className="text-slate-300">{change.english}</p>
+            </>}
+        </div>
+        <Button className="w-full min-h-12" onClick={onNext}>
+            {last ? 'Open album' : 'Next message'} <ArrowRight aria-hidden="true" size={18}/>
+        </Button>
+    </ReadingStep>;
+}
+
+function PhotoAlbum({ trivia }) {
+    const [turns, setTurns] = useState(makeAlbum);
+    const [index, setIndex] = useState(0);
+    const [change, setChange] = useState(false);
+    const turn = turns[index];
+    if (!turn) return <ReadingStep label="Lina’s album">
+        <h3 className="text-2xl font-bold text-white">All five photos are in place.</h3>
+        <p>Tell someone about Lina’s trip. Can you remember why she chose each photo?</p>
+        <div className="album-finished">
+            {turns.map(({ id, quiz }) => <figure className="album-print" key={id}>
+                <AlbumPhoto id={id} label={quiz.correctAnswer}/>
+                <figcaption><Words>{quiz.correctAnswer}</Words></figcaption>
+            </figure>)}
+        </div>
+        <Button className="w-full min-h-12" onClick={() => { setTurns(makeAlbum(turns)); setIndex(0); }}>
+            Try five different requests
+        </Button>
+        <Button variant="outline" className="w-full min-h-12" onClick={trivia}>Play classic trivia</Button>
+    </ReadingStep>;
+
+    if (change) return <OtherPhoto turn={turn} last={index === turns.length - 1}
+        onNext={() => { setChange(false); setIndex(index + 1); }}/>;
+
+    return <ReadingStep key={turn.id} label={`Photo ${index+1} of ${turns.length} · ${turn.place}`}>
+        {index === 0 && <p>Help Lina fill her album. Listen or read, then pick one photo from each stop. You can try again as often as you like.</p>}
+        <FrenchPassage content={turn.message.content} listenFirst/>
+        <FrenchQuestion quiz={turn.quiz} questionInFrench={false}
+            illustrate={label => <AlbumPhoto id={turn.id} label={label}/>}
+            nextLabel="Add to album" onContinue={() => setChange(true)}/>
+        {index === 0 && <Button variant="ghost" className="w-full min-h-12 underline" onClick={trivia}>
+            Play classic trivia
+        </Button>}
+    </ReadingStep>;
+}
+
+function TriviaQuestion({ item, number, total, onNext }) {
+    const [choice, setChoice] = useState(null);
+    const feedback = useRef(null);
+    const answered = choice !== null;
+    const correct = choice === item.answer;
+    useEffect(() => {
+        if (answered) feedback.current?.focus();
+    }, [answered]);
+
+    function choose(option) {
+        if (answered) return;
+        setChoice(option);
+        if (option === item.answer) SoundManager.playMatch();
+        else SoundManager.playMiss();
     }
 
-    return (
-        <GameLayout
-            title="Culture Quest"
-            subtitle="Explore French Culture & History"
-            onBack={() => navigate('/french')}
-            headerRight={
-                <Badge variant="outline" className="border-cyan-500/30 text-cyan-300">
-                    {currentIndex + 1} / {questions.length}
-                </Badge>
-            }
-        >
-            <div className="max-w-2xl mx-auto flex flex-col gap-8 p-4 min-h-[60vh]">
-                {/* Question Card */}
-                <Card className="p-8 bg-slate-800/80 border-cyan-500/20 shadow-2xl shadow-cyan-900/10">
-                    <div className="flex items-center gap-2 mb-6">
-                        <Badge className="bg-cyan-900/50 text-cyan-300 border-cyan-500/30">
-                            {currentQuestion.category}
-                        </Badge>
-                    </div>
-                    <h2 className="text-2xl md:text-3xl font-bold text-white leading-relaxed">
-                        {currentQuestion.question}
-                    </h2>
-                </Card>
-
-                {/* Options */}
-                <div className="grid grid-cols-1 gap-4">
-                    {currentQuestion.options.map((option, idx) => {
-                        let variant = "outline";
-                        if (isAnswered) {
-                            if (option === currentQuestion.answer) variant = "success";
-                            else if (option === selectedOption) variant = "danger";
-                        }
-
-                        return (
-                            <Button
-                                key={idx}
-                                variant={variant}
-                                className={`
-                                    h-16 text-lg justify-start px-6 relative overflow-hidden
-                                    ${!isAnswered ? 'hover:bg-white/5 hover:border-white/30' : ''}
-                                `}
-                                onClick={() => handleAnswer(option)}
-                                disabled={isAnswered}
-                            >
-                                {option}
-                                {isAnswered && option === currentQuestion.answer && (
-                                    <CheckCircle className="absolute right-4 text-emerald-400" />
-                                )}
-                            </Button>
-                        );
-                    })}
-                </div>
-
-                {/* Fact Reveal */}
-                <AnimatePresence>
-                    {isAnswered && (
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="bg-indigo-900/30 border border-indigo-500/30 p-6 rounded-2xl"
-                        >
-                            <div className="flex items-start gap-3">
-                                <BookOpen className="text-indigo-400 shrink-0 mt-1" />
-                                <div>
-                                    <h4 className="font-bold text-indigo-300 mb-1">Did you know?</h4>
-                                    <p className="text-slate-300">{currentQuestion.fact}</p>
-                                </div>
-                            </div>
-                            <Button onClick={handleNext} className="w-full mt-6 bg-indigo-600 hover:bg-indigo-500">
-                                {currentIndex < questions.length - 1 ? "Next Question" : "Finish Quest"}
-                            </Button>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
+    return <ReadingStep label={`Classic trivia · ${number} of ${total} · ${item.category}`}>
+        <h3 className="text-xl font-bold text-white">{item.question}</h3>
+        <div className="space-y-2">
+            {item.options.map(option => <Button variant="outline" key={option}
+                className={`w-full min-h-12 text-left justify-start disabled:opacity-100 ${
+                    answered && option === item.answer ? 'border-teal-200 bg-teal-950' :
+                        choice === option ? 'border-amber-200 bg-amber-950' : ''}`}
+                onClick={() => choose(option)} disabled={answered}>
+                {option}
+                {answered && option === item.answer && <Check size={17} aria-hidden="true"/>}
+            </Button>)}
+        </div>
+        {answered && <>
+            <div ref={feedback} tabIndex={-1} className="outline-none space-y-2">
+                <p className={`font-bold ${correct ? 'text-teal-200' : 'text-amber-200'}`}>
+                    {correct ? 'Correct' : 'The answer is'} · {item.answer}
+                </p>
+                <p>{item.fact}</p>
             </div>
-        </GameLayout>
-    );
-};
+            <Button className="w-full min-h-12" onClick={() => onNext(correct)}>
+                {number === total ? 'Finish quiz' : 'Next question'} <ArrowRight size={18} aria-hidden="true"/>
+            </Button>
+        </>}
+    </ReadingStep>;
+}
 
-export default CultureQuestGame;
+function ClassicTrivia({ album }) {
+    const { addXP, reducedMotion } = useProgress();
+    const reduce = useReducedMotion() || reducedMotion;
+    const [questions, setQuestions] = useState(getCultureSession);
+    const [score, setScore] = useState(0);
+    const [index, setIndex] = useState(0);
+    const lastStep = useRef(-1);
+    const question = questions[index];
+
+    function next(correct) {
+        if (lastStep.current === index) return;
+        lastStep.current = index;
+        const count = score + Number(correct);
+        setScore(count);
+        setIndex(index + 1);
+        if (index + 1 === questions.length) {
+            if (count) addXP(count * 15);
+            if (count > questions.length / 2) {
+                SoundManager.playLevelUp();
+                if (!reduce) confetti({ particleCount: 60, spread: 65, disableForReducedMotion: true });
+            }
+        }
+    }
+
+    if (question) return <TriviaQuestion key={index} item={question} number={index+1}
+        total={questions.length} onNext={next}/>;
+
+    return <ReadingStep label="Classic trivia complete">
+        <h3 className="text-2xl font-bold text-white">{score} of {questions.length} correct</h3>
+        <p>Base reward of {score * 15} XP in the French collection. Trivia doesn’t change your practice level.</p>
+        <ReadingNotices/>
+        <Button className="w-full min-h-12" onClick={() => {
+            lastStep.current = -1;
+            setQuestions(getCultureSession());
+            setScore(0);
+            setIndex(0);
+        }}>Play again</Button>
+        <Button className="w-full min-h-12" variant="outline" onClick={album}>
+            <Camera size={18} aria-hidden="true"/> Fill Lina’s album
+        </Button>
+    </ReadingStep>;
+}
+
+export default function CultureQuestGame() {
+    const navigate = useNavigate();
+    const [classic, setClassic] = useState(false);
+    return <GameLayout title="Culture Quest" subtitle={classic ? 'Classic trivia' : 'Lina’s album'}
+        onBack={() => classic ? setClassic(false) : navigate('/french')}>
+        {classic ? <ClassicTrivia album={() => setClassic(false)}/> : <PhotoAlbum trivia={() => setClassic(true)}/>}
+    </GameLayout>;
+}

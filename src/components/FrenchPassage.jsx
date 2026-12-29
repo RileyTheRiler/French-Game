@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { ArrowRight, Check, RotateCcw } from 'lucide-react';
 import { passageGlosses, passageText } from '../data/passage';
 import { stopExample } from '../learning/courseAudio';
@@ -29,13 +29,16 @@ export function ReadingStep({ label, children }) {
     );
 }
 
-export function FrenchPassage({ content, speaker }) {
+export function FrenchPassage({ content, speaker, listenFirst = false }) {
+    const [read, setRead] = useState(!listenFirst);
+    const transcript = useId();
     const text = passageText(content);
     const [slow, setSlow] = useState(false);
     return (
         <div className="space-y-3">
             <div className="flex justify-between items-center gap-1 flex-wrap text-sm text-slate-300">
-                <span>{speaker && speaker !== 'Narrator' ? <Words>{speaker}</Words> : 'Read or listen'}</span>
+                <span>{listenFirst ? 'Lina’s message' :
+                    speaker && speaker !== 'Narrator' ? <Words>{speaker}</Words> : 'Read or listen'}</span>
                 <div className="reading-listen flex items-center gap-1">
                     <button
                         type="button"
@@ -48,18 +51,24 @@ export function FrenchPassage({ content, speaker }) {
                     >
                         {slow ? 'Slow' : 'Normal'} speed
                     </button>
-                    <FrenchAudioButton text={text} label="Listen to passage" rate={slow ? 0.68 : 0.92} />
+                    <FrenchAudioButton text={text} label={listenFirst ? 'Listen to message' : 'Listen to passage'} rate={slow ? 0.68 : 0.92} />
                 </div>
             </div>
-            <p className="text-xl sm:text-2xl leading-loose text-white font-serif whitespace-pre-line" data-passage="">
-                <Words glosses={passageGlosses(content)}>{text}</Words>
-            </p>
-            <p className="text-sm text-slate-300">Choose a word for its meaning and sounds.</p>
+            {listenFirst && <Button size="sm" variant="outline" aria-expanded={read} aria-controls={transcript}
+                className="min-h-11" onClick={() => setRead(!read)}>
+                {read ? 'Hide message' : 'Read message'}
+            </Button>}
+            <div id={transcript} hidden={!read} className="space-y-3">
+                <p className="text-xl sm:text-2xl leading-loose text-white font-serif whitespace-pre-line" data-passage="">
+                    <Words glosses={passageGlosses(content)}>{text}</Words>
+                </p>
+                <p className="text-sm text-slate-300">Choose a word for its meaning and sounds.</p>
+            </div>
         </div>
     );
 }
 
-export function FrenchQuestion({ quiz, questionInFrench = true, evidence, onContinue, nextLabel = 'Continue' }) {
+export function FrenchQuestion({ quiz, questionInFrench = true, evidence, onContinue, nextLabel = 'Continue', illustrate }) {
     const [selected, setSelected] = useState(null);
     const [retried, setRetried] = useState(false);
     const feedback = useRef(null);
@@ -89,7 +98,7 @@ export function FrenchQuestion({ quiz, questionInFrench = true, evidence, onCont
                 </h3>
                 {questionInFrench && <FrenchAudioButton text={quiz.question} label="Listen to question" />}
             </div>
-            <div className="space-y-2" ref={answers}>
+            <div className={illustrate ? 'album-choices' : 'space-y-2'} ref={answers}>
                 {quiz.options.map((option, i) => (
                     <div key={i} className="reading-listen flex items-center gap-1">
                         <Button
@@ -104,6 +113,7 @@ export function FrenchQuestion({ quiz, questionInFrench = true, evidence, onCont
                             }`}
                             onClick={() => choose(option)}
                         >
+                            {illustrate?.(option)}
                             <Words interactive={false}>{option}</Words>
                         </Button>
                         <FrenchAudioButton text={option} label={`Listen to option ${i + 1}`} />

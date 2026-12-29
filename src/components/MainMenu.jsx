@@ -479,7 +479,7 @@ const MainMenu = () => {
         {
             id: 'cultureQuest',
             title: 'Culture Quest',
-            description: 'Trivia on French history & art',
+            description: 'Help Lina choose photos or play classic trivia',
             icon: Globe,
             color: 'text-emerald-400',
             borderColor: 'border-l-emerald-500',
