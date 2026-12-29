@@ -28,6 +28,7 @@ SOURCE = {
 # Item IDs and the questions asked differ between the two inventories.
 DATA = Path(__file__).resolve().parents[1] / 'src/learning/growth/firstReports.json'
 PICTURES = json.loads(DATA.read_text(encoding='utf-8'))
+PREVIEW = json.loads(DATA.with_name('previewReports.json').read_text(encoding='utf-8'))
 GARDEN = json.loads((DATA.parent.parent / 'garden/locationReports.json').read_text(encoding='utf-8'))
 # Different item IDs, same nouns. Pair by the picture key and check the
 # exact inventory term on both forms. The grammar sample is separate.
@@ -122,16 +123,23 @@ def same_reports(ws, code, words):
                 check(f"fr · {noun}, vouloir and je at {age} mo", len(joint & pronouns), record['withJeAt24'])
 
 
-def where_reports(ws, code):
+def story_reports(ws, code):
     """Compare the same valid reports. A pair need not have been uttered together."""
     guide = GARDEN[code]
     if guide['reports'] != LATER[code]['reports']:
         raise ValueError('Garden and journal denominators differ')
+    # Check garden and preview terms on the same forms. In Mexican Spanish
+    # the exact question "por qué" is listed. It cannot stand in for "porque".
+    items = {**guide['items'], **PREVIEW[code]['items']}
+    if code == 'es':
+        terms = pc.unique(ws['item_definition']).to_pylist()
+        if any(term and term.strip().casefold() == 'porque' for term in terms):
+            raise ValueError('Recheck the Spanish entry for because')
     for month, total in guide['reports'].items():
         sample = selected(ws, age=int(month))
         complete = None
         marked = {}
-        for name, item in guide['items'].items():
+        for name, item in items.items():
             rows = item_at(sample, item['id'], item['word'], int(month))
             present, marked[name] = production_marks(rows)
             if complete is None:
@@ -139,6 +147,11 @@ def where_reports(ws, code):
             if present != complete or len(present) != total:
                 raise ValueError(f'Unmatched reports for {name} at {month} months')
             check(f"{code} · {item['word']} at {month} mo · said", len(marked[name]), item['said'][month])
+        check(f'{code} · and, yesterday at {month} mo',
+              len(marked['and'] & marked['yesterday']), items['and']['withYesterday'][month])
+        if code == 'fr':
+            check(f'{code} · why, because at {month} mo',
+                  len(marked['why'] & marked['because']), items['why']['withBecause'][month])
         for key in ('ball', 'book', 'bear', 'mum'):
             item = guide['items'][key]
             for other, field in [('point', 'withPlace'), ('ask', 'withQuestion')]:
@@ -153,7 +166,8 @@ def words(path, lang):
     code = 'fr' if lang == 'french_french' else 'es'
     sample = PICTURES[code]
     n = sample['reports']
-    for entry in sample['items'].values():
+    hints = PREVIEW[code].get('cues', {})
+    for entry in [*sample['items'].values(), PREVIEW[code]['early'], *hints.values()]:
         name = entry['word']
         rows = item_at(wg, entry['id'], name, 12)
         both = selected(rows, understands=True, produces=True)
@@ -163,7 +177,7 @@ def words(path, lang):
     del wg
     ws = pq.read_table(source(path, lang + '_ws.parquet'), columns=cols + ['category', 'data_id'])
     same_reports(ws, code, sample['items'])
-    where_reports(ws, code)
+    story_reports(ws, code)
     later = LATER[code]
     check(f'{lang} WS · pictured nouns', sorted(later['items']), sorted(sample['items']))
     for picture, earlier in sample['items'].items():

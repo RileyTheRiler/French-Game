@@ -78,3 +78,12 @@
   .age-top [aria-live] { flex-basis:100% }
   .age-labels { font-size:.77rem }
 }
+.age-source { border-block:1px solid var(--ll-border); padding:4px 0 }
+.age-source>summary {
+  width:fit-content; max-width:100%; min-height:44px; display:flex; align-items:center; gap:9px;
+  padding:6px 0; color:var(--ll-teal); font-size:.96rem; font-weight:800; cursor:pointer;
+}
+.age-source>summary::-webkit-details-marker { display:none }
+.age-source[open]>summary svg { transform:rotate(180deg) }
+.age-source>p { max-width:66ch; margin:8px 0 }
+.age-source a { font-size:.9rem }

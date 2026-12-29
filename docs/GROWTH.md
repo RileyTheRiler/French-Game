@@ -4,6 +4,47 @@ A child spots a cat outside the bakery. Several years later, the same child can 
 
 **The ages describe one fictional life.** They illustrate a possible sequence for the story. LingoLift has no validated method for turning an adult’s second-language answers into a native child’s age. Children who speak more than one language may use different words, grammar and routines in different settings. The app never asks for a player’s age.
 
+## Why this age?
+
+On [the home screen](https://french-game-beryl.vercel.app/), under **Growing up**, choose **Preview all ages**. Use the arrows or the slider to visit 21 moments. Choose **Watch move** to see the action. Listen to the family first and then to a line the character can use. The underlined words show what to notice. Select any word for its sounds. **Hide the words** keeps just the situation for a recall attempt. **Back to now** finds the character’s current pose. A preview leaves the park, travel permissions, starting check and practice records alone.
+
+Try the ball in three moments. At the beginning the family asks whether you see it. At 2–3 years the character asks for it with *Je veux le ballon.* or *Quiero la pelota.* At 3–4 years the toy has disappeared. The character asks *Il est où, mon ballon ?* or *¿Dónde está mi pelota?* Listen to where “where” falls in each example. People can use other word orders.
+
+The **Why this age?** note distinguishes a word on a caregiver form from a sentence we wrote. For example, the 12-month France French forms include *papa* on 81 of 99 reports of understanding and 45 of the same reports of production. For Mexican Spanish, the item *papá/papi* has corresponding counts of 72 and 47 on 89 forms. The 18-month inventories use *papa* and *papá*. The latter has a narrower label. The people, questions and inventories can change. Comparing these counts cannot tell us when the same person first called a parent.
+
+The Mexican Spanish inventory at 12 months also includes *aquí* (“here”) and *arriba* (“up”). For *aquí*, 27 of 89 reports marked the word as understood and 2 as said. For *arriba*, 27 marked it as understood and 1 as said. The matching totals do not tell us whether the same families checked both entries. For each word the production marks are included in its understanding count. There is no observation here of a child hearing *¡Ven aquí!* or pulling up to stand. The French preview treats *Viens ici !* and *Debout !* as dialogue choices. The location entries *là* and *en haut* would measure different wording.
+
+### Words for linking events
+
+These are production marks on the Words and Sentences inventories. Each cell gives the number of reports with the indicated item. **Both** counts the intersection of the two sets of report IDs in that column. No individual records are distributed.
+
+| France French | 18 months · 64 forms | 24 months · 193 forms | 30 months · 82 forms |
+| --- | ---: | ---: | ---: |
+| *papa* | 51 | 182 | 76 |
+| *pourquoi* | 2 | 36 | 50 |
+| *parce que* | 1 | 11 | 38 |
+| Both question and reason entries | 1 | 9 | 37 |
+| *et* | 4 | 39 | 53 |
+| *hier* | 1 | 8 | 32 |
+| Both *et* and *hier* | 1 | 7 | 27 |
+| *après* | 4 | 46 | 58 |
+| *si*, connecting word | 2 | 25 | 31 |
+
+| Mexican Spanish | 18 months · 75 forms | 24 months · 126 forms | 30 months · 297 forms |
+| --- | ---: | ---: | ---: |
+| *papá* | 69 | 114 | 263 |
+| *por qué* | 4 | 38 | 124 |
+| *y* | 19 | 37 | 135 |
+| *ayer* | 3 | 22 | 52 |
+| Both *y* and *ayer* | 3 | 17 | 42 |
+| *luego* | 3 | 20 | 39 |
+
+The Spanish inventory we used lists *por qué*, the question “why”. It has no separate entry labelled *porque*, the conjunction in the answer. An unlisted item has no denominator. It would be wrong to put a zero in its place. The French *après* and Spanish *luego* provide examples of time words. The French route uses a different word, *puis*.
+
+A child could use “because” much earlier than our 4–5-year-old character explains a jump. Saying “and” and “yesterday” separately would also leave open how to retell an event. Reporting *si* as a connecting word at 30 months would tell us little about a cycling plan with a condition. Beyond the early checklists, the story ages set up different speakers, responsibilities and chances to travel. The activities can be useful at many ages. They need independent tests with learners.
+
+[The aggregate counts](../src/learning/growth/previewReports.json) include inventory IDs. [The calculation](../scripts/check-development.py) checks the spelling, monthly denominators, unique form IDs, identical sets of valid entries and the paired counts against the pinned source data. See [data and credits](#reproducing-the-checks-and-giving-credit) below.
+
 ## What changes during play
 
 - In the playroom, match spoken or written words to familiar objects. Reaching, crawling and pulling up are illustrations. A picture match is evidence of recognition on that task. It cannot establish that the learner can say the word.

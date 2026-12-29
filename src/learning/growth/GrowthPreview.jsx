@@ -1,11 +1,12 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Eye, EyeOff, Play, RotateCcw } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronDown, ExternalLink, Eye, EyeOff, Play, RotateCcw } from 'lucide-react';
 import Words from '../../pronunciation/Words';
 import { useLearner } from '../useLearner';
 import { Listen } from '../Elements';
 import { stopExample } from '../courseAudio';
 import { reveal } from '../world/playroomView';
 import { moves, previewIndex } from './moves';
+import { ageNote } from './ageNotes';
 import { previewLine } from './preview';
 import Movement from './Movement';
 import './growing.css';
@@ -51,6 +52,20 @@ function Still({move,lang,line,covered,flip}) {
             </div>}
         </div>
     </div>;
+}
+
+function AgeNote({lang,id}) {
+    const {source,finding,limit}=ageNote(lang,id);
+    return <details className="age-source">
+        <summary>Why this age? <ChevronDown size={17}/></summary>
+        {source && <p className="ll-label">Wordbank · {source}</p>}
+        <p>{finding}</p>
+        <p>{limit}</p>
+        <a className="ll-link" target="_blank" rel="noreferrer"
+            href="https://github.com/RileyTheRiler/French-Game/blob/main/docs/GROWTH.md#why-this-age">
+            Data and story choices <ExternalLink size={16}/>
+        </a>
+    </details>;
 }
 
 export default function GrowthPreview({index,move,change}) {
@@ -118,6 +133,7 @@ export default function GrowthPreview({index,move,change}) {
                 aria-disabled={index===total-1} onClick={e=>jump(index+1,e.currentTarget)}><ArrowRight size={19}/></button>
         </div>
         <Still move={move} lang={lang} line={line} key={move.id} covered={covered} flip={flip}/>
+        <AgeNote key={'source-'+move.id} lang={lang} id={move.id}/>
         <p id="age-note" className="ll-subtle">These are moments in a fictional life. Previewing them leaves your story and practice level unchanged.</p>
     </section>;
 }
