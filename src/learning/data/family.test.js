@@ -32,6 +32,8 @@ it.each([
     ['fr', "Est-ce que c'est pour le bébé ?", 'baby', false],
     ['fr', 'Pour qui, s’il te plaît ?', 'ask', false],
     ['fr', '  Pour  moi    ', 'me', false],
+    ['fr', 'pour le bebe', 'baby', true],
+    ['es', '¿para tí?', 'mum', true],
     ['es', '¿Para quién es?', 'ask', false],
     ['es', 'Para quien, por favor?', 'ask', true],
     ['es', '¿ES PARA TI, MAMÁ?', 'mum', false],

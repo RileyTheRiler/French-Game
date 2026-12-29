@@ -13,7 +13,7 @@ import Nursery from './Nursery';
 import Street from './Street';
 import './world.css';
 
-function Identity({ stage }) {
+function Identity({ stage, grown }) {
     const { profile, language } = useLearner();
     const current = stages[stage];
     const next = stages[stage+1];
@@ -23,7 +23,7 @@ function Identity({ stage }) {
         <div className="ll-panel ll-grow">
             <div className="ll-who">
                 <div className="ll-portrait"><Character stage={stage} fraction={hero.fraction} portrait /></div>
-                <div><span className="ll-label">Your character</span>
+                <div><span className="ll-label">{grown?'Growing up in the story':'Your character'}</span>
                     <h2>{hero.name}</h2><p>{hero.age===hero.name ? hero.action : <>{hero.age} <span>·</span> {hero.action}</>}</p></div>
             </div>
             <div>
@@ -97,7 +97,9 @@ export default function World() {
     const stage = profile.highest;
     const place = profile.position;
     const atHome = place === 0;
+    const [grown, setGrown] = useState(false);
     function visit(index) {
+        setGrown(false);
         update(p => visitPlace(p,index));
         window.scrollTo(0, 0);
     }
@@ -120,9 +122,9 @@ export default function World() {
             <LensSwitch/>
         </div>
         <div className="ll-world" data-baby={!stage}>
-            {atHome || !stage ? <div className="ll-street-wrap"><Nursery goOut={() => visit(stage || 1)}/><Invitation/><StoryInvite level="A1" practice/></div> :
+            {atHome || !stage ? <div className="ll-street-wrap"><Nursery grown={grown} setGrown={setGrown} goOut={() => visit(stage || 1)}/><Invitation/><StoryInvite level="A1" practice/></div> :
                 <Street place={place} visit={visit}/>}
-            <Identity stage={stage}/>
+            <Identity stage={stage} grown={grown}/>
         </div>
         <Trail stage={stage} visit={visit}/>
     </>;

@@ -45,15 +45,16 @@ export function understandQuestion(lang, input) {
     const core = lang === 'fr'
         ? text.replace(/^(?:c'est|est-ce que c'est|et c'est) /u, '').replace(/,? (s'il te plaît|s'il te plait|maman)$/u, '')
         : text.replace(/^es /u, '').replace(/,? (por favor|mamá)$/u, '').replace(/ es$/u, '');
-    const question = lang === 'fr' ? core : core.normalize('NFD').replace(/\p{M}/gu, '');
+    const question = core.normalize('NFD').replace(/\u0301/gu,'');
     const known = lang === 'fr'
-        ? { 'pour qui':'ask', 'pour toi':'mum', 'pour le bébé':'baby', 'pour moi':'me' }
+        ? { 'pour qui':'ask', 'pour toi':'mum', 'pour le bebe':'baby', 'pour moi':'me' }
         : { 'para quien':'ask', 'para ti':'mum', 'para el bebe':'baby', 'para mi':'me' };
     if (!Object.hasOwn(known, question)) return null;
     const intent = known[question];
     const script = family[lang];
     const model = intent === 'ask' ? script.ask : script[intent].check;
-    const accented = lang === 'es' && model.slice(1,-1).toLowerCase() !== core;
+    const example = model.toLowerCase().replace(/^¿|\s*\?$/gu,'');
+    const accented = example !== core;
     return { intent, model, accented };
 }
 
