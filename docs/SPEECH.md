@@ -46,7 +46,7 @@ Open [Letters & sounds](https://french-game-beryl.vercel.app/sounds). Select *ta
 
 1. Look up *ville*. Choose **ll** and **Compare ll across words**. Listen to *ville* and *fille*. Say both. Do your tongue and lips move in the same way?
 2. Select **Predict a sound**. Read the new word and its meaning. Say it before choosing an example. In *vanille* the marked letters sound like those in *fille*. In *ballon* they match *ville*. You might get different words.
-3. After a choice, listen to the new word and the matching model. If you chose a different example you can listen to that too. Say the word again. Choose **Another word**, or close the exercise to return to the text.
+3. After a choice, listen to the new word and the matching model. If you chose a different example you can listen to that too. The map initially shows every letter and sound in the new word. Hover over a speaker or move keyboard focus to it to see that example without playing it. Select it to hear the word. The marked group has a gold background. A crossed-out letter is silent. In Spanish the underlined vowel carries stress. Say the word again. Choose **Another word**, or close the exercise to return to the text.
 4. In Spanish try *gato*. Its **g** differs from the one in *gente*. In *giro*, **g** before **i** also has the sound of Spanish **j**. Compare that with *grande*. Then try [using directions in a story](https://french-game-beryl.vercel.app/sounds/walk).
 
 The [set of 76 words](../src/learning/data/trySounds.js) covers the eight French and five Spanish spellings in the inspector. The first 26 come from the sound walks. Each round leaves out the source, models and visible examples. Another word can have a different reading, especially in a phrase or another accent. The models are isolated words. A familiar example might come up in another round.
@@ -54,6 +54,19 @@ The [set of 76 words](../src/learning/data/trySounds.js) covers the eight French
 Matching an example is a guided choice. You can get one right by guessing. The game does not listen to you, diagnose an accent or change progress from this result. For a separate check, try a different word later without the models. Say it in a short message to someone who cannot see it. Ask what they understood before you show them the spelling.
 
 To check these recordings without the text, create [private listening forms](SOUND_REVIEW.md) with `node scripts/sound-review.mjs /tmp`. Choose a different output folder if you prefer. The command prints the new folder path. It writes 15 independent sets for a listener and a separate key. No service is involved.
+
+#### Checking the words on the prediction cards
+
+We checked the 105 distinct words on 29 December 2026. The [listener key](SOUND_REVIEW.md) records the reading of each highlighted group in isolation. The post-answer map shows every group in the selected word. Only the marker from the current spelling is highlighted.
+
+| Comparison | Finding | Editorial decision |
+| --- | --- | --- |
+| [Lexique 3.83](FRENCH_SOUNDS.md) | 67 of 70 whole-word IPA strings matched exactly. For *dehors* Lexique gives /døɔʁ/ and the app gives /dəɔʁ/. | Keep /ə/ as the model here. [Verbarium](FRENCH_SOUNDS.md) gives /də.ɔʁ/ for the adverb and the recording has the light first vowel. Accept other clear realisations. |
+| Two further French vowels | Lexique has /ɛksploʁe/ and /swɛte/. The app uses /ɛksplɔʁe/ and /swete/. | The marked **x** in *explorer* and **ou** in *souhaitez* agree. We heard both recordings. Verbarium lists /swe.te/ for the infinitive *souhaiter*. We leave the unmarked vowels open for speaker review. |
+| [Mexican Spanish reference](#checking-spanish-word-stress) | 32 of 35 words were present. Four differed after broad normalisation. *Hay*, *hoy*, *soy* and *voy* end in /j/ in this source and /i/ in our analysis. | Hear the end as a short glide in the same syllable. The map explains it next to **y**. The notation does not ask for two syllables. |
+| Stress and coverage | Five forms had an explicit, directly comparable stress marker in both analyses. All five agreed. *Mexicana*, *México* and *Oaxaca* had no matching entry. | Avoid extending this count to the other words. Keep **x** as /x/ in these three examples. Verify the sounds and the stress with speakers. |
+
+For a repeat check, take `soundForms(lang)` from [the review generator](../scripts/sound-review.mjs). Flatten the rows and take `row.word` where `row.role !== 'line'`. Pass the resulting list to `compareFrench` or `compareSpanish` with the pinned reference described in the linked notes. The two checks compare notation. Neither measures intelligibility.
 
 ### Can I hear it in another word?
 

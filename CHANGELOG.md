@@ -470,3 +470,9 @@
 - After comparing a spelling, say another word and choose a matching example. Hear the new word and the two examples side by side if you chose a different one.
 - Open **Sound key** during a walk to try any of the 13 spellings. Its 50 practice words leave the story’s clues for later. The word inspector draws from all 76 words and leaves out examples it just showed.
 - Improved the initial sound in the Spanish recording of *giro*. Added 11 existing voice clips to the starter download so all the new comparisons work offline.
+
+### Full word maps
+
+- Each answered card now shows all the letter groups for the word you just tried. The comparison speakers also switch the map. Use a pointer, a keyboard or a tap.
+- Spanish maps underline the stressed vowel and explain the short ending of *hoy*. Silent letters are crossed out and labelled in both languages.
+- Added 15 offline forms for [checking the recorded words and lines](docs/SOUND_REVIEW.md) with listeners who cannot see the answers.

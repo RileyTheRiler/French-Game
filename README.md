@@ -8,6 +8,8 @@ Read [the game concept](docs/CONCEPT.md) for a walk through the first day, the c
 
 ## Start playing
 
+- **[Predict a sound](https://french-game-beryl.vercel.app/sounds/walk)** is a short pronunciation game. Select **Sound key**, try **ll** in French or **g** in Spanish, listen to the models and choose **Predict a sound**. Say the new word before picking an example. Compare the words one sound at a time. You can also open [a single word](https://french-game-beryl.vercel.app/sounds) and expand **Compare … across words**.
+
 - **[The book exchange](https://french-game-beryl.vercel.app/book-exchange)** starts with two short messages from Alex. Give the final plan to a friend in French or Spanish. Play solo with Noa or pass one screen between two people. Try [the listener’s blank page](docs/EXCHANGE.md) for a round without answer choices.
 
 - **[Preview all ages](https://french-game-beryl.vercel.app/)** under **Growing up**. Hear what the family says to a baby and how the character later asks for a toy, makes plans and gives a younger friend a turn. Move through all 21 moments, cover the words or tap one to see its sounds. [Why these ages?](docs/GROWTH.md#why-this-age)

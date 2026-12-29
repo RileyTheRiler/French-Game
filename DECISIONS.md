@@ -651,3 +651,9 @@ A round samples words without replacement. The word panel omits the source, mode
 A choice here is recognition with support. People may have useful regional readings and can guess. We leave the skill model alone. Use the [study plan](docs/LEARNING_EVIDENCE.md#can-i-predict-a-sound-from-a-spelling) to ask what carries over to different words and speakers.
 
 We changed one synthetic Spanish take. The original *giro* lost much of the initial fricative. Repeating the synthesizer’s /x/ input, as for *gira*, gave a clearer onset. The normal spelling, phoneme analysis and recording of *¿Dónde giro?* stay the same. The first starter comparison pack must change for this correction. Keep packs two through eight identical and add a small ninth for the remaining practice audio.
+
+### Let people inspect the examples after a choice
+
+A learner comparing *gare* with *genou* might also want to know what **ou** does. The first version only explained **g**. Show the full map on the answer card even when the exercise started inside another word’s dialog. This avoids opening a stack of popovers. Keep the letter group being compared visible and use the reader’s existing analysis. Pointer movement and keyboard focus expose the mapping silently. Only pressing a speaker plays a recording. Pressing a choice never starts the microphone.
+
+The [dictionary check](docs/SPEECH.md#checking-the-words-on-the-prediction-cards) flagged two ways to represent the last sound of *hoy*. Keep the vowel convention used throughout the reader. Explain the glide on the answer card and mark stress with the same underline as the word inspector. A native-speaker review of the audio remains open.

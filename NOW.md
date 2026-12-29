@@ -4,7 +4,7 @@
 
 [Predict a sound](https://french-game-beryl.vercel.app/sounds/walk). Open **Sound key**. Choose **ll** in French or **g** in Spanish. Play the examples, choose **Predict a sound** and say the new word before matching it. If you change your mind after hearing the contrast, try the next word. **Back to the walk** takes you back to your last clue.
 
-Try it from the [word inspector](https://french-game-beryl.vercel.app/sounds) too. Select *taxi* or *México*, choose **x**, then **Compare x across words**. Now you can predict a sound in a different word. This practice leaves your profile and story age alone.
+Try it from the [word inspector](https://french-game-beryl.vercel.app/sounds) too. Select *taxi* or *México*, choose **x**, then **Compare x across words**. Now you can predict a sound in a different word. After choosing, hover over a speaker or move focus to it to compare the whole word’s sounds. Select the speaker to listen. This practice leaves your profile and story age alone.
 
 [Collect a book](https://french-game-beryl.vercel.app/book-exchange). Did Alex change the place or the time? Choose **Play solo** and write a short note to Noa, or choose **Play together** and pass a phone to a friend. Tell them where to go and when. They can ask for a detail they missed. Compare what they first understood with what changed after the question.
 
