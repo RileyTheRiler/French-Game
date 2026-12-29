@@ -128,3 +128,53 @@ for (const [lang,other] of [['fr','es'],['es','fr']]) {
         expect(await page.evaluate(()=>window.played)).toEqual([]);
     });
 }
+
+test('a failed clue stays readable and a successful retry clears the audio warning',async({page})=>{
+    await page.setViewportSize({width:375,height:667});
+    await start(page,'fr','/stickers','.sb-book');
+    const first=await firstSticker(page,'fr');
+    await sendDirection(page,first.short);
+    await button(page,'Swap roles').click();
+    const next=await secondSticker(page,'fr');
+    await sendDirection(page,next.line);
+    await page.evaluate(()=>{
+        const play=HTMLMediaElement.prototype.play;
+        HTMLMediaElement.prototype.play=function(){
+            HTMLMediaElement.prototype.play=play;
+            return Promise.reject(new DOMException('Playback blocked','NotAllowedError'));
+        };
+    });
+    const pins=page.locator('.sb-pin');
+    const warning=page.locator('.sb-audio-failed');
+    await button(page,'Listen slowly').click();
+    await expect(warning).toBeVisible();
+    await expect(pins).toHaveCount(0);
+    await expect(button(page,'Read clue')).toBeVisible();
+    await hear(page,page.locator('.sb-speech'),true);
+    await expect(pins).toHaveCount(4);
+    await expect(warning).toHaveCount(0);
+    const clue=await readLocation(page,'fr',next.thing);
+    await pins.nth(clue.index).click();
+    await expect(heading(page)).toHaveText('Book complete!');
+});
+
+test('a delayed clip cannot undo a caption or a placement when it starts late',async({page})=>{
+    await start(page,'es','/stickers','.sb-book');
+    const first=await firstSticker(page,'es');
+    await sendDirection(page,first.short);
+    await button(page,'Swap roles').click();
+    const next=await secondSticker(page,'es');
+    await sendDirection(page,next.line);
+    await page.evaluate(()=>{
+        HTMLMediaElement.prototype.play=()=>new Promise(resolve=>{window.finishClip=resolve;});
+    });
+    await button(page,'Listen slowly').click();
+    await page.waitForFunction(()=>Boolean(window.finishClip));
+    await expect(page.locator('.sb-pin')).toHaveCount(0);
+    const clue=await readLocation(page,'es',next.thing);
+    await page.locator('.sb-pin').nth(clue.index).click();
+    await expect(heading(page)).toHaveText('Book complete!');
+    await page.evaluate(()=>window.finishClip());
+    await expect(heading(page)).toHaveText('Book complete!');
+    await expect(page.locator('.sb-pin')).toHaveCount(0);
+});
