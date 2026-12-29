@@ -16,6 +16,14 @@ A child spots a cat outside the bakery. Several years later, the same child can 
 - The separate town tasks let players try other roles. Local missions and The Paper Bird still require a range of unassisted answers. The world opens the next place when the current story scenes and local requirements are complete. A starting check can open an older role by choice. Earlier scenes remain playable without pretending they were solved.
 - Story turns, avatar size, activities, deliveries, elapsed time and birthdays never enter the course’s skill estimates. A player can keep a chosen practice level as the character grows. The age labels disappear in adulthood. Work, transport and mentoring are roles in the plot.
 
+### Using a picture word
+
+In the playroom, choose a picture and open **Try a phrase**. In the [journal](https://french-game-beryl.vercel.app/grow), open **What do the ages mean?** and select any picture to revisit its prompt. The player can use a sentence even if the story character is still pointing.
+
+When Lina is looking for the cat, try telling her where it is before opening the example. Compare *Le chat est sous le banc.* with *El gato está debajo de la banca.* In French the preposition here is *sous*. In Spanish listen for *debajo de*. Try moving the teddy bear under the bench and describing the new scene to someone else. Where does the listener put the toy?
+
+The [16 prompts](../src/learning/growth/picturePhrases.js) use the same audio and word inspection as the course. They offer one possible way to answer. The player can say, sign, write or skip a reply. No microphone is active for this task. The app cannot tell whether you answered before looking and makes no change to the profile, story age or level for this extra practice. The [learning evidence](LEARNING_EVIDENCE.md) explains why trying to recall a message could help. We have yet to test the effect of this invitation.
+
 ### A word can do a different job
 
 In French, the child calls *Maman !* and later points something out to her with *Là, maman !* In Spanish, the drink in a picture match, *el agua*, becomes *¡Agua!*, *Más agua.* and *Quiero agua.* The first-person verb expresses who wants it. Understanding a label, putting two words together and saying a full request are different tasks.
@@ -65,6 +73,29 @@ The **Words and Sentences** form asks about production. It uses different item n
 The later samples do not trace one child’s progress. For instance, 100/126 Mexican Spanish reports at 24 months is a slightly higher share than 224/297 at 30 months. It would be a mistake to conclude that children forgot the word. The mix of reports changes. The counts also cannot tell us whether the speaker can use a possessive, make a request or find the ball by asking a question.
 
 In the story the player first finds the ball. Later, the child asks for it and ultimately asks **where** it is. This gives a familiar noun three different jobs. The particular requests and ages are our writing choices. Opening the evidence example does not unlock a scene or count as answering it.
+
+The journal also shows the production counts for the other pictures under **18 to 30 months**. Here are all eight items per language on the later inventory. The slash separates positive production marks from valid responses at that month.
+
+| Language and item | Item ID | 18 months | 24 months | 30 months |
+| --- | ---: | ---: | ---: | ---: |
+| French *ballon* | 98 | 26/64 | 162/193 | 77/82 |
+| French *lait* | 320 | 15/64 | 132/193 | 73/82 |
+| French *eau* | 305 | 31/64 | 159/193 | 74/82 |
+| French *livre* | 109 | 14/64 | 134/193 | 74/82 |
+| French *chat* | 62 | 34/64 | 168/193 | 78/82 |
+| French *nounours* | 80 | 6/64 | 117/193 | 66/82 |
+| French *pomme* | 338 | 22/64 | 144/193 | 71/82 |
+| French *soleil* | 171 | 8/64 | 101/193 | 66/82 |
+| Mexican Spanish *pelota* | 200 | 43/75 | 100/126 | 224/297 |
+| Mexican Spanish *leche* | 100 | 53/75 | 107/126 | 262/297 |
+| Mexican Spanish *agua* | 70 | 70/75 | 118/126 | 291/297 |
+| Mexican Spanish *manzana* | 105 | 19/75 | 84/126 | 205/297 |
+| Mexican Spanish *gato* | 38 | 32/75 | 103/126 | 243/297 |
+| Mexican Spanish *osito* | 198 | 21/75 | 73/126 | 175/297 |
+| Mexican Spanish *libro* | 196 | 7/75 | 59/126 | 200/297 |
+| Mexican Spanish *sol* | 286 | 23/75 | 71/126 | 214/297 |
+
+The [journal data](../src/learning/growth/laterReports.json) use the illustrated object to match nouns across inventories. For example, *eau* is the drink on both forms. On the later French inventory this is item 305. We exclude item 156 for water outdoors. We keep the separate grammar sample below apart from these counts.
 
 ### Early requests
 

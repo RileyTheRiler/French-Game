@@ -48,6 +48,7 @@ The [wording comparison](GROWTH.md#two-ways-to-ask-for-the-same-thing) is one ap
 | Activity | What the learner actually does | What to try next |
 | --- | --- | --- |
 | First words, map and deliveries | Hears a word and chooses a picture, or follows a written clue to a destination. Getting there also uses visual and spatial cues. | Ask for the same object or destination with the picture removed. |
+| [Try a phrase](GROWTH.md#using-a-picture-word) | Gets a situation after choosing a picture. Can try a reply, inspect a model and listen. The app has no way to know whether the learner attempted the reply. | Give someone a similar problem with a different object or position. Can the other person act on the message? |
 | [Word recall](VOCABULARY.md) and Falling Words | Types one of the listed forms for a meaning. Other wording can be valid. A dropped word can reflect timing. | Try untimed recall. Use **Compare without scoring** to explore a different translation. Try it in a sentence. |
 | Spaced review, saved cards and mistakes | Revisits a particular card. Early corrections and explicitly assisted turns are useful practice. | Check the same prompt after a gap, then change the situation. |
 | Sentence builder | Orders provided words. The available pieces constrain the answer. | Try expressing the same intention without tiles in Everyday writing. |
