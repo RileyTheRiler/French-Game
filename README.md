@@ -8,6 +8,10 @@ Read [the game concept](docs/CONCEPT.md) for a walk through the first day, the c
 
 ## Start playing
 
+- **[A day with Pierre](https://french-game-beryl.vercel.app/game/sentence-builder/pierre)** starts with a missed appointment. Make Pierre’s lines, hear two voices and work out how late he is. In the café, listen for what Lina ordered and how much it costs.
+- **[Lina’s album](https://french-game-beryl.vercel.app/game/culture-quest)** pairs two possible pictures at each of five stops. Listen for the one she still needs. Ask for the other one yourself.
+- **[La Bibliothèque](https://french-game-beryl.vercel.app/game/story)** has six illustrated French books. Try the breakfast or market story from a fresh profile. Tell the story again with a different price, drink or destination. See [the guide and listening check](docs/FRENCH_STORIES.md).
+
 - **[Travel desk](https://french-game-beryl.vercel.app/sounds/travel)** brings four festival guests to your desk. Listen or open **Read message**. In French, book what the guest still needs. In Spanish, decide where to take them. Try replying before you check the model, then take a guest’s role.
 - **[Hear another example](https://french-game-beryl.vercel.app/sounds)** by choosing **V** in *TGV*, **tch** in *match* or **ng** in Spanish *camping*. The matching letters can move or change spelling. The audio plays the whole word.
 

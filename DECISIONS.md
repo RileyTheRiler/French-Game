@@ -561,3 +561,21 @@ The learner can hear a complete note at either speed or open the text. If the re
 Pair **tch** in French *match* with **ch** in *sandwich*. Each still shows /t/ and /ʃ/. Keep letter names intact in abbreviations. The spelling **V** in *TGV* stands for /ve/ when the letters are spoken. Explain the full polite phrase alongside the spelling of *SVP*. The selected pronunciation for a borrowed word belongs to that example and speaker. Use a local override for *camping* in Spanish, as for *marketing*. A nasal consonant in *pingüino* needs its own position cue.
 
 A trial build grew the one offline comparison file to 2,014,633 bytes, close to Workbox’s 2 MiB default. Preserve the original file, offset map and reading order and append another indexed file. Keep each clip in one place. Check sizes at build time in the asset test and verify every file in the production playthrough. Confirm reuse on upgrade with the server log. If a pack is affected by an intentional recording correction, recheck its contents, digest and upgrade behaviour.
+
+## 2026-12-29 · One day built from existing sentences
+
+Keep the original 15 French targets and ids. They came from a second Sentence Builder implementation that couldn’t mount on a case-sensitive build. Reuse the active puzzle, typing check, pronunciation inspector and error explanations. Put the sentences into three connected situations. An English cue can narrow down the intended line. It can’t establish that a learner could invent it in a new conversation.
+
+Let the listener compare Pierre’s voice with the course voice on the same words. Only Pierre changes speaker. Keep the 18 UPMC takes in a separate [attributed file](docs/SPEECH.md#two-voices-for-sound-contrasts) and keep the preceding 56 clips byte-for-byte. Never substitute a repeated first voice while presenting it as the second. A different synthetic voice provides variation. A successful choice on a screen still needs a transfer check with a new speaker.
+
+Keep full phrases with each visible word. In the letter, *Tu me manques* tells Marie that Pierre misses her. Translating *me* as “I” in isolation would suggest the wrong general rule. Preserve each word’s own sound groups while giving the phrase’s meaning. Let learners close the passage and reopen it to check.
+
+Preserve the French library’s two books at each collection level, but remove the menu gate that hid the level 1 shelf until level 3. Keep existing game rewards separate from bilingual placement and age. A voluntary change to the story, request or café order remains ungraded.
+
+## 2026-12-29 · A transcript belongs to one attempt
+
+Each use of browser dictation owns a new recognition object. Detach it before a pause, cancellation, timeout or language change can cause another callback. A final result can apply only to an object that is still on screen from the same take. In Falling Words, typing takes control back immediately. Provide a manual alternative and explain that browser recognition can send audio to a service.
+
+A transcript match establishes a property of two strings. A duration ratio describes elapsed time. Neither measures pronunciation quality, intelligibility or rhythm. Remove the invented grades in the old comparison helper and retain practical sound tips linked to the course. Keep break suggestions optional. Missed answers and slow input alone cannot diagnose fatigue.
+
+Separate context definitions from React provider components so that development refreshes can preserve component boundaries. Keep storage keys and saved shapes unchanged. Check both device motion preferences and the existing French setting. Require the existing lint rules to pass without warnings after repairing the outstanding findings.

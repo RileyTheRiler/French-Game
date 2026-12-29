@@ -181,3 +181,13 @@ In [Backstage passes](NARRATIVE.md#backstage-passes) Lina’s sisters are coming
 At the [travel desk](NARRATIVE.md#a-journey-to-rehearsal), a request may arrive before or after the guest explains what they already have. A player sees a mountain bike and a ticket, chooses what to book and tries a reply. In Spanish, they work out which direction to drive between a meeting and a campsite. After four notes the player becomes the person asking for help.
 
 These are short scenes that work at any story age. They connect listening, sound lookup and a reason to speak. An answer selected from two pictures cannot establish whether the learner could make a similar request later. The [listener forms and follow-up tasks](TRAVEL.md) separate those questions.
+
+### A day with Pierre, Lina’s album and Luc’s books
+
+Take Pierre’s part at a station. You agreed to meet Lina at ten. When he asks for the time she tells him it is half past ten. Did he leave her waiting? Now change the plan and try asking for eleven. A second voice lets the listener hear the same line from two speakers. At the café, who had the coffee and what will they pay? At the library, what do you know about tomorrow?
+
+Lina wants to finish a photo album. You hear about a croissant and a baguette but she already has one of those photos. Work out which one to send. Try asking her for the other picture. There are five pairs of images. The next set of requests changes the answer in each pair.
+
+Luc’s library offers a different amount of support. Read along or listen, tap a word or phrase and set the page aside to answer one question. Come back to the line that supports the answer. For the train story, a delay changes the trip from two hours to three. Tell the person who is meeting you what changed.
+
+These activities use the original French collection. The [listening forms](FRENCH_STORIES.md) ask different listeners to try opposite photo requests or alternate recordings. A separate follow-up asks them to handle a new shopping errand. That is a proposed transfer task. No learner study has established the effect of these stories.

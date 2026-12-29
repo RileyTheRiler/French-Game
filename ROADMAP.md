@@ -1,5 +1,18 @@
 # Prioritized backlog
 
+## Conversations, photos and stories · 29 December
+
+- [x] P0 · Reproduce the Travel desk release’s Escape timing failure. Cancel an opening word card from its first frame and cover both pending and open states.
+- [x] P0 · Protect a hovered word from its preview at 200% text. Check that one click can pin the word before playing a sound and returning with Escape.
+- [x] P0 · Separate dictation attempts. Keep a cancelled transcript from catching a word, clearing a draft or following a language change. Remove unsupported voice grades.
+- [x] P1 · Restore the three French activities with a chance to retell, ask for another picture and change tomorrow’s plan. Match the pictures to both versions of each request. Give Pierre a distinct voice.
+- [x] P1 · Check upgrades from two earlier releases. Preserve both profiles, the writing draft and saved audio. Cover disabled installation, cancellation, larger text and reduced motion.
+- [x] P1 · Check blank forms, keyed clips and playback for [all four listening sets](docs/FRENCH_STORIES.md). Run the existing lint rules with no warnings.
+- [ ] P1 · Observe willing listeners with one form each. Distinguish hearing a word from using it. Keep first responses separate from revisions. Flag confusing requests and voice pairs for editing.
+- [ ] P1 · Give beginners the choice of helping a child or playing as the child at home in either language. Let them ask for information, act on the reply and correct a misunderstanding. Keep both routes open without an age test.
+- [ ] P1 · Finish the importer’s keyboard and tap interactions. Let both languages use the same word and pronunciation controls on a learner’s own passage. Keep personal text private and corrections reversible.
+- [ ] P1 · Check installation, offline wake, dictation cancellation and sound-card focus on a real phone with a screen reader. Use the existing opt-in protocol for learner sessions.
+
 ## Travel desk and sound examples · 29 December
 
 - [x] P1 · Close the 15 gaps in spoken examples. Compare the exact letters and the full sound group. Check *match*, *sandwich*, sizes, French letter names and borrowed endings in both languages.

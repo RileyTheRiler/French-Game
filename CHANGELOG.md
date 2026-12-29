@@ -409,3 +409,13 @@
 - Choose a pronounced letter group in a recorded single word to hear it in another example. Try *TGV* and *VTT*, *match* and *sandwich*, or Spanish *marketing* and *camping*. Compare **ou** in French *louer* and *loue*.
 - Added 24 speech clips. The offline update can reuse the earlier file of 458 comparison recordings. When one comparison file is unavailable the app can still use the other and any saved full audio.
 - [A new listening review](docs/TRAVEL.md) asks for the requested action before supplying choices. Listeners can give the meaning in their own words and mark the other detail separately.
+
+## 29 December 2026 · Six books, five photos and a day with Pierre
+
+- Reopened the first two library books from the start of the French collection. Added six illustrated covers, recorded passages, phrase meanings, evidence for each answer and a chance to retell a changed detail.
+- Added ten spoken photo requests across five illustrated stops. Ask Lina for the other picture and play again with the opposite requests. Kept the five original trivia questions with corrections, feedback and a replay.
+- Connected 15 existing Sentence Builder lines to three conversations. Type or use tiles, compare the two speakers, act on a detail and try a new plan before hearing the model.
+- Added 125 French recordings in four downloadable files and [15 listening forms](docs/FRENCH_STORIES.md). The full audio download reuses every file from the previous release.
+- Stopped a cancelled dictation from clearing a typed answer or catching a word after pause. A new take now ignores interim results and old callbacks. Added a cancel control in Falling Words. The older text comparison helper no longer estimates pronunciation, rhythm or individual phonemes from a transcript.
+- Repaired Escape during an opening pronunciation preview and kept the word available to click when the preview is tall. Kept accents, elisions and ligatures distinct during vocabulary lookup. Honoured reduced motion in the French menus and kept controls usable at larger text sizes.
+- Kept the install offer available across routes and handled cancellation and already-used prompts. Updated collection providers and added a warning-free lint check to the build.

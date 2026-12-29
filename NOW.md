@@ -2,6 +2,12 @@
 
 [Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
 
+[Spend a day with Pierre](https://french-game-beryl.vercel.app/game/sentence-builder/pierre). Type or arrange the tiles for each line. Listen to Lina at the café, then to the server. If you have to split the bill by item, which amount belongs to Lina? Ask for two coffees before you open the example.
+
+[Choose photos for Lina](https://french-game-beryl.vercel.app/game/culture-quest). She mentions both pictures. Find the one she wants and ask her for the other. At the end, try all five opposite requests.
+
+[Open the library](https://french-game-beryl.vercel.app/game/story). Read the breakfast or market story on a new profile. Tap any French word, listen to the page and close it. Can you tell the same story with a different drink or price? The six books follow the original French collection’s levels. They don’t change your CEFR practice band.
+
 [Join the festival travel desk](https://french-game-beryl.vercel.app/sounds/travel). Listen or open **Read message**. In French, choose what to book. In Spanish, work out which place to drive to. Try a reply before opening **Show a reply**. At the end take the guest’s role. Answering these messages leaves your practice level and character age alone.
 
 [Look up *TGV*](https://french-game-beryl.vercel.app/sounds) in French. Select **V** and listen for that letter name at the beginning of *VTT*. Then compare **ou** in *louer* and *loue*, or **ch** in *sandwich* with **tch** in *match*. In Spanish try **ng** in *camping* and *marketing*. The other example plays the entire word. A tap on a letter group keeps it selected as you move to the speaker button.
@@ -127,6 +133,8 @@ The live-site check runs against the public address and verifies the revision in
 For the optional review, see [how to compare an independent translation with the answer list](docs/VALIDATION.md#vocabulary-review), [how to check Spanish word stress](docs/VALIDATION.md#listening-protocol) and [how to repeat the screen checks](README.md#verify-changes).
 
 ## Next
+
+Try [the French listening forms](docs/FRENCH_STORIES.md#listening-check-for-the-organiser) with willing listeners before revealing the game. Record what they would send, where the speakers will meet and any words that sound unclear. The practice roles and voices are hypotheses we can test with people.
 
 Test the [travel notes](docs/TRAVEL.md) before showing anyone the two choices. Keep the requested action separate from the other information, then try a new task after a delay. Check whether the guest or driver knows where to go. The original messages are practice material.
 
