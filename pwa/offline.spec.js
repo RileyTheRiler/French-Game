@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { shareBook } from '../e2e/family';
 import { playStop, dayVoices } from '../e2e/pierre';
 import { stops } from '../src/games/SentenceBuilder/scenarios';
 import { fillAlbum } from '../e2e/album';
@@ -696,5 +697,18 @@ test('hear both voices in every Pierre conversation on the first offline visit',
         await page.getByRole('button',{name:'All three stops'}).click();
     }
     expect(await page.evaluate(()=>localStorage.getItem('lingolift.v1.fr'))).toBe(before);
+    expect(await page.pageErrors()).toEqual([]);
+});
+
+test('answer Mum about both pages on a first offline visit in both languages',async({page,context})=>{
+    test.setTimeout(90_000);
+    await install(page);
+    await context.setOffline(true);
+    await page.reload();
+    for (const lang of ['fr','es']) {
+        await page.getByLabel('Learning language').selectOption(lang);
+        await shareBook(page,lang,{listen:await recordingCheck(page,lang),repair:true});
+    }
+    expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
     expect(await page.pageErrors()).toEqual([]);
 });

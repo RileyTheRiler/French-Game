@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { appendFile, readFile } from 'node:fs/promises';
 import { comparisonPath } from '../src/learning/speechPacks.js';
 import { hearCall } from '../e2e/rehearsal.js';
+import { shareBook } from '../e2e/family.js';
 import { startDay } from '../e2e/pierre.js';
 import { helpLina } from '../e2e/album.js';
 import { readBook } from '../e2e/six-stories.js';
@@ -707,8 +708,18 @@ async function checkGame(baseURL) {
         for (const lang of ['fr','es']) {
             await findBird(practise,lang,control=>control.click(),await recordingCheck(practise,lang));
         }
+        const home=await browser.newPage({baseURL,viewport:{width:375,height:812},
+            reducedMotion:'reduce',hasTouch:true,serviceWorkers:'block'});
+        home.on('pageerror',error=>errors.push(error.message));
+        home.setDefaultTimeout(15000);
+        await home.addInitScript(()=>Object.defineProperty(window,'speechSynthesis',{value:undefined}));
+        await home.goto('/');
+        for (const lang of ['fr','es']) {
+            await home.getByLabel('Learning language').selectOption(lang);
+            await shareBook(home,lang,{listen:await recordingCheck(home,lang),repair:true,press:control=>control.tap()});
+        }
         assert.deepEqual(errors, []);
-        const checks = 'French and Spanish practice, gradual growth, caregiver reports, later word counts and recorded picture phrases, joint vocabulary marks and family requests, travel arrangements and letter comparisons, backstage passes and note repair in both languages, French dictionary lookups, two changing market orders, spelling comparisons in both languages, six different examples of x, sound walks in both languages, park moves, Lina’s picnic, both sticker pages, two-player handoffs, world travel, story choices, large-text word navigation and letter groups, ' +
+        const checks = 'French and Spanish practice, gradual growth, caregiver reports, later word counts and recorded picture phrases, joint vocabulary marks and family requests, both roles in the picture book, travel arrangements and letter comparisons, backstage passes and note repair in both languages, French dictionary lookups, two changing market orders, spelling comparisons in both languages, six different examples of x, sound walks in both languages, park moves, Lina’s picnic, both sticker pages, two-player handoffs, world travel, story choices, large-text word navigation and letter groups, ' +
             'audio including exact recordings for French glides, liaison, verb endings, Spanish vowels, final y and both n letters in pingüino, the picnic, accepted vocabulary variants and story wordings, draft revision, messages, relay, ' +
             'grammar, workplace tasks, practice by activity, progress, the evidence guide, Luc’s library, Lina’s photo album, two French voices in A day with Pierre and the original French collection';
         console.log('Verified '+checks+' on '+baseURL);

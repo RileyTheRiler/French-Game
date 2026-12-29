@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { shareBook } from '../e2e/family';
 import { checkAnswerSpace, enlargeText, findBird } from '../e2e/reading';
 import { firstSticker, heading, hiddenSticker, noLocation, privatePlace, reply, secondSticker } from '../e2e/stickers';
 import { direction, places } from '../src/learning/stickers/lines';
@@ -1259,3 +1260,13 @@ test('at the station play Pierre’s line and inspect Lina’s question',async({
     await fits(page);
     expect(await page.pageErrors()).toEqual([]);
 });
+
+for (const lang of ['fr','es']) {
+    test(lang+' · ask Mum about a picture and put the book together', async({page})=>{
+        await page.goto('/');
+        await page.getByLabel('Learning language').selectOption(lang);
+        await shareBook(page,lang,{press,repair:true,check:fits});
+        await press(button(page,'Make another book'));
+        await expect(page.locator('.family-intro')).toContainText('1 of 4');
+    });
+}
