@@ -15,6 +15,7 @@ import { growthLines } from '../src/learning/growth/content.js';
 import { riverStops } from '../src/learning/data/spanishVowels.js';
 import { spellingLines } from '../src/learning/spelling/notes.js';
 import { relayLines } from '../src/learning/relay/content.js';
+import { swapLines } from '../src/learning/exchange/lines.js';
 import { handoffLines } from '../src/learning/return/lines.js';
 import { gardenLines } from '../src/learning/garden/lines.js';
 import { familyLines } from '../src/learning/data/family.js';
@@ -357,6 +358,8 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
         add(...endings,...compoundNumbers,...plusLinks,...verbLinks,...relayLinks,...estLinks,...coursePairs);
         appendBatch();
     }
+    add(...swapLines(lang));
+    appendBatch();
     const list = [...unique.values()];
     if (lang==='fr') {
         const links = [];
