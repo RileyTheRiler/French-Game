@@ -441,3 +441,11 @@ A page can fit from edge to edge while still hiding a word inside a picture. Che
 Readers often scroll to the bottom of the pronunciation panel to reach the next word. Keeping that position hides the new word and the sounds that explain it. Scroll back to the beginning when the reader changes the target word, including repeated occurrences of the same spelling. Keep the current scroll position when someone selects another sound in that word. This also preserves the audio, focus and timing behavior of the existing panel.
 
 Render all 32 private sheets with one test for each sheet, identified by language, scene and role code. The previous single test did 32 renders and 32 HTML parses under one time limit. Independent cases retain that limit and the original checks for hidden answers and blank marks.
+
+## 2026-12-29 · Check what fits inside a control
+
+In a town conversation, listening is a separate action from choosing the reply. When there is too little room for both controls side by side, give the reply its own line and put **Listen** in the same group. Keep final punctuation with its word and allow the longest words to wrap within the choice.
+
+A field can have a border, padding and a visible rectangle while leaving no room for text. Let the input fill its column. Check its usable width after removing the padding and try a real edit to **où**. Respect the actual cursor position when inserting a mark.
+
+Use the same first page of *The Paper Bird* in local browser tests and the public playthrough. Follow *un* to the word for the bird. Check the sounds under **eau** and **j**. On deployment also verify the exact recordings for *oiseau* and *pájaro* against the local speech files.

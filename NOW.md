@@ -6,6 +6,8 @@ Using larger text? In [Practice](https://french-game-beryl.vercel.app/practice),
 
 In [The Paper Bird](https://french-game-beryl.vercel.app/story/A1), tap *un* in *un oiseau*. Choose **Next**. Compare **oi** (two sounds) with **eau** (one sound). Tap **eau** and listen for it in *bateau*. In Spanish, find *un pájaro* and tap the **j**. Listen to *trabajo* and *gente*. The **g** of *gente* has the same sound in the model. To go back one word, use **Previous** or the left arrow key.
 
+Try a short exchange at [the pharmacy](https://french-game-beryl.vercel.app/meet/pharmacy) or [the market](https://french-game-beryl.vercel.app/meet/market_bag). **Listen** plays one possible reply. To say it to the other person, select the reply itself. On a small screen with larger text, the listening control can sit below the line it plays.
+
 Want to play with someone beside you? Open [Play together](https://french-game-beryl.vercel.app/stickers/together). Pick Sun and Moon. Sun asks about a sticker, then looks away. Moon checks a private picture and gives a clue. Hide the picture and pass the screen back. Try **How to check** before confirming where you put the sticker. You can ask again, change your mind or compare without guessing. The four pages end with a reminder of what you did together.
 
 Try [Lost & found](docs/PARTNERS.md) off screen. Use one station or market page each. Keep the first idea and the final choice separate. If you plan to observe a starting attempt, use one of those settings **before** showing the garden and save the other for a new partner.

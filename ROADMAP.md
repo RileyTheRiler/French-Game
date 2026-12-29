@@ -7,6 +7,9 @@
 - [x] P1 · Reproduce each issue with browser tests on the previous version. Check the changes on both languages, including a real upgrade of an offline installation.
 - [x] P1 · Reset the pronunciation panel to the spelling and first sound tiles on every word change. Check navigation in both directions with enlarged text, including a shift between French and Spanish.
 - [x] P1 · Check each private sheet separately in the test suite so that a slow render or exposed answer identifies the exact version.
+- [x] P1 · Keep the listening button with each possible reply, including the French directions and pharmacy scenes and the Spanish market.
+- [x] P1 · Verify the space inside the field while editing a spelling correction. Check a small screen with the form stacked and try the same edit in the browser compatibility suite.
+- [x] P1 · Include letter groups, back and forward word navigation and the sound of both story birds in the release check.
 - [ ] P2 · Check a narrow physical phone with enlarged system text and the keyboard open. Try dictation, a cursor edit with an accent, changing chapters and reaching the last action above the menu. Repeat with a screen reader.
 
 ## A partner in the garden · 29 December
