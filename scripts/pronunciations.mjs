@@ -30,8 +30,8 @@ for (const word of ['boite','brise','chienne','sache','vise','voile','guides','o
     'considéré','différemment','estimation','facile','intéressante','minus','modèles','passera','voyager']) {
     if (dictionary.has(word)) entries[word] = dictionary.get(word).join('|');
 }
-// Keep everyday lookups in the il / ill family, including plurals,
-// conjugated verbs and exceptions. No new audio is inferred from this list.
+// Keep everyday lookups, including plurals, conjugated verbs and
+// exceptions. No new audio is inferred from this list.
 const related = [
     'abeille abeilles oreille oreiller oreillers soleils pareil pareils merveilleux',
     'merveilleuse merveille merveilles réveil réveils réveillent appareil appareils bouteilles',
@@ -43,7 +43,11 @@ const related = [
     'fouiller fenouil poil poils voiles outil outils profil avril',
     'bille billes filles mille villes milles quille quilles aiguille',
     'aiguilles papillons gorille gorilles grille grilles briller habille habiller',
-    'habillée maquillage'
+    'habillée maquillage',
+    'août aoûtien aoûtienne album albums forum forums yaourt yaourts yoga',
+    'crayon crayons dessin dessins dessinent poêle poêles œuf œufs bœufs',
+    'paysage ferment couvent jouent ouvrent dansaient chantaient écoutent',
+    'écrivent portent parents stylo stylos auxiliaire'
 ].join(' ').split(' ');
 for (const word of related) {
     if (!dictionary.has(word)) throw Error('Missing French entry for '+word);

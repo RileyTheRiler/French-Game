@@ -44,7 +44,12 @@ const preferred = {
     pays: 'pei', heureux: 'øʁø', assez: 'ase', salle: 'sal', déjà: 'deʒa',
     un: 'œ̃', femme: 'fam', lis: 'li', semaine: 'səmɛn', cheval: 'ʃəval', chemise: 'ʃəmiz',
     fenêtre: 'fənɛtʁ', ville: 'vil', fille: 'fij', monsieur: 'məsjø', messieurs: 'mesjø',
-    six: 'sis', dix: 'dis', plus: 'ply', août: 'ut', fils: 'fis', et: 'e', sept: 'sɛt', seconde: 'səgɔ̃d',
+    // The verb is the most useful reading in a free lookup. The noun has
+    // a different ending, described beside the tiles.
+    ferment:'fɛʁm', couvent:'kuvɑ̃', œufs:'ø', oeuf:'œf', oeufs:'ø',
+    boeuf:'bœf', boeufs:'bø', coeurs:'kœʁ', cœurs:'kœʁ', soeurs:'sœʁ',
+    mesdames:'mɛdam',
+    six: 'sis', dix: 'dis', plus: 'ply', fils: 'fis', et: 'e', sept: 'sɛt', seconde: 'səgɔ̃d',
     hui: 'ɥi', aujourd: 'oʒuʁd', yeux: 'jø', oignon: 'ɔɲɔ̃', accueil: 'akœj', mille: 'mil', eux: 'ø',
     veut: 'vø', voulons: 'vulɔ̃', peuvent: 'pœv', as: 'a', ont: 'ɔ̃',
     suis: 'sɥi', où: 'u', que: 'kə', qui: 'ki', leur: 'lœʁ', heures: 'œʁ', eau: 'o',
@@ -207,6 +212,10 @@ const invalidVariants = new Set(['euro','euros','texte','fera','ferai','feras','
 // Keep these localized to the word, without changing the general aligner.
 const email = [['e','i'],['m','m'],['ai','ɛ'],['l','l']];
 const specialSpellings = {
+    août: [['a',''],['oû','u'],['t','t']],
+    aout: [['a',''],['ou','u'],['t','t']],
+    sms: [['s','ɛs'],['m','ɛm'],['s','ɛs']],
+    gps: [['g','ʒe'],['p','pe'],['s','ɛs']],
     hans: [['h',''],['a','a'],['n','n'],['s','s']],
     football: [['f','f'],['oo','u'],['t','t'],['b','b'],['a','o'],['ll','l']],
     hey: [['h',''],['ey','ɛ']],

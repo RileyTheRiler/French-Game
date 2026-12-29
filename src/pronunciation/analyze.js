@@ -65,6 +65,21 @@ export function analyzeWord(input, lang, next, phrase, extraFrench) {
             vowels={syllables,pairs};
         }
         if (lang === 'fr' && lower === 'est' && segments.length===1) notes.push('As a verb, est is /ɛ/. The compass direction east is /ɛst/.');
+        else if (lang==='fr' && lower==='ferment') {
+            notes.push('As a verb meaning “they close”, the ending is silent. The noun for a ferment or leaven is /fɛʁmɑ̃/.');
+        }
+        else if (lang==='fr' && lower==='couvent') {
+            notes.push('The noun for a convent ends in /ɑ̃/. As a verb meaning “they brood”, the word is /kuv/.');
+        }
+        else if (lang==='fr' && /^(?:b)?(?:œ|oe)ufs?$/u.test(lower)) {
+            notes.push(lower.endsWith('s') ?
+                'In this plural the vowel changes to /ø/ and both final letters are silent.' :
+                'In the singular, say the final f. The plural usually has /ø/ and a silent ending.');
+        }
+        else if (lang==='fr' && /^ao[ûu]t$/u.test(lower)) {
+            notes.push('In the name of the month, the first letter is silent here. You can also hear /u/ without the final t.');
+        }
+        else if (lang==='fr' && /^(gps|sms)$/.test(lower)) notes.push('Here each letter has its French name.');
         else if (lang === 'fr' && lower === 'plus') notes.push('Plus may also be /plys/ or /plyz/ depending on meaning and the next sound.');
         else if (lang==='fr' && /^mails?$/.test(lower) && segments.length===1) {
             notes.push('For email, you may hear /mel/. The reading /maj/ can mean a promenade.');
