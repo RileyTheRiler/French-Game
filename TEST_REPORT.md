@@ -872,3 +872,21 @@ A clean Git archive at `84ced20` passed 981 unit and component checks across 89 
 After adding the touch fix we repeated the 1,536 market states with no overflow or browser errors. All 179 entries in the wider layout suite also passed, covering 1,074 reading states and 358 automated accessibility scans. All 15 offline checks passed. Upgrades over `afa965e` and `a9d39ea` requested three and five new packs respectively. Both profiles, an unfinished draft and the existing language audio survived. Both orders worked offline.
 
 All three browser profiles in the compatibility suite run against a built app. A browser profile cannot stand in for a physical phone, assistive technology or an independent listener. Software tests do not measure how many requests people remember or how well a seller understands them.
+
+## 2026-12-29 · Compare two Spanish consonants
+
+### What changed in the guide
+
+- The original broad reading used the same tip and examples for both **n** letters in *pingüino*. Twenty of the first 30 targeted checks failed. Both tiles still show /n/. The first now describes raising the back of the tongue before /g/. The second points to the ridge behind the top teeth.
+- [An editorial pass](docs/SPEECH.md#two-positions-in-the-same-word) compared 1,484 positions in 1,206 of 2,780 Spanish single words to a pinned transcription list. The 42 differences fall into three groups. Plain **n** in 374 dental contexts is a separate category. These checks do not measure speech quality.
+- The guide offers the direct comparison for 150 words, including 91 with **n**, 38 with **d**, 17 with **v**, three with **b** and one with **g**. Before moving the switch, it shifted in 47 of 60 comparisons across ten words. After the fix, all 120 views of those ten words and 1,480 views across the 150 words passed. The check uses both positions, two sizes of type, extra spacing with enlarged type and two to nine viewport sizes. It checks the position relative to the panel, overflow and control height.
+- The full suggestion check covered 6,044 forms, 37,692 groups and 111,981 suggestions. Thirteen spoken groups in French and one in Spanish have no other example. Three Spanish positions now have two suitable examples instead of three. Cues compare the same underlying sound and the same positional variant.
+- The starter download gained twelve example entries from existing speech packs. The two comparison files now take 1,460,198 and 22,975 bytes, up 43,560 in total. The service worker includes 4,809,049 bytes of speech files. All 12,566 existing clip entries retain their positions.
+
+### What ran
+
+The clean build at `aac6cb7` passed the production exercise and upgrades from `0c4c3ce` and `afa965e`. Previously saved audio was reused. Both language profiles, an open draft and offline market recordings survived. The first offline run passed 15 checks and failed the test that expected *chocolate* on opening Spanish. At `9ad989e` it checks the new starting word and searches for *chocolate* offline. The app files matched byte for byte except for the release stamp.
+
+All 16 offline checks passed on that build, including the correct recordings for both **n** positions and *enviar*. All 50 focused browser checks, 44 Chromium phone checks and the two complete course journeys passed. The journeys used known answers for 48 missions and 960 cards. The unit and component suite passed 1,023 checks in 91 files. The Python suite passed 20 checks. Lint found no errors and 51 existing warnings.
+
+The 179 layout entries on the built app passed across six reading settings, giving 1,074 views and 358 automated accessibility scans. These checks leave physical phones, screen readers, independent listeners and transfer to new situations open.
