@@ -41,6 +41,23 @@ export async function askForWater(page) {
     await write(page,'Yo quiero agua');
 }
 
+export async function listenToComparisons(page,lang,listen) {
+    const chart=page.locator('.kite-reports');
+    await click(chart,'Reports for teddy bear');
+    await click(chart,'Try a phrase');
+    await click(chart,'Show an example');
+    const [word,first,last]=lang==='fr'?['Regarde','bonjour','chaise']:['Mira','llamar','hola'];
+    await chart.locator('.phrase-text [data-pronounce="'+word+'"]').click();
+    const panel=page.getByRole('dialog',{name:'Pronunciation of '+word});
+    const tiles=panel.locator('.pair');
+    await tiles.first().click();
+    await tiles.last().focus();
+    await listen(panel,first,first);
+    await tiles.last().click();
+    await listen(panel,last,last);
+    await click(panel,'Close pronunciation');
+}
+
 // The current and installed releases should use the same two examples,
 // including the word recordings and counts from the second checklist.
 export async function useLaterSample(page,lang,listen) {
@@ -59,4 +76,8 @@ export async function useLaterSample(page,lang,listen) {
     await click(chart,'Try a phrase');
     await click(chart,'Show an example');
     await listen(chart.locator('.phrase-model'),lang==='fr'?'Le livre est sur la table.':'¿Quieres una manzana?');
+
+    // The first and last groups have different comparison recordings.
+    // A focus change while reaching the chosen word must not swap them.
+    await listenToComparisons(page,lang,listen);
 }

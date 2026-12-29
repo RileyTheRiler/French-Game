@@ -10,8 +10,8 @@ export const manifest = async (lang, secondVoice = false) => {
     return (await (lang === 'es' ? import('./data/es-speech.json') : import('./data/fr-speech.json'))).default;
 };
 
-// Additional speakers are optional downloads. The starter packs and
-// individual topic downloads still use the original course voice alone.
+// A full download includes both voices. Individual topics use the main
+// voice. The opening activities also include a few second-voice examples.
 export async function fullDownload(lang) {
     const [main,other] = await Promise.all([manifest(lang),manifest(lang,true)]);
     return {files:[...main.files,...other.files],bytes:main.bytes+other.bytes};
@@ -60,12 +60,40 @@ export function extract(pack, from, size) {
     return pack.slice(from, from + size, 'audio/mpeg');
 }
 
+export const comparisonPath = '/speech/comparisons.json';
+let examples;
+let recordings;
+
+// Only inspect the installed copy. On a page without a service worker,
+// or with an interrupted install, the original course packs still work.
+// Each key contains the source pack digest, offset and exact clip length.
+async function comparison(path, size) {
+    if (!examples) {
+        const index = await match(comparisonPath);
+        if (!index) return;
+        examples = await index.json();
+    }
+    const start = examples.offsets?.[path];
+    if (!Number.isSafeInteger(start) || start < 0 || start + size > examples.bytes) return;
+    if (!recordings) {
+        const response = await match(examples.file);
+        if (!response) return;
+        const pack = await response.blob();
+        if (pack.size !== examples.bytes) return;
+        recordings = pack;
+    }
+    return extract(recordings, start, size);
+}
+
 export async function readClip(name, from, size, offlineOnly) {
-    const cached = await match(slicePath(name, from, size));
+    const path = slicePath(name, from, size);
+    const cached = await match(path);
     if (cached) {
         const clip = await cached.blob();
         if (clip.size === size) return clip;
     }
+    const example = await comparison(path, size).catch(() => null);
+    if (example) return example;
     const response = await obtain(name, false, offlineOnly);
     return extract(await response.blob(), from, size);
 }

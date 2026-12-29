@@ -10,7 +10,7 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { cwd } from 'node:process';
 import { seedMix } from '../e2e/mix';
-import { askForWater, finishGreeting } from '../e2e/first-requests';
+import { askForWater, finishGreeting, listenToComparisons } from '../e2e/first-requests';
 
 async function install(page) {
     await page.addInitScript(()=>{
@@ -492,3 +492,29 @@ test('pass the device and use the question and clue examples offline in each lan
     expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
     expect(await page.pageErrors()).toEqual([]);
 });
+
+for (const lang of ['fr','es']) {
+    test(lang+' · play spelling comparisons before downloading a language offline',async({page,context})=>{
+        await page.setViewportSize({width:375,height:810});
+        await install(page);
+        await context.setOffline(true);
+        await page.goto('/grow');
+        await page.getByLabel('Learning language').selectOption(lang);
+        await page.locator('.kite-about summary').click();
+        await page.getByRole('button',{name:'18 to 30 months'}).click();
+        await listenToComparisons(page,lang,await recordingCheck(page,lang));
+        // The second voice deliberately uses a complete carrier phrase in Spanish.
+        if (lang==='es') {
+            const chart=page.locator('.kite-reports');
+            for (const name of ['Reports for apple','Try a phrase','Show an example']) {
+                await chart.getByRole('button',{name,exact:true}).click();
+            }
+        }
+        const word=lang==='fr'?'ton':'una';
+        await page.locator('.phrase-text [data-pronounce="'+word+'"]').click();
+        const other=await recordingCheck(page,lang,true);
+        await other(page.getByRole('dialog'),lang==='fr'?'ton':'La palabra es una.','Second voice');
+        expect(await page.evaluate(()=>navigator.onLine)).toBe(false);
+        expect(await page.pageErrors()).toEqual([]);
+    });
+}

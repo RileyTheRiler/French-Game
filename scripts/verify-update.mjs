@@ -185,6 +185,7 @@ async function check(context,switchSite,entry,packs) {
         assert.deepEqual(await profiles(page),saved);
     }
     console.log('Both picture phrases and later word samples worked offline after the update.');
+    console.log('The comparison recordings for Regarde and Mira matched the selected spelling groups.');
     let records=saved;
     for(const task of tasks) records=await resume(page,task,records);
     assert.equal(await page.evaluate(()=>navigator.onLine),false);

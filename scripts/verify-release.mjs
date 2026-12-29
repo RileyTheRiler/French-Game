@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { appendFile } from 'node:fs/promises';
+import { appendFile, readFile } from 'node:fs/promises';
+import { comparisonPath } from '../src/learning/speechPacks.js';
 import { recordingCheck } from './recording-check.mjs';
 import { setTimeout as wait } from 'node:timers/promises';
 import { chromium } from '@playwright/test';
@@ -67,6 +68,19 @@ async function publicURL() {
         assert.equal((await release.json()).commit, sha, 'The public address has a different build');
         console.log('Confirmed production alias for commit', sha);
     }
+    // The browser walk below deliberately bypasses the service worker.
+    // Verify the two files used by a new installation independently, so
+    // a fallback page at a missing asset URL cannot pass with HTTP 200.
+    const index=await readFile(new URL('../dist'+comparisonPath,import.meta.url));
+    const {file}=JSON.parse(index);
+    assert.match(file,/^\/speech\/comparisons-[a-f0-9]{12}\.bin$/);
+    for(const path of [comparisonPath,file]) {
+        const expected=path===comparisonPath ? index : await readFile(new URL('../dist'+file,import.meta.url));
+        const source=await fetch(address+path,{redirect:'error',signal:AbortSignal.timeout(15000)});
+        assert.equal(source.status,200,'Missing '+path);
+        assert(expected.equals(new Uint8Array(await source.arrayBuffer())),'Unexpected comparison data in '+path);
+    }
+    console.log('The installed spelling examples match the build.');
     return address;
 }
 
@@ -649,7 +663,7 @@ async function checkGame(baseURL) {
             await findBird(practise,lang,control=>control.click(),await recordingCheck(practise,lang));
         }
         assert.deepEqual(errors, []);
-        const checks = 'French and Spanish practice, gradual growth, caregiver reports, later word counts and recorded picture phrases, park moves, Lina’s picnic, both sticker pages, two-player handoffs, world travel, story choices, large-text word navigation and letter groups, ' +
+        const checks = 'French and Spanish practice, gradual growth, caregiver reports, later word counts and recorded picture phrases, spelling comparisons in both languages, park moves, Lina’s picnic, both sticker pages, two-player handoffs, world travel, story choices, large-text word navigation and letter groups, ' +
             'audio including exact recordings for French glides, liaison, verb endings, Spanish vowels and final y, the picnic, accepted vocabulary variants and story wordings, draft revision, messages, relay, ' +
             'grammar, workplace tasks, practice by activity, progress, the evidence guide and the original French collection';
         console.log('Verified '+checks+' on '+baseURL);
