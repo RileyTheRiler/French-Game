@@ -702,3 +702,7 @@ On one temporary loopback address, an earlier build saved a different activity l
 The upgrade from `3c54acc` needed no new speech packs. Starting from `7c5ca0e` required 32 new packs and reused every unchanged download. The test rejected an attempt with identical application bundles. Earlier checks had two testing issues, loading two installations of Playwright at once and relying on a short fixed timeout during an update. The [repeatable check](scripts/verify-update.mjs) uses one installation and waits for the correct entry script. A separate offline run exercised both four-turn albums including a mix-up and a skipped guess, checked 22 recordings, and resumed both plans without browser errors.
 
 Automated checks cannot judge a partner’s speech, establish a child’s developmental age, establish learning gains or replace physical phones and people using assistive technology.
+
+### Course regression checks
+
+All 501 local Chromium browser cases passed with two workers, no retries and a separate development port. All 177 route and language cases passed at 320 × 736, 568 × 320, 768 × 1,024 and 1,440 × 920, including 354 scans for selected accessibility rules. Both complete course journeys began with blank profiles, finished all 48 missions, travelled, delivered parcels and exercised all 960 core cards across A1–C2. The suites overlap. The [main workflow](https://github.com/RileyTheRiler/French-Game/actions/workflows/ci.yml?query=branch%3Amain) separately verifies the deployed revision and plays on the public address.
