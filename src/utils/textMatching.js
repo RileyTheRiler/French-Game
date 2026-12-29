@@ -1,9 +1,6 @@
-/**
- * Fuzzy text matching utilities for conversation
- */
-
-// Common French synonyms/variations
-const SYNONYMS = {
+// Preserve the original phrase suggestions for the French collection.
+// Differences in register and meaning make these unsuitable for grading.
+export const frenchVariants = {
     'bonjour': ['salut', 'coucou'],
     'oui': ['ouais', 'absolument', 'tout à fait', 'bien sûr'],
     'non': ['pas du tout', 'nan'],
@@ -16,94 +13,47 @@ const SYNONYMS = {
     'super': ['génial', 'cool', 'parfait', 'excellent'],
 };
 
-/**
- * Normalize text for comparison
- * Removes punctuation, extra spaces, accents (optionally), and converts to lowercase
- */
-export const normalizeText = (text) => {
-    if (!text) return '';
-    return text
-        .toLowerCase()
-        .normalize("NFD").replace(/[\u0300-\u036f]/g, "") // remove accents
-        .replace(/[^\w\s]/gi, '') // remove punctuation
-        .trim()
-        .replace(/\s+/g, ' ');
-};
+// Keep accents, elisions and compounds. Even a single accent can
+// distinguish words, as in ou / où or si / sí.
+export function normalizeText(text) {
+    const value = text?.normalize('NFC').toLowerCase().replace(/[’‘]/gu,"'").replace(/[‐‑]/gu,'-');
+    return value?.match(/[\p{L}\p{N}]+(?:['-][\p{L}\p{N}]+)*/gu)?.join(' ') ?? '';
+}
 
-/**
- * Check if user input matches an expected response
- * @param {string} input - User's typed input
- * @param {string} target - Expected target text
- * @param {number} threshold - Match threshold (0-1)
- */
-export const isFuzzyMatch = (input, target, threshold = 0.8) => {
-    const normInput = normalizeText(input);
-    const normTarget = normalizeText(target);
-
-    // Direct match
-    if (normInput === normTarget) return true;
-
-    // Targeted contains match (if target is short, input must contain it)
-    if (normTarget.length > 3 && normInput.includes(normTarget)) return true;
-
-    // Levenshtein distance check could go here, but for now simple inclusion/word check
-
-    // Check synonyms
-    const targetWords = normTarget.split(' ');
-    const inputWords = normInput.split(' ');
-
-    let matchCount = 0;
-    for (const tWord of targetWords) {
-        if (inputWords.includes(tWord)) {
-            matchCount++;
-            continue;
-        }
-
-        // Check if any synonym of tWord is in inputWords
-        // This is a simplified check, ideally we'd look up phrases
+// A bag of words can suggest search results. Word order, negation and
+// meaning require more evidence, so activities use their own answer keys.
+function overlap(input, target) {
+    if (!input || !target) return 0;
+    if (input === target) return 1;
+    const words = input.split(' ');
+    const other = target.split(' ');
+    const available = new Map();
+    for (const word of words) available.set(word, (available.get(word) || 0) + 1);
+    let matches = 0;
+    for (const word of other) {
+        const count = available.get(word);
+        if (!count) continue;
+        matches++;
+        available.set(word,count-1);
     }
+    return matches / Math.max(words.length,other.length);
+}
 
-    return (matchCount / targetWords.length) >= 0.5; // at least 50% of key words matched
-};
+export function isFuzzyMatch(input, target, threshold = 0.8) {
+    if (!Number.isFinite(threshold) || threshold < 0 || threshold > 1) return false;
+    const score = overlap(normalizeText(input),normalizeText(target));
+    return score > 0 && score >= threshold;
+}
 
-/**
- * Match input against a list of options
- * @param {string} input - User input
- * @param {Array} options - List of option objects { text: string, ... }
- */
-export const findBestMatch = (input, options) => {
-    let bestMatch = null;
-    let highestScore = 0;
-
-    const normInput = normalizeText(input);
-
+export function findBestMatch(input, options) {
+    const value = normalizeText(input);
+    if (!value) return null;
+    let best = null;
     for (const option of options) {
-        const normOpt = normalizeText(option.text);
-
-        // Exact match
-        if (normInput === normOpt) return { option, score: 1.0 };
-
-        // Calculate simple overlap score
-        const optWords = normOpt.split(' ');
-        const inputWords = normInput.split(' ');
-
-        let matches = 0;
-        for (const w of optWords) {
-            if (inputWords.includes(w)) matches++;
-        }
-
-        const score = matches / Math.max(optWords.length, 1);
-
-        if (score > highestScore) {
-            highestScore = score;
-            bestMatch = option;
-        }
+        const target = normalizeText(option.text);
+        if (value === target) return { option, score:1 };
+        const score = overlap(value,target);
+        if (score >= 0.4 && (!best || score > best.score)) best = {option,score};
     }
-
-    // Require at least 40% match or 1 key word for very short answers
-    if (highestScore >= 0.4) {
-        return { option: bestMatch, score: highestScore };
-    }
-
-    return null;
-};
+    return best;
+}
