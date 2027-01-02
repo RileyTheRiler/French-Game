@@ -9,6 +9,19 @@ def render(text, source):
 
 
 class FrenchReading(unittest.TestCase):
+    def test_bookshop_context_and_standalone_readings(self):
+        for text, original, expected in (
+            ("suivre", "syˈivʁ", "syˈivʁ"),
+            ("juin", "ʒyˈɛ̃", "ʒyˈɛ̃"),
+            ("menthe", "mˈɛnð", "mˈɑ̃t"),
+            ("Ils jouent ici.", "il ʒw isˈi.", "il ʒˈu isˈi."),
+            ("Ils décident.", "il desidˈɑ̃.", "il desˈid."),
+            ("Jeanne tient-elle à partir ?", "ʒˈan tjˈɛ̃ɛl a", "ʒˈan tjˈɛ̃tɛl a"),
+            ("Se fier à lui", "sə- fjˈeʁ a", "sə- fjˈe a"),
+            ("Il est fier.", "il ɛ fjˈeʁ.", "il ɛ fjˈeʁ."),
+        ):
+            self.assertEqual(render(text, original), expected)
+
     def test_meeting_corrections_keep_linking_z_before_the_vowel(self):
         for text, original, expected in (
             ("À trois heures, pas au parc mais à la gare.", "paz o pˈaʁk mɛz a", "pa zo pˈaʁk mɛ za"),

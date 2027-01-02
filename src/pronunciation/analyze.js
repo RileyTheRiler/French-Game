@@ -141,7 +141,8 @@ export function analyzeWord(input, lang, next, phrase, extraFrench) {
         ending.sound = 's';
         ending.sounds = ['s'];
     }
-    const muted = lang==='fr' && contextualEnding(word,next)==='silent';
+    const muted = lang==='fr' && (contextualEnding(word,next)==='silent' ||
+        (/^tous$/i.test(word) && /^(les|ces)$/i.test(next)));
     if (muted) {
         const ending=parts.at(-1);
         ending.sound='';

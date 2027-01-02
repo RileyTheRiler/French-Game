@@ -1,0 +1,1567 @@
+[
+  {
+    "id": "tasse-bleue",
+    "level": "A1",
+    "genre": "cafe",
+    "region": "paris",
+    "title": "La tasse bleue",
+    "blurb": "There’s a cup on an empty table every morning. Who is it for?",
+    "summary": "Lina découvre pourquoi Rose garde une tasse bleue pour son frère et lui prépare une surprise.",
+    "quiz": {
+      "prompt": "Why does Rose leave the blue cup on the table?",
+      "options": [
+        "To dry it in the sun",
+        "To keep a place for her brother",
+        "To sell it to Lina"
+      ],
+      "answer": 1,
+      "reason": "Rose says that the cup is for her brother. He returns from Lyon today."
+    },
+    "discussion": {
+      "question": "Qui arrive au café ?",
+      "help": "Who comes to the café?",
+      "example": "Le frère de Rose arrive au café.",
+      "meaning": "Rose’s brother comes to the café."
+    },
+    "titleGlosses": [
+      "the",
+      "cup",
+      "blue"
+    ],
+    "paragraphs": [
+      {
+        "text": "Tous les matins, Lina va au café de Rose. Elle aime la petite table devant la fenêtre. Sur la table, il y a une tasse bleue. La tasse est toujours vide. Lina prend un chocolat chaud dans une grande tasse blanche.",
+        "glosses": [
+          "tous les matins · every morning", "tous les matins · every morning", "tous les matins · every morning", "Lina", "goes", "to the", "café", "of",
+          "Rose", "she", "likes", "the", "small", "table", "in front of", "the",
+          "window", "on", "the", "table", "il y a · there is", "il y a · there is", "il y a · there is", "a",
+          "cup", "blue", "the", "cup", "is", "always", "empty", "Lina",
+          "has", "a", "chocolate", "hot", "in", "a", "large", "cup",
+          "white"
+        ]
+      },
+      {
+        "text": "Un lundi, Lina demande à Rose : « La tasse bleue, c’est pour qui ? » « C’est pour mon frère Paul. Il habite à Lyon. Il aime cette table et il adore le bleu. » « Il vient aujourd’hui ? » « Oui, à dix heures ! »",
+        "glosses": [
+          "one", "Monday", "Lina", "asks", "to", "Rose", "the", "cup",
+          "blue", "it is", "for", "whom", "it is", "for", "my", "brother",
+          "Paul", "he", "lives", "in", "Lyon", "he", "likes", "this",
+          "table", "and", "he", "loves", "the colour", "blue", "he", "is coming",
+          "today", "yes", "at", "ten", "o’clock"
+        ]
+      },
+      {
+        "text": "Lina regarde la porte du café. Il est neuf heures. Elle a une idée. Sur un petit papier, elle dessine la table, la fenêtre et deux tasses. Puis elle écrit : « Bonjour Paul ! » Elle met le dessin sous la tasse bleue.",
+        "glosses": [
+          "Lina", "looks at", "the", "door", "of the", "café", "it", "is",
+          "nine", "o’clock", "she", "has", "an", "idea", "on", "a",
+          "small", "piece of paper", "she", "draws", "the", "table", "the", "window",
+          "and", "two", "cups", "then", "she", "writes", "hello", "Paul",
+          "she", "puts", "the", "drawing", "under", "the", "cup", "blue"
+        ]
+      },
+      {
+        "text": "À dix heures, un homme entre avec un sac gris. Il prend la tasse et voit le dessin. « Merci ! Tu veux du lait ? » Lina dit oui. Paul apporte le lait et une petite tasse jaune pour Rose. Lina prend son crayon et ajoute une tasse au dessin.",
+        "glosses": [
+          "at", "ten", "o’clock", "a", "man", "comes in", "with", "a",
+          "bag", "grey", "he", "picks up", "the", "cup", "and", "sees",
+          "the", "drawing", "thank you", "you", "want", "some", "milk", "Lina",
+          "says", "yes", "Paul", "brings", "the", "milk", "and", "a",
+          "small", "cup", "yellow", "for", "Rose", "Lina", "picks up", "her",
+          "pencil", "and", "adds", "a", "cup", "to the", "drawing"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "petite-cle",
+    "level": "A1",
+    "genre": "mystery",
+    "region": "paris",
+    "title": "La petite clé",
+    "blurb": "A key, a tiny door and a sound on the other side.",
+    "summary": "Sam trouve une clé près de la maison. Elle ouvre la petite porte du jardin où son père construit une cabane.",
+    "quiz": {
+      "prompt": "What makes the tapping sound?",
+      "options": [
+        "A cat at the window",
+        "Someone knocking at the front door",
+        "Dad building a little house for the cat"
+      ],
+      "answer": 2,
+      "reason": "Dad is working with wood in the garden. The new house is for the cat."
+    },
+    "discussion": {
+      "question": "Où est la petite porte ?",
+      "help": "Where is the small door?",
+      "example": "Elle est derrière le grand arbre.",
+      "meaning": "It’s behind the big tree."
+    },
+    "titleGlosses": [
+      "the",
+      "small",
+      "key"
+    ],
+    "paragraphs": [
+      {
+        "text": "Sam rentre à la maison avec sa sœur Lina. Devant la porte, il trouve une petite clé verte. « C’est ta clé ? » demande Sam. « Non, ma clé est rouge. » Sam essaie la clé verte. La porte reste fermée.",
+        "glosses": [
+          "Sam", "goes back", "to", "the", "house", "with", "his", "sister",
+          "Lina", "in front of", "the", "door", "he", "finds", "a", "small",
+          "key", "green", "it is", "your", "key", "asks", "Sam", "no",
+          "my", "key", "is", "red", "Sam", "tries", "the", "key",
+          "green", "the", "door", "stays", "closed"
+        ]
+      },
+      {
+        "text": "Lina ouvre la porte avec sa clé rouge. Dans la cuisine, elle voit une boîte verte. « Regarde, Sam ! » Mais la clé est trop grande pour la boîte. Les enfants entendent un bruit. Toc, toc, toc ! Le bruit vient du jardin.",
+        "glosses": [
+          "Lina", "opens", "the", "door", "with", "her", "key", "red",
+          "in", "the", "kitchen", "she", "sees", "a", "box", "green",
+          "look", "Sam", "but", "the", "key", "is", "too", "big",
+          "for", "the", "box", "the", "children", "hear", "a", "noise",
+          "tap", "tap", "tap", "the", "noise", "comes", "from the", "garden"
+        ]
+      },
+      {
+        "text": "Par la fenêtre, Sam voit un chat blanc. Le chat attend derrière un grand arbre. Lina et Sam sortent dans la rue. Ils vont derrière le grand arbre. Là, dans le mur, il y a une petite porte verte.",
+        "glosses": [
+          "through", "the", "window", "Sam", "sees", "a", "cat", "white",
+          "the", "cat", "waits", "behind", "a", "big", "tree", "Lina",
+          "and", "Sam", "go out", "into", "the", "street", "they", "go",
+          "behind", "the", "big", "tree", "there", "in", "the", "wall",
+          "il y a · there is", "il y a · there is", "il y a · there is", "a", "small", "door", "green"
+        ]
+      },
+      {
+        "text": "Sam tourne la clé. La porte du jardin est ouverte ! Toc, toc, toc ! Papa travaille avec du bois. « Papa, tu fais une maison ? » « Oui, une cabane pour le chat ! » Le petit chat entre et ferme les yeux.",
+        "glosses": [
+          "Sam", "turns", "the", "key", "the", "door", "of the", "garden",
+          "is", "open", "tap", "tap", "tap", "Dad", "works", "with",
+          "some", "wood", "Dad", "you", "are making", "a", "house", "yes",
+          "a", "little house", "for", "the", "cat", "the", "little", "cat",
+          "goes in", "and", "closes", "its", "eyes"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pain-du-train",
+    "level": "A1",
+    "genre": "travel",
+    "region": "paris",
+    "title": "Le pain du train",
+    "blurb": "A picnic for two needs one last ingredient.",
+    "summary": "Lina achète du pain au marché avant de prendre le train pour voir sa grand-mère. Sa voisine de siège partage ses tomates.",
+    "quiz": {
+      "prompt": "What makes the unexpected picnic possible?",
+      "options": [
+        "Each passenger has something the other lacks",
+        "The station café gives away free meals",
+        "Grandma comes to the train"
+      ],
+      "answer": 0,
+      "reason": "Lina has bread and her fellow passenger has tomatoes. They share them on the train."
+    },
+    "discussion": {
+      "question": "Que mange Lina dans le train ?",
+      "help": "What does Lina eat on the train?",
+      "example": "Elle mange du pain et des tomates.",
+      "meaning": "She eats bread and tomatoes."
+    },
+    "titleGlosses": [
+      "the",
+      "bread",
+      "of the",
+      "train"
+    ],
+    "paragraphs": [
+      {
+        "text": "Ce matin, Lina va à la gare avec sa mère. Elles prennent le train pour aller chez Mamie. Mamie habite au bord de la mer. Le voyage est long. « Tu as faim ? » demande Maman. « Oui, un peu. »",
+        "glosses": [
+          "this", "morning", "Lina", "goes", "to", "the", "station", "with",
+          "her", "mother", "they", "take", "the", "train", "to", "go",
+          "to the home of", "Grandma", "Grandma", "lives", "by the", "edge", "of", "the",
+          "sea", "the", "journey", "is", "long", "you", "as faim · are hungry", "as faim · are hungry",
+          "asks", "Mum", "yes", "a", "little"
+        ]
+      },
+      {
+        "text": "Près de la gare, il y a un marché. Un homme vend du pain chaud. Lina donne deux euros à l’homme. Elle prend le pain et le met dans son sac. Maman achète une bouteille d’eau. Puis elles montent dans le train.",
+        "glosses": [
+          "près de · near", "près de · near", "the", "station", "il y a · there is", "il y a · there is", "il y a · there is", "a",
+          "market", "a", "man", "sells", "some", "bread", "hot", "Lina",
+          "gives", "two", "euros", "to", "the man", "she", "takes", "the",
+          "bread", "and", "it", "puts", "in", "her", "bag", "Mum",
+          "buys", "a", "bottle", "of water", "then", "they", "get on", "into",
+          "the", "train"
+        ]
+      },
+      {
+        "text": "À côté de Lina, une dame ouvre un panier. Dans le panier, Lina voit trois belles tomates rouges. La dame regarde le pain. Lina regarde les tomates. « Vous voulez du pain ? » demande Lina. « Oui, merci ! Et toi, tu veux une tomate ? »",
+        "glosses": [
+          "à côté de · next to", "à côté de · next to", "à côté de · next to", "Lina", "a", "lady", "opens", "a",
+          "basket", "in", "the", "basket", "Lina", "sees", "three", "lovely",
+          "tomatoes", "red", "the", "lady", "looks at", "the", "bread", "Lina",
+          "looks at", "the", "tomatoes", "you", "would like", "some", "bread", "asks",
+          "Lina", "yes", "thank you", "and", "you", "you", "want", "a",
+          "tomato"
+        ]
+      },
+      {
+        "text": "Maman coupe le pain en trois. La dame donne une tomate à chaque personne. Le soleil entre par la fenêtre. Le pique-nique commence. « Bon appétit ! » dit Lina avec un grand sourire. Au loin, la mer est déjà là.",
+        "glosses": [
+          "Mum", "cuts", "the", "bread", "into", "three", "the", "lady",
+          "gives", "a", "tomato", "to", "each", "person", "the", "sun",
+          "comes in", "through", "the", "window", "the", "picnic", "begins", "bon appétit · enjoy your meal",
+          "bon appétit · enjoy your meal", "says", "Lina", "with", "a", "big", "smile", "au loin · in the distance",
+          "au loin · in the distance", "the", "sea", "is", "already", "there"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chat-lune",
+    "level": "A1",
+    "genre": "fantasy",
+    "region": "paris",
+    "title": "Le chat de la lune",
+    "blurb": "A very small visitor needs a lift back into the sky.",
+    "summary": "Une étoile tombe sur le lit de Sam. Le chat la porte sur le toit pour retrouver sa mère, la lune.",
+    "quiz": {
+      "prompt": "How does the star get home?",
+      "options": [
+        "Sam puts it in a box",
+        "The cat carries it up to the moon",
+        "It flies out of the window alone"
+      ],
+      "answer": 1,
+      "reason": "The cat climbs to the roof with the star on its back. The moon comes down to meet them."
+    },
+    "discussion": {
+      "question": "Où est la petite étoile au début ?",
+      "help": "Where is the little star at the start?",
+      "example": "Elle est sur le lit de Sam.",
+      "meaning": "It’s on Sam’s bed."
+    },
+    "titleGlosses": [
+      "the",
+      "cat",
+      "of",
+      "the",
+      "moon"
+    ],
+    "paragraphs": [
+      {
+        "text": "Sam regarde la lune par la fenêtre de sa chambre. Il fait nuit à Paris. Le chat dort sur le lit. Soudain, une étoile tombe du ciel. Elle passe par la fenêtre et arrive sur le lit de Sam.",
+        "glosses": [
+          "Sam", "looks at", "the", "moon", "through", "the", "window", "of",
+          "his", "bedroom", "il fait nuit · it is dark", "il fait nuit · it is dark", "il fait nuit · it is dark", "in", "Paris", "the",
+          "cat", "sleeps", "on", "the", "bed", "suddenly", "a", "star",
+          "falls", "from the", "sky", "she", "passes", "through", "the", "window",
+          "and", "lands", "on", "the", "bed", "of", "Sam"
+        ]
+      },
+      {
+        "text": "Le chat ouvre les yeux. « Qui es-tu ? » demande le chat. Sam ouvre la bouche. Son chat parle ! « Je suis une étoile et je cherche ma mère. Elle est grande et ronde. Elle est dans le ciel. » Sam montre la lune. « C’est elle ? »",
+        "glosses": [
+          "the", "cat", "opens", "its", "eyes", "who", "are you", "asks",
+          "the", "cat", "Sam", "opens", "his", "mouth", "his", "cat",
+          "talks", "I", "am", "a", "star", "and", "I", "am looking for",
+          "my", "mother", "she", "is", "big", "and", "round", "she",
+          "is", "in", "the", "sky", "Sam", "points to", "the", "moon",
+          "is it", "her"
+        ]
+      },
+      {
+        "text": "« Oui ! Mais je ne sais pas voler. » Le chat se lève. « Monte sur mon dos ! » Il passe par la fenêtre et monte sur le toit. La lune descend doucement. La petite étoile saute dans les bras de sa mère. Une lumière jaune brille sur les toits de la ville.",
+        "glosses": [
+          "yes", "but", "I", "ne … pas · not", "know how to", "ne … pas · not", "fly", "the",
+          "cat", "se lève · gets up", "se lève · gets up", "climb", "on", "my", "back", "he",
+          "goes", "through", "the", "window", "and", "climbs", "onto", "the",
+          "roof", "the", "moon", "comes down", "slowly", "the", "little", "star",
+          "jumps", "into", "the", "arms", "of", "her", "mother", "a",
+          "light", "yellow", "shines", "on", "the", "roofs", "of", "the",
+          "city"
+        ]
+      },
+      {
+        "text": "Le chat revient dans la chambre. « Tu parles tous les soirs ? » demande Sam. Le chat ferme les yeux. « Non, seulement avec les étoiles. »",
+        "glosses": [
+          "the", "cat", "comes back", "into", "the", "bedroom", "you", "talk",
+          "tous les soirs · every evening", "tous les soirs · every evening", "tous les soirs · every evening", "asks", "Sam", "the", "cat", "closes",
+          "its", "eyes", "no", "only", "with", "the", "stars"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lettre-terrasse",
+    "level": "A2",
+    "genre": "cafe",
+    "region": "paris",
+    "title": "La commande de midi",
+    "blurb": "A new waitress hears the same order twice, from two different tables.",
+    "summary": "Pour son premier service, Nora se trompe de table. Deux clients découvrent qu’ils ont échangé leurs livres et décident de déjeuner ensemble.",
+    "quiz": {
+      "prompt": "Why do the customers decide to share a table?",
+      "options": [
+        "They recognise each other’s books",
+        "The weather has changed",
+        "Nora has only one sandwich left"
+      ],
+      "answer": 0,
+      "reason": "Each has brought the other’s book after the same book exchange. They have been looking for each other."
+    },
+    "discussion": {
+      "question": "Comment les clients se reconnaissent-ils ?",
+      "help": "How do the two customers recognise each other?",
+      "example": "Ils reconnaissent les livres sur les tables.",
+      "meaning": "They recognise the books on the tables."
+    },
+    "titleGlosses": [
+      "the",
+      "order",
+      "of",
+      "noon"
+    ],
+    "paragraphs": [
+      {
+        "text": "À midi, la terrasse du café est pleine. Nora travaille ici pour la première fois. La jeune serveuse prend la commande d’un homme en veste grise. Il veut une salade, un sandwich au fromage et un café. À la table suivante, une femme commande exactement la même chose.",
+        "glosses": [
+          "at", "noon", "the", "outdoor seating area", "of the", "café", "is", "full",
+          "Nora", "works", "here", "for", "the", "first", "time", "the",
+          "young", "waitress", "takes", "the", "order", "of a", "man", "in",
+          "a jacket", "grey", "he", "wants", "a", "salad", "a", "sandwich",
+          "with", "cheese", "and", "a", "coffee", "at", "the", "table",
+          "next", "a", "woman", "orders", "exactly", "the", "same", "thing"
+        ]
+      },
+      {
+        "text": "Nora écrit les numéros des tables sur son carnet. Une goutte de pluie tombe sur la page. Quand Nora revient avec les assiettes, elle ne peut plus lire les numéros. Elle pose les deux salades devant la femme.",
+        "glosses": [
+          "Nora", "writes", "the", "numbers", "of the", "tables", "in", "her",
+          "notebook", "a", "drop", "of", "rain", "falls", "on", "the",
+          "page", "when", "Nora", "comes back", "with", "the", "plates", "she",
+          "ne … plus · no longer", "can", "ne … plus · no longer", "read", "the", "numbers", "she", "puts down",
+          "the", "two", "salads", "in front of", "the", "woman"
+        ]
+      },
+      {
+        "text": "« Pardon, une seule salade pour moi ! » L’homme se retourne et regarde la table de sa voisine. « Mais c’est mon livre ! » La femme regarde le livre bleu de l’homme. « Et vous avez le mien ! »",
+        "glosses": [
+          "sorry", "one", "single", "salad", "for", "me", "the man", "se retourne · turns around",
+          "se retourne · turns around", "and", "looks at", "the", "table", "of", "his", "neighbour",
+          "why", "that is", "my", "book", "the", "woman", "looks at", "the",
+          "book", "blue", "of", "the man", "and", "you", "have", "le mien · mine",
+          "le mien · mine"
+        ]
+      },
+      {
+        "text": "Samedi dernier, ils ont échangé leurs livres par erreur à la fête du quartier. Depuis samedi, ils cherchent tous les deux le bon livre. Nora veut déplacer une assiette. « Laissez les salades ici », dit la femme en souriant. « Nous allons déjeuner ensemble. »",
+        "glosses": [
+          "Saturday", "last", "they", "ont échangé · exchanged", "ont échangé · exchanged", "their", "books", "par erreur · by mistake",
+          "par erreur · by mistake", "at", "the", "celebration", "of the", "neighbourhood", "since", "Saturday",
+          "they", "have been looking for", "tous les deux · both", "tous les deux · both", "tous les deux · both", "the", "right", "book",
+          "Nora", "wants", "to move", "a", "plate", "leave", "the", "salads",
+          "here", "says", "the", "woman", "while", "smiling", "we", "are going to",
+          "have lunch", "together"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "panier",
+    "level": "A2",
+    "genre": "travel",
+    "region": "paris",
+    "title": "Une recette sur le quai",
+    "blurb": "The train leaves in ten minutes. Can Sam still learn his aunt’s secret?",
+    "summary": "La tante de Sam oublie la recette de sa tarte. Sam la note sur son billet et apprend à reconnaître les bonnes poires.",
+    "quiz": {
+      "prompt": "How can Sam tell which pears to buy?",
+      "options": [
+        "They are all the same size",
+        "They are hard and green",
+        "They smell sweet and give a little under a finger"
+      ],
+      "answer": 2,
+      "reason": "His aunt lets him smell and gently press a ripe pear. The colour alone is not enough."
+    },
+    "discussion": {
+      "question": "Sur quoi Sam écrit-il la recette ?",
+      "help": "What does Sam write the recipe on?",
+      "example": "Il écrit la recette au dos de son billet.",
+      "meaning": "He writes the recipe on the back of his ticket."
+    },
+    "titleGlosses": [
+      "a",
+      "recipe",
+      "on",
+      "the",
+      "platform"
+    ],
+    "paragraphs": [
+      {
+        "text": "Sam attend le train sur le quai avec sa tante. Il rentre chez lui après une semaine à Paris. Dans son panier, il y a une tarte aux poires pour sa famille. « Tu as aussi la recette ? » demande Sam. Sa tante cherche dans son sac. « Oh, je l’ai oubliée sur la table ! »",
+        "glosses": [
+          "Sam", "waits for", "the", "train", "on", "the", "platform", "with",
+          "his", "aunt", "he", "goes back", "chez lui · home", "chez lui · home", "after", "one",
+          "week", "in", "Paris", "in", "his", "basket", "il y a · there is", "il y a · there is",
+          "il y a · there is", "a", "tart", "with", "pears", "for", "his", "family",
+          "you", "have", "also", "the", "recipe", "asks", "Sam", "his",
+          "aunt", "looks", "in", "her", "bag", "oh", "I", "l’ai oubliée · left it behind",
+          "l’ai oubliée · left it behind", "on", "the", "table"
+        ]
+      },
+      {
+        "text": "Le train part dans dix minutes. Sam sort un stylo et son billet. « Vite, donne-moi les quantités ! » Sa tante parle et Sam écrit au dos du billet. Il faut du beurre, du sucre, de la farine et quatre poires.",
+        "glosses": [
+          "the", "train", "leaves", "in", "ten", "minutes", "Sam", "takes out",
+          "a", "pen", "and", "his", "ticket", "quickly", "give me", "the",
+          "quantities", "his", "aunt", "speaks", "and", "Sam", "writes", "on the",
+          "back", "of the", "ticket", "il faut · you need", "il faut · you need", "some", "butter", "some",
+          "sugar", "de la · some", "de la · some", "flour", "and", "four", "pears"
+        ]
+      },
+      {
+        "text": "« Comment choisir les poires ? » Sa tante prend une poire dans son sac. « Sens ce fruit. Il sent bon, comme du miel. Maintenant, appuie doucement avec ton doigt. La poire est un peu molle ici. » Sam essaie à son tour et comprend.",
+        "glosses": [
+          "how", "to choose", "the", "pears", "his", "aunt", "takes", "a",
+          "pear", "from", "her", "bag", "smell", "this", "fruit", "it",
+          "smells", "good", "like", "some", "honey", "now", "press", "gently",
+          "with", "your", "finger", "the", "pear", "is", "a", "little",
+          "soft", "here", "Sam", "tries", "in", "his", "turn", "and",
+          "understands"
+        ]
+      },
+      {
+        "text": "Le train arrive enfin. Sam monte avec son panier. Sur le billet, il reste encore une petite place. Il écrit : « Ne pas oublier de sentir les poires ! »",
+        "glosses": [
+          "the", "train", "arrives", "at last", "Sam", "gets on", "with", "his",
+          "basket", "on", "the", "ticket", "il reste · there is left", "il reste · there is left", "still", "a",
+          "small", "space", "he", "writes", "ne pas · don’t", "ne pas · don’t", "forget", "to",
+          "smell", "the", "pears"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "affiche",
+    "level": "A2",
+    "genre": "mystery",
+    "region": "paris",
+    "title": "Le concert secret",
+    "blurb": "A poster promises music but gives no address. Can Lina find the venue?",
+    "summary": "Lina suit les indices d’une affiche et d’une enveloppe. Elle retrouve ses voisins sur le toit de son immeuble pour un concert.",
+    "quiz": {
+      "prompt": "Why can’t Lina see anyone playing in the courtyard?",
+      "options": [
+        "The concert ended early",
+        "The musicians are up on the roof",
+        "The musicians went to another street"
+      ],
+      "answer": 1,
+      "reason": "The envelope tells her to look up. She can hear the music below the rooftop where the neighbours are playing."
+    },
+    "discussion": {
+      "question": "Quel indice aide Lina à trouver les musiciens ?",
+      "help": "Which clue helps Lina find the musicians?",
+      "example": "Dans une enveloppe, elle trouve un dessin du toit.",
+      "meaning": "In an envelope she finds a drawing of the roof."
+    },
+    "titleGlosses": [
+      "the",
+      "concert",
+      "secret"
+    ],
+    "paragraphs": [
+      {
+        "text": "En rentrant de l’école, Lina voit une affiche sur le mur de son immeuble. Elle annonce un concert gratuit ce soir à huit heures. Mais il manque une information importante. Où faut-il aller ? En bas de la page, une flèche montre les boîtes aux lettres.",
+        "glosses": [
+          "while", "coming home", "from", "school", "Lina", "sees", "a", "poster",
+          "on", "the", "wall", "of", "her", "building", "it", "announces",
+          "a", "concert", "free", "this", "evening", "at", "eight", "o’clock",
+          "but", "il manque · is missing", "il manque · is missing", "one", "piece of information", "important", "where", "does one need to",
+          "go", "at", "bottom", "of", "the", "page", "an", "arrow",
+          "points to", "the", "boxes", "for", "letters"
+        ]
+      },
+      {
+        "text": "Lina ouvre sa boîte. Elle trouve une enveloppe jaune avec son prénom. À l’intérieur, elle découvre un indice. Sur une carte, elle lit : « À huit heures, écoute bien la musique et regarde en haut. »",
+        "glosses": [
+          "Lina", "opens", "her", "mailbox", "she", "finds", "an", "envelope",
+          "yellow", "with", "her", "first name", "à l’intérieur · inside", "à l’intérieur · inside", "she", "discovers",
+          "a", "clue", "on", "a", "card", "she", "reads", "at",
+          "eight", "o’clock", "listen to", "carefully", "the", "music", "and", "look",
+          "en haut · up", "en haut · up"
+        ]
+      },
+      {
+        "text": "À huit heures, Lina descend dans la cour. Elle entend une guitare, mais elle ne voit personne. Elle lève la tête. Toutes les fenêtres sont fermées. Alors elle retourne la carte. Au dos, elle voit un dessin du toit avec trois chaises et une guitare.",
+        "glosses": [
+          "at", "eight", "o’clock", "Lina", "goes down", "into", "the", "courtyard",
+          "she", "hears", "a", "guitar", "but", "she", "ne … personne · no one", "sees",
+          "ne … personne · no one", "she", "raises", "her", "head", "all", "the", "windows",
+          "are", "closed", "so", "she", "turns over", "the", "card", "on the",
+          "back", "she", "sees", "a", "drawing", "of the", "roof", "with",
+          "three", "chairs", "and", "a", "guitar"
+        ]
+      },
+      {
+        "text": "Elle monte vite les escaliers. Sur le toit, ses voisins jouent sous les étoiles. Une chaise est libre. « Lina, tu veux chanter avec nous ? » Lina sourit, prend la dernière chaise et commence sa chanson préférée.",
+        "glosses": [
+          "she", "goes up", "quickly", "the", "stairs", "on", "the", "roof",
+          "her", "neighbours", "play", "under", "the", "stars", "one", "chair",
+          "is", "free", "Lina", "you", "want to", "sing", "with", "us",
+          "Lina", "smiles", "takes", "the", "last", "chair", "and", "starts",
+          "her", "song", "favourite"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "phare",
+    "level": "A2",
+    "genre": "fantasy",
+    "region": "paris",
+    "title": "Le phare dans la brume",
+    "blurb": "When the lights go out in Paris, a painted lighthouse starts to shine.",
+    "summary": "Chez Nora, un phare s’allume dans un tableau. Nora aide une barque à retrouver le port en déplaçant une lampe.",
+    "quiz": {
+      "prompt": "Why does Nora move the lamp towards the left?",
+      "options": [
+        "To guide the boat around the rocks",
+        "To turn the picture upside down",
+        "To find the switch in the dark"
+      ],
+      "answer": 0,
+      "reason": "The light in the picture follows her lamp. She uses it to show the boat a safe way past the rocks."
+    },
+    "discussion": {
+      "question": "Comment Nora aide-t-elle le bateau ?",
+      "help": "How does Nora help the boat?",
+      "example": "Elle déplace sa lampe pour montrer le chemin.",
+      "meaning": "She moves her lamp to show the way."
+    },
+    "titleGlosses": [
+      "the",
+      "lighthouse",
+      "in",
+      "the",
+      "mist"
+    ],
+    "paragraphs": [
+      {
+        "text": "Dans son salon à Paris, Nora a un tableau de la mer. On voit une plage, un phare et une petite barque rouge. Chaque soir, avant de dormir, Nora regarde la barque. Elle est toujours près du port.",
+        "glosses": [
+          "in", "her", "living room", "in", "Paris", "Nora", "has", "a",
+          "painting", "of", "the", "sea", "one", "sees", "a", "beach",
+          "a", "lighthouse", "and", "a", "small", "rowing boat", "red", "each",
+          "evening", "avant de · before", "avant de · before", "going to sleep", "Nora", "looks at", "the", "rowing boat",
+          "it", "is", "always", "close", "to the", "harbour"
+        ]
+      },
+      {
+        "text": "Un soir, toutes les lumières de la rue s’éteignent. Dans le tableau, le phare s’allume. La brume couvre la mer et la barque est loin du port. Nora allume sa lampe de poche. Elle éclaire le mur à droite. La lumière du phare tourne à droite aussi !",
+        "glosses": [
+          "one", "evening", "all", "the", "lights", "of", "the", "street",
+          "go out", "in", "the", "painting", "the", "lighthouse", "lights up", "the",
+          "mist", "covers", "the", "sea", "and", "the", "rowing boat", "is",
+          "far", "from the", "harbour", "Nora", "switches on", "her", "lampe de poche · flashlight", "lampe de poche · flashlight",
+          "lampe de poche · flashlight", "she", "shines light on", "the", "wall", "to the", "right", "the",
+          "light", "of the", "lighthouse", "turns", "to the", "right", "too"
+        ]
+      },
+      {
+        "text": "La barque avance vers des rochers noirs. Nora déplace vite sa lampe vers la gauche. Un chemin de lumière apparaît sur la mer. La barque suit ce chemin et passe entre deux rochers.",
+        "glosses": [
+          "the", "rowing boat", "moves", "towards", "some", "rocks", "black", "Nora",
+          "moves", "quickly", "her", "lamp", "towards", "the", "left", "a",
+          "path", "of", "light", "appears", "on", "the", "sea", "the",
+          "rowing boat", "follows", "this", "path", "and", "passes", "between", "two",
+          "rocks"
+        ]
+      },
+      {
+        "text": "Le lendemain matin, le soleil brille sur la plage. La barque est au port. Un marin dort près de la barque. Sur le sable, près du phare, Nora découvre un mot nouveau. En grandes lettres rouges, elle lit : « Merci ! »",
+        "glosses": [
+          "the", "following", "morning", "the", "sun", "shines", "on", "the",
+          "beach", "the", "rowing boat", "is", "in the", "harbour", "a", "sailor",
+          "sleeps", "près de · by", "près de · by", "the", "rowing boat", "on", "the", "sand",
+          "near", "the", "lighthouse", "Nora", "discovers", "a", "word", "new",
+          "in", "large", "letters", "red", "she", "reads", "thank you"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "place-fenetre",
+    "level": "B1",
+    "genre": "cafe",
+    "region": "paris",
+    "title": "La place près de la fenêtre",
+    "blurb": "A café regular offers her favourite seat to someone who keeps getting turned away.",
+    "summary": "Une habituée propose de prêter sa place à un étudiant qui doit passer un entretien. Ensemble, ils trouvent une solution durable pour le café.",
+    "quiz": {
+      "prompt": "Why does Rose introduce the double-sided sign?",
+      "options": [
+        "To advertise the price of lunch",
+        "To reserve the table for one customer all day",
+        "To signal when a table can be shared and when someone needs quiet"
+      ],
+      "answer": 2,
+      "reason": "One side invites people to sit down and the other asks them to wait. Both people can use the space."
+    },
+    "discussion": {
+      "question": "Quelle règle proposes-tu pour partager une table ?",
+      "help": "What rule would you propose for sharing a table?",
+      "example": "Je propose de demander la permission avant de s’installer.",
+      "meaning": "I suggest asking permission before sitting down."
+    },
+    "titleGlosses": [
+      "the",
+      "seat",
+      "près de · near",
+      "près de · near",
+      "the",
+      "window"
+    ],
+    "paragraphs": [
+      {
+        "text": "Depuis trois ans, une habituée du café de Rose vient s’installer près de la fenêtre pour écrire. Elle arrive à neuf heures, commande un thé et reste jusqu’à midi. Personne ne lui demande jamais de changer de place.",
+        "glosses": [
+          "for", "three", "years", "a", "regular customer", "of the", "café", "of",
+          "Rose", "comes", "to settle in", "près de · near", "près de · near", "the", "window", "to",
+          "write", "she", "arrives", "at", "nine", "o’clock", "orders", "a",
+          "tea", "and", "stays", "until", "noon", "no one", "negative marker", "her",
+          "asks", "ever", "to", "change", "changer de · switch", "seats"
+        ]
+      },
+      {
+        "text": "Un jeudi, un étudiant entre pour la troisième fois de la semaine. Il cherche une table près d’une prise pour brancher son ordinateur. Comme toutes les prises sont occupées, il se dirige vers la sortie. « Attendez ! Je peux vous prêter ma place », dit la cliente. « Merci, mais je dois passer un entretien en ligne. Je risque de vous déranger. »",
+        "glosses": [
+          "one", "Thursday", "a", "student", "comes in", "for", "the", "third",
+          "time", "of", "the", "week", "he", "is looking for", "a", "table",
+          "near", "a", "socket", "to", "plug in", "his", "computer", "as",
+          "all", "the", "sockets", "are", "in use", "he", "se dirige · heads", "se dirige · heads",
+          "towards", "the", "exit", "wait", "I", "can", "you", "lend",
+          "my", "seat", "says", "the", "customer", "thanks", "but", "I",
+          "have to", "have", "an", "interview", "en ligne · online", "en ligne · online", "I", "might",
+          "risquer de · might", "you", "disturb"
+        ]
+      },
+      {
+        "text": "Elle ferme son cahier. « Dans ce cas, je vais me promener un peu. » À son retour, elle trouve deux tasses et un morceau de carton plié en deux. Sur une face, le jeune homme a écrit : « Installez-vous ! » Sur l’autre, on lit : « Un instant, je travaille. »",
+        "glosses": [
+          "she", "closes", "her", "notebook", "in", "that", "case", "I",
+          "am going to", "me promener · take a walk", "me promener · take a walk", "a", "little", "on", "her", "return",
+          "she", "finds", "two", "cups", "and", "a", "piece", "of",
+          "cardboard", "folded", "in", "half", "on", "one", "side", "the",
+          "young", "man", "a écrit · wrote", "a écrit · wrote", "have a seat", "on", "the other", "one",
+          "reads", "one", "moment", "I", "am working"
+        ]
+      },
+      {
+        "text": "Rose adopte aussitôt cette idée pour toutes les tables. Le lendemain, l’étudiant revient sans ordinateur. Cette fois, il vient simplement prendre le thé.",
+        "glosses": [
+          "Rose", "adopts", "immediately", "this", "idea", "for", "all", "the",
+          "tables", "the", "next day", "the student", "returns", "without", "a computer", "this",
+          "time", "he", "comes", "simply", "to have", "the", "tea"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pas-mouilles",
+    "level": "B1",
+    "genre": "mystery",
+    "region": "paris",
+    "title": "Des pas mouillés",
+    "blurb": "One wet footprint appears inside a locked gallery. No one has walked in.",
+    "summary": "Nora découvre une empreinte étrange au musée. Une photo et une fuite dans le toit dissipent son soupçon de vol.",
+    "quiz": {
+      "prompt": "Why is there a single wet footprint?",
+      "options": [
+        "A sculpted foot channels rainwater onto the floor",
+        "A thief stepped on the carpet",
+        "The cleaner has just mopped the room"
+      ],
+      "answer": 0,
+      "reason": "Rain runs down the statue and drips from its raised foot. The second foot rests on the dry base."
+    },
+    "discussion": {
+      "question": "Pourquoi Nora change-t-elle d’avis ?",
+      "help": "Why does Nora change her mind?",
+      "example": "Elle voit une goutte tomber du pied de la statue.",
+      "meaning": "She sees a drop fall from the foot of the statue."
+    },
+    "titleGlosses": [
+      "some",
+      "footsteps",
+      "wet"
+    ],
+    "paragraphs": [
+      {
+        "text": "En ouvrant la galerie, Nora remarque une empreinte humide en forme de pied devant la statue d’un danseur. La porte était fermée à clé et les fenêtres sont encore bloquées. Sur le mur, à la place du portrait de la danseuse, il reste un grand rectangle clair.",
+        "glosses": [
+          "while", "opening", "the", "gallery", "Nora", "notices", "a", "print",
+          "damp", "in the", "shape", "of", "a foot", "in front of", "the", "statue",
+          "of a", "dancer", "the", "door", "was", "locked", "à clé · with a key", "à clé · with a key",
+          "and", "the", "windows", "are", "still", "stuck", "on", "the",
+          "wall", "in", "the", "place", "of the", "portrait", "of", "the",
+          "dancer", "there", "remains", "a", "large", "rectangle", "light"
+        ]
+      },
+      {
+        "text": "Un soupçon traverse l’esprit de Nora. Quelqu’un a peut-être passé la nuit ici pour voler le tableau. Mais comment dissimuler un portrait aussi grand ? Elle appelle son collègue et lui envoie une photo de la salle.",
+        "glosses": [
+          "a", "suspicion", "crosses", "the mind", "of", "Nora", "someone", "has",
+          "perhaps", "spent", "the", "night", "here", "to", "steal", "the",
+          "painting", "but", "how", "to conceal", "a", "portrait", "so", "large",
+          "she", "calls", "her", "colleague", "and", "him", "sends", "a",
+          "photo", "of", "the", "room"
+        ]
+      },
+      {
+        "text": "« Le portrait est parti hier à Lyon pour une exposition. Mais regarde le pied de la statue sur ta photo. » Nora agrandit l’image. Au bout du pied droit, une goutte brille. Elle lève les yeux. Le toit laisse passer la pluie !",
+        "glosses": [
+          "the", "portrait", "est parti · left", "est parti · left", "yesterday", "for", "Lyon", "for",
+          "an", "exhibition", "but", "look at", "the", "foot", "of", "the",
+          "statue", "in", "your", "photo", "Nora", "enlarges", "the image", "at the",
+          "tip", "of the", "foot", "right", "a", "drop", "shines", "she",
+          "raises", "her", "eyes", "the", "roof", "lets", "through", "the",
+          "rain"
+        ]
+      },
+      {
+        "text": "L’eau coule le long du bras du danseur, puis sur sa jambe. Seul le pied gauche, posé sur le socle, est sec. Nora pose un seau sous le pied droit. Le danseur peut continuer son spectacle.",
+        "glosses": [
+          "the water", "flows", "le long de · along", "le long de · along", "along the", "arm", "of the", "dancer",
+          "then", "down", "his", "leg", "only", "the", "foot", "left",
+          "resting", "on", "the", "base", "is", "dry", "Nora", "places",
+          "a", "bucket", "under", "the", "foot", "right", "the", "dancer",
+          "can", "continue", "his", "show"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "detour",
+    "level": "B1",
+    "genre": "travel",
+    "region": "paris",
+    "title": "Le détour de Sam",
+    "blurb": "With a train to catch, how long is too long to spend looking for a family recipe?",
+    "summary": "Sam fait un détour par le marché. Une marchande lui montre comment fermer les chaussons aux pommes que son père aimait tant.",
+    "quiz": {
+      "prompt": "What does Sam decide to bring home instead of a finished dish?",
+      "options": [
+        "A ticket for the next train",
+        "The ingredients and the skill to cook with his father",
+        "A photograph of the old market"
+      ],
+      "answer": 1,
+      "reason": "Sam wants to make the dish with his father, so he buys what they need and learns the folding technique."
+    },
+    "discussion": {
+      "question": "Qu’est-ce qui rend ce détour utile ?",
+      "help": "What makes the detour worthwhile?",
+      "example": "Sam apprend un geste que la recette ne décrit pas.",
+      "meaning": "Sam learns a technique the recipe doesn’t describe."
+    },
+    "titleGlosses": [
+      "the",
+      "detour",
+      "of",
+      "Sam"
+    ],
+    "paragraphs": [
+      {
+        "text": "En chemin vers la gare, Sam décide de faire un détour par le marché. Il cherche une spécialité de son ancien quartier, un chausson aux pommes que son père adorait. Depuis leur départ de Paris, personne dans la famille ne réussit à le préparer.",
+        "glosses": [
+          "on the", "way", "to", "the", "station", "Sam", "decides", "to",
+          "make", "a", "detour", "via", "the", "market", "he", "is looking for",
+          "a", "speciality", "of", "his", "former", "neighbourhood", "a", "turnover",
+          "filled with", "apples", "that", "his", "father", "loved", "since", "their",
+          "departure", "from", "Paris", "no one", "in", "the", "family", "negative marker",
+          "manages", "to", "it", "make"
+        ]
+      },
+      {
+        "text": "Devant un étal couvert de fruits, Sam reconnaît la marchande de son enfance. Elle lui apprend que la boulangerie a fermé en juin. « Pourtant, je connais le secret des chaussons. Tu as cinq minutes ? »",
+        "glosses": [
+          "in front of", "a", "market stall", "covered", "with", "fruit", "Sam", "recognises",
+          "the", "seller", "from", "his", "childhood", "she", "him", "tells",
+          "that", "the", "bakery", "a fermé · closed", "a fermé · closed", "in", "June", "still",
+          "I", "know", "the", "secret", "of the", "turnovers", "you", "have",
+          "five", "minutes"
+        ]
+      },
+      {
+        "text": "Il lui reste une demi-heure avant le départ du train. La marchande plie une feuille de papier autour d’une pomme. « Si tu presses trop fort, la pâte casse. Fais plutôt comme ça. » Elle ferme le bord avec deux doigts, puis laisse Sam essayer.",
+        "glosses": [
+          "il lui reste · he has left", "for him", "remains", "a", "half hour", "before", "the", "departure",
+          "of the", "train", "the", "seller", "folds", "a", "sheet", "of",
+          "paper", "around", "an", "apple", "if", "you", "press", "too",
+          "hard", "the", "pastry", "breaks", "do", "instead", "like", "this",
+          "she", "seals", "the", "edge", "with", "two", "fingers", "then",
+          "lets", "Sam", "try"
+        ]
+      },
+      {
+        "text": "Après trois essais, il arrive enfin à former un joli croissant de papier. Il achète des pommes et appelle son père. « Prépare la pâte ! Ce soir, on fait les chaussons ensemble. »",
+        "glosses": [
+          "after", "three", "attempts", "he", "manages", "finally", "to", "form",
+          "a", "pretty", "crescent", "of", "paper", "he", "buys", "some",
+          "apples", "and", "calls", "his", "father", "prepare", "the", "pastry",
+          "this", "evening", "we", "make", "the", "turnovers", "together"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "reflet",
+    "level": "B1",
+    "genre": "fantasy",
+    "region": "paris",
+    "title": "De l’autre côté du canal",
+    "blurb": "Lina’s reflection has started sending signals, and it wants her to move.",
+    "summary": "Lina découvre un passage dans le reflet du canal. Elle comprend que son double lui signale une planche cassée sur la passerelle.",
+    "quiz": {
+      "prompt": "What does the other Lina want her to do?",
+      "options": [
+        "Dive into the canal",
+        "Return the notebook",
+        "Stop before the broken board"
+      ],
+      "answer": 2,
+      "reason": "Her double points down just in time. A step further would have taken Lina onto a broken board."
+    },
+    "discussion": {
+      "question": "Comment le reflet évite-t-il un accident ?",
+      "help": "How does the reflection prevent an accident?",
+      "example": "Il montre la planche cassée à Lina avant qu’elle avance.",
+      "meaning": "It shows Lina the broken board before she moves forward."
+    },
+    "titleGlosses": [
+      "de l’autre côté · on the other side",
+      "the other",
+      "side",
+      "of the",
+      "canal"
+    ],
+    "paragraphs": [
+      {
+        "text": "En traversant la passerelle du canal, Lina aperçoit un reflet dans l’eau. Une fille qui lui ressemble porte son manteau jaune. Lina lève la main. Dans l’eau, la fille garde les bras le long du corps. Puis elle sort un carnet rouge de sa poche.",
+        "glosses": [
+          "while", "crossing", "the", "footbridge", "over the", "canal", "Lina", "catches sight of",
+          "a", "reflection", "in", "the water", "a", "girl", "who", "her",
+          "looks like", "wears", "her", "coat", "yellow", "Lina", "raises", "her",
+          "hand", "in", "the water", "the", "girl", "keeps", "her", "arms",
+          "le long de · along", "le long de · along", "along the", "body", "then", "she", "takes out", "a",
+          "notebook", "red", "from", "her", "pocket"
+        ]
+      },
+      {
+        "text": "Lina vérifie ses propres poches. Elles sont vides. Sous ses pieds, la fille dessine quelque chose sur une page. Elle tourne le carnet vers Lina. Sur le dessin, les deux filles se donnent la main. On dirait un passage entre les deux mondes. Pour le franchir, il suffit peut-être de faire un pas.",
+        "glosses": [
+          "Lina", "checks", "her", "own", "pockets", "they", "are", "empty",
+          "under", "her", "feet", "the", "girl", "draws", "quelque chose · something", "quelque chose · something",
+          "on", "a", "page", "she", "turns", "the", "notebook", "towards",
+          "Lina", "on", "the", "drawing", "the", "two", "girls", "each other",
+          "give", "their", "hand", "one", "would say", "a", "passage", "between",
+          "the", "two", "worlds", "in order to", "it", "cross", "il suffit de · all it takes is", "is enough",
+          "perhaps", "to", "take", "a", "step"
+        ]
+      },
+      {
+        "text": "Lina avance le pied droit. Aussitôt, son double secoue la tête et montre le sol. Lina baisse les yeux. Devant elle, une planche est cassée. Elle recule et appelle les secours pour signaler le danger.",
+        "glosses": [
+          "Lina", "moves forward", "her", "foot", "right", "immediately", "her", "double",
+          "shakes", "her", "head", "and", "points to", "the", "ground", "Lina",
+          "lowers", "her", "eyes", "in front of", "her", "a", "board", "is",
+          "broken", "she", "steps back", "and", "calls", "the", "emergency services", "to",
+          "report", "the", "danger"
+        ]
+      },
+      {
+        "text": "Quand elle regarde de nouveau le canal, la fille a disparu. Mais dans sa poche, Lina sent maintenant les coins d’un petit carnet rouge.",
+        "glosses": [
+          "when", "she", "looks at", "de nouveau · again", "de nouveau · again", "the", "canal", "the",
+          "girl", "has", "disappeared", "but", "in", "her", "pocket", "Lina",
+          "feels", "now", "the", "corners", "of a", "little", "notebook", "red"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "addition",
+    "level": "B2+",
+    "genre": "cafe",
+    "region": "paris",
+    "title": "L’addition suspendue",
+    "blurb": "A customer discovers that her usual coffee has been paid for. Is it kindness or pity?",
+    "summary": "Un malentendu au sujet de cafés offerts met Rose mal à l’aise. En osant interroger la cliente qui paie, elle découvre une forme discrète de gratitude.",
+    "quiz": {
+      "prompt": "Why has Jeanne been paying for the early coffees?",
+      "options": [
+        "To return a kindness she received years ago",
+        "To make the café lower its prices",
+        "To reserve a table during the morning rush"
+      ],
+      "answer": 0,
+      "reason": "The same café once let her warm up without buying anything. She wants to pass that kindness on anonymously."
+    },
+    "discussion": {
+      "question": "Pourquoi Jeanne tient-elle à rester anonyme ?",
+      "help": "Why does Jeanne want to remain anonymous?",
+      "example": "Elle tient à ce que personne ne se sente obligé de la remercier.",
+      "meaning": "She wants to make sure no one feels obliged to thank her."
+    },
+    "titleGlosses": [
+      "the bill",
+      "suspended"
+    ],
+    "paragraphs": [
+      {
+        "text": "Depuis que Jeanne avait pris l’habitude de régler deux cafés au lieu d’un, Rose ne savait plus quelle attitude adopter. La cliente précisait à demi-mot que le second était destiné à la première personne qui pousserait la porte le lendemain.",
+        "glosses": [
+          "since", "that", "Jeanne", "had", "taken up", "the habit", "of", "paying for",
+          "two", "coffees", "au lieu de · instead of", "au lieu de · instead of", "of one", "Rose", "ne … plus · no longer", "knew",
+          "ne … plus · no longer", "which", "attitude", "to adopt", "the", "customer", "hinted", "à demi-mot · indirectly",
+          "à demi-mot · indirectly", "that", "the", "second", "was", "intended", "for", "the",
+          "first", "person", "who", "would push open", "the", "door", "the", "following day"
+        ]
+      },
+      {
+        "text": "Or, à six heures, c’était invariablement la boulangère qui entrait, les bras chargés de pain. Après une semaine de cafés offerts, celle-ci avait fini par se vexer. « On me croit incapable de payer ma consommation ? »",
+        "glosses": [
+          "yet", "at", "six", "o’clock", "it was", "invariably", "the", "baker",
+          "who", "came in", "her", "arms", "loaded", "with", "bread", "after",
+          "a", "week", "of", "coffees", "given free", "she", "had", "ended up",
+          "by", "se vexer · taking offence", "se vexer · taking offence", "people", "me", "think", "unable", "to",
+          "pay for", "my", "drink"
+        ]
+      },
+      {
+        "text": "Pour dissiper le malentendu, Rose se résolut à rompre le silence. Jeanne, surprise, lui raconta que, trente ans plus tôt, elle attendait chaque matin le premier bus devant ce café. Par grand froid, la patronne la laissait se réchauffer à l’intérieur sans rien commander.",
+        "glosses": [
+          "to", "clear up", "the", "misunderstanding", "Rose", "se résolut · made up her mind", "decided", "to",
+          "break", "the", "silence", "Jeanne", "surprised", "her", "told", "that",
+          "thirty", "years", "plus tôt · earlier", "plus tôt · earlier", "she", "used to wait for", "each", "morning",
+          "the", "first", "bus", "outside", "this", "café", "in", "extreme",
+          "cold", "the", "owner", "her", "would let", "se réchauffer · warm up", "warm up", "à l’intérieur · inside",
+          "à l’intérieur · inside", "without", "anything", "ordering"
+        ]
+      },
+      {
+        "text": "« Je voulais rendre la pareille sans que personne se sente obligé de me remercier. » La boulangère proposa alors une corbeille de petits papiers à côté du comptoir. Désormais, chacun pourrait y déposer un bon pour un café ou en prendre un, sans avoir à se justifier. Le premier bon fut celui de la boulangère.",
+        "glosses": [
+          "I", "wanted to", "repay", "the", "favour", "sans que · without", "sans que · without", "anyone",
+          "se sente · feeling", "feeling", "obliged", "to", "me", "thank", "the", "baker",
+          "suggested", "then", "a", "basket", "of", "little", "slips of paper", "à côté de · beside",
+          "à côté de · beside", "beside the", "counter", "from then on", "anyone", "could", "there", "leave",
+          "a", "voucher", "for", "a", "coffee", "or", "of them", "take",
+          "one", "without", "having", "to", "se justifier · explain oneself", "explain oneself", "the", "first",
+          "voucher", "was", "the one", "from", "the", "baker"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mobile",
+    "level": "B2+",
+    "genre": "mystery",
+    "region": "paris",
+    "title": "Le mobile",
+    "blurb": "A museum label is missing. A hurried accusation rests on a single photograph.",
+    "summary": "Le souvenir d’une dispute conduit Nora sur une fausse piste. En comparant plusieurs images du musée, elle découvre que la disparition de l’étiquette est accidentelle.",
+    "quiz": {
+      "prompt": "Which piece of evidence rules out the suspected theft?",
+      "options": [
+        "The artist had apologised in public",
+        "The label can be seen falling before the artist arrives",
+        "The guard remembers hiding the label"
+      ],
+      "answer": 1,
+      "reason": "A visitor’s video shows the label sliding behind the case. Its time stamp precedes the artist’s arrival."
+    },
+    "discussion": {
+      "question": "Qu’est-ce qui a faussé le jugement de Nora ?",
+      "help": "What distorted Nora’s judgement?",
+      "example": "La dispute de la veille lui a fait confondre un mobile possible avec une preuve.",
+      "meaning": "The argument the day before made her confuse a possible motive with proof."
+    },
+    "titleGlosses": [
+      "the",
+      "motive"
+    ],
+    "paragraphs": [
+      {
+        "text": "À peine le musée avait-il ouvert ses portes que Nora constata la disparition du cartel placé sous une sculpture. La veille, l’artiste avait protesté contre le texte, qui attribuait son œuvre à un atelier anonyme. Voilà donc un mobile, pensa Nora.",
+        "glosses": [
+          "à peine · scarcely", "à peine · scarcely", "the", "museum", "had it", "opened", "its", "doors",
+          "when", "Nora", "noticed", "the", "disappearance", "of the", "display label", "placed",
+          "under", "a", "sculpture", "the", "day before", "the artist", "had", "objected",
+          "to", "the", "text", "which", "attributed", "her", "work", "to",
+          "an", "workshop", "anonymous", "there is", "then", "a", "motive", "thought",
+          "Nora"
+        ]
+      },
+      {
+        "text": "Une photographie prise le matin même semblait confirmer ses soupçons. On y distinguait l’artiste penchée sur la vitrine, une main glissée derrière le socle. Avant de prévenir la direction, Nora décida pourtant de recouper les témoignages.",
+        "glosses": [
+          "a", "photograph", "taken", "the", "morning", "that very", "seemed", "to confirm",
+          "her", "suspicions", "one", "in it", "could make out", "the artist", "leaning", "over",
+          "the", "display case", "one", "hand", "slipped", "behind", "the", "base",
+          "avant de · before", "avant de · before", "informing", "the", "management", "Nora", "decided", "however",
+          "to", "cross-check", "the", "accounts"
+        ]
+      },
+      {
+        "text": "Un visiteur lui montra une courte vidéo tournée pendant la visite guidée. À l’arrière-plan, le cartel se détachait lentement de son support avant de glisser derrière la vitrine. Or, à en croire l’heure affichée, l’artiste n’était pas encore arrivée.",
+        "glosses": [
+          "a", "visitor", "her", "showed", "a", "short", "video", "filmed",
+          "during", "the", "tour", "guided", "in", "the background", "the", "label",
+          "se détachait · was coming loose", "was coming loose", "slowly", "from", "its", "mount", "avant de · before", "avant de · before",
+          "sliding", "behind", "the", "display case", "yet", "à en croire · judging by", "à en croire · judging by", "à en croire · judging by",
+          "the time", "shown", "the artist", "had · negative", "not", "yet", "arrived"
+        ]
+      },
+      {
+        "text": "Nora comprit alors pourquoi la main, sur la photographie, paraissait si maladroitement placée. Loin de vouloir faire disparaître le cartel, l’artiste tentait de le récupérer. Une fausse piste, certes, mais une erreur bien réelle restait à corriger. Nora appela la direction pour que le nom de la sculptrice figure enfin sur le cartel.",
+        "glosses": [
+          "Nora", "understood", "then", "why", "the", "hand", "in", "the",
+          "photograph", "looked", "so", "awkwardly", "positioned", "far", "from", "wanting",
+          "to make", "disappear", "the", "label", "the artist", "was trying", "to", "it",
+          "retrieve", "a", "false", "lead", "admittedly", "but", "a", "mistake",
+          "very", "real", "remained", "to be", "corrected", "Nora", "called", "the",
+          "management", "pour que · so that", "pour que · so that", "the", "name", "of", "the", "sculptor",
+          "would appear", "finally", "on", "the", "label"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "savoir-faire",
+    "level": "B2+",
+    "genre": "travel",
+    "region": "paris",
+    "title": "Sans balance",
+    "blurb": "A broken scale threatens a radio report on a Paris pastry chef.",
+    "summary": "Un contretemps oblige Sam à repenser son reportage. Au lieu de relever des quantités, il enregistre les sons et les gestes qui révèlent le savoir-faire de la pâtissière.",
+    "quiz": {
+      "prompt": "Why does the broken scale improve the report?",
+      "options": [
+        "It makes the show shorter",
+        "It gives the presenter an excuse to leave",
+        "It reveals how the baker judges the dough through sound and touch"
+      ],
+      "answer": 2,
+      "reason": "The shift from measurements to sensory evidence lets the radio audience hear expertise that a list of quantities would miss."
+    },
+    "discussion": {
+      "question": "Quel détail garderais-tu pour un reportage à la radio ?",
+      "help": "Which detail would you keep for a radio report?",
+      "example": "Je garderais le bruit de la pâte qui se détache du bol.",
+      "meaning": "I would keep the sound of the dough coming away from the bowl."
+    },
+    "titleGlosses": [
+      "without",
+      "scales"
+    ],
+    "paragraphs": [
+      {
+        "text": "En arrivant à Paris, Sam avait promis à ses auditeurs une recette de brioche à reproduire chez eux. Il comptait relever chaque quantité au gramme près. Un contretemps allait pourtant bouleverser son projet. La balance de la pâtissière venait de tomber en panne.",
+        "glosses": [
+          "on", "arriving", "in", "Paris", "Sam", "had", "promised", "to",
+          "his", "listeners", "a", "recipe", "for", "brioche", "to", "recreate",
+          "chez eux · at home", "chez eux · at home", "he", "intended to", "note down", "each", "quantity", "au gramme près · to the nearest gram",
+          "gram", "au gramme près · to the nearest gram", "a", "setback", "was going to", "however", "disrupt", "his",
+          "plan", "the", "scales", "of", "the", "pastry chef", "had just", "venir de · have just",
+          "tomber en panne · break down", "tomber en panne · break down", "tomber en panne · break down"
+        ]
+      },
+      {
+        "text": "« Vous allez donc reporter la séance ? » Elle haussa les épaules. « Pourquoi faudrait-il que je renonce à faire des brioches dès qu’un appareil me lâche ? » Sam dut se résoudre à s’en remettre à son savoir-faire.",
+        "glosses": [
+          "you", "are going to", "then", "postpone", "the", "session", "she", "shrugged",
+          "her", "shoulders", "why", "would it be necessary", "that", "I", "give up", "on",
+          "making", "some", "brioche loaves", "as soon", "as a", "device", "me", "lets down",
+          "Sam", "had to", "se résoudre à · resign himself to", "resign himself", "to", "s’en remettre à · rely on", "rely", "on",
+          "her", "expertise"
+        ]
+      },
+      {
+        "text": "Pendant que la pâte tournait dans le bol, la pâtissière lui demanda de fermer les yeux. Le bruit sourd du mélange se transforma progressivement en petits claquements réguliers. « Vous entendez ? Elle se détache des parois. Maintenant, touchez la pâte. Elle doit rester souple sans coller aux doigts. »",
+        "glosses": [
+          "while", "pendant que · while", "the", "dough", "was turning", "in", "the", "bowl",
+          "the", "pastry chef", "him", "asked", "to", "close", "his", "eyes",
+          "the", "sound", "dull", "of the", "mixture", "se transforma · changed", "changed", "gradually",
+          "into", "little", "slapping sounds", "regular", "you", "hear", "it", "se détache · comes away",
+          "comes away", "from the", "sides", "now", "touch", "the", "dough", "it",
+          "must", "stay", "supple", "without", "sticking", "to the", "fingers"
+        ]
+      },
+      {
+        "text": "Au montage, Sam hésita à couper les longues secondes où personne ne parlait. Il choisit finalement de les placer au début de son émission. Pour une fois, ses auditeurs pourraient entendre la réponse avant même qu’il pose la question.",
+        "glosses": [
+          "during the", "editing", "Sam", "hesitated", "to", "cut", "the", "long",
+          "seconds", "when", "no one", "negative marker", "was speaking", "he", "chose", "in the end",
+          "to", "them", "put", "at the", "beginning", "of", "his", "programme",
+          "for", "one", "time", "his", "listeners", "could", "hear", "the",
+          "answer", "before", "even", "he", "asked", "the", "question"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "a-rebours",
+    "level": "B2+",
+    "genre": "fantasy",
+    "region": "paris",
+    "title": "La minute de trop",
+    "blurb": "A station clock runs backwards, offering a passenger a chance to unsay a sentence.",
+    "summary": "Lina découvre une faille dans le temps. Elle renonce à effacer une dispute et utilise la dernière minute pour écouter sa sœur.",
+    "quiz": {
+      "prompt": "Why does Lina stop trying to change her words?",
+      "options": [
+        "She realises her sister needs time to speak",
+        "She has lost the train ticket",
+        "The station clock has broken beyond repair"
+      ],
+      "answer": 0,
+      "reason": "Every attempt to give the perfect explanation cuts her sister short. Listening finally lets her learn what the move means to her sister."
+    },
+    "discussion": {
+      "question": "Qu’est-ce qui change quand Lina se tait ?",
+      "help": "What changes when Lina falls silent?",
+      "example": "Pour la première fois, sa sœur peut aller au bout de sa pensée.",
+      "meaning": "For the first time, her sister can finish expressing her thought."
+    },
+    "titleGlosses": [
+      "the",
+      "minute",
+      "de trop · too many",
+      "de trop · too many"
+    ],
+    "paragraphs": [
+      {
+        "text": "À la gare, juste après avoir lancé à sa sœur une remarque qu’elle regrettait déjà, Lina vit les aiguilles de l’horloge tourner à rebours. Une faille venait de s’ouvrir dans le temps. Le train reculait, la vapeur rentrait dans les tuyaux et sa sœur reprenait sa phrase au début.",
+        "glosses": [
+          "at", "the", "station", "just", "after", "having", "hurled", "at",
+          "her", "sister", "a", "remark", "that she", "regretted", "already", "Lina",
+          "saw", "the", "hands", "of", "the clock", "turn", "à rebours · backwards", "à rebours · backwards",
+          "a", "rift", "had just", "venir de · have just", "opened", "in", "the", "time",
+          "the", "train", "was moving backwards", "the", "steam", "was going back", "into", "the",
+          "pipes", "and", "her", "sister", "was starting again", "her", "sentence", "at the",
+          "beginning"
+        ]
+      },
+      {
+        "text": "« Depuis que tu as décidé de partir… » Lina saisit cette occasion pour expliquer plus calmement les raisons de son départ. À peine avait-elle terminé que la même minute recommença. Elle tenta une plaisanterie, puis des excuses soigneusement formulées. Rien ne semblait pouvoir dissiper la tristesse de sa sœur.",
+        "glosses": [
+          "since", "since · depuis que", "you", "have", "decided", "to", "leave", "Lina",
+          "seized", "this", "opportunity", "to", "explain", "more", "calmly", "the",
+          "reasons", "for", "her", "departure", "à peine · scarcely", "à peine · scarcely", "had she", "finished",
+          "when", "the", "same", "minute", "started again", "she", "tried", "a",
+          "joke", "then", "some", "apologies", "carefully", "worded", "nothing", "negative marker",
+          "seemed", "able to", "dispel", "the", "sadness", "of", "her", "sister"
+        ]
+      },
+      {
+        "text": "Lorsque la vapeur commença à se dissiper pour la quatrième fois, Lina comprit enfin ce qui lui échappait. Elle connaissait par cœur le début de la phrase, mais en ignorait la fin.",
+        "glosses": [
+          "when", "the", "steam", "began", "to", "se dissiper · disperse", "disperse", "for",
+          "the", "fourth", "time", "Lina", "understood", "finally", "what", "what · ce qui",
+          "her", "had escaped", "she", "knew", "par cœur · by heart", "par cœur · by heart", "the", "start",
+          "of", "the", "sentence", "but", "of it", "did not know", "the", "end"
+        ]
+      },
+      {
+        "text": "Cette fois, elle se tut. « Depuis que tu as décidé de partir, je me demande si je pourrais venir aussi. » L’horloge avança enfin. Il leur restait une minute pour acheter un second billet.",
+        "glosses": [
+          "this", "time", "she", "se tut · fell silent", "fell silent", "since", "since · depuis que", "you",
+          "have", "decided", "to", "leave", "I", "me demande · wonder", "wonder", "whether",
+          "I", "could", "come", "too", "the clock", "moved forward", "at last", "there",
+          "for them", "remained", "one", "minute", "to", "buy", "a", "second",
+          "ticket"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "soupe",
+    "level": "A1",
+    "genre": "cafe",
+    "region": "provence",
+    "title": "La soupe de Marseille",
+    "blurb": "A bowl of soup turns a hot afternoon into a lesson about basil.",
+    "summary": "Au café de son oncle à Marseille, Lina cherche du basilic pour la soupe au pistou. Elle reconnaît la bonne plante grâce à son nez.",
+    "quiz": {
+      "prompt": "How does Lina choose the right plant?",
+      "options": [
+        "She takes the tallest plant",
+        "She recognises the smell on her fingers",
+        "She picks the pot with a red label"
+      ],
+      "answer": 1,
+      "reason": "She rubs a leaf between her fingers and matches its smell to the basil in the kitchen."
+    },
+    "discussion": {
+      "question": "Que cherche Lina sur la terrasse ?",
+      "help": "What is Lina looking for on the terrace?",
+      "example": "Elle cherche du basilic pour la soupe.",
+      "meaning": "She’s looking for basil for the soup."
+    },
+    "titleGlosses": [
+      "the",
+      "soup",
+      "from",
+      "Marseille"
+    ],
+    "paragraphs": [
+      {
+        "text": "À Marseille, Lina passe la journée au café de son oncle. Il fait très chaud. Lina boit un verre d’eau à l’ombre. Son oncle prépare une grande marmite de soupe avec des tomates, des haricots et des pommes de terre.",
+        "glosses": [
+          "in", "Marseille", "Lina", "spends", "the", "day", "at the", "café",
+          "of", "her", "uncle", "il fait · it is", "il fait · it is", "very", "hot", "Lina",
+          "drinks", "a", "glass", "of water", "in", "the shade", "her", "uncle",
+          "prepares", "a", "large", "pot", "of", "soup", "with", "some",
+          "tomatoes", "some", "beans", "and", "some", "pommes de terre · potatoes", "pommes de terre · potatoes", "pommes de terre · potatoes"
+        ]
+      },
+      {
+        "text": "« De la soupe en été ? » demande Lina. « Oui, de la soupe au pistou ! Pour le pistou, il faut du basilic. Regarde cette feuille et sens son parfum. »",
+        "glosses": [
+          "de la · some", "de la · some", "soup", "in", "summer", "asks", "Lina", "yes",
+          "de la · some", "de la · some", "soup", "with", "pistou · basil and garlic sauce", "for", "the", "basil sauce",
+          "il faut · we need", "il faut · we need", "some", "basil", "look at", "this", "leaf", "and",
+          "smell", "its", "scent"
+        ]
+      },
+      {
+        "text": "Sur la terrasse, trois plantes vertes poussent dans des pots. Lina touche une feuille de la première plante. Elle sent la menthe. Lina prend une feuille de la deuxième plante entre ses doigts. Elle frotte la feuille et sent ses doigts. C’est le parfum de la cuisine !",
+        "glosses": [
+          "on", "the", "terrace", "three", "plants", "green", "grow", "in",
+          "some", "pots", "Lina", "touches", "a", "leaf", "of", "the",
+          "first", "plant", "it", "smells of", "the", "mint", "Lina", "takes",
+          "a", "leaf", "of", "the", "second", "plant", "between", "her",
+          "fingers", "she", "rubs", "the", "leaf", "and", "smells", "her",
+          "fingers", "it is", "the", "scent", "of", "the", "kitchen"
+        ]
+      },
+      {
+        "text": "Elle apporte dix feuilles à son oncle. Il ajoute de l’ail et de l’huile d’olive. Il mélange le tout et met une cuillère de pistou dans chaque bol. Le soir, Lina goûte la soupe. « Encore un bol, s’il te plaît ! »",
+        "glosses": [
+          "she", "brings", "ten", "leaves", "to", "her", "uncle", "he",
+          "adds", "some", "garlic", "and", "some", "oil", "olive · d’olive", "he",
+          "mixes", "the", "whole thing", "and", "puts", "a", "spoonful", "of",
+          "basil sauce", "in", "each", "bowl", "in the", "evening", "Lina", "tastes",
+          "the", "soup", "encore un · another", "encore un · another", "bowl", "s’il te plaît · please", "s’il te plaît · please", "s’il te plaît · please"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "douarnenez",
+    "level": "A2",
+    "genre": "travel",
+    "region": "brittany",
+    "title": "Le dernier bateau de papier",
+    "blurb": "In Douarnenez, a torn map turns a pastry wrapper into a guide to the port.",
+    "summary": "À Douarnenez, Sam achète un kouign-amann et perd le plan du port. Une boulangère dessine un itinéraire sur le papier du gâteau.",
+    "quiz": {
+      "prompt": "What helps Sam find his grandfather?",
+      "options": [
+        "A drawing on the pastry wrapper",
+        "A call from a sailor",
+        "The timetable on a bus stop"
+      ],
+      "answer": 0,
+      "reason": "The baker draws two bridges and a red boat on the wrapper. Sam follows the route to the bench."
+    },
+    "discussion": {
+      "question": "Où la boulangère dessine-t-elle le trajet ?",
+      "help": "Where does the baker draw the route?",
+      "example": "Elle dessine le trajet sur le papier du gâteau.",
+      "meaning": "She draws the route on the paper around the cake."
+    },
+    "titleGlosses": [
+      "the",
+      "last",
+      "boat",
+      "made of",
+      "paper"
+    ],
+    "paragraphs": [
+      {
+        "text": "À Douarnenez, en Bretagne, Sam veut faire une surprise à son grand-père. Ils ont rendez-vous sur un banc près du port. En chemin, Sam entre dans une boulangerie pour acheter un kouign-amann. La boulangère emballe le gâteau encore chaud dans du papier brun.",
+        "glosses": [
+          "in", "Douarnenez", "in", "Brittany", "Sam", "wants to", "make", "a",
+          "surprise", "for", "his", "grandfather", "they", "ont rendez-vous · plan to meet", "meeting", "on",
+          "a", "bench", "near", "the", "harbour", "on the", "way", "Sam",
+          "goes into", "into", "a", "bakery", "to", "buy", "a", "Breton butter cake",
+          "the", "baker", "wraps", "the", "cake", "still", "warm", "in",
+          "some", "paper", "brown"
+        ]
+      },
+      {
+        "text": "Dehors, le vent souffle très fort. Le plan de la ville se déchire et une moitié tombe dans l’eau. Sur l’autre moitié, Sam voit les rues du centre, mais pas le port. Il retourne à la boulangerie.",
+        "glosses": [
+          "outside", "the", "wind", "blows", "very", "hard", "the", "map",
+          "of", "the", "town", "se déchire · tears", "tears", "and", "one", "half",
+          "falls", "into", "the water", "on", "the other", "half", "Sam", "sees",
+          "the", "streets", "of the", "centre", "but", "not", "the", "harbour",
+          "he", "returns", "to", "the", "bakery"
+        ]
+      },
+      {
+        "text": "« Vous connaissez le banc devant le bateau rouge ? » La boulangère prend un crayon. Sur le papier du gâteau, elle dessine deux ponts, puis un bateau. « Traverse le premier pont et tourne à gauche avant le deuxième. »",
+        "glosses": [
+          "you", "know", "the", "bench", "in front of", "the", "boat", "red",
+          "the", "baker", "picks up", "a", "pencil", "on", "the", "paper",
+          "of the", "cake", "she", "draws", "two", "bridges", "then", "a",
+          "boat", "cross", "the", "first", "bridge", "and", "turn", "to the",
+          "left", "before", "the", "second"
+        ]
+      },
+      {
+        "text": "Dix minutes plus tard, Sam retrouve son grand-père. Ils partagent le gâteau sur le banc. Sam raconte son aventure et montre le dessin à son grand-père. Après le goûter, son grand-père plie le papier brun. « Tiens, un bateau pour ton voyage de retour ! »",
+        "glosses": [
+          "ten", "minutes", "plus tard · later", "plus tard · later", "Sam", "finds", "his", "grandfather",
+          "they", "share", "the", "cake", "on", "the", "bench", "Sam",
+          "tells", "his", "adventure", "and", "shows", "the", "drawing", "to",
+          "his", "grandfather", "after", "the", "snack", "his", "grandfather", "folds",
+          "the", "paper", "brown", "here you are", "a", "boat", "for", "your",
+          "journey", "de retour · back", "de retour · back"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cigogne",
+    "level": "B1",
+    "genre": "fantasy",
+    "region": "alsace",
+    "title": "La cigogne de minuit",
+    "blurb": "A wooden stork flies from a shop window in Strasbourg every night. This time it leaves something behind.",
+    "summary": "Nora découvre qu’une cigogne en bois transporte les rêves des habitants de Strasbourg. Elle remet un rêve perdu à sa propriétaire.",
+    "quiz": {
+      "prompt": "What tells Nora that the paper belongs to the violinist?",
+      "options": [
+        "It carries an invitation to a concert",
+        "The bird asks for a violin lesson",
+        "The woman recognises the drawing of the sea she used to dream about"
+      ],
+      "answer": 2,
+      "reason": "The violinist recognises the beach on the paper. She lost the dream on the very night the stork dropped it."
+    },
+    "discussion": {
+      "question": "Quel rêve confierais-tu à la cigogne ?",
+      "help": "What dream would you entrust to the stork?",
+      "example": "Je lui confierais un rêve où je survole les toits de Strasbourg.",
+      "meaning": "I would entrust it with a dream where I fly over the rooftops of Strasbourg."
+    },
+    "titleGlosses": [
+      "the",
+      "stork",
+      "of",
+      "midnight"
+    ],
+    "paragraphs": [
+      {
+        "text": "Dans une rue de Strasbourg, une cigogne en bois décore la vitrine d’un magasin de jouets. Nora habite juste en face. Depuis quelques jours, elle remarque que la cigogne disparaît à minuit et revient avant le lever du soleil.",
+        "glosses": [
+          "in", "a", "street", "of", "Strasbourg", "a", "stork", "made of",
+          "wood", "decorates", "the", "window", "of a", "shop", "of", "toys",
+          "Nora", "lives", "just", "en face · opposite", "en face · opposite", "for", "a few", "days",
+          "she", "has noticed", "that", "the", "stork", "disappears", "at", "midnight",
+          "and", "returns", "before", "the", "rising", "of the", "sun"
+        ]
+      },
+      {
+        "text": "Un soir, elle décide de suivre la cigogne à vélo. Au premier pont, un papier tombe du petit sac que porte l’oiseau. Nora le ramasse. Une plage de sable noir apparaît sur la feuille. Elle entend même le bruit des vagues.",
+        "glosses": [
+          "one", "evening", "she", "decides", "to", "follow", "the", "stork",
+          "by", "bike", "at the", "first", "bridge", "a", "piece of paper", "falls",
+          "from the", "little", "bag", "that", "carries", "the bird", "Nora", "it",
+          "picks up", "a", "beach", "of", "sand", "black", "appears", "on",
+          "the", "sheet", "she", "hears", "even", "the", "sound", "of the",
+          "waves"
+        ]
+      },
+      {
+        "text": "Le lendemain, une violoniste joue près du pont. Nora lui montre le dessin. « Cette plage ! Je la voyais chaque nuit dans mes rêves. Depuis hier, je ne vois plus que du gris. »",
+        "glosses": [
+          "the", "next day", "a", "violinist", "plays", "near", "the", "bridge",
+          "Nora", "her", "shows", "the", "drawing", "this", "beach", "I",
+          "it", "used to see", "every", "night", "in", "my", "dreams", "since",
+          "yesterday", "I", "negative marker", "see", "no longer", "only", "some", "grey"
+        ]
+      },
+      {
+        "text": "Nora lui rend la feuille. La musicienne ferme les yeux et commence à jouer une mélodie qui ressemble au bruit de la mer. À minuit, la cigogne frappe à sa fenêtre. « Merci pour ton aide. Avec tous ces rêves à livrer, je perds parfois une adresse. »",
+        "glosses": [
+          "Nora", "her", "gives back", "the", "sheet", "the", "musician", "closes",
+          "her", "eyes", "and", "starts", "to", "play", "a", "melody",
+          "that", "sounds like", "the", "sound", "of", "the", "sea", "at",
+          "midnight", "the", "stork", "knocks", "on", "her", "window", "thank you",
+          "for", "your", "help", "with", "all", "these", "dreams", "to",
+          "deliver", "I", "lose", "sometimes", "an", "address"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jardin",
+    "level": "B1",
+    "genre": "mystery",
+    "region": "loire",
+    "title": "Les roses de la Loire",
+    "blurb": "A garden gate is locked at night. Who keeps cutting the roses?",
+    "summary": "Dans un jardin de la Loire, Sam découvre que les fleurs coupées servent à préserver une variété ancienne de roses.",
+    "quiz": {
+      "prompt": "Why has the gardener been cutting the stems?",
+      "options": [
+        "To prepare a wedding bouquet",
+        "To grow new plants before the flood",
+        "To clear the path for tourists"
+      ],
+      "answer": 1,
+      "reason": "The river is rising. The gardener is taking cuttings so that the old variety can survive even if the garden floods."
+    },
+    "discussion": {
+      "question": "Pourquoi le jardinier garde-t-il les tiges ?",
+      "help": "Why does the gardener keep the stems?",
+      "example": "Il veut sauver une ancienne variété de roses.",
+      "meaning": "He wants to save an old variety of roses."
+    },
+    "titleGlosses": [
+      "the",
+      "roses",
+      "of",
+      "the",
+      "Loire"
+    ],
+    "paragraphs": [
+      {
+        "text": "Au bord de la Loire, Sam passe ses vacances dans un village connu pour ses jardins. Tous les matins, il aide sa tante à ouvrir les grilles du château. Un jour, il remarque que plusieurs tiges ont été coupées pendant la nuit.",
+        "glosses": [
+          "by the", "bank", "of", "the", "Loire", "Sam", "spends", "his",
+          "holidays", "in", "a", "village", "known", "for", "its", "gardens",
+          "tous les matins · every morning", "tous les matins · every morning", "tous les matins · every morning", "he", "helps", "his", "aunt", "to",
+          "open", "the", "gates", "of the", "castle", "one", "day", "he",
+          "notices", "that", "several", "stems", "have", "been", "cut", "during",
+          "the", "night"
+        ]
+      },
+      {
+        "text": "Les portes sont restées fermées. Pourtant, des roses jaunes reposent sur le chemin. Si quelqu’un voulait un bouquet, pourquoi laisser les fleurs et emporter les tiges ? Sam suit les traces de terre jusqu’à la vieille serre.",
+        "glosses": [
+          "the", "doors", "have", "remained", "closed", "yet", "some", "roses",
+          "yellow", "lie", "on", "the", "path", "if", "someone", "wanted",
+          "a", "bouquet", "why", "leave", "the", "flowers", "and", "take away",
+          "the", "stems", "Sam", "follows", "the", "traces", "of", "soil",
+          "as far as", "the", "old", "greenhouse"
+        ]
+      },
+      {
+        "text": "À travers la vitre, il aperçoit le jardinier. Celui-ci prépare de petits pots remplis de sable et de terre. « La Loire monte vite », explique le jardinier. « Cette variété de roses est très rare. Si le jardin est inondé, nous risquons de tout perdre. »",
+        "glosses": [
+          "à travers · through", "à travers · through", "the", "glass", "he", "sees", "the", "gardener",
+          "he", "prepares", "some", "small", "pots", "filled", "with", "sand",
+          "and", "with", "soil", "the", "Loire", "is rising", "quickly", "explains",
+          "the", "gardener", "this", "variety", "of", "roses", "is", "very",
+          "rare", "if", "the", "garden", "is", "flooded", "we", "risk",
+          "risquer de · risk", "everything", "losing"
+        ]
+      },
+      {
+        "text": "Il montre à Sam comment planter les tiges pour obtenir de nouveaux rosiers. Ensemble, ils transportent les pots sur la colline, loin du fleuve. Au printemps suivant, Sam reçoit une photo de sa première rose jaune.",
+        "glosses": [
+          "he", "shows", "to", "Sam", "how", "to plant", "the", "stems",
+          "to", "get", "some", "new", "rose bushes", "together", "they", "carry",
+          "the", "pots", "up", "the", "hill", "far", "from the", "river",
+          "in the", "spring", "following", "Sam", "receives", "a", "photo", "of",
+          "his", "first", "rose", "yellow"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "canele",
+    "level": "B2+",
+    "genre": "travel",
+    "region": "bordeaux",
+    "title": "La part du voyage",
+    "blurb": "A journalist comes to Bordeaux to settle a pastry rivalry. Her blind tasting goes wrong.",
+    "summary": "À Bordeaux, une dégustation de canelés révèle à Nora que la durée du trajet peut fausser son jugement. Elle renonce à publier un classement.",
+    "quiz": {
+      "prompt": "Which change would make the comparison fairer?",
+      "options": [
+        "Ask each shop to use a bigger box",
+        "Compare pastries that have cooled for the same amount of time",
+        "Tell everyone which shop supplied each pastry"
+      ],
+      "answer": 1,
+      "reason": "The two pastries have travelled for very different lengths of time. A fair comparison would control for time since baking and storage conditions."
+    },
+    "discussion": {
+      "question": "Comment organiserais-tu une dégustation plus équitable ?",
+      "help": "How would you organise a fairer tasting?",
+      "example": "Je goûterais les canelés à la même température, sans connaître leur origine.",
+      "meaning": "I would taste the pastries at the same temperature without knowing where they came from."
+    },
+    "titleGlosses": [
+      "the",
+      "part",
+      "of the",
+      "journey"
+    ],
+    "paragraphs": [
+      {
+        "text": "À Bordeaux, Nora devait départager deux pâtisseries réputées pour leurs canelés. Afin que les lecteurs puissent se fier à son jugement, elle avait prévu une dégustation à l’aveugle. Son collègue se chargerait des achats et numéroterait les boîtes.",
+        "glosses": [
+          "in", "Bordeaux", "Nora", "was supposed to", "decide between", "two", "pastry shops", "renowned",
+          "for", "their", "canelés · small fluted cakes", "afin que · so that", "afin que · so that", "the", "readers", "could",
+          "se fier à · trust", "trust", "in", "her", "judgement", "she", "had", "planned",
+          "a", "tasting", "à l’aveugle · blind", "à l’aveugle · blind", "her", "colleague", "se chargerait · would handle", "would handle",
+          "the", "purchases", "and", "would number", "the", "boxes"
+        ]
+      },
+      {
+        "text": "Dès la première bouchée, la différence lui parut flagrante. La croûte du premier gâteau résistait légèrement sous la dent avant de céder la place à un cœur fondant. Celle du second, en revanche, avait perdu tout son croquant.",
+        "glosses": [
+          "from", "the", "first", "bite", "the", "difference", "to her", "seemed",
+          "obvious", "the", "crust", "of the", "first", "cake", "resisted", "slightly",
+          "under", "the", "tooth", "avant de · before", "avant de · before", "giving up", "the", "place",
+          "to", "a", "centre", "soft", "the one", "of the", "second", "en revanche · in contrast",
+          "en revanche · in contrast", "had", "lost", "all", "its", "crunch"
+        ]
+      },
+      {
+        "text": "Nora rédigeait déjà son verdict lorsque son collègue évoqua les travaux sur les quais. Pour rejoindre la seconde boutique, il avait dû traverser la ville à pied. Les canelés achetés en premier avaient donc passé près de deux heures dans une boîte fermée.",
+        "glosses": [
+          "Nora", "was writing", "already", "her", "verdict", "when", "her", "colleague",
+          "mentioned", "the", "roadworks", "on", "the", "quays", "to", "reach",
+          "the", "second", "shop", "he", "had", "had to", "cross", "the",
+          "city", "on", "foot", "the", "fluted cakes", "bought", "en premier · first", "en premier · first",
+          "had", "therefore", "spent", "près de · nearly", "près de · nearly", "two", "hours", "in",
+          "a", "box", "closed"
+        ]
+      },
+      {
+        "text": "Que venait-elle de comparer, au juste ? Le talent des artisans ou la durée du trajet ? Elle raya le titre de son article et renonça au classement. Le lendemain, les lecteurs découvrirent un récit intitulé « La part du voyage ».",
+        "glosses": [
+          "what", "had she just", "venir de · have just", "compared", "au juste · exactly", "au juste · exactly", "the", "talent",
+          "of the", "craftspeople", "or", "the", "duration", "of the", "journey", "she",
+          "crossed out", "the", "title", "of", "her", "article", "and", "gave up",
+          "the", "ranking", "the", "next day", "the", "readers", "discovered", "an",
+          "account", "entitled", "the", "part", "of the", "journey"
+        ]
+      }
+    ]
+  }
+]

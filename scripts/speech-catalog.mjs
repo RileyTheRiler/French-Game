@@ -1,6 +1,9 @@
 // Generate a list of public course strings only. User input, private decks,
 // microphone recordings and language records do not enter the speech pack.
 import { soundedPlus, correctionLink, verbLink, relayLink, estLink, courseLink, beforeEt, phraseTokens, contextualEnding, liaisonSound, wordPattern } from '../src/pronunciation/tokenize.js';
+import books from '../src/data/library/chapters.json' with { type: 'json' };
+import { nextQuestion } from '../src/data/library/followUps.js';
+import { librarySeeds } from '../src/data/librarySeeds.js';
 import { orderLines } from '../src/learning/data/orders.js';
 import { rehearsalLines } from '../src/learning/data/rehearsal.js';
 import { travelLines } from '../src/learning/data/travel.js';
@@ -378,6 +381,24 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
     }
     add(...lanternLines(lang));
     appendBatch();
+    if (lang === 'fr') {
+        for (const book of books) {
+            add(book.title, ...book.paragraphs.map(p => p.text), book.summary,
+                book.discussion.question, book.discussion.example,
+                ...(book.vocabulary ?? librarySeeds[book.level][book.genre]).map(([term]) => term));
+        }
+        add('tous les', 'tous ces');
+        appendBatch();
+        add(...endings, ...compoundNumbers, ...plusLinks, ...verbLinks, ...relayLinks, ...estLinks, ...coursePairs, ...correctionPairs);
+        appendBatch();
+        for (const book of books) {
+            const followUp = nextQuestion(book);
+            add(followUp.question, followUp.example);
+        }
+        appendBatch();
+        add(...endings, ...compoundNumbers, ...plusLinks, ...verbLinks, ...relayLinks, ...estLinks, ...coursePairs, ...correctionPairs);
+        appendBatch();
+    }
     const list = [...unique.values()];
     if (lang==='fr') {
         const links = [];

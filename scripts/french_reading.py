@@ -55,6 +55,36 @@ FR_SOUNDS = {
     "emanˈɑ̃": "emˈan", "divɛʁʒˈɑ̃": "divˈɛʁʒ", "kɔmˌɑ̃ alˈe": "kɔmˌɑ̃t alˈe",
 }
 FR_SINGLE = {
+    # The SIWIS voice uses a short y before a vowel for the /ɥ/ glide.
+    # Its literal IPA glide token drops the rounding in isolated words.
+    # Word models from La Librairie. In these texts « se fier » is the
+    # verb and « décident » and « jouent » are third-person plurals.
+    "décident": "desˈid", "jouent": "ʒˈu.", "tient-elle": "tjˈɛ̃tˈɛl", "menthe": "mˈɑ̃t",
+    "fier": "fjˈe", "varierais": "vaʁjəʁˈɛ", "aiguilles": "eɡyˈij.",
+    "construit": "kɔ̃stʁyˈi", "clients": "klijˈɑ̃", "oubliée": "ublijˈe", "appuie": "apyˈi",
+    "s’éteignent": "setˈɛɲ", "habituée": "abityˈe", "cliente": "klijˈɑ̃t", "plié": "plijˈe",
+    "juin": "ʒyˈɛ̃", "attribuait": "atʁibyˈɛ", "conduit": "kɔ̃dyˈi",
+    "brioche": "bʁijˈɔʃ", "reproduire": "ʁəpʁɔdyˈiʁ", "brioches": "bʁijˈɔʃ",
+    "tuyaux": "tyijˈo", "soigneusement": "swaɲøzmˈɑ̃", "quatrième": "katʁijˈɛm",
+    "l’huile": "lyˈil", "cuillère": "kyijˈɛʁ", "suivre": "syˈivʁ", "suivant": "syivˈɑ̃",
+    # Match the broad vowel and retained schwa chosen for these isolated
+    # forms. In a sentence, another speaker may legitimately reduce them.
+    "dessine": "desˈin", "dessin": "desˈɛ̃", "essaie": "esˈe", "tomate": "tɔmˈat",
+    "descend": "desˈɑ̃", "pose": "pˈoz", "oh": "ˈo.", "immeuble": "imˈœbl",
+    "rochers": "ʁɔʃˈe", "promener": "pʁɔmnˈe", "proposes-tu": "pʁɔpˈoztˈy",
+    "bloquées": "blɔkˈe", "adorait": "adɔʁˈɛ", "presses": "pʁˈes", "pousserait": "pusəʁˈɛ",
+    "résolut": "ʁezɔlˈy", "proposa": "pʁɔpozˈa", "mobile": "mɔbˈil", "protesté": "pʁɔtɛstˈe",
+    "photographie": "fɔtɔɡʁafˈi", "corriger": "kɔʁiʒˈe", "appela": "apəlˈa",
+    "preuve": "pʁˈœv", "progressivement": "pʁɔɡʁesivmˈɑ̃", "enregistre": "ɑ̃ʁəʒˈistʁ",
+    "saisit": "sezˈi", "d’olive": "dɔlˈiv", "dessine-t-elle": "desˈintˈɛl",
+    "violoniste": "vjɔlɔnˈist", "mélodie": "melɔdˈi", "pâtisseries": "patisʁˈi",
+    "canelés": "kanəlˈe", "numéroterait": "nymeʁɔtəʁˈɛ", "croquant": "kʁɔkˈɑ̃",
+    "évoqua": "evɔkˈa", "organiserais-tu": "ɔʁɡanizəʁˈɛtˈy", "goûterais": "ɡutəʁˈɛ",
+    "origine": "ɔʁiʒˈin", "aimerais-tu": "ɛməʁˈɛtˈy", "chercherais": "ʃɛʁʃəʁˈɛ",
+    "qu’aimerais-tu": "kɛməʁˈɛtˈy", "raconterais-tu": "ʁakɔ̃təʁˈɛtˈy",
+    "commencerais": "kɔmɑ̃səʁˈɛ", "changerais-tu": "ʃɑ̃ʒəʁˈɛtˈy",
+    "révélerais": "ʁeveləʁˈɛ", "éviterais-tu": "evitəʁˈɛtˈy",
+    "laisserais": "lɛsəʁˈɛ", "immobile": "imɔbˈil",
     # The rehearsal contrasts the /z/ after elles with an unlinked
     # pronoun. Keep the optional, more formal verb link out of this line.
     "elles arrivent à midi.": "ɛlz aʁˈiv a midˈi.",
@@ -228,6 +258,22 @@ def french_reading(text, phonemes):
         value = value.replace(source, target)
     for source, target in FR_SOUNDS.items():
         value = value.replace(source, target)
+    # Keep substitutions local to these words and sentences. The adjective
+    # fier, the noun menthe, and the conjugated verb jouent can fool the voice.
+    if "menthe" in text.lower():
+        value = value.replace("mˈɛnð", "mˈɑ̃t")
+    if "se fier" in text.lower():
+        value = value.replace("sə- fjˈeʁ", "sə- fjˈe")
+    if "jouent" in text.lower():
+        value = re.sub(r"(?<!\S)ʒw(?= |$)", "ʒˈu", value)
+    if "décident" in text.lower():
+        value = value.replace("desidˈɑ̃", "desˈid")
+    if "tient-elle" in text.lower():
+        value = value.replace("tjˈɛ̃ɛl", "tjˈɛ̃tɛl")
+    if "varierais" in text.lower():
+        value = value.replace("vaʁiʁˈɛ", "vaʁjəʁˈɛ")
+    if "s’éteignent" in text.lower():
+        value = value.replace("setˈɛnj", "setˈɛɲ")
     # Nounours ends in one /s/ even before est. The voice can add a
     # spurious /z/ here and the spelling rule above supplies the /s/.
     value = re.sub(r"nunˈuʁs+z?(?= ɛ\b)", "nunˈuʁs", value)

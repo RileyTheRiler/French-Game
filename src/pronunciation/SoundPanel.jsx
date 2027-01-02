@@ -11,7 +11,7 @@ import { analyzeWord, soundTip } from './analyze';
 import { frenchLookup } from './lookup';
 import { playExample } from '../learning/courseAudio';
 
-export default function SoundPanel({ word, lang, next, phrase, practice, gloss, offlineOnly=false }) {
+export default function SoundPanel({ word, lang, next, phrase, practice, gloss, offlineOnly=false, children }) {
     const [extraFrench,setExtraFrench]=useState();
     const reading = analyzeWord(word, lang, next, phrase, extraFrench);
     const lookUp=lang==='fr' && reading?.approximate && extraFrench===undefined;
@@ -60,6 +60,7 @@ export default function SoundPanel({ word, lang, next, phrase, practice, gloss, 
                 'The extra dictionary could not load.' : 'No exact reading here.'} Double-check this word with a speaker.
         </p>}
         {gloss && <p className="sound-gloss"><strong>In this sentence</strong> · {gloss}</p>}
+        {children}
         <div className="sound-parts" aria-label="Letters and sounds">
             {parts.map((part, i) => part.separator ?
                 <span key={i} aria-hidden="true">{part.letters}</span> :
@@ -124,7 +125,7 @@ export default function SoundPanel({ word, lang, next, phrase, practice, gloss, 
         {reading.beforeEt && <p className="sound-example">In <strong lang="fr">{word} {next}</strong>, there’s no liaison before <span lang="fr">et</span>.{' '}
             {/^française$/i.test(word) ? 'The /z/ already belongs to the word.' :
                 /^baguette$/i.test(word) ? 'The /t/ already belongs to the word.' : 'The ending stays silent.'}</p>}
-        {muted && <p className="sound-example">In <strong lang="fr">{word} {next}</strong>, the final <b lang="fr">{parts.at(-1).letters}</b> is silent. Compare the number on its own.</p>}
+        {muted && <p className="sound-example">In <strong lang="fr">{word} {next}</strong>, the final <b lang="fr">{parts.at(-1).letters}</b> is silent. Compare the {/^tous$/i.test(word) ? 'word' : 'number'} on its own.</p>}
         <div className="sound-actions">
             <button type="button" onClick={() => listen(0.92)}><Volume2 size={17} /> Listen</button>
             <button type="button" onClick={() => listen(0.6)}><Turtle size={17} /> Slowly</button>

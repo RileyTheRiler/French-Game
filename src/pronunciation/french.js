@@ -22,6 +22,10 @@ const matches = {
 for (const letter of 'bdfgmnprtz') matches[letter + letter] = matches[letter];
 const groups = Object.fromEntries(Object.entries(matches).map(([key, value]) => [key, value.split('|')]));
 const preferred = {
+    // Bookshop forms with silent endings and names absent from the source list.
+    bleue:'blø', molle:'mɔl', jeanne:'ʒan', résolut:'ʁezɔly', discrète:'diskʁɛt',
+    sculptrice:'skyltʁis', révèlent:'ʁevɛl', tuyaux:'tɥijo', tut:'ty', douarnenez:'dwaʁnəne',
+    reçoit:'ʁəswa', canelés:'kanəle', révèle:'ʁevɛl', révélerais:'ʁeveləʁɛ', confierais:'kɔ̃fiʁɛ',
     // Lexique and the course voice use /o/. Keep the IPA Dict variant
     // in the explanation rather than changing every written o.
     bibliothèque:'biblijotɛk',
