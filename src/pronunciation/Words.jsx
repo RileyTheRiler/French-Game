@@ -48,6 +48,7 @@ export default function Words({ children, lang = 'fr', interactive = true, gloss
             /^(?:[.,…]+|[ \u00a0\u202f]*[?!;:»”)]+)+/u : /^[.,…?!;:»”)]+/u)?.[0] ?? '';
         const token = <Tag type={interactive ? 'button' : undefined} className="sound-word" lang={lang}
             tabIndex={group ? (tokens.length===active ? 0 : -1) : undefined}
+            data-gloss-start={glosses ? index : undefined}
             data-word-state={wordState?.(word, glosses?.[tokens.length])} data-pronounce={word}
             data-next={neighbour && (!includeWord || includeWord(neighbour)) ? neighbour : undefined} data-reading={lang==='fr' ? phrase : undefined} data-gloss={glosses?.[tokens.length]} aria-haspopup={interactive ? 'dialog' : undefined}>{word}</Tag>;
         tokens.push(<Fragment key={index}>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildPracticeQueue } from './practiceQueue';
 import { getInitialState, sortByReviewPriority, wordReviewStatus } from './srs';
-import { addReviewWord, readingTerm, reviewIndex, reviewState } from './reviewWords';
+import { addReviewWord, readingTerm, reviewIndex, reviewState, studySentence } from './reviewWords';
 
 const entry = { french: 'tasse', english: 'cup', chapterId: 'tasse-bleue', context: 'La tasse est vide.' };
 const at = new Date('2020-01-02T12:00:00Z').valueOf();
@@ -33,6 +33,21 @@ describe('reading and conversation share one review action', () => {
         expect(find('la')).toBeUndefined();
         expect(find('tasses')).toBeUndefined();
         expect(find('tassé')).toBeUndefined();
+    });
+
+    it('keeps the tapped sentence and the two senses of café without splitting review history', () => {
+        const card = { id: 'legacy', french: 'café', english: 'coffee' };
+        const context = 'Il boit un café. Le café ferme à midi.';
+        const addition = { ...entry, french: 'café', english: 'café', context, offset: context.lastIndexOf('café') };
+        const list = addReviewWord([card], addition, at, 'unused');
+        expect(list).toHaveLength(1);
+        expect(list[0]).toMatchObject({ ...card, storyMeaning: 'café', studyContext: context });
+        expect(studySentence(list[0])).toBe('Le café ferme à midi.');
+        expect(studySentence(card)).toBe('');
+        expect(studySentence({ ...list[0], studyOffset: -1 })).toBe('');
+        expect(studySentence({ ...list[0], studyOffset: 5000 })).toBe('');
+        expect(addReviewWord([card], { ...addition, voiceExample: true }, at, 'unused')[0])
+            .not.toHaveProperty('storyMeaning');
     });
 
     it('normalizes apostrophes but saves lexical chunks together', () => {

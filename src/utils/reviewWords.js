@@ -37,6 +37,18 @@ export function readingTerm(word, gloss) {
     return { french: word, english: gloss };
 }
 
+// Read the tapped occurrence, even if the spelling recurs with a different
+// meaning in this paragraph. Keep the whole passage for the back of the card.
+export function studySentence(word) {
+    const { studyContext: text, studyOffset: offset } = word;
+    if (typeof text !== 'string' || !Number.isInteger(offset) || offset < 0 || offset >= text.length) return '';
+    if (typeof Intl.Segmenter !== 'function') return text;
+    return new Intl.Segmenter('fr', { granularity: 'sentence' })
+        .segment(text).containing(offset)?.segment.trim() ?? '';
+}
+
+const meaning = text => termKey(text).replace(/^(?:the|a|an|to) /u, '');
+
 export function addReviewWord(vocabulary, entry, now, id) {
     const french = entry.french?.trim().normalize('NFC');
     const english = entry.english?.trim();
@@ -53,5 +65,13 @@ export function addReviewWord(vocabulary, entry, now, id) {
     if (entry.context) next.studyContext = entry.context.slice(0, 500);
     if (entry.chapterId) next.chapterId = entry.chapterId;
     if (entry.voiceExample) next.voiceExample = true;
+    if (entry.chapterId && !entry.voiceExample && next.studyContext) {
+        if (Number.isInteger(entry.offset) && entry.offset >= 0 && entry.offset < next.studyContext.length) {
+            next.studyOffset = entry.offset;
+        }
+        // A café can also be the place. Never overwrite the learner's own
+        // translation, and never replace it with a model-generated one.
+        if (existing && meaning(card.english) !== meaning(english)) next.storyMeaning = english;
+    }
     return existing ? vocabulary.map(word => word === existing ? next : word) : [...vocabulary, next];
 }

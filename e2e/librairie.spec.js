@@ -103,6 +103,24 @@ test('tap, inspect, save, reload, review and see an active card in the text', as
     await fits(page);
 });
 
+test('reviewing café as a place keeps the original coffee card and shows the right story sentence', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 760 });
+    await page.goto('/librairie/tasse-bleue');
+    await page.locator('[data-pronounce="café"]').first().click();
+    await button(page, 'Add to SRS').click();
+    await page.keyboard.press('Escape');
+    await page.getByRole('link', { name: 'Review words' }).click();
+    const card = page.locator('#flashcard-container');
+    await expect(card).toContainText('Tous les matins, Lina va au café de Rose.');
+    await expect(card).not.toContainText('coffee');
+    await button(page, 'Reveal translation').click();
+    await expect(card).toContainText('In this passage · café');
+    await expect(card).toContainText('On your original card · coffee');
+    const saved = (await words(page)).filter(item => item.french === 'café');
+    expect(saved).toHaveLength(1);
+    expect(saved[0]).toMatchObject({ english: 'coffee', storyMeaning: 'café' });
+});
+
 test('hover previews the word, a keyboard save keeps a phrase together, and old snoozes survive', async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem('frenchApp_vocab', JSON.stringify([{
         id: 'existing', french: 'la tasse', english: 'cup', gender: 'f', snoozeUntil: Date.now() + 86400000

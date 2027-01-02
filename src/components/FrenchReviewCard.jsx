@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { RotateCw } from 'lucide-react';
 import { stopExample } from '../learning/courseAudio';
 import Words from '../pronunciation/Words';
+import { studySentence } from '../utils/reviewWords';
 import FrenchAudioButton from './FrenchAudioButton';
 
 function NounNote({ word }) {
@@ -29,6 +30,8 @@ function NounNote({ word }) {
 export default function FrenchReviewCard({ word, flipped, onFlip, reducedMotion, hint, title, picture }) {
     const reduced = useReducedMotion();
     useEffect(() => () => stopExample(), [word.id]);
+    const cue = studySentence(word);
+    const storyMeaning = typeof word.storyMeaning === 'string' && word.storyMeaning;
     const prompt = flipped ? 'Hide translation' : 'Reveal translation';
     return (
         <div
@@ -51,7 +54,7 @@ export default function FrenchReviewCard({ word, flipped, onFlip, reducedMotion,
                     style={{ transformPerspective: 900 }}
                     className="flex flex-col min-h-36 items-center justify-center [overflow-wrap:anywhere]"
                 >
-                    {!flipped && picture}
+                    {!flipped && !storyMeaning && picture}
                     <h2
                         className={`font-extrabold text-white max-w-full ${flipped ? 'text-2xl' : 'text-3xl sm:text-4xl'}`}
                     >
@@ -59,7 +62,10 @@ export default function FrenchReviewCard({ word, flipped, onFlip, reducedMotion,
                     </h2>
                     {flipped ? (
                         <>
-                            <p className="text-lg text-cyan-100 mt-1">{word.english}</p>
+                            <p className="text-lg text-cyan-100 mt-1">
+                                {storyMeaning ? 'In this passage · ' + storyMeaning : word.english}
+                            </p>
+                            {storyMeaning && <p className="text-sm text-indigo-100 mt-1">On your original card · {word.english}</p>}
                             {word.ipa && <p className="text-indigo-200">/{word.ipa}/</p>}
                             <NounNote word={word} />
                             {(word.chapterId || word.voiceExample) && typeof word.studyContext === 'string' && (
@@ -84,6 +90,7 @@ export default function FrenchReviewCard({ word, flipped, onFlip, reducedMotion,
                         </>
                     ) : (
                         <>
+                            {cue && <p className="mt-3 text-base text-indigo-100" lang="fr"><Words>{cue}</Words></p>}
                             {picture && word.ipa && <p className="text-indigo-200 mt-1">/{word.ipa}/</p>}
                             {hint && <p className="mt-3 text-sm text-slate-300">Topic · {hint}</p>}
                         </>

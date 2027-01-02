@@ -114,7 +114,7 @@ function Popover({ entry, close, hold, leave, move, WordAction }) {
             phrase={target.dataset.reading} gloss={target.dataset.gloss}
             offlineOnly={Boolean(target.closest('[data-private-reading]'))}>
             {WordAction && review && target.dataset.gloss && <WordAction word={word}
-                chapterId={review.dataset.reviewChapter} gloss={target.dataset.gloss}
+                chapterId={review.dataset.reviewChapter} gloss={target.dataset.gloss} offset={Number(target.dataset.glossStart)}
                 context={target.closest('[data-phrase]')?.textContent}/>}
         </SoundPanel>
         {recall && pinned && <button type="button" className="sound-recall" onClick={()=>{
