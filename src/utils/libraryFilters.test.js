@@ -4,6 +4,8 @@ import voice from '../learning/data/fr-speech.json';
 import { phraseTokens } from '../pronunciation/tokenize';
 import { getUnlockedRegions, REGIONS } from '../data/regionData';
 import { genres, readingLevels } from '../data/libraryPreferences';
+import { counterItems } from '../data/voiceScenes';
+import { readingTerm } from './reviewWords';
 import { nextQuestion } from '../data/library/followUps';
 import { catalog, filterBooks, openChapter, shelfFor } from './libraryFilters';
 
@@ -49,6 +51,25 @@ describe('La Librairie', () => {
             if (line.text !== title) words += tokens.length;
             expect(line.glosses).toHaveLength(tokens.length);
             expect(line.glosses.every(g => g.trim().length > 0 && g.length <= 150)).toBe(true);
+            // Every word in a phrase must save that same card. Match the
+            // surrounding words, allowing a verb inside ne … pas and friends.
+            line.glosses.forEach((meaning, i) => {
+                if (!meaning.includes(' · ')) return;
+                const [french, english] = meaning.split(' · ');
+                expect(readingTerm(tokens[i].word, meaning)).toEqual({ french, english });
+                expect(voice.clips[french.toLowerCase()], french).toBeDefined();
+                const words = french.split(' ');
+                const index = words.indexOf(tokens[i].word.toLowerCase());
+                expect(index).toBeGreaterThanOrEqual(0);
+                const start = i - index;
+                const row = tokens.slice(start, start + words.length);
+                expect(row).toHaveLength(words.length);
+                words.forEach((word, offset) => {
+                    if (word === '…') return;
+                    expect(row[offset].word.toLowerCase()).toBe(word);
+                    expect(line.glosses[start + offset]).toBe(meaning);
+                });
+            });
         }
         expect(words).toBeGreaterThanOrEqual(150);
         expect(words).toBeLessThanOrEqual(300);
@@ -72,6 +93,10 @@ describe('La Librairie', () => {
                 expect(reading.parts.map(p => p.letters).join('')).toBe(word);
             }
         }
+    });
+
+    it('includes the full bakery terms for review without a device voice', () => {
+        for (const { term } of counterItems) expect(voice.clips[term], term).toBeDefined();
     });
 
     it('uses the silent ending of tous in tous les matins and the linking t in an inversion', () => {

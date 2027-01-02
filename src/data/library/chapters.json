@@ -182,7 +182,7 @@
           "this", "morning", "Lina", "goes", "to", "the", "station", "with",
           "her", "mother", "they", "take", "the", "train", "to", "go",
           "to the home of", "Grandma", "Grandma", "lives", "by the", "edge", "of", "the",
-          "sea", "the", "journey", "is", "long", "you", "as faim · are hungry", "as faim · are hungry",
+          "sea", "the", "journey", "is", "long", "tu as faim · are you hungry?", "tu as faim · are you hungry?", "tu as faim · are you hungry?",
           "asks", "Mum", "yes", "a", "little"
         ]
       },
@@ -239,8 +239,8 @@
       "reason": "The cat climbs to the roof with the star on its back. The moon comes down to meet them."
     },
     "discussion": {
-      "question": "Où est la petite étoile au début ?",
-      "help": "Where is the little star at the start?",
+      "question": "Où est la petite étoile quand le chat parle ?",
+      "help": "Where is the little star when the cat speaks?",
       "example": "Elle est sur le lit de Sam.",
       "meaning": "It’s on Sam’s bed."
     },
@@ -352,7 +352,7 @@
         "glosses": [
           "sorry", "one", "single", "salad", "for", "me", "the man", "se retourne · turns around",
           "se retourne · turns around", "and", "looks at", "the", "table", "of", "his", "neighbour",
-          "why", "that is", "my", "book", "the", "woman", "looks at", "the",
+          "but", "that is", "my", "book", "the", "woman", "looks at", "the",
           "book", "blue", "of", "the man", "and", "you", "have", "le mien · mine",
           "le mien · mine"
         ]
@@ -439,7 +439,7 @@
         "text": "Le train arrive enfin. Sam monte avec son panier. Sur le billet, il reste encore une petite place. Il écrit : « Ne pas oublier de sentir les poires ! »",
         "glosses": [
           "the", "train", "arrives", "at last", "Sam", "gets on", "with", "his",
-          "basket", "on", "the", "ticket", "il reste · there is left", "il reste · there is left", "still", "a",
+          "basket", "on", "the", "ticket", "il reste · there is … left", "il reste · there is … left", "still", "a",
           "small", "space", "he", "writes", "ne pas · don’t", "ne pas · don’t", "forget", "to",
           "smell", "the", "pears"
         ]
@@ -482,7 +482,7 @@
           "while", "coming home", "from", "school", "Lina", "sees", "a", "poster",
           "on", "the", "wall", "of", "her", "building", "it", "announces",
           "a", "concert", "free", "this", "evening", "at", "eight", "o’clock",
-          "but", "il manque · is missing", "il manque · is missing", "one", "piece of information", "important", "where", "does one need to",
+          "but", "il manque · there is … missing", "il manque · there is … missing", "one", "piece of information", "important", "where", "does one need to",
           "go", "at", "bottom", "of", "the", "page", "an", "arrow",
           "points to", "the", "boxes", "for", "letters"
         ]
@@ -634,8 +634,8 @@
           "for", "three", "years", "a", "regular customer", "of the", "café", "of",
           "Rose", "comes", "to settle in", "près de · near", "près de · near", "the", "window", "to",
           "write", "she", "arrives", "at", "nine", "o’clock", "orders", "a",
-          "tea", "and", "stays", "until", "noon", "no one", "negative marker", "her",
-          "asks", "ever", "to", "change", "changer de · switch", "seats"
+          "tea", "and", "stays", "until", "noon", "personne ne · no one", "personne ne · no one", "her",
+          "asks", "ever", "to", "changer de place · to change seats", "changer de place · to change seats", "changer de place · to change seats"
         ]
       },
       {
@@ -647,8 +647,8 @@
           "all", "the", "sockets", "are", "in use", "he", "se dirige · heads", "se dirige · heads",
           "towards", "the", "exit", "wait", "I", "can", "you", "lend",
           "my", "seat", "says", "the", "customer", "thanks", "but", "I",
-          "have to", "have", "an", "interview", "en ligne · online", "en ligne · online", "I", "might",
-          "risquer de · might", "you", "disturb"
+          "have to", "have", "an", "interview", "en ligne · online", "en ligne · online", "je risque de · I might", "je risque de · I might",
+          "je risque de · I might", "you", "disturb"
         ]
       },
       {
@@ -679,7 +679,7 @@
     "region": "paris",
     "title": "Des pas mouillés",
     "blurb": "One wet footprint appears inside a locked gallery. No one has walked in.",
-    "summary": "Nora découvre une empreinte étrange au musée. Une photo et une fuite dans le toit dissipent son soupçon de vol.",
+    "summary": "Nora découvre une empreinte étrange dans la galerie. Une photo et une fuite dans le toit dissipent son soupçon de vol.",
     "quiz": {
       "prompt": "Why is there a single wet footprint?",
       "options": [
@@ -693,8 +693,8 @@
     "discussion": {
       "question": "Pourquoi Nora change-t-elle d’avis ?",
       "help": "Why does Nora change her mind?",
-      "example": "Elle voit une goutte tomber du pied de la statue.",
-      "meaning": "She sees a drop fall from the foot of the statue."
+      "example": "Elle voit une goutte sur le pied de la statue.",
+      "meaning": "She sees a drop on the foot of the statue."
     },
     "titleGlosses": [
       "some",
@@ -737,7 +737,7 @@
       {
         "text": "L’eau coule le long du bras du danseur, puis sur sa jambe. Seul le pied gauche, posé sur le socle, est sec. Nora pose un seau sous le pied droit. Le danseur peut continuer son spectacle.",
         "glosses": [
-          "the water", "flows", "le long de · along", "le long de · along", "along the", "arm", "of the", "dancer",
+          "the water", "flows", "le long du · along the", "le long du · along the", "le long du · along the", "arm", "of the", "dancer",
           "then", "down", "his", "leg", "only", "the", "foot", "left",
           "resting", "on", "the", "base", "is", "dry", "Nora", "places",
           "a", "bucket", "under", "the", "foot", "right", "the", "dancer",
@@ -784,7 +784,7 @@
           "make", "a", "detour", "via", "the", "market", "he", "is looking for",
           "a", "speciality", "of", "his", "former", "neighbourhood", "a", "turnover",
           "filled with", "apples", "that", "his", "father", "loved", "since", "their",
-          "departure", "from", "Paris", "no one", "in", "the", "family", "negative marker",
+          "departure", "from", "Paris", "personne dans la famille ne · no one in the family", "personne dans la famille ne · no one in the family", "personne dans la famille ne · no one in the family", "personne dans la famille ne · no one in the family", "personne dans la famille ne · no one in the family",
           "manages", "to", "it", "make"
         ]
       },
@@ -801,7 +801,7 @@
       {
         "text": "Il lui reste une demi-heure avant le départ du train. La marchande plie une feuille de papier autour d’une pomme. « Si tu presses trop fort, la pâte casse. Fais plutôt comme ça. » Elle ferme le bord avec deux doigts, puis laisse Sam essayer.",
         "glosses": [
-          "il lui reste · he has left", "for him", "remains", "a", "half hour", "before", "the", "departure",
+          "il lui reste · he has … left", "il lui reste · he has … left", "il lui reste · he has … left", "a", "half hour", "before", "the", "departure",
           "of the", "train", "the", "seller", "folds", "a", "sheet", "of",
           "paper", "around", "an", "apple", "if", "you", "press", "too",
           "hard", "the", "pastry", "breaks", "do", "instead", "like", "this",
@@ -841,13 +841,13 @@
     "discussion": {
       "question": "Comment le reflet évite-t-il un accident ?",
       "help": "How does the reflection prevent an accident?",
-      "example": "Il montre la planche cassée à Lina avant qu’elle avance.",
-      "meaning": "It shows Lina the broken board before she moves forward."
+      "example": "Il montre le danger à Lina et elle recule.",
+      "meaning": "It shows Lina the danger and she steps back."
     },
     "titleGlosses": [
       "de l’autre côté · on the other side",
-      "the other",
-      "side",
+      "de l’autre côté · on the other side",
+      "de l’autre côté · on the other side",
       "of the",
       "canal"
     ],
@@ -859,7 +859,7 @@
           "a", "reflection", "in", "the water", "a", "girl", "who", "her",
           "looks like", "wears", "her", "coat", "yellow", "Lina", "raises", "her",
           "hand", "in", "the water", "the", "girl", "keeps", "her", "arms",
-          "le long de · along", "le long de · along", "along the", "body", "then", "she", "takes out", "a",
+          "le long du · along the", "le long du · along the", "le long du · along the", "body", "then", "she", "takes out", "a",
           "notebook", "red", "from", "her", "pocket"
         ]
       },
@@ -871,8 +871,8 @@
           "on", "a", "page", "she", "turns", "the", "notebook", "towards",
           "Lina", "on", "the", "drawing", "the", "two", "girls", "each other",
           "give", "their", "hand", "one", "would say", "a", "passage", "between",
-          "the", "two", "worlds", "in order to", "it", "cross", "il suffit de · all it takes is", "is enough",
-          "perhaps", "to", "take", "a", "step"
+          "the", "two", "worlds", "in order to", "it", "cross", "il suffit peut-être de · perhaps all it takes is", "il suffit peut-être de · perhaps all it takes is",
+          "il suffit peut-être de · perhaps all it takes is", "il suffit peut-être de · perhaps all it takes is", "take", "a", "step"
         ]
       },
       {
@@ -928,7 +928,7 @@
         "text": "Depuis que Jeanne avait pris l’habitude de régler deux cafés au lieu d’un, Rose ne savait plus quelle attitude adopter. La cliente précisait à demi-mot que le second était destiné à la première personne qui pousserait la porte le lendemain.",
         "glosses": [
           "since", "that", "Jeanne", "had", "taken up", "the habit", "of", "paying for",
-          "two", "coffees", "au lieu de · instead of", "au lieu de · instead of", "of one", "Rose", "ne … plus · no longer", "knew",
+          "two", "coffees", "au lieu d’un · instead of one", "au lieu d’un · instead of one", "au lieu d’un · instead of one", "Rose", "ne … plus · no longer", "knew",
           "ne … plus · no longer", "which", "attitude", "to adopt", "the", "customer", "hinted", "à demi-mot · indirectly",
           "à demi-mot · indirectly", "that", "the", "second", "was", "intended", "for", "the",
           "first", "person", "who", "would push open", "the", "door", "the", "following day"
@@ -947,11 +947,11 @@
       {
         "text": "Pour dissiper le malentendu, Rose se résolut à rompre le silence. Jeanne, surprise, lui raconta que, trente ans plus tôt, elle attendait chaque matin le premier bus devant ce café. Par grand froid, la patronne la laissait se réchauffer à l’intérieur sans rien commander.",
         "glosses": [
-          "to", "clear up", "the", "misunderstanding", "Rose", "se résolut · made up her mind", "decided", "to",
+          "to", "clear up", "the", "misunderstanding", "Rose", "se résolut à · decided to", "se résolut à · decided to", "se résolut à · decided to",
           "break", "the", "silence", "Jeanne", "surprised", "her", "told", "that",
           "thirty", "years", "plus tôt · earlier", "plus tôt · earlier", "she", "used to wait for", "each", "morning",
           "the", "first", "bus", "outside", "this", "café", "in", "extreme",
-          "cold", "the", "owner", "her", "would let", "se réchauffer · warm up", "warm up", "à l’intérieur · inside",
+          "cold", "the", "owner", "her", "would let", "se réchauffer · warm up", "se réchauffer · warm up", "à l’intérieur · inside",
           "à l’intérieur · inside", "without", "anything", "ordering"
         ]
       },
@@ -959,11 +959,11 @@
         "text": "« Je voulais rendre la pareille sans que personne se sente obligé de me remercier. » La boulangère proposa alors une corbeille de petits papiers à côté du comptoir. Désormais, chacun pourrait y déposer un bon pour un café ou en prendre un, sans avoir à se justifier. Le premier bon fut celui de la boulangère.",
         "glosses": [
           "I", "wanted to", "repay", "the", "favour", "sans que · without", "sans que · without", "anyone",
-          "se sente · feeling", "feeling", "obliged", "to", "me", "thank", "the", "baker",
-          "suggested", "then", "a", "basket", "of", "little", "slips of paper", "à côté de · beside",
-          "à côté de · beside", "beside the", "counter", "from then on", "anyone", "could", "there", "leave",
+          "se sente · would feel", "se sente · would feel", "obliged", "to", "me", "thank", "the", "baker",
+          "suggested", "then", "a", "basket", "of", "little", "slips of paper", "à côté du · beside the",
+          "à côté du · beside the", "à côté du · beside the", "counter", "from then on", "anyone", "could", "there", "leave",
           "a", "voucher", "for", "a", "coffee", "or", "of them", "take",
-          "one", "without", "having", "to", "se justifier · explain oneself", "explain oneself", "the", "first",
+          "one", "without", "having", "to", "se justifier · explain oneself", "se justifier · explain oneself", "the", "first",
           "voucher", "was", "the one", "from", "the", "baker"
         ]
       }
@@ -1024,9 +1024,9 @@
         "glosses": [
           "a", "visitor", "her", "showed", "a", "short", "video", "filmed",
           "during", "the", "tour", "guided", "in", "the background", "the", "label",
-          "se détachait · was coming loose", "was coming loose", "slowly", "from", "its", "mount", "avant de · before", "avant de · before",
+          "se détachait · was coming loose", "se détachait · was coming loose", "slowly", "from", "its", "mount", "avant de · before", "avant de · before",
           "sliding", "behind", "the", "display case", "yet", "à en croire · judging by", "à en croire · judging by", "à en croire · judging by",
-          "the time", "shown", "the artist", "had · negative", "not", "yet", "arrived"
+          "the time", "shown", "the artist", "n’était pas encore arrivée · had not arrived yet", "n’était pas encore arrivée · had not arrived yet", "n’était pas encore arrivée · had not arrived yet", "n’était pas encore arrivée · had not arrived yet"
         ]
       },
       {
@@ -1078,8 +1078,8 @@
           "on", "arriving", "in", "Paris", "Sam", "had", "promised", "to",
           "his", "listeners", "a", "recipe", "for", "brioche", "to", "recreate",
           "chez eux · at home", "chez eux · at home", "he", "intended to", "note down", "each", "quantity", "au gramme près · to the nearest gram",
-          "gram", "au gramme près · to the nearest gram", "a", "setback", "was going to", "however", "disrupt", "his",
-          "plan", "the", "scales", "of", "the", "pastry chef", "had just", "venir de · have just",
+          "au gramme près · to the nearest gram", "au gramme près · to the nearest gram", "a", "setback", "was going to", "however", "disrupt", "his",
+          "plan", "the", "scales", "of", "the", "pastry chef", "venait de · had just", "venait de · had just",
           "tomber en panne · break down", "tomber en panne · break down", "tomber en panne · break down"
         ]
       },
@@ -1089,18 +1089,18 @@
           "you", "are going to", "then", "postpone", "the", "session", "she", "shrugged",
           "her", "shoulders", "why", "would it be necessary", "that", "I", "give up", "on",
           "making", "some", "brioche loaves", "as soon", "as a", "device", "me", "lets down",
-          "Sam", "had to", "se résoudre à · resign himself to", "resign himself", "to", "s’en remettre à · rely on", "rely", "on",
+          "Sam", "had to", "se résoudre à · resign himself to", "se résoudre à · resign himself to", "se résoudre à · resign himself to", "s’en remettre à · rely on", "s’en remettre à · rely on", "s’en remettre à · rely on",
           "her", "expertise"
         ]
       },
       {
         "text": "Pendant que la pâte tournait dans le bol, la pâtissière lui demanda de fermer les yeux. Le bruit sourd du mélange se transforma progressivement en petits claquements réguliers. « Vous entendez ? Elle se détache des parois. Maintenant, touchez la pâte. Elle doit rester souple sans coller aux doigts. »",
         "glosses": [
-          "while", "pendant que · while", "the", "dough", "was turning", "in", "the", "bowl",
+          "pendant que · while", "pendant que · while", "the", "dough", "was turning", "in", "the", "bowl",
           "the", "pastry chef", "him", "asked", "to", "close", "his", "eyes",
-          "the", "sound", "dull", "of the", "mixture", "se transforma · changed", "changed", "gradually",
+          "the", "sound", "dull", "of the", "mixture", "se transforma · changed", "se transforma · changed", "gradually",
           "into", "little", "slapping sounds", "regular", "you", "hear", "it", "se détache · comes away",
-          "comes away", "from the", "sides", "now", "touch", "the", "dough", "it",
+          "se détache · comes away", "from the", "sides", "now", "touch", "the", "dough", "it",
           "must", "stay", "supple", "without", "sticking", "to the", "fingers"
         ]
       },
@@ -1108,7 +1108,7 @@
         "text": "Au montage, Sam hésita à couper les longues secondes où personne ne parlait. Il choisit finalement de les placer au début de son émission. Pour une fois, ses auditeurs pourraient entendre la réponse avant même qu’il pose la question.",
         "glosses": [
           "during the", "editing", "Sam", "hesitated", "to", "cut", "the", "long",
-          "seconds", "when", "no one", "negative marker", "was speaking", "he", "chose", "in the end",
+          "seconds", "when", "personne ne · no one", "personne ne · no one", "was speaking", "he", "chose", "in the end",
           "to", "them", "put", "at the", "beginning", "of", "his", "programme",
           "for", "one", "time", "his", "listeners", "could", "hear", "the",
           "answer", "before", "even", "he", "asked", "the", "question"
@@ -1153,7 +1153,7 @@
           "at", "the", "station", "just", "after", "having", "hurled", "at",
           "her", "sister", "a", "remark", "that she", "regretted", "already", "Lina",
           "saw", "the", "hands", "of", "the clock", "turn", "à rebours · backwards", "à rebours · backwards",
-          "a", "rift", "had just", "venir de · have just", "opened", "in", "the", "time",
+          "a", "rift", "venait de · had just", "venait de · had just", "opened", "in", "the", "time",
           "the", "train", "was moving backwards", "the", "steam", "was going back", "into", "the",
           "pipes", "and", "her", "sister", "was starting again", "her", "sentence", "at the",
           "beginning"
@@ -1162,19 +1162,19 @@
       {
         "text": "« Depuis que tu as décidé de partir… » Lina saisit cette occasion pour expliquer plus calmement les raisons de son départ. À peine avait-elle terminé que la même minute recommença. Elle tenta une plaisanterie, puis des excuses soigneusement formulées. Rien ne semblait pouvoir dissiper la tristesse de sa sœur.",
         "glosses": [
-          "since", "since · depuis que", "you", "have", "decided", "to", "leave", "Lina",
+          "depuis que · since", "depuis que · since", "you", "have", "decided", "to", "leave", "Lina",
           "seized", "this", "opportunity", "to", "explain", "more", "calmly", "the",
           "reasons", "for", "her", "departure", "à peine · scarcely", "à peine · scarcely", "had she", "finished",
           "when", "the", "same", "minute", "started again", "she", "tried", "a",
-          "joke", "then", "some", "apologies", "carefully", "worded", "nothing", "negative marker",
+          "joke", "then", "some", "apologies", "carefully", "worded", "rien ne · nothing", "rien ne · nothing",
           "seemed", "able to", "dispel", "the", "sadness", "of", "her", "sister"
         ]
       },
       {
         "text": "Lorsque la vapeur commença à se dissiper pour la quatrième fois, Lina comprit enfin ce qui lui échappait. Elle connaissait par cœur le début de la phrase, mais en ignorait la fin.",
         "glosses": [
-          "when", "the", "steam", "began", "to", "se dissiper · disperse", "disperse", "for",
-          "the", "fourth", "time", "Lina", "understood", "finally", "what", "what · ce qui",
+          "when", "the", "steam", "began", "to", "se dissiper · fade away", "se dissiper · fade away", "for",
+          "the", "fourth", "time", "Lina", "understood", "finally", "ce qui · what", "ce qui · what",
           "her", "had escaped", "she", "knew", "par cœur · by heart", "par cœur · by heart", "the", "start",
           "of", "the", "sentence", "but", "of it", "did not know", "the", "end"
         ]
@@ -1182,8 +1182,8 @@
       {
         "text": "Cette fois, elle se tut. « Depuis que tu as décidé de partir, je me demande si je pourrais venir aussi. » L’horloge avança enfin. Il leur restait une minute pour acheter un second billet.",
         "glosses": [
-          "this", "time", "she", "se tut · fell silent", "fell silent", "since", "since · depuis que", "you",
-          "have", "decided", "to", "leave", "I", "me demande · wonder", "wonder", "whether",
+          "this", "time", "she", "se tut · fell silent", "se tut · fell silent", "depuis que · since", "depuis que · since", "you",
+          "have", "decided", "to", "leave", "je me demande · I wonder", "je me demande · I wonder", "je me demande · I wonder", "whether",
           "I", "could", "come", "too", "the clock", "moved forward", "at last", "there",
           "for them", "remained", "one", "minute", "to", "buy", "a", "second",
           "ticket"
@@ -1256,7 +1256,7 @@
         "text": "Elle apporte dix feuilles à son oncle. Il ajoute de l’ail et de l’huile d’olive. Il mélange le tout et met une cuillère de pistou dans chaque bol. Le soir, Lina goûte la soupe. « Encore un bol, s’il te plaît ! »",
         "glosses": [
           "she", "brings", "ten", "leaves", "to", "her", "uncle", "he",
-          "adds", "some", "garlic", "and", "some", "oil", "olive · d’olive", "he",
+          "adds", "some", "garlic", "and", "some", "l’huile d’olive · olive oil", "l’huile d’olive · olive oil", "he",
           "mixes", "the", "whole thing", "and", "puts", "a", "spoonful", "of",
           "basil sauce", "in", "each", "bowl", "in the", "evening", "Lina", "tastes",
           "the", "soup", "encore un · another", "encore un · another", "bowl", "s’il te plaît · please", "s’il te plaît · please", "s’il te plaît · please"
@@ -1300,7 +1300,7 @@
         "text": "À Douarnenez, en Bretagne, Sam veut faire une surprise à son grand-père. Ils ont rendez-vous sur un banc près du port. En chemin, Sam entre dans une boulangerie pour acheter un kouign-amann. La boulangère emballe le gâteau encore chaud dans du papier brun.",
         "glosses": [
           "in", "Douarnenez", "in", "Brittany", "Sam", "wants to", "make", "a",
-          "surprise", "for", "his", "grandfather", "they", "ont rendez-vous · plan to meet", "meeting", "on",
+          "surprise", "for", "his", "grandfather", "they", "ont rendez-vous · have arranged to meet", "ont rendez-vous · have arranged to meet", "on",
           "a", "bench", "near", "the", "harbour", "on the", "way", "Sam",
           "goes into", "into", "a", "bakery", "to", "buy", "a", "Breton butter cake",
           "the", "baker", "wraps", "the", "cake", "still", "warm", "in",
@@ -1311,7 +1311,7 @@
         "text": "Dehors, le vent souffle très fort. Le plan de la ville se déchire et une moitié tombe dans l’eau. Sur l’autre moitié, Sam voit les rues du centre, mais pas le port. Il retourne à la boulangerie.",
         "glosses": [
           "outside", "the", "wind", "blows", "very", "hard", "the", "map",
-          "of", "the", "town", "se déchire · tears", "tears", "and", "one", "half",
+          "of", "the", "town", "se déchire · tears", "se déchire · tears", "and", "one", "half",
           "falls", "into", "the water", "on", "the other", "half", "Sam", "sees",
           "the", "streets", "of the", "centre", "but", "not", "the", "harbour",
           "he", "returns", "to", "the", "bakery"
@@ -1398,7 +1398,7 @@
           "the", "next day", "a", "violinist", "plays", "near", "the", "bridge",
           "Nora", "her", "shows", "the", "drawing", "this", "beach", "I",
           "it", "used to see", "every", "night", "in", "my", "dreams", "since",
-          "yesterday", "I", "negative marker", "see", "no longer", "only", "some", "grey"
+          "yesterday", "je ne vois plus que · all I see now is", "je ne vois plus que · all I see now is", "je ne vois plus que · all I see now is", "je ne vois plus que · all I see now is", "je ne vois plus que · all I see now is", "some", "grey"
         ]
       },
       {
@@ -1421,7 +1421,7 @@
     "region": "loire",
     "title": "Les roses de la Loire",
     "blurb": "A garden gate is locked at night. Who keeps cutting the roses?",
-    "summary": "Dans un jardin de la Loire, Sam découvre que les fleurs coupées servent à préserver une variété ancienne de roses.",
+    "summary": "Sam aide le jardinier à sauver une variété rare de roses avant que la Loire ne monte.",
     "quiz": {
       "prompt": "Why has the gardener been cutting the stems?",
       "options": [
@@ -1435,8 +1435,8 @@
     "discussion": {
       "question": "Pourquoi le jardinier garde-t-il les tiges ?",
       "help": "Why does the gardener keep the stems?",
-      "example": "Il veut sauver une ancienne variété de roses.",
-      "meaning": "He wants to save an old variety of roses."
+      "example": "Il veut sauver une variété rare de roses.",
+      "meaning": "He wants to save a rare variety of roses."
     },
     "titleGlosses": [
       "the",
@@ -1474,8 +1474,8 @@
           "he", "prepares", "some", "small", "pots", "filled", "with", "sand",
           "and", "with", "soil", "the", "Loire", "is rising", "quickly", "explains",
           "the", "gardener", "this", "variety", "of", "roses", "is", "very",
-          "rare", "if", "the", "garden", "is", "flooded", "we", "risk",
-          "risquer de · risk", "everything", "losing"
+          "rare", "if", "the", "garden", "is", "flooded", "we", "risquons de · risk",
+          "risquons de · risk", "everything", "losing"
         ]
       },
       {
@@ -1526,8 +1526,8 @@
         "glosses": [
           "in", "Bordeaux", "Nora", "was supposed to", "decide between", "two", "pastry shops", "renowned",
           "for", "their", "canelés · small fluted cakes", "afin que · so that", "afin que · so that", "the", "readers", "could",
-          "se fier à · trust", "trust", "in", "her", "judgement", "she", "had", "planned",
-          "a", "tasting", "à l’aveugle · blind", "à l’aveugle · blind", "her", "colleague", "se chargerait · would handle", "would handle",
+          "se fier à · trust", "se fier à · trust", "se fier à · trust", "her", "judgement", "she", "had", "planned",
+          "a", "tasting", "à l’aveugle · blind", "à l’aveugle · blind", "her", "colleague", "se chargerait · would take care", "se chargerait · would take care",
           "the", "purchases", "and", "would number", "the", "boxes"
         ]
       },
@@ -1555,7 +1555,7 @@
       {
         "text": "Que venait-elle de comparer, au juste ? Le talent des artisans ou la durée du trajet ? Elle raya le titre de son article et renonça au classement. Le lendemain, les lecteurs découvrirent un récit intitulé « La part du voyage ».",
         "glosses": [
-          "what", "had she just", "venir de · have just", "compared", "au juste · exactly", "au juste · exactly", "the", "talent",
+          "what", "venait-elle de · had she just", "venait-elle de · had she just", "compared", "au juste · exactly", "au juste · exactly", "the", "talent",
           "of the", "craftspeople", "or", "the", "duration", "of the", "journey", "she",
           "crossed out", "the", "title", "of", "her", "article", "and", "gave up",
           "the", "ranking", "the", "next day", "the", "readers", "discovered", "an",

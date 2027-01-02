@@ -109,6 +109,12 @@ FR_SINGLE = {
     "coute": "kˈut", "sure": "sˈyʁ",
     "hans": "ˈans",
     "cimer": "simˈɛʁ",
+    # The isolated /y/ sometimes gains a stray final /s/ in this voice.
+    # Keep it distinct from affirmative plus. The voiced lead-in of a word
+    # pair also needs enough stress to avoid an extra initial consonant.
+    "plus": "plˈyː.", "plu": "plˈyː.", "ne … plus": "nə plˈyː.",
+    "à peine": "ˈa pˈɛn.", "est parti": "ˈɛ paʁtˈi.",
+    "depuis que": "dəpyˈi kə.", "un pain de campagne": "œ̃ pˈɛ̃ dˌə kɑ̃pˈaɲ.",
     "à plus !": "a plˈys!", "en plus": "ɑ̃ plˈys", "un peu plus": "œ̃ pø plˈys",
     "dites-m’en plus": "dit mɑ̃ plˈys", "éclaire plus": "eklˈɛʁ plˈys",
     "plus être": "plyz ˈɛtʁ", "plus en": "plyz ˈɑ̃", "plus utile": "plyz ytˈil",

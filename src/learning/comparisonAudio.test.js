@@ -131,15 +131,19 @@ it.each(['absent','truncated','malformed','older'])('uses the original saved aud
     expect(fetch).not.toHaveBeenCalled();
 });
 
-it('replaces the take of giro, retains the seven later packs and stays below the worker limit',()=>{
+it('pins the revised giro and plus comparisons and checks the worker limit',()=>{
     expect(index.file).toBe('/speech/comparisons-1fad0996cfbe.bin');
     expect(index.bytes).toBe(1744924);
     expect(groups.map(({file})=>file).slice(1,8)).toEqual([
         '/speech/comparisons-338f4722c0a0.bin','/speech/comparisons-096ac37b2086.bin',
         '/speech/comparisons-8c908a471a01.bin','/speech/comparisons-2b29485c9f94.bin',
-        '/speech/comparisons-106a965ac7d7.bin','/speech/comparisons-5767a66c54c9.bin',
+        '/speech/comparisons-1c5acfba79cc.bin','/speech/comparisons-5767a66c54c9.bin',
         '/speech/comparisons-8978dc2c9061.bin'
     ]);
+    expect(groups[5].bytes).toBe(841916);
+    const { files, clips } = sample('fr');
+    const [n, start, length] = clips.plus;
+    expect(Object.hasOwn(groups[5].offsets, slicePath(files[n], start, length))).toBe(true);
     expect(groups.length).toBeGreaterThan(8);
     for(const {file,bytes} of groups){
         expect(assets.get(file).length).toBe(bytes);

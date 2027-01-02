@@ -9,6 +9,15 @@ def render(text, source):
 
 
 class FrenchReading(unittest.TestCase):
+    def test_review_phrases_and_distinct_readings_of_plus(self):
+        for text, expected in (
+            ("plus", "plˈyː."), ("plu", "plˈyː."), ("ne … plus", "nə plˈyː."),
+            ("En plus", "ɑ̃ plˈys"), ("Plus utile", "plyz ytˈil"),
+            ("à peine", "ˈa pˈɛn."), ("est parti", "ˈɛ paʁtˈi."),
+            ("depuis que", "dəpyˈi kə."), ("un pain de campagne", "œ̃ pˈɛ̃ dˌə kɑ̃pˈaɲ."),
+        ):
+            self.assertEqual(render(text, "placeholder"), expected)
+
     def test_bookshop_context_and_standalone_readings(self):
         for text, original, expected in (
             ("suivre", "syˈivʁ", "syˈivʁ"),

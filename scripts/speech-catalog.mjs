@@ -4,6 +4,7 @@ import { soundedPlus, correctionLink, verbLink, relayLink, estLink, courseLink, 
 import books from '../src/data/library/chapters.json' with { type: 'json' };
 import { nextQuestion } from '../src/data/library/followUps.js';
 import { librarySeeds } from '../src/data/librarySeeds.js';
+import { counterItems } from '../src/data/voiceScenes.js';
 import { orderLines } from '../src/learning/data/orders.js';
 import { rehearsalLines } from '../src/learning/data/rehearsal.js';
 import { travelLines } from '../src/learning/data/travel.js';
@@ -395,6 +396,17 @@ for (const [lang, units] of Object.entries({ fr:french, es:spanish })) {
             const followUp = nextQuestion(book);
             add(followUp.question, followUp.example);
         }
+        appendBatch();
+        add(...endings, ...compoundNumbers, ...plusLinks, ...verbLinks, ...relayLinks, ...estLinks, ...coursePairs, ...correctionPairs);
+        appendBatch();
+        // A saved expression becomes its own flashcard prompt. Keep the
+        // spoken unit available even without a French device voice.
+        for (const book of books) {
+            for (const gloss of [book.titleGlosses, ...book.paragraphs.map(p => p.glosses)].flat()) {
+                if (gloss.includes(' · ')) add(gloss.split(' · ')[0]);
+            }
+        }
+        add(...counterItems.map(item => item.term));
         appendBatch();
         add(...endings, ...compoundNumbers, ...plusLinks, ...verbLinks, ...relayLinks, ...estLinks, ...coursePairs, ...correctionPairs);
         appendBatch();
