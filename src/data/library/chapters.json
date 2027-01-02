@@ -33,7 +33,7 @@
         "text": "Tous les matins, Lina va au café de Rose. Elle aime la petite table devant la fenêtre. Sur la table, il y a une tasse bleue. La tasse est toujours vide. Lina prend un chocolat chaud dans une grande tasse blanche.",
         "glosses": [
           "tous les matins · every morning", "tous les matins · every morning", "tous les matins · every morning", "Lina", "goes", "to the", "café", "of",
-          "Rose", "she", "likes", "the", "small", "table", "in front of", "the",
+          "Rose (a name)", "she", "likes", "the", "small", "table", "in front of", "the",
           "window", "on", "the", "table", "il y a · there is", "il y a · there is", "il y a · there is", "a",
           "cup", "blue", "the", "cup", "is", "always", "empty", "Lina",
           "has", "a", "chocolate", "hot", "in", "a", "large", "cup",
@@ -43,7 +43,7 @@
       {
         "text": "Un lundi, Lina demande à Rose : « La tasse bleue, c’est pour qui ? » « C’est pour mon frère Paul. Il habite à Lyon. Il aime cette table et il adore le bleu. » « Il vient aujourd’hui ? » « Oui, à dix heures ! »",
         "glosses": [
-          "one", "Monday", "Lina", "asks", "to", "Rose", "the", "cup",
+          "one", "Monday", "Lina", "asks", "to", "Rose (a name)", "the", "cup",
           "blue", "it is", "for", "whom", "it is", "for", "my", "brother",
           "Paul", "he", "lives", "in", "Lyon", "he", "likes", "this",
           "table", "and", "he", "loves", "the colour", "blue", "he", "is coming",
@@ -67,7 +67,7 @@
           "bag", "grey", "he", "picks up", "the", "cup", "and", "sees",
           "the", "drawing", "thank you", "you", "want", "some", "milk", "Lina",
           "says", "yes", "Paul", "brings", "the", "milk", "and", "a",
-          "small", "cup", "yellow", "for", "Rose", "Lina", "picks up", "her",
+          "small", "cup", "yellow", "for", "Rose (a name)", "Lina", "picks up", "her",
           "pencil", "and", "adds", "a", "cup", "to the", "drawing"
         ]
       }
@@ -140,7 +140,7 @@
           "is", "open", "tap", "tap", "tap", "Dad", "works", "with",
           "some", "wood", "Dad", "you", "are making", "a", "house", "yes",
           "a", "little house", "for", "the", "cat", "the", "little", "cat",
-          "goes in", "and", "closes", "its", "eyes"
+          "goes in", "and", "ferme les yeux · closes its eyes", "ferme les yeux · closes its eyes", "ferme les yeux · closes its eyes"
         ]
       }
     ]
@@ -265,8 +265,8 @@
       {
         "text": "Le chat ouvre les yeux. « Qui es-tu ? » demande le chat. Sam ouvre la bouche. Son chat parle ! « Je suis une étoile et je cherche ma mère. Elle est grande et ronde. Elle est dans le ciel. » Sam montre la lune. « C’est elle ? »",
         "glosses": [
-          "the", "cat", "opens", "its", "eyes", "who", "are you", "asks",
-          "the", "cat", "Sam", "opens", "his", "mouth", "his", "cat",
+          "the", "cat", "ouvre les yeux · opens its eyes", "ouvre les yeux · opens its eyes", "ouvre les yeux · opens its eyes", "who", "are you", "asks",
+          "the", "cat", "Sam", "ouvre la bouche · opens his mouth", "ouvre la bouche · opens his mouth", "ouvre la bouche · opens his mouth", "his", "cat",
           "talks", "I", "am", "a", "star", "and", "I", "am looking for",
           "my", "mother", "she", "is", "big", "and", "round", "she",
           "is", "in", "the", "sky", "Sam", "points to", "the", "moon",
@@ -289,8 +289,8 @@
         "text": "Le chat revient dans la chambre. « Tu parles tous les soirs ? » demande Sam. Le chat ferme les yeux. « Non, seulement avec les étoiles. »",
         "glosses": [
           "the", "cat", "comes back", "into", "the", "bedroom", "you", "talk",
-          "tous les soirs · every evening", "tous les soirs · every evening", "tous les soirs · every evening", "asks", "Sam", "the", "cat", "closes",
-          "its", "eyes", "no", "only", "with", "the", "stars"
+          "tous les soirs · every evening", "tous les soirs · every evening", "tous les soirs · every evening", "asks", "Sam", "the", "cat", "ferme les yeux · closes its eyes",
+          "ferme les yeux · closes its eyes", "ferme les yeux · closes its eyes", "no", "only", "with", "the", "stars"
         ]
       }
     ]
@@ -502,7 +502,7 @@
         "glosses": [
           "at", "eight", "o’clock", "Lina", "goes down", "into", "the", "courtyard",
           "she", "hears", "a", "guitar", "but", "she", "ne … personne · no one", "sees",
-          "ne … personne · no one", "she", "raises", "her", "head", "all", "the", "windows",
+          "ne … personne · no one", "she", "lève la tête · raises her head", "lève la tête · raises her head", "lève la tête · raises her head", "all", "the", "windows",
           "are", "closed", "so", "she", "turns over", "the", "card", "on the",
           "back", "she", "sees", "a", "drawing", "of the", "roof", "with",
           "three", "chairs", "and", "a", "guitar"
@@ -632,7 +632,7 @@
         "text": "Depuis trois ans, une habituée du café de Rose vient s’installer près de la fenêtre pour écrire. Elle arrive à neuf heures, commande un thé et reste jusqu’à midi. Personne ne lui demande jamais de changer de place.",
         "glosses": [
           "for", "three", "years", "a", "regular customer", "of the", "café", "of",
-          "Rose", "comes", "to settle in", "près de · near", "près de · near", "the", "window", "to",
+          "Rose (a name)", "comes", "to settle in", "près de · near", "près de · near", "the", "window", "to",
           "write", "she", "arrives", "at", "nine", "o’clock", "orders", "a",
           "tea", "and", "stays", "until", "noon", "personne ne · no one", "personne ne · no one", "her",
           "asks", "ever", "to", "changer de place · to change seats", "changer de place · to change seats", "changer de place · to change seats"
@@ -647,7 +647,7 @@
           "all", "the", "sockets", "are", "in use", "he", "se dirige · heads", "se dirige · heads",
           "towards", "the", "exit", "wait", "I", "can", "you", "lend",
           "my", "seat", "says", "the", "customer", "thanks", "but", "I",
-          "have to", "have", "an", "interview", "en ligne · online", "en ligne · online", "je risque de · I might", "je risque de · I might",
+          "have to", "passer un entretien · have an interview", "passer un entretien · have an interview", "passer un entretien · have an interview", "en ligne · online", "en ligne · online", "je risque de · I might", "je risque de · I might",
           "je risque de · I might", "you", "disturb"
         ]
       },
@@ -657,7 +657,7 @@
           "she", "closes", "her", "notebook", "in", "that", "case", "I",
           "am going to", "me promener · take a walk", "me promener · take a walk", "a", "little", "on", "her", "return",
           "she", "finds", "two", "cups", "and", "a", "piece", "of",
-          "cardboard", "folded", "in", "half", "on", "one", "side", "the",
+          "cardboard", "folded", "en deux · in half", "en deux · in half", "on", "one", "side", "the",
           "young", "man", "a écrit · wrote", "a écrit · wrote", "have a seat", "on", "the other", "one",
           "reads", "one", "moment", "I", "am working"
         ]
@@ -665,7 +665,7 @@
       {
         "text": "Rose adopte aussitôt cette idée pour toutes les tables. Le lendemain, l’étudiant revient sans ordinateur. Cette fois, il vient simplement prendre le thé.",
         "glosses": [
-          "Rose", "adopts", "immediately", "this", "idea", "for", "all", "the",
+          "Rose (a name)", "adopts", "immediately", "this", "idea", "for", "all", "the",
           "tables", "the", "next day", "the student", "returns", "without", "a computer", "this",
           "time", "he", "comes", "simply", "to have", "the", "tea"
         ]
@@ -710,7 +710,7 @@
           "of a", "dancer", "the", "door", "was", "locked", "à clé · with a key", "à clé · with a key",
           "and", "the", "windows", "are", "still", "stuck", "on", "the",
           "wall", "in", "the", "place", "of the", "portrait", "of", "the",
-          "dancer", "there", "remains", "a", "large", "rectangle", "light"
+          "dancer", "il reste · there remains", "il reste · there remains", "a", "large", "rectangle", "light"
         ]
       },
       {
@@ -730,7 +730,7 @@
           "an", "exhibition", "but", "look at", "the", "foot", "of", "the",
           "statue", "in", "your", "photo", "Nora", "enlarges", "the image", "at the",
           "tip", "of the", "foot", "right", "a", "drop", "shines", "she",
-          "raises", "her", "eyes", "the", "roof", "lets", "through", "the",
+          "lève les yeux · looks up", "lève les yeux · looks up", "lève les yeux · looks up", "the", "roof", "laisse passer · lets through", "laisse passer · lets through", "the",
           "rain"
         ]
       },
@@ -857,8 +857,8 @@
         "glosses": [
           "while", "crossing", "the", "footbridge", "over the", "canal", "Lina", "catches sight of",
           "a", "reflection", "in", "the water", "a", "girl", "who", "her",
-          "looks like", "wears", "her", "coat", "yellow", "Lina", "raises", "her",
-          "hand", "in", "the water", "the", "girl", "keeps", "her", "arms",
+          "looks like", "wears", "her", "coat", "yellow", "Lina", "lève la main · raises her hand", "lève la main · raises her hand",
+          "lève la main · raises her hand", "in", "the water", "the", "girl", "garde les bras · keeps her arms", "garde les bras · keeps her arms", "garde les bras · keeps her arms",
           "le long du · along the", "le long du · along the", "le long du · along the", "body", "then", "she", "takes out", "a",
           "notebook", "red", "from", "her", "pocket"
         ]
@@ -869,8 +869,8 @@
           "Lina", "checks", "her", "own", "pockets", "they", "are", "empty",
           "under", "her", "feet", "the", "girl", "draws", "quelque chose · something", "quelque chose · something",
           "on", "a", "page", "she", "turns", "the", "notebook", "towards",
-          "Lina", "on", "the", "drawing", "the", "two", "girls", "each other",
-          "give", "their", "hand", "one", "would say", "a", "passage", "between",
+          "Lina", "on", "the", "drawing", "the", "two", "girls", "se donnent la main · hold hands",
+          "se donnent la main · hold hands", "se donnent la main · hold hands", "se donnent la main · hold hands", "one", "would say", "a", "passage", "between",
           "the", "two", "worlds", "in order to", "it", "cross", "il suffit peut-être de · perhaps all it takes is", "il suffit peut-être de · perhaps all it takes is",
           "il suffit peut-être de · perhaps all it takes is", "il suffit peut-être de · perhaps all it takes is", "take", "a", "step"
         ]
@@ -878,9 +878,9 @@
       {
         "text": "Lina avance le pied droit. Aussitôt, son double secoue la tête et montre le sol. Lina baisse les yeux. Devant elle, une planche est cassée. Elle recule et appelle les secours pour signaler le danger.",
         "glosses": [
-          "Lina", "moves forward", "her", "foot", "right", "immediately", "her", "double",
-          "shakes", "her", "head", "and", "points to", "the", "ground", "Lina",
-          "lowers", "her", "eyes", "in front of", "her", "a", "board", "is",
+          "Lina", "avance le pied droit · moves her right foot forward", "avance le pied droit · moves her right foot forward", "avance le pied droit · moves her right foot forward", "avance le pied droit · moves her right foot forward", "immediately", "her", "double",
+          "secoue la tête · shakes her head", "secoue la tête · shakes her head", "secoue la tête · shakes her head", "and", "points to", "the", "ground", "Lina",
+          "baisse les yeux · looks down", "baisse les yeux · looks down", "baisse les yeux · looks down", "in front of", "her", "a", "board", "is",
           "broken", "she", "steps back", "and", "calls", "the", "emergency services", "to",
           "report", "the", "danger"
         ]
@@ -928,7 +928,7 @@
         "text": "Depuis que Jeanne avait pris l’habitude de régler deux cafés au lieu d’un, Rose ne savait plus quelle attitude adopter. La cliente précisait à demi-mot que le second était destiné à la première personne qui pousserait la porte le lendemain.",
         "glosses": [
           "since", "that", "Jeanne", "had", "taken up", "the habit", "of", "paying for",
-          "two", "coffees", "au lieu d’un · instead of one", "au lieu d’un · instead of one", "au lieu d’un · instead of one", "Rose", "ne … plus · no longer", "knew",
+          "two", "coffees", "au lieu d’un · instead of one", "au lieu d’un · instead of one", "au lieu d’un · instead of one", "Rose (a name)", "ne … plus · no longer", "knew",
           "ne … plus · no longer", "which", "attitude", "to adopt", "the", "customer", "hinted", "à demi-mot · indirectly",
           "à demi-mot · indirectly", "that", "the", "second", "was", "intended", "for", "the",
           "first", "person", "who", "would push open", "the", "door", "the", "following day"
@@ -938,7 +938,7 @@
         "text": "Or, à six heures, c’était invariablement la boulangère qui entrait, les bras chargés de pain. Après une semaine de cafés offerts, celle-ci avait fini par se vexer. « On me croit incapable de payer ma consommation ? »",
         "glosses": [
           "yet", "at", "six", "o’clock", "it was", "invariably", "the", "baker",
-          "who", "came in", "her", "arms", "loaded", "with", "bread", "after",
+          "who", "came in", "les bras chargés de · her arms full of", "les bras chargés de · her arms full of", "les bras chargés de · her arms full of", "les bras chargés de · her arms full of", "bread", "after",
           "a", "week", "of", "coffees", "given free", "she", "had", "ended up",
           "by", "se vexer · taking offence", "se vexer · taking offence", "people", "me", "think", "unable", "to",
           "pay for", "my", "drink"
@@ -947,7 +947,7 @@
       {
         "text": "Pour dissiper le malentendu, Rose se résolut à rompre le silence. Jeanne, surprise, lui raconta que, trente ans plus tôt, elle attendait chaque matin le premier bus devant ce café. Par grand froid, la patronne la laissait se réchauffer à l’intérieur sans rien commander.",
         "glosses": [
-          "to", "clear up", "the", "misunderstanding", "Rose", "se résolut à · decided to", "se résolut à · decided to", "se résolut à · decided to",
+          "to", "clear up", "the", "misunderstanding", "Rose (a name)", "se résolut à · decided to", "se résolut à · decided to", "se résolut à · decided to",
           "break", "the", "silence", "Jeanne", "surprised", "her", "told", "that",
           "thirty", "years", "plus tôt · earlier", "plus tôt · earlier", "she", "used to wait for", "each", "morning",
           "the", "first", "bus", "outside", "this", "café", "in", "extreme",
@@ -1086,9 +1086,9 @@
       {
         "text": "« Vous allez donc reporter la séance ? » Elle haussa les épaules. « Pourquoi faudrait-il que je renonce à faire des brioches dès qu’un appareil me lâche ? » Sam dut se résoudre à s’en remettre à son savoir-faire.",
         "glosses": [
-          "you", "are going to", "then", "postpone", "the", "session", "she", "shrugged",
-          "her", "shoulders", "why", "would it be necessary", "that", "I", "give up", "on",
-          "making", "some", "brioche loaves", "as soon", "as a", "device", "me", "lets down",
+          "you", "are going to", "then", "postpone", "the", "session", "she", "haussa les épaules · shrugged her shoulders",
+          "haussa les épaules · shrugged her shoulders", "haussa les épaules · shrugged her shoulders", "why", "would it be necessary", "that", "I", "give up", "on",
+          "making", "some", "brioche loaves", "dès qu’un appareil me lâche · as soon as an appliance lets me down", "dès qu’un appareil me lâche · as soon as an appliance lets me down", "dès qu’un appareil me lâche · as soon as an appliance lets me down", "dès qu’un appareil me lâche · as soon as an appliance lets me down", "dès qu’un appareil me lâche · as soon as an appliance lets me down",
           "Sam", "had to", "se résoudre à · resign himself to", "se résoudre à · resign himself to", "se résoudre à · resign himself to", "s’en remettre à · rely on", "s’en remettre à · rely on", "s’en remettre à · rely on",
           "her", "expertise"
         ]
@@ -1097,7 +1097,7 @@
         "text": "Pendant que la pâte tournait dans le bol, la pâtissière lui demanda de fermer les yeux. Le bruit sourd du mélange se transforma progressivement en petits claquements réguliers. « Vous entendez ? Elle se détache des parois. Maintenant, touchez la pâte. Elle doit rester souple sans coller aux doigts. »",
         "glosses": [
           "pendant que · while", "pendant que · while", "the", "dough", "was turning", "in", "the", "bowl",
-          "the", "pastry chef", "him", "asked", "to", "close", "his", "eyes",
+          "the", "pastry chef", "him", "asked", "to", "fermer les yeux · close his eyes", "fermer les yeux · close his eyes", "fermer les yeux · close his eyes",
           "the", "sound", "dull", "of the", "mixture", "se transforma · changed", "se transforma · changed", "gradually",
           "into", "little", "slapping sounds", "regular", "you", "hear", "it", "se détache · comes away",
           "se détache · comes away", "from the", "sides", "now", "touch", "the", "dough", "it",
@@ -1111,7 +1111,7 @@
           "seconds", "when", "personne ne · no one", "personne ne · no one", "was speaking", "he", "chose", "in the end",
           "to", "them", "put", "at the", "beginning", "of", "his", "programme",
           "for", "one", "time", "his", "listeners", "could", "hear", "the",
-          "answer", "before", "even", "he", "asked", "the", "question"
+          "answer", "before", "even", "he", "pose la question · asks the question", "pose la question · asks the question", "pose la question · asks the question"
         ]
       }
     ]
@@ -1404,8 +1404,8 @@
       {
         "text": "Nora lui rend la feuille. La musicienne ferme les yeux et commence à jouer une mélodie qui ressemble au bruit de la mer. À minuit, la cigogne frappe à sa fenêtre. « Merci pour ton aide. Avec tous ces rêves à livrer, je perds parfois une adresse. »",
         "glosses": [
-          "Nora", "her", "gives back", "the", "sheet", "the", "musician", "closes",
-          "her", "eyes", "and", "starts", "to", "play", "a", "melody",
+          "Nora", "her", "gives back", "the", "sheet", "the", "musician", "ferme les yeux · closes her eyes",
+          "ferme les yeux · closes her eyes", "ferme les yeux · closes her eyes", "and", "starts", "to", "play", "a", "melody",
           "that", "sounds like", "the", "sound", "of", "the", "sea", "at",
           "midnight", "the", "stork", "knocks", "on", "her", "window", "thank you",
           "for", "your", "help", "with", "all", "these", "dreams", "to",
@@ -1453,14 +1453,14 @@
           "holidays", "in", "a", "village", "known", "for", "its", "gardens",
           "tous les matins · every morning", "tous les matins · every morning", "tous les matins · every morning", "he", "helps", "his", "aunt", "to",
           "open", "the", "gates", "of the", "castle", "one", "day", "he",
-          "notices", "that", "several", "stems", "have", "been", "cut", "during",
+          "notices", "that", "several", "stems", "ont été coupées · have been cut", "ont été coupées · have been cut", "ont été coupées · have been cut", "during",
           "the", "night"
         ]
       },
       {
         "text": "Les portes sont restées fermées. Pourtant, des roses jaunes reposent sur le chemin. Si quelqu’un voulait un bouquet, pourquoi laisser les fleurs et emporter les tiges ? Sam suit les traces de terre jusqu’à la vieille serre.",
         "glosses": [
-          "the", "doors", "have", "remained", "closed", "yet", "some", "roses",
+          "the", "doors", "sont restées · have stayed", "sont restées · have stayed", "closed", "yet", "some", "roses",
           "yellow", "lie", "on", "the", "path", "if", "someone", "wanted",
           "a", "bouquet", "why", "leave", "the", "flowers", "and", "take away",
           "the", "stems", "Sam", "follows", "the", "traces", "of", "soil",
