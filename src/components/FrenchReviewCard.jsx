@@ -62,9 +62,11 @@ export default function FrenchReviewCard({ word, flipped, onFlip, reducedMotion,
                             <p className="text-lg text-cyan-100 mt-1">{word.english}</p>
                             {word.ipa && <p className="text-indigo-200">/{word.ipa}/</p>}
                             <NounNote word={word} />
-                            {word.chapterId && typeof word.studyContext === 'string' && (
+                            {(word.chapterId || word.voiceExample) && typeof word.studyContext === 'string' && (
                                 <details className="pointer-events-auto text-sm text-slate-200 mt-3">
-                                    <summary className="cursor-pointer font-bold py-2">See it in the story</summary>
+                                    <summary className="cursor-pointer font-bold py-2">
+                                        {word.voiceExample ? 'See a suggested example' : 'See it in the story'}
+                                    </summary>
                                     <p lang="fr" className="text-left leading-relaxed"><Words>{word.studyContext}</Words></p>
                                 </details>
                             )}

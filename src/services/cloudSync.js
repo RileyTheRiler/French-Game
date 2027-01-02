@@ -46,6 +46,12 @@ export const mergeProgress = (localProgress, remoteProgress) => {
     return {
         ...winner,
         inventory: mergedInventory,
+        ...(winner?.voiceObjectives || other?.voiceObjectives ? {
+            voiceObjectives: { ...other?.voiceObjectives, ...winner?.voiceObjectives }
+        } : {}),
+        ...(winner?.libraryChapters || other?.libraryChapters ? {
+            libraryChapters: { ...other?.libraryChapters, ...winner?.libraryChapters }
+        } : {}),
         streak: streakSafe,
         updatedAt: Math.max(localUpdated, remoteUpdated)
     };

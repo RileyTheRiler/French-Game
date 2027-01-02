@@ -1,3 +1,4 @@
+import { creditCoins, completeVoiceScene } from '../utils/shopRewards';
 import { calculateConceptNextReview, getWeakConcepts } from '../utils/srs';
 import { fillMissing, legacySlot, restoreProgress } from '../utils/legacyStorage';
 import { useLegacyState } from '../hooks/useLegacyState';
@@ -91,6 +92,7 @@ export const ProgressProvider = ({ children }) => {
         branchingStoriesProgress: {},
         readingRoomProgress: {},
         libraryChapters: {},
+        voiceObjectives: {},
         shadowingProgress: {},
         cultureArticlesRead: [],
         userLessonsCreated: 0,
@@ -313,34 +315,14 @@ export const ProgressProvider = ({ children }) => {
         return () => clearTimeout(timer);
     }, [stats.xp, stats.wordsLearned, stats.storiesCompleted, stats.conversationsCompleted, stats.streak, checkAchievements]);
 
-    const addCoins = useCallback((amount) => {
-        const today = new Date().toDateString();
-        setStats(prev => {
-            const currentDaily = prev.dailyStats?.[today] || {};
-            const coinsAlreadyEarned = currentDaily.coinsEarned || 0;
+    const addCoins = useCallback(amount => {
+        const now = Date.now();
+        setStats(prev => creditCoins(prev, amount, now));
+    }, []);
 
-            // Soft Cap Logic
-            let multiplier = 1.0;
-            if (coinsAlreadyEarned >= 250) {
-                multiplier = 0.1;
-            } else if (coinsAlreadyEarned >= 100) {
-                multiplier = 0.5;
-            }
-            const effectiveAmount = Math.ceil(amount * multiplier);
-
-            return {
-                ...prev,
-                coins: (prev.coins || 0) + effectiveAmount,
-                dailyStats: {
-                    ...prev.dailyStats,
-                    [today]: {
-                        ...currentDaily,
-                        coinsEarned: coinsAlreadyEarned + effectiveAmount
-                    }
-                },
-                updatedAt: Date.now()
-            };
-        });
+    const finishVoiceScene = useCallback(sceneId => {
+        const now = Date.now();
+        setStats(prev => completeVoiceScene(prev, sceneId, now));
     }, []);
 
     const spendCoins = useCallback((amount) => {
@@ -891,7 +873,7 @@ export const ProgressProvider = ({ children }) => {
         weeklyGoal: stats.weeklyGoal || { sessionsPerWeek: 3, sessionsThisWeek: [] },
         updateWeeklyGoal, recordWeeklySession, isWeeklyGoalMet, focusModeStats: stats.focusModeStats || {},
         recordFocusModeCompletion, conceptMastery: stats.conceptMastery || {}, logConceptAttempt,
-        getWeakConceptsList, updateStats, finishChapter, branchingStoriesProgress: stats.branchingStoriesProgress || {},
+        getWeakConceptsList, updateStats, finishChapter, finishVoiceScene, branchingStoriesProgress: stats.branchingStoriesProgress || {},
         readingRoomProgress: stats.readingRoomProgress || {}, shadowingProgress: stats.shadowingProgress || {},
         cultureArticlesRead: stats.cultureArticlesRead || [], userLessonsCreated: stats.userLessonsCreated || 0,
         regionProgress: stats.regionProgress || {}, mediaProgress: stats.mediaProgress || {},
@@ -908,7 +890,7 @@ export const ProgressProvider = ({ children }) => {
         recordCategoryPerformance, logWordAttempt, updateUserGoals, updateDifficultySettings,
         updateDailyXPGoalFn, trackConversationSession, setLearningProfile, setGlobalDifficulty,
         updateWeeklyGoal, recordWeeklySession, isWeeklyGoalMet, recordFocusModeCompletion,
-        logConceptAttempt, getWeakConceptsList, updateStats, finishChapter, updateRegionProgress,
+        logConceptAttempt, getWeakConceptsList, updateStats, finishChapter, finishVoiceScene, updateRegionProgress,
         updateMediaProgress, updateSurvivalBest, updateCognitiveState, logDreamGoal,
         updateMemoryPalaceRoom, getWeeklySummary, markWeeklyRecapSeen, markWordStrength,
         addToReviewQueue, removeFromReviewQueue

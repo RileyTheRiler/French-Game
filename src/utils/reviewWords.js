@@ -52,5 +52,6 @@ export function addReviewWord(vocabulary, entry, now, id) {
     // Keep an authored language example separate from the learner's answer.
     if (entry.context) next.studyContext = entry.context.slice(0, 500);
     if (entry.chapterId) next.chapterId = entry.chapterId;
+    if (entry.voiceExample) next.voiceExample = true;
     return existing ? vocabulary.map(word => word === existing ? next : word) : [...vocabulary, next];
 }
