@@ -5,8 +5,10 @@
 - [x] P0 · Offer two optional choices on first French use, allow edits from Settings, and preserve progress, older backups and manual pace preferences.
 - [x] P0 · Offer starter vocabulary for every choice without scheduling or grading words the learner has only seen.
 - [x] P0 · Add a bookshop in Le Quartier with curated chapters, contextual word help, scheduled reviews and a discussion route. Preserve the existing reading room.
-- [ ] P0 · Connect the Paris bakery, regional food and chapter discussions to voluntary voice practice with a device and text alternative.
-- [ ] P0 · Protect live access on the server. Test a disabled deployment and simulated voice sessions without a paid request.
+- [x] P0 · Connect the Paris bakery, regional food and chapter discussions to voluntary voice practice with a device and text alternative.
+- [x] P0 · Protect live access on the server and test disabled and simulated sessions without a paid request.
+- [ ] P0 · Confirm the deployed function never falls through to the app shell and check the new routes in the public build.
+- [ ] P1 · If a live trial is approved, verify the provider’s speech quality and interruptions, consent requirements, cost controls and server hangup on physical devices before granting access.
 - [ ] P1 · Ask French readers to review text difficulty and glosses and compare delayed retrieval after different reading and discussion sequences.
 
 ## Three short games · 29 December

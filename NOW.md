@@ -12,7 +12,13 @@ Choose French or Spanish at the top of the game. **First time here?** Point to a
 
 On the French home screen, choose the reading description that fits today. Select one or more favorite genres or leave all four open for a mix. Try the suggested words aloud. Change your choices with **Edit library** or **French collection → Settings → Edit French library**. You can also skip this step and keep playing. The reading choice affects recommendations and the suggested conversation pace. Your placement, character, practice history and Spanish profile stay independent.
 
-Open **La Librairie** from home or Le Quartier. Match the first 16 Paris chapters to your choices or try a regional story after unlocking its destination. Tap a word to hear it and inspect the letters. **Add to SRS** makes it due. **Review words** opens French flashcards, where revealing the answer also makes the original passage available. At the end of a story, answer a question and try **Discuss This Chapter**. Type your own reply or use optional dictation. Compare your reply with one possible answer and then take a second turn.
+Open [La Librairie](https://french-game-beryl.vercel.app/librairie) from home or Le Quartier. Match the first 16 Paris chapters to your choices or try a regional story after unlocking its destination. Tap a word to hear it and inspect the letters. **Add to SRS** makes it due. **Review words** opens French flashcards, where revealing the answer also makes the original passage available. At the end of a story, answer a question and try **Discuss This Chapter**. Type your own reply or use optional dictation. Compare your reply with one possible answer and then take a second turn.
+
+## Try a French conversation
+
+Visit the [Paris bakery counter](https://french-game-beryl.vercel.app/game/voice-call?scene=bakery) through Marie’s shop in Le Quartier. Choose a loaf or croissant. Tap its French name for sounds, add it to review, then order in your own words. You can listen to Luc, slow the recording, type or choose a reply. Optional dictation may send speech to your browser’s voice service.
+
+Guided activities are available to everyone. **Live voice** requires an invitation and an operator-enabled service. It is off by default. When enabled, you can practise a chapter, any of the eight phone dialogues or one of the six regional markets under **Cuisine**. Set **Think time**, point to a word and ask “How do you say this?” Ask for one sound to practise, then try the phrase again. End the call before leaving your device. Read [how live voice handles data and costs](docs/LIVE_VOICE.md).
 
 ## Three games to take with you
 

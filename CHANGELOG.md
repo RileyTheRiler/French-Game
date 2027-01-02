@@ -541,3 +541,9 @@ Select **x** in French *six* or *dix* to hear the number alone, in a clock time 
 - Tap words for English help, spelling, IPA and audio. Save a term or an entire expression for review. Flashcards now rank due cards before choosing a short session, and a revealed answer can display the original passage.
 - Try one comprehension question and two guided discussion prompts. An editable reply and optional dictation support practice without an account or paid voice service.
 - Added 739 locally synthesized French clips, kept earlier packs intact and checked the sound guide for all 1,239 forms in the stories, prompts and models.
+
+## 2 January 2027 · French voice practice
+
+- Added an illustrated bakery counter, one-touch word review and a route from the original bakery chat. All eight phone conversations still work with typed replies. Chapter discussions and regional menus now offer the same optional live controls.
+- Added live captions, interruption, mute, adjustable pause length and a silent pointer for pastries, chapter words, dishes and ingredients. The optional model can suggest vocabulary for spaced review and award a limited shop bonus for each new objective.
+- Added a disabled-by-default Vercel function that validates invitations, reserves call time, exchanges a short-lived secret for a WebRTC answer and requests a hangup independently. See [live voice setup](docs/LIVE_VOICE.md).
