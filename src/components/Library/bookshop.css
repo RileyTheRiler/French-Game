@@ -92,6 +92,10 @@
 .book-section { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.3rem }
 .book-lines.ll-passage { margin: 0; padding: 0; min-width: 0; font: 480 clamp(1.3rem, 2.1vw, 1.53rem)/1.62 'Crimson Pro', Georgia, serif; text-align: left; color: #172f2e }
 .book-story .sound-word { scroll-margin-block: 7rem; max-width: 100%; overflow-wrap: anywhere }
+/* A long word can fill the line at high zoom. Leave room inside the same
+   box for the French spacing, punctuation and closing guillemet. */
+.book-story .sound-ending { display: inline-flex; align-items: last baseline; white-space: pre; max-width: 100%; vertical-align: baseline }
+.book-story .sound-ending button.sound-word { min-width: 0 }
 .book-story button.sound-word:is(:hover,:focus-visible) { color: #873418; background: #ffe5c7; text-decoration: underline }
 .book-hear {
     border-radius: 50%;

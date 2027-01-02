@@ -2,9 +2,9 @@
 .guided-exchange :is(h2,h3) { scroll-margin-block: 6rem }
 .guided-exchange h3 { font-size: 1.12rem; font-weight: 800 }
 .guided-exchange .book-note { font-size: .94rem }
-.guided-spoken { display: flex; gap: .75rem; align-items: flex-start; margin-block: 1rem }
-.guided-spoken p { min-width: 0; font: 520 1.4rem/1.53 'Crimson Pro', Georgia, serif }
-.guided-spoken small { font-size: .9rem }
+.guided-spoken { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-start; margin-block: 1rem }
+.guided-spoken p { flex: 1 1 10rem; min-width: 0; font: 520 1.4rem/1.53 'Crimson Pro', Georgia, serif }
+.guided-spoken small { flex-basis: 100%; font-size: .9rem }
 .guided-write { display: block; font-weight: 750; margin-block: 1rem }
 .guided-write textarea {
     display: block;
