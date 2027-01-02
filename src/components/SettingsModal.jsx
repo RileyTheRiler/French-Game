@@ -1,6 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Volume2, VolumeX, AlertTriangle, RotateCcw, X, Check, CloudUpload, CloudDownload, UserRound, Zap, Brain, Target } from 'lucide-react';
+import LibraryOnboarding from './Onboarding/LibraryOnboarding';
+import ThinkTime from './Onboarding/ThinkTime';
+import { useLibrary } from '../context/LibraryPreferencesContext';
+import { defaultLibrary, readingProfile } from '../data/libraryPreferences';
 import DifficultyDial from './ui/DifficultyDial';
 import { useProgress } from '../context/ProgressContext';
 import { useVocabulary } from '../context/VocabularyContext';
@@ -48,27 +52,31 @@ const SettingsModal = ({ onClose }) => {
     const dialogRef = useRef(null);
     const closeButtonRef = useRef(null);
 
+    const { libraryPreferences, updateLibrary, temporary } = useLibrary();
+    const [editingLibrary, setEditingLibrary] = React.useState(false);
+    const libraryButton = useRef(null);
+    const returnToButton = useRef(false);
+
     useEffect(() => {
-        if (closeButtonRef.current) {
-            closeButtonRef.current.focus();
-        }
+        const dialog = dialogRef.current;
+        const previous = document.activeElement;
+        dialog.showModal();
+        closeButtonRef.current.focus();
+        return () => {
+            dialog.close();
+            previous?.focus?.({ preventScroll: true });
+        };
     }, []);
 
     useEffect(() => {
-        const handleKeyDown = (event) => {
-            if (event.key === 'Escape') {
-                event.preventDefault();
-                onClose();
-            }
-        };
-
-        document.addEventListener('keydown', handleKeyDown);
-        return () => document.removeEventListener('keydown', handleKeyDown);
-    }, [onClose]);
+        if (editingLibrary) returnToButton.current = true;
+        else if (returnToButton.current) libraryButton.current?.focus();
+    }, [editingLibrary]);
 
     const handleReset = () => {
         resetProgress();
         resetVocabulary();
+        updateLibrary(defaultLibrary);
         onClose();
 
     };
@@ -100,25 +108,24 @@ const SettingsModal = ({ onClose }) => {
     };
 
     return (
-        <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
-            onClick={onClose}
-            role="presentation"
-        >
+        <dialog ref={dialogRef}
+            className={`lib-settings ${editingLibrary ? 'lib-editing' : ''}`}
+            aria-label={editingLibrary ? 'Edit French library' : undefined}
+            aria-labelledby={editingLibrary ? undefined : 'settings-heading'}
+            aria-describedby={editingLibrary ? undefined : 'settings-description'}
+            onCancel={event => {
+                event.preventDefault();
+                if (editingLibrary) setEditingLibrary(false);
+                else onClose();
+            }}
+            onClick={event => {
+                if (event.target === dialogRef.current) onClose();
+            }}>
+            {editingLibrary ? <LibraryOnboarding editing onDone={() => setEditingLibrary(false)}/> :
             <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.9, opacity: 0 }}
-                className="bg-slate-900 border border-white/10 p-8 rounded-3xl max-w-md w-full shadow-2xl relative"
-                onClick={e => e.stopPropagation()}
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="settings-heading"
-                aria-describedby="settings-description"
-                ref={dialogRef}
+                initial={reducedMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="bg-slate-900 border border-white/10 p-4 sm:p-8 rounded-3xl w-full shadow-2xl relative"
             >
                 <div className="flex justify-between items-center mb-8">
                     <h2 id="settings-heading" className="text-3xl font-bold title-gradient">Settings</h2>
@@ -137,6 +144,17 @@ const SettingsModal = ({ onClose }) => {
                 </p>
 
                 <div className="space-y-6">
+                    <section className="glass-panel p-4" aria-label="French library settings">
+                        <h3 className="text-xl font-bold mb-1">French library</h3>
+                        <p className="text-sm text-slate-300">{libraryPreferences.onboardingComplete
+                            ? readingProfile(libraryPreferences).label : 'Choose your reading comfort and favorite genres.'}</p>
+                        <button className="py-3 px-4 mt-3 bg-emerald-100 text-emerald-950 rounded-xl font-bold"
+                            type="button" ref={libraryButton} onClick={() => setEditingLibrary(true)}>
+                            Edit French library
+                        </button>
+                        <ThinkTime/>
+                        {temporary && <p role="status">Reading preferences are temporary on this device.</p>}
+                    </section>
                     {/* Learner Focus - New Section */}
                     <div className="glass-panel p-4 border border-indigo-500/20 bg-indigo-500/5 mb-6">
                         <div className="flex items-start gap-3 mb-4">
@@ -347,13 +365,13 @@ const SettingsModal = ({ onClose }) => {
                             </div>
                             <div>
                                 <h3 className="font-bold">French collection backup</h3>
-                                <p className="text-xs text-slate-400">Includes collection progress, vocabulary and study decks. For your world and missions, use Progress in LingoLift.</p>
+                                <p className="text-xs text-slate-400">Includes collection progress, vocabulary, study decks and French reading preferences. For your world and missions, use Progress in LingoLift.</p>
                             </div>
                         </div>
                         <div className="flex flex-col gap-2">
                             <button
                                 onClick={exportData}
-                                className="w-full py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm transition flex items-center justify-center gap-2"
+                                className="w-full py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm transition flex items-center justify-center gap-2"
                             >
                                 <CloudDownload size={16} />
                                 Export data
@@ -363,8 +381,8 @@ const SettingsModal = ({ onClose }) => {
                                 Import from file
                                 <input type="file" className="sr-only" accept="application/json" onChange={handleImport} />
                             </label>
-                            {importError && <p className="text-xs text-red-400">{importError}</p>}
-                            {status === 'imported' && <p className="text-xs text-emerald-300 flex items-center gap-1"><Check size={14} /> Imported successfully</p>}
+                            {importError && <p role="alert" className="text-xs text-red-300">{importError}</p>}
+                            {status === 'imported' && <p role="status" className="text-xs text-emerald-300 flex items-center gap-1"><Check size={14} /> Imported successfully</p>}
                         </div>
                     </div>
 
@@ -574,8 +592,8 @@ const SettingsModal = ({ onClose }) => {
                 <div className="mt-8 text-center">
                     <p className="text-xs text-slate-600">LingoLift v1.0.0</p>
                 </div>
-            </motion.div>
-        </motion.div>
+            </motion.div>}
+        </dialog>
     );
 };
 

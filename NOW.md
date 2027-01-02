@@ -1,4 +1,4 @@
-# LingoLift · 29 December 2026
+# LingoLift · 2 January 2027
 
 [Play](https://french-game-beryl.vercel.app) · [Explore the map](https://french-game-beryl.vercel.app/map) · [Check your level](https://french-game-beryl.vercel.app/check-in) · [Talk at the bakery](https://french-game-beryl.vercel.app/meet/bakery) · [The Paper Bird](https://french-game-beryl.vercel.app/story/A1)
 
@@ -7,6 +7,10 @@ Choose French or Spanish at the top of the game. **First time here?** Point to a
 [First words](#first-words-and-growing-up) · [Play with a friend](#what-did-your-friend-understand) · [Sounds in a story](#sounds-in-a-story) · [Letters](#letters-that-change-sound) · [Town](#a-day-in-town) · [French games](#french-games) · [Phone](#practice-on-a-phone) · [More ideas](#more-things-to-try)
 
 [Evidence](#why-these-activities) · [Progress](#reading-your-results) · [Release checks](#release-status) · [What to test next](#next) · [Continuing development](#continuing-development)
+
+## Choose your French stories
+
+On the French home screen, choose the reading description that fits today. Select one or more favorite genres or leave all four open for a mix. Try the suggested words aloud. Change your choices with **Edit library** or **French collection → Settings → Edit French library**. You can also skip this step and keep playing. The reading choice affects recommendations and the suggested conversation pace. Your placement, character, practice history and Spanish profile stay independent.
 
 ## Three games to take with you
 

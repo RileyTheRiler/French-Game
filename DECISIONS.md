@@ -729,3 +729,11 @@ Keep the observation sheet optional. A willing observer can note the first respo
 Each file allows its own embedded script by hash. In the [WebKit comparison](https://github.com/RileyTheRiler/French-Game/actions/runs/52634068053), reusing a page through `about:blank` and injecting the second document left the first script policy in effect. The worksheet script was blocked. A new tab, a worksheet opened first and a normal document navigation all worked. Keep the script restrictions and use independent tabs in the main test. Check startup errors and external requests on both pages, then switch back and verify the language and the instructions.
 
 The hosted [direct file check](https://github.com/RileyTheRiler/French-Game/blob/cef47e8/compatibility/portable-trail.spec.js) also opens the built HTML files by path in the runner’s clean checkout. It covers same-tab navigation as well as separate tabs. An actual phone’s file viewer can still behave differently.
+
+## 2 January 2027 · French reading preferences
+
+Keep a single French preference store above the bilingual and collection routes. The existing Sync provider consumes Vocabulary, so putting the state inside Sync alone would require a dependency cycle. Sync exposes the same data and includes it in the local profile copy and optional v1 backup field. Independent timestamps stop a later game score from overwriting a reading choice. A 600 ms write delay coalesces changes, with a final flush when the page is hidden. Reuse the collection save guard for unreadable or concurrently modified data. The existing “cloud” service stores a second local copy on this browser. It provides no server authentication.
+
+Ask for reading comfort and themes on the French home screen. Keep the playroom and existing routes accessible while the learner decides. Returning learners can opt in from home or Settings. The four choices guide text selection and initial speaking pace. They never assign a tested CEFR level, unlock an age, complete the collection’s earlier onboarding checklist, change XP or schedule unseen words. The pace mapping is an adjustable design assumption. An explicit think-time choice takes priority until the learner selects Auto.
+
+Use hand-authored sample words for all sixteen level and genre pairs. A recommendation is an invitation to explore. Selection alone provides no evidence of recall.

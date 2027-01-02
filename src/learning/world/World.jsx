@@ -8,6 +8,7 @@ import { stopExample } from '../courseAudio';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, ChevronDown, ChevronRight, Footprints, GalleryHorizontalEnd, MailOpen, LockKeyhole, Map, Milestone, Sparkles } from 'lucide-react';
 import { growth, stages } from '../model';
+import LibraryHome from '../../components/Onboarding/LibraryHome';
 import { useLearner } from '../useLearner';
 import { LensSwitch } from '../Elements';
 import { Character } from './Avatar';
@@ -116,7 +117,7 @@ function Trail({ stage, visit }) {
 }
 
 export default function World() {
-    const { language, profile, update } = useLearner();
+    const { lang, language, profile, update } = useLearner();
     const stage = profile.highest;
     const place = profile.position;
     const atHome = place === 0;
@@ -127,6 +128,7 @@ export default function World() {
         window.scrollTo(0, 0);
     }
     return <>
+        {lang === 'fr' && atHome && <LibraryHome/>}
         <div className="ll-heading ll-world-title">
             <div>
                 <div className="ll-kicker">

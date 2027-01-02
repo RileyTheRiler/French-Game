@@ -11,6 +11,7 @@ import { useProgress } from '../context/ProgressContext';
 import { useVocabulary } from '../context/VocabularyContext';
 import LeaderboardModal from './LeaderboardModal';
 import DictionaryModal from './DictionaryModal';
+import LibraryHome from './Onboarding/LibraryHome';
 import SettingsModal from './SettingsModal';
 import ShopModal from './ShopModal';
 import AchievementsModal from './AchievementsModal';
@@ -231,6 +232,7 @@ const MainMenu = () => {
         <div id="main-content" tabIndex={-1} className="min-h-screen relative px-[min(4vw,2rem)] py-4 md:py-8 max-w-7xl mx-auto">
 
             <div className="collection-start flex flex-col items-center">
+                <LibraryHome/>
                 {/* Header */}
                 <header className="mt-2 mb-5 text-center">
                     <h1 className="text-[min(13vw,4.5rem)] font-black mb-4 title-gradient drop-shadow-2xl tracking-tight">

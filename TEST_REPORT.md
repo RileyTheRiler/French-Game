@@ -1170,3 +1170,11 @@ Vercel reported preview 8936074480 and production 8936274367 complete for `08236
 The clean build of `c3017d9` passed lint, the local production walkthrough and all 68 Chromium phone cases. The standard upgrade check reported “Use two different application builds” when given `23e795a`. The application entry and service worker files were identical. A separate check kept the installed page and worker, switched the server to the new release, downloaded both files on request and verified both new bodies. Neither entered the installation cache. The two language profiles and plans survived, and both plans finished offline. Actual upgrades from `e0ea3ad` and `1e5cdcc` passed the standard check with no new speech packs requested.
 
 See the [main workflow](https://github.com/RileyTheRiler/French-Game/actions/workflows/ci.yml?query=branch%3Amain) for the public walkthrough and full browser suite on the revision with the corrected test.
+
+## 2 January 2027 · French library setup
+
+- Vitest passed 1,406 tests in 134 files. New tests cover the sixteen recommendation pairs, review timing, preference validation, merge precedence, independent think time, debounced changes, navigation flushes, malformed data and competing tabs.
+- Chromium passed 51 existing checks across the collection, World, reading, keyboard, touch and smoke suites. All five setup checks passed against the local production build. These checks cover keyboard and phone input, 320 px at 200% text size, scoped axe scans, language isolation, old and new backups and invalid imports.
+- One early simultaneous development run timed out on the route loading placeholder while the full unit suite and two other browser workers were running. Retested the same interaction on the build and in a separate run. No timeout or assertion was removed.
+- Inspected the two illustrated screens at 390 and 1,366 CSS pixels and the Settings editor at 360. Vite generated 454 precache entries. This is local browser evidence, with no learner outcome or physical device claim.
+- The separate development rerun passed all five setup checks. ESLint passed with zero warnings.

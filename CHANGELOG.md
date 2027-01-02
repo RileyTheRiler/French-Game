@@ -529,3 +529,8 @@ Select **x** in French *six* or *dix* to hear the number alone, in a clock time 
 
 - Clarified how to keep the optional worksheet in a separate tab while someone plays. The compatibility check now switches back to the game, checks the language and returns to the selected instructions.
 - Checked the actual files offline in three browser engines. Earlier downloads from `23e795a` have the same games, audio and worksheet. The files identify the revision they came from.
+
+## 2 January 2027 · Choose a French shelf
+
+- Added two illustrated reading and genre choices to French home and Settings. Existing learners can opt in. Spanish and both earlier placement workflows are unchanged.
+- Added 48 themed introductions, a manual think-time override, and optional reading choices in French collection backups. The Settings dialog now scrolls and returns focus to the control that opened it.
