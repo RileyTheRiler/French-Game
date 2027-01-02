@@ -1,8 +1,8 @@
 import Words from '../pronunciation/Words';
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import { MessageCircle, Send, User, Bot, Lightbulb, Award, Volume2 } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { MessageCircle, Send, User, Bot, Lightbulb, Award, Volume2, Headphones } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useProgress } from '../context/ProgressContext';
 import { GameLayout } from './layout/GameLayout';
 import { Card } from './ui/Card';
@@ -266,6 +266,11 @@ const ConversationSimulator = () => {
             }
         >
             <div className="flex flex-col max-w-3xl mx-auto">
+                <Link to={'/game/voice-call?scene=' + activeScenario.id}
+                    className="inline-flex min-h-11 items-center gap-2 text-teal-200 font-bold mb-2 self-start"
+                    data-lens-control="">
+                    <Headphones size={18} aria-hidden="true"/>Voice roleplay
+                </Link>
                 <Card
                     initial={false}
                     role="log"

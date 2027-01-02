@@ -6,6 +6,9 @@ import { Card } from '../ui/Card';
 import { Button } from '../ui/Button';
 import { Badge } from '../ui/Badge';
 import { stopExample } from '../../learning/courseAudio';
+import VoicePractice from '../VoiceCall/VoicePractice';
+import { usePointing } from '../VoiceCall/pointing';
+import { marketScene } from '../../data/voiceScenes';
 import FrenchAudioButton from '../FrenchAudioButton';
 import Words from '../../pronunciation/Words';
 import SoundManager from '../../utils/SoundManager';
@@ -16,9 +19,10 @@ const tabs = [
     { id: 'culture', label: 'Culture', icon: Lightbulb, field: 'culturalTips' }
 ];
 
-function Phrase({ text, meaning, main = false }) {
+function Phrase({ text, meaning, main = false, dish }) {
+    const { bindings, selected } = usePointing(text, dish);
     return (
-        <div className="flex gap-2 items-center justify-between">
+        <div className={'flex gap-2 items-center justify-between' + (selected ? ' voice-focus' : '')} {...bindings}>
             <div className="min-w-0">
                 <p className={main ? 'font-bold text-xl text-teal-200' : 'text-base text-white'}>
                     <Words>{text}</Words>
@@ -50,7 +54,7 @@ function Dish({ item }) {
             <Phrase main text={item.dish} meaning={item.description} />
             <div className="border-t border-slate-600 pt-2 mt-3 space-y-1">
                 {item.vocabulary.map(({ word, meaning }) => (
-                    <Phrase key={word} text={word} meaning={meaning} />
+                    <Phrase key={word} text={word} meaning={meaning} dish={item.dish} />
                 ))}
             </div>
         </>
@@ -97,6 +101,45 @@ export default function RegionExplorer({ region, onBack }) {
         SoundManager.playMatch();
     }
 
+    const grid = (
+        <div className="grid gap-3">
+            {region[active.field].map((item, index) => {
+                const id = active.id + '-' + index;
+                const done = reviewed.has(id);
+                return (
+                    <Card
+                        initial={false}
+                        key={id}
+                        className={`p-4 sm:p-5 ${done ? 'border-teal-400/50' : 'border-slate-600'}`}
+                    >
+                        <Item item={item} />
+                        <Button
+                            type="button"
+                            variant={done ? 'ghost' : 'outline'}
+                            size="sm"
+                            onClick={() => mark(id)}
+                            className="min-h-10 mt-3"
+                            disabled={done}
+                            aria-label={
+                                (done ? 'Reviewed ' : 'Mark reviewed ') +
+                                (item.word || item.dish || item.title)
+                            }
+                        >
+                            {done ? (
+                                <>
+                                    <CheckCircle size={17} />
+                                    Reviewed
+                                </>
+                            ) : (
+                                'Mark reviewed'
+                            )}
+                        </Button>
+                    </Card>
+                );
+            })}
+        </div>
+    );
+
     return (
         <GameLayout
             title={<Words>{region.name}</Words>}
@@ -136,42 +179,9 @@ export default function RegionExplorer({ region, onBack }) {
                 <p className="text-sm text-slate-300 mb-3">
                     Tap a word to see its sounds. The French voice gives one reading. Local pronunciations vary.
                 </p>
-                <div className="grid gap-3">
-                    {region[active.field].map((item, index) => {
-                        const id = active.id + '-' + index;
-                        const done = reviewed.has(id);
-                        return (
-                            <Card
-                                initial={false}
-                                key={id}
-                                className={`p-4 sm:p-5 ${done ? 'border-teal-400/50' : 'border-slate-600'}`}
-                            >
-                                <Item item={item} />
-                                <Button
-                                    type="button"
-                                    variant={done ? 'ghost' : 'outline'}
-                                    size="sm"
-                                    onClick={() => mark(id)}
-                                    className="min-h-10 mt-3"
-                                    disabled={done}
-                                    aria-label={
-                                        (done ? 'Reviewed ' : 'Mark reviewed ') +
-                                        (item.word || item.dish || item.title)
-                                    }
-                                >
-                                    {done ? (
-                                        <>
-                                            <CheckCircle size={17} />
-                                            Reviewed
-                                        </>
-                                    ) : (
-                                        'Mark reviewed'
-                                    )}
-                                </Button>
-                            </Card>
-                        );
-                    })}
-                </div>
+                {active.id === 'cuisine' ? (
+                    <VoicePractice key={region.id} scene={marketScene(region)}>{grid}</VoicePractice>
+                ) : grid}
                 {active.id === 'culture' && (
                     <Card initial={false} className="mt-4 p-4">
                         <h2 className="flex gap-2 font-bold mb-2">

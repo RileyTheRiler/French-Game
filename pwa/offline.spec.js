@@ -872,3 +872,36 @@ test('download the portable games on request after installation', async ({page,c
     await expect(page).toHaveURL(/\/progress#offline-games$/);
     expect(await inCache()).toEqual([]);
 });
+
+test('the installed bookshop, scheduled reviews, discussions and bakery work without a voice server', async ({ page, context }) => {
+    await install(page);
+    const button = name => page.getByRole('button', { name, exact: true });
+    const chapter = '/librairie/tasse-bleue';
+    await page.goto(chapter);
+    await button('Listen to paragraph 1').click();
+    await expect.poll(() => page.evaluate(() => window.started.length)).toBe(1);
+    await context.setOffline(true);
+    await page.reload();
+    await button('Listen to paragraph 1').click();
+    await expect.poll(() => page.evaluate(() => window.started.length)).toBe(1);
+    await button('Stop paragraph 1').click();
+    const word = page.locator('.book-lines [data-pronounce="tasse"]').first();
+    await word.click();
+    await button('Add to SRS').click();
+    await page.keyboard.press('Escape');
+    await expect(word).toHaveAttribute('data-word-state', 'due');
+    await page.getByRole('link', { name: 'Discuss This Chapter' }).click();
+    await button('Live voice').click();
+    await expect(page.locator('.voice-panel')).toContainText('needs a connection');
+    await button('Back to practice').click();
+    await page.getByLabel('Your reply in French').fill('Paul arrive.');
+    await button('Compare replies').click();
+    await expect(page.locator('.guided-model')).toContainText('Le frère de Rose');
+    await page.goto('/game/voice-call?scene=bakery');
+    await button('un croissant').click();
+    await expect(page.locator('.counter-selection')).toContainText('a croissant');
+    await expect(page.getByLabel('Reply in French')).toBeVisible();
+    await page.goto(chapter);
+    await expect(word).toHaveAttribute('data-word-state', 'due');
+    expect(await page.evaluate(async () => !!await caches.match('/api/realtime-session'))).toBe(false);
+});

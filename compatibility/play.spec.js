@@ -1415,3 +1415,39 @@ for(const lang of ['fr','es']){
         await fits(page);
     });
 }
+
+test('pick a French shelf, study one word and keep a discussion draft without live access', async ({ page }) => {
+    await page.goto('/');
+    const setup = page.locator('.lib-setup');
+    await expect(setup).toBeVisible();
+    await press(setup.locator('label').filter({ hasText: 'New to reading French' }));
+    await press(button(page, 'Choose genres'));
+    await press(setup.locator('label').filter({ hasText: 'Cozy Café Slice-of-Life' }));
+    await press(button(page, 'Build my library'));
+    await press(page.getByRole('link', { name: 'La Librairie', exact: true }));
+    await fits(page);
+    await press(page.locator('a.book-tile[href^="/librairie/tasse-bleue"]'));
+    const word = page.locator('.book-lines [data-pronounce="tasse"]').first();
+    await press(word);
+    await expect(page.locator('.sound-heading')).toContainText('/tas/');
+    await press(button(page, 'Add to SRS'));
+    await expect(button(page, 'Due for review')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page.reload();
+    await expect(word).toHaveAttribute('data-word-state', 'due');
+    await fits(page);
+    await press(page.getByRole('link', { name: 'Discuss This Chapter' }));
+    const draft = page.getByLabel('Your reply in French');
+    await draft.fill('Paul arrive.');
+    await press(button(page, 'Live voice'));
+    await expect(page.locator('.voice-panel [role="status"]').first()).toContainText(/practis|off here/);
+    await press(button(page, 'Back to practice'));
+    await expect(draft).toHaveValue('Paul arrive.');
+    await press(button(page, 'Compare replies'));
+    await expect(page.locator('.guided-model')).toBeVisible();
+    await fits(page);
+    await page.goto('/game/voice-call?scene=bakery');
+    await press(button(page, 'un croissant'));
+    await expect(page.locator('.counter-selection')).toContainText('a croissant');
+    await fits(page);
+});

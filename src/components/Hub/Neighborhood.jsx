@@ -87,7 +87,7 @@ const NPC = ({ persona, onClick }) => (
     </motion.button>
 );
 
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const Neighborhood = () => {
     const navigate = useNavigate();
@@ -211,6 +211,13 @@ const Neighborhood = () => {
                                     </Button>
                                 </div>
 
+                                {activeNPC.id === 'baker' && (
+                                    <Link to="/game/voice-call?scene=bakery"
+                                        className="flex items-center justify-center gap-2 min-h-12 px-4 py-2 text-teal-100 bg-teal-950 text-center font-bold"
+                                        data-lens-control="">
+                                        <Mic size={18} aria-hidden="true"/>Order at the bakery counter
+                                    </Link>
+                                )}
                                 <div className="flex-1 overflow-y-auto p-8 space-y-6 bg-slate-950/30">
                                     {chatLog.map((msg, idx) => (
                                         <motion.div

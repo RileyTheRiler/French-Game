@@ -5,6 +5,8 @@ import { nextQuestion } from '../../data/library/followUps';
 import Words from '../../pronunciation/Words';
 import { openChapter } from '../../utils/libraryFilters';
 import { ChapterUnavailable } from './LaLibrairie';
+import { discussionScene } from '../../data/voiceScenes';
+import VoicePractice from '../VoiceCall/VoicePractice';
 import GuidedExchange from '../VoiceCall/GuidedExchange';
 import ShelfArt from '../Onboarding/ShelfArt';
 
@@ -38,7 +40,9 @@ export default function ChapterDiscussion({ id }) {
                             </li>)}
                         </ul>
                     </details>
-                    <GuidedExchange turns={[chapter.discussion, nextQuestion(chapter)]}/>
+                    <VoicePractice key={chapter.id} scene={discussionScene(chapter)}>
+                        <GuidedExchange turns={[chapter.discussion, nextQuestion(chapter)]}/>
+                    </VoicePractice>
                 </div>
             </>}
         </div>
