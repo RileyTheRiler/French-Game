@@ -1,0 +1,27 @@
+.guided-exchange { margin-top: 1.4rem; border-top: 1px solid var(--book-edge); padding: 1.25rem 0 }
+.guided-exchange :is(h2,h3) { scroll-margin-block: 6rem }
+.guided-exchange h3 { font-size: 1.12rem; font-weight: 800 }
+.guided-exchange .book-note { font-size: .94rem }
+.guided-spoken { display: flex; gap: .75rem; align-items: flex-start; margin-block: 1rem }
+.guided-spoken p { min-width: 0; font: 520 1.4rem/1.53 'Crimson Pro', Georgia, serif }
+.guided-spoken small { font-size: .9rem }
+.guided-write { display: block; font-weight: 750; margin-block: 1rem }
+.guided-write textarea {
+    display: block;
+    margin-top: .5rem;
+    padding: .8rem 1rem;
+    font: 550 1.06rem/1.5 Manrope, system-ui, sans-serif;
+    border-radius: .9rem;
+    border: 1px solid #6a8073;
+    background: white;
+    width: 100%;
+    resize: vertical;
+}
+.guided-model { padding: clamp(.85rem, 3vw, 1.3rem); background: #edf2e4; border-radius: 1rem; margin-top: .7rem }
+.guided-model > p { margin-block: .6rem }
+.guided-exchange .lib-primary { margin-inline-start: auto }
+.guided-review { padding: .7rem 1rem; border-radius: .85rem; background: #f3efe3; line-height: 1.7 }
+.guided-review summary { font-weight: 800; cursor: pointer; min-height: 44px; padding-block: .5rem }
+.guided-review p { font: 500 1.35rem/1.52 'Crimson Pro', Georgia, serif }
+.guided-review li { padding-top: .7rem }
+.guided-review li span[lang=fr] { font-weight: 800 }

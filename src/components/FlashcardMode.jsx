@@ -1,5 +1,5 @@
 import FrenchReviewCard, { ReviewGrades } from './FrenchReviewCard';
-import { isPassingGrade } from '../utils/srs';
+import { isPassingGrade, sortByReviewPriority } from '../utils/srs';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { useLearningPath } from '../context/LearningPathContext';
 import { getPersonalizedQueue } from '../services/AdaptiveLearningEngine';
@@ -66,17 +66,20 @@ const FlashcardMode = ({ mode = 'standard' }) => {
             return getPersonalizedQueue(skillProfile, candidates, 10);
         }
 
-        let pool = getWeightedPracticeWords ? getWeightedPracticeWords(20) : vocabulary;
+        // Rank the whole collection before limiting the session. A saved
+        // bookshop word can be due even when it has no earlier attempts.
+        let pool = getWeightedPracticeWords ? getWeightedPracticeWords(Infinity) : vocabulary;
+        pool = pool.filter(card => !card.snoozeUntil || card.snoozeUntil <= now);
         if (mode === 'mix') {
             pool = [...pool].sort(() => Math.random() - 0.5);
         } else {
-            pool = [...pool].sort((a, b) => (a.srs?.dueDate || 0) - (b.srs?.dueDate || 0));
+            pool = sortByReviewPriority(pool, now);
         }
 
         // Session size adjusted by difficulty
         const sessionSize = globalDifficulty > 70 ? 15 : 10;
         return pool.slice(0, sessionSize);
-    }, [getWeightedPracticeWords, vocabulary, mode, deckId, getDeckWords, globalDifficulty, focused, topic, skillProfile]);
+    }, [getWeightedPracticeWords, vocabulary, mode, deckId, getDeckWords, globalDifficulty, focused, topic, skillProfile, now]);
 
     const [queue, setQueue] = useState(getStudyQueue);
     const [currentCardIndex, setCurrentCardIndex] = useState(0);

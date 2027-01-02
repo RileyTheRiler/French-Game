@@ -71,7 +71,7 @@ export default function LibraryHome() {
 
     return <section className={`lib-paper lib-home${ready ? ' lib-ready' : ''}`} aria-label="Your French library">
         <div className="lib-shelf">
-            <Link to="/reading-room" className="lib-link"><BookHeart size={20} aria-hidden="true"/>
+            <Link to="/librairie" className="lib-link"><BookHeart size={20} aria-hidden="true"/>
                 <span lang="fr">La Librairie</span><ChevronRight size={16} aria-hidden="true"/>
             </Link>
             {ready && <span>{readingProfile(preferences).label}</span>}

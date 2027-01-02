@@ -105,6 +105,20 @@ export const getInitialState = () => ({
     dueDate: 0 // Ready immediately
 });
 
+// Saving a word requests the first retrieval. No grade or success is implied.
+// Repeated saves cannot bring a later card forward or cancel a snooze.
+export function scheduleFirstReview(word, now = Date.now()) {
+    if (wordReviewStatus(word, now) !== 'new') return word;
+    const due = Math.max(1, now);
+    return {
+        ...word,
+        srs: { ...getInitialState(), ...word.srs, dueDate: due },
+        nextReview: due,
+        lastSeen: word.lastSeen || due,
+        updatedAt: due
+    };
+}
+
 /**
  * Normalize a user-facing response (boolean/string/number) into a SM-2 grade.
  * Allows callers to pass semantic labels instead of raw integers.

@@ -90,6 +90,7 @@ export const ProgressProvider = ({ children }) => {
         },
         branchingStoriesProgress: {},
         readingRoomProgress: {},
+        libraryChapters: {},
         shadowingProgress: {},
         cultureArticlesRead: [],
         userLessonsCreated: 0,
@@ -787,6 +788,13 @@ export const ProgressProvider = ({ children }) => {
         setStats(prev => ({ ...prev, ...updates, updatedAt: Date.now() }));
     }, []);
 
+    const finishChapter = useCallback(id => {
+        setStats(prev => {
+            if (prev.libraryChapters[id]) return prev;
+            return { ...prev, libraryChapters: { ...prev.libraryChapters, [id]: true }, updatedAt: Date.now() };
+        });
+    }, []);
+
     const updateRegionProgress = useCallback((regionId, progress, reviewed) => {
         setStats(prev => ({
             ...prev,
@@ -883,7 +891,7 @@ export const ProgressProvider = ({ children }) => {
         weeklyGoal: stats.weeklyGoal || { sessionsPerWeek: 3, sessionsThisWeek: [] },
         updateWeeklyGoal, recordWeeklySession, isWeeklyGoalMet, focusModeStats: stats.focusModeStats || {},
         recordFocusModeCompletion, conceptMastery: stats.conceptMastery || {}, logConceptAttempt,
-        getWeakConceptsList, updateStats, branchingStoriesProgress: stats.branchingStoriesProgress || {},
+        getWeakConceptsList, updateStats, finishChapter, branchingStoriesProgress: stats.branchingStoriesProgress || {},
         readingRoomProgress: stats.readingRoomProgress || {}, shadowingProgress: stats.shadowingProgress || {},
         cultureArticlesRead: stats.cultureArticlesRead || [], userLessonsCreated: stats.userLessonsCreated || 0,
         regionProgress: stats.regionProgress || {}, mediaProgress: stats.mediaProgress || {},
@@ -900,7 +908,7 @@ export const ProgressProvider = ({ children }) => {
         recordCategoryPerformance, logWordAttempt, updateUserGoals, updateDifficultySettings,
         updateDailyXPGoalFn, trackConversationSession, setLearningProfile, setGlobalDifficulty,
         updateWeeklyGoal, recordWeeklySession, isWeeklyGoalMet, recordFocusModeCompletion,
-        logConceptAttempt, getWeakConceptsList, updateStats, updateRegionProgress,
+        logConceptAttempt, getWeakConceptsList, updateStats, finishChapter, updateRegionProgress,
         updateMediaProgress, updateSurvivalBest, updateCognitiveState, logDreamGoal,
         updateMemoryPalaceRoom, getWeeklySummary, markWeeklyRecapSeen, markWordStrength,
         addToReviewQueue, removeFromReviewQueue

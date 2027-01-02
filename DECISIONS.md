@@ -737,3 +737,11 @@ Keep a single French preference store above the bilingual and collection routes.
 Ask for reading comfort and themes on the French home screen. Keep the playroom and existing routes accessible while the learner decides. Returning learners can opt in from home or Settings. The four choices guide text selection and initial speaking pace. They never assign a tested CEFR level, unlock an age, complete the collection’s earlier onboarding checklist, change XP or schedule unseen words. The pace mapping is an adjustable design assumption. An explicit think-time choice takes priority until the learner selects Auto.
 
 Use hand-authored sample words for all sixteen level and genre pairs. A recommendation is an invitation to explore. Selection alone provides no evidence of recall.
+
+## 2 January 2027 · Read, recall and discuss
+
+Use original short stories and explicit glosses aligned to the same tokenizer as the pronunciation panel. Present a question before the answer, then invite a personal response. Keep the recap optional so the reader can try to remember first. The evidence base for retrieval and distributed practice is stronger than the evidence for any specific genre, word count, quiz or reward. See [the existing validation plan](docs/VALIDATION.md) for a delayed test with matched vocabulary and new situations.
+
+Use a separate read flag in French progress when the learner finds the answer. A selected reading band, a completed story and a comparison with an example do not show independent productive proficiency. The five map chapters follow the same XP access rule as the six destinations. Reading and discussing any Paris story remains open to beginners. Resolve chapter links and discussion context from the local catalog.
+
+The new queue action reuses an existing exact or article-bearing noun card and otherwise inserts the selected French expression. No spelling simplification, accent folding or guessed conjugation. Store the chapter passage with a newly scheduled word. Respect snoozes, earlier attempts and future dates. Grade only in the existing review activities. Keep using the checked-in course audio and explicit Web Speech fallback. Browser dictation may send speech to a vendor. A text path is available on every device.

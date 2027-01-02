@@ -12,6 +12,8 @@ Choose French or Spanish at the top of the game. **First time here?** Point to a
 
 On the French home screen, choose the reading description that fits today. Select one or more favorite genres or leave all four open for a mix. Try the suggested words aloud. Change your choices with **Edit library** or **French collection → Settings → Edit French library**. You can also skip this step and keep playing. The reading choice affects recommendations and the suggested conversation pace. Your placement, character, practice history and Spanish profile stay independent.
 
+Open **La Librairie** from home or Le Quartier. Match the first 16 Paris chapters to your choices or try a regional story after unlocking its destination. Tap a word to hear it and inspect the letters. **Add to SRS** makes it due. **Review words** opens French flashcards, where revealing the answer also makes the original passage available. At the end of a story, answer a question and try **Discuss This Chapter**. Type your own reply or use optional dictation. Compare your reply with one possible answer and then take a second turn.
+
 ## Three games to take with you
 
 [Open Three short games](https://french-game-beryl.vercel.app/progress#offline-games) while connected. Choose **Download games**. Open the saved HTML file in a browser with JavaScript enabled. If your phone shows a preview, try **Open with** and choose a browser. Pick a language at the top. This file uses the game’s synthetic voices and keeps no profile.

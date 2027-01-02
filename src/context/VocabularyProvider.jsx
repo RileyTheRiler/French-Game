@@ -2,6 +2,7 @@ import { legacySlot, validDecks, validVocabulary } from '../utils/legacyStorage'
 import { useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import { VocabularyContext } from './VocabularyContext';
 import { useLibrary } from './LibraryPreferencesContext';
+import { addReviewWord, reviewIndex } from '../utils/reviewWords';
 import { libraryRecommendations } from '../utils/libraryRecommendations';
 import { useProgress } from './ProgressContext';
 import { vocabularyList, CATEGORIES, getVocabularyByCategory, getAllCategories } from '../data/vocabulary';
@@ -404,12 +405,18 @@ export const VocabularyProvider = ({ children }) => {
         });
     }, [vocabulary, addCustomWord, createDeck]);
 
+    const scheduleWord = useCallback(entry => {
+        const now = Date.now();
+        const id = 'review_' + crypto.getRandomValues(new Uint32Array(3)).join('-');
+        setVocabulary(previous => addReviewWord(previous, entry, now, id));
+    }, []);
+    const findReviewWord = useMemo(() => reviewIndex(vocabulary), [vocabulary]);
     const { libraryPreferences } = useLibrary();
     const recommendedWords = useMemo(() => libraryRecommendations(libraryPreferences, vocabulary),
         [libraryPreferences, vocabulary]);
 
     const contextValue = useMemo(() => ({
-        vocabulary, recommendedWords,
+        vocabulary, recommendedWords, scheduleWord, findReviewWord,
         updateWordProgress,
         getDueWords,
         getPracticeQueue,
@@ -440,7 +447,7 @@ export const VocabularyProvider = ({ children }) => {
         exportDeck,
         importDeck
     }), [
-        vocabulary, recommendedWords,
+        vocabulary, recommendedWords, scheduleWord, findReviewWord,
         updateWordProgress,
         getDueWords,
         getPracticeQueue,

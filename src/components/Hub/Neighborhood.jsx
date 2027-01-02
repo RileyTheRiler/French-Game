@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Coffee, Book, Gamepad2, School, MapPin, MessageCircle, X, Send, ArrowLeft, Mic, Lock } from 'lucide-react';
+import { Coffee, Book, BookOpen, Gamepad2, School, MapPin, MessageCircle, X, Send, ArrowLeft, Mic, Lock } from 'lucide-react';
 import { PERSONAS } from '../../systems/PersonaDefinitions';
 import { npcSystem } from '../../systems/NPCSystem';
 import { useProgress } from '../../context/ProgressContext';
@@ -97,6 +97,7 @@ const Neighborhood = () => {
             sentenceBuilder: '/game/sentence-builder',
             conversation: '/game/conversation',
             storyMode: '/game/story',
+            bookshop: '/librairie',
             pronunciation: '/pronunciation',
             fallingWords: '/game/falling-words',
             studySession: '/study-session',
@@ -127,6 +128,7 @@ const Neighborhood = () => {
 
     const LOCATIONS = [
         { id: 'school', label: "L'École", icon: School, color: { bg: 'bg-indigo-500/20', text: 'text-indigo-400' }, target: 'sentenceBuilder', level: 1, category: 'basics' },
+        { id: 'bookshop', label: 'La Librairie', icon: BookOpen, color: { bg: 'bg-teal-500/20', text: 'text-teal-300' }, target: 'bookshop', level: 1 },
         { id: 'cafe', label: "Le Café", icon: Coffee, color: { bg: 'bg-amber-600/20', text: 'text-amber-400' }, target: 'conversation', level: 2, npc: PERSONAS['barista'], category: 'food' },
         { id: 'library', label: "Bibliothèque", icon: Book, color: { bg: 'bg-emerald-500/20', text: 'text-emerald-400' }, target: 'storyMode', level: 3, npc: PERSONAS['librarian'], category: 'emotions' },
         { id: 'studio', label: "Le Studio", icon: Mic, color: { bg: 'bg-rose-500/20', text: 'text-rose-400' }, target: 'pronunciation', level: 3, category: 'basics' },

@@ -1,5 +1,6 @@
 import CollectionWarning from './components/CollectionWarning';
 import SoundLens from './pronunciation/SoundLens';
+import ReviewWordAction from './components/Library/ReviewWordAction';
 import React, { useEffect, useRef, Suspense, lazy } from 'react';
 import { Routes, Route, useLocation, Navigate, Link } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
@@ -25,6 +26,7 @@ import InstallPrompt from './components/InstallPrompt';
 import SkipLink from './components/a11y/SkipLink';
 
 // Lazy-loaded game components
+const LaLibrairie = lazy(() => import('./components/Library/LaLibrairie'));
 const MemoryPalace = lazy(() => import('./components/MemoryPalace'));
 const DreamGoals = lazy(() => import('./components/DreamGoals'));
 const FlashcardMode = lazy(() => import('./components/FlashcardMode'));
@@ -123,7 +125,7 @@ const AppRoutes = ({ installation }) => {
         <div className="max-w-7xl mx-auto flex flex-wrap items-center gap-x-3 gap-y-1 px-3 sm:px-6 py-2 text-sm">
           <Link className="font-bold text-teal-200 py-2" to="/">World</Link>
           <Link className="mr-auto text-slate-200 py-2" to="/french">French collection</Link>
-          <SoundLens legacy key={location.pathname}/>
+          <SoundLens legacy WordAction={ReviewWordAction} key={location.pathname}/>
         </div>
       </nav>
       {installation.offline && <OfflineBanner />}
@@ -161,6 +163,9 @@ const AppRoutes = ({ installation }) => {
           } />
           <Route path="/game/branching-story" element={
             <LazyRoute><BranchingStoryMode /></LazyRoute>
+          } />
+          <Route path="/librairie/:chapterId?" element={
+            <LazyRoute><LaLibrairie /></LazyRoute>
           } />
           <Route path="/reading-room" element={
             <LazyRoute><ReadingRoom /></LazyRoute>

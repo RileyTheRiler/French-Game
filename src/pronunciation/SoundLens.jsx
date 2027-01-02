@@ -32,10 +32,11 @@ function neighbours(element) {
     return words.length>1 ? {words,index:words.indexOf(element)} : null;
 }
 
-function Popover({ entry, close, hold, leave, move }) {
+function Popover({ entry, close, hold, leave, move, WordAction }) {
     const box = useRef(null);
     const { target, word, lang, next, pinned } = entry;
     const line = neighbours(target);
+    const review = target.closest('[data-review-chapter]');
     const recall=Boolean(target.closest('[data-word-recall]'));
     useLayoutEffect(()=>{
         if (!pinned || !recall) return;
@@ -105,7 +106,11 @@ function Popover({ entry, close, hold, leave, move }) {
         <button className="sound-close" type="button" aria-label="Close pronunciation" onClick={() => close(true)}><X /></button>
         <SoundPanel key={word + lang + next + target.dataset.reading} word={word} lang={lang} next={next}
             phrase={target.dataset.reading} gloss={target.dataset.gloss}
-            offlineOnly={Boolean(target.closest('[data-private-reading]'))} />
+            offlineOnly={Boolean(target.closest('[data-private-reading]'))}>
+            {WordAction && review && target.dataset.gloss && <WordAction word={word}
+                chapterId={review.dataset.reviewChapter} gloss={target.dataset.gloss}
+                context={target.closest('[data-phrase]')?.textContent}/>}
+        </SoundPanel>
         {recall && pinned && <button type="button" className="sound-recall" onClick={()=>{
             close();
             target.dispatchEvent(new Event('lingolift:cover-word',{bubbles:true}));
@@ -122,7 +127,7 @@ function Popover({ entry, close, hold, leave, move }) {
     </aside>, host);
 }
 
-export default function SoundLens({ lang = 'fr', legacy = false, enabled = false, onToggle }) {
+export default function SoundLens({ lang = 'fr', legacy = false, enabled = false, onToggle, WordAction }) {
     const { pathname } = useLocation();
     const [entry, setEntry] = useState(null);
     const [inspect, setInspect] = useState(false);
@@ -284,6 +289,6 @@ export default function SoundLens({ lang = 'fr', legacy = false, enabled = false
             title="Inspect the pronunciation of French words" onClick={() => { close(); setInspect(!active); }}>
             <AudioLines size={18} /> {active ? 'Done' : 'Sounds'}
         </button>}
-        {entry && entry.pathname === pathname && <Popover entry={entry} close={close} hold={hold} leave={leave} move={move} />}
+        {entry && entry.pathname === pathname && <Popover WordAction={WordAction} entry={entry} close={close} hold={hold} leave={leave} move={move} />}
     </>;
 }

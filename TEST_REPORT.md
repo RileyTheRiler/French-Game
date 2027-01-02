@@ -1178,3 +1178,10 @@ See the [main workflow](https://github.com/RileyTheRiler/French-Game/actions/wor
 - One early simultaneous development run timed out on the route loading placeholder while the full unit suite and two other browser workers were running. Retested the same interaction on the build and in a separate run. No timeout or assertion was removed.
 - Inspected the two illustrated screens at 390 and 1,366 CSS pixels and the Settings editor at 360. Vite generated 454 precache entries. This is local browser evidence, with no learner outcome or physical device claim.
 - The separate development rerun passed all five setup checks. ESLint passed with zero warnings.
+
+## 2 January 2027 · La Librairie
+
+- All 21 chapters have 150–300 words, contextual glosses, a comprehension check and two discussion turns. Checked every level and genre combination and region lock, including direct links. 245 focused JavaScript tests and 33 Python speech tests passed.
+- Checked all 1,239 distinct French words across the texts, recaps and discussions for sound coverage. Of 1,149 words found in Lexique, 1,051 matched an entry outright. Reviewed the differences, including vowel and schwa conventions. Lexicon coverage and spot listening cannot establish that every contextual reading, level or gloss is correct. Native-speaker and learner review is still needed.
+- Decoded all 8,706 French clips. The 739 additions use 19 on-demand packs (8,957,813 bytes). The old byte ranges and filenames stayed unchanged. Retested whole-paragraph audio and switching to a single word.
+- Passed 7 bookshop checks in development and all 12 onboarding and bookshop checks on the production build in Chromium. Includes saved words, duplicate and snooze handling, flashcard context, gated routes, discussion, mobile filters, keyboard input, scoped accessibility checks, 320 px at 200% text size and simulated editable dictation. No microphone or paid provider was used. Targeted lint and the build passed (460 precache entries).

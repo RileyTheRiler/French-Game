@@ -534,3 +534,10 @@ Select **x** in French *six* or *dix* to hear the number alone, in a clock time 
 
 - Added two illustrated reading and genre choices to French home and Settings. Existing learners can opt in. Spanish and both earlier placement workflows are unchanged.
 - Added 48 themed introductions, a manual think-time override, and optional reading choices in French collection backups. The Settings dialog now scrolls and returns focus to the control that opened it.
+
+## 2 January 2027 · La Librairie
+
+- Open 21 original chapters from home or Le Quartier. The Paris collection covers all sixteen combinations. Each of the other five regions adds one story.
+- Tap words for English help, spelling, IPA and audio. Save a term or an entire expression for review. Flashcards now rank due cards before choosing a short session, and a revealed answer can display the original passage.
+- Try one comprehension question and two guided discussion prompts. An editable reply and optional dictation support practice without an account or paid voice service.
+- Added 739 locally synthesized French clips, kept earlier packs intact and checked the sound guide for all 1,239 forms in the stories, prompts and models.
