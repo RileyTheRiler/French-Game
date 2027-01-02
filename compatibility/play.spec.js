@@ -1424,6 +1424,12 @@ test('pick a French shelf, study one word and keep a discussion draft without li
     await press(button(page, 'Choose genres'));
     await press(setup.locator('label').filter({ hasText: 'Cozy Café Slice-of-Life' }));
     await press(button(page, 'Build my library'));
+    const words = button(page, 'Suggested words');
+    const compact = page.viewportSize().width <= 800;
+    if (compact) await press(words);
+    await expect(button(page, 'Hear la tasse · the cup')).toBeVisible();
+    await fits(page);
+    if (compact) await press(words);
     await press(page.getByRole('link', { name: 'La Librairie', exact: true }));
     await fits(page);
     await press(page.locator('a.book-tile[href^="/librairie/tasse-bleue"]'));

@@ -39,6 +39,9 @@ export async function checkFrenchLibrary(browser, baseURL) {
         await button('Choose genres').tap();
         await page.locator('.lib-card').filter({ hasText: 'Cozy Café Slice-of-Life' }).tap();
         await button('Build my library').tap();
+        await button('Suggested words').tap();
+        await button('Hear la tasse · the cup').waitFor();
+        await button('Suggested words').tap();
         await page.getByRole('link', { name: 'La Librairie', exact: true }).tap();
         await page.locator('a.book-tile[href^="/librairie/tasse-bleue"]').tap();
         const cup = page.locator('.book-lines [data-pronounce="tasse"]').first();

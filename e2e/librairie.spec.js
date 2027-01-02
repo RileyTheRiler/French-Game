@@ -114,11 +114,11 @@ test('reviewing café as a place keeps the original coffee card and shows the ri
     await expect(card).toContainText('Tous les matins, Lina va au café de Rose.');
     await expect(card).not.toContainText('coffee');
     await button(page, 'Reveal translation').click();
-    await expect(card).toContainText('In this passage · café');
+    await expect(card).toContainText('In this passage · coffee shop');
     await expect(card).toContainText('On your original card · coffee');
     const saved = (await words(page)).filter(item => item.french === 'café');
     expect(saved).toHaveLength(1);
-    expect(saved[0]).toMatchObject({ english: 'coffee', storyMeaning: 'café' });
+    expect(saved[0]).toMatchObject({ english: 'coffee', storyMeaning: 'coffee shop' });
 });
 
 test('hover previews the word, a keyboard save keeps a phrase together, and old snoozes survive', async ({ page }) => {
