@@ -113,6 +113,21 @@
 .lib-samples button { flex: 1 1 10rem; min-height: 48px; border-radius: .8rem; background: #f4f2e6; text-align: left; padding: .6rem .8rem }
 .lib-samples button > span > span { display: block; font-size: .88rem; color: var(--book-muted) }
 .lib-samples svg { color: var(--book-pine); flex: none }
+.lib-show-words { display: none }
+.lib-show-words[aria-expanded=true] svg { transform: rotate(180deg) }
+@media (max-width: 800px) {
+    /* Keep all three toys above the bottom navigation on a small phone. */
+    .lib-home { padding: .15rem .4rem; margin-bottom: .45rem }
+    .lib-home[data-expanded=false] .lib-samples { display: none }
+    .lib-show-words { display: flex }
+    .lib-shelf .lib-link { gap: .3rem; padding-inline: .35rem }
+    .lib-ready .lib-shelf > span { display: none }
+}
+@container (max-width: 21rem) {
+    .lib-shelf > a svg:last-child, .lib-ready .lib-shelf > button:last-child svg, .lib-edit-extra { display: none }
+    .lib-home .lib-shelf .lib-link { padding-inline: .25rem }
+    .lib-home .lib-shelf { gap: .1rem }
+}
 .lib-think { padding-block: .7rem; font-size: .95rem }
 .lib-think small { display: block; margin-top: .2rem }
 .lib-think select { font: inherit; max-width: 100%; padding: .55rem; color: #143f39; color-scheme: light; min-height: 44px; border-radius: .7rem; border: 1px solid #8a9e93; background: #fffefa }
@@ -140,6 +155,17 @@
     .lib-caption { padding: .55rem }
     .lib-caption strong { font-size: 1rem }
     .lib-option { border-radius: 14px }
+}
+@media (max-width: 480px) and (max-height: 710px) {
+    .lib-setup { padding: 11px }
+    .lib-paper.lib-setup h2 { font-size: 1.46rem; margin-block: .4rem }
+    .lib-choices { margin-block: .65rem }
+    .lib-option > svg { aspect-ratio: 2.45 }
+    .lib-caption { padding: .43rem }
+    .lib-caption strong { font-size: .99rem }
+    .lib-setup .lib-actions > button { padding: .45rem .28rem; width: auto; font-size: .88rem; margin: 0; order: 0 }
+    .lib-actions > button svg { display: none }
+    .lib-actions > .lib-primary { flex: 1 1 auto }
 }
 @container (max-width: 15rem) {
     .lib-choices { grid-template-columns: 1fr }

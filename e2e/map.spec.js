@@ -28,13 +28,41 @@ test.afterEach(async ({ page }) => {
 test.describe('Small phone', () => {
     test.use({ hasTouch: true, viewport: { width: 320, height: 640 }, reducedMotion: 'reduce' });
 
-    test('all three toys fit and locked places allow preview and word inspection only', async ({ page }) => {
-        await page.goto('/');
+    async function visibleToys(page) {
+        const nav = await page.locator('.ll-nav').boundingBox();
         await expect(page.locator('.ll-toy')).toHaveCount(3);
         for (const toy of await page.locator('.ll-toy').all()) {
             await expect(toy).toBeInViewport({ ratio: 1 });
+            const rect = await toy.boundingBox();
+            expect(rect.y + rect.height).toBeLessThan(nav.y);
             await toy.tap({ trial: true });
         }
+    }
+
+    test('completed library keeps suggestions one tap away without covering the toys', async ({ page }) => {
+        await page.goto('/');
+        await page.locator('.lib-card').filter({ hasText: 'Simple stories' }).tap();
+        await button(page, 'Choose genres').tap();
+        await button(page, 'Build my library').tap();
+        await expect(button(page, 'Edit library')).toBeFocused();
+        await visibleToys(page);
+        const words = button(page, 'Suggested words');
+        await expect(words).toHaveAttribute('aria-expanded', 'false');
+        await words.tap();
+        await expect(page.locator('.lib-samples button').first()).toBeVisible();
+        await words.tap();
+        await visibleToys(page);
+        await page.reload();
+        await expect(button(page, 'Edit library')).toBeVisible();
+        await visibleToys(page);
+    });
+
+    test('all three toys fit and locked places allow preview and word inspection only', async ({ page }) => {
+        await page.goto('/');
+        await expect(button(page, 'Skip for now')).toBeInViewport({ ratio: 1 });
+        await button(page, 'Skip for now').tap();
+        await expect(button(page, 'Choose stories')).toBeFocused();
+        await visibleToys(page);
         await page.locator('.ll-map-link').tap();
         await expect(page.locator('h1')).toHaveText('Bellevue map');
         const pins = page.locator('.map-pin');
