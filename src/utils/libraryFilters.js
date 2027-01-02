@@ -1,6 +1,6 @@
-import { getUnlockedRegions } from '../data/regionData';
-import { librarySeeds } from '../data/librarySeeds';
-import chapters from '../data/library/chapters.json';
+import { getUnlockedRegions } from '../data/regionData.js';
+import { librarySeeds } from '../data/librarySeeds.js';
+import chapters from '../data/library/chapters.json' with { type: 'json' };
 
 // Keep the book text, glossary, and conversation seed in one lazy-loaded
 // catalog. Resolve only editorial IDs from links, including direct refreshes.
