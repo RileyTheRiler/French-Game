@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AudioLines, CircleStop, Headphones, Mic, MicOff, PhoneOff, Volume2, X } from 'lucide-react';
+import { AudioLines, Headphones, Mic, Volume2, X } from 'lucide-react';
 import { useProgress } from '../../context/ProgressContext';
 import Words from '../../pronunciation/Words';
 import ThinkTime from '../Onboarding/ThinkTime';
@@ -45,25 +45,13 @@ function Caption({ voice }) {
     </div>;
 }
 
-function ActiveControls({ voice }) {
-    const MicIcon = voice.muted ? MicOff : Mic;
+function ActiveConversation({ voice }) {
     return <>
         <p className="voice-ident" role="status">
             <AudioLines aria-hidden="true" size={21}/>
             {voice.muted ? 'Microphone muted' : voice.hearing ? 'Listening to you' :
                 voice.speaking ? 'Partner speaking' : 'Microphone on'}
         </p>
-        <div className="voice-row">
-            <button type="button" className="voice-button" onClick={voice.toggleMute}
-                aria-label={voice.muted ? 'Unmute microphone' : 'Mute microphone'}>
-                <MicIcon size={18} aria-hidden="true"/>{voice.muted ? 'Unmute' : 'Mute'}
-            </button>
-            <button type="button" className="voice-button" onClick={voice.interrupt}
-                disabled={!voice.speaking}><CircleStop size={18} aria-hidden="true"/>Interrupt</button>
-            <button type="button" className="voice-button voice-end" onClick={voice.close}>
-                <PhoneOff aria-hidden="true" size={18}/>End live call
-            </button>
-        </div>
         {voice.blocked && <button type="button" className="voice-button" onClick={voice.resume}>
             <Volume2 size={19} aria-hidden="true"/>Play partner audio
         </button>}
@@ -107,8 +95,8 @@ export default function LiveVoicePanel({ voice, scene }) {
     const open = useRef(null);
     const last = useRef('idle');
     useEffect(() => {
-        if (phase === 'idle' && last.current !== 'idle') open.current?.focus({ preventScroll: true });
-        if (phase !== 'idle' && phase !== 'checking' && !pending[phase]) heading.current?.focus({ preventScroll: true });
+        if (phase === 'idle' && last.current !== 'idle') open.current?.focus({ preventScroll: last.current !== 'active' });
+        if (phase !== 'idle' && phase !== 'checking' && !pending[phase]) heading.current?.focus({ preventScroll: phase !== 'active' && last.current !== 'active' });
         last.current = phase;
     }, [phase]);
 
@@ -129,7 +117,7 @@ export default function LiveVoicePanel({ voice, scene }) {
             {fallback[phase] && <p role="status">{fallback[phase]}</p>}
             {problem && <p role="status">{message[problem]}</p>}
             {active && <p>{scene.goal}</p>}
-            {active && <ActiveControls voice={voice}/>}
+            {active && <ActiveConversation voice={voice}/>}
             {(active || phase === 'ready') && <ThinkTime/>}
             {phase === 'ready' && <Invite voice={voice}/>}
         </>}

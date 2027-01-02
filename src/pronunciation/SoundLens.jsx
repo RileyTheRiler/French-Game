@@ -54,14 +54,19 @@ function Popover({ entry, close, hold, leave, move, WordAction }) {
     }, [target]);
     useLayoutEffect(() => {
         const element = box.current;
+        // A learner may open a word guide mid-call. Reserve the lower edge
+        // for persistent controls, including microphone mute and hang-up.
+        const boundary = document.querySelector('[data-sound-boundary]');
         let position;
         function place(event) {
             if (!target.isConnected) return close();
             if (event?.target === element) return;
             const anchor = target.getBoundingClientRect();
+            const bottom = boundary?.getBoundingClientRect().top;
+            const available = bottom > 60 ? Math.min(innerHeight, bottom) : innerHeight;
             // Only move with the word or viewport. A longer tip or a new
             // recording must never move a different letter under the pointer.
-            const key = [anchor.top, anchor.bottom, anchor.left, anchor.width, innerWidth, innerHeight].join();
+            const key = [anchor.top, anchor.bottom, anchor.left, anchor.width, innerWidth, innerHeight, available].join();
             if (key === position) return;
             position = key;
             element.style.removeProperty('max-height');
@@ -69,7 +74,7 @@ function Popover({ entry, close, hold, leave, move, WordAction }) {
             const left = Math.max(10, Math.min(innerWidth - rect.width - 10, anchor.left + (anchor.width - rect.width) / 2));
             element.style.left = left + 'px';
             const spaceAbove = anchor.top - 19;
-            const spaceBelow = innerHeight - anchor.bottom - 19;
+            const spaceBelow = available - anchor.bottom - 19;
             // Hover must leave the word available for the click that pins it.
             // Reserve the gap even as more letters or tips open inside the card.
             // On click or Enter the pinned dialog can use the entire viewport.
@@ -78,8 +83,8 @@ function Popover({ entry, close, hold, leave, move, WordAction }) {
             const space = above ? spaceAbove : spaceBelow;
             const height = pinned ? rect.height : Math.min(rect.height, Math.max(0,space));
             const top = above ? anchor.top - height - 9 : anchor.bottom + 9;
-            const y = Math.max(10, Math.min(innerHeight - height - 10, top));
-            const edge = !pinned && above ? Math.min(innerHeight - 10,anchor.top - 9) : innerHeight - 10;
+            const y = Math.max(10, Math.min(available - height - 10, top));
+            const edge = !pinned && above ? Math.min(available - 10,anchor.top - 9) : available - 10;
             element.style.top = y + 'px';
             element.style.maxHeight = 'min(' + Math.max(0,edge-y) + 'px, calc(100dvh - ' + (y + 10) + 'px))';
         }
@@ -87,6 +92,7 @@ function Popover({ entry, close, hold, leave, move, WordAction }) {
         if (pinned) element.focus({ preventScroll: true });
         const observer = new ResizeObserver(place);
         observer.observe(target);
+        if (boundary) observer.observe(boundary);
         window.addEventListener('resize', place);
         window.addEventListener('scroll', place, true);
         return () => {

@@ -37,7 +37,7 @@ async function connect(page) {
 }
 
 async function accessible(page) {
-    const report = await new AxeBuilder({ page }).include('.voice-practice').analyze();
+    const report = await new AxeBuilder({ page }).include('.voice-session').analyze();
     expect(report.violations.map(item => [item.id, item.nodes.map(node => node.target)])).toEqual([]);
 }
 
@@ -161,6 +161,35 @@ test('the Brittany market shares only curated dish or ingredient context and end
     expect((await stats(page)).regionReviewed).toEqual({});
 });
 
+test('call controls stay reachable beside a word guide and at the last dish on a phone', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await setup(page, {}, '/culture-map');
+    await button(page, 'Visit Paris').click();
+    await button(page, 'Cuisine').click();
+    await connect(page);
+    const dock = page.getByRole('group', { name: 'Call controls' });
+    const word = page.locator('[data-pronounce="sucre"]').last();
+    await word.evaluate(node => node.scrollIntoView({ block: 'center' }));
+    await word.click();
+    const guide = page.locator('.sound-popover');
+    await expect(guide).toBeVisible();
+    await expect(dock).toBeInViewport({ ratio: 1 });
+    const rect = await guide.boundingBox();
+    expect(rect.y + rect.height).toBeLessThan((await dock.boundingBox()).y);
+    await button(page, 'Mute microphone').click();
+    await expect(button(page, 'Unmute microphone')).toBeInViewport({ ratio: 1 });
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const last = button(page, 'Mark reviewed Baguette');
+    await expect(last).toBeInViewport({ ratio: 1 });
+    const end = await last.boundingBox();
+    expect(end.y + end.height).toBeLessThan((await dock.boundingBox()).y);
+    await expect(dock).toBeInViewport({ ratio: 1 });
+    await button(page, 'End live call').click();
+    await expect(button(page, 'Live voice')).toBeFocused();
+    await expect(button(page, 'Live voice')).toBeInViewport();
+    await expect.poll(() => microphone(page)).toBe('ended');
+});
+
 test('the counter works with live mode disabled and keeps the original neighborhood chat', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await setup(page, { disabled: true }, '/neighborhood');
@@ -237,6 +266,7 @@ test('voice permission, bakery, active call and captions reflow at enlarged phon
     await voiceMessage(page, event('response.created'), event('output_audio_buffer.started'),
         { type: 'response.output_audio_transcript.done', transcript: 'Bonjour, vous voulez une baguette ?' });
     await expect(page.locator('.voice-caption')).toContainText('Bonjour');
+    await expect(page.locator('.voice-dock')).toBeInViewport({ ratio: 1 });
     await fits();
     await accessible(page);
     await button(page, 'End live call').click();

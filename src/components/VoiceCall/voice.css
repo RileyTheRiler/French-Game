@@ -1,4 +1,4 @@
-.guided-review + .voice-practice { margin-top: 1rem }
+.guided-review + .voice-session { margin-top: 1rem }
 .voice-practice {
     container-type: inline-size;
     color-scheme: light;
@@ -9,12 +9,12 @@
     text-align: left;
 }
 .voice-practice :is(button,input,select) { max-width: 100%; font-family: inherit }
-.voice-practice button:not(:disabled) { cursor: pointer; touch-action: manipulation }
-.voice-practice :is(button,input,select):focus-visible {
+:is(.voice-practice, .voice-dock) button:not(:disabled) { cursor: pointer; touch-action: manipulation }
+:is(.voice-practice, .voice-dock) :is(button,input,select):focus-visible {
     outline: 3px solid #ac4219;
     outline-offset: 3px;
 }
-.voice-practice svg { flex: none }
+:is(.voice-practice, .voice-dock) svg { flex: none }
 .voice-practice p { margin: 0; color: inherit; line-height: 1.48 }
 .voice-panel, .voice-counter {
     border: 1px solid #a7c7b9;
@@ -31,7 +31,7 @@
 }
 .voice-row, .counter-selection { flex-wrap: wrap }
 .voice-top, .voice-offer, .counter-selection { justify-content: space-between }
-.voice-top h2 { margin: 0; color: #183e34; font: 690 1.6rem/1.15 Fraunces, Georgia, serif; letter-spacing: -.025em }
+.voice-top h2 { margin: 0; scroll-margin-top: 24px; color: #183e34; font: 690 1.6rem/1.15 Fraunces, Georgia, serif; letter-spacing: -.025em }
 .voice-top h2:focus { outline: none }
 .voice-top [role=timer] { font-variant-numeric: tabular-nums; font-weight: 780 }
 .voice-button, .voice-practice .lib-save {
@@ -118,4 +118,46 @@
 }
 @media (forced-colors:active) {
     .voice-focus, .counter-item[aria-pressed=true] { outline: 3px solid Highlight }
+}
+
+/* Keep controls before the regional menu in keyboard order. Pin them below
+   the current view until the last dish or counter item has scrolled past. */
+.voice-session.on-call { display: flex; flex-direction: column }
+.voice-session.on-call > * { min-width: 0 }
+.voice-dock {
+    container-type: inline-size;
+    position: sticky;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    order: 1;
+    z-index: 20;
+    margin-top: .75rem;
+    color-scheme: light;
+    font-family: Manrope, system-ui, sans-serif;
+}
+.voice-keys {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    background: #e6f4eb;
+    border-radius: 36px;
+    border: 1px solid #90b8a6;
+    padding: 8px;
+    box-shadow: 0 3px 14px #14382924;
+}
+.voice-keys button { min-width: 44px; font-family: inherit }
+html:has(.on-call .voice-dock) { scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom)) }
+@container (max-width: 27rem) {
+    .voice-keys { gap: 5px }
+    .voice-keys button { gap: 5px; font-size: .9rem; padding-inline: .5rem }
+    .voice-keys span span { display: none }
+}
+@container (max-width: 19.5rem) {
+    .voice-keys button { flex-direction: column; font-size: .85rem; line-height: 1.1; padding: 6px 12px }
+}
+@container (max-width: 15.5rem) {
+    .voice-keys button { padding: 6px }
+    .voice-keys span { display: none }
 }

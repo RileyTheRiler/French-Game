@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { PhoneOff } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { conversationScene } from '../../data/voiceScenes';
 import VoicePractice from './VoicePractice';
 import Encounter from '../../learning/town/Encounter';
@@ -10,7 +10,7 @@ export default function CallScreen({ scene, scenes, change, onComplete }) {
     return <main id="main-content" tabIndex={-1} className="ll-app town-call">
         <div className="ll-wrap ll-town">
             <div className="ll-row ll-spread town-menu" data-lens-control>
-                <Link className="ll-btn" to="/french"><PhoneOff size={18}/> End call</Link>
+                <Link className="ll-btn secondary" to="/french"><ArrowLeft size={18} aria-hidden="true"/> Back to collection</Link>
                 <SceneSelector scene={scene} scenes={scenes} change={change}/>
             </div>
             <VoicePractice key={scene.id} scene={conversationScene(scene)}>

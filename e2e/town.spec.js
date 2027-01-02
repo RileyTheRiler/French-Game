@@ -157,7 +157,7 @@ test('the caller listens only on request, edits a transcript and ends active dic
     await page.evaluate(()=>window.calls[1].onerror({error:'not-allowed'}));
     await expect(page.getByText(/Dictation is unavailable/)).toBeVisible();
     await button(page,'Dictate').click();
-    await page.getByRole('link',{name:'End call'}).click();
+    await page.getByRole('link',{name:'Back to collection'}).click();
     await expect(page).toHaveURL(/french$/);
     await expect.poll(()=>page.evaluate(()=>window.calls[2].ended)).toBe(true);
 });

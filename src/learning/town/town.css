@@ -53,7 +53,6 @@
 .town-recap li { display:flex; align-items:center; gap:16px; justify-content:space-between; padding:11px 0; border-bottom:1px solid var(--ll-border) }
 .town-recap strong { color:var(--ll-muted); font-size:.85rem }
 .town-call.ll-app { min-height:calc(100dvh - 48px); padding:23px 0 56px }
-.town-call .town-menu .ll-btn { background:#a4352b }
 @media(max-width:700px) {
   .town-title { margin-bottom:16px }
   .town-menu { margin-bottom:17px }
