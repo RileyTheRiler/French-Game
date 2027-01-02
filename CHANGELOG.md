@@ -547,3 +547,9 @@ Select **x** in French *six* or *dix* to hear the number alone, in a clock time 
 - Added an illustrated bakery counter, one-touch word review and a route from the original bakery chat. All eight phone conversations still work with typed replies. Chapter discussions and regional menus now offer the same optional live controls.
 - Added live captions, interruption, mute, adjustable pause length and a silent pointer for pastries, chapter words, dishes and ingredients. The optional model can suggest vocabulary for spaced review and award a limited shop bonus for each new objective.
 - Added a disabled-by-default Vercel function that validates invitations, reserves call time, exchanges a short-lived secret for a WebRTC answer and requests a hangup independently. See [live voice setup](docs/LIVE_VOICE.md).
+
+## 2 January 2027 · Word meaning and small screens
+
+- Review a story word in the exact sentence selected. Keep the existing translation, article, example and review schedule when the word matches a card. See [the worked example](docs/READER.md#from-a-story-to-a-conversation).
+- Group French expressions such as *en deux*, *passer un entretien* and *se donnent la main* for word help and review. The final library and bakery audio includes 847 new clips. Corrected isolated *plu* and *plus* and the offline comparison for *plus*.
+- Keep the playroom reachable after completing or skipping setup. Find suggestions under **Words** on a phone. Keep the end-call control accessible while browsing a market or inspecting a pronunciation.

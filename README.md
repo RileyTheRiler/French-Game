@@ -8,9 +8,9 @@ Read [the game concept](docs/CONCEPT.md) for a walk through the first day, the c
 
 ## Start playing
 
-**First game.** In the [playroom](https://french-game-beryl.vercel.app/), listen and choose the picture. When you find the ball, choose **Try a phrase**. Ask where it is before opening the example. Choose **Growing up → Preview all ages** to see the same toy come back as the character gains more freedom.
+**First game.** On a first French visit, choose a reading level and genres or tap **Skip for now**. In the [playroom](https://french-game-beryl.vercel.app/), listen and choose the picture. When you find the ball, choose **Try a phrase**. Ask where it is before opening the example. Choose **Growing up → Preview all ages** to see the same toy come back as the character gains more freedom.
 
-**Read and talk in French.** Choose a level and favorite genres, open [La Librairie](https://french-game-beryl.vercel.app/librairie), tap a word for its sounds and save it for review. Try the discussion at the end or [order at the bakery counter](https://french-game-beryl.vercel.app/game/voice-call?scene=bakery). Guided play works without a key. [Optional live voice](docs/LIVE_VOICE.md) requires private invitations, server settings and separate spending approval.
+**Read and talk in French.** Choose a level and favorite genres, open [La Librairie](https://french-game-beryl.vercel.app/librairie), tap a word for its sounds and save it for review. Follow [an example of reading, review and conversation](docs/READER.md#from-a-story-to-a-conversation) or [order at the bakery counter](https://french-game-beryl.vercel.app/game/voice-call?scene=bakery). Guided play works without a key. [Optional live voice](docs/LIVE_VOICE.md) requires private invitations, server settings and separate spending approval.
 
 **Prefer a conversation?** A rainy day has changed [Lina’s picnic](https://french-game-beryl.vercel.app/picnic). Ask who is coming, choose a meeting place and tell Lina when to be there. Can you fix the plan when Sam gets it wrong?
 

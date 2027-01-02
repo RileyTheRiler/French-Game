@@ -2,6 +2,31 @@
 
 **Start with a question someone needs answered.** Open the [reader](https://french-game-beryl.vercel.app/sounds/read) from Sounds. Pick one of 24 course readings per language, or paste a short passage you have permission to use. The course offers four readings at each practice band from A1 through C2. Each has a recording, a question and a suggested answer. Find the words that support your answer. Tell the other person what to do before opening **Show an answer**.
 
+## From a story to a conversation
+
+Try [La tasse bleue](https://french-game-beryl.vercel.app/librairie/tasse-bleue) in the French [bookshop](https://french-game-beryl.vercel.app/librairie). Lina sees the same empty cup every morning. Who is it for? Follow the cup through the story before looking up every unfamiliar word.
+
+1. Tap *tasse* in one of the paragraphs. Compare the sound of **ss** with the silent **e**. Play the word slowly, then listen to the whole paragraph. Try to hear where the word ends.
+2. Choose **Add to SRS** to put the word in spaced review. A phrase such as *il y a* stays together whichever part you choose. Due words and words already in review use different markings. Looking up a word alone leaves the schedule unchanged.
+3. Answer the chapter question. Try **Discuss This Chapter** with the recap closed. First say who arrives. Then say what you would like to drink. Type or dictate a reply, choose **Compare replies** and try another way of saying it. A model is just one way to answer.
+4. Open **Review words** from the story. Try to recall the meaning in the French sentence before revealing it. For example, *au café* names a place, while *un café* can be the drink. The original card keeps its translation and history. You can reopen the full passage on the back of a newly scheduled story card.
+5. On another day, try a different request at the [Paris bakery](https://french-game-beryl.vercel.app/game/voice-call?scene=bakery). Add a pastry to your order or decline one. Ask a partner to repeat the order back to you. Did they understand the item and quantity?
+
+Guided replies work without a microphone. Browser dictation may use a network service. [Live conversations](LIVE_VOICE.md) require a separate invitation on an enabled site.
+
+### How to choose a chapter
+
+The four reading descriptions are self-reports. Choose whichever feels comfortable today. On a phone, open **Words** beside **La Librairie** to hear suggested vocabulary. You can change the suggested pause length in Settings.
+
+| Reading choice | Initial stories | Suggested pause after speech |
+| --- | --- | --- |
+| New to reading French | A1 | Patient, 1.8 s |
+| Simple stories | A2 | Patient, 1.8 s |
+| Comfortable reader | B1 | Conversational, 0.95 s |
+| Advanced reader | B2 and above | Native Pace, 0.55 s |
+
+These are starting settings for practice. A reading choice does not assess speaking ability. A completed chapter does not change the character’s age. Paris offers one story per combination of genre and reading choice. Each of five other regions adds a story when it opens. The [full reading course](https://french-game-beryl.vercel.app/sounds/read) still offers separate French and Spanish texts at A1 through C2.
+
 ## A note from a friend
 
 Try the note for your language. Someone is looking for you. Can you tell them where to go and what to bring?
@@ -33,6 +58,8 @@ The message proposes meeting near the park and asks the reader to bring a book. 
 [Karpicke and Roediger (2008)](https://doi.org/10.1126/science.1152408) found a later recall advantage for repeated retrieval in a foreign vocabulary task. The reader lets people make an attempt, check the word and try again. The study does not establish that one gap on one page teaches a word for use in conversation.
 
 [Huang and colleagues (2019)](https://aclanthology.org/W19-4447/) asked students to use example sentences to distinguish confusing words in a sentence translation task. Their report distinguishes sentence structure from choosing the intended word and describes differences with proficiency. We show examples as possible meanings and ask for a separate use of the word. We have no estimate of this reader’s effect on French or Spanish vocabulary.
+
+[Kim and Webb (2022)](https://doi.org/10.1111/lang.12479) reviewed spaced practice in second-language learning. [Paddags and colleagues (2024)](https://aclanthology.org/2024.bea-1.29/) tested sentence-based review with 26 learners of Danish. Our French cards reuse a sentence the learner actually chose. A familiar sentence can also give away an answer. To check for transfer, try a new line with a similar meaning a day or more later, before showing the chapter again. Record whether the learner needed a cue. The precise timing and the value of our story prompts still need testing.
 
 ## A small test with a willing partner
 

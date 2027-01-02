@@ -2,6 +2,8 @@
 
 The normal build needs no account or API. Guided dialogues, chapter prompts, playback and tap-to-review work with live voice off. Device dictation is optional. Some browsers send audio to a speech service for dictation.
 
+During a live call, the microphone controls remain available while you scroll through the food menu. **Interrupt** stops the partner. **Mute** stops sending your voice. **End live call** returns to the guided activity. Leaving the page or switching tabs stops the microphone. The invitation is needed again for another call.
+
 ## Before enabling paid voice
 
 Leave `REALTIME_ENABLED` off until an operator has authorized costs, selected appropriate privacy and consent terms for learners and verified the provider's current retention and billing policies. No paid resources are provisioned by this repository. A Vite-only or offline install cannot create live calls.
