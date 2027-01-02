@@ -296,3 +296,34 @@ test('a French text roleplay opens the matching voice call and never starts a mi
     await expect(page.getByLabel('Choose a conversation')).toHaveValue('train_station');
     expect(await page.evaluate(() => [window.voiceLab.requests.length, window.voiceLab.microphones])).toEqual([0, 0]);
 });
+
+test('a menu scrolling under a stationary mouse never replaces the keyboard selection', async ({ page }) => {
+    await page.clock.install();
+    await setup(page, {}, '/culture-map');
+    await button(page, 'Visit Paris').click();
+    await button(page, 'Cuisine').click();
+    await connect(page);
+    const points = async () => (await clientEvents(page, 'conversation.item.create'))
+        .map(event => event.item.content[0].text);
+    const ham = button(page, 'Listen to le jambon');
+    const steak = button(page, 'Listen to saignant');
+    const cheese = button(page, 'Listen to le fromage').first();
+    const expected = ['User is pointing at: le jambon (Croque-monsieur)'];
+    await ham.focus();
+    await expect.poll(points).toEqual(expected);
+    // Browser layout changes can dispatch pointerover without pointermove.
+    await steak.dispatchEvent('pointerover', { pointerType: 'mouse' });
+    await page.clock.fastForward(400);
+    await cheese.focus();
+    expected.push('User is pointing at: le fromage (Croque-monsieur)');
+    await expect.poll(points).toEqual(expected);
+
+    // A real movement can be followed by a more recent keyboard choice
+    // before the hover delay expires. That choice should take precedence.
+    await steak.dispatchEvent('pointermove', { pointerType: 'mouse' });
+    await ham.focus();
+    await page.clock.fastForward(400);
+    await button(page, 'Listen to la béchamel').focus();
+    await expect.poll(points).toEqual([...expected, expected[0], 'User is pointing at: la béchamel (Croque-monsieur)']);
+    await button(page, 'End live call').click();
+});

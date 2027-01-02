@@ -3,7 +3,7 @@ import { CircleStop, Mic, MicOff, PhoneOff } from 'lucide-react';
 import { useRealtimeVoice } from '../../hooks/useRealtimeVoice';
 import LiveVoicePanel from './LiveVoicePanel';
 import PointAndAsk from './PointAndAsk';
-import { Pointing } from './pointing';
+import { Pointing, usePointingControls } from './pointing';
 import '../Onboarding/library.css';
 import './voice.css';
 
@@ -39,9 +39,9 @@ export default function VoicePractice({ scene, children }) {
         setSelection({ term: item.term, dish: item.dish, active });
         if (active) voice.point(item);
     };
-    return <Pointing.Provider value={{
-        point, selected, items: scene.items, enabled: active || (scene.id === 'bakery' && !voice.busy)
-    }}>
+    const enabled = active || (scene.id === 'bakery' && !voice.busy);
+    const controls = usePointingControls(scene, selected, enabled, point);
+    return <Pointing.Provider value={controls}>
         <div className={active ? 'voice-session on-call' : 'voice-session'}>
             <div className="voice-practice" data-explicit-words="">
                 <LiveVoicePanel scene={scene} voice={voice}/>
