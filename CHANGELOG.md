@@ -553,3 +553,4 @@ Select **x** in French *six* or *dix* to hear the number alone, in a clock time 
 - Review a story word in the exact sentence selected. Keep the existing translation, article, example and review schedule when the word matches a card. See [the worked example](docs/READER.md#from-a-story-to-a-conversation).
 - Group French expressions such as *en deux*, *passer un entretien* and *se donnent la main* for word help and review. The final library and bakery audio includes 847 new clips. Corrected isolated *plu* and *plus* and the offline comparison for *plus*.
 - Keep the playroom reachable after completing or skipping setup. Find suggestions under **Words** on a phone. Keep the end-call control accessible while browsing a market or inspecting a pronunciation.
+- Keep the closing French quotation mark with its word at 200% text size. Let a reply take the full line when there is too little space beside the audio button.

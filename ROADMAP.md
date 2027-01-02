@@ -9,7 +9,8 @@
 - [x] P0 · Protect live access on the server and test disabled and simulated sessions without a paid request.
 - [x] P0 · Keep the three playroom toys visible after setup or skipping on a 320 × 640 phone. Check that the navigation and pronunciation panels leave important controls reachable.
 - [x] P0 · Save expressions as a whole, keep the sentence the learner tapped and preserve the original meaning on a matching card. Listen to the new phrase recordings and retest an older installation.
-- [ ] P0 · Confirm the deployed function never falls through to the app shell and check the new routes in the public build.
+- [x] P0 · Keep long French words, closing quotation marks and spoken examples inside the screen at 200% text size. Include each chapter in the [phone audit](layouts/library.spec.js).
+- [x] P0 · Add [release checks](scripts/verify-library.mjs) that reject the app shell at the voice endpoint, verify denied access and exercise the new routes on the public site. Check the [main workflow](https://github.com/RileyTheRiler/French-Game/actions/workflows/ci.yml?query=branch%3Amain) for the outcome of each release.
 - [ ] P1 · If a live trial is approved, verify the provider’s speech quality and interruptions, consent requirements, cost controls and server hangup on physical devices before granting access.
 - [ ] P1 · Ask French readers to review text difficulty and glosses and compare delayed retrieval after different reading and discussion sequences.
 

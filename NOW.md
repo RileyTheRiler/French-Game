@@ -206,7 +206,7 @@ To check the new handoff locally after a build, run `node scripts/verify-lantern
 
 The picture-book and market controls keep their label and background colours together while opening and closing. See [the first-frame test](e2e/disclosure.spec.js).
 
-The live-site check runs against the public address and verifies the revision in `/release.json`. The [latest main run](https://github.com/RileyTheRiler/French-Game/actions/workflows/ci.yml?query=branch%3Amain) also checks the production build with Chromium and WebKit phone settings and desktop Firefox. The [test report](TEST_REPORT.md) records local results, browser issues and previous public releases.
+The live-site check verifies the revision in `/release.json` at the public address. It checks that the voice service reports availability and denies a request without an invitation. It then tries French setup, chapter audio, spaced review, discussion and the bakery. The separate [phone audit](layouts/library.spec.js) covers all the chapters at 200% text size. The [latest main run](https://github.com/RileyTheRiler/French-Game/actions/workflows/ci.yml?query=branch%3Amain) also checks the production build with Chromium and WebKit phone settings and desktop Firefox. The [test report](TEST_REPORT.md) records local results, browser issues and previous public releases.
 
 For the optional review, see [how to compare an independent translation with the answer list](docs/VALIDATION.md#vocabulary-review), [how to check Spanish word stress](docs/VALIDATION.md#listening-protocol) and [how to repeat the screen checks](README.md#verify-changes).
 
