@@ -554,3 +554,4 @@ Select **x** in French *six* or *dix* to hear the number alone, in a clock time 
 - Group French expressions such as *en deux*, *passer un entretien* and *se donnent la main* for word help and review. The final library and bakery audio includes 847 new clips. Corrected isolated *plu* and *plus* and the offline comparison for *plus*.
 - Keep the playroom reachable after completing or skipping setup. Find suggestions under **Words** on a phone. Keep the end-call control accessible while browsing a market or inspecting a pronunciation.
 - Keep the closing French quotation mark with its word at 200% text size. Let a reply take the full line when there is too little space beside the audio button.
+- In voice practice, moving through the menu by keyboard now keeps the chosen ingredient even if a different row scrolls past the mouse. Tapping or focusing an item cancels any pending hover.

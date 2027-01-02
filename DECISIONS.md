@@ -763,3 +763,7 @@ On a phone, keep the illustrated first visit and **Skip for now** easy to reach.
 ## 2 January 2027 · Reading at larger text sizes
 
 French labels and sentences need room for punctuation as well as letters. Keep the word and its surrounding punctuation together, reserve the spacing before the closing guillemet and allow long words to wrap inside the line. In a narrow discussion, put the reply on its own line below the speaker button. Test each chapter because one longer word or example can expose clipping even when the page itself does not scroll sideways.
+
+## 2 January 2027 · Pointing and keyboard focus
+
+A menu can move under a stationary mouse when keyboard focus scrolls a new dish into view. A pointer entering an item during that scroll is not a reliable signal of intent. Start the hover delay only on mouse movement, share one timer across the scene and cancel it when someone clicks, taps or picks an item with the keyboard. Send only the authored label and its dish or ingredients. Pointing alone leaves the conversation waiting for the learner.

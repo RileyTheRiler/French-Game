@@ -147,6 +147,8 @@ Set `CHROMIUM_PATH` to a local Chrome or Chromium executable to use an existing 
 
 To check every chapter in La Librairie after building, run `npm run test:layouts -- layouts/library.spec.js`. Each story opens on a 320 px phone profile. The test compares the recordings with the chapter text, checks each word’s gloss, increases text size and spacing, saves a word, completes the quiz and tries both discussion turns. It checks the scheduled word and the completed chapter again after a reload. Regional stories use a local test profile with the regions open.
 
+To check every voice scene without a microphone or provider, run `npm run test:layouts -- layouts/voice.spec.js`. A simulated partner receives each selected phrase, dish or ingredient. The check fails if a pointer alone triggers another response, changes a goal or makes an external request.
+
 For a broader screen and accessibility check, run `npm run test:layouts` after building. Chromium opens each entry on a fresh profile in French and Spanish. It checks for overflow, visible controls, unnamed buttons and loading errors at 320, 568, 768 and 1440 pixels. It runs axe on the smallest and largest layouts. Each page also gets a pass with doubled root text and increased line, paragraph, letter and word spacing at 320 and 801 pixels, looking for clipped controls and text. Interaction flows and assistive technology still need separate testing.
 
 Course editors can compare [French](docs/FRENCH_SOUNDS.md) and [Spanish](docs/SPEECH.md#checking-spanish-word-stress) readings with pinned dictionaries or [prepare a blind listening review](docs/VALIDATION.md). These checks run outside the learning app.
