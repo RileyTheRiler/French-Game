@@ -25,6 +25,7 @@ import { pickOrder } from '../e2e/order.js';
 import { firstStop } from '../e2e/walk-through.js';
 import { compareX } from '../e2e/compare-x.js';
 import { recordingCheck } from './recording-check.mjs';
+import { checkFrenchLibrary, checkVoiceEndpoint } from './verify-library.mjs';
 import { setTimeout as wait } from 'node:timers/promises';
 import { chromium } from '@playwright/test';
 import { GRAMMAR_DRILLS, grammarExamples } from '../src/data/grammar.js';
@@ -90,6 +91,7 @@ async function publicURL() {
         assert.match(release.headers.get('content-type') ?? '', /json/, 'Missing production version marker');
         assert.equal((await release.json()).commit, sha, 'The public address has a different build');
         console.log('Confirmed production alias for commit', sha);
+        await checkVoiceEndpoint(address);
     }
     // The browser walk below deliberately bypasses the service worker.
     // Verify every comparison pack used by a new installation, so
@@ -488,6 +490,7 @@ async function tryDailyMix(page) {
 async function checkGame(baseURL) {
     const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
     try {
+        await checkFrenchLibrary(browser, baseURL);
         const page = await browser.newPage({ baseURL, viewport: { width: 375, height: 812 },
             reducedMotion: 'reduce', serviceWorkers: 'block' });
         const errors = [];
@@ -777,7 +780,7 @@ async function checkGame(baseURL) {
             await lantern(home,lang,{listen:await recordingCheck(home,lang),press:b=>b.tap()});
         }
         assert.deepEqual(errors, []);
-        const checks = 'French and Spanish practice, spelling predictions and contrasts, French sentence trees, solo and paired book collections, both Lantern Night handoffs and their recordings, both orders of the meeting corrections with word audio, a preview of the story ages, the missing kite and revised meeting, hidden toys and repaired directions, gradual growth, caregiver reports, later word counts and recorded picture phrases, joint vocabulary marks and family requests, both roles in the picture book, bilingual reading and word recall, travel arrangements and letter comparisons, backstage passes and note repair in both languages, French dictionary lookups, two changing market orders, spelling comparisons in both languages, six different examples of x, sound walks in both languages, park moves, Lina’s picnic, both sticker pages, two-player handoffs, world travel, story choices, large-text word navigation and letter groups, ' +
+        const checks = 'French reading preferences, La Librairie, spaced review, the bakery counter, French and Spanish practice, spelling predictions and contrasts, French sentence trees, solo and paired book collections, both Lantern Night handoffs and their recordings, both orders of the meeting corrections with word audio, a preview of the story ages, the missing kite and revised meeting, hidden toys and repaired directions, gradual growth, caregiver reports, later word counts and recorded picture phrases, joint vocabulary marks and family requests, both roles in the picture book, bilingual reading and word recall, travel arrangements and letter comparisons, backstage passes and note repair in both languages, French dictionary lookups, two changing market orders, spelling comparisons in both languages, six different examples of x, sound walks in both languages, park moves, Lina’s picnic, both sticker pages, two-player handoffs, world travel, story choices, large-text word navigation and letter groups, ' +
             'audio including exact recordings for French glides, liaison, verb endings, Spanish vowels, final y and both n letters in pingüino and nunca, the picnic, accepted vocabulary variants and story wordings, draft revision, messages, relay, ' +
             'grammar, workplace tasks, practice by activity, progress, the evidence guide, Luc’s library, Lina’s photo album, two French voices in A day with Pierre and the original French collection';
         console.log('Verified '+checks+' on '+baseURL);
