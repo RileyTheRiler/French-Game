@@ -1,5 +1,7 @@
 import { validDecks, validVocabulary } from '../utils/legacyStorage';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useLibrary } from './LibraryPreferencesContext';
+import { validLibrary } from '../data/libraryPreferences';
 import { SyncContext } from './SyncContext';
 import { useAuth } from './AuthContext';
 import { useProgress } from './ProgressContext';
@@ -8,6 +10,7 @@ import { exportPayload, loadRemoteState, mergeState, saveRemoteState } from '../
 
 export const SyncProvider = ({ children }) => {
     const { user } = useAuth();
+    const { libraryPreferences, updateLibrary, hydrateLibrary } = useLibrary();
     const { stats, validateProgress, hydrateProgress } = useProgress();
     const { vocabulary, hydrateVocabulary, customDecks, hydrateDecks } = useVocabulary();
 
@@ -19,8 +22,9 @@ export const SyncProvider = ({ children }) => {
     const localSnapshot = useMemo(() => ({
         progress: stats,
         vocabulary,
+        libraryPreferences,
         updatedAt: stats?.updatedAt || 0
-    }), [stats, vocabulary]);
+    }), [stats, vocabulary, libraryPreferences]);
 
     const performSync = useCallback(async () => {
         if (!user) return;
@@ -39,6 +43,9 @@ export const SyncProvider = ({ children }) => {
             const remote = await loadRemoteState(user.id);
             if (remote.progress != null) validateProgress(remote.progress);
             if (remote.vocabulary != null && !validVocabulary(remote.vocabulary)) throw new Error('Unreadable local copy');
+            if (remote.libraryPreferences !== undefined && !validLibrary(remote.libraryPreferences)) {
+                throw new Error('Unreadable library preferences');
+            }
             const merged = mergeState(localSnapshot, remote);
             await saveRemoteState(user.id, merged);
             if (JSON.stringify(merged.progress) !== JSON.stringify(localSnapshot.progress)) {
@@ -47,6 +54,7 @@ export const SyncProvider = ({ children }) => {
             if (JSON.stringify(merged.vocabulary) !== JSON.stringify(localSnapshot.vocabulary)) {
                 hydrateVocabulary(merged.vocabulary);
             }
+            if (merged.libraryPreferences) hydrateLibrary(merged.libraryPreferences);
             setLastSyncedAt(new Date());
             setStatus('up_to_date');
         } catch (err) {
@@ -55,7 +63,7 @@ export const SyncProvider = ({ children }) => {
             busy.current = false;
             setSyncing(false);
         }
-    }, [user, localSnapshot, validateProgress, hydrateProgress, hydrateVocabulary]);
+    }, [user, localSnapshot, validateProgress, hydrateProgress, hydrateVocabulary, hydrateLibrary]);
 
     // Handle Online/Offline events
     useEffect(() => {
@@ -80,7 +88,7 @@ export const SyncProvider = ({ children }) => {
     }, [user, localSnapshot, performSync]);
 
     const exportData = useCallback(() => {
-        const payload = exportPayload(stats, vocabulary, customDecks);
+        const payload = exportPayload(stats, vocabulary, customDecks, libraryPreferences);
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const link = document.createElement('a');
@@ -90,12 +98,13 @@ export const SyncProvider = ({ children }) => {
         link.click();
         document.body.removeChild(link);
         URL.revokeObjectURL(url);
-    }, [stats, vocabulary, customDecks]);
+    }, [stats, vocabulary, customDecks, libraryPreferences]);
 
     const importData = useCallback(async (file) => {
         if (file.size > 10 * 1024 * 1024) throw new Error('Please choose a collection backup under 10 MB.');
         const parsed = JSON.parse(await file.text());
         if (parsed?.version !== 1 || !Number.isFinite(parsed.progress?.xp) ||
+            (parsed.libraryPreferences !== undefined && !validLibrary(parsed.libraryPreferences)) ||
             !validVocabulary(parsed.vocabulary) || (parsed.decks !== undefined && !validDecks(parsed.decks))) {
             throw new Error('Choose a French collection backup.');
         }
@@ -110,22 +119,21 @@ export const SyncProvider = ({ children }) => {
             return next;
         });
         if (!window.confirm('Replace this French collection’s progress and vocabulary with your backup?' +
-            (parsed.decks ? ' Study decks will also be restored.' : ' Existing decks will be kept.'))) return;
+            (parsed.decks ? ' Study decks will also be restored.' : ' Existing decks will be kept.') +
+            (parsed.libraryPreferences ? ' Reading preferences will also be restored.' : ''))) return;
         hydrateProgress({ ...nextStats, updatedAt: now });
         hydrateVocabulary(nextWords);
         if (parsed.decks) hydrateDecks(parsed.decks);
+        if (parsed.libraryPreferences) updateLibrary(parsed.libraryPreferences);
         setStatus('imported');
-    }, [validateProgress, hydrateProgress, hydrateVocabulary, hydrateDecks]);
+    }, [validateProgress, hydrateProgress, hydrateVocabulary, hydrateDecks, updateLibrary]);
 
+    const value = useMemo(() => ({
+        syncing, lastSyncedAt, status, performSync, exportData, importData,
+        libraryPreferences, updateLibrary
+    }), [syncing, lastSyncedAt, status, performSync, exportData, importData, libraryPreferences, updateLibrary]);
     return (
-        <SyncContext.Provider value={{
-            syncing,
-            lastSyncedAt,
-            status,
-            performSync,
-            exportData,
-            importData
-        }}>
+        <SyncContext.Provider value={value}>
             {children}
         </SyncContext.Provider>
     );

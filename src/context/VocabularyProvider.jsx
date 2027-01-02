@@ -1,6 +1,8 @@
 import { legacySlot, validDecks, validVocabulary } from '../utils/legacyStorage';
 import { useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import { VocabularyContext } from './VocabularyContext';
+import { useLibrary } from './LibraryPreferencesContext';
+import { libraryRecommendations } from '../utils/libraryRecommendations';
 import { useProgress } from './ProgressContext';
 import { vocabularyList, CATEGORIES, getVocabularyByCategory, getAllCategories } from '../data/vocabulary';
 import { sortByReviewPriority, calculateNextReview, getInitialState, holdSuccessfulReview, isPassingGrade, normalizeGrade } from '../utils/srs';
@@ -402,8 +404,12 @@ export const VocabularyProvider = ({ children }) => {
         });
     }, [vocabulary, addCustomWord, createDeck]);
 
+    const { libraryPreferences } = useLibrary();
+    const recommendedWords = useMemo(() => libraryRecommendations(libraryPreferences, vocabulary),
+        [libraryPreferences, vocabulary]);
+
     const contextValue = useMemo(() => ({
-        vocabulary,
+        vocabulary, recommendedWords,
         updateWordProgress,
         getDueWords,
         getPracticeQueue,
@@ -434,7 +440,7 @@ export const VocabularyProvider = ({ children }) => {
         exportDeck,
         importDeck
     }), [
-        vocabulary,
+        vocabulary, recommendedWords,
         updateWordProgress,
         getDueWords,
         getPracticeQueue,

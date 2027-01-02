@@ -77,20 +77,27 @@ export const mergeState = (localState, remoteState) => {
 
     const mergedProgress = mergeProgress(localState.progress, remoteState.progress);
     const mergedVocabulary = mergeVocabulary(localState.vocabulary, remoteState.vocabulary);
+    // A recent game score must not roll back a newer library choice.
+    const localLibrary = localState.libraryPreferences;
+    const remoteLibrary = remoteState.libraryPreferences;
+    const libraryPreferences = (remoteLibrary?.updatedAt ?? -1) > (localLibrary?.updatedAt ?? -1)
+        ? remoteLibrary : localLibrary;
 
     return {
         progress: mergedProgress,
         vocabulary: mergedVocabulary,
+        ...(libraryPreferences && { libraryPreferences }),
         updatedAt: Math.max(localUpdated, remoteUpdated, mergedProgress?.updatedAt || 0)
     };
 };
 
-export const exportPayload = (progress, vocabulary, decks = []) => ({
+export const exportPayload = (progress, vocabulary, decks = [], libraryPreferences) => ({
     version: 1,
     createdAt: Date.now(),
     progress,
     vocabulary,
-    decks
+    decks,
+    ...(libraryPreferences && { libraryPreferences })
 });
 
 // --- Generic Action Queue for Offline Events ---

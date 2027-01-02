@@ -1,4 +1,6 @@
-import { useState, useCallback, useEffect, useRef } from 'react';
+import { useLibrary } from './LibraryPreferencesContext';
+import { readingProfile } from '../data/libraryPreferences';
+import { useState, useCallback, useEffect, useRef, useMemo } from 'react';
 import { A11yContext } from './A11yContext';
 
 export const A11yProvider = ({ children }) => {
@@ -50,12 +52,14 @@ export const A11yProvider = ({ children }) => {
         ];
     }, []);
 
-    const value = {
-        announce,
-        prefersReducedMotion,
-        highContrast,
-        setHighContrast
-    };
+    const { libraryPreferences, updateLibrary } = useLibrary();
+    const profile = readingProfile(libraryPreferences);
+    const thinkTime = libraryPreferences.thinkTimeOverride ?? profile.pace;
+    const setThinkTime = useCallback(thinkTimeOverride => updateLibrary({ thinkTimeOverride }), [updateLibrary]);
+    const value = useMemo(() => ({
+        announce, prefersReducedMotion, highContrast, setHighContrast,
+        thinkTime, setThinkTime, speechRate: profile.rate
+    }), [announce, prefersReducedMotion, highContrast, thinkTime, setThinkTime, profile.rate]);
 
     return (
         <A11yContext.Provider value={value}>
